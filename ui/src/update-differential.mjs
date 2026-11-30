@@ -23,6 +23,10 @@ async function readMap(url, expectedSize, options) {
   return map;
 }
 
+export function fullDownloadRequired(size) {
+  return Object.assign(new Error(`此更新需要下载完整安装包（${(size / 1048576).toFixed(1)} MiB）。`), { code: 'FULL_DOWNLOAD_REQUIRED' });
+}
+
 // Return false when there is no usable plan. Once a smaller download has been
 // offered, ask before consuming the bandwidth of a full package on failure.
 export async function downloadDifferential({ asset, version, baseVersion, baseFile, destination, fetchImpl, signal, onProgress, touch = () => {} }) {

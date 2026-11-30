@@ -197,9 +197,9 @@ const DEFAULT_ADVANCED_SETTINGS: NonNullable<DesktopSettings['advanced']> = {
 const SETTINGS_NAVIGATION_GROUPS: SettingsNavigationGroup[] = [
   {
     id: 'basic', title: '通用', icon: Monitor,
-    keywords: ['通用', 'general', '基础', '基本', '常规'],
+    keywords: ['通用', '自动下载增量更新', 'general', '基础', '基本', '常规'],
     sections: [
-      { id: 'basic-info', title: '基本信息', keywords: ['用户', '头像', 'avatar', '回复语言', '中文', 'language', '连接', 'connection', 'remote', 'server', 'workspace', '认证', '运行环境', 'runtime', 'node', 'python', 'git', 'bash', '新会话默认权限', '权限模式', 'permission', 'bypass', '草稿箱', '草稿确认', 'draft', '上下文压缩策略', '主动压缩', '响应式压缩', '超限后压缩', 'compact'] },
+      { id: 'basic-info', title: '基本信息', keywords: ['更新', '自动下载', '用户', '头像', 'avatar', '回复语言', '中文', 'language', '连接', 'connection', 'remote', 'server', 'workspace', '认证', '运行环境', 'runtime', 'node', 'python', 'git', 'bash', '新会话默认权限', '权限模式', 'permission', 'bypass', '草稿箱', '草稿确认', 'draft', '上下文压缩策略', '主动压缩', '响应式压缩', '超限后压缩', 'compact'] },
     ],
   },
   {
@@ -585,6 +585,29 @@ function SettingsRow({
       </div>
     </div>
   );
+}
+
+function BackgroundUpdateSetting() {
+  const [enabled, setEnabled] = React.useState<boolean>();
+  const [error, setError] = React.useState('');
+  React.useEffect(() => {
+    const api = window.agentDesktop?.update;
+    if (!api) return;
+    let mounted = true;
+    const accept = (state: { capabilities: { mode: string }; backgroundUpdates?: boolean }) => {
+      if (mounted && state.capabilities.mode === 'nativeUpdater') setEnabled(state.backgroundUpdates !== false);
+    };
+    const off = api.onState(accept);
+    void api.getState().then(result => { if (result.data) accept(result.data); });
+    return () => { mounted = false; off(); };
+  }, []);
+  if (enabled === undefined) return null;
+  return <SettingsGroup><SettingsRow title="自动下载增量更新" description={error || '新版准备好后，可在待处理中重启更新，或下次打开时自动切换。'}>
+    <Toggle label="自动下载增量更新" checked={enabled} onCheckedChange={async checked => {
+      const result = await window.agentDesktop.update.setBackground({ enabled: checked });
+      setError(result.success ? '' : result.msg || '无法保存更新设置');
+    }} />
+  </SettingsRow></SettingsGroup>;
 }
 
 function Toggle({ checked, onCheckedChange, label, disabled = false, trackClassName }: ToggleProps) {
@@ -1441,6 +1464,7 @@ export function SettingsView({
                       sectionRefs.current['basic-info'] = element;
                     }}
                   >
+                    {!isWebUI() && <BackgroundUpdateSetting />}
                     <div className="mb-1 text-[13px] font-medium text-muted-foreground">
                       对话
                     </div>

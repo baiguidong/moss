@@ -14,7 +14,7 @@ const titles: Record<UpdateState['phase'], string> = {
 const size = (bytes = 0) => `${(bytes / 1024 / 1024).toFixed(1)} MiB`;
 
 type UpdateActions = {
-  check: () => void; download: () => void; cancel: () => void; install: () => void;
+  setBackground?: (enabled: boolean) => void; check: () => void; download: () => void; cancel: () => void; install: () => void;
   open: () => void; reveal: (downloadId: string) => void; release: () => void; skip: () => void;
 };
 
@@ -36,6 +36,10 @@ export function UpdateContent({ state, actions, operationError }: { state: Updat
       <p className="text-xs text-muted-foreground">
         当前版本 {state.currentVersion}{state.version ? ` → ${state.version}` : ''}
       </p>
+      {native && actions.setBackground && <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" checked={state.backgroundUpdates !== false} onChange={event => actions.setBackground?.(event.target.checked)} />
+        自动下载增量更新
+      </label>}
       {state.reason && <p className="text-sm text-muted-foreground">{state.reason}</p>}
       {(operationError || state.error) && <p role="alert" className="break-words text-sm text-destructive">{operationError || state.error}</p>}
       {state.notes && <div className="max-h-44 overflow-y-auto whitespace-pre-wrap break-words rounded-lg bg-accent/50 p-3 text-xs text-muted-foreground" aria-label="本版更新内容">{state.notes}</div>}
@@ -51,7 +55,7 @@ export function UpdateContent({ state, actions, operationError }: { state: Updat
       )}
       {(state.phase === 'available' || hasDownload) && (
         <p className="text-xs leading-5 text-muted-foreground">
-          {native ? '下载后，点击“安装并重启”完成升级。普通退出不会自动安装。'
+          {native ? '下载后，点击“安装并重启”完成升级。普通退出不会自动安装。下次打开时会切换到已准备好的新版。'
             : mac ? '打开 DMG 后，请完全退出 Moss，将新版拖到“应用程序”并替换旧版，再打开 Moss。无签名应用仍可能需要在系统设置中确认打开。'
               : '这是 Windows 便携版。下载后请退出 Moss，手动替换旧的 EXE，再打开新版。'}
         </p>
@@ -63,8 +67,8 @@ export function UpdateContent({ state, actions, operationError }: { state: Updat
       </div>}
       {hasDownload && !recovery && <p className="break-all text-xs text-muted-foreground">{state.fileName}</p>}
       <div className="flex flex-wrap gap-2">
-        {state.phase === 'available' && <Button size="sm" onClick={actions.download}><Download className="mr-1 h-3.5 w-3.5" />下载更新</Button>}
-        {state.phase === 'available' && !state.skipped && <Button size="sm" variant="outline" onClick={actions.skip}>跳过此版本</Button>}
+        {state.phase === 'available' && <Button size="sm" onClick={actions.download}><Download className="mr-1 h-3.5 w-3.5" />{state.retry === 'full' ? '下载完整安装包' : '下载更新'}</Button>}
+        {(state.phase === 'available' || state.retry === 'full') && !state.skipped && <Button size="sm" variant="outline" onClick={actions.skip}>跳过此版本</Button>}
         {state.phase === 'downloading' && <Button size="sm" variant="outline" onClick={actions.cancel}>取消下载</Button>}
         {hasDownload && !busy && (
           <>
@@ -85,7 +89,6 @@ export function UpdateModal({ onPendingVersionChange }: { onPendingVersionChange
   const [visible, setVisible] = React.useState(false);
   const [state, setState] = React.useState<UpdateState | null>(null);
   const [operationError, setOperationError] = React.useState('');
-  const lastPrompt = React.useRef('');
   const pendingVersion = state?.candidateId && !state.skipped ? state.version : undefined;
   const ready = state?.phase === 'downloaded' && state.capabilities.mode === 'nativeUpdater';
   React.useEffect(() => {
@@ -119,12 +122,6 @@ export function UpdateModal({ onPendingVersionChange }: { onPendingVersionChange
     void run(api.getState);
     return () => { offState(); offOpen(); window.removeEventListener('moss:open-update-modal', openModal); };
   }, [accept, run]);
-  React.useEffect(() => {
-    if (!state?.prompt) return;
-    const key = `${state.version}:${state.phase}`;
-    if (lastPrompt.current !== key) { lastPrompt.current = key; setVisible(true); }
-  }, [state]);
-
   const close = () => {
     setVisible(false);
     void run(() => window.agentDesktop.update.dismiss({ version: state?.version }));
@@ -145,6 +142,7 @@ export function UpdateModal({ onPendingVersionChange }: { onPendingVersionChange
           <button aria-label="稍后提醒" onClick={close} className="rounded-md p-1 hover:bg-accent"><X className="h-4 w-4" /></button>
         </div>
         {state ? <UpdateContent state={state} operationError={operationError} actions={{
+          setBackground: enabled => void run(() => api.setBackground({ enabled })),
           check: () => void run(api.check),
           download: () => void run(() => api.download({ candidateId: state.candidateId! })),
           cancel: () => void run(api.cancel),

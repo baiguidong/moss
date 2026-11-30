@@ -22,5 +22,9 @@ export async function writeUpdateChecksums({ directory, version, arch = 'x64' })
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const { version } = JSON.parse(await fsp.readFile(path.join(root, 'package.json'), 'utf8'));
-  await writeUpdateChecksums({ directory: path.join(root, 'dist/installers'), version });
+  const directory = path.join(root, 'dist/installers');
+  await writeUpdateChecksums({ directory, version });
+  const manifest = path.join(directory, 'latest.yml');
+  const text = await fsp.readFile(manifest, 'utf8');
+  if (!/^mossWindowsStage:/m.test(text)) await fsp.appendFile(manifest, '\nmossWindowsStage: 1\n');
 }

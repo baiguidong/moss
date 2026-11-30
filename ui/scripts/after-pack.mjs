@@ -1,3 +1,4 @@
+import { buildWindowsLauncher } from './build-windows-launcher.mjs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
@@ -59,6 +60,10 @@ export default async function afterPack(context) {
       await requireFile(helper, 'terminal spawn-helper');
       await fsp.chmod(helper, 0o755);
     }
+  }
+  if (platform === 'win32') {
+    await buildWindowsLauncher(context.appOutDir);
+    await fsp.writeFile(path.join(resourcesDir, 'moss-layout-version'), context.packager.appInfo.version);
   }
   const runtimesDir = path.join(resourcesDir, 'runtimes');
   const allowedRuntimeFiles = new Set([

@@ -60,6 +60,12 @@ export function createMacUpdateService({ executable, downloader, quit, logPath }
   }
   return {
     download: downloader.download,
+    async prepared(candidate) {
+      staged = await loadStage();
+      if (staged?.id !== candidate.id || !staged.cdhash) return false;
+      const before = await fs.lstat(installed, { bigint: true });
+      return staged.inode === String(before.ino) && await validate(staged.directory, candidate) === staged.cdhash;
+    },
     discard,
     async stage(candidate, zip) {
       if (path.extname(installed) !== '.app' || installed.includes('/AppTranslocation/')) {
@@ -105,7 +111,7 @@ export function createMacUpdateService({ executable, downloader, quit, logPath }
       if (staged?.id !== candidate.id) throw new Error('请重新校验更新包。');
       const log = await fs.open(logPath, 'a', 0o600);
       try {
-        const child = spawn(helper, [String(process.pid), installed, staged.directory, staged.inode], {
+        const child = spawn(helper, [String(process.pid), installed, staged.directory, staged.inode, path.dirname(logPath)], {
           detached: true, stdio: ['ignore', log.fd, log.fd],
         });
         await once(child, 'spawn');

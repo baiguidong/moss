@@ -38,3 +38,5 @@ ui/resources/runtimes/portablegit-win32-*.7z.exe
 
 # Locked Cua release assets are staged by the build.
 /ui/resources/computer-use/
+
+/ui/build/windows/payload.nsh

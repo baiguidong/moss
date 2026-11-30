@@ -246,7 +246,8 @@ import {
   getManagedRuntimeHome,
   MANAGED_RUNTIME_VERSIONS,
 } from './runtime/managed-runtimes.mjs';
-import { initUpdateIpcHandlers, setMainWindowRef, startUpdateChecks } from './update-ipc.mjs';
+import { applyPreparedUpdate, acknowledgeUpdateWindow } from './update-startup.mjs';
+import { confirmUpdateCache, initUpdateIpcHandlers, setMainWindowRef, startUpdateChecks } from './update-ipc.mjs';
 import { createUpdateInstallPreparation } from './update-install-lifecycle.mjs';
 import { registerDocumentIpcHandlers } from './process/bridge/document-bridge.mjs';
 import { registerLibreOfficeIpcHandlers } from './process/bridge/libreoffice-bridge.mjs';
@@ -478,6 +479,13 @@ const hasSingleInstanceLock = app.requestSingleInstanceLock();
 if (!hasSingleInstanceLock) {
   app.exit(prepareInstall ? 1 : 0);
   await new Promise(() => {});
+}
+
+if (app.isPackaged && !isWebHost && !prepareInstall && !selfTestTarget && !process.env.PORTABLE_EXECUTABLE_FILE
+  && process.env.MOSS_DISABLE_AUTO_UPDATE !== 'true') {
+  const switching = await applyPreparedUpdate({ app, platform: process.platform, executable: process.execPath })
+    .catch(error => { console.warn('Unable to activate prepared update', error); return false; });
+  if (switching) await new Promise(() => {});
 }
 
 const __filename = fileURLToPath(import.meta.url);
@@ -9695,8 +9703,15 @@ function listVisibleSessionSummaries() {
     .sort((a, b) => b.updatedAt - a.updatedAt);
 }
 
-ipcMain.handle('agent:list-sessions', () => {
-  return listVisibleSessionSummaries();
+ipcMain.handle('agent:list-sessions', (event) => {
+  const summaries = listVisibleSessionSummaries();
+  const token = process.env.MOSS_UPDATE_HEALTH;
+  if (token && event.sender === mainWindow?.webContents) {
+    delete process.env.MOSS_UPDATE_HEALTH;
+    void acknowledgeUpdateWindow({ app, platform: process.platform, executable: process.execPath, token }).then(confirmUpdateCache)
+      .catch(error => mossLog('warn', 'update', 'Unable to confirm update window', { error: String(error) }));
+  }
+  return summaries;
 });
 
 ipcMain.handle('agent:search-sessions', async (_event, { query, limit } = {}) => {

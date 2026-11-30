@@ -6,7 +6,8 @@ import log from 'electron-log';
 import { getUpdateCapabilities } from './update-capabilities.mjs';
 import { createReleaseService } from './update-release-service.mjs';
 import { fetchElectronUpdate } from './update-electron-fetch.mjs';
-import { createDownloadService, promoteMacUpdateBase } from './update-download-service.mjs';
+import { createDownloadService, promoteMacUpdateBase, verifyUpdateFile } from './update-download-service.mjs';
+import { createWindowsStage, windowsInstallRoot } from './windows-update-stage.mjs';
 import { createMacUpdateService } from './mac-update-service.mjs';
 import { createAutoUpdaterService } from './auto-updater-service.mjs';
 import { createUpdateCoordinator } from './update-coordinator.mjs';
@@ -19,14 +20,23 @@ let coordinator;
 let startupTimer;
 let interval;
 let lastCheck = 0;
+let finishPromotion;
+
+export async function confirmUpdateCache() {
+  if (!finishPromotion) return;
+  const promote = finishPromotion;
+  finishPromotion = null;
+  await promote();
+}
 
 export function setMainWindowRef(win) { mainWindow = win; }
 
 export async function initUpdateIpcHandlers({ prepareForInstall, getInstallBlockers }) {
   const portable = Boolean(process.env.PORTABLE_EXECUTABLE_FILE || process.env.PORTABLE_EXECUTABLE_DIR);
+  const root = process.platform === 'win32' && windowsInstallRoot(process.execPath, app.getVersion());
   const capabilities = getUpdateCapabilities({
     platform: process.platform, arch: process.arch, isPackaged: app.isPackaged, portable,
-    hasNsisMarker: fs.existsSync(path.join(path.dirname(process.execPath), 'Uninstall Moss.exe')),
+    hasNsisMarker: fs.existsSync(path.join(root || path.dirname(process.execPath), 'Uninstall Moss.exe')),
   });
   const currentVersion = app.getVersion();
   const prefsPath = path.join(app.getPath('userData'), 'update-preferences.json');
@@ -40,31 +50,55 @@ export async function initUpdateIpcHandlers({ prepareForInstall, getInstallBlock
   const attempt = preferences.installAttempt;
   const baseFile = process.platform === 'darwin' ? path.join(directory, `base-${process.arch}.zip`) : undefined;
   let baseVersion = preferences.baseVersion;
-  if (attempt && attempt.from !== currentVersion) {
+  let windowsUpdater;
+  if (capabilities.mode === 'nativeUpdater' && process.platform === 'win32') {
+    const { WindowsUpdateDownloader } = await import('./windows-update-downloader.mjs');
+    windowsUpdater = new WindowsUpdateDownloader();
+  }
+  async function promote() {
     if (baseFile) {
       try {
         if (await promoteMacUpdateBase({ directory, arch: process.arch, currentVersion, attempt })) baseVersion = currentVersion;
       } catch (error) { log.warn('Update base cache', error.message); }
     }
-    delete preferences.installAttempt;
-    delete preferences.ready;
-    preferences.baseVersion = baseVersion;
+    if (windowsUpdater && root && attempt.version === currentVersion) {
+      const helper = await windowsUpdater.getOrCreateDownloadHelper();
+      const name = `Moss-Setup-${currentVersion}-${process.arch}.exe`;
+      if (attempt.asset?.name === name && attempt.path === path.join(helper.cacheDirForPendingUpdate, name)) {
+        await verifyUpdateFile(attempt.path, attempt.asset);
+        const base = path.join(helper.cacheDir, 'installer.exe');
+        await fs.promises.copyFile(attempt.path, base + '.tmp');
+        await fs.promises.rename(base + '.tmp', base);
+      }
+    }
+    const latest = JSON.parse(fs.readFileSync(prefsPath, 'utf8'));
+    if (latest.installAttempt?.candidateId === attempt.candidateId) delete latest.installAttempt;
+    if (latest.ready?.from !== currentVersion) delete latest.ready;
+    preferences = { ...latest, baseVersion };
     savePreferences(preferences);
+  }
+  if (attempt && attempt.from !== currentVersion) {
+    if (process.env.MOSS_UPDATE_HEALTH) finishPromotion = promote;
+    else await promote().catch(error => log.warn('Update cache promotion', error.message));
   }
   function savePreferences(next) {
     fs.mkdirSync(path.dirname(prefsPath), { recursive: true });
-    fs.writeFileSync(`${prefsPath}.tmp`, JSON.stringify({ ...next, baseVersion }), { mode: 0o600 });
+    const saved = { ...next, baseVersion };
+    if (saved.installAttempt?.version === currentVersion) delete saved.installAttempt;
+    if (saved.ready && saved.ready.from !== currentVersion) delete saved.ready;
+    fs.writeFileSync(`${prefsPath}.tmp`, JSON.stringify(saved), { mode: 0o600 });
     fs.renameSync(`${prefsPath}.tmp`, prefsPath);
   }
-  const downloader = createDownloadService({ directory, baseVersion,
-    baseFile: baseVersion === currentVersion ? baseFile : undefined, fetchImpl: fetchElectronUpdate });
+  const expectedBase = finishPromotion && attempt.version === currentVersion ? currentVersion : baseVersion;
+  const downloader = createDownloadService({ directory, baseVersion: expectedBase,
+    baseFile: expectedBase === currentVersion ? baseFile : undefined, fetchImpl: fetchElectronUpdate });
   let nativeUpdater;
   if (capabilities.mode === 'nativeUpdater' && capabilities.platform === 'darwin') {
     nativeUpdater = createMacUpdateService({ executable: process.execPath, downloader, quit: () => app.quit(),
       logPath: path.join(app.getPath('userData'), 'update-install.log') });
   } else if (capabilities.mode === 'nativeUpdater') {
-    const { WindowsUpdateDownloader } = await import('./windows-update-downloader.mjs');
-    nativeUpdater = createAutoUpdaterService({ updater: new WindowsUpdateDownloader(), logger: log });
+    nativeUpdater = createAutoUpdaterService({ updater: windowsUpdater, logger: log });
+    if (root) Object.assign(nativeUpdater, createWindowsStage({ root, quit: () => app.quit(), fullInstaller: nativeUpdater.install }));
   }
   coordinator = createUpdateCoordinator({
     currentVersion, capabilities, releasePage: `https://github.com/${DEFAULT_REPO}/releases`, preferences,
@@ -85,7 +119,7 @@ export function startUpdateChecks() {
   const check = () => {
     if (Date.now() - lastCheck < 60_000) return;
     lastCheck = Date.now();
-    void coordinator.check();
+    void coordinator.backgroundCheck().catch(error => log.warn('Background update', error));
   };
   startupTimer = setTimeout(check, 5000);
   interval = setInterval(check, 6 * 60 * 60 * 1000);

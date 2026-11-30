@@ -1,6 +1,7 @@
 export function registerUpdateHandlers({ ipcMain, getWindow, coordinator, openExternal }) {
   const handlers = {
     'update:get-state': () => coordinator.getState(),
+    'update:set-background': params => coordinator.setBackground(params?.enabled),
     'update:check': () => coordinator.check(),
     'update:download': params => coordinator.download(params?.candidateId),
     'update:cancel': () => coordinator.cancel(),

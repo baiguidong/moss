@@ -26,7 +26,7 @@ export async function fetchUpdateResource(url, { fetchImpl = fetch, signal, api 
     }
     if (!response.ok) {
       await response.body?.cancel();
-      throw new Error(`更新请求失败（HTTP ${response.status}），请稍后重试。`);
+      throw Object.assign(new Error(`更新请求失败（HTTP ${response.status}），请稍后重试。`), { status: response.status });
     }
     onUrl?.(url);
     return response;
@@ -61,7 +61,7 @@ export function assetFromMetadata(text, version, asset) {
   if (entries.length !== 1 || entries[0].size !== asset.size || !Number.isSafeInteger(asset.size) || asset.size <= 0) {
     throw new Error('更新元数据中的文件名或大小不匹配。');
   }
-  return { ...asset, sha512: validateSha512(entries[0].sha512) };
+  return { ...asset, sha512: validateSha512(entries[0].sha512), ...(metadata.mossWindowsStage === 1 && { windowsStage: 1 }) };
 }
 
 export function assetFromChecksums(text, asset) {
@@ -73,6 +73,16 @@ export function assetFromChecksums(text, asset) {
 
 export function createReleaseService({ repo, currentVersion, capabilities, fetchImpl = fetch }) {
   return {
+    async withdrawn(candidate) {
+      try {
+        const raw = await readText(`https://api.github.com/repos/${repo}/releases/tags/${encodeURIComponent(candidate.tag)}`, {
+          fetchImpl, api: true, signal: AbortSignal.timeout(15000),
+        });
+        const release = JSON.parse(raw);
+        return release.draft === true || release.prerelease === true
+          || (Array.isArray(release.assets) && !release.assets.some(item => item.name === candidate.asset.name && item.size === candidate.asset.size));
+      } catch (error) { return error.status === 404; }
+    },
     async check() {
       if (!semver.valid(currentVersion)) throw new Error('当前版本号无效，无法检查更新。');
       const options = { fetchImpl, signal: AbortSignal.timeout(30_000) };

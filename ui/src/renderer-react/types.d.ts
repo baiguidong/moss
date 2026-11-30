@@ -1893,6 +1893,7 @@ declare global {
         download: (params: { candidateId: string }) => Promise<UpdateResponse>;
         cancel: () => Promise<UpdateResponse>;
         dismiss: (params: { version?: string }) => Promise<UpdateResponse>;
+        setBackground: (params: { enabled: boolean }) => Promise<UpdateResponse>;
         skip: (params: { candidateId: string }) => Promise<UpdateResponse>;
         openDownloaded: (params: { downloadId: string }) => Promise<UpdateResponse>;
         showDownloaded: (params: { downloadId: string }) => Promise<UpdateResponse>;
@@ -1968,6 +1969,7 @@ export type UpdateState = {
   releasePage: string;
   skipped?: boolean;
   prompt?: boolean;
+  backgroundUpdates?: boolean;
   progress?: { transferred: number; total: number; percent: number; bytesPerSecond: number };
 };
 export type UpdateResponse = { success: boolean; data?: UpdateState; msg?: string };

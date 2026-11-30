@@ -19,7 +19,8 @@ export function createAutoUpdaterService({ updater, logger, verify = verifyUpdat
   });
 
   return {
-    async download(candidate, { signal, onProgress, onVerifying, full = false } = {}) {
+    async download(candidate, { signal, onProgress, onVerifying, full = false, deltaOnly = false } = {}) {
+      updater.deltaOnly = deltaOnly;
       updater.disableDifferentialDownload = full;
       downloaded = null;
       onInstallError = null;

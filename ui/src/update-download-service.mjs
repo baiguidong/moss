@@ -4,7 +4,7 @@ import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { Readable, Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
-import { downloadDifferential } from './update-differential.mjs';
+import { downloadDifferential, fullDownloadRequired } from './update-differential.mjs';
 import { fetchUpdateResource } from './update-release-service.mjs';
 
 export async function verifyUpdateFile(filePath, asset, signal) {
@@ -35,7 +35,7 @@ export async function promoteMacUpdateBase({ directory, arch, currentVersion, at
 
 export function createDownloadService({ directory, baseFile, baseVersion, fetchImpl = fetch, idleTimeout = 60_000 }) {
   return {
-    async download(candidate, { signal, onProgress, onVerifying, full = false } = {}) {
+    async download(candidate, { signal, onProgress, onVerifying, full = false, deltaOnly = false } = {}) {
       const { asset, id } = candidate;
       if (!/^[a-f0-9]{64}$/.test(id) || !/^Moss-[A-Za-z0-9.+-]+\.(zip|dmg|exe)$/.test(asset.name)) throw new Error('安装包名称无效。');
       const dir = path.join(directory, id);
@@ -73,6 +73,7 @@ export function createDownloadService({ directory, baseFile, baseVersion, fetchI
           await fsp.rename(part, filePath);
           return filePath;
         }
+        if (deltaOnly) throw fullDownloadRequired(asset.size);
         const response = await fetchUpdateResource(asset.url, { fetchImpl, signal: combined });
         if (!response.body) throw new Error('下载内容为空。');
         const length = response.headers.get('content-length');

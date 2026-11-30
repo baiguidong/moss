@@ -1,5 +1,5 @@
-// Runs without elevated privileges. Keep the previous bundle until Launch Services
-// accepts the new app. RENAME_SWAP leaves a launchable bundle at the original path.
+// Runs without elevated privileges. Keep the previous bundle until the updated
+// application acknowledges its window. RENAME_SWAP leaves a launchable bundle at the original path.
 #import <AppKit/AppKit.h>
 #import <sys/file.h>
 #import <sys/stat.h>
@@ -8,20 +8,24 @@
 #import <stdio.h>
 #import <unistd.h>
 
-static BOOL launch(NSString *path) {
+static NSRunningApplication *launch(NSString *path, NSString *token) {
     NSURL *url = [NSURL fileURLWithPath:path isDirectory:YES];
     NSWorkspaceOpenConfiguration *config = [NSWorkspaceOpenConfiguration configuration];
     config.createsNewApplicationInstance = YES;
-    config.environment = NSProcessInfo.processInfo.environment;
-    __block BOOL done = NO, success = NO;
+    NSMutableDictionary *env = [NSProcessInfo.processInfo.environment mutableCopy];
+    [env removeObjectForKey:@"MOSS_UPDATE_HEALTH"];
+    if (token) env[@"MOSS_UPDATE_HEALTH"] = token;
+    config.environment = env;
+    __block BOOL done = NO;
+    __block NSRunningApplication *running = nil;
     [NSWorkspace.sharedWorkspace openApplicationAtURL:url configuration:config
         completionHandler:^(NSRunningApplication *app, NSError *error) {
-            success = app != nil;
+            running = app;
             if (error) NSLog(@"Moss update launch: %@", error);
             done = YES;
         }];
     while (!done) [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.1]];
-    return success;
+    return running;
 }
 
 int main(int argc, const char **argv) {
@@ -35,7 +39,7 @@ int main(int argc, const char **argv) {
 #endif
             return [bundle.executableArchitectures containsObject:arch] ? 0 : 1;
         }
-        if (argc != 5) return 2;
+        if (argc != 5 && argc != 6) return 2;
         pid_t parent = atoi(argv[1]);
         NSString *target = [NSString stringWithUTF8String:argv[2]];
         NSString *stage = [NSString stringWithUTF8String:argv[3]];
@@ -61,12 +65,26 @@ int main(int argc, const char **argv) {
         }
         BOOL swapped = renamex_np(installed, next, RENAME_SWAP) == 0;
         if (!swapped) perror("Moss update swap");
-        if (!swapped || !launch(target)) {
+        NSString *token = argc == 6 ? [NSUUID.UUID.UUIDString stringByReplacingOccurrencesOfString:@"-" withString:@""] : nil;
+        NSRunningApplication *running = swapped ? launch(target, token) : nil;
+        if (running && token) {
+            NSString *ack = [[NSString stringWithUTF8String:argv[5]] stringByAppendingPathComponent:[@".ready-" stringByAppendingString:token]];
+            NSDate *deadline = [NSDate dateWithTimeIntervalSinceNow:120];
+            while (!running.terminated && ![NSFileManager.defaultManager fileExistsAtPath:ack] && deadline.timeIntervalSinceNow > 0)
+                [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.08]];
+            if ([NSFileManager.defaultManager fileExistsAtPath:ack])
+                [NSFileManager.defaultManager removeItemAtPath:ack error:NULL];
+            else if (!running.terminated) {
+                NSLog(@"Moss window readiness timed out; preserved previous bundle at %@", replacement);
+                return 6;
+            } else running = nil;
+        }
+        if (!running) {
             if (swapped && renamex_np(installed, next, RENAME_SWAP)) {
                 perror("Moss update rollback");
                 return 5; // Preserve both copies for recovery.
             }
-            launch(target);
+            launch(target, nil);
         }
         NSError *error = nil;
         [NSFileManager.defaultManager removeItemAtPath:stage error:&error];

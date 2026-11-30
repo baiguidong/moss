@@ -225,3 +225,32 @@ test('stages before announcing readiness, then restores an intact download witho
   expect(restores).toBe(1);
   expect(restart.coordinator.getState()).toMatchObject({ phase: 'downloaded', downloadPath: '/verified.zip' });
 });
+
+test('background updates request only deltas and remember a full-download decision across launches', async () => {
+  let prefs = {};
+  const attempts: any[] = [];
+  const opts = { capabilities: nativeCaps, savePreferences: (value: any) => { prefs = value; }, nativeUpdater: {
+    download: async (_candidate: object, options: any) => {
+      attempts.push([options.deltaOnly, options.full]);
+      if (options.deltaOnly) throw Object.assign(Error('需要完整包'), { code: 'FULL_DOWNLOAD_REQUIRED' });
+      return '/verified.exe';
+    },
+  } };
+  const first = setup(opts).coordinator;
+  await first.backgroundCheck();
+  expect(first.getState().retry).toBe('full');
+  const second = setup({ ...opts, preferences: prefs }).coordinator;
+  await second.backgroundCheck();
+  expect(attempts).toEqual([[true, false]]);
+  await second.download(candidate.id);
+  expect(attempts.length).toBe(2);
+  expect(second.getState().phase).toBe('downloaded');
+});
+
+test('disabling background transfers still permits discovery', async () => {
+  const { coordinator, calls } = setup({ capabilities: nativeCaps });
+  coordinator.setBackground(false);
+  await coordinator.backgroundCheck();
+  expect(calls.downloads).toBe(0);
+  expect(coordinator.getState().phase).toBe('available');
+});

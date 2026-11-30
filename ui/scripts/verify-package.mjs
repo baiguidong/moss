@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { verifyWindowsUpdate } from './verify-windows-update.mjs';
 import { readBuiltinManifest, verifyBuiltinArchive } from '../src/apps/builtin-apps.mjs';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
@@ -208,6 +209,7 @@ async function verifyWindowsInstallation(paths, installerName, builtins) {
       const current = JSON.parse(await fsp.readFile(path.join(home, 'apps', id, 'current.json'), 'utf8'));
       if (current.version !== version) throw new Error(`Setup did not install ${id} ${version}.`);
     }
+    await verifyWindowsUpdate(installDir, path.join(paths.installersDir, installerName), home);
     console.log('Windows Setup verified runtimes and bundled Apps before exiting.');
   } catch (error) {
     const log = await fsp.readFile(logPath, 'utf8').catch(() => '');
