@@ -50,7 +50,7 @@ describe('App manifest V2', () => {
     expect(APP_HOST_API_VERSION).toBe('3.25.0')
     expect(validateAppManifest(valid).hostApi).toBe('^3.0.0')
     expect(() => validateAppManifest({ ...valid, hostApi: '^2.9.0' })).toThrow(/Host API/)
-    expect(() => validateAppManifest({ ...valid, hostApi: '^3.25.0' })).toThrow(/Host API/)
+    expect(() => validateAppManifest({ ...valid, hostApi: '^3.26.0' })).toThrow(/Host API/)
   })
 
   it('requires session storage support and preserves its manifest declaration', () => {
