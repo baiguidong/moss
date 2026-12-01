@@ -695,6 +695,7 @@ const sessionRuntimePool = new SessionRuntimePool({
 });
 const workspaceVersionService = createWorkspaceVersionService({
   rootDir: path.join(MOSS_HOME, 'workspace-versions'),
+  getLimits: () => desktopSettings.workspaceVersionLimits,
   assertIdle: workspace => {
     const reason = workspaceVersionBusyReason(workspace);
     if (reason) throw new Error(reason);
@@ -767,10 +768,10 @@ const subAgentSyncTimers = new Map();
 const subAgentSyncQueues = new Map();
 const appWindows = new Map();
 const appWindowStates = new Map();
+const disposedAppWebContents = new WeakSet();
 const pendingEmbeddedApps = new Map();
 const pendingEmbeddedAppsByToken = new Map();
 const configuredAppSessions = new WeakSet();
-const pendingWebviewAttachments = [];
 const configuredRightBrowserContents = new WeakSet();
 const MAX_APP_STORAGE_BYTES = 1024 * 1024;
 const MAX_APP_STORAGE_KEY_LENGTH = 256;
@@ -3328,7 +3329,7 @@ function refreshDesktopSettings(payload = {}, { policyUpdate = false } = {}) {
   mossLog('info', 'settings', 'Settings updated', { keys: Object.keys(payload) });
   let skippedSessionCount = 0;
   const affectsAgentRuntime = Object.keys(payload)
-    .some((key) => !['userAvatar', 'appearance', 'skillHub', 'expertHub', 'runtimeLifecycle'].includes(key));
+    .some((key) => !['userAvatar', 'appearance', 'skillHub', 'expertHub', 'runtimeLifecycle', 'workspaceVersionLimits'].includes(key));
   if (Object.hasOwn(payload, 'runtimeLifecycle')) {
     const policy = normalizeRuntimeLifecycle(desktopSettings.runtimeLifecycle);
     for (const record of [...sessions.values(), ...subAgentSessions.values()]) record.runtime?.setMcpIdleTimeout?.(policy.mcpIdleMinutes * 60_000);
@@ -5094,6 +5095,7 @@ function createAppWebContentsState(appEntry, targetWebContents, source, ownerWin
     runtime: appEntry.runtime || appRuntime,
   };
   appWindowStates.set(targetWebContents.id, state);
+  disposedAppWebContents.delete(targetWebContents);
   return state;
 }
 
@@ -5124,6 +5126,7 @@ function disposeAppWebContentsState(webContentsId) {
   }
   appUiRequests.dispose(webContentsId);
   revokeAppUiBundleRoot(state.bundleToken);
+  disposedAppWebContents.add(state.webContents);
   appWindowStates.delete(webContentsId);
 }
 
@@ -6995,10 +6998,11 @@ async function restoreSessionRuntime(sessionRecord, runtimeSystemPrompt = '') {
 
   const modelSettings = await getSessionRuntimeModelSettings(sessionRecord);
   try {
+    const transcriptPath = getLocalSessionTranscriptPath(sessionRecord);
     const resumed = await resumeClaudeSession(targetSessionId, {
       ...(await buildClaudeSessionConfig(sessionRecord.workspace, sessionRecord, runtimeSystemPrompt, modelSettings)),
       coordinatorMode: desiredCoordinatorMode,
-      sourceJsonlFile: getLocalSessionTranscriptPath(sessionRecord) || undefined,
+      sourceJsonlFile: hasFile(transcriptPath) ? transcriptPath : undefined,
       onPermissionRequest: async (toolName, input, request) => {
         return requestToolPermission(sessionRecord, toolName, input, request);
       },
@@ -7330,7 +7334,6 @@ function createWindow() {
   mainWindow.webContents.on('will-attach-webview', (event, webPreferences, params) => {
     const token = getAppTokenFromUrl(params?.src || '');
     if (!token) {
-      pendingWebviewAttachments.push({ kind: 'right-browser' });
       params.allowpopups = 'true';
       webPreferences.nodeIntegration = false;
       webPreferences.contextIsolation = true;
@@ -7346,7 +7349,6 @@ function createWindow() {
       return;
     }
 
-    pendingWebviewAttachments.push({ kind: 'app-ui', token });
     const partition = appSessionPartition(pending.appEntry?.id || pending.appEntry?.name);
     configureAppSession(session.fromPartition(partition));
     webPreferences.preload = appUiPreloadPath(pending.appEntry?.id || pending.appEntry?.name);
@@ -7359,29 +7361,25 @@ function createWindow() {
   });
 
   mainWindow.webContents.on('did-attach-webview', (_event, targetWebContents) => {
-    const tokenFromUrl = getAppTokenFromUrl(targetWebContents.getURL());
-    let token = tokenFromUrl;
-    const pendingAttachment = pendingWebviewAttachments.shift() || null;
-    if (tokenFromUrl) {
-      const staleIndex = pendingWebviewAttachments.findIndex(
-        (entry) => entry?.kind === 'app-ui' && entry.token === tokenFromUrl,
-      );
-      if (staleIndex >= 0) pendingWebviewAttachments.splice(staleIndex, 1);
-    } else if (pendingAttachment?.kind === 'app-ui') {
-      token = pendingAttachment.token || '';
-    }
-    if (!token || (!tokenFromUrl && pendingAttachment?.kind === 'right-browser')) {
+    if (!configuredAppSessions.has(targetWebContents.session)) {
       configureRightBrowserWebContents(targetWebContents);
       return;
     }
 
-    const pending = pendingEmbeddedAppsByToken.get(token);
-    if (!pending) return;
-    try {
-      attachEmbeddedAppWebContents(pending, targetWebContents, pending.embedId);
-    } catch (error) {
-      console.warn('[app-ui] failed to attach embedded webview:', error?.message || error);
+    // Guests can finish attaching out of order and getURL() can still be empty.
+    // Bind the guest using its own first committed App URL.
+    function bind(url) {
+      const pending = pendingEmbeddedAppsByToken.get(getAppTokenFromUrl(url));
+      if (!pending || targetWebContents.session !== session.fromPartition(appSessionPartition(pending.appEntry.id || pending.appEntry.name))) return;
+      try {
+        attachEmbeddedAppWebContents(pending, targetWebContents, pending.embedId);
+      } catch (error) {
+        console.warn('[app-ui] failed to attach embedded webview:', error?.message || error);
+      }
     }
+    const url = targetWebContents.getURL();
+    if (getAppTokenFromUrl(url)) bind(url);
+    else targetWebContents.once('did-navigate', (_event, url) => bind(url));
   });
 
   if (rendererDevServerUrl) {
@@ -11063,6 +11061,8 @@ ipcMain.handle('app-ui:view-state', (event, input) => {
 });
 
 ipcMain.handle('app-ui:get-info', async (event) => {
+  // An appearance refresh can already be in flight when the embedded view closes.
+  if (disposedAppWebContents.has(event.sender)) return null;
   const state = getAppWindowStateBySender(event.sender);
   return {
     id: state.id,

@@ -839,6 +839,7 @@ export type DesktopSettings = {
     enabled: boolean;
   };
   runtimeLifecycle?: import('../runtime-lifecycle-settings.mjs').RuntimeLifecycleSettings;
+  workspaceVersionLimits?: { maxFiles: number; maxTotalMB: number };
   agentSettings?: {
     disabled?: string[];
   };

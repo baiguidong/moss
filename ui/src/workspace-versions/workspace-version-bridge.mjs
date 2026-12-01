@@ -27,7 +27,7 @@ export function registerWorkspaceVersionIpcHandlers({ ipcMain, service, getSessi
   ipcMain.handle('workspace-versions:status', async (_event, { sessionId }) => {
     const record = getSessionRecord(sessionId);
     if (record.agentMode === 'remote-direct') return { supported: false, reason: '远程工作区暂不支持版本管理。' };
-    return { ...await service.status(local(sessionId).workspace, getSessionStorageRoot(record)), supported: true, busyReason: busyReason(record.workspace) };
+    return { ...await service.status(local(sessionId).workspace, getSessionStorageRoot(record)), busyReason: busyReason(record.workspace) };
   });
   ipcMain.handle('workspace-versions:save', async (_event, { sessionId, label }) => {
     const record = local(sessionId);

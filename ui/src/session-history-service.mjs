@@ -344,12 +344,12 @@ export function createSessionHistoryService({
     }
 
     const loadClaudeSessionSnapshot = await getLoadClaudeSessionSnapshotFn();
+    // The desktop JSONL was absent. Let the engine look up the ID in its project directories.
     const snapshot = await loadClaudeSessionSnapshot(sessionRecord.underlyingSessionId, {
-      sourceJsonlFile: getLocalSessionTranscriptPath(sessionRecord) || undefined,
       cwdHint: sessionRecord.workspace,
     });
     if (!snapshot) {
-      throw new Error(`无法从 Claude transcript 恢复会话：${sessionRecord.underlyingSessionId}`);
+      return sessionRecord.history;
     }
 
     const filteredSnapshot = applyPendingConversationRewind(sessionRecord, snapshot.messages);

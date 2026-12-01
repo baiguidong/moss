@@ -82,7 +82,7 @@ export function WorkspaceVersions({ sessionId, workspace, remote, busy, hasUnsav
   const blocked = hasUnsavedEdits ? '请先保存或撤销预览编辑器中尚未保存的内容。'
     : busy ? '任务正在运行，结束后可以保存或恢复版本。' : status?.busyReason || '';
   const disabled = Boolean(operation || blocked || remote || !status?.supported);
-  const saveDisabledReason = remote ? '工作区版本暂支持本地工作区' : blocked || operation || (!status?.supported ? error || '正在读取版本信息…' : '');
+  const saveDisabledReason = remote ? '工作区版本暂支持本地工作区' : blocked || operation || (!status?.supported ? status?.reason || error || '正在读取版本信息…' : '');
 
   React.useEffect(() => {
     if (!saving) return;
@@ -246,6 +246,7 @@ export function WorkspaceVersions({ sessionId, workspace, remote, busy, hasUnsav
         setNotice(null);
         (versionPanel.current?.querySelector<HTMLInputElement>('input') || versionPanel.current?.querySelector<HTMLButtonElement>('button[aria-label="保存版本"]'))?.focus();
       }} />}
+      {status?.reason && <p role="status" className="px-3 pb-2 text-xs text-muted-foreground">{status.reason}</p>}
       {!historyOpen && <span className="sr-only" role={error ? 'alert' : 'status'}>{error || operation}</span>}
     </div>
     {historyOpen && createPortal(<div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-5 backdrop-blur-sm">

@@ -4,12 +4,17 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { DEFAULT_WORKSPACE_VERSION_LIMITS, normalizeWorkspaceVersionLimits } from './workspace-version-limits.mjs';
 
 const REF = 'refs/heads/versions';
 const OMIT_DIRS = new Set(['.git', 'node_modules', '.cache', '__pycache__', '.venv', 'venv', '.next', '.nuxt', 'dist', 'build', 'coverage']);
 const MAX_FILE_BYTES = 50 * 1024 * 1024;
-const MAX_TOTAL_BYTES = 512 * 1024 * 1024;
-const MAX_FILES = 10000;
+class WorkspaceSizeLimitError extends Error {}
+function checkWorkspaceSize({ maxFiles, maxTotalMB }, fileCount, bytes) {
+  if (fileCount > maxFiles || bytes > maxTotalMB * 1024 * 1024) {
+    throw new WorkspaceSizeLimitError(`工作区超过版本管理上限（${maxFiles.toLocaleString('zh-CN')} 个文件或 ${maxTotalMB.toLocaleString('zh-CN')} MB）。可在「设置 → 存储 → 工作区版本」调整上限，或缩小工作区范围。`);
+  }
+}
 const TAG_SCHEMA = 'moss-workspace-version';
 const versionTag = number => `${Math.floor((number - 1) / 10) + 1}.${(number - 1) % 10}`;
 const tagNumber = tag => /^[1-9]\d*\.[0-9]$/.test(tag)
@@ -38,7 +43,7 @@ function changesBetween(before, after) {
   });
 }
 
-export function createWorkspaceVersionService({ rootDir, gitPath = () => process.env.MOSS_GIT_PATH || 'git', beforeWrite, assertIdle = () => {} } = {}) {
+export function createWorkspaceVersionService({ rootDir, gitPath = () => process.env.MOSS_GIT_PATH || 'git', getLimits = () => DEFAULT_WORKSPACE_VERSION_LIMITS, beforeWrite, assertIdle = () => {} } = {}) {
   const storageRoot = path.resolve(rootDir);
   const queues = new Map();
   const active = new Set();
@@ -64,6 +69,7 @@ export function createWorkspaceVersionService({ rootDir, gitPath = () => process
     const ctx = await context(workspace, ownerRoot);
     const previous = queues.get(ctx.key) || Promise.resolve();
     const next = previous.catch(() => {}).then(async () => {
+      ctx.limits = normalizeWorkspaceVersionLimits(getLimits());
       if (mutation) active.add(ctx.key);
       try { if (mutation) assertIdle(ctx.root); return await operation(ctx); }
       finally { if (mutation) active.delete(ctx.key); }
@@ -213,7 +219,7 @@ export function createWorkspaceVersionService({ rootDir, gitPath = () => process
         if (reason) { excluded.push({ path: relative, reason }); continue; }
         safePath(relative);
         if (stat.isDirectory()) { await walk(absolute, relative); continue; }
-        if (entries.length >= MAX_FILES || total + stat.size > MAX_TOTAL_BYTES) throw new Error('工作区超过版本管理上限（10,000 个文件或 512 MB），请缩小工作区范围。');
+        checkWorkspaceSize(ctx.limits, entries.length + 1, total + stat.size);
         if (!inside(ctx.root, await fsp.realpath(absolute))) throw new Error('文件路径发生变化，请稍后重试。');
         const handle = await fsp.open(absolute, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW || 0));
         let content;
@@ -284,12 +290,18 @@ export function createWorkspaceVersionService({ rootDir, gitPath = () => process
 
   async function status(ctx) {
     const history = await versions(ctx);
-    const snapshot = await scan(ctx);
     let interruptedRestore = null;
     if (await exists(ctx.journal)) interruptedRestore = JSON.parse(await fsp.readFile(ctx.journal, 'utf8'));
+    const base = { workspace: ctx.root, versions: history, interruptedRestore };
+    let snapshot;
+    try { snapshot = await scan(ctx); }
+    catch (error) {
+      if (error instanceof WorkspaceSizeLimitError) return { ...base, supported: false, reason: error.message };
+      throw error;
+    }
     return {
-      workspace: ctx.root, versions: history, nextTag: versionTag(await nextNumber(ctx)), changes: changesBetween(await files(ctx, history[0]?.id), snapshot.entries),
-      excluded: snapshot.excluded, fileCount: snapshot.entries.length, interruptedRestore,
+      ...base, supported: true, nextTag: versionTag(await nextNumber(ctx)), changes: changesBetween(await files(ctx, history[0]?.id), snapshot.entries),
+      excluded: snapshot.excluded, fileCount: snapshot.entries.length,
     };
   }
 
@@ -318,6 +330,7 @@ export function createWorkspaceVersionService({ rootDir, gitPath = () => process
   async function makePlan(ctx, id, snapshot) {
     const version = await requireVersion(ctx, id);
     const target = await files(ctx, id);
+    checkWorkspaceSize(ctx.limits, target.length, target.reduce((bytes, file) => bytes + file.size, 0));
     await checkRestorePaths(ctx, target, snapshot);
     const head = (await versions(ctx))[0]?.id;
     return { version, changes: changesBetween(snapshot.entries, target), token: fingerprint(snapshot, head, id), excluded: snapshot.excluded };
