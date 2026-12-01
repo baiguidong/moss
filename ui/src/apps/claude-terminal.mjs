@@ -8,7 +8,7 @@ import { defaultInstanceId } from '../../../packages/app-runtime/src/state/index
 export const CLAUDE_APP = 'moss.claude-code';
 const grant = 'terminal:claude';
 
-export async function resolveClaudeTerminal(runtime, getMossConnection) {
+export async function resolveClaudeTerminal(runtime, getMossConnection, trustStore) {
   const installation = runtime?.getInstallation(CLAUDE_APP);
   if (!installation?.enabled || !installation.grants?.includes(grant)) return null;
   const instanceId = defaultInstanceId(CLAUDE_APP);
@@ -32,6 +32,7 @@ export async function resolveClaudeTerminal(runtime, getMossConnection) {
   currentInstance();
   return {
     bin: path.join(pkg.root, 'dist', 'bin'), launcher: path.join(pkg.root, 'dist', 'launcher.mjs'), data,
+    trustStore,
     async connection() {
       const { config } = currentInstance();
       if (!config?.custom) return { ...getMossConnection(), custom: false };
@@ -81,13 +82,20 @@ export async function startClaudeConnection(extension) {
         headers['x-api-key'] = apiKey;
         if (!custom) headers.authorization = 'Bearer ' + apiKey;
       }
-      const upstream = (target.protocol === 'https:' ? https : http).request(target, { method: 'POST', headers }, reply => {
+      const secure = target.protocol === 'https:';
+      const tlsOptions = secure && extension.trustStore ? await extension.trustStore.nodeTlsOptions(target.hostname) : {};
+      if (res.destroyed) return;
+      const upstream = (secure ? https : http).request(target, { method: 'POST', headers, ...tlsOptions }, reply => {
         res.writeHead(reply.statusCode, { 'content-type': reply.headers['content-type'] || 'application/json' });
         pipeline(reply, res, () => {});
       });
       upstreamRequests.add(upstream);
       upstream.once('close', () => upstreamRequests.delete(upstream));
-      upstream.once('error', () => { if (!res.headersSent) fail(502, '无法连接模型服务。'); else res.destroy(); });
+      upstream.once('error', error => {
+        const code = /^[A-Z0-9_]+$/.test(error.code || '') ? error.code : 'NETWORK_ERROR';
+        if (!res.headersSent) fail(502, `无法连接模型服务（${code}）。`);
+        else res.destroy();
+      });
       res.on('close', () => upstream.destroy());
       req.on('error', () => upstream.destroy());
       req.pipe(upstream);

@@ -8436,7 +8436,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
   registerAgentIpcHandlers(resourceIpc);
   const resolveTerminalLaunch = async ({ sessionId, action } = {}, fromApp = false) => {
       assertUpdateWorkAllowed();
-      const extension = !isWebHost && await resolveClaudeTerminal(appRuntime, getConfiguredRuntimeModelSettings).catch(error => {
+      const extension = !isWebHost && await resolveClaudeTerminal(appRuntime, getConfiguredRuntimeModelSettings, enterpriseAccountTrustStore).catch(error => {
         if (action === 'claude') throw error;
         mossLog('warn', 'terminal', '无法加载编程终端扩展');
         return null;
