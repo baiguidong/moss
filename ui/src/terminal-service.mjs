@@ -1,15 +1,16 @@
 import fs from 'node:fs';
+import { startClaudeConnection } from './apps/claude-terminal.mjs';
 import path from 'node:path';
 import { prepareTerminalShell } from './terminal-shell.mjs';
 
-const ACTION_TITLES = { terminal: '终端', new: '新会话', resume: '跟随会话' };
+const ACTION_TITLES = { terminal: '终端', new: '新会话', resume: '跟随会话', claude: 'Claude Code' };
 const quoteShell = (value) => `'${String(value).replace(/'/g, "'\\''")}'`;
 const quotePowerShell = (value) => `'${String(value).replace(/'/g, "''")}'`;
 const dimension = (value, fallback) => Number.isFinite(value)
   ? Math.min(500, Math.max(2, Math.floor(value))) : fallback;
 
 export function buildTerminalLaunch({
-  action, session, transcriptPath, cliPath, nodePath, pythonPath, mossHome,
+  action, session, transcriptPath, cliPath, nodePath, pythonPath, mossHome, claudeExtension,
   env = process.env, platform = process.platform, fileExists = fs.existsSync,
 }) {
   if (!Object.hasOwn(ACTION_TITLES, action)) throw new Error('未知终端操作。');
@@ -26,18 +27,24 @@ export function buildTerminalLaunch({
   terminalEnv.TERM = 'xterm-256color';
   terminalEnv.COLORTERM = 'truecolor';
   if (!nodePath || !fileExists(nodePath)) throw new Error('Node.js 运行时尚未就绪。');
-  if (!pythonPath || !fileExists(pythonPath)) throw new Error('Python 运行时尚未就绪。');
+  const hasPython = Boolean(pythonPath && fileExists(pythonPath));
+  if (!hasPython && !(claudeExtension && ['terminal', 'claude'].includes(action))) throw new Error('Python 运行时尚未就绪。');
   const pathImpl = platform === 'win32' ? path.win32 : path.posix;
-  const runtimeDirs = [...new Set([pathImpl.dirname(nodePath), pathImpl.dirname(pythonPath),
-    ...(platform === 'win32' ? [pathImpl.join(pathImpl.dirname(pythonPath), 'Scripts')] : []),
+  const runtimeDirs = [...new Set([...(claudeExtension ? [claudeExtension.bin] : []), pathImpl.dirname(nodePath), ...(hasPython ? [pathImpl.dirname(pythonPath)] : []),
+    ...(hasPython && platform === 'win32' ? [pathImpl.join(pathImpl.dirname(pythonPath), 'Scripts')] : []),
   ])];
   const pathKey = Object.keys(terminalEnv).find((key) => key.toUpperCase() === 'PATH') || 'PATH';
   terminalEnv[pathKey] = [...runtimeDirs, ...(terminalEnv[pathKey] || '').split(pathImpl.delimiter)
     .filter((entry) => entry && !runtimeDirs.includes(entry))].join(pathImpl.delimiter);
   terminalEnv.MOSS_NODE_PATH = nodePath;
-  terminalEnv.MOSS_PYTHON_PATH = pythonPath;
+  if (hasPython) terminalEnv.MOSS_PYTHON_PATH = pythonPath;
   if (mossHome) terminalEnv.MOSS_HOME = mossHome;
   let cliArgs = [];
+  if (action === 'claude') {
+    if (!claudeExtension || !fileExists(claudeExtension.launcher)) throw new Error('请先安装并启用编程终端 App。');
+    return { shell: nodePath, args: [claudeExtension.launcher], cwd, env: terminalEnv,
+      claudeExtension, title: 'Claude Code · ' + (session.title || 'Moss') };
+  }
   if (action !== 'terminal') {
     if (!cliPath || !fileExists(cliPath)) throw new Error('Moss CLI 尚未构建，请先运行桌面构建。');
     cliArgs = [nodePath, cliPath, '--trust-directory', cwd];
@@ -51,7 +58,7 @@ export function buildTerminalLaunch({
     }
   }
   // Apply again after user profiles, which can change PATH, runtime variables and cwd.
-  const runtimeEnv = { MOSS_NODE_PATH: nodePath, MOSS_PYTHON_PATH: pythonPath,
+  const runtimeEnv = { MOSS_NODE_PATH: nodePath, ...(hasPython ? { MOSS_PYTHON_PATH: pythonPath } : {}),
     ...(mossHome ? { MOSS_HOME: mossHome } : {}),
   };
   let args;
@@ -59,6 +66,7 @@ export function buildTerminalLaunch({
   if (platform === 'win32') {
     const command = [
       ...Object.entries(runtimeEnv).map(([key, value]) => `$env:${key} = ${quotePowerShell(value)}`),
+      ...(claudeExtension ? ['Remove-Item Alias:claude,Function:claude -ErrorAction SilentlyContinue'] : []),
       `$env:Path = ${quotePowerShell(`${runtimeDirs.join(';')};`)} + $env:Path`,
       `Set-Location -LiteralPath ${quotePowerShell(cwd)}`,
       ...(cliArgs.length ? [`& ${cliArgs.map(quotePowerShell).join(' ')}`] : []),
@@ -67,6 +75,7 @@ export function buildTerminalLaunch({
   } else if (path.basename(shell) === 'fish') {
     const command = [
       ...Object.entries(runtimeEnv).map(([key, value]) => `set -gx ${key} ${quoteShell(value)}`),
+      ...(claudeExtension ? ['functions --erase claude'] : []),
       `set -gx PATH ${runtimeDirs.map(quoteShell).join(' ')} $PATH`,
       `cd -- ${quoteShell(cwd)}`,
       ...(cliArgs.length ? [cliArgs.map(quoteShell).join(' ')] : []),
@@ -76,12 +85,13 @@ export function buildTerminalLaunch({
     args = ['-l', '-i'];
     startup = [
       ...Object.entries(runtimeEnv).map(([key, value]) => `export ${key}=${quoteShell(value)}`),
+      ...(claudeExtension ? ['unalias claude 2>/dev/null || :', 'unset -f claude 2>/dev/null || :'] : []),
       `export PATH=${quoteShell(runtimeDirs.join(':'))}:"$PATH"`,
       `cd -- ${quoteShell(cwd)}`,
       ...(cliArgs.length ? [cliArgs.map(quoteShell).join(' ')] : []),
     ].join('\n');
   }
-  return { shell, args, cwd, env: terminalEnv, startup, title: `${ACTION_TITLES[action]} · ${session.title || 'Moss'}` };
+  return { shell, args, cwd, env: terminalEnv, startup, claudeExtension, title: `${ACTION_TITLES[action]} · ${session.title || 'Moss'}` };
 }
 
 export function createTerminalManager({ loadPty = () => import('node-pty') } = {}) {
@@ -120,9 +130,14 @@ export function createTerminalManager({ loadPty = () => import('node-pty') } = {
       entry.requestId = requestId;
       const module = await loadPty();
       if (entry.requestId !== requestId || owner.isDestroyed()) return null;
-      const prepared = prepareTerminalShell(entry.launch);
+      const connection = entry.launch.claudeExtension ? await startClaudeConnection(entry.launch.claudeExtension) : null;
+      if (entry.requestId !== requestId || owner.isDestroyed()) { connection?.close(); return null; }
+      let prepared;
+      try {
+        prepared = prepareTerminalShell({ ...entry.launch, env: { ...entry.launch.env, ...connection?.env } });
+      } catch (error) { connection?.close(); throw error; }
       const { shell, args, cwd, env, title } = prepared;
-      entry.cleanup = prepared.cleanup;
+      entry.cleanup = () => { connection?.close(); prepared.cleanup?.(); };
       let pty;
       try {
         pty = (module.default || module).spawn(shell, args, {
@@ -173,10 +188,7 @@ export function registerTerminalIpc({
 }) {
   const manager = createTerminalManager();
   const terminalWindows = new Set();
-  ipcMain.handle('terminal:open', async (event, payload) => {
-    if (!canOpen(event.sender)) throw new Error('请从会话顶部打开终端。');
-    const launch = await resolveLaunch(payload);
-    if (!canOpen(event.sender)) throw new Error('正在退出，无法打开终端。');
+  async function openWindow(launch) {
     const window = new BrowserWindow({
       width: 1080, height: 720, minWidth: 600, minHeight: 360,
       title: launch.title, backgroundColor: '#10151c', autoHideMenuBar: true,
@@ -200,6 +212,13 @@ export function registerTerminalIpc({
       window.destroy();
       throw error;
     }
+  }
+  manager.openWindow = openWindow;
+  ipcMain.handle('terminal:open', async (event, payload) => {
+    if (!canOpen(event.sender)) throw new Error('请从会话顶部打开终端。');
+    const launch = await resolveLaunch(payload);
+    if (!canOpen(event.sender)) throw new Error('正在退出，无法打开终端。');
+    return openWindow(launch);
   });
   for (const method of ['start', 'write', 'resize', 'stop']) {
     ipcMain.handle(`terminal:${method}`, (event, payload) => manager[method](event.sender, payload));

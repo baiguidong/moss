@@ -220,6 +220,7 @@
       ],
       "description": "Primary App entry: more for a workspace, details for Core details with declared settings, settings for legacy settings pages, none for background Apps. Details requires Host API >=3.22.0.",
       "properties": {
+        "terminal": { "const": "claude", "description": "Offer the bundled Claude Code CLI in desktop terminal menus. Requires terminal:claude and Host API 3.26." },
         "location": {
           "enum": [
             "more",

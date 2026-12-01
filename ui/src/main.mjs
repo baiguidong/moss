@@ -76,6 +76,7 @@ import { sourceHash as hashAuthoringArtifact } from './apps/app-authoring-source
 import { createWebInteractions } from './web/interactions.mjs';
 import { createWebApps } from './web/apps.mjs';
 import { createWebOAuth } from './web/oauth.mjs';
+import { CLAUDE_APP, resolveClaudeTerminal } from './apps/claude-terminal.mjs';
 import { createWebTerminals } from './web/terminal.mjs';
 import { createOfflineAwareFetch } from './remote-network-fetch.mjs';
 import { registerProcessOutputErrorHandlers } from './process-output.mjs';
@@ -8433,17 +8434,29 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     },
   });
   registerAgentIpcHandlers(resourceIpc);
-  const resolveTerminalLaunch = async ({ sessionId, action } = {}) => {
+  const resolveTerminalLaunch = async ({ sessionId, action } = {}, fromApp = false) => {
       assertUpdateWorkAllowed();
-      const sessionRecord = getSessionRecord(sessionId);
+      const extension = !isWebHost && await resolveClaudeTerminal(appRuntime, getConfiguredRuntimeModelSettings).catch(error => {
+        if (action === 'claude') throw error;
+        mossLog('warn', 'terminal', '无法加载编程终端扩展');
+        return null;
+      });
+      let sessionRecord;
+      if (fromApp && !sessionId) {
+        if (!extension) throw new Error('请先安装并启用编程终端 App。');
+        const workspace = path.join(extension.data, 'workspace');
+        await fsp.mkdir(workspace, { recursive: true, mode: 0o700 });
+        sessionRecord = { workspace, title: '编程终端', agentMode: 'local' };
+      } else sessionRecord = getSessionRecord(sessionId);
       await waitForManagedRuntimesBeforeLocalSession();
       assertUpdateWorkAllowed();
-      await localTranscriptSync.refresh(sessionRecord);
+      if (action !== 'claude') await localTranscriptSync.refresh(sessionRecord);
       const managedRuntimes = getManagedRuntimeStatus();
       return buildTerminalLaunch({
         action,
         session: sessionRecord,
-        transcriptPath: getLocalSessionTranscriptPath(sessionRecord),
+        claudeExtension: extension || undefined,
+        transcriptPath: action === 'resume' ? getLocalSessionTranscriptPath(sessionRecord) : null,
         cliPath: app.isPackaged
           ? path.join(process.resourcesPath, 'cli', 'cli.js')
           : path.join(repoRoot, 'bin', 'cli.js'),
@@ -8455,6 +8468,14 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
   if (isWebHost) {
     webTerminals = createWebTerminals({ registry: ipcMain, resolveLaunch: resolveTerminalLaunch });
   } else {
+    updateGuardedAppIpc.handle('app-ui:open-terminal', async event => {
+      const state = getAppWindowStateBySender(event.sender);
+      if (state.id !== CLAUDE_APP || state.runtime !== appRuntime || state.source?.mode === 'preview'
+          || state.version !== appRuntime.getInstallation(CLAUDE_APP)?.activeVersion) throw new Error('请从已安装的编程终端 App 打开。');
+      const launch = await resolveTerminalLaunch({ action: 'claude', sessionId: state.sessionId }, true);
+      assertUpdateWorkAllowed();
+      return terminalManager.openWindow(launch);
+    });
     terminalManager = registerTerminalIpc({
     ipcMain, app, BrowserWindow,
     canOpen: (sender) => !appQuitting && !appQuitPending && !updateInstallPreparation.isPreparing() && sender === mainWindow?.webContents,
