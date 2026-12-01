@@ -45,7 +45,7 @@ import {
   Plug,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { contextUsagePresentation, formatTokenCount, type ContextUsageInfo } from "@/lib/context-usage";
+import { contextUsagePresentation, type ContextUsageInfo } from "@/lib/context-usage";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -2204,11 +2204,9 @@ function ContextUsageRing({ usage, onClick }: { usage: ContextUsageInfo; onClick
 function ActivityStrip({
   label,
   startTime,
-  tokens = 0,
 }: {
   label: string;
   startTime: number;
-  tokens?: number;
 }) {
   const [now, setNow] = React.useState(() => Date.now());
   React.useEffect(() => {
@@ -2224,7 +2222,6 @@ function ActivityStrip({
       <span className="min-w-0 flex-1 truncate">{label}</span>
       <span className="shrink-0 tabular-nums">
         {formatTaskElapsed(Math.max(0, now - startTime))}
-        {tokens > 0 && ` · ↓ ${formatTokenCount(tokens)} tokens`}
       </span>
     </div>
   );
@@ -2676,7 +2673,7 @@ export function ChatArea({
   const loadingStartTime = loading
     ? (busyStartedAt ?? fallbackBusyStartRef.current?.startedAt)
     : undefined;
-  const composerActivity = React.useMemo(
+  const conversationActivity = React.useMemo(
     () => pendingDraftTools.size ? { kind: 'waiting' as const, label: '等待确认工具草稿' } : deriveAgentActivity(messages, loading, {
       toolPermissionRequest,
       questionRequest,
@@ -2685,12 +2682,6 @@ export function ChatArea({
     }),
     [agentTeams, messages, loading, pendingPlanApproval, questionRequest, toolPermissionRequest, pendingDraftTools],
   );
-  const activityStartTime = loadingStartTime
-    ?? (composerActivity?.kind === "waiting"
-      ? (toolPermissionRequest?.requestedAt
-        ?? questionRequest?.requestedAt
-        ?? pendingPlanApproval?.requestedAt)
-      : undefined);
   const conversationRequest = toolPermissionRequest && onSubmitToolPermission && onRejectToolPermission ? (
               <ToolPermissionCard
                 request={toolPermissionRequest}
@@ -2881,7 +2872,7 @@ export function ChatArea({
             loading={loading && !toolPermissionRequest && !questionRequest}
             loadingStartTime={loadingStartTime}
             loadingTokens={turnTokens}
-            loadingLabel={composerActivity?.label}
+            loadingLabel={waitingForServerModel ? "正在获取服务端模型…" : conversationActivity?.label}
             focusedToolUseId={focusedToolUseId}
             contentClassName={MAIN_CHAT_CONTENT_CLASS_NAME}
             latestMessageActions={onForkSession ? (
@@ -2907,9 +2898,6 @@ export function ChatArea({
           )}>
           {visibleBackgroundTasks.length > 0 && (
             <BackgroundTaskPanel sessionId={sessionId} tasks={visibleBackgroundTasks} />
-          )}
-          {composerActivity && activityStartTime != null && (
-            <ActivityStrip label={loading && waitingForServerModel ? "正在获取服务端模型…" : composerActivity.label} startTime={activityStartTime} tokens={turnTokens} />
           )}
           <QueuedMessages messages={queuedMessages ?? []} onEdit={onEditQueuedMessage} onRemove={onRemoveQueuedMessage} />
           {sessionId && <SessionInteractions key={sessionId} sessionId={sessionId} items={interactions} busy={loading} onRestore={item => onRestoreInteraction ? onRestoreInteraction(item) : onChange(value ? `${value}\n\n${item.prompt}` : item.prompt)} />}
