@@ -32,6 +32,9 @@ async function fixture(t, { signed = true, approved = true, failStop = false, lo
   return { runtime, installedRoot, events };
 }
 test('native manifest requires compatible Host, a publisher, a scoped permission and an adapter', () => {
+  const global = { ...manifest, hostApi: '^3.25.0', toolScope: 'global' };
+  assert.equal(validateAppManifest(global).toolScope, 'global');
+  assert.throws(() => validateAppManifest(global, { hostApiVersion: '3.24.0' }));
   const normalized = validateAppManifest(manifest);
   assert.equal(normalized.backend,undefined); assert.equal(normalized.contributes.tools[0].execution,'native');
   for (const patch of [{hostApi:'^3.1.0'},{publisher:undefined},{toolScope:'global'},{nativeAdapter:undefined},{permissions:[]}]) {

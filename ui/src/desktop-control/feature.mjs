@@ -11,12 +11,16 @@ export function createDesktopControlFeature({ app, ipcMain, shell, powerMonitor,
   const settingsUrls = { accessibility: 'x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility',
     screen: 'x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture' };
   const hostApplicationPath = /^(.*\.app)\/Contents\//.exec(app.getPath?.('exe') || process.execPath)?.[1] || '';
-  const current = session => {
+  const current = (session, action) => {
     const installation = pinned && getRuntime()?.installations.get(pinned.appId);
-    return installation?.enabled && installation.activeVersion === pinned.version && installation.grants?.includes('desktop:control')
-      && (!session || (pinned.toolSelection === 'services'
-        ? session.appServiceIds?.some(id => parseAppServiceKey(id)?.appId === pinned.appId)
-        : session.appIds?.includes(pinned.appId)));
+    if (!installation?.enabled || installation.activeVersion !== pinned.version || !installation.grants?.includes('desktop:control')) return false;
+    if (!session) return true;
+    const globalTool = pinned.nativeTools.some(tool => (!action || tool.action === action)
+      && session.runtimeAppToolIds?.has(tool.id) && session.runtimeAppToolScopes?.[tool.id] === 'global');
+    if (globalTool) return true;
+    return pinned.toolSelection === 'services'
+      ? session.appServiceIds?.some(id => parseAppServiceKey(id)?.appId === pinned.appId)
+      : session.appIds?.includes(pinned.appId);
   };
   const decorate = value => ({ ...value, provider: pinned?.appId, permissionNotice, requests: [...pending.values()].map(p => p.display) });
   const control = new DesktopControlSession({ getSettings, saveSettings, isCurrent: current,
@@ -31,7 +35,9 @@ export function createDesktopControlFeature({ app, ipcMain, shell, powerMonitor,
     }),
   });
   async function load(pkg) {
-    const identity = { appId: pkg.manifest.id, version: pkg.manifest.version, root: pkg.root, toolSelection: pkg.manifest.toolSelection };
+    const identity = { appId: pkg.manifest.id, version: pkg.manifest.version, root: pkg.root, toolSelection: pkg.manifest.toolSelection,
+      nativeTools: (pkg.manifest.contributes?.tools || []).filter(tool => tool.execution === 'native')
+        .map(tool => ({ id: `${pkg.manifest.id}/${tool.id}`, action: tool.action })) };
     if (pinned && (pinned.appId !== identity.appId || pinned.version !== identity.version || pinned.root !== identity.root)) {
       throw new Error('原生控制驱动已加载。请重启 Moss 后使用新版本或其他控制 App。');
     }
@@ -124,7 +130,7 @@ export function createDesktopControlFeature({ app, ipcMain, shell, powerMonitor,
     async invoke(pkg, action, input, options) {
       control.assertLocal(options.sessionRecord);
       const adapter = await load(pkg);
-      if (!current(options.sessionRecord)) throw new Error('控制 App 已移出当前会话。');
+      if (!current(options.sessionRecord, action)) throw new Error('控制 App 已移出当前会话。');
       options.signal?.throwIfAborted();
       return adapter.invokeTool(action, input, options.sessionRecord, options.signal);
     },

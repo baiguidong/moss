@@ -9,7 +9,7 @@ import manifestSchema from './app-manifest.schema.json' with { type: 'json' }
 import { getAppCategoryMinimumHostVersion } from '../categories.mjs'
 
 export const APP_MANIFEST_SCHEMA = manifestSchema
-export const APP_HOST_API_VERSION = '3.24.0'
+export const APP_HOST_API_VERSION = '3.25.0'
 
 const ajv = new Ajv2020({ allErrors: true, strict: false, removeAdditional: 'all' })
 const validateManifestSchema = ajv.compile(APP_MANIFEST_SCHEMA)
@@ -153,8 +153,11 @@ function normalizeContributes(contributes, manifest) {
     }
     const native = tool.execution === 'native'
     const host = tool.execution === 'host'
-    if (native && (!manifest.nativeAdapter || tool.permission !== 'desktop:control' || manifest.toolScope !== 'session')) {
-      throw new AppServiceError(APP_ERROR_CODES.invalidManifest, 'Native tools require a nativeAdapter, desktop:control permission and session scope')
+    if (native && manifest.toolScope === 'global' && !semver.subset(manifest.hostApi, '>=3.25.0')) {
+      throw new AppServiceError(APP_ERROR_CODES.invalidManifest, 'Global native tools require hostApi >=3.25.0')
+    }
+    if (native && (!manifest.nativeAdapter || tool.permission !== 'desktop:control' || !['session', 'global'].includes(manifest.toolScope))) {
+      throw new AppServiceError(APP_ERROR_CODES.invalidManifest, 'Native tools require a nativeAdapter, desktop:control permission and an explicit tool scope')
     }
     if (host) {
       const target = `${tool.host?.protocol}:${tool.host?.method}`

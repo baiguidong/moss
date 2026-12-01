@@ -91,7 +91,7 @@ Host API 3 的 App 级协议声明、类型化 UI/Backend 请求、Host 事件�
 
 ## Native desktop adapters (Host API 3.2)
 
-Trusted desktop-control Apps can declare `nativeAdapter` and tools with `execution: "native"`, `permission: "desktop:control"` and `toolScope: "session"`. These modules run in Electron main, require a trusted signature from a Host-approved native publisher, and are distinct from ordinary Node Backends. The package must export `createAdapter(context)`; use the exported `NativeDesktopAdapterContext` and `NativeDesktopAdapter` types. Factories must not start native processes before returning the adapter.
+Trusted desktop-control Apps can declare `nativeAdapter` and tools with `execution: "native"`, `permission: "desktop:control"` and an explicit tool scope. Host API 3.25 adds `toolScope: "global"` for local interactive conversations. Earlier hosts support `toolScope: "session"`. These modules run in Electron main, require a trusted signature from a Host-approved native publisher, and are distinct from ordinary Node Backends. The package must export `createAdapter(context)`; use the exported `NativeDesktopAdapterContext` and `NativeDesktopAdapter` types. Factories must not start native processes before returning the adapter.
 
 Tool descriptions can reference a checksummed `instructions` file (up to 64 KiB). UI settings use the UI-only `moss.host/v1` method `native.settings`; approval decisions are reserved for the trusted Host UI. Native tool results may use `{ format: "moss.tool-result/v1", content: [{ type: "text", text }, { type: "image", mimeType, data }], isError }`. The Host owns cancellation, target grants and the desktop lease. Updates to loaded native modules require restarting the Host.
 

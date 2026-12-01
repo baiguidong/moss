@@ -118,3 +118,18 @@ test('native subservice removal stops control and cannot fall back to whole-App 
   assert.equal(f.feature.owner, null); assert.ok(f.calls.includes('stop'));
   await assert.rejects(f.feature.invoke(f.pkg, 'test', {}, { sessionRecord: { ...record, appIds: ['test.control'] } }), /移出/);
 });
+
+test('a local session may invoke its loaded global native action', async () => {
+  const f = featureFixture();
+  f.pkg.manifest.contributes = { tools: [{ id: 'control', action: 'run', execution: 'native' }] };
+  const id = 'test.control/control';
+  const record = { ...session, appIds: [], runtimeAppToolIds: new Set([id]), runtimeAppToolScopes: { [id]: 'global' } };
+  const invoke = action => f.feature.invoke(f.pkg, action, {}, { sessionRecord: record });
+  assert.equal(await invoke('run'), 'ok');
+  await assert.rejects(invoke('other'), /移出/);
+  record.runtimeAppToolScopes[id] = 'session';
+  await assert.rejects(invoke('run'), /移出/);
+  record.runtimeAppToolScopes[id] = 'global';
+  record.runtimeAppToolIds.clear();
+  await assert.rejects(invoke('run'), /移出/);
+});
