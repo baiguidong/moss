@@ -121,7 +121,17 @@ it('uses the snapshot fallback when JSONL is absent and restores snapshot metada
   expect(await service.loadSessionHistoryFromSource(record)).toEqual(history);
   expect(record.title).toBe('Restored title');
   expect(record.underlyingSessionId).toBe('restored-engine');
-  expect(calls).toHaveLength(1);
+  expect(calls).toEqual([['missing-engine', { cwdHint: record.workspace }]]);
+});
+
+it('shows cached history while the transcript is missing and retries when it appears', async () => {
+  const { paths, service, record } = await fixture({ getLoadClaudeSessionSnapshotFn: async () => async () => null });
+  record.underlyingSessionId = 'engine';
+  expect(await service.loadSessionHistoryFromSource(record)).toEqual([user('question')]);
+  expect(record.underlyingSessionId).toBe('engine');
+  const history = [user('question'), assistant('restored')];
+  await writeFile(paths.sessionTranscriptPath('session', 'engine'), jsonl(history));
+  expect(await service.loadSessionHistoryFromSource(record)).toEqual(history);
 });
 
 it('applies a pending rewind as an explicit history replacement', async () => {

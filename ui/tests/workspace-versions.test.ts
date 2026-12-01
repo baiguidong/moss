@@ -4,6 +4,7 @@ import { chmod, lstat, mkdir, mkdtemp, readFile, readdir, rm, symlink, truncate,
 import os from 'node:os';
 import path from 'node:path';
 import { createWorkspaceVersionService } from '../src/workspace-versions/workspace-version-service.mjs';
+import { createDesktopSettingsStore } from '../src/desktop-settings.mjs';
 import { registerWorkspaceVersionIpcHandlers, workspacePathsOverlap } from '../src/workspace-versions/workspace-version-bridge.mjs';
 
 describe('workspace versions with a real isolated Git repository', () => {
@@ -24,6 +25,28 @@ describe('workspace versions with a real isolated Git repository', () => {
     service = createWorkspaceVersionService({ rootDir });
   });
   afterEach(async () => { await rm(temp, { recursive: true, force: true }); });
+
+  test('applies saved workspace limits to the next operation and checks historical versions before restoring', async () => {
+    const settingsPath = path.join(temp, 'settings.json');
+    const settings = createDesktopSettingsStore({ settingsPath });
+    const getLimits = () => settings.value.workspaceVersionLimits;
+    service = createWorkspaceVersionService({ rootDir, getLimits });
+    expect(getLimits()).toEqual({ maxFiles: 10_000, maxTotalMB: 512 });
+    await put('one', Buffer.alloc(1024 * 1024));
+    await put('two', 'x');
+    const saved = await service.save(workspace);
+    settings.save({ ...settings.value, workspaceVersionLimits: { maxFiles: 1 } });
+    expect(await service.status(workspace)).toMatchObject({ supported: false, reason: expect.stringContaining('1 个文件或 512 MB') });
+    await rm(path.join(workspace, 'two'));
+    await expect(service.previewRestore(workspace, saved.version.id)).rejects.toThrow('1 个文件');
+    settings.save({ ...settings.value, workspaceVersionLimits: { maxFiles: 20_000, maxTotalMB: 1 } });
+    expect(await service.status(workspace)).toMatchObject({ supported: true });
+    await put('two', 'x');
+    await expect(service.save(workspace)).rejects.toThrow('20,000 个文件或 1 MB');
+    settings.save({ ...settings.value, workspaceVersionLimits: { maxFiles: 0, maxTotalMB: 1024 } });
+    expect(createDesktopSettingsStore({ settingsPath }).value.workspaceVersionLimits).toEqual({ maxFiles: 20_000, maxTotalMB: 1024 });
+    expect(await service.status(workspace)).toMatchObject({ supported: true });
+  });
 
   test('saves byte-exact text, binary, empty files and unusual names without initializing the workspace', async () => {
     await put('文档/初稿 "a"\t.txt', 'first\r\nsecond\r\n');

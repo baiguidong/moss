@@ -2,6 +2,7 @@ import { normalizeDesktopControlSettings } from '../../packages/app-runtime/src/
 import fs from 'node:fs';
 import { normalizeUserAvatar } from './user-avatar-settings.mjs';
 import { DEFAULT_RUNTIME_LIFECYCLE, normalizeRuntimeLifecycle } from './runtime-lifecycle-settings.mjs';
+import { DEFAULT_WORKSPACE_VERSION_LIMITS, normalizeWorkspaceVersionLimits } from './workspace-versions/workspace-version-limits.mjs';
 
 import {
   DEFAULT_APPEARANCE,
@@ -42,6 +43,7 @@ export const DEFAULT_DESKTOP_SETTINGS = Object.freeze({
   contextWindowLimit: DEFAULT_DECLARED_CONTEXT_WINDOW,
   maxTurns: 100,
   runtimeLifecycle: { ...DEFAULT_RUNTIME_LIFECYCLE },
+  workspaceVersionLimits: { ...DEFAULT_WORKSPACE_VERSION_LIMITS },
   language: 'chinese',
   appendSystemPrompt: '',
   thinkingMode: 'auto',
@@ -451,6 +453,7 @@ export function normalizeDesktopSettings(input, existing = {}) {
         : DEFAULT_DESKTOP_SETTINGS.toolCallDrafts.enabled,
   };
   result.runtimeLifecycle = normalizeRuntimeLifecycle(source.runtimeLifecycle, result.runtimeLifecycle);
+  result.workspaceVersionLimits = normalizeWorkspaceVersionLimits(source.workspaceVersionLimits, result.workspaceVersionLimits);
 
   const sourceImage = source.image && typeof source.image === 'object' ? source.image : objectField(sourceModels, 'image');
   const existingImage = result.image && typeof result.image === 'object' ? result.image : {};

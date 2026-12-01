@@ -56,6 +56,7 @@ import {
   DECLARED_CONTEXT_WINDOW_CHOICES,
 } from '../../../../shared/model-context-options.mjs';
 import { DEFAULT_RUNTIME_LIFECYCLE, type RuntimeLifecycleSettings } from '../../runtime-lifecycle-settings.mjs';
+import { DEFAULT_WORKSPACE_VERSION_LIMITS } from '../../workspace-versions/workspace-version-limits.mjs';
 import { AssistantMessage } from '@/components/chat/assistant-message';
 import { UserMessage } from '@/components/chat/user-message';
 import { getChatAppearanceStyle } from '@/components/chat/chat-appearance';
@@ -241,7 +242,7 @@ const SETTINGS_NAVIGATION_GROUPS: SettingsNavigationGroup[] = [
   {
     id: 'storage', title: '存储', icon: HardDrive,
     keywords: ['storage', '存储', '空间', '磁盘', '数据', '清理'],
-    sections: [{ id: 'storage', title: '存储', keywords: ['storage', '空间', '磁盘', '数据', '清理', '目录'] }],
+    sections: [{ id: 'storage', title: '存储', keywords: ['storage', '空间', '磁盘', '数据', '清理', '目录', '工作区版本', '文件数量上限', '总大小上限'] }],
   },
   {
     id: 'advanced', title: '系统与服务', icon: SlidersHorizontal,
@@ -523,7 +524,7 @@ export function AppToolSettingsTable({ apps }: { apps: StoredApp[] }) {
   );
 }
 
-function RuntimeLifecycleNumber({ value, maximum, label, onCommit }: { value: number; maximum: number; label: string; onCommit(value: number): void }) {
+function IntegerSettingInput({ value, maximum, label, onCommit }: { value: number; maximum: number; label: string; onCommit(value: number): void }) {
   const [draft, setDraft] = React.useState(String(value));
   React.useEffect(() => setDraft(String(value)), [value]);
   return <Input type="number" min={1} max={maximum} step={1} aria-label={label} className={FIELD_CLASS_NAME}
@@ -542,7 +543,7 @@ export function RuntimeLifecycleSettingsRows({ value, onChange }: { value: Runti
     { key: 'mcpIdleMinutes' as const, label: 'MCP 服务空闲回收', maximum: 1440, unit: '分钟', description: '默认 60 分钟。可安全重启的服务在空闲后关闭，下次工具调用自动连接。未声明可安全重启的服务保留连接并占用配额。' },
   ];
   return <>{fields.map(field => <SettingsRow key={field.key} title={field.label} description={field.description} controlClassName="sm:w-[160px]">
-    <div className="flex items-center gap-2"><RuntimeLifecycleNumber value={value[field.key]} maximum={field.maximum} label={field.label}
+    <div className="flex items-center gap-2"><IntegerSettingInput value={value[field.key]} maximum={field.maximum} label={field.label}
       onCommit={next => onChange({ ...value, [field.key]: next })} /><span className="shrink-0 text-xs text-muted-foreground">{field.unit}</span></div>
   </SettingsRow>)}</>;
 }
@@ -952,6 +953,7 @@ export function SettingsView({
     runtimeModel.url?.trim() === localModelUrl && (runtimeModel.apiKey?.trim() || '') === localModelApiKey
     ? runtimeModel.availableModels : undefined;
   const imageDraft = settingsDraft?.image || DEFAULT_IMAGE_SETTINGS;
+  const versionLimits = settingsDraft?.workspaceVersionLimits || DEFAULT_WORKSPACE_VERSION_LIMITS;
   const webSearchDraft = {
     ...DEFAULT_WEB_SEARCH_SETTINGS,
     ...(settingsDraft?.webSearch || {}),
@@ -2625,6 +2627,17 @@ export function SettingsView({
 
                 {visibleSections.some(section => section.id === 'storage') && (
                   <SettingsSection id="storage" title="存储" sectionRef={element => { sectionRefs.current.storage = element; }}>
+                    <h3 className="text-sm font-medium">工作区版本</h3>
+                    <SettingsGroup>
+                      <SettingsRow title="文件数量上限" description={`默认 ${DEFAULT_WORKSPACE_VERSION_LIMITS.maxFiles.toLocaleString('zh-CN')} 个文件。`} controlClassName="sm:w-[160px]">
+                        <IntegerSettingInput label="文件数量上限" value={versionLimits.maxFiles} maximum={Number.MAX_SAFE_INTEGER}
+                          onCommit={maxFiles => updateSetting('workspaceVersionLimits', { ...versionLimits, maxFiles })} />
+                      </SettingsRow>
+                      <SettingsRow title="总大小上限（MB）" description={`默认 ${DEFAULT_WORKSPACE_VERSION_LIMITS.maxTotalMB} MB，仅统计纳入版本管理的文件。`} controlClassName="sm:w-[160px]">
+                        <IntegerSettingInput label="总大小上限（MB）" value={versionLimits.maxTotalMB} maximum={Math.floor(Number.MAX_SAFE_INTEGER / (1024 * 1024))}
+                          onCommit={maxTotalMB => updateSetting('workspaceVersionLimits', { ...versionLimits, maxTotalMB })} />
+                      </SettingsRow>
+                    </SettingsGroup>
                     <StorageSettings />
                   </SettingsSection>
                 )}

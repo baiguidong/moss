@@ -176,6 +176,7 @@ const mossApp = {
   events: { on: (eventName, callback) => on(`app-ui:event:${String(eventName || '')}`, callback) },
 }
 contextBridge.exposeInMainWorld('mossApp', mossApp)
-syncAppearance(mossApp)
+// App teardown navigates the guest to about:blank after revoking its runtime.
+if (location.href !== 'about:blank') syncAppearance(mossApp)
 
 contextBridge.exposeInMainWorld('appVersionInfo', { version: '3.0.0', name: 'Moss App Runtime' })
