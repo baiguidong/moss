@@ -342,6 +342,10 @@ function deletionHarness(deleteRemote: () => Promise<void>, closeStorage: () => 
   const remove = runInNewContext(`${mainSource.slice(start, end)}; deleteSessionRecordById;`, {
     appExecutionHost: { cancelSession: () => {} },
     sessionTaskInbox: { cancel: () => {}, recover: () => {} },
+    sessionTaskService: { stopShellsForShutdown: async (session: unknown, options: unknown) => {
+      expect(session).toBe(record);
+      expect(options).toEqual({ remember: false });
+    } },
     appSessionStorage: {
       closeSession: async (id: string) => {
         expect(id).toBe(record.id);

@@ -22,7 +22,7 @@
     "moss.app-builder": "0.1.12",
     "moss.buddy": "0.1.12",
     "moss.browser-use": "0.1.11",
-    "moss.computer-use": "0.2.7"
+    "moss.computer-use": "0.2.8"
   },
   "toolDefaults": {
     "moss.visualize": { "scope": "global", "loading": "always" },
