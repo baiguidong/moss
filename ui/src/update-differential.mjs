@@ -23,12 +23,7 @@ async function readMap(url, expectedSize, options) {
   return map;
 }
 
-export function fullDownloadRequired(size) {
-  return Object.assign(new Error(`此更新需要下载完整安装包（${(size / 1048576).toFixed(1)} MiB）。`), { code: 'FULL_DOWNLOAD_REQUIRED' });
-}
-
-// Return false when there is no usable plan. Once a smaller download has been
-// offered, ask before consuming the bandwidth of a full package on failure.
+// Return false when there are no reusable blocks. Report transfer errors to the caller.
 export async function downloadDifferential({ asset, version, baseVersion, baseFile, destination, fetchImpl, signal, onProgress, touch = () => {} }) {
   if (!baseFile || !baseVersion) return false;
   const stat = await fs.lstat(baseFile).catch(error => { if (error.code !== 'ENOENT') throw error; });
@@ -36,16 +31,10 @@ export async function downloadDifferential({ asset, version, baseVersion, baseFi
   const oldName = asset.name.replace(`-${version}-`, `-${baseVersion}-`);
   const oldUrl = new URL(`../v${encodeURIComponent(baseVersion)}/${encodeURIComponent(oldName)}.blockmap`, asset.url);
   const options = { fetchImpl, signal };
-  let operations;
-  try {
-    const oldMap = await readMap(oldUrl.href, stat.size, options);
-    touch();
-    const newMap = await readMap(asset.url + '.blockmap', asset.size, options);
-    operations = computeOperations(oldMap, newMap, { info() {}, warn() {} });
-  } catch (error) {
-    signal?.throwIfAborted();
-    return false;
-  }
+  const oldMap = await readMap(oldUrl.href, stat.size, options);
+  touch();
+  const newMap = await readMap(asset.url + '.blockmap', asset.size, options);
+  const operations = computeOperations(oldMap, newMap, { info() {}, warn() {} });
   const downloads = operations.filter(op => op.kind === OperationKind.DOWNLOAD);
   const total = downloads.reduce((n, op) => n + op.end - op.start, 0);
   if (total >= asset.size) return false;
@@ -106,9 +95,9 @@ export async function downloadDifferential({ asset, version, baseVersion, baseFi
     }
     if (hash.digest('base64') !== asset.sha512) throw new Error('重建的安装包未通过 SHA-512 校验。');
     return true;
-  } catch (cause) {
-    if (signal?.aborted && signal.reason?.name === 'AbortError') throw signal.reason;
-    throw Object.assign(new Error(`增量更新未完成，可改为下载完整安装包（${(asset.size / 1048576).toFixed(1)} MiB）。`, { cause }), { code: 'FULL_DOWNLOAD_REQUIRED' });
+  } catch (error) {
+    signal?.throwIfAborted();
+    throw error;
   } finally {
     await Promise.all([source?.close(), output?.close()]);
   }

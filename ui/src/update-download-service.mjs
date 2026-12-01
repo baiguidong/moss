@@ -4,7 +4,7 @@ import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { Readable, Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
-import { downloadDifferential, fullDownloadRequired } from './update-differential.mjs';
+import { downloadDifferential } from './update-differential.mjs';
 import { fetchUpdateResource } from './update-release-service.mjs';
 
 export async function verifyUpdateFile(filePath, asset, signal) {
@@ -73,7 +73,7 @@ export function createDownloadService({ directory, baseFile, baseVersion, fetchI
           await fsp.rename(part, filePath);
           return filePath;
         }
-        if (deltaOnly) throw fullDownloadRequired(asset.size);
+        if (deltaOnly) throw new Error('当前版本没有可复用的安装包数据。');
         const response = await fetchUpdateResource(asset.url, { fetchImpl, signal: combined });
         if (!response.body) throw new Error('下载内容为空。');
         const length = response.headers.get('content-length');

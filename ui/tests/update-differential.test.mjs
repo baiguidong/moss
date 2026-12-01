@@ -60,12 +60,26 @@ test('range or digest failure requires an explicit full download and cleans part
     () => new Response('evil', { status: 206, headers: { 'Content-Range': 'bytes 4-7/12' } }),
   ]) {
     const { directory, service, requests } = await fixture(t, response);
-    await assert.rejects(service.download(candidate), { code: 'FULL_DOWNLOAD_REQUIRED' });
+    await assert.rejects(service.download(candidate, { deltaOnly: true }), /数据范围|SHA-512/);
     assert.deepEqual(await fs.readdir(path.join(directory, candidate.id)), []);
     assert.ok(!requests.includes(candidate.asset.url));
     await service.download(candidate, { full: true });
     assert.equal(requests.at(-1), candidate.asset.url);
   }
+});
+
+test('retry after a network interruption reconstructs the package using only range requests', async t => {
+  let offline = true;
+  const { service, requests } = await fixture(t, () => {
+    if (offline) throw new Error('connection reset');
+    return new Response('new!', { status: 206, headers: { 'Content-Range': 'bytes 4-7/12' } });
+  });
+  await assert.rejects(service.download(candidate, { deltaOnly: true }), /connection reset/);
+  offline = false;
+  const file = await service.download(candidate, { deltaOnly: true });
+  assert.equal(await fs.readFile(file, 'utf8'), 'CCCCnew!AAAA');
+  assert.equal(requests.filter(request => request === 'bytes=4-7').length, 2);
+  assert.ok(!requests.includes(candidate.asset.url));
 });
 
 test('cancelling a range stops the transfer and never falls back', async t => {

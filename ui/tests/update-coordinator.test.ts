@@ -189,21 +189,23 @@ test('failed installation retains the package after reveal and across restart', 
   expect(setup({ currentVersion: candidate.version, preferences: saved }).coordinator.getState().recovery).toBeUndefined();
 });
 
-test('delta failure waits for a second click before requesting a full package', async () => {
+test('ordinary retries remain delta-only until the user explicitly requests a full package', async () => {
   const attempts: boolean[] = [];
   const { coordinator } = setup({ capabilities: nativeCaps, nativeUpdater: {
     async download(_candidate: object, options: { full: boolean }) {
       attempts.push(options.full);
-      if (!options.full) throw Object.assign(Error('需要下载完整安装包'), { code: 'FULL_DOWNLOAD_REQUIRED' });
+      if (!options.full) throw Error('连接中断');
       return '/verified.exe';
     },
   } });
   await coordinator.check();
   await coordinator.download(candidate.id);
   expect(attempts).toEqual([false]);
-  expect(coordinator.getState().retry).toBe('full');
+  expect(coordinator.getState().retry).toBe('download');
   await coordinator.download(candidate.id);
-  expect(attempts).toEqual([false, true]);
+  expect(attempts).toEqual([false, false]);
+  await coordinator.download(candidate.id, { full: true });
+  expect(attempts).toEqual([false, false, true]);
   expect(coordinator.getState().phase).toBe('downloaded');
 });
 
@@ -226,25 +228,31 @@ test('stages before announcing readiness, then restores an intact download witho
   expect(restart.coordinator.getState()).toMatchObject({ phase: 'downloaded', downloadPath: '/verified.zip' });
 });
 
-test('background updates request only deltas and remember a full-download decision across launches', async () => {
+test('background and manual retries use deltas after a failure and across legacy fallback preferences', async () => {
   let prefs = {};
   const attempts: any[] = [];
   const opts = { capabilities: nativeCaps, savePreferences: (value: any) => { prefs = value; }, nativeUpdater: {
     download: async (_candidate: object, options: any) => {
       attempts.push([options.deltaOnly, options.full]);
-      if (options.deltaOnly) throw Object.assign(Error('需要完整包'), { code: 'FULL_DOWNLOAD_REQUIRED' });
+      if (attempts.length < 3) throw Error('连接中断');
       return '/verified.exe';
     },
   } };
   const first = setup(opts).coordinator;
   await first.backgroundCheck();
-  expect(first.getState().retry).toBe('full');
-  const second = setup({ ...opts, preferences: prefs }).coordinator;
+  expect(first.getState().retry).toBe('download');
+  const second = setup({ ...opts, preferences: { ...prefs, fullVersion: candidate.version, pausedVersion: candidate.version } }).coordinator;
   await second.backgroundCheck();
-  expect(attempts).toEqual([[true, false]]);
+  expect(attempts).toEqual([[true, false], [true, false]]);
   await second.download(candidate.id);
-  expect(attempts.length).toBe(2);
+  expect(attempts).toEqual([[true, false], [true, false], [true, false]]);
   expect(second.getState().phase).toBe('downloaded');
+});
+
+test('a pause without a legacy fallback marker still suppresses background downloads', async () => {
+  const { coordinator, calls } = setup({ capabilities: nativeCaps, preferences: { pausedVersion: candidate.version } });
+  await coordinator.backgroundCheck();
+  expect(calls.downloads).toBe(0);
 });
 
 test('disabling background transfers still permits discovery', async () => {

@@ -7,7 +7,9 @@ export function createUpdateCoordinator({
   openPath, showItemInFolder, prepareForInstall, getInstallBlockers = () => [],
   preferences = {}, savePreferences = () => {}, onState = () => {}, installTimeout = 15_000,
 }) {
-  let prefs = { fullVersion: preferences.fullVersion, backgroundUpdates: preferences.backgroundUpdates !== false, pausedVersion: preferences.pausedVersion, skippedVersion: preferences.skippedVersion || '', dismissedVersion: preferences.dismissedVersion || '', ready: preferences.ready, installAttempt: preferences.installAttempt };
+  // Older clients also paused background retries when they selected a full download.
+  const pausedVersion = preferences.pausedVersion === preferences.fullVersion ? undefined : preferences.pausedVersion;
+  let prefs = { backgroundUpdates: preferences.backgroundUpdates !== false, pausedVersion, skippedVersion: preferences.skippedVersion || '', dismissedVersion: preferences.dismissedVersion || '', ready: preferences.ready, installAttempt: preferences.installAttempt };
   let state = { backgroundUpdates: prefs.backgroundUpdates, revision: 0, currentVersion, capabilities, phase: capabilities.mode === 'development' || capabilities.mode === 'unsupported' ? 'unsupported' : 'idle', reason: capabilities.reason, releasePage };
   const previous = prefs.installAttempt;
   if (capabilities.mode === 'nativeUpdater' && previous?.from === currentVersion && previous.path && previous.asset?.sha512) {
@@ -56,7 +58,7 @@ export function createUpdateCoordinator({
       const result = await api.check();
       if (result.phase === 'available' && !result.skipped && prefs.backgroundUpdates
         && prefs.pausedVersion !== result.version && capabilities.mode === 'nativeUpdater') {
-        return api.download(result.candidateId, true);
+        return api.download(result.candidateId);
       }
       return result;
     },
@@ -70,7 +72,7 @@ export function createUpdateCoordinator({
           candidate = await releases.check();
           if (!candidate) return publish({ phase: 'upToDate', version: undefined, candidateId: undefined, notes: undefined });
           if (candidate.unsupported) return publish({ phase: 'unsupported', version: candidate.version, reason: candidate.reason, releasePage: candidate.htmlUrl, candidateId: undefined });
-          const details = { version: candidate.version, candidateId: candidate.id, notes: candidate.notes, fileName: candidate.asset.name, releasePage: candidate.htmlUrl };
+          const details = { version: candidate.version, candidateId: candidate.id, notes: candidate.notes, fileName: candidate.asset.name, fileSize: candidate.asset.size, releasePage: candidate.htmlUrl };
           const ready = prefs.ready;
           if (ready?.from === currentVersion && ready.id === candidate.id) {
             try {
@@ -81,9 +83,7 @@ export function createUpdateCoordinator({
             } catch { /* A removed or replaced cache entry can be downloaded again. */ }
           }
           if (ready) persist({ ...prefs, ready: undefined });
-          const full = prefs.fullVersion === candidate.version;
-          return publish({ ...details, phase: 'available', downloadId: undefined, progress: undefined,
-            retry: full ? 'full' : undefined, error: full ? `需要下载完整安装包（${(candidate.asset.size / 1048576).toFixed(1)} MiB）。` : undefined });
+          return publish({ ...details, phase: 'available', downloadId: undefined, progress: undefined });
         } catch (error) {
           candidate = null;
           return fail(error, 'check');
@@ -91,13 +91,12 @@ export function createUpdateCoordinator({
       })();
       return checkPromise;
     },
-    download(id, background = false) {
+    download(id, { full = false } = {}) {
       try { requireCandidate(id); } catch (error) { return Promise.reject(error); }
       if (downloadPromise) return downloadPromise;
       if (installPromise || state.phase === 'installing' || filePath) return Promise.resolve(snapshot());
       if (candidate.unsupported || checkPromise) return Promise.reject(new Error('请等待版本检查完成。'));
       if (prefs.skippedVersion === candidate.version) persist({ ...prefs, skippedVersion: '' });
-      const full = !background && state.retry === 'full';
       controller = new AbortController();
       const signal = controller.signal;
       publish({ phase: 'downloading', error: undefined, retry: undefined, progress: { transferred: 0, total: candidate.asset.size, percent: 0, bytesPerSecond: 0 } });
@@ -105,7 +104,7 @@ export function createUpdateCoordinator({
         try {
           const service = capabilities.mode === 'nativeUpdater' ? nativeUpdater : downloader;
           filePath = await service.download(candidate, {
-            signal, full, deltaOnly: background,
+            signal, full, deltaOnly: capabilities.mode === 'nativeUpdater' && !full,
             onProgress: progress => publish({ progress }),
             onVerifying: () => publish({ phase: 'verifying' }),
           });
@@ -122,11 +121,10 @@ export function createUpdateCoordinator({
           return publish({ phase: 'downloaded', error: undefined });
         } catch (error) {
           if (filePath && !signal.aborted && error?.code !== 'INVALID_UPDATE_BUNDLE') return fail(error, 'install');
-          if (error?.code === 'FULL_DOWNLOAD_REQUIRED') persist({ ...prefs, pausedVersion: candidate.version, fullVersion: candidate.version });
           filePath = null;
           if (prefs.ready) persist({ ...prefs, ready: undefined });
           publish({ downloadId: undefined, downloadPath: undefined });
-          return signal.aborted ? publish({ phase: 'available', error: '下载已取消。', progress: undefined }) : fail(error, error?.code === 'FULL_DOWNLOAD_REQUIRED' || full ? 'full' : 'download');
+          return signal.aborted ? publish({ phase: 'available', error: '下载已取消。', progress: undefined }) : fail(error, 'download');
         } finally { downloadPromise = null; controller = null; }
       })();
       return downloadPromise;
@@ -144,7 +142,7 @@ export function createUpdateCoordinator({
     },
     skip(id) {
       requireCandidate(id);
-      if (state.phase !== 'available' && !(state.phase === 'error' && state.retry === 'full')) throw new Error('请先取消下载，再跳过此版本。');
+      if (state.phase !== 'available' && !(state.phase === 'error' && state.retry === 'download')) throw new Error('请先取消下载，再跳过此版本。');
       persist({ ...prefs, skippedVersion: candidate.version });
       return publish({});
     },

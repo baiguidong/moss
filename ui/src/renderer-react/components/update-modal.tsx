@@ -14,7 +14,7 @@ const titles: Record<UpdateState['phase'], string> = {
 const size = (bytes = 0) => `${(bytes / 1024 / 1024).toFixed(1)} MiB`;
 
 type UpdateActions = {
-  setBackground?: (enabled: boolean) => void; check: () => void; download: () => void; cancel: () => void; install: () => void;
+  setBackground?: (enabled: boolean) => void; check: () => void; download: () => void; downloadFull: () => void; cancel: () => void; install: () => void;
   open: () => void; reveal: (downloadId: string) => void; release: () => void; skip: () => void;
 };
 
@@ -26,7 +26,8 @@ export function UpdateContent({ state, actions, operationError }: { state: Updat
   const recovery = state.retry === 'install' && state.downloadPath && state.downloadId
     ? { path: state.downloadPath, downloadId: state.downloadId, version: state.version }
     : state.recovery;
-  const retry = state.retry === 'install' ? actions.install : (state.retry === 'download' || state.retry === 'full') ? actions.download : actions.check;
+  const retryDownload = state.phase === 'error' && state.retry === 'download';
+  const retry = state.retry === 'install' ? actions.install : retryDownload ? actions.download : actions.check;
   return (
     <div className="space-y-4 p-5">
       <div className="flex items-center gap-2">
@@ -67,8 +68,10 @@ export function UpdateContent({ state, actions, operationError }: { state: Updat
       </div>}
       {hasDownload && !recovery && <p className="break-all text-xs text-muted-foreground">{state.fileName}</p>}
       <div className="flex flex-wrap gap-2">
-        {state.phase === 'available' && <Button size="sm" onClick={actions.download}><Download className="mr-1 h-3.5 w-3.5" />{state.retry === 'full' ? '下载完整安装包' : '下载更新'}</Button>}
-        {(state.phase === 'available' || state.retry === 'full') && !state.skipped && <Button size="sm" variant="outline" onClick={actions.skip}>跳过此版本</Button>}
+        {state.phase === 'available' && <Button size="sm" onClick={actions.download}><Download className="mr-1 h-3.5 w-3.5" />下载更新</Button>}
+        {state.phase === 'error' && !hasDownload && <Button size="sm" onClick={retry}><RefreshCw className="mr-1 h-3.5 w-3.5" />{native && retryDownload ? '重试增量下载' : '重试'}</Button>}
+        {native && retryDownload && !hasDownload && <Button size="sm" variant="outline" onClick={actions.downloadFull}>下载完整安装包（{size(state.fileSize)}）</Button>}
+        {(state.phase === 'available' || retryDownload) && !state.skipped && <Button size="sm" variant="outline" onClick={actions.skip}>跳过此版本</Button>}
         {state.phase === 'downloading' && <Button size="sm" variant="outline" onClick={actions.cancel}>取消下载</Button>}
         {hasDownload && !busy && (
           <>
@@ -77,7 +80,6 @@ export function UpdateContent({ state, actions, operationError }: { state: Updat
             {!recovery && <Button size="sm" variant="outline" onClick={() => actions.reveal(state.downloadId!)}><FolderOpen className="mr-1 h-3.5 w-3.5" />{mac ? '在 Finder 中显示' : '在文件夹中显示'}</Button>}
           </>
         )}
-        {state.phase === 'error' && !hasDownload && <Button size="sm" onClick={retry}><RefreshCw className="mr-1 h-3.5 w-3.5" /> {state.retry === 'full' ? '下载完整安装包' : '重试'}</Button>}
         {!busy && !hasDownload && state.phase !== 'error' && state.capabilities.mode !== 'development' && <Button size="sm" variant="outline" onClick={actions.check}>重新检查</Button>}
         {!busy && <Button size="sm" variant="ghost" onClick={actions.release}><ExternalLink className="mr-1 h-3.5 w-3.5" />发布页</Button>}
       </div>
@@ -145,6 +147,7 @@ export function UpdateModal({ onPendingVersionChange }: { onPendingVersionChange
           setBackground: enabled => void run(() => api.setBackground({ enabled })),
           check: () => void run(api.check),
           download: () => void run(() => api.download({ candidateId: state.candidateId! })),
+          downloadFull: () => void run(() => api.download({ candidateId: state.candidateId!, full: true })),
           cancel: () => void run(api.cancel),
           install: () => void run(() => api.install({ candidateId: state.candidateId! })),
           open: () => void run(() => api.openDownloaded({ downloadId: state.downloadId! })),

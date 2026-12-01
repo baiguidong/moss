@@ -1,6 +1,6 @@
 import path from 'node:path';
 import updater from 'electron-updater';
-import { downloadDifferential, fullDownloadRequired } from './update-differential.mjs';
+import { downloadDifferential } from './update-differential.mjs';
 import { fetchElectronUpdate } from './update-electron-fetch.mjs';
 
 // Keep NSIS's installed-package cache, verification and install handoff. Use
@@ -28,7 +28,7 @@ export class WindowsUpdateDownloader extends updater.NsisUpdater {
         signal: controller.signal, fetchImpl: fetchElectronUpdate, touch,
         onProgress: progress => this.emit('download-progress', progress),
       });
-      if (!complete && this.deltaOnly) throw fullDownloadRequired(file.info.size);
+      if (!complete && this.deltaOnly) throw new Error('当前版本没有可复用的安装包数据。');
       return !complete;
     } finally { clearTimeout(timer); token.off('cancel', cancel); }
   }

@@ -1891,7 +1891,7 @@ declare global {
       update: {
         getState: () => Promise<UpdateResponse>;
         check: () => Promise<UpdateResponse>;
-        download: (params: { candidateId: string }) => Promise<UpdateResponse>;
+        download: (params: { candidateId: string; full?: boolean }) => Promise<UpdateResponse>;
         cancel: () => Promise<UpdateResponse>;
         dismiss: (params: { version?: string }) => Promise<UpdateResponse>;
         setBackground: (params: { enabled: boolean }) => Promise<UpdateResponse>;
@@ -1963,10 +1963,11 @@ export type UpdateState = {
   downloadPath?: string;
   recovery?: { version: string; path: string; downloadId: string };
   fileName?: string;
+  fileSize?: number;
   notes?: string;
   reason?: string;
   error?: string;
-  retry?: 'check' | 'download' | 'full' | 'install';
+  retry?: 'check' | 'download' | 'install';
   releasePage: string;
   skipped?: boolean;
   prompt?: boolean;

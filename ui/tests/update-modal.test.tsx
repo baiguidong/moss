@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { UpdateContent } from '../src/renderer-react/components/update-modal';
 import type { UpdateState } from '../src/renderer-react/types';
 
-const actions = { check() {}, download() {}, cancel() {}, install() {}, open() {}, reveal() {}, release() {}, skip() {} };
+const actions = { check() {}, download() {}, downloadFull() {}, cancel() {}, install() {}, open() {}, reveal() {}, release() {}, skip() {} };
 const state: UpdateState = { revision: 1, currentVersion: '1.0.0', version: '1.2.0', phase: 'downloaded', capabilities: { mode: 'manual', platform: 'darwin', arch: 'arm64', packageType: 'dmg' }, downloadId: 'id', releasePage: 'https://github.com/baiguidong/moss/releases' };
 const render = (patch = {}) => renderToStaticMarkup(<UpdateContent state={{ ...state, ...patch }} actions={actions} />);
 
@@ -22,6 +22,13 @@ test('NSIS offers explicit installation and Portable only reveals the download',
 test('failed checks show error and retry without a latest-version assertion', () => {
   const html = render({ phase: 'error', downloadId: undefined, retry: 'check', error: 'offline' });
   expect(html).toContain('offline'); expect(html).toContain('重试'); expect(html).not.toContain('已是最新版本');
+});
+test('a failed native download offers a delta retry first and labels the separate full download with its size', () => {
+  const html = render({ phase: 'error', downloadId: undefined, retry: 'download', fileSize: 12 * 1048576,
+    capabilities: { ...state.capabilities, mode: 'nativeUpdater' } });
+  expect(html).toContain('重试增量下载');
+  expect(html).toContain('下载完整安装包（12.0 MiB）');
+  expect(html.indexOf('重试增量下载')).toBeLessThan(html.indexOf('下载完整安装包'));
 });
 test('verification has no install/open button; release notes are escaped', () => {
   const html = render({ phase: 'verifying', notes: '<script>alert(1)</script>' });

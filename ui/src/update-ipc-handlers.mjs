@@ -3,7 +3,7 @@ export function registerUpdateHandlers({ ipcMain, getWindow, coordinator, openEx
     'update:get-state': () => coordinator.getState(),
     'update:set-background': params => coordinator.setBackground(params?.enabled),
     'update:check': () => coordinator.check(),
-    'update:download': params => coordinator.download(params?.candidateId),
+    'update:download': params => coordinator.download(params?.candidateId, { full: params?.full === true }),
     'update:cancel': () => coordinator.cancel(),
     'update:dismiss': params => coordinator.dismiss(params?.version),
     'update:skip': params => coordinator.skip(params?.candidateId),
