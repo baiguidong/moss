@@ -348,7 +348,7 @@ function StandardToolCallBlock({
   defaultCollapsed = false,
   chrome = "card",
 }: ToolCallBlockProps) {
-  const { toolDisplayMode, disclosureOverrides, sessionId } = useToolDisplaySettings();
+  const { toolDisplayMode, disclosureOverrides, sessionId, stoppedShellTools } = useToolDisplaySettings();
   const awaitingDraft = React.useContext(PendingToolDraftContext).has(toolCall.toolUseId);
   const isRow = chrome === "row";
   const kind = getToolKind(toolCall.toolName, toolCall.input);
@@ -542,6 +542,7 @@ function StandardToolCallBlock({
                 ) : headerSubject}
               </span>
             ) : null}
+            {stoppedShellTools?.has(toolCall.toolUseId) && <span className="ml-2 text-xs text-muted-foreground">因退出 Moss 已停止</span>}
             {diffStats ? (
               <span className="ml-1 font-mono text-[color:var(--color-repl-muted)]">
                 (<span className="text-[color:var(--color-repl-diff-added-fg)]">+{diffStats.additions}</span>{" "}

@@ -327,7 +327,7 @@ export async function exec(
         ? ['pipe', 'pipe', 'pipe']
         : ['pipe', outputHandle?.fd, outputHandle?.fd],
       // Don't pass the signal - we'll handle termination ourselves with tree-kill
-      detached: provider.detached,
+      detached: process.platform !== 'win32' || provider.detached,
       // Prevent visible console window on Windows (no-op on other platforms)
       windowsHide: true,
     })
@@ -338,6 +338,8 @@ export async function exec(
       commandTimeout,
       taskOutput,
       shouldAutoBackground,
+      undefined,
+      process.platform !== 'win32',
     )
 
     // Close our copy of the fd — the child has its own dup.

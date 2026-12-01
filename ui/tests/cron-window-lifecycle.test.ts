@@ -11,6 +11,7 @@ test('closing the last macOS window preserves cron runtimes and their workers', 
   const sessions = new Map([
     ['chat', { id: 'chat', sessionKind: 'chat' }],
     ['cron', { id: 'cron', sessionKind: 'cron' }],
+    ['shell', { id: 'shell', sessionKind: 'chat' }],
   ]);
   const subAgentSessions = new Map([
     ['chat-child', { id: 'chat-child', parentSessionId: 'chat' }],
@@ -27,6 +28,7 @@ test('closing the last macOS window preserves cron runtimes and their workers', 
     process: { platform: 'darwin' }, sessions, subAgentSessions, selfTestTarget: null, isWebHost: false, appQuitting: false, appQuitPending: false,
     computerUseService: { stop: async (reason: string) => { controlStops.push(reason); } },
     shutdownSessionAgentTeam: async (record: { id: string }) => { shutdown.push(record.id); },
+    hasLiveShell: (record: { id: string }) => record.id === 'shell',
     closeWorkspaceWatcher: () => {},
     disposeRuntime: (record: { id: string }) => disposed.push(record.id),
     agentTeamsService: { checkNow: teamsChecked },

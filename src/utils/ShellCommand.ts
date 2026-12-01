@@ -30,6 +30,7 @@ export type ExecResult = {
 export type ShellCommand = {
   background: (backgroundTaskId: string) => boolean
   result: Promise<ExecResult>
+  stopForShutdown?: () => Promise<boolean>
   kill: () => void
   status: 'running' | 'backgrounded' | 'completed' | 'killed'
   /**
@@ -116,6 +117,8 @@ class ShellCommandImpl implements ShellCommand {
   #stderrWrapper: StreamWrapper | null
   #childProcess: ChildProcess
   #timeoutId: NodeJS.Timeout | null = null
+  #shutdownTarget?: ChildProcess
+  #forcedShutdown = false
   #sizeWatchdog: NodeJS.Timeout | null = null
   #killedForSize = false
   #maxOutputBytes: number
@@ -150,6 +153,7 @@ class ShellCommandImpl implements ShellCommand {
     taskOutput: TaskOutput,
     shouldAutoBackground = false,
     maxOutputBytes = MAX_TASK_OUTPUT_BYTES,
+    private readonly ownsProcessGroup = false,
   ) {
     this.#childProcess = childProcess
     this.#abortSignal = abortSignal
@@ -344,6 +348,53 @@ class ShellCommandImpl implements ShellCommand {
     this.#doKill()
   }
 
+  // Unlike kill(), report completion only after the OS has released the process tree.
+  async stopForShutdown(): Promise<boolean> {
+    // Keep the target across a timeout: result handlers release #childProcess
+    // as soon as the shell exits, even if its descendants still exist.
+    const child = this.#shutdownTarget ?? this.#childProcess
+    if (!child?.pid) return false
+    if (!this.#shutdownTarget && (child.exitCode !== null || child.signalCode !== null)) return false
+    const pid = child.pid
+    if (this.ownsProcessGroup) {
+      const signalGroup = (signal: NodeJS.Signals | 0) => {
+        try { process.kill(-pid, signal); return true }
+        catch (error) {
+          if ((error as NodeJS.ErrnoException).code === 'ESRCH') return false
+          throw error
+        }
+      }
+      if (!this.#shutdownTarget && !signalGroup('SIGTERM')) return false
+      this.#shutdownTarget = child
+      for (let attempt = 0; attempt < 100; attempt++) {
+        if (!signalGroup(0)) return true
+        if (attempt === 10 && !this.#forcedShutdown) {
+          signalGroup('SIGKILL')
+          this.#forcedShutdown = true
+        }
+        await new Promise(resolve => setTimeout(resolve, 50))
+      }
+    } else {
+      // On Windows tree-kill waits for taskkill /T /F.
+      if (!this.#shutdownTarget) {
+        try {
+          await new Promise<void>((resolve, reject) =>
+            treeKill(pid, 'SIGKILL', error => error ? reject(error) : resolve()),
+          )
+        } catch (error) {
+          if (child.exitCode !== null || child.signalCode !== null) return false
+          throw error
+        }
+        this.#shutdownTarget = child
+      }
+      for (let attempt = 0; attempt < 100; attempt++) {
+        if (child.exitCode !== null || child.signalCode !== null) return true
+        await new Promise(resolve => setTimeout(resolve, 50))
+      }
+    }
+    throw new Error(`后台进程 ${pid} 未确认退出`)
+  }
+
   background(taskId: string): boolean {
     if (this.#status === 'running') {
       this.#backgroundTaskId = taskId
@@ -389,6 +440,7 @@ export function wrapSpawn(
   taskOutput: TaskOutput,
   shouldAutoBackground = false,
   maxOutputBytes = MAX_TASK_OUTPUT_BYTES,
+  ownsProcessGroup = false,
 ): ShellCommand {
   return new ShellCommandImpl(
     childProcess,
@@ -397,6 +449,7 @@ export function wrapSpawn(
     taskOutput,
     shouldAutoBackground,
     maxOutputBytes,
+    ownsProcessGroup,
   )
 }
 

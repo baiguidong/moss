@@ -1355,6 +1355,8 @@ declare namespace JSX {
 }
 
 export type BackgroundTaskInfo = {
+  toolUseId?: string;
+  stopReason?: 'client-quit';
   id: string;
   description: string;
   command: string;

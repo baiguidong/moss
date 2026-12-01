@@ -1869,6 +1869,16 @@ export class ClaudeSession {
     try { return await operation() } finally { this.#activeControls-- }
   }
 
+  async prepareForShutdown(): Promise<void> {
+    this.#disposed = true
+    this.abort()
+    const deadline = Date.now() + 10_000
+    while (this.#processing || this.#queue.length) {
+      if (Date.now() >= deadline) throw new Error('会话仍有正在结束的请求，请重试退出。')
+      await new Promise(resolve => setTimeout(resolve, 25))
+    }
+  }
+
   getIdleRetirementBlocker(): string | null {
     if (this.#processing || this.#queue.length || this.#activeControls) return 'request-running'
     const state = this.#store?.getState()

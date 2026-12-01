@@ -11,6 +11,7 @@ export type ToolDisplayMode = typeof TOOL_DISPLAY_MODES[number];
 type ToolDisplaySettings = {
   sessionId?: string;
   toolDisplayMode: ToolDisplayMode;
+  stoppedShellTools?: ReadonlySet<string>;
   disclosureOverrides?: Map<string, boolean>;
   presentationResults?: Map<string, PresentationResult>;
 };
@@ -71,6 +72,7 @@ export function shouldExpandThinking(
 export function ToolDisplaySettingsProvider({
   toolDisplayMode,
   sessionId,
+  stoppedShellTools,
   children,
 }: ToolDisplaySettings & { children: React.ReactNode }) {
   const disclosureOverrides = React.useRef(new Map<string, boolean>()).current;
@@ -84,8 +86,8 @@ export function ToolDisplaySettingsProvider({
     return () => { active = false; off(); };
   }, [sessionId]);
   const value = React.useMemo(
-    () => ({ toolDisplayMode, disclosureOverrides, sessionId, presentationResults }),
-    [toolDisplayMode, disclosureOverrides, sessionId, presentationResults],
+    () => ({ toolDisplayMode, disclosureOverrides, sessionId, stoppedShellTools, presentationResults }),
+    [toolDisplayMode, disclosureOverrides, sessionId, stoppedShellTools, presentationResults],
   );
   return React.createElement(ToolDisplaySettingsContext.Provider, { value }, children);
 }

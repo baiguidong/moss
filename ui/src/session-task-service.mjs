@@ -6,6 +6,7 @@ import { compareTaskIds, normalizeSessionTask, snapshotRemoteSessionTasks } from
 
 export function createSessionTaskService({
   MOSS_HOME,
+  db,
   getAppTasks = () => [],
   getAppTaskHistory = getAppTasks,
   cancelAppTask = () => false,
@@ -18,6 +19,40 @@ export function createSessionTaskService({
 }) {
   const BACKGROUND_TASK_EMIT_DELAY_MS = 500;
   const SESSION_TASK_EMIT_DELAY_MS = 150;
+
+  db?.exec(`CREATE TABLE IF NOT EXISTS session_shell_stops (
+    session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+    task_id TEXT NOT NULL, snapshot TEXT NOT NULL, PRIMARY KEY (session_id, task_id)
+  )`);
+  const saveStop = db?.prepare('INSERT OR REPLACE INTO session_shell_stops VALUES (?, ?, ?)');
+  const readStops = db?.prepare('SELECT snapshot FROM session_shell_stops WHERE session_id = ?');
+  const pendingStops = new WeakMap();
+
+  async function stopShellsForShutdown(record, { remember = true } = {}) {
+    if (!record.runtime || record.agentMode === 'remote-direct') return;
+    await record.runtime.prepareForShutdown?.();
+    const pending = pendingStops.get(record) || new Map();
+    pendingStops.set(record, pending);
+    for (const task of Object.values(record.runtime.getAppState?.()?.tasks || {})) {
+      if (task.type !== 'local_bash' || task.status !== 'running' || pending.has(task.id)) continue;
+      const command = task.shellCommand;
+      if (!command?.stopForShutdown) throw new Error(`无法确认后台任务 ${task.id} 已结束`);
+      pending.set(task.id, { task, command });
+    }
+    for (const [id, entry] of pending) {
+      const { task, command } = entry;
+      if (entry.stopped === undefined) entry.stopped = await command.stopForShutdown();
+      if (entry.stopped) {
+        onTaskStopped(record, id);
+        if (remember) saveStop.run(record.id, id, JSON.stringify({
+          id, toolUseId: task.toolUseId, description: task.description, command: task.command,
+          kind: task.kind === 'monitor' ? 'monitor' : 'shell', status: 'killed', stopReason: 'client-quit',
+          isBackgrounded: true, startTime: task.startTime, endTime: Date.now(), exitCode: null,
+        }));
+      }
+      pending.delete(id);
+    }
+  }
 
   function snapshotBackgroundTasks(sessionRecord, appTasks = getAppTasks(sessionRecord.id)) {
     try {
@@ -38,6 +73,10 @@ export function createSessionTaskService({
           };
         }) : [];
       const merged = new Map(liveTasks.map(task => [task.id, task]));
+      for (const row of readStops?.all(sessionRecord.id) || []) {
+        const stopped = JSON.parse(row.snapshot);
+        merged.set(stopped.id, stopped);
+      }
       for (const task of appTasks) merged.set(task.id, {
         id: task.id, kind: 'app', appId: task.appId, route: task.route,
         description: task.title, command: task.summary || '', status: task.status,
@@ -334,6 +373,7 @@ export function createSessionTaskService({
   }
 
   return {
+    stopShellsForShutdown,
     attachBackgroundTaskWatcher,
     attachSessionTaskWatcher,
     getClaudeTempDirForLookup,

@@ -2574,7 +2574,11 @@ export function ChatArea({
   React.useEffect(() => setCommandNotice(null), [sessionId]);
   const [attachments, setAttachments] = React.useState<Array<{ name: string; path: string }>>([]);
   const virtualListRef = React.useRef<VirtualMessageListHandle | null>(null);
+  const stoppedShellTools = React.useMemo(() => new Set((backgroundTasks || [])
+    .flatMap(task => task.stopReason === 'client-quit' && task.toolUseId ? [task.toolUseId] : [])), [backgroundTasks]);
   const appWorkbench = useAppConversationWorkbench(sessionId, backgroundTasks || []);
+  const visibleBackgroundTasks = (backgroundTasks || []).filter(task =>
+    (task.kind === 'app' || task.status === 'running') && task.appId !== "moss.workflow" && !appWorkbench.appIds.has(task.appId || ""));
   const [agentTeamsOpen, setAgentTeamsOpen] = React.useState(false);
   const [coordinatorWorkersOpen, setCoordinatorWorkersOpen] = React.useState(false);
   const [selectedCoordinatorWorkerId, setSelectedCoordinatorWorkerId] = React.useState<string | null>(null);
@@ -2865,7 +2869,7 @@ export function ChatArea({
         <div className="relative min-h-0 flex-1">
         <div className={`absolute inset-0 flex min-h-0 flex-col ${appWorkbench.open ? 'invisible pointer-events-none' : ''}`} inert={appWorkbench.open} aria-hidden={appWorkbench.open}>
         <PendingToolDraftContext.Provider value={pendingDraftTools}>
-        <ToolDisplaySettingsProvider key={sessionId} sessionId={sessionId} toolDisplayMode={toolDisplayMode}>
+        <ToolDisplaySettingsProvider key={sessionId} sessionId={sessionId} stoppedShellTools={stoppedShellTools} toolDisplayMode={toolDisplayMode}>
           <MessageListPane
             key={sessionId || "default"}
             ref={virtualListRef}
@@ -2901,8 +2905,8 @@ export function ChatArea({
             "mx-auto w-full min-w-0",
             MAIN_CHAT_CONTENT_CLASS_NAME,
           )}>
-          {backgroundTasks && backgroundTasks.some((task) => task.appId !== "moss.workflow" && !appWorkbench.appIds.has(task.appId || "")) && (
-            <BackgroundTaskPanel sessionId={sessionId} tasks={backgroundTasks.filter((task) => task.appId !== "moss.workflow" && !appWorkbench.appIds.has(task.appId || ""))} />
+          {visibleBackgroundTasks.length > 0 && (
+            <BackgroundTaskPanel sessionId={sessionId} tasks={visibleBackgroundTasks} />
           )}
           {composerActivity && activityStartTime != null && (
             <ActivityStrip label={loading && waitingForServerModel ? "正在获取服务端模型…" : composerActivity.label} startTime={activityStartTime} tokens={turnTokens} />

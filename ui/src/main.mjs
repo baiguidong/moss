@@ -1090,7 +1090,7 @@ const { closeWorkspaceWatcher, startWorkspaceWatcher, syncWorkspaceWatcher, emit
   emitToRenderer, mossLog,
 });
 const sessionTaskService = createSessionTaskService({
-  MOSS_HOME, emitToRenderer, getSessionRecord,
+  MOSS_HOME, db: sessionDb, emitToRenderer, getSessionRecord,
   scheduleSubAgentSessionSync, sessions, subAgentSessions,
   getAppTasks: id => appExecutionHost?.listSession(id) || [],
   getAppTaskHistory: id => appExecutionHost?.listSessionHistory(id) || [],
@@ -1252,6 +1252,7 @@ async function applySessionModelOverride(sessionRecord, model) {
   const useDefault = !requested || requested.toLowerCase() === 'default';
   const nextOverride = assertSessionModelAllowed(useDefault ? settings.model : requested, settings);
   if (sessionRecord.modelOverride === nextOverride) return getSessionDetailPayload(sessionRecord);
+  if (hasLiveShell(sessionRecord)) throw new Error('请等待后台命令结束或停止命令后再切换模型。');
   sessionRecord.modelOverride = nextOverride;
   await disposeRuntime(sessionRecord);
   sessionRecord.updatedAt = Date.now();
@@ -3864,6 +3865,7 @@ async function runSessionPromptObserved({
   }
   const catalogKey = catalog ? JSON.stringify([catalog.identity, catalog.resources.map(item => [item.id, item.sha256])]) : '';
   if ((sessionRecord.managedCatalogKey || '') !== catalogKey) {
+    if (hasLiveShell(sessionRecord)) throw new Error('资源配置已更新，请在后台命令结束后重试。');
     await disposeRuntime(sessionRecord);
     await prepareAssistantContextForSessionStart(sessionRecord);
     sessionRecord.managedCatalogKey = catalogKey;
@@ -6217,7 +6219,16 @@ function ensureSubAgentDirWatcher(sessionRecord, subagentDir) {
   } catch {}
 }
 
-function disposeRuntime(sessionRecord) {
+function hasLiveShell(record) {
+  return Object.values(record.runtime?.getAppState?.()?.tasks || {})
+    .some(task => task.type === 'local_bash' && task.status === 'running');
+}
+
+function disposeRuntime(sessionRecord, reason) {
+  if (!reason && hasLiveShell(sessionRecord)) {
+    sessionRecord.pendingMcpRuntimeReload = true;
+    return;
+  }
   void computerUseService.stop('runtime-disposed', sessionRecord.id).catch(() => {});
   sessionRecord.pendingMcpRuntimeReload = false;
   closeSubAgentDirWatcher(sessionRecord);
@@ -6897,11 +6908,16 @@ async function createOrReuseRuntime(sessionRecord, runtimeSystemPrompt = '', exe
     throw new Error(`Missing electron-direct.mjs at ${sdkPath}.`);
   }
 
+  if (sessionRecord.pendingMcpRuntimeReload && !hasLiveShell(sessionRecord) &&
+      !hasActiveAgentTeam(sessionRecord) && !sessionRecord.runtime?.getIdleRetirementBlocker?.()) {
+    await disposeRuntime(sessionRecord);
+  }
   if (sessionRecord.runtime) {
     // If coordinatorMode changed, need to recreate runtime
     const currentCoordinatorMode = sessionRecord.isCoordinatorMode ?? false
     const existingCoordinatorMode = sessionRecord.runtime.coordinatorMode ?? false
     if (currentCoordinatorMode !== existingCoordinatorMode) {
+      if (hasLiveShell(sessionRecord)) throw new Error('切换会话模式前请先停止后台命令。');
       await disposeRuntime(sessionRecord)
     } else {
       attachBackgroundTaskWatcher(sessionRecord);
@@ -8755,10 +8771,11 @@ function shutdownDesktop() {
     await attempt(async () => { await appSessionSourceHost?.close(); });
     await attempt(() => appExecutionHost?.close());
     await Promise.all([...sessions.values(), ...subAgentSessions.values()].map(record =>
-      attempt(() => {
+      attempt(async () => {
+        if (record.runtime) await sessionTaskService.stopShellsForShutdown(record);
         schedulePersistSession(record, true);
         closeWorkspaceWatcher(record);
-        return disposeRuntime(record);
+        return disposeRuntime(record, 'quit');
       }),
     ));
     await attempt(() => Promise.all([...pendingRuntimeDisposals]));
@@ -8787,13 +8804,13 @@ app.on('window-all-closed', () => {
   // On macOS the app stays alive after the last window closes. Retire live
   // teams before disposing their embedded runtimes so they reopen as history.
   void Promise.allSettled(Array.from(sessions.values()).map(async (sessionRecord) => {
-    if (sessionRecord.sessionKind === 'cron') return;
+    if (sessionRecord.sessionKind === 'cron' || hasLiveShell(sessionRecord) || sessionRecord.busy) return;
     await shutdownSessionAgentTeam(sessionRecord);
     closeWorkspaceWatcher(sessionRecord);
     disposeRuntime(sessionRecord);
   })).then(() => agentTeamsService?.checkNow());
   for (const sessionRecord of subAgentSessions.values()) {
-    if (sessions.get(sessionRecord.parentSessionId)?.sessionKind === 'cron') continue;
+    if (sessions.get(sessionRecord.parentSessionId)?.sessionKind === 'cron' || hasLiveShell(sessionRecord) || sessionRecord.busy) continue;
     closeWorkspaceWatcher(sessionRecord);
     disposeRuntime(sessionRecord);
   }
@@ -10495,7 +10512,8 @@ async function deleteSessionRecordById(sessionId, guard) {
     sessionRecord.id,
     sessionRecord.underlyingSessionId,
   );
-  disposeRuntime(sessionRecord);
+  await sessionTaskService.stopShellsForShutdown(sessionRecord, { remember: false });
+  await disposeRuntime(sessionRecord, 'delete');
   if (activeProjectTaskRun) {
     let shutdownTimer;
     await Promise.race([
