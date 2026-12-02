@@ -671,6 +671,8 @@ export interface AppUiApi {
     getInfo(): Promise<AppUiInfo>
     getStatus(): Promise<Record<string, unknown>>
     getVersions(): Promise<Array<Record<string, unknown>>>
+    sendTerminalMessage?(input: { message: string; sessionId?: string }): Promise<{ text: string; sessionId: string }>
+    stopTerminalMessage?(): Promise<void>
     openTerminal?(): Promise<{ ok: boolean }>
     getInstallationState(): Promise<Record<string, unknown> | null>
   }

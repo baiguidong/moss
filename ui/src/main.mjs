@@ -76,6 +76,7 @@ import { sourceHash as hashAuthoringArtifact } from './apps/app-authoring-source
 import { createWebInteractions } from './web/interactions.mjs';
 import { createWebApps } from './web/apps.mjs';
 import { createWebOAuth } from './web/oauth.mjs';
+import { registerTerminalChat } from './apps/app-terminal-chat.mjs';
 import { terminalApps, resolveAppTerminal } from './apps/app-terminal.mjs';
 import { createWebTerminals } from './web/terminal.mjs';
 import { createOfflineAwareFetch } from './remote-network-fetch.mjs';
@@ -8473,15 +8474,17 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
   if (isWebHost) {
     webTerminals = createWebTerminals({ registry: ipcMain, resolveLaunch: resolveTerminalLaunch });
   } else {
-    updateGuardedAppIpc.handle('app-ui:open-terminal', async event => {
+    const resolveInstalledTerminal = async event => {
       const state = getAppWindowStateBySender(event.sender);
       const action = Object.keys(terminalApps).find(command => terminalApps[command] === state.id);
       if (!action || state.runtime !== appRuntime || state.source?.mode === 'preview'
           || state.version !== appRuntime.getInstallation(state.id)?.activeVersion) throw new Error('请从已安装的编程终端 App 打开。');
       const launch = await resolveTerminalLaunch({ action, sessionId: state.sessionId }, true);
       assertUpdateWorkAllowed();
-      return terminalManager.openWindow(launch);
-    });
+      return launch;
+    };
+    updateGuardedAppIpc.handle('app-ui:open-terminal', async event => terminalManager.openWindow(await resolveInstalledTerminal(event)));
+    registerTerminalChat(updateGuardedAppIpc, resolveInstalledTerminal);
     terminalManager = registerTerminalIpc({
     ipcMain, app, BrowserWindow,
     canOpen: (sender) => !appQuitting && !appQuitPending && !updateInstallPreparation.isPreparing() && sender === mainWindow?.webContents,
