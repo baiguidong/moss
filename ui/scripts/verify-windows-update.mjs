@@ -48,7 +48,7 @@ export async function verifyWindowsUpdate(installDir, setup, home) {
     if (app.exitCode === null) app.kill();
     // Stop only Electron processes launched from this temporary installation.
     execFileSync('powershell.exe', ['-NoProfile', '-Command',
-      'Get-Process Moss -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith($env:MOSS_VERIFY_ROOT, [StringComparison]::OrdinalIgnoreCase) } | Stop-Process -Force; exit 0'],
+      'Get-Process Moss,moss-hostd -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith($env:MOSS_VERIFY_ROOT, [StringComparison]::OrdinalIgnoreCase) } | Stop-Process -Force; exit 0'],
     { env: { ...env, MOSS_VERIFY_ROOT: installDir + path.sep } });
   }
 }

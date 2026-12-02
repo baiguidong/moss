@@ -183,7 +183,23 @@ async function extractAndVerifyRuntimes(resourcesDir, platform, arch) {
   }
 }
 
-async function verifyWindowsInstallation(paths, installerName, builtins) {
+async function verifyInstalledHostd(executable, version) {
+  const profile = await fsp.mkdtemp(path.join(os.tmpdir(), 'moss-hostd-package-'));
+  try {
+    run(executable, [path.join(uiRoot, 'scripts', 'verify-installed-hostd.mjs'), profile, version], {
+      env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
+      timeout: 5 * 60_000,
+    });
+    if (await fsp.readFile(path.join(profile, 'verified'), 'utf8') !== version) {
+      throw new Error('Installed hostd verification was incomplete.');
+    }
+    console.log(`Verified hostd ${version} and a live process sample from ${executable}`);
+  } finally {
+    await fsp.rm(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+  }
+}
+
+async function verifyWindowsInstallation(paths, installerName, builtins, version) {
   const root = await fsp.mkdtemp(path.join(os.tmpdir(), 'moss-setup-'));
   const home = path.join(root, 'profile');
   const runtimeHome = path.join(home, 'runtimes');
@@ -209,6 +225,7 @@ async function verifyWindowsInstallation(paths, installerName, builtins) {
       const current = JSON.parse(await fsp.readFile(path.join(home, 'apps', id, 'current.json'), 'utf8'));
       if (current.version !== version) throw new Error(`Setup did not install ${id} ${version}.`);
     }
+    await verifyInstalledHostd(path.join(installDir, 'versions', version, 'Moss.exe'), version);
     await verifyWindowsUpdate(installDir, path.join(paths.installersDir, installerName), home);
     console.log('Windows Setup verified runtimes and bundled Apps before exiting.');
   } catch (error) {
@@ -510,7 +527,9 @@ async function main() {
       try {
         run('hdiutil', ['attach', '-readonly', '-nobrowse', '-mountpoint', mount, dmg]);
         try {
-          verifyMacApp(path.join(mount, path.basename(paths.appDir)));
+          const app = path.join(mount, path.basename(paths.appDir));
+          verifyMacApp(app);
+          await verifyInstalledHostd(path.join(app, 'Contents', 'MacOS', 'Moss'), appPackage.version);
         } finally {
           run('hdiutil', ['detach', mount]);
         }
@@ -534,7 +553,8 @@ async function main() {
   await verifyUpdateMetadata(platform, paths, installerFiles, appPackage.version);
   verifyPackageSignatures(platform, paths, installerFiles);
   if (platform === 'win32' && process.env.GITHUB_ACTIONS === 'true') {
-    await verifyWindowsInstallation(paths, `Moss-Setup-${appPackage.version}-${arch}.exe`, builtins);
+    await verifyWindowsInstallation(paths, `Moss-Setup-${appPackage.version}-${arch}.exe`, builtins, appPackage.version);
+    await verifyInstalledHostd(path.join(paths.installersDir, `Moss-Portable-${appPackage.version}-${arch}.exe`), appPackage.version);
   }
 
   console.log(JSON.stringify({
