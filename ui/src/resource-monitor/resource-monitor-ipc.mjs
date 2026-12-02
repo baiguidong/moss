@@ -1,7 +1,5 @@
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { MOSS_HOME } from '../moss-home.mjs';
-import { createHostdClient } from './hostd-client.mjs';
+import { desktopHostdClient } from './hostd-client.mjs';
 import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { createResourceMonitor } from './resource-monitor.mjs';
 
@@ -83,8 +81,7 @@ export function registerResourceMonitorIpc(options) {
   const lag = createLag({ resolution: 100 });
   let appNames = [];
   let namesReadAt = 0;
-  const directory = app.isPackaged ? path.join(process.resourcesPath, 'hostd') : fileURLToPath(new URL('../../dist/hostd/', import.meta.url));
-  const client = options.hostdClient || createHostdClient({ home: MOSS_HOME, executable: path.join(directory, process.platform === 'win32' ? 'moss-hostd.exe' : 'moss-hostd') });
+  const client = options.hostdClient || desktopHostdClient(app, MOSS_HOME);
   let orphanPids;
   const readOccupants = async runtime => {
     const occupants = await runtime?.supervisor.leases?.listOccupants(runtime.currentOwner().key) || [];

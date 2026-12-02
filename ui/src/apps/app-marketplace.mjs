@@ -299,6 +299,7 @@ export function createAppMarketplaceService(options = {}) {
   async function list(input = {}) {
     const result = await loadIndex(input)
     const installedApps = await options.getInstalledApps()
+    const jobs = await options.downloads?.statuses()
     return {
       ...result.index,
       sourceUrl: indexUrl,
@@ -311,11 +312,34 @@ export function createAppMarketplaceService(options = {}) {
       // Linux computer where its Apps execute. Keep the shared cache complete.
       apps: result.index.apps
         .filter((entry) => selectMarketplaceArtifact(entry.latest, platform) || Object.keys(entry.latest.offlineKits || {}).length)
-        .map((entry) => enrichSummary(entry, installedApps, platform)),
+        .map(entry => {
+          const summary = enrichSummary(entry, installedApps, platform)
+          return { ...summary, latest: withDownload(entry.id, summary.latest, jobs) }
+        }),
     }
   }
 
   async function getDetails(appId, input = {}) {
+    const detail = await loadDetails(appId, input)
+    if (!options.downloads) return detail
+    const jobs = await options.downloads.statuses()
+    return { ...detail, versions: detail.versions.map(release => withDownload(appId, release, jobs)) }
+  }
+
+  function withDownload(appId, release, jobs) {
+    if (!jobs?.size || !release.artifact) return release
+    const job = jobs.get(options.downloads.tagFor(appId, release.version, release.artifact))
+    if (!job) return release
+    if (!installLocks.has(appId)) options.downloads.observe(job, status => {
+      if (installLocks.has(appId)) return
+      const phase = { succeeded: 'downloaded', failed: 'error', canceled: 'canceled', verifying: 'verifying' }[status.state] || 'downloading'
+      options.emitProgress?.({ source: 'marketplace', appId, version: release.version, phase,
+        downloadJobId: status.jobId, receivedBytes: status.receivedBytes, totalBytes: status.totalBytes, error: status.errorCode })
+    })
+    return { ...release, downloadJob: { id: job.jobId, state: job.state, receivedBytes: job.receivedBytes, totalBytes: job.totalBytes } }
+  }
+
+  async function loadDetails(appId, input = {}) {
     const { index } = await loadIndex({ forceRefresh: input.forceRefresh === true })
     const summary = index.apps.find((entry) => entry.id === appId)
     if (!summary) throw new Error(`App is not present in the marketplace: ${appId}`)
@@ -361,7 +385,7 @@ export function createAppMarketplaceService(options = {}) {
       options.emitProgress?.(progress)
     }
     const operation = (async () => {
-      const detail = await getDetails(appId)
+      const detail = await loadDetails(appId)
       const version = detail.versions.find((entry) => entry.version === (requestedVersion || detail.latestVersion))
       if (!version) throw new Error(`Marketplace version not found: ${appId}@${requestedVersion}`)
       const compatibility = platformCompatibility(version, platform)
@@ -371,6 +395,7 @@ export function createAppMarketplaceService(options = {}) {
 
       const kit = packageType === 'full' ? verifiedOfflineKit(detail, version, platform) : null
       const runtime = options.getRuntime()
+      const installationOwner = runtime.currentOwner?.().key
       const installationRevision = options.getInstallationRevision?.(appId)
       const installedEntry = (await options.getInstalledApps()).find(entry => (entry.id || entry.name) === appId)
       const localVersion = installedEntry?.localModification ? installedEntry.currentVersion : null
@@ -393,6 +418,7 @@ export function createAppMarketplaceService(options = {}) {
       const initialInstallationSnapshot = installationSnapshot(installedEntry)
       const grantsSnapshot = JSON.stringify([...(installation?.grants || [])].sort())
       const assertInstallationUnchanged = async () => {
+        if (runtime.currentOwner?.().key !== installationOwner) throw new Error('当前账户已变化，请重新打开应用市场。')
         const current = (await options.getInstalledApps()).find(entry => (entry.id || entry.name) === appId)
         if (JSON.stringify([...(runtime.getInstallation(appId)?.grants || [])].sort()) !== grantsSnapshot || installationSnapshot(current) !== initialInstallationSnapshot
           || (installationRevision !== undefined && options.getInstallationRevision(appId) !== installationRevision)) {
@@ -416,6 +442,8 @@ export function createAppMarketplaceService(options = {}) {
       const artifact = version.artifact
       const archivePath = path.join(kit ? media : temporaryRoot, artifact.fileName)
       const resources = kit && path.join(stagingParent, version.version + '-' + kit.sha256)
+      let abandonDownload = false
+      let releaseDownload
       let resourcesPublished = false
       let packageInstallStarted = false
       let activationCompleted = false
@@ -437,15 +465,19 @@ export function createAppMarketplaceService(options = {}) {
             throw new Error('完整包内的资源与所选应用版本或平台不匹配')
           if ((await fsp.stat(archivePath)).size !== artifact.size) throw new Error('完整包内的 App 安装包大小不匹配')
           archive = await fsp.readFile(archivePath)
-        } else {
+        } else if (options.downloads) {
+          releaseDownload = await options.downloads.acquire({ appId, version: version.version, artifact, destination: archivePath,
+            onStatus: job => report({ phase: job.state === 'verifying' ? 'verifying' : 'downloading', receivedBytes: job.receivedBytes, downloadJobId: job.jobId }) })
+        }
+        if (!kit && !releaseDownload) {
           archive = await download(artifact.downloadUrl, {
             userAgent: 'Moss-AppMarket/1.0', maxBytes: MAX_APP_BYTES, onProgress: ({ receivedBytes }) => onProgress(receivedBytes),
           })
           await fsp.writeFile(archivePath, archive, { mode: 0o600 })
         }
-        report({ phase: 'verifying', receivedBytes: kit ? kit.size : archive.length })
-        if (archive.length !== artifact.size) throw new Error(`App download size mismatch: ${appId}@${version.version}`)
-        if (createHash('sha256').update(archive).digest('hex') !== artifact.sha256) throw new Error(`App download checksum mismatch: ${appId}@${version.version}`)
+        report({ phase: 'verifying', receivedBytes: kit ? kit.size : artifact.size, downloadJobId: undefined })
+        if (archive && archive.length !== artifact.size) throw new Error(`App download size mismatch: ${appId}@${version.version}`)
+        if (archive && createHash('sha256').update(archive).digest('hex') !== artifact.sha256) throw new Error(`App download checksum mismatch: ${appId}@${version.version}`)
         const app = await archiveInstaller(runtime, archivePath, {
           onProgress: report,
           installPackage: async (packageRoot) => {
@@ -521,6 +553,7 @@ export function createAppMarketplaceService(options = {}) {
         activationCompleted = true
         return { ok: true, appId, version: version.version, app }
       } catch (error) {
+        abandonDownload = error?.code === INSTALL_CANCELED
         if (packageInstallStarted && commitRevision !== undefined && !activationCompleted) {
           try {
             const restore = async () => {
@@ -564,6 +597,7 @@ export function createAppMarketplaceService(options = {}) {
         }
         throw error
       } finally {
+        if (releaseDownload && (activationCompleted || abandonDownload)) await releaseDownload().catch(() => {})
         if (resourcesPublished && !activationCompleted) await fsp.rm(resources, { recursive: true, force: true })
         await fsp.rm(temporaryRoot, { recursive: true, force: true })
       }
@@ -603,12 +637,16 @@ export function createAppMarketplaceService(options = {}) {
       throw error
     } finally { saving.delete(appId) }
   }
-  return { list, getDetails, install, saveOfflineKit }
+  return { list, getDetails, install, saveOfflineKit, cancelDownload: id => options.downloads.cancel(id) }
 }
 
 export function registerAppMarketplaceIpc({ ipcMain, service }) {
   ipcMain.handle('app-market:list', (_event, payload = {}) => service.list(payload))
   ipcMain.handle('app-market:get-details', (_event, payload = {}) => service.getDetails(payload.appId, payload))
   ipcMain.handle('app-market:save-offline-kit', (_event, payload = {}) => service.saveOfflineKit(payload))
+  ipcMain.handle('app-market:cancel-download', (_event, { id }) => {
+    if (!/^[a-f0-9]{64}$/.test(id)) throw new Error('无效的下载任务')
+    return service.cancelDownload(id)
+  })
   ipcMain.handle('app-market:install', (_event, payload = {}) => service.install(payload))
 }

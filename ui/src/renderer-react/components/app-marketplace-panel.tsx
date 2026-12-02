@@ -214,7 +214,9 @@ export function AppMarketplacePanel({ installedApps, onBack, onInstalled, hub = 
         ) : (
           <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 lg:grid-cols-3">
             {visibleApps.map(entry => <AppHubCard key={entry.id} id={entry.id} marketplace category={entry.category}
-              title={entry.displayName} publisher={entry.publisher?.name || '应用市场'} description={entry.summary}
+              title={entry.displayName} publisher={entry.publisher?.name || '应用市场'} description={
+                entry.installedVersion !== entry.latestVersion && (progress[entry.id] ? progress[entry.id]?.phase === 'downloaded' : entry.latest.downloadJob?.state === 'succeeded')
+                  ? '已下载，可继续安装' : entry.summary}
               icon={<AppMarketplaceIcon icon={entry.iconUrl} />} onOpen={() => void openDetails(entry)} />)}
           </div>
         )}

@@ -244,6 +244,7 @@ export function createMossClient(transport, platform = {}) {
   appDiscovery: (payload) => transport.invoke('app:discovery-preferences', payload),
   connectorApp: (payload) => transport.invoke('app:connector', payload),
   appMarketplace: {
+    cancelDownload: payload => transport.invoke('app-market:cancel-download', payload),
     list: (payload) => transport.invoke('app-market:list', payload),
     getDetails: (payload) => transport.invoke('app-market:get-details', payload),
     saveOfflineKit: (payload) => transport.invoke('app-market:save-offline-kit', payload),

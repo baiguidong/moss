@@ -4,6 +4,7 @@ import { isAppInstallActive } from "@/lib/app-install-progress";
 import type { AppInstallProgress } from "../types";
 
 const phaseLabels: Record<AppInstallProgress["phase"], string> = {
+  downloaded: "已下载，可继续安装",
   preparing: "正在准备安装",
   downloading: "正在下载",
   verifying: "正在校验安装包",

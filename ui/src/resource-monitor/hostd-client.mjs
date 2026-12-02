@@ -3,14 +3,16 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createInterface } from 'node:readline';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const unavailable = error => ['ENOENT', 'ECONNREFUSED', 'ECONNRESET', 'EPIPE', 'service_stopping'].includes(error?.code);
 
-function getJson(socketPath, route, body) {
+function getJson(socketPath, route, body, method = body ? 'PUT' : 'GET', owner) {
   return new Promise((resolve, reject) => {
-    const request = http.request({ socketPath, path: route, method: body ? 'PUT' : 'GET',
-      headers: body ? { 'Content-Type': 'application/json' } : {}, agent: false, signal: AbortSignal.timeout(5000) }, response => {
+    const request = http.request({ socketPath, path: route, method,
+      headers: { ...(body && { 'Content-Type': 'application/json' }), ...(owner && { 'X-Moss-Owner': owner }) }, agent: false, signal: AbortSignal.timeout(5000) }, response => {
       const chunks = [];
       let bytes = 0;
       response.on('error', reject);
@@ -23,7 +25,7 @@ function getJson(socketPath, route, body) {
         try {
           if (response.statusCode === 204) return resolve();
           const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-          if (response.statusCode !== 200) throw Object.assign(new Error(body.message || body.code || 'hostd 请求失败'), { code: body.code });
+          if (response.statusCode < 200 || response.statusCode >= 300) throw Object.assign(new Error(body.message || body.code || 'hostd 请求失败'), { code: body.code });
           resolve(body);
         } catch (error) { reject(error); }
       });
@@ -81,14 +83,14 @@ export function createHostdClient({ home, executable, idle }) {
     throw new Error('等待 hostd 启动超时');
   }
 
-  async function request(route, body) {
+  async function request(route, body, method, owner) {
     for (let attempt = 0; ; attempt++) {
       if (!endpoint) {
         connecting ??= connect().finally(() => { connecting = null; });
         endpoint = await connecting;
       }
       const current = endpoint;
-      try { return await getJson(current, route, body); }
+      try { return await getJson(current, route, body, method, owner); }
       catch (error) {
         if (!unavailable(error)) throw error;
         if (endpoint === current) endpoint = null;
@@ -115,6 +117,32 @@ export function createHostdClient({ home, executable, idle }) {
         }
       }
     },
+    jobs: owner => request('/v1/jobs', undefined, 'GET', owner),
+    job: (owner, id) => request(`/v1/jobs/${id}`, undefined, 'GET', owner),
+    submit: (owner, spec) => request('/v1/jobs', spec, 'POST', owner),
+    cancel: (owner, id) => request(`/v1/jobs/${id}/cancel`, undefined, 'POST', owner),
+    release: (owner, id) => request(`/v1/jobs/${id}`, undefined, 'DELETE', owner),
+    async events(owner, signal, onStatus) {
+      await request('/v1/health');
+      const response = await new Promise((resolve, reject) => {
+        const req = http.get({ socketPath: endpoint, path: '/v1/events', agent: false, signal,
+          headers: { 'X-Moss-Owner': owner } }, resolve);
+        req.once('error', reject);
+        req.setTimeout(35_000, () => req.destroy(new Error('hostd 事件流超时')));
+      });
+      try {
+        if (response.statusCode !== 200) throw new Error('hostd 事件订阅失败');
+        for await (const line of createInterface({ input: response, crlfDelay: Infinity })) {
+          if (line.startsWith('data: ')) onStatus(JSON.parse(line.slice(6)));
+        }
+      } finally { response.destroy(); }
+    },
     health: () => request('/v1/health'),
   };
+}
+
+
+export function desktopHostdClient(app, home) {
+  const directory = app.isPackaged ? path.join(process.resourcesPath, 'hostd') : fileURLToPath(new URL('../../dist/hostd/', import.meta.url));
+  return createHostdClient({ home, executable: path.join(directory, process.platform === 'win32' ? 'moss-hostd.exe' : 'moss-hostd') });
 }

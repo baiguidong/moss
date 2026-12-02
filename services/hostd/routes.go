@@ -36,6 +36,8 @@ type service struct {
 	active   int
 	lastUse  time.Time
 	stopping bool
+	jobs     *jobStore
+	closed   <-chan struct{}
 }
 
 func (s *service) expire(idle time.Duration) bool {
@@ -147,9 +149,15 @@ func (s *service) serveSnapshot(w http.ResponseWriter, r *http.Request) {
 func (s *service) routes() *http.ServeMux {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /v1/health", func(w http.ResponseWriter, _ *http.Request) {
-		respond(w, 200, map[string]any{"apiVersion": 1, "version": version, "pid": os.Getpid(), "instanceId": s.instance})
+		respond(w, 200, map[string]any{"capabilities": []string{"downloadJobs"}, "apiVersion": 1, "version": version, "pid": os.Getpid(), "instanceId": s.instance})
 	})
 	mux.HandleFunc("PUT /v1/resources/targets/{host}", s.register)
 	mux.HandleFunc("GET /v1/resources/snapshot", s.serveSnapshot)
+	mux.HandleFunc("POST /v1/jobs", s.submitJob)
+	mux.HandleFunc("GET /v1/jobs", s.listJobs)
+	mux.HandleFunc("GET /v1/jobs/{id}", s.jobByID)
+	mux.HandleFunc("DELETE /v1/jobs/{id}", s.jobByID)
+	mux.HandleFunc("POST /v1/jobs/{id}/cancel", s.jobByID)
+	mux.HandleFunc("GET /v1/events", s.events)
 	return mux
 }

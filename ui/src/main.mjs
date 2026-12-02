@@ -233,6 +233,8 @@ import {
 } from './assistant-context-utils.mjs';
 import { registerCronIpcHandlers } from './cron-tasks-ipc.mjs';
 import { registerLogIpcHandlers, mossLog } from './log-ipc.mjs';
+import { createMarketplaceDownloads } from './apps/marketplace-downloads.mjs';
+import { desktopHostdClient } from './resource-monitor/hostd-client.mjs';
 import { registerResourceMonitorIpc } from './resource-monitor/resource-monitor-ipc.mjs';
 import { AppSessionSourceHost, createSessionSourceProtocolDefinition, SESSION_SOURCE_PROTOCOL } from './apps/app-session-source-host.mjs';
 import { shouldRefreshAppCatalogForRuntimeEvent } from './apps/app-runtime-refresh-policy.mjs';
@@ -8339,7 +8341,10 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     await connectorAppHost.refresh();
     connectorAppHost.finishUpgrade(listAllStoredApps());
   }
+  const hostdClient = desktopHostdClient(app, MOSS_HOME);
   appMarketplaceService = createAppMarketplaceService({
+    downloads: createMarketplaceDownloads({ home: MOSS_HOME, client: hostdClient, catalog: appMarketConfiguration.indexUrl,
+      getOwner: () => appRuntime.currentOwner().key }),
     chooseOfflineKitDestination: async fileName => {
       const result = await appDialog.showSaveDialog({ title: '保存离线整包', defaultPath: fileName, filters: [{ name: 'ZIP', extensions: ['zip'] }] });
       return result.canceled ? null : result.filePath;
@@ -8405,6 +8410,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
   // Register app IPC handlers
   registerLogIpcHandlers({ getDesktopSettings: () => desktopSettings });
   registerResourceMonitorIpc({
+    hostdClient,
     ipcMain, app, webContents, getWindow: () => mainWindow,
     getRuntime: () => appRuntime, getAppStates: () => appWindowStates.values(),
     getApps: () => readAppRegistry().apps, log: mossLog,

@@ -66,7 +66,12 @@ func run(home string, idle time.Duration) error {
 	}
 	defer os.Remove(file)
 
-	s := &service{instance: instance, sample: sampleProcesses, enrich: enrichCounters, hosts: make(map[string]*hostScope), lastUse: time.Now()}
+	jobs, err := newJobStore(filepath.Join(dir, "jobs"))
+	if err != nil {
+		return err
+	}
+	closed := make(chan struct{})
+	s := &service{jobs: jobs, closed: closed, instance: instance, sample: sampleProcesses, enrich: enrichCounters, hosts: make(map[string]*hostScope), lastUse: time.Now()}
 	server := &http.Server{Handler: s.routes(), ReadHeaderTimeout: 3 * time.Second, WriteTimeout: 10 * time.Second, IdleTimeout: 5 * time.Second, MaxHeaderBytes: 8192}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
@@ -75,16 +80,22 @@ func run(home string, idle time.Duration) error {
 	go func() { done <- server.Serve(listener) }()
 	tick := time.NewTicker(min(time.Second, idle))
 	defer tick.Stop()
+	gc := time.NewTicker(time.Hour)
+	defer gc.Stop()
 	for {
 		select {
 		case err := <-done:
 			return err
+		case <-gc.C:
+			jobs.prune()
+			continue
 		case <-ctx.Done():
 		case <-tick.C:
 			if !s.expire(idle) {
 				continue
 			}
 		}
+		close(closed)
 		shutdown, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
 		return server.Shutdown(shutdown)

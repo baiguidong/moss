@@ -24,7 +24,13 @@ export function AppMarketplaceDetails({ entry, detail, installed, version, busy,
   const sameVersion = installed?.currentVersion === version;
   const localModification = Boolean(installed?.localModification || entry.localModification);
   const installing = busy && kitProgress?.phase !== 'downloading';
-  const action = installing ? installed ? '更新中…' : '安装中…' : !installed ? '安装' : localModification ? sameVersion ? '本地版本冲突' : '安装市场版'
+  const live = progress?.version === version ? progress : undefined;
+  const recovered = release.downloadJob;
+  const ready = !sameVersion && (live ? live.phase === 'downloaded' : recovered?.state === 'succeeded');
+  const cancelId = live ? (live.phase === 'downloading' ? live.downloadJobId : undefined)
+    : recovered && ['queued', 'running'].includes(recovered.state) ? recovered.id : undefined;
+  const [cancelError, setCancelError] = useState('');
+  const action = ready ? '继续安装' : installing ? installed ? '更新中…' : '安装中…' : !installed ? '安装' : localModification ? sameVersion ? '本地版本冲突' : '安装市场版'
     : sameVersion ? '已安装' : version === entry.latestVersion && entry.updateAvailable ? '更新' : '安装此版本';
   const installSupported = supportsHostFeature('appInstallation');
   const canInstall = !sameVersion && compatible && installSupported;
@@ -39,14 +45,21 @@ export function AppMarketplaceDetails({ entry, detail, installed, version, busy,
       <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 @2xl:grid-cols-[auto_minmax(0,1fr)_auto]">
         <AppMarketplaceIcon icon={entry.iconUrl} className="h-16 w-16 rounded-2xl" />
         <div className="min-w-0"><h1 className="text-2xl font-semibold tracking-tight">{entry.displayName}</h1><p className="mt-1.5 text-sm text-muted-foreground">{entry.publisher?.name || '应用市场'} · {entry.summary}</p></div>
-        <Button className="col-span-2 w-fit rounded-full @2xl:col-span-1" disabled={busy || !detail || (!canInstall && !hasKits)} onClick={() => hasKits ? setChoosing(true) : onInstall('online')}>
+        <Button className="col-span-2 w-fit rounded-full @2xl:col-span-1" disabled={busy || !detail || (!canInstall && !hasKits)} onClick={() => ready ? onInstall('online') : hasKits ? setChoosing(true) : onInstall('online')}>
           {installing ? <LoaderCircle className="h-4 w-4 animate-spin" /> : sameVersion && !downloadOnly && !localModification ? <PackageCheck className="h-4 w-4" /> : <Download className="h-4 w-4" />}
           {downloadOnly ? '下载' : installSupported ? action : '此 Host 暂不支持安装授权'}
         </Button>
       </header>
-      {choosing && hasKits && detail && <AppMarketplacePackageDialog name={entry.displayName} release={release} action={action}
+      {choosing && !ready && hasKits && detail && <AppMarketplacePackageDialog name={entry.displayName} release={release} action={action}
         hostPlatform={hostPlatform} canInstall={canInstall} onClose={() => setChoosing(false)} onInstall={onInstall} onDownload={onSaveKit} />}
       {kitProgress?.version === version && <AppInstallProgressView progress={kitProgress} />}
+      {!live && recovered?.state === 'failed' && <p role="status" className="text-sm text-muted-foreground">上次下载失败，可重新下载。</p>}
+      {ready && !live && <p role="status" className="text-sm text-muted-foreground">已下载，可继续安装</p>}
+      {cancelId && <Button size="sm" variant="outline" onClick={() => {
+        setCancelError('');
+        void window.agentDesktop.appMarketplace.cancelDownload({ id: cancelId }).catch(reason => setCancelError(String(reason)));
+      }}>取消下载</Button>}
+      {cancelError && <p role="alert" className="text-sm text-destructive">{cancelError}</p>}
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       {progress && <AppInstallProgressView progress={progress} />}
       {detailError ? <p role="alert" className="text-sm text-destructive">{detailError}<Button variant="outline" size="sm" className="ml-3 rounded-full" onClick={onRetry}>重试</Button></p>

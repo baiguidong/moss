@@ -2,7 +2,7 @@ import * as React from "react";
 import type { AppInstallProgress } from "../types";
 
 export function isAppInstallActive(progress?: AppInstallProgress) {
-  return Boolean(progress && !["completed", "error", "canceled"].includes(progress.phase));
+  return Boolean(progress && !["downloaded", "completed", "error", "canceled"].includes(progress.phase));
 }
 
 export function useAppInstallProgress(source: AppInstallProgress["source"]) {

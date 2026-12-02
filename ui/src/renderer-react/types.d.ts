@@ -1100,11 +1100,12 @@ export type AppVersion = {
 };
 
 export type AppInstallProgress = {
+  downloadJobId?: string;
   source: 'local' | 'marketplace' | 'offline-kit';
   appId: string;
   version?: string;
   fileName?: string;
-  phase: 'preparing' | 'downloading' | 'verifying' | 'extracting' | 'validating' | 'awaiting-permission' | 'installing' | 'activating' | 'rolling-back' | 'completed' | 'error' | 'canceled';
+  phase: 'preparing' | 'downloaded' | 'downloading' | 'verifying' | 'extracting' | 'validating' | 'awaiting-permission' | 'installing' | 'activating' | 'rolling-back' | 'completed' | 'error' | 'canceled';
   receivedBytes?: number;
   totalBytes?: number | null;
   error?: string;
@@ -1121,6 +1122,7 @@ export type AppMarketplaceArtifact = {
 };
 
 export type AppMarketplaceVersion = {
+  downloadJob?: { id: string; state: string; receivedBytes: number; totalBytes: number };
   version: string;
   hostApi: string;
   platforms: string[];
@@ -1638,6 +1640,7 @@ declare global {
       appDiscovery: (payload: AppDiscoveryPreferenceUpdate) => Promise<AppDiscoveryPreferences>;
       connectorApp: (payload: { appId: string; action?: 'status' | 'refresh' | 'setup' | 'auth' | 'credentials' | 'provision'; values?: Record<string, string>; sessionId?: string }) => Promise<{ connector: InstalledConnector; auth?: { status?: string } }>;
       appMarketplace: {
+        cancelDownload: (payload: { id: string }) => Promise<unknown>;
         saveOfflineKit: (payload: { appId: string; version: string; platform: string }) => Promise<{ ok: boolean; canceled?: boolean; filePath?: string }>;
         list: (payload?: { forceRefresh?: boolean }) => Promise<AppMarketplaceCatalog>;
         getDetails: (payload: { appId: string; forceRefresh?: boolean }) => Promise<AppMarketplaceDetail>;

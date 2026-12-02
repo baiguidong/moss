@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import http from 'node:http';
+import { createMarketplaceDownloads } from '../../ui/src/apps/marketplace-downloads.mjs';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -82,4 +85,91 @@ test('independent Hosts reuse the lock, recover after a crash and expire after l
   }
   assert.ok((await fs.stat(path.join(home, 'hostd', 'service.lock'))).isFile());
   pids.clear();
+});
+
+test('market downloads survive Host exit, reconcile on reopen, and recover after collector death', { timeout: 45_000 }, async t => {
+  const home = await fs.mkdtemp(path.join(os.tmpdir(), 'hostd-jobs-'));
+  const executable = buildHostd({ directory: path.join(home, 'bin') });
+  const options = { executable, home, idle: '2s' };
+  const client = createHostdClient(options);
+  const hash = data => createHash('sha256').update(data).digest('hex');
+  const owner = hash('local-owner');
+  const content = Buffer.from('verified background download');
+  const responses = [];
+  const server = http.createServer((_req, res) => {
+    responses.push(res);
+    res.writeHead(200, { 'Content-Length': content.length });
+    res.write(content.subarray(0, 1));
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const health = await client.health();
+  const pids = new Set([health.pid]);
+  t.after(async () => {
+    server.closeAllConnections();
+    await new Promise(resolve => server.close(resolve));
+    for (const pid of pids) { try { process.kill(pid); } catch {} }
+    await fs.rm(home, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+  });
+  const url = 'http://127.0.0.1:' + server.address().port + '/market.zip';
+  const artifact = { downloadUrl: url, size: content.length, sha256: hash(content) };
+  const input = { appId: 'demo', version: '1.2', artifact, destination: path.join(home, 'installed.zip') };
+  const catalog = url + '/index';
+  const marketplaceUrl = new URL('../../ui/src/apps/marketplace-downloads.mjs', import.meta.url).href;
+  // A separate Host exits while its transfer is still in flight. No Host renews its lease.
+  const program = `import {createHostdClient} from ${JSON.stringify(clientUrl)};
+    import {createMarketplaceDownloads} from ${JSON.stringify(marketplaceUrl)};
+    const {options,input,catalog}=JSON.parse(process.argv[1]);
+    const downloads=createMarketplaceDownloads({client:createHostdClient(options),home:options.home,catalog,getOwner:()=>'local-owner'});
+    await downloads.acquire({...input,onStatus:status=>{if(status.receivedBytes>0) process.exit(0)}});`;
+  await promisify(execFile)(process.execPath, ['--input-type=module', '-e', program, JSON.stringify({ options, input, catalog })]);
+  assert.equal(responses.length, 1);
+  await delay(2500);
+  assert.equal((await client.health()).instanceId, health.instanceId);
+  const [running] = await client.jobs(owner);
+  verify('/v1/jobs/{id}', running);
+  assert.equal(running.state, 'running');
+  assert.deepEqual(await client.jobs(hash('other-owner')), []);
+  await assert.rejects(client.cancel(hash('other-owner'), running.jobId), { code: 'unknown_job' });
+  responses[0].end(content.subarray(1));
+  const eventually = async get => {
+    const deadline = Date.now() + 6000;
+    while (Date.now() < deadline) { const value = await get(); if (value) return value; await delay(30); }
+    assert.fail('timed out waiting for job state');
+  };
+  await eventually(async () => (await client.job(owner, running.jobId)).state === 'succeeded');
+  const downloads = createMarketplaceDownloads({ client, home, catalog, getOwner: () => 'local-owner' });
+  const tag = downloads.tagFor(input.appId, input.version, artifact);
+  assert.equal((await downloads.statuses()).get(tag).state, 'succeeded');
+  const release = await downloads.acquire({ ...input, onStatus() {} });
+  assert.equal(responses.length, 1);
+  assert.deepEqual(await fs.readFile(input.destination), content);
+  await release();
+  assert.deepEqual(await client.jobs(owner), []);
+
+  const spec = { kind: 'download', tag, requestKey: hash('retryable'), size: content.length, sha256: hash(content), url };
+  const [a, b] = await Promise.all([client.submit(owner, spec), client.submit(owner, spec)]);
+  assert.equal(a.jobId, b.jobId);
+  await assert.rejects(client.submit(owner, { ...spec, size: 1 }), { code: 'request_conflict' });
+  await eventually(() => responses.length === 2);
+  process.kill(health.pid, 'SIGKILL');
+  await eventually(() => { try { process.kill(health.pid, 0); } catch { return true; } });
+  pids.delete(health.pid);
+  const next = await client.health();
+  pids.add(next.pid);
+  const interrupted = await client.job(owner, a.jobId);
+  assert.equal(interrupted.errorCode, 'interrupted');
+  assert.ok(interrupted.revision > a.revision);
+  await assert.rejects(fs.stat(path.join(home, 'hostd/jobs', a.jobId + '.part')), { code: 'ENOENT' });
+  const retry = downloads.acquire({ ...input, onStatus() {} });
+  await eventually(() => responses.length === 3);
+  responses[2].end(content.subarray(1));
+  await (await retry)();
+
+  const cancelJob = await client.submit(owner, { ...spec, requestKey: hash('cancel') });
+  await client.cancel(owner, cancelJob.jobId);
+  await eventually(async () => (await client.job(owner, cancelJob.jobId)).state === 'canceled');
+  assert.equal((await client.cancel(owner, cancelJob.jobId)).state, 'canceled');
+  const endpoint = path.join(home, 'hostd/endpoint');
+  await eventually(async () => !await fs.stat(endpoint).then(() => true, () => false));
+  pids.delete(next.pid);
 });
