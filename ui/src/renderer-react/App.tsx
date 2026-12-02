@@ -41,7 +41,7 @@ import {
   ToolDisplaySettingsProvider,
   type ToolDisplayMode,
 } from '@/components/chat/tool-display-settings';
-import { AppComposerContext, resourceContext, type AppComposerResource } from '@/lib/app-composer';
+import { AppComposerContext, InstalledAppsContext, resourceContext, type AppComposerResource } from '@/lib/app-composer';
 import { normalizeVisualizationAnnotation, type VisualizationAnnotation } from '../shared/visualization-annotation.mjs';
 import { reconcileComposerIntent, restoreComposerIntent, type ComposerIntent, type ComposerIntentState } from '@/lib/composer-intent';
 import { EmbeddedAppView } from '@/components/embedded-app-view';
@@ -685,12 +685,24 @@ export default function App() {
     ]);
   }, [refreshProjects, refreshSummaries]);
 
-  const refreshApps = React.useCallback(async () => {
-    const nextApps = await window.agentDesktop.listApps();
-    setApps(nextApps);
-    setAppsLoaded(true);
-    return nextApps;
+  // Apply catalog reads in order so a startup snapshot cannot overwrite a later App change.
+  const appReads = React.useRef<Promise<unknown>>(Promise.resolve());
+  const readApps = React.useCallback((appId?: string) => {
+    const read = appReads.current.then(async () => {
+      const rows = await window.agentDesktop.listApps(appId ? { appId } : undefined);
+      if (appId) {
+        setApps(previous => [...previous.filter(app => (app.id || app.name) !== appId), ...rows]
+          .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)));
+      } else {
+        setApps(rows);
+        setAppsLoaded(true);
+      }
+      return rows;
+    });
+    appReads.current = read.catch(() => {});
+    return read;
   }, []);
+  const refreshApps = React.useCallback(() => readApps(), [readApps]);
 
   const refreshAssistants = React.useCallback(async (mode?: 'local' | 'remote-direct') => {
     const requestId = ++assistantRefreshRequestIdRef.current;
@@ -708,13 +720,14 @@ export default function App() {
   }, []);
 
   React.useEffect(() => {
+    if (activeView !== 'projects') return;
     let active = true;
     void window.agentDesktop.getInstalledSkills().then(result => {
       const entries = result?.success ? result.data : result;
       if (active && Array.isArray(entries)) setProjectCreationSkills(entries as InstalledSkillOption[]);
     }).catch(() => {});
     return () => { active = false; };
-  }, []);
+  }, [activeView]);
 
 
   React.useEffect(() => {
@@ -1602,13 +1615,7 @@ export default function App() {
       if (changedName && changedName === embeddedAppName && payload?.action !== 'runtime') {
         setEmbeddedAppRevision((value) => value + 1);
       }
-      if (payload?.action === 'enabled' && changedName && typeof payload.enabled === 'boolean') {
-        setApps(previous => previous.map(app => (app.id || app.name) === changedName
-          ? { ...app, enabled: payload.enabled, ...(Array.isArray(payload.instances) ? { instances: payload.instances } : {}) }
-          : app));
-        return;
-      }
-      void refreshApps();
+      void readApps(changedName).catch(error => console.error('App 目录刷新失败', error));
     });
 
     const offSettingsChanged = window.agentDesktop.onSettingsChanged((payload) => {
@@ -1648,7 +1655,7 @@ export default function App() {
       offProjectCreation?.();
       offAssistantsChanged();
     };
-  }, [acknowledgeQueuedMessages, applyDesktopSettings, dismissPermissionNotice, embeddedAppName, loadAppVersions, navigateToHome, refreshApps, refreshAssistants, refreshProjects, refreshSummaries, selectedAssistant, showPermissionNotice, updateQuestionRequests]);
+  }, [acknowledgeQueuedMessages, applyDesktopSettings, dismissPermissionNotice, embeddedAppName, loadAppVersions, navigateToHome, readApps, refreshAssistants, refreshProjects, refreshSummaries, selectedAssistant, showPermissionNotice, updateQuestionRequests]);
 
   React.useEffect(() => {
     if (!activeSessionId || !activeDetail?.projectCreationMode) {
@@ -3142,6 +3149,7 @@ export default function App() {
 
   return (
     <AppToolSelectionContext.Provider value={{ apps: (activeSessionId ? activeDetail?.agentMode === 'remote-direct' : newSessionAgentMode === 'remote-direct') ? apps.filter(app => app.connectorApp) : apps, selectedIds: selectedToolAppIds, selectedServiceIds: selectedToolServiceIds, toggleService: id => handleToolServices(parseAppServiceKey(id)?.appId || '', [], id), setServices: handleToolServices, enabled: true, pending: appSelectionPending, nextTurn: Boolean(activeDetail?.appToolsPending), toggle: handleToggleToolApp, openManager: () => setActiveView('apps'), openConnectorManager: () => setActiveView('connectors') }}>
+    <InstalledAppsContext.Provider value={apps}>
     <AppComposerContext.Provider value={{ selection: appSelection, select: handleSelectAppResource, submitVisualizationAnnotation: async (sessionId, input) => {
       if (sessionId !== activeSessionIdRef.current || activeDetailRef.current?.agentMode === 'remote-direct' || activeDetailRef.current?.isSubAgent) throw new Error('请在原本地主会话提交标注');
       const annotation = normalizeVisualizationAnnotation(input);
@@ -3633,6 +3641,7 @@ export default function App() {
     </ToolDisplaySettingsProvider>
     </UserAvatarContext.Provider>
     </AppComposerContext.Provider>
+    </InstalledAppsContext.Provider>
     </AppToolSelectionContext.Provider>
   );
 }

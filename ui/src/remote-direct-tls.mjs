@@ -388,6 +388,24 @@ export function createRemoteDirectTrustStore({
     ensureTrusted,
     load,
     verifyCertificate,
+    // The control plane and its model gateway may use different ports on the
+    // same host. Use the same hostname/fingerprint scope as Electron above.
+    async nodeTlsOptions(hostname) {
+      await load();
+      const pins = [...records.values()].filter(record => record.hostname === normalizedHostname(hostname));
+      if (!pins.length) return {};
+      return {
+        ca: pins.map(record => record.pem),
+        rejectUnauthorized: true,
+        checkServerIdentity(host, cert) {
+          const identityError = tls.checkServerIdentity(host, cert);
+          if (identityError) return identityError;
+          if (!pins.some(record => record.fingerprint256 === cert.fingerprint256)) {
+            return Object.assign(new Error('模型服务证书与 Moss 保存的指纹不符。'), { code: CERTIFICATE_CHANGED_CODE });
+          }
+        },
+      };
+    },
     getRecords: () => [...records.values()].map(({ pem: _pem, ...record }) => ({ ...record })),
   };
 }

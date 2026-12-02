@@ -22,6 +22,19 @@ describe('terminal launch', () => {
     expect(launch.env.PATH.split(':').slice(0, 2)).toEqual(['/runtime', '/python/bin']);
   });
 
+  it('launches an installed Claude extension without Python and puts only its bin directory on the shell PATH', () => {
+    const claudeExtension = { command: 'claude', bin: '/app/dist/bin', launcher: '/app/dist/launcher.mjs' };
+    const input = { ...options, pythonPath: null, extensions: [claudeExtension] };
+    const repl = buildTerminalLaunch({ ...input, action: 'claude' });
+    expect(repl.shell).toBe(options.nodePath);
+    expect(repl.args).toEqual([claudeExtension.launcher]);
+    expect(repl.cwd).toBe(options.session.workspace);
+    const shell = buildTerminalLaunch({ ...input, action: 'terminal' });
+    expect(shell.env.PATH.split(':')[0]).toBe(claudeExtension.bin);
+    expect(options.env.PATH).toBe('/usr/bin:/bin');
+    expect(() => buildTerminalLaunch({ ...options, action: 'claude' })).toThrow('安装');
+  });
+
   it('starts a new CLI or resumes the desktop transcript, without confusing UI and engine IDs', () => {
     const fresh = buildTerminalLaunch({ ...options, action: 'new' });
     const resumed = buildTerminalLaunch({ ...options, action: 'resume' });

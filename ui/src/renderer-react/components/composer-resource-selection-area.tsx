@@ -28,7 +28,7 @@ type ComposerResourceSelectionAreaProps = {
   appResourcesAvailable?: boolean;
   selectedAppResource?: AppComposerResource | null;
   onSelectAppResource?: (resource: AppComposerResource | null) => void;
-  onAppResourceQuery?: (query: string) => void;
+  onAppResourceQuery?: (query: string | null) => void;
   onMoreAppResources?: () => void;
   assistants?: InstalledAssistant[];
   selectedAssistant?: InstalledAssistant | null;
@@ -177,7 +177,11 @@ export function ComposerResourceSelectionArea({
   const displayedTab = openTab ?? activeTab;
   const pickerOpen = openTab !== null || open;
   React.useEffect(() => { if (!pickerOpen || !['apps', 'connectors'].includes(displayedTab) || !serviceApp) setServiceAppId(null) }, [pickerOpen, displayedTab, serviceApp]);
-  React.useEffect(() => { if (pickerOpen && displayedTab === 'workflows') onAppResourceQuery?.(query) }, [query, displayedTab, pickerOpen, onAppResourceQuery]);
+  React.useEffect(() => {
+    if (!pickerOpen || displayedTab !== 'workflows') return;
+    onAppResourceQuery?.(query);
+    return () => onAppResourceQuery?.(null);
+  }, [query, displayedTab, pickerOpen, onAppResourceQuery]);
 
   React.useEffect(() => {
     if (!tabs.includes(activeTab)) setActiveTab(tabs[0] ?? 'skills');

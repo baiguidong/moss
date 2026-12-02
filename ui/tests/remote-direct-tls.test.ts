@@ -91,6 +91,15 @@ describe('remote direct TLS trust store', () => {
       expect(trusted.caBundlePath).toBe(path.join(trustDir, 'trusted-ca-bundle.pem'));
       expect(process.env.NODE_EXTRA_CA_CERTS).toBe(trusted.caBundlePath);
 
+      const nodeOptions = await store.nodeTlsOptions('moss.example.com');
+      expect(nodeOptions.ca).toEqual([observed.pem]);
+      expect(nodeOptions.rejectUnauthorized).toBe(true);
+      const peer = new X509Certificate(observed.pem).toLegacyObject();
+      expect(nodeOptions.checkServerIdentity('moss.example.com', peer)).toBeUndefined();
+      expect(nodeOptions.checkServerIdentity('other.example.com', peer)).toBeInstanceOf(Error);
+      expect(nodeOptions.checkServerIdentity('moss.example.com', { ...peer, fingerprint256: 'changed' })?.code).toBe('REMOTE_CERTIFICATE_CHANGED');
+      expect(await store.nodeTlsOptions('other.example.com')).toEqual({});
+
       let verificationResult: number | undefined;
       const electronFingerprint = `sha256/${Buffer.from(
         observed.fingerprint256.replaceAll(':', ''),

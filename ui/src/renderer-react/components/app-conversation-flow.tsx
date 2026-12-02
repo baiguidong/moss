@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { GitFork, PanelLeftClose, Square } from 'lucide-react';
-import { AppComposerContext } from '@/lib/app-composer';
+import { AppComposerContext, InstalledAppsContext } from '@/lib/app-composer';
 import { EmbeddedAppView } from './embedded-app-view';
 import type { BackgroundTaskInfo } from '@/types';
 
@@ -17,12 +17,9 @@ export function AppConversationFlow({ sessionId, tasks, children, suspended = fa
   }, [sessionId]);
   const [selected, setSelected] = React.useState('');
   const [collapsed, setCollapsed] = React.useState(() => sessionStorage.getItem(`app-flow:${sessionId}`) === 'collapsed');
-  const [available, setAvailable] = React.useState(true);
+  const apps = React.useContext(InstalledAppsContext);
+  const available = apps.some(app => (app.id === 'moss.workflow' || app.name === 'moss.workflow') && app.enabled);
   React.useEffect(() => { setSelected(''); setCollapsed(sessionStorage.getItem(`app-flow:${sessionId}`) === 'collapsed') }, [sessionId]);
-  React.useEffect(() => {
-    const refresh = () => void window.agentDesktop.listApps().then(apps => setAvailable(apps.some(app => (app.id === 'moss.workflow' || app.name === 'moss.workflow') && app.enabled)));
-    refresh(); return window.agentDesktop.onAppsChanged(refresh);
-  }, []);
   const task = entries.find(e => e.id === selected) || entries.at(-1);
   const definitionView = selection?.route && selection.appId === 'moss.workflow' ? selection : savedView;
   const preview = definitionView?.route && (!task || selected === 'preview') ? definitionView : null;

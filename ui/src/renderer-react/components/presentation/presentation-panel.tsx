@@ -2,8 +2,8 @@ import { CreationStatus, type CreationInfo } from './creation-status';
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { WindowToolbarContext } from '@/components/window-chrome';
-import { ArrowLeft, Pin, PinOff, FolderOpen, Globe2, PanelsTopLeft, ListChecks, ChevronDown, MoreHorizontal, Blocks } from 'lucide-react';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuRadioGroup, DropdownMenuRadioItem } from '@/components/ui/dropdown-menu';
+import { ArrowLeft, Pin, FolderOpen, Globe2, PanelsTopLeft, ListChecks, ChevronDown, MoreHorizontal, Blocks } from 'lucide-react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuCheckboxItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import './presentation-panel.css';
 import { PreviewDrawer } from '@/components/preview-drawer';
@@ -96,27 +96,32 @@ export function PresentationToolbar({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      {hiddenViews.length > 0 && <div className="presentation-navigation-more">
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button type="button" aria-label="更多右侧视图" title="更多右侧视图" className={iconButton}>
-              <MoreHorizontal size={15}/>
-            </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-44" aria-label="更多右侧视图">
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button type="button" aria-label="右栏更多操作" title="更多操作" className={iconButton}>
+            <MoreHorizontal size={15}/>
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-44" aria-label="右栏更多操作">
+          {hiddenViews.length > 0 && <>
             <DropdownMenuRadioGroup value={activeView} onValueChange={selectView}>
-              {hiddenViews.map(({ id, title, icon: Icon, count }) => <DropdownMenuRadioItem key={id} value={id} className="text-xs">
-                <Icon size={13}/><span>{title}</span>{count > 0 && <span className="ml-auto text-muted-foreground tabular-nums">{count}</span>}
+              {hiddenViews.map(({ id, title, icon: Icon }) => <DropdownMenuRadioItem key={id} value={id} className="text-xs">
+                <Icon size={13}/><span>{title}</span>
               </DropdownMenuRadioItem>)}
             </DropdownMenuRadioGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>}
-      <label className="flex h-7 shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded px-1 text-muted-foreground hover:bg-muted" title={followHelp}>
-        <input aria-label="跟随新结果" className="h-3 w-3 accent-primary" type="checkbox" checked={state?.autoFollow ?? true} onChange={e => action({ type: 'follow', value: e.target.checked })}/>
-        <span className="presentation-follow-label">跟随新结果</span>
-      </label>
-      <button type="button" className={iconButton} aria-label={state?.pinnedId ? '取消固定内容' : '固定当前内容'} title={state?.pinnedId ? '取消固定' : '固定当前内容'} disabled={!state || tasksActive} onClick={() => action({ type: 'pin', value: !state?.pinnedId })}>{state?.pinnedId ? <PinOff size={14}/> : <Pin size={14}/>}</button>
+            <DropdownMenuSeparator/>
+          </>}
+          <DropdownMenuCheckboxItem className="text-xs" checked={state?.autoFollow ?? true} disabled={!state}
+            title={followHelp} onCheckedChange={value => action({ type: 'follow', value })}>
+            跟随新结果
+          </DropdownMenuCheckboxItem>
+          {!tasksActive && (activeResource?.kind !== 'file' || activeResource.availability === 'expired' || activeResource.availability === 'unavailable') &&
+            <DropdownMenuCheckboxItem className="text-xs" checked={Boolean(state?.pinnedId)} disabled={!state}
+              onCheckedChange={value => action({ type: 'pin', value })}>
+              固定当前内容
+            </DropdownMenuCheckboxItem>}
+        </DropdownMenuContent>
+      </DropdownMenu>
     </div>
   </div>;
   return toolbarTarget ? createPortal(toolbar, toolbarTarget) : toolbar;
@@ -126,10 +131,9 @@ function ResourceNavigation({ resource, snapshot, action }: { resource: Presenta
   const { presentationTabbed } = React.useContext(WindowToolbarContext);
   const openedIds = new Set([...snapshot.state.openedIds, resource.id]);
   const items = snapshot.resources.filter(item => openedIds.has(item.id));
-  if (items.length < 2) return <span title={resource.title} className="block truncate px-2 text-xs">{resource.title}</span>;
-  return <DropdownMenu>
+  const selector = items.length < 2 ? <span title={resource.title} className="block truncate px-2 text-xs">{resource.title}</span> : <DropdownMenu>
     <DropdownMenuTrigger asChild>
-      <button type="button" aria-label="切换已打开内容" title={resource.title} className="flex h-7 w-full min-w-0 items-center gap-2 rounded px-2 text-left text-xs hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      <button type="button" aria-label="切换已打开内容" title={resource.title} className="flex h-7 min-w-0 items-center gap-2 rounded px-2 text-left text-xs hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         <span className="min-w-0 flex-1 truncate">{presentationTabbed ? `已打开 ${items.length} 项` : resource.title}</span><ChevronDown size={13} className="shrink-0"/>
       </button>
     </DropdownMenuTrigger>
@@ -144,6 +148,16 @@ function ResourceNavigation({ resource, snapshot, action }: { resource: Presenta
       </DropdownMenuRadioGroup>
     </DropdownMenuContent>
   </DropdownMenu>;
+  const pinned = snapshot.state.pinnedId === resource.id;
+  const pinLabel = pinned ? '取消固定内容' : '固定当前内容';
+  return <div className="flex min-w-0 items-center gap-1">
+    {selector}
+    <button type="button" aria-label={pinLabel} aria-pressed={pinned} title={pinLabel}
+      className={cn('flex h-7 shrink-0 items-center gap-1 rounded px-1.5 text-xs text-muted-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', pinned && 'bg-muted text-primary')}
+      onClick={() => action({ type: 'pin', value: !pinned })}>
+      <Pin size={13}/>{pinned && <span>已固定</span>}
+    </button>
+  </div>;
 }
 
 type RendererProps = { resource: PresentationResource; snapshot: PresentationSnapshot; action: Action; onReady: () => void; onError: (message: string) => void };

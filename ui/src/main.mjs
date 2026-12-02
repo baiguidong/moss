@@ -76,6 +76,8 @@ import { sourceHash as hashAuthoringArtifact } from './apps/app-authoring-source
 import { createWebInteractions } from './web/interactions.mjs';
 import { createWebApps } from './web/apps.mjs';
 import { createWebOAuth } from './web/oauth.mjs';
+import { registerTerminalChat } from './apps/app-terminal-chat.mjs';
+import { terminalApps, resolveAppTerminal } from './apps/app-terminal.mjs';
 import { createWebTerminals } from './web/terminal.mjs';
 import { createOfflineAwareFetch } from './remote-network-fetch.mjs';
 import { registerProcessOutputErrorHandlers } from './process-output.mjs';
@@ -152,6 +154,7 @@ import {
 import {
   createMossAppEventHandler,
   listAllStoredApps,
+  listAllStoredAppsAsync,
 } from './app-ipc.mjs';
 import { BuiltinApps, publishBuiltinPackage, verifyBuiltinInstallation } from './apps/builtin-apps.mjs';
 import { createAppUninstallHandler } from './apps/app-uninstall.mjs';
@@ -161,6 +164,7 @@ import {
   APP_KINDS,
   deleteApp,
   getPublishedApp,
+  getListedApp,
   listAppVersions,
   publishAppFromBuild,
   readAppManifestFromDir,
@@ -7913,7 +7917,10 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     mossHome: MOSS_HOME,
     appsDir: APPS_DIR,
     nodeExecutable: managedNode.installed ? managedNode.path : process.execPath,
-    getManifestMetadata: installation => listAllStoredApps().find(stored => stored.id === installation.appId && stored.currentVersion === installation.activeVersion)?.manifest,
+    getManifestMetadata: installation => {
+      const stored = getListedApp(installation.appId);
+      return stored?.currentVersion === installation.activeVersion ? stored?.manifest : undefined;
+    },
     shouldRestoreInstance: shouldRestoreBackgroundApp,
     prepareBackend: async (_record, supervisor) => {
       if (getManagedRuntimeEnvOptions().node) await ensureManagedRuntimeOnUse('node');
@@ -8230,7 +8237,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
   });
   setAppInstallationActivation(app => emitAppsChanged({ action: 'install', app }));
   const registerStoredApps = async (signal) => {
-    for (const installed of listAllStoredApps()) {
+    for (const installed of await listAllStoredAppsAsync()) {
       if (signal?.aborted) break;
       if (!installed.currentVersion) continue;
       // Restore has already verified current installations. Registering them
@@ -8359,7 +8366,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
   // Only installed App packages can activate services; legacy folders never install Apps.
   if (isWebHost) {
     await connectorAppHost.refresh();
-    connectorAppHost.finishUpgrade(listAllStoredApps());
+    connectorAppHost.finishUpgrade(await listAllStoredAppsAsync());
   }
 
   appMarketplaceService = createAppMarketplaceService({
@@ -8460,17 +8467,34 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     },
   });
   registerAgentIpcHandlers(resourceIpc);
-  const resolveTerminalLaunch = async ({ sessionId, action } = {}) => {
+  const resolveTerminalLaunch = async ({ sessionId, action } = {}, fromApp = false) => {
       assertUpdateWorkAllowed();
-      const sessionRecord = getSessionRecord(sessionId);
+      const extensions = [];
+      for (const command of Object.keys(terminalApps)) {
+        if (isWebHost || (Object.hasOwn(terminalApps, action) && command !== action)) continue;
+        const extension = await resolveAppTerminal(command, appRuntime, getConfiguredRuntimeModelSettings, enterpriseAccountTrustStore).catch(error => {
+          if (action === command) throw error;
+          mossLog('warn', 'terminal', '无法加载 ' + command + ' 终端扩展');
+        });
+        if (extension) extensions.push(extension);
+      }
+      let sessionRecord;
+      if (fromApp && !sessionId) {
+        const extension = extensions.find(item => item.command === action);
+        if (!extension) throw new Error('请先安装并启用编程终端 App。');
+        const workspace = path.join(extension.data, 'workspace');
+        await fsp.mkdir(workspace, { recursive: true, mode: 0o700 });
+        sessionRecord = { workspace, title: action, agentMode: 'local' };
+      } else sessionRecord = getSessionRecord(sessionId);
       await waitForManagedRuntimesBeforeLocalSession();
       assertUpdateWorkAllowed();
-      await localTranscriptSync.refresh(sessionRecord);
+      if (!Object.hasOwn(terminalApps, action)) await localTranscriptSync.refresh(sessionRecord);
       const managedRuntimes = getManagedRuntimeStatus();
       return buildTerminalLaunch({
         action,
         session: sessionRecord,
-        transcriptPath: getLocalSessionTranscriptPath(sessionRecord),
+        extensions,
+        transcriptPath: action === 'resume' ? getLocalSessionTranscriptPath(sessionRecord) : null,
         cliPath: app.isPackaged
           ? path.join(process.resourcesPath, 'cli', 'cli.js')
           : path.join(repoRoot, 'bin', 'cli.js'),
@@ -8482,6 +8506,17 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
   if (isWebHost) {
     webTerminals = createWebTerminals({ registry: ipcMain, resolveLaunch: resolveTerminalLaunch });
   } else {
+    const resolveInstalledTerminal = async event => {
+      const state = getAppWindowStateBySender(event.sender);
+      const action = Object.keys(terminalApps).find(command => terminalApps[command] === state.id);
+      if (!action || state.runtime !== appRuntime || state.source?.mode === 'preview'
+          || state.version !== appRuntime.getInstallation(state.id)?.activeVersion) throw new Error('请从已安装的编程终端 App 打开。');
+      const launch = await resolveTerminalLaunch({ action, sessionId: state.sessionId }, true);
+      assertUpdateWorkAllowed();
+      return launch;
+    };
+    updateGuardedAppIpc.handle('app-ui:open-terminal', async event => terminalManager.openWindow(await resolveInstalledTerminal(event)));
+    registerTerminalChat(updateGuardedAppIpc, resolveInstalledTerminal);
     terminalManager = registerTerminalIpc({
     ipcMain, app, BrowserWindow,
     canOpen: (sender) => !appQuitting && !appQuitPending && !updateInstallPreparation.isPreparing() && sender === mainWindow?.webContents,
@@ -8666,7 +8701,8 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
       if (restoreSignal.aborted) return;
       appRuntimeRestorePromise = (async () => {
         const startedAt = Date.now();
-        const startupApps = listAllStoredApps();
+        const startupApps = await listAllStoredAppsAsync();
+        if (restoreSignal.aborted) return;
         deferredUiVersions = new Map(startupApps
           .filter(stored => stored.manifest && !stored.manifest.backend && stored.currentVersion)
           .map(stored => [stored.id, stored.currentVersion]));
@@ -10781,17 +10817,20 @@ function enabledAppContributions(manifest, installation) {
 }
 
 let appListPending = null;
-ipcMain.handle('app:list', () => {
+ipcMain.handle('app:list', (_event, options) => {
+  if (options?.appId) return listAppsForRenderer(options.appId);
   if (!appListPending) {
     appListPending = listAppsForRenderer().finally(() => { appListPending = null; });
   }
   return appListPending;
 });
 
-async function listAppsForRenderer() {
+async function listAppsForRenderer(appId) {
   const results = [];
-  const storedApps = listAllStoredApps();
-  const connectorRecords = new Map((await listInstalledConnectors()).map(item => [item.id, item]));
+  const storedApps = appId ? [getListedApp(appId)].filter(Boolean) : await listAllStoredAppsAsync();
+  if (!storedApps.length) return results;
+  const connectors = storedApps.some(app => app.manifest?.connectorApp) ? await listInstalledConnectors() : [];
+  const connectorRecords = new Map(connectors.map(item => [item.id, item]));
   for (const stored of storedApps) {
     const { filePath, entryPath, versionDir, manifest, ...appEntry } = stored;
     let runtimeState = null;

@@ -1,5 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
+import { InstalledAppsContext } from '@/lib/app-composer';
 import { ComposerPanel } from '@/components/chat-area';
 import { ComposerResourceSelectionArea } from '@/components/composer-resource-selection-area';
 import { AppToolSelectionContext } from '@/lib/app-tool-selection';
@@ -7,13 +8,18 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import type { StoredApp } from '@/types';
 import '@/globals.css';
 
+const resourceQueries: string[] = [];
+Object.assign(window, { resourceQueries });
 window.agentDesktop = {
   onAppsChanged: () => () => {}, onEvent: () => () => {},
-  listAppResources: async () => ({ providers: [], items: [] }),
+  listAppResources: async ({ query }: { query: string }) => {
+    resourceQueries.push(query);
+    return { providers: [{ id: 'native/list', title: '项目' }], items: [{ appId: 'native', providerId: 'native/list', title: '测试工作流' }] };
+  },
   getInstalledSkills: async () => ({ success: true, data: [] }),
 } as unknown as typeof window.agentDesktop;
 const apps = [
-  { id: 'native', name: 'native', title: '目录工具', category: 'knowledge', keywords: ['Catalog'], description: '查找目录', enabled: true, toolScope: 'session', agentTools: [{ id: 'search', title: '搜索', description: '查找', effect: 'read' }] },
+  { id: 'native', name: 'native', title: '目录工具', category: 'knowledge', keywords: ['Catalog'], description: '查找目录', enabled: true, toolScope: 'session', contributes: { resourceProviders: [{ listAction: 'list' }] }, agentTools: [{ id: 'search', title: '搜索', description: '查找', effect: 'read' }] },
   { id: 'mcp', name: 'mcp', title: 'MCP 工具', category: 'ai', enabled: true, toolScope: 'global', mcpServices: [{ status: 'unchecked', tools: [] }] },
   { id: 'ui-only', name: 'ui-only', title: '纯页面' },
   { id: 'disabled', name: 'disabled', title: '文件系统', category: 'knowledge', enabled: false, agentTools: [{ id: 'read' }] },
@@ -42,7 +48,7 @@ function Fixture() {
   const [picker, setPicker] = React.useState<'apps' | null>(null);
   const [nativeEnabled, setNativeEnabled] = React.useState(true);
   const toggle = (id: string) => setSelections(previous => ({ ...previous, [session]: previous[session].includes(id) ? previous[session].filter(item => item !== id) : [...previous[session], id] }));
-  return <TooltipProvider><AppToolSelectionContext.Provider value={{ selectedServiceIds: serviceSelections[session], toggleService: id => setServiceSelections(previous => ({ ...previous, [session]: previous[session].includes(id) ? previous[session].filter(value => value !== id) : [...previous[session], id] })), setServices: (_appId, ids) => setServiceSelections(previous => ({ ...previous, [session]: ids })), apps: [...apps, ...(servicesEnabled ? [serviceApp] : [])].map(app => app.id === 'native' ? { ...app, enabled: nativeEnabled } : app), selectedIds: selections[session], enabled: true, pending: false, nextTurn: false, toggle, openManager: () => {} }}>
+  return <TooltipProvider><InstalledAppsContext.Provider value={nativeEnabled ? apps : []}><AppToolSelectionContext.Provider value={{ selectedServiceIds: serviceSelections[session], toggleService: id => setServiceSelections(previous => ({ ...previous, [session]: previous[session].includes(id) ? previous[session].filter(value => value !== id) : [...previous[session], id] })), setServices: (_appId, ids) => setServiceSelections(previous => ({ ...previous, [session]: ids })), apps: [...apps, ...(servicesEnabled ? [serviceApp] : [])].map(app => app.id === 'native' ? { ...app, enabled: nativeEnabled } : app), selectedIds: selections[session], enabled: true, pending: false, nextTurn: false, toggle, openManager: () => {} }}>
     <main style={{ padding: 32, paddingTop: 360, maxWidth: 850 }}>
       <button data-switch onClick={() => { setSession(previous => previous === 'a' ? 'b' : 'a'); setValue(''); }}>切换会话</button>
       <button data-picker onClick={() => setPicker('apps')}>打开 App 资源</button>
@@ -54,6 +60,6 @@ function Fixture() {
         onComposerIntentChange={() => {}} onSend={() => {}} />
       <ComposerResourceSelectionArea openTab={picker} onOpenTabChange={() => setPicker(null)} triggerVisible={false} />
     </main>
-  </AppToolSelectionContext.Provider></TooltipProvider>;
+  </AppToolSelectionContext.Provider></InstalledAppsContext.Provider></TooltipProvider>;
 }
 createRoot(document.getElementById('root')!).render(<Fixture />);

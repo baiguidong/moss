@@ -11,7 +11,7 @@ const webStart = source.indexOf('    setTimeout(() => {', source.indexOf('const 
 const webSource = source.slice(webStart, source.indexOf('\n  } else {', webStart));
 
 for (const mode of ['desktop', 'web']) {
-  for (const phase of ['register', 'restore', 'recover', 'mcp', 'connector', 'none']) {
+  for (const phase of [...(mode === 'desktop' ? ['catalog-read'] : []), 'register', 'restore', 'recover', 'mcp', 'connector', 'none']) {
     test(`${mode} startup cancellation at ${phase} preserves the service lifecycle`, async () => {
       let entered, release;
       const paused = new Promise(resolve => { entered = resolve; });
@@ -28,6 +28,7 @@ for (const mode of ['desktop', 'web']) {
         mainWindow: { webContents: {} }, backgroundStarted: false,
         appRuntimeRestorePromise: null, appRuntimeRestorePending: true,
         listAllStoredApps: () => apps,
+        listAllStoredAppsAsync: async () => { await step('catalog-read'); return apps; },
         registerStoredApps: () => step('register'),
         appRuntime: {
           restoreBackground: () => step('restore'),
@@ -58,7 +59,7 @@ for (const mode of ['desktop', 'web']) {
       const pending = context.appRuntimeRestorePromise;
       if (phase === 'none') {
         await pending;
-        assert.deepEqual(calls, ['register', 'restore', 'recover', 'mcp', 'channel', 'connector', 'task-notifications', 'mail-start', 'cron-start', 'teams-start', 'coordinator-start', ...(mode === 'desktop' ? ['catalog'] : [])]);
+        assert.deepEqual(calls, [...(mode === 'desktop' ? ['catalog-read'] : []), 'register', 'restore', 'recover', 'mcp', 'channel', 'connector', 'task-notifications', 'mail-start', 'cron-start', 'teams-start', 'coordinator-start', ...(mode === 'desktop' ? ['catalog'] : [])]);
         return;
       }
       await paused;

@@ -186,8 +186,12 @@ describe('App V2 registry hydration', () => {
 
     const modulePath = path.resolve(import.meta.dir, '../src/app-platform.mjs')
     const result = spawnSync(process.execPath, ['--input-type=module', '-e', `
-      import { listAppsFromRegistry, getPublishedApp } from ${JSON.stringify(modulePath)};
-      const apps = listAppsFromRegistry();
+      import assert from 'node:assert/strict';
+      import { listAppsFromRegistry, listAppsFromRegistryAsync, getListedApp, getPublishedApp } from ${JSON.stringify(modulePath)};
+      const apps = await listAppsFromRegistryAsync();
+      assert.deepEqual(apps, listAppsFromRegistry());
+      assert.deepEqual(getListedApp('fixture.registry-v2'), apps[0]);
+      assert.equal(getListedApp('stale-legacy'), null);
       console.log(JSON.stringify(apps.map((app) => ({
         id: app.id,
         hasManifest: Boolean(app.manifest),

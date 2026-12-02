@@ -15,6 +15,7 @@ import * as fs from 'node:fs'
 import os from 'node:os';
 import {
   listAppsFromRegistry,
+  listAppsFromRegistryAsync,
 } from './app-platform.mjs'
 import { MOSS_HOME } from './moss-home.mjs'
 
@@ -107,9 +108,16 @@ export function registerJsonFileIpc(name, filePath, options = {}) {
   }));
 }
 
-export function listAllStoredApps() {
-  const apps = listAppsFromRegistry()
+function sortStoredApps(apps) {
   return apps.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
+}
+
+export function listAllStoredApps() {
+  return sortStoredApps(listAppsFromRegistry())
+}
+
+export async function listAllStoredAppsAsync() {
+  return sortStoredApps(await listAppsFromRegistryAsync())
 }
 
 // ============================================================================

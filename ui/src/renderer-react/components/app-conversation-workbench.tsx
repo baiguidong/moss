@@ -1,23 +1,17 @@
 import * as React from 'react';
 import { ArrowLeft, GitBranch } from 'lucide-react';
-import { AppComposerContext } from '@/lib/app-composer';
+import { AppComposerContext, InstalledAppsContext } from '@/lib/app-composer';
 import { conversationView, conversationWorkbenchEntries, conversationWorkbenchRoute, type ConversationWorkbenchEntry } from '@/lib/app-conversation-workbench';
 import { EmbeddedAppView } from './embedded-app-view';
-import type { BackgroundTaskInfo, StoredApp } from '@/types';
+import type { BackgroundTaskInfo } from '@/types';
 
 const labels: Record<string, string> = { running: '进行中', completed: '已完成', failed: '失败', cancelled: '已停止', interrupted: '已中断' };
 export function useAppConversationWorkbench(sessionId: string | undefined, tasks: BackgroundTaskInfo[]) {
   const { selection } = React.useContext(AppComposerContext);
-  const [apps, setApps] = React.useState<StoredApp[]>([]);
+  const apps = React.useContext(InstalledAppsContext);
   const [ledger, setLedger] = React.useState<{ sessionId?: string; events: any[] }>({ events: [] });
   const [choice, setChoice] = React.useState<{ sessionId?: string; key: string }>({ key: '' });
   const [visibility, setVisibility] = React.useState<{ sessionId?: string; open: boolean; mounted: boolean }>({ open: false, mounted: false });
-  React.useEffect(() => {
-    let active = true;
-    const refresh = () => void window.agentDesktop.listApps().then(value => { if (active) setApps(value) }).catch(() => {});
-    refresh(); const off = window.agentDesktop.onAppsChanged(refresh);
-    return () => { active = false; off() };
-  }, []);
   React.useEffect(() => {
     let active = true; const arrived: any[] = [];
     setLedger({ sessionId, events: [] });

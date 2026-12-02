@@ -220,6 +220,7 @@
       ],
       "description": "Primary App entry: more for a workspace, details for Core details with declared settings, settings for legacy settings pages, none for background Apps. Details requires Host API >=3.22.0.",
       "properties": {
+        "terminal": { "enum": ["claude", "codex", "opencode"], "description": "Offer the installed App CLI in desktop terminal menus." },
         "location": {
           "enum": [
             "more",

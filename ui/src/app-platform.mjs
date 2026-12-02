@@ -5,6 +5,7 @@ import path from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
+import { setImmediate as yieldToEventLoop } from 'node:timers/promises'
 import semver from 'semver'
 import {
   AppPackageStore,
@@ -293,78 +294,117 @@ export function getPublishedApp(appId, version = null) {
   }
 }
 
-export function listAppsFromRegistry() {
-  const stat = fs.statSync(APP_REGISTRY_PATH, { throwIfNoEntry: false })
-  const revision = `${stat?.mtimeMs || 0}:${stat?.size || 0}`
-  if (listedRegistryCache?.revision === revision) return listedRegistryCache.apps.map(app => ({ ...app }))
-  const apps = readAppRegistry().apps.flatMap((app) => {
-    const currentVersion = readJsonFile(getAppCurrentPath(app.id), {})?.version || app.currentVersion || null
-    if (!currentVersion) return []
-    let published
+function readRegistryEntry(app) {
+  const currentVersion = readJsonFile(getAppCurrentPath(app.id), {})?.version || app.currentVersion || null
+  if (!currentVersion) return null
+  let published
+  try {
+    const versionDir = getAppVersionDir(app.id, currentVersion)
+    const manifest = app.currentVersion === currentVersion && app.manifest
+      ? validateAppManifest(app.manifest) : readAppManifestFromDir(versionDir)
+    if (manifest.id !== app.id || manifest.version !== currentVersion) throw new Error(`Stored App package identity mismatch: expected ${app.id}@${currentVersion}`)
+    published = { id: manifest.id, manifest, version: currentVersion, versionDir, displayName: manifest.displayName,
+      title: manifest.displayName, description: manifest.description, category: getAppCategoryForApp(manifest).id, discovery: getAppCatalogDiscovery(manifest),
+      connectorApp: manifest.connectorApp, keywords: manifest.keywords, icon: app.icon || '',
+      width: manifest.ui?.window?.width || 1100, height: manifest.ui?.window?.height || 760,
+      resizable: manifest.ui?.window?.resizable !== false, filePath: null, entryPath: null }
+  } catch (error) {
+    const packageError = error instanceof Error ? error.message : String(error)
+    let requiredHostApi = null
     try {
-      const versionDir = getAppVersionDir(app.id, currentVersion)
-      const manifest = app.currentVersion === currentVersion && app.manifest
-        ? validateAppManifest(app.manifest) : readAppManifestFromDir(versionDir)
-      if (manifest.id !== app.id || manifest.version !== currentVersion) throw new Error(`Stored App package identity mismatch: expected ${app.id}@${currentVersion}`)
-      published = { id: manifest.id, manifest, version: currentVersion, versionDir, displayName: manifest.displayName,
-        title: manifest.displayName, description: manifest.description, category: getAppCategoryForApp(manifest).id, discovery: getAppCatalogDiscovery(manifest),
-        connectorApp: manifest.connectorApp, keywords: manifest.keywords, icon: app.icon || '',
-        width: manifest.ui?.window?.width || 1100, height: manifest.ui?.window?.height || 760,
-        resizable: manifest.ui?.window?.resizable !== false, filePath: null, entryPath: null }
-    } catch (error) {
-      const packageError = error instanceof Error ? error.message : String(error)
-      let requiredHostApi = null
-      try {
-        const rawHostApi = readJsonFile(path.join(getAppVersionDir(app.id, currentVersion), 'app.moss.json'), {})?.hostApi
-        requiredHostApi = typeof rawHostApi === 'string' ? rawHostApi : null
-      } catch {}
-      return [{
-        ...app,
-        id: app.id,
-        name: app.id,
-        kind: 'app',
-        displayName: app.displayName || app.title || app.id,
-        title: app.title || app.displayName || app.id,
-        description: app.description || '',
-        icon: app.icon || '',
-        width: Number(app.width) || 1100,
-        height: Number(app.height) || 760,
-        resizable: app.resizable !== false,
-        manifest: null,
-        // Keep only display metadata for the same installed version; this never authorizes launch.
-        navigation: app.currentVersion === currentVersion ? app.navigation : undefined,
-        uiContributes: app.currentVersion === currentVersion ? app.uiContributes : undefined,
-        filePath: null,
-        entryPath: null,
-        currentVersion,
-        currentVersionId: currentVersion,
-        latestVersion: app.latestVersion || currentVersion,
-        latestVersionId: app.latestVersionId || currentVersion,
-        versionCount: app.versionCount || 1,
-        packageStatus: error?.code === APP_ERROR_CODES.incompatibleHost ? 'incompatible' : 'invalid',
-        packageError,
-        requiredHostApi,
-      }]
-    }
-    return [{
+      const rawHostApi = readJsonFile(path.join(getAppVersionDir(app.id, currentVersion), 'app.moss.json'), {})?.hostApi
+      requiredHostApi = typeof rawHostApi === 'string' ? rawHostApi : null
+    } catch {}
+    return {
       ...app,
-      ...published,
-      kind: 'app',
+      id: app.id,
       name: app.id,
+      kind: 'app',
+      displayName: app.displayName || app.title || app.id,
+      title: app.title || app.displayName || app.id,
+      description: app.description || '',
+      icon: app.icon || '',
+      width: Number(app.width) || 1100,
+      height: Number(app.height) || 760,
+      resizable: app.resizable !== false,
+      manifest: null,
+      // Keep only display metadata for the same installed version; this never authorizes launch.
+      navigation: app.currentVersion === currentVersion ? app.navigation : undefined,
+      uiContributes: app.currentVersion === currentVersion ? app.uiContributes : undefined,
+      filePath: null,
+      entryPath: null,
       currentVersion,
       currentVersionId: currentVersion,
       latestVersion: app.latestVersion || currentVersion,
       latestVersionId: app.latestVersionId || currentVersion,
       versionCount: app.versionCount || 1,
-      createdAt: app.createdAt,
-      updatedAt: app.updatedAt,
-      packageStatus: 'ready',
-      packageError: null,
-      requiredHostApi: published.manifest.hostApi,
-    }]
-  })
-  listedRegistryCache = { revision, apps }
-  return apps.map(app => ({ ...app }))
+      packageStatus: error?.code === APP_ERROR_CODES.incompatibleHost ? 'incompatible' : 'invalid',
+      packageError,
+      requiredHostApi,
+    }
+  }
+  return {
+    ...app,
+    ...published,
+    kind: 'app',
+    name: app.id,
+    currentVersion,
+    currentVersionId: currentVersion,
+    latestVersion: app.latestVersion || currentVersion,
+    latestVersionId: app.latestVersionId || currentVersion,
+    versionCount: app.versionCount || 1,
+    createdAt: app.createdAt,
+    updatedAt: app.updatedAt,
+    packageStatus: 'ready',
+    packageError: null,
+    requiredHostApi: published.manifest.hostApi,
+  }
+}
+
+function registryCatalog() {
+  const stat = fs.statSync(APP_REGISTRY_PATH, { throwIfNoEntry: false })
+  const revision = `${stat?.mtimeMs || 0}:${stat?.size || 0}`
+  if (listedRegistryCache?.revision !== revision) {
+    const entries = new Map(readAppRegistry().apps.map(app => [app.id, app]))
+    listedRegistryCache = { revision, entries, rows: new Map() }
+  }
+  return listedRegistryCache
+}
+
+function listedApp(catalog, id) {
+  if (!catalog.entries.has(id)) return null
+  if (!catalog.rows.has(id)) catalog.rows.set(id, readRegistryEntry(catalog.entries.get(id)))
+  const row = catalog.rows.get(id)
+  return row && { ...row }
+}
+
+export function getListedApp(id) {
+  return listedApp(registryCatalog(), id)
+}
+
+export function listAppsFromRegistry() {
+  const catalog = registryCatalog()
+  return Array.from(catalog.entries.keys(), id => listedApp(catalog, id)).filter(Boolean)
+}
+
+export async function listAppsFromRegistryAsync() {
+  let catalog
+  let apps
+  do {
+    catalog = registryCatalog()
+    apps = []
+    let sliceStarted = performance.now()
+    for (const id of catalog.entries.keys()) {
+      const row = listedApp(catalog, id)
+      if (row) apps.push(row)
+      if (performance.now() - sliceStarted >= 8) {
+        await yieldToEventLoop()
+        sliceStarted = performance.now()
+      }
+    }
+    // An install, update or removal can replace the registry between slices.
+  } while (registryCatalog() !== catalog)
+  return apps
 }
 
 export function getAppRuntimeStatus(appId) {

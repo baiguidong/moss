@@ -1,4 +1,5 @@
 import * as React from 'react';
+import type { StoredApp } from '../types';
 import type { VisualizationAnnotation } from '../../shared/visualization-annotation.mjs';
 
 export type AppComposerResource = {
@@ -12,6 +13,8 @@ export type AppComposerResource = {
   scope?: string;
   workspace?: string;
 };
+export const InstalledAppsContext = React.createContext<StoredApp[]>([]);
+
 export const AppComposerContext = React.createContext<{
   selection: AppComposerResource | null;
   select: (resource: AppComposerResource | null) => void;
@@ -20,35 +23,44 @@ export const AppComposerContext = React.createContext<{
 export const resourceContext = (resource: AppComposerResource) => ({ providerId: resource.providerId, intent: resource.intent || 'use', ref: resource.ref });
 export const resourceKey = (resource?: AppComposerResource | null) => resource ? `${resource.providerId}:${JSON.stringify(resource.ref)}:${resource.intent || 'use'}` : '';
 
-export function useAppComposerResources(sessionId?: string, workspace?: string, enabled = true) {
+export function useAppComposerResources(sessionId: string | undefined, workspace: string | undefined, query: string | null) {
   const [items, setItems] = React.useState<AppComposerResource[]>([]);
-  const [available, setAvailable] = React.useState(false);
-  const [query, setQuery] = React.useState('');
   const [offset, setOffset] = React.useState(0);
   const [hasMore, setHasMore] = React.useState(false);
-  const [error, setError] = React.useState('');
   const [revision, setRevision] = React.useState(0);
-  React.useEffect(() => window.agentDesktop.onAppsChanged(payload => {
-    // Backend lifecycle notifications are delivered separately and must not
-    // restart resource discovery. Resource discovery itself may start an App
-    // Backend, so treating those notifications as catalog changes creates a
-    // refresh loop and pins the Electron main process.
-    if (payload?.action === 'runtime') return;
-    setRevision(v => v + 1);
-  }), []);
-  React.useEffect(() => window.agentDesktop.onEvent(({payload}) => { if (payload.subtype === 'app_view') setRevision(v => v + 1) }), []);
-  React.useEffect(() => { setOffset(0); setItems([]) }, [sessionId, workspace, query, enabled, revision]);
+  const open = query !== null;
+
   React.useEffect(() => {
+    if (!open) return;
+    const offApps = window.agentDesktop.onAppsChanged(event => {
+      if (event?.action !== 'runtime') setRevision(value => value + 1);
+    });
+    const offEvents = window.agentDesktop.onEvent(({ payload }) => {
+      if (payload.subtype === 'app_view') setRevision(value => value + 1);
+    });
+    return () => { offApps(); offEvents(); };
+  }, [open]);
+
+  React.useEffect(() => {
+    setItems([]);
+    setOffset(0);
+    setHasMore(false);
+  }, [sessionId, workspace, query, revision]);
+
+  React.useEffect(() => {
+    if (query === null) return;
     let active = true;
-    if (!enabled) { setAvailable(false); setItems([]); return }
-    const timer = setTimeout(() => {
-      void window.agentDesktop.listAppResources({ sessionId, workspace, query, offset }).then(result => {
+    const timer = setTimeout(async () => {
+      try {
+        const result = await window.agentDesktop.listAppResources({ sessionId, workspace, query, offset });
         if (!active) return;
-        setAvailable(result.providers.length > 0); setError(''); setHasMore(result.items.length >= 20);
+        setHasMore(result.items.length >= 20);
         setItems(previous => offset ? [...new Map([...previous, ...result.items].map(item => [resourceKey(item), item])).values()] : result.items);
-      }).catch(e => { if (active) {setError(e.message); setItems([])} });
+      } catch {
+        if (active) { setItems([]); setHasMore(false); }
+      }
     }, 120);
-    return () => { active = false; clearTimeout(timer) };
-  }, [sessionId, workspace, query, offset, enabled, revision]);
-  return { items, available, error, query, search: setQuery, hasMore, more: () => setOffset(v => v + 20), refresh: () => setRevision(v => v + 1) };
+    return () => { active = false; clearTimeout(timer); };
+  }, [sessionId, workspace, query, offset, revision]);
+  return { items, hasMore, more: () => setOffset(value => value + 20) };
 }

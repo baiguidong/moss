@@ -250,7 +250,7 @@ export function createMossClient(transport, platform = {}) {
     saveOfflineKit: (payload) => transport.invoke('app-market:save-offline-kit', payload),
     install: (payload) => transport.invoke('app-market:install', payload),
   },
-  listApps: () => transport.invoke('app:list'),
+  listApps: (options) => options ? transport.invoke('app:list', options) : transport.invoke('app:list'),
   listBuiltinApps: () => transport.invoke('app:list-builtins'),
   restoreBuiltinApp: (payload) => transport.invoke('app:restore-builtin', payload),
   importLegacyBuddy: (payload) => transport.invoke('app:import-legacy-buddy', payload),

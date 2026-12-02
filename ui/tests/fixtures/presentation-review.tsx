@@ -108,6 +108,7 @@ function CompactPreviewExample({ width = 320, withTasks = true }: { width?: numb
   const action = (event: any) => {
     if (event.type === 'select') setCurrent((value: any) => ({ ...value, state: { ...value.state, activeId: event.id } }));
     if (event.type === 'back') { setTasksActive(false); setCurrent((value: any) => ({ ...value, state: { ...value.state, activeId: 'workspace' } })); }
+    if (event.type === 'pin') setCurrent((value: any) => ({ ...value, state: { ...value.state, pinnedId: event.value ? value.state.activeId : null } }));
     if (event.type === 'follow') setCurrent((value: any) => ({ ...value, state: { ...value.state, autoFollow: event.value } }));
     if (event.type === 'dismiss') setCurrent((value: any) => ({ ...value, state: { ...value.state, activeId: 'results', openedIds: value.state.openedIds.filter((id: string) => id !== event.id) } }));
   };
@@ -146,6 +147,12 @@ async function reviewCompactPreview() {
     panel.style.width = `${width}px`; await delay(); checkBounds();
     assert(nav.querySelector('[aria-label="切换右侧视图"]')!.getBoundingClientRect().width > 0, 'Narrow navigation should be a dropdown');
   }
+  const header = panel.querySelector<HTMLElement>('[data-preview-header-row="tabs"]')!;
+  header.querySelector<HTMLButtonElement>('[aria-label="固定当前内容"]')!.click(); await delay();
+  const pinned = header.querySelector<HTMLButtonElement>('[aria-label="取消固定内容"]');
+  assert(pinned?.getAttribute('aria-pressed') === 'true' && pinned.textContent === '已固定', 'File header must show its pinned state');
+  pinned!.click(); await delay();
+  assert(header.querySelector('[aria-label="固定当前内容"]'), 'File could not be unpinned');
   await openMenu('切换右侧视图');
   for (const title of ['会话任务', '工作区', '结果', '浏览器']) assert(document.querySelector('[role="menu"]')?.textContent?.includes(title), `${title} hidden in narrow navigation`);
   [...document.querySelectorAll<HTMLElement>('[role="menuitemradio"]')].find(item => item.textContent?.includes('浏览器'))!.click(); await delay();
@@ -216,7 +223,10 @@ async function reviewOpenFromTasks() {
         await clickView('会话任务'); assert(tasksVisible(), 'Task view cannot be revisited');
         publish(); await delay();
         assert(tasksVisible(), 'Snapshot refresh stole the task selection');
-        document.querySelector<HTMLInputElement>('[aria-label="内容导航"] input')!.click(); await delay();
+        await openMenu('右栏更多操作');
+        const follow = [...document.querySelectorAll<HTMLElement>('[role="menuitemcheckbox"]')].find(item => item.textContent === '跟随新结果');
+        assert(follow?.getAttribute('aria-checked') === 'true', 'Follow setting should be enabled');
+        follow!.click(); await delay();
         assert(!current.state.autoFollow && tasksVisible(), 'Changing follow should keep the task view');
         emit('presentation', { ...current, sessionId: 'another-session', request: { ...current.request, requestId: 'another-open' } }); await delay();
         assert(tasksVisible(), 'Another session stole the task selection');
@@ -313,9 +323,9 @@ async function reviewWindowToolbars() {
     assert(getComputedStyle(chrome).getPropertyValue('-webkit-app-region') === 'drag', 'Title bar no longer drags');
     assert(getComputedStyle(button('后退')).getPropertyValue('-webkit-app-region') === 'no-drag', 'Navigation button consumes window dragging');
     assert(navigation.getBoundingClientRect().left === document.querySelector('[data-test-workspace]')!.getBoundingClientRect().left + 1, 'Workspace toolbar drifted from its panel');
-    const pin = button('固定当前内容').getBoundingClientRect();
-    assert(pin.right <= navigation.getBoundingClientRect().right + 1, `Workspace controls overflow at ${rightWidth}, Mac=${isMacOS}`);
-    assert(pin.right <= button('通知').getBoundingClientRect().left, 'Workspace pin overlaps notifications');
+    const more = button('右栏更多操作').getBoundingClientRect();
+    assert(more.right <= navigation.getBoundingClientRect().right + 1, `Workspace controls overflow at ${rightWidth}, Mac=${isMacOS}`);
+    assert(more.right <= button('通知').getBoundingClientRect().left, 'Workspace menu overlaps notifications');
     await clickView('会话任务'); assert(document.querySelector('[data-test-view="tasks"]'), 'Task switch broke after moving navigation');
     await clickView('结果'); assert(document.querySelector('[data-test-view="results"]'), 'Result switch broke after moving navigation');
     const selectSessionAction = async (label: string) => {

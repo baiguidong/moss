@@ -114,7 +114,7 @@ import {
   SkillIcon,
   type InstalledSkillOption,
 } from "@/components/skill-selection-area";
-import { AppComposerContext, resourceKey, useAppComposerResources, type AppComposerResource } from '@/lib/app-composer';
+import { AppComposerContext, InstalledAppsContext, resourceKey, useAppComposerResources, type AppComposerResource } from '@/lib/app-composer';
 import { AppConversationFlow } from '@/components/app-conversation-flow';
 import { AppWorkbenchButton, AppConversationWorkbench, useAppConversationWorkbench } from '@/components/app-conversation-workbench';
 import { ComposerResourceSelectionArea } from "@/components/composer-resource-selection-area";
@@ -544,7 +544,11 @@ export function ComposerPanel({
   }, [sessionId]);
   const toolApps = React.useContext(AppToolSelectionContext);
   const { selection: appSelection, select: selectAppResource } = React.useContext(AppComposerContext);
-  const appResources = useAppComposerResources(sessionId, workspace, (hasActiveSession ? sessionAgentMode : newSessionMode) === 'local');
+  const installedApps = React.useContext(InstalledAppsContext);
+  const hasResourceProviders = React.useMemo(() => installedApps.some(app =>
+    app.enabled && app.contributes?.resourceProviders?.some(provider => provider.listAction)
+  ), [installedApps]);
+  const workflowsAvailable = (hasActiveSession ? sessionAgentMode : newSessionMode) === 'local' && hasResourceProviders;
   const isHomeComposer = !hasActiveSession;
   const [contextOpen, setContextOpen] = React.useState(false);
   React.useEffect(() => setContextOpen(false), [sessionId]);
@@ -558,13 +562,21 @@ export function ComposerPanel({
     (!value.trim() && attachments.length === 0) || Boolean(readOnlyReason) || importingFiles || toolApps.pending || interactionPending;
   const [appCommands, setAppCommands] = React.useState<Array<{name:string;description:string}>>([]);
   const slashCommands = React.useMemo(() => [...SLASH_COMMANDS, ...appCommands.filter(item => !SLASH_COMMANDS.some(command => command.name === item.name))], [appCommands]);
-  React.useEffect(() => {
-    let active = true;
-    const refresh = () => { if (sessionId) void window.agentDesktop.listAppCommands({sessionId}).then(items => {if(active) setAppCommands(items.map(item => ({name: '/' + item.name, description:item.description})));}).catch(() => {}); else setAppCommands([]); };
-    refresh(); const timer = setInterval(refresh, 10000);
-    return () => {active=false; clearInterval(timer);};
-  }, [sessionId]);
   const [slashCommandFilter, setSlashCommandFilter] = React.useState<string | null>(null);
+  const showSlashCommands = slashCommandFilter !== null;
+  React.useEffect(() => {
+    setAppCommands([]);
+    if (!sessionId || !showSlashCommands) return;
+    let active = true;
+    const refresh = () => {
+      void window.agentDesktop.listAppCommands({ sessionId }).then(items => {
+        if (active) setAppCommands(items.map(item => ({ name: '/' + item.name, description: item.description })));
+      }).catch(() => {});
+    };
+    refresh();
+    const timer = setInterval(refresh, 10000);
+    return () => { active = false; clearInterval(timer); };
+  }, [sessionId, showSlashCommands]);
   const [slashCommandIndex, setSlashCommandIndex] = React.useState(0);
   const [subMenuCommand, setSubMenuCommand] = React.useState<string | null>(null);
   const [subMenuIndex, setSubMenuIndex] = React.useState(0);
@@ -574,6 +586,9 @@ export function ComposerPanel({
   const [mentionTab, setMentionTab] = React.useState<ComposerMentionTab>(
     hasActiveSession ? "files" : "skills",
   );
+  const [pickerQuery, setPickerQuery] = React.useState<string | null>(null);
+  const resourceQuery = mentionTab === 'workflows' && mentionFilter !== null ? mentionFilter : pickerQuery;
+  const appResources = useAppComposerResources(sessionId, workspace, workflowsAvailable ? resourceQuery : null);
   const [skillItems, setSkillItems] = React.useState<SkillMentionItem[]>([]);
   const [internalChoices, setInternalChoices] = React.useState<ComposerChoices>({ skills: [], agent: null });
   const choices = externalChoices ?? internalChoices;
@@ -599,17 +614,17 @@ export function ComposerPanel({
     includeAgents: canSelectAgents,
     includeSkills: allowSkillSelection,
     includeAssistants: !hasActiveSession && Boolean(onSelectAssistant),
-    includeWorkflows: appResources.available,
+    includeWorkflows: workflowsAvailable,
     includeApps: toolApps.enabled,
-  }), [toolApps.enabled, appResources.available, allowSkillSelection, canSelectAgents, hasActiveSession, onSelectAssistant]);
+  }), [toolApps.enabled, workflowsAvailable, allowSkillSelection, canSelectAgents, hasActiveSession, onSelectAssistant]);
   const defaultPlaceholder = React.useMemo(() => getDefaultComposerPlaceholder({
     hasActiveSession,
     includeAgents: canSelectAgents,
     includeSkills: allowSkillSelection,
     includeAssistants: !hasActiveSession && Boolean(onSelectAssistant),
-    includeWorkflows: appResources.available,
+    includeWorkflows: workflowsAvailable,
     includeApps: toolApps.enabled,
-  }), [toolApps.enabled, appResources.available, allowSkillSelection, canSelectAgents, hasActiveSession, onSelectAssistant]);
+  }), [toolApps.enabled, workflowsAvailable, allowSkillSelection, canSelectAgents, hasActiveSession, onSelectAssistant]);
 
   React.useEffect(() => {
     if (!mentionTabs.includes(mentionTab)) setMentionTab(mentionTabs[0]);
@@ -805,7 +820,6 @@ export function ComposerPanel({
     .filter(item => item.available).map(item => ({ ...item, discoveryGroup: getAppKind(item.app) === 'tool' ? '工具' : '应用' }))
     .sort((a, b) => pickerGroups.indexOf(a.discoveryGroup) - pickerGroups.indexOf(b.discoveryGroup));
   const leaveServiceMenu = () => { setMentionServiceAppId(null); setMentionIndex(0); textareaRef.current?.focus() };
-  React.useEffect(() => { if (mentionFilter !== null && mentionTab === 'workflows') appResources.search(mentionFilter) }, [mentionFilter, mentionTab]);
   const applyAppMention = (resource: AppComposerResource) => {
     selectAppResource(resource);
     onChange(value.replace(/@[^\s]*$/, ''));
@@ -1470,10 +1484,10 @@ export function ComposerPanel({
               </button>
               <ComposerResourceSelectionArea
                 appResources={appResources.items}
-                appResourcesAvailable={appResources.available}
+                appResourcesAvailable={workflowsAvailable}
                 selectedAppResource={appSelection}
                 onSelectAppResource={selectAppResource}
-                onAppResourceQuery={appResources.search}
+                onAppResourceQuery={setPickerQuery}
                 onMoreAppResources={appResources.hasMore ? appResources.more : undefined}
                 agents={agentItems}
                 selectedAgent={selectedAgent}
@@ -1552,10 +1566,10 @@ export function ComposerPanel({
 
               <ComposerResourceSelectionArea
                 appResources={appResources.items}
-                appResourcesAvailable={appResources.available}
+                appResourcesAvailable={workflowsAvailable}
                 selectedAppResource={appSelection}
                 onSelectAppResource={selectAppResource}
-                onAppResourceQuery={appResources.search}
+                onAppResourceQuery={setPickerQuery}
                 onMoreAppResources={appResources.hasMore ? appResources.more : undefined}
                 assistants={installedAssistants}
                 selectedAssistant={selectedAssistant}

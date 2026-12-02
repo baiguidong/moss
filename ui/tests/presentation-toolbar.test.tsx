@@ -26,7 +26,7 @@ test('keeps empty result and browser views available from the ellipsis menu', ()
   expect(html).toContain('aria-label="工作区"');
   expect(html).not.toContain('aria-label="结果"');
   expect(html).not.toContain('aria-label="浏览器"');
-  expect(html).toContain('aria-label="更多右侧视图"');
+  expect(html).toContain('aria-label="右栏更多操作"');
 });
 
 test('promotes views with content into the main tab row', () => {
@@ -53,7 +53,7 @@ test('promotes views with content into the main tab row', () => {
 
   expect(html).toContain('aria-label="结果 1 项"');
   expect(html).toContain('aria-label="浏览器"');
-  expect(html).not.toContain('aria-label="更多右侧视图"');
+  expect(html).toContain('aria-label="右栏更多操作"');
 });
 
 test('shows the plugin view only when the session has loaded plugins', () => {

@@ -40,6 +40,26 @@ try {
   win.webContents.on('console-message', event => { if (event.level === 'error') console.error(event.message); });
   await win.loadURL(`http://127.0.0.1:${server.httpServer.address().port}/tests/fixtures/app-tool-selection.html`);
   for (let i = 0; i < 100 && !await evaluate("Boolean(document.querySelector('textarea'))"); i++) await wait();
+  if (process.argv.includes('--workflow-resources')) {
+    await wait(); await wait();
+    assert.deepEqual(await evaluate('window.resourceQueries'), []);
+    await evaluate("document.querySelector('textarea').focus()");
+    win.webContents.sendInputEvent({ type: 'char', keyCode: '@' });
+    await wait();
+    assert.deepEqual(await evaluate('window.resourceQueries'), []);
+    await evaluate("[...document.querySelectorAll('button')].find(b => b.textContent === '工作流').dispatchEvent(new MouseEvent('mousedown', {bubbles:true,cancelable:true}))");
+    for (let i = 0; i < 30 && !await evaluate("document.body.textContent.includes('测试工作流')"); i++) await wait();
+    assert.deepEqual(await evaluate('window.resourceQueries'), ['']);
+    win.webContents.sendInputEvent({ type: 'char', keyCode: 'q' });
+    for (let i = 0; i < 30 && !await evaluate("window.resourceQueries.includes('q')"); i++) await wait();
+    assert.deepEqual(await evaluate('window.resourceQueries'), ['', 'q']);
+    await evaluate("document.querySelector('[data-disable-native]').click()");
+    await wait(); await wait();
+    assert(!await evaluate("[...document.querySelectorAll('button')].some(b => b.textContent === '工作流')"));
+    assert.deepEqual(await evaluate('window.resourceQueries'), ['', 'q']);
+    console.log('PASS idle, workflow discovery, search and provider disable');
+    return;
+  }
   await evaluate("document.querySelector('[data-picker]').click()"); await wait();
   assert(await evaluate("document.body.textContent.includes('连接时加载工具')"));
   assert(!await evaluate("document.body.textContent.includes('纯页面')"));

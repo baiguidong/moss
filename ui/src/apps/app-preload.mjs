@@ -141,6 +141,9 @@ const mossApp = {
   app: {
     getInfo: () => ipcRenderer.invoke('app-ui:get-info'),
     getStatus: () => ipcRenderer.invoke('app-ui:get-status'),
+    sendTerminalMessage: input => ipcRenderer.invoke('app-ui:terminal-chat:send', input),
+    stopTerminalMessage: () => ipcRenderer.invoke('app-ui:terminal-chat:stop'),
+    openTerminal: () => ipcRenderer.invoke('app-ui:open-terminal'),
     getVersions: () => ipcRenderer.invoke('app-ui:list-versions'),
     getInstallationState: () => ipcRenderer.invoke('app-ui:get-installation-state'),
   },
