@@ -61,9 +61,11 @@ import { AssistantMessage } from '@/components/chat/assistant-message';
 import { UserMessage } from '@/components/chat/user-message';
 import { getChatAppearanceStyle } from '@/components/chat/chat-appearance';
 
+import { StallSetting } from './stall-diagnostics';
+
 type ThemeMode = 'dark' | 'light' | 'system';
 type NavigationGroupId = 'basic' | 'appearance' | 'ai' | 'agents' | 'tools' | 'memory' | 'storage' | 'advanced' | 'apps';
-type SectionId = 'basic-info' | 'model' | 'conversation' | 'web-search' | 'agents' | 'tools' | 'appearance' | 'permission' | 'memory' | 'storage' | 'agent-execution' | 'tool-performance' | 'prompt' | 'service-address';
+type SectionId = 'basic-info' | 'model' | 'conversation' | 'web-search' | 'agents' | 'tools' | 'appearance' | 'permission' | 'memory' | 'storage' | 'agent-execution' | 'tool-performance' | 'prompt' | 'diagnostics' | 'service-address';
 
 type SettingsViewProps = {
   serverAuthentication?: ServerAuthentication;
@@ -248,6 +250,7 @@ const SETTINGS_NAVIGATION_GROUPS: SettingsNavigationGroup[] = [
     id: 'advanced', title: '系统与服务', icon: SlidersHorizontal,
     keywords: ['高级', 'advanced', 'prompt', '系统提示', 'service', '服务', 'skillhub', 'expert'],
     sections: [
+      { id: 'diagnostics', title: '卡顿诊断', keywords: ['高级', '卡顿', '诊断', '性能', '导出'] },
       { id: 'prompt', title: '系统提示', keywords: ['prompt', '系统提示', 'append', 'instruction', '归因', 'attribution'] },
       { id: 'service-address', title: '服务地址', keywords: ['skillhub', 'skill', '专家中心', 'expert', 'experthub', 'market', 'api', '公网', '根地址'] },
     ],
@@ -2589,6 +2592,9 @@ export function SettingsView({
                     ) : null}
                   </SettingsSection>
                 ) : null}
+
+                {visibleSections.some(section => section.id === 'diagnostics') && <SettingsSection id="diagnostics" title="卡顿诊断"
+                  sectionRef={element => { sectionRefs.current.diagnostics = element; }}><StallSetting /></SettingsSection>}
 
                 {visibleSections.some((section) => section.id === 'prompt') ? (
                   <SettingsSection

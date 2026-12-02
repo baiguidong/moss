@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import {
+  Activity,
   ArrowDownToLine,
   ArrowUpFromLine,
   BookOpenText,
@@ -15,11 +16,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { MemoryOverview, type MemoryScope } from "@/components/memory-overview";
 import { ResourceMonitorView } from "@/components/resource-monitor-view";
+import { StallRecords, useDiagnosticSetting } from "@/components/stall-diagnostics";
 import { cn } from "@/lib/utils";
 import type { UsageDailySummary, UsageOverview } from "../types";
 
 type ActivityMode = "daily" | "weekly" | "cumulative";
-type OverviewTab = "usage" | "resources" | MemoryScope;
+type OverviewTab = "usage" | "resources" | "stalls" | MemoryScope;
 
 type CalendarCell = UsageDailySummary & {
   date: Date;
@@ -57,20 +59,23 @@ const OVERVIEW_TABS: Array<{
 }> = [
   { id: "usage", label: "使用概览", icon: ChartNoAxesCombined },
   { id: "resources", label: "资源监控", icon: Gauge },
+  { id: "stalls", label: "卡顿记录", icon: Activity },
   { id: "global", label: "全局记忆", icon: BookOpenText },
   { id: "project", label: "项目记忆", icon: FolderKanban },
 ];
 
 export function OverviewTabs({
   activeTab,
+  diagnosticsEnabled = false,
   onChange,
 }: {
   activeTab: OverviewTab;
+  diagnosticsEnabled?: boolean;
   onChange: (tab: OverviewTab) => void;
 }) {
   return (
     <div className="mt-5 flex min-w-0 items-center gap-1 overflow-x-auto border-b border-border/70" role="tablist" aria-label="概览内容">
-      {OVERVIEW_TABS.map(({ id, label, icon: Icon }) => (
+      {OVERVIEW_TABS.filter(tab => tab.id !== "stalls" || diagnosticsEnabled).map(({ id, label, icon: Icon }) => (
         <button
           key={id}
           type="button"
@@ -389,9 +394,12 @@ export function UsageOverviewContent({ local, onRefresh }: {
 }
 
 export function OverviewView() {
+  const { enabled } = useDiagnosticSetting();
   const [activeTab, setActiveTab] = React.useState<OverviewTab>("usage");
   const [local, setLocal] = React.useState<UsageSource<UsageOverview>>({ data: null, loading: true, error: "" });
   const requestVersion = React.useRef(0);
+
+  if (activeTab === "stalls" && !enabled) setActiveTab("resources");
 
   const loadOverview = React.useCallback(async () => {
     const version = ++requestVersion.current;
@@ -431,7 +439,7 @@ export function OverviewView() {
               </p>
             ) : activeTab === "resources" ? (
               <p className="mt-1 text-xs text-muted-foreground">进程、CPU 与内存</p>
-            ) : activeTab !== "usage" ? (
+            ) : activeTab === "global" || activeTab === "project" ? (
               <p className="mt-1 text-xs text-muted-foreground">本机 Moss 记忆</p>
             ) : null}
           </div>
@@ -451,9 +459,9 @@ export function OverviewView() {
           ) : null}
         </header>
 
-        <OverviewTabs activeTab={activeTab} onChange={setActiveTab} />
+        <OverviewTabs diagnosticsEnabled={enabled === true} activeTab={activeTab} onChange={setActiveTab} />
 
-        {activeTab === "resources" ? <ResourceMonitorView /> : activeTab !== "usage" ? (
+        {activeTab === "resources" ? <ResourceMonitorView /> : activeTab === "stalls" ? <StallRecords /> : activeTab !== "usage" ? (
           <MemoryOverview scope={activeTab} />
         ) : <UsageOverviewContent local={local} onRefresh={() => void loadOverview()} />}
       </div>

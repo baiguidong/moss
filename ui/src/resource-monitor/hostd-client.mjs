@@ -117,6 +117,12 @@ export function createHostdClient({ home, executable, idle }) {
         }
       }
     },
+    async heartbeat(enabled, since) {
+      // Resource registration owns discovery and restart. A diagnostic tick
+      // (including shutdown) should only use an already connected collector.
+      if (!endpoint) return [];
+      return getJson(endpoint, `/v1/resources/heartbeat/${host}`, { enabled, since });
+    },
     jobs: owner => request('/v1/jobs', undefined, 'GET', owner),
     job: (owner, id) => request(`/v1/jobs/${id}`, undefined, 'GET', owner),
     submit: (owner, spec) => request('/v1/jobs', spec, 'POST', owner),

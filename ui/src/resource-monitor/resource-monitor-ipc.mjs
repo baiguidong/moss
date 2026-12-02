@@ -151,6 +151,26 @@ export function registerResourceMonitorIpc(options) {
       throw new Error('资源监控请求来源无效');
     }
   };
+  if (options.diagnostics) {
+    const diagnostics = options.diagnostics;
+    ipcMain.handle('diagnostics:status', event => { assertOwner(event); return diagnostics.enabled; });
+    ipcMain.handle('diagnostics:configure', async (event, value) => {
+      assertOwner(event);
+      const enabled = await diagnostics.configure(value);
+      options.diagnosticSettingChanged(enabled);
+      return enabled;
+    });
+    ipcMain.handle('diagnostics:renderer', (event, value) => {
+      assertOwner(event);
+      diagnostics.renderer(value?.at, value?.durationMs);
+    });
+    ipcMain.handle('diagnostics:list', event => { assertOwner(event); return diagnostics.list(); });
+    ipcMain.handle('diagnostics:export', async (event, ids) => {
+      assertOwner(event);
+      const zip = await diagnostics.bundle(ids);
+      return zip.toString('base64');
+    });
+  }
   ipcMain.handle('resource-monitor:snapshot', (event, payload = {}) => {
     assertOwner(event);
     lag.enable();

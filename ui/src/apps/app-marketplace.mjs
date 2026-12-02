@@ -1,3 +1,4 @@
+import { measureStage } from '../resource-monitor/stall-stages.mjs';
 import { normalizeAppDiscovery } from '../../../packages/app-sdk/src/discovery.mjs'
 import { assertReviewedPackage, packageReviewRevision } from './app-package-review.mjs'
 import fs from 'node:fs'
@@ -482,7 +483,7 @@ export function createAppMarketplaceService(options = {}) {
           onProgress: report,
           installPackage: async (packageRoot) => {
             report({ phase: 'validating' })
-            const packageInfo = await packageValidator(packageRoot, { trustedPublishers, requireTrustedPublisher: true, platform })
+            const packageInfo = await measureStage('package.verify', () => packageValidator(packageRoot, { trustedPublishers, requireTrustedPublisher: true, platform }))
             if (packageInfo.manifest.id !== appId || packageInfo.manifest.version !== version.version) {
               throw new Error(`Downloaded App identity mismatch: expected ${appId}@${version.version}`)
             }
@@ -520,7 +521,7 @@ export function createAppMarketplaceService(options = {}) {
               }
             }
             await assertInstallationUnchanged()
-            assertReviewedPackage(packageInfo, await packageValidator(packageRoot, { trustedPublishers, requireTrustedPublisher: true, platform }))
+            assertReviewedPackage(packageInfo, await measureStage('package.verify', () => packageValidator(packageRoot, { trustedPublishers, requireTrustedPublisher: true, platform })))
             report({ phase: 'installing' })
             if (resources) {
               try {

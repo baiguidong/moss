@@ -1,3 +1,4 @@
+import { measureStage } from './resource-monitor/stall-stages.mjs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { preserveVisualizationAnnotations } from './apps/visualization-annotations.mjs';
@@ -91,7 +92,7 @@ export function createSessionHistoryService({
   async function loadDisplayHistoryFromLocalTranscript(sessionRecord, { requireComplete = false } = {}) {
     const transcriptPath = getLocalSessionTranscriptPath(sessionRecord);
     if (!transcriptPath) return null;
-    const history = await readTranscriptHistory(transcriptPath, { isDisplayEntry: isDisplayTranscriptEntry, requireComplete });
+    const history = await measureStage('transcript.read', () => readTranscriptHistory(transcriptPath, { isDisplayEntry: isDisplayTranscriptEntry, requireComplete }));
     return restoreAppTestScreenshotAttachments(sessionRecord, preserveClientMessageIds(sessionRecord.history,
       preserveVisualizationAnnotations(sessionRecord.history, history)));
   }

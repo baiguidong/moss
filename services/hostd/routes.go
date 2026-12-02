@@ -146,12 +146,50 @@ func (s *service) serveSnapshot(w http.ResponseWriter, r *http.Request) {
 	}{latest, history})
 }
 
+type hostSample struct {
+	SampledAt   int64    `json:"sampledAt"`
+	CPUPercent  *float64 `json:"cpuPercent"`
+	MemoryBytes *uint64  `json:"memoryBytes"`
+}
+
+func (s *service) heartbeat(w http.ResponseWriter, r *http.Request) {
+	var body struct {
+		Enabled *bool `json:"enabled"`
+		Since   int64 `json:"since"`
+	}
+	if json.NewDecoder(http.MaxBytesReader(w, r.Body, 1024)).Decode(&body) != nil || body.Enabled == nil || body.Since < 0 {
+		respond(w, 400, map[string]string{"code": "invalid_targets"})
+		return
+	}
+	s.mu.Lock()
+	h := s.hosts[r.PathValue("host")]
+	if h == nil {
+		s.mu.Unlock()
+		respond(w, 404, map[string]string{"code": "unknown_host"})
+		return
+	}
+	rows := []hostSample{}
+	if *body.Enabled {
+		h.heartbeat = time.Now()
+		for _, sample := range h.diagnostics {
+			if sample.SampledAt > body.Since {
+				rows = append(rows, sample)
+			}
+		}
+	} else {
+		h.heartbeat = time.Time{}
+		h.diagnostics = nil
+	}
+	s.mu.Unlock()
+	respond(w, 200, rows)
+}
 func (s *service) routes() *http.ServeMux {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /v1/health", func(w http.ResponseWriter, _ *http.Request) {
-		respond(w, 200, map[string]any{"capabilities": []string{"downloadJobs"}, "apiVersion": 1, "version": version, "pid": os.Getpid(), "instanceId": s.instance})
+		respond(w, 200, map[string]any{"capabilities": []string{"downloadJobs", "diagnosticHeartbeat"}, "apiVersion": 1, "version": version, "pid": os.Getpid(), "instanceId": s.instance})
 	})
 	mux.HandleFunc("PUT /v1/resources/targets/{host}", s.register)
+	mux.HandleFunc("PUT /v1/resources/heartbeat/{host}", s.heartbeat)
 	mux.HandleFunc("GET /v1/resources/snapshot", s.serveSnapshot)
 	mux.HandleFunc("POST /v1/jobs", s.submitJob)
 	mux.HandleFunc("GET /v1/jobs", s.listJobs)

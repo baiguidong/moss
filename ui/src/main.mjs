@@ -235,6 +235,8 @@ import { registerCronIpcHandlers } from './cron-tasks-ipc.mjs';
 import { registerLogIpcHandlers, mossLog } from './log-ipc.mjs';
 import { createMarketplaceDownloads } from './apps/marketplace-downloads.mjs';
 import { desktopHostdClient } from './resource-monitor/hostd-client.mjs';
+import { createStallDiagnostics } from './resource-monitor/stall-diagnostics.mjs';
+import { setStageObserver } from './resource-monitor/stall-stages.mjs';
 import { registerResourceMonitorIpc } from './resource-monitor/resource-monitor-ipc.mjs';
 import { AppSessionSourceHost, createSessionSourceProtocolDefinition, SESSION_SOURCE_PROTOCOL } from './apps/app-session-source-host.mjs';
 import { shouldRefreshAppCatalogForRuntimeEvent } from './apps/app-runtime-refresh-policy.mjs';
@@ -909,6 +911,24 @@ const localSettingsAuthConfig = desktopSettingsStore.authConfig;
 let hostControl;
 let desktopSettingsState = desktopSettingsStore.state;
 let desktopSettings = desktopSettingsStore.value;
+const hostdClient = desktopHostdClient(app, MOSS_HOME);
+const stallDiagnostics = createStallDiagnostics({
+  home: MOSS_HOME, version: app.getVersion(),
+  heartbeat: (enabled, since) => hostdClient.heartbeat(enabled, since),
+  onError: error => mossLog('warn', 'diagnostics', error.message),
+});
+function syncDiagnosticObserver() {
+  const observer = stallDiagnostics.enabled ? stallDiagnostics.begin : undefined;
+  ipcMain.setTimingObserver(observer);
+  setStageObserver(observer);
+}
+syncDiagnosticObserver();
+app.whenReady().then(() => {
+  powerMonitor.on('suspend', stallDiagnostics.suspend);
+  powerMonitor.on('resume', stallDiagnostics.resume);
+});
+app.once('will-quit', () => { void stallDiagnostics.stop(); });
+
 function isServerSignedIn() {
   return Boolean(isWebHost && process.env.MOSS_WEB_OWNER_ID ||
     desktopSettings.enterpriseAccountServerUrl && desktopSettings.enterpriseAccountAccessToken);
@@ -8341,7 +8361,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     await connectorAppHost.refresh();
     connectorAppHost.finishUpgrade(listAllStoredApps());
   }
-  const hostdClient = desktopHostdClient(app, MOSS_HOME);
+
   appMarketplaceService = createAppMarketplaceService({
     downloads: createMarketplaceDownloads({ home: MOSS_HOME, client: hostdClient, catalog: appMarketConfiguration.indexUrl,
       getOwner: () => appRuntime.currentOwner().key }),
@@ -8410,7 +8430,8 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
   // Register app IPC handlers
   registerLogIpcHandlers({ getDesktopSettings: () => desktopSettings });
   registerResourceMonitorIpc({
-    hostdClient,
+    hostdClient, diagnostics: stallDiagnostics,
+    diagnosticSettingChanged: value => { syncDiagnosticObserver(); emitToRenderer('diagnostics:changed', value); },
     ipcMain, app, webContents, getWindow: () => mainWindow,
     getRuntime: () => appRuntime, getAppStates: () => appWindowStates.values(),
     getApps: () => readAppRegistry().apps, log: mossLog,

@@ -256,6 +256,17 @@ export function createMossClient(transport, platform = {}) {
   importLegacyBuddy: (payload) => transport.invoke('app:import-legacy-buddy', payload),
   inspectAppMcpTools: (payload) => transport.invoke('app:inspect-mcp-tools', payload),
   manageAppMcp: (payload) => transport.invoke('app:manage-mcp', payload),
+  diagnostics: {
+    status: () => transport.invoke('diagnostics:status'),
+    configure: value => transport.invoke('diagnostics:configure', value),
+    renderer: value => transport.invoke('diagnostics:renderer', value),
+    list: () => transport.invoke('diagnostics:list'),
+    export: ids => transport.invoke('diagnostics:export', ids),
+    onChanged: callback => {
+      transport.on('diagnostics:changed', callback);
+      return () => transport.off('diagnostics:changed', callback);
+    },
+  },
   resourceMonitor: {
     getSnapshot: (payload) => transport.invoke('resource-monitor:snapshot', payload),
     release: () => transport.invoke('resource-monitor:release'),

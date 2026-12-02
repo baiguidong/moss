@@ -513,6 +513,104 @@
           }
         }
       }
+    },
+    "/v1/resources/heartbeat/{host}": {
+      "put": {
+        "operationId": "diagnosticHeartbeat",
+        "summary": "Enable or stop Host heartbeat monitoring and retrieve recent root process measurements",
+        "parameters": [
+          {
+            "name": "host",
+            "in": "path",
+            "description": "Caller-generated identifier for this Host lifetime. Keep it stable when renewing.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "enabled"
+                ],
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "since": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Measurements after since (Unix milliseconds)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "sampledAt",
+                      "cpuPercent",
+                      "memoryBytes"
+                    ],
+                    "properties": {
+                      "sampledAt": {
+                        "type": "integer"
+                      },
+                      "cpuPercent": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 0
+                      },
+                      "memoryBytes": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {

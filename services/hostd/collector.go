@@ -7,7 +7,9 @@ import (
 )
 
 type hostScope struct {
-	root int
+	root        int
+	heartbeat   time.Time
+	diagnostics []hostSample
 	// Seed identities are pinned on first observation. A PID is reusable after exit.
 	seeds    map[int]string
 	previous map[int]trackedProcess
@@ -84,7 +86,10 @@ func (s *service) collect(now time.Time, idle time.Duration) {
 			delete(s.hosts, id)
 			continue
 		}
-		if !now.Before(h.due) {
+		// A missing opt-in heartbeat temporarily raises the sampling rate for this Host.
+		gap := now.Sub(h.heartbeat)
+		stalled := gap >= time.Second && gap < 30*time.Second && now.Sub(h.sampled) >= time.Second
+		if stalled || !now.Before(h.due) {
 			due = append(due, h)
 		}
 	}
@@ -104,6 +109,17 @@ func (s *service) collect(now time.Time, idle time.Duration) {
 			continue
 		}
 		selected := h.selectRows(rows, now, s.enrich)
+		if !h.heartbeat.IsZero() {
+			for _, row := range selected {
+				if row.PID == h.root {
+					h.diagnostics = append(h.diagnostics, hostSample{now.UnixMilli(), row.CPUPercent, row.MemoryBytes})
+					if len(h.diagnostics) > 32 {
+						h.diagnostics = h.diagnostics[1:]
+					}
+					break
+				}
+			}
+		}
 		if _, ok := h.previous[h.root]; !ok {
 			h.err = errors.New("host process exited")
 			continue

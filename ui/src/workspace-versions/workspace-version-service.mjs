@@ -1,3 +1,4 @@
+import { measureStage } from '../resource-monitor/stall-stages.mjs';
 import { spawn } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import fs from 'node:fs';
@@ -193,7 +194,10 @@ export function createWorkspaceVersionService({ rootDir, gitPath = () => process
   }
 
   // Read the filesystem, rather than the Agent edit log, to include shell and external edits.
-  async function scan(ctx, capture = false, signal) {
+  function scan(ctx, capture = false, signal) {
+    return measureStage('workspace.scan', () => scanWorkspace(ctx, capture, signal));
+  }
+  async function scanWorkspace(ctx, capture, signal) {
     signal?.throwIfAborted();
     let staging;
     if (capture) { await fsp.mkdir(ctx.directory, { recursive: true, mode: 0o700 }); staging = await fsp.mkdtemp(path.join(ctx.directory, 'capture-')); }

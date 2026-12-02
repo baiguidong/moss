@@ -9,9 +9,20 @@ export function createRequestRegistry(electronIpc) {
   const handlers = new Map();
   const events = new EventEmitter();
   events.setMaxListeners(100);
+  let beginTiming;
   return {
+    setTimingObserver(observer) { beginTiming = observer; },
     handle(method, handler) {
-      const invoke = (context, ...args) => requestContext.run(context, () => handler(context, ...args));
+      const invoke = (context, ...args) => requestContext.run(context, () => {
+        const finish = beginTiming?.(method);
+        if (!finish) return handler(context, ...args);
+        try {
+          const result = handler(context, ...args);
+          if (result && typeof result.then === 'function') return Promise.resolve(result).finally(finish);
+          finish();
+          return result;
+        } catch (error) { finish(); throw error; }
+      });
       handlers.set(method, invoke);
       electronIpc?.handle(method, invoke);
     },

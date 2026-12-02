@@ -21,10 +21,20 @@ describe('overview memory navigation', () => {
     expect(html).toContain('>全局记忆<');
     expect(html).toContain('>项目记忆<');
     expect(html).not.toContain('会话摘要');
+    expect(html).not.toContain('卡顿记录');
     expect(html).toContain('>资源监控<');
     expect(html.match(/role="tab"/g)).toHaveLength(4);
     expect(html.match(/aria-selected="true"/g)).toHaveLength(1);
     expect(html).toMatch(/aria-selected="true"[^>]*>.*项目记忆/s);
+  });
+
+  test('shows stall records beside resource monitoring when diagnostics are enabled', () => {
+    const html = renderToStaticMarkup(
+      <OverviewTabs activeTab="stalls" diagnosticsEnabled onChange={() => {}} />,
+    );
+    const tabs = [...html.matchAll(/role="tab" aria-selected="(true|false)".*?<\/svg>([^<]+)/gs)];
+    expect(tabs.map(tab => tab[2])).toEqual(['使用概览', '资源监控', '卡顿记录', '全局记忆', '项目记忆']);
+    expect(tabs.filter(tab => tab[1] === 'true').map(tab => tab[2])).toEqual(['卡顿记录']);
   });
 
   test('separates active global memories from unindexed files', () => {

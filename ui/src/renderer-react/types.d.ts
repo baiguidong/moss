@@ -1664,6 +1664,14 @@ declare global {
         appId: string; instanceId: string; version: string; method: Method;
         input: import('../../../packages/app-sdk/src/mcp/index.mjs').McpHostInputMap[Method];
       }) => Promise<import('../../../packages/app-sdk/src/mcp/index.mjs').McpHostOutputMap[Method]>;
+      diagnostics: {
+        status(): Promise<boolean>;
+        configure(value: boolean): Promise<boolean>;
+        renderer(value: { at: number; durationMs: number }): Promise<void>;
+        list(): Promise<StallRecord[]>;
+        export(ids: string[]): Promise<string>;
+        onChanged(callback: (enabled: boolean) => void): () => void;
+      };
       resourceMonitor: {
         getSnapshot: (payload?: { since?: number; active?: boolean }) => Promise<import('./lib/resource-monitor-types').ResourceMonitorSnapshot>;
         releaseBackend: (payload: { appId: string; leaseId: string }) => Promise<void>;
@@ -1982,3 +1990,5 @@ export type UpdateState = {
 export type UpdateResponse = { success: boolean; data?: UpdateState; msg?: string };
 
 export {};
+
+export type StallRecord = { id: string; at: number; durationMs: number; kind: 'host' | 'renderer' | 'request'; operations: { method: string; start: number; end: number }[] };

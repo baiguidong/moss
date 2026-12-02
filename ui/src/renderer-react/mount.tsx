@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import { RendererStallObserver } from './components/stall-diagnostics';
 import WebAppWindow from './WebAppWindow';
 import PreviewWindow from './PreviewWindow';
 import '@fontsource-variable/material-symbols-outlined';
@@ -12,6 +13,6 @@ const TerminalWindow = React.lazy(() => import('./TerminalWindow'));
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    {window.mossWeb && new URLSearchParams(location.search).get('window') === 'app' ? <WebAppWindow /> : isTerminalWindow ? <React.Suspense><TerminalWindow /></React.Suspense> : isPreviewWindow ? <PreviewWindow /> : <App />}
+    {window.mossWeb && new URLSearchParams(location.search).get('window') === 'app' ? <WebAppWindow /> : isTerminalWindow ? <React.Suspense><TerminalWindow /></React.Suspense> : isPreviewWindow ? <PreviewWindow /> : <><RendererStallObserver /><App /></>}
   </React.StrictMode>,
 );

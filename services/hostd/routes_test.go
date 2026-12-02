@@ -105,3 +105,40 @@ func TestBackgroundScopes(t *testing.T) {
 		t.Fatal("history not bounded", len(frames))
 	}
 }
+
+func TestDiagnosticHeartbeatSamplesOnlyRegisteredHost(t *testing.T) {
+	now := time.Now()
+	cpu := 1.0
+	h := &hostScope{root: 10, seeds: map[int]string{10: ""}, renewed: now}
+	calls := 0
+	s := service{hosts: map[string]*hostScope{"test": h}, sample: func() ([]processRow, error) {
+		calls++
+		return []processRow{{PID: 10, Started: "host", CPUSeconds: &cpu}, {PID: 11, PPID: 10, Started: "child"}}, nil
+	}}
+	mux := s.routes()
+	beat := func(body string) []hostSample {
+		t.Helper()
+		w := httptest.NewRecorder()
+		mux.ServeHTTP(w, httptest.NewRequest("PUT", "/v1/resources/heartbeat/test", strings.NewReader(body)))
+		var result []hostSample
+		if w.Code != 200 || json.Unmarshal(w.Body.Bytes(), &result) != nil {
+			t.Fatal(w.Code, w.Body.String())
+		}
+		return result
+	}
+	beat(`{"enabled":true}`)
+	s.collect(now, time.Minute)
+	s.collect(now.Add(time.Second), time.Minute)
+	s.collect(now.Add(3*time.Second), time.Minute)
+	if calls != 3 {
+		t.Fatal("expected accelerated OS sample", calls)
+	}
+	if rows := beat(`{"enabled":true}`); len(rows) != 3 || rows[2].SampledAt != now.Add(3*time.Second).UnixMilli() {
+		t.Fatal(rows)
+	}
+	beat(`{"enabled":false}`)
+	s.collect(now.Add(5*time.Second), time.Minute)
+	if calls != 3 || len(h.diagnostics) != 0 {
+		t.Fatal("sampling continued after disable")
+	}
+}
