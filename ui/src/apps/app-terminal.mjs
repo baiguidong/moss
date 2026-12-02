@@ -5,23 +5,25 @@ import { pipeline } from 'node:stream';
 import path from 'node:path';
 import { defaultInstanceId } from '../../../packages/app-runtime/src/state/index.mjs';
 
-export const CLAUDE_APP = 'moss.claude-code';
-const grant = 'terminal:claude';
+export const terminalApps = Object.freeze({ claude: 'moss.claude-code', codex: 'moss.codex', opencode: 'moss.opencode' });
 
-export async function resolveClaudeTerminal(runtime, getMossConnection, trustStore) {
-  const installation = runtime?.getInstallation(CLAUDE_APP);
+export async function resolveAppTerminal(command, runtime, getMossConnection, trustStore) {
+  if (!Object.hasOwn(terminalApps, command)) return null;
+  const appId = terminalApps[command];
+  const grant = 'terminal:' + command;
+  const installation = runtime?.getInstallation(appId);
   if (!installation?.enabled || !installation.grants?.includes(grant)) return null;
-  const instanceId = defaultInstanceId(CLAUDE_APP);
+  const instanceId = defaultInstanceId(appId);
   const instance = runtime.instances.get(instanceId);
   if (!instance?.enabled) return null;
-  const pkg = await runtime.getActivePackage(CLAUDE_APP);
-  if (pkg.manifest.navigation?.terminal !== 'claude') return null;
+  const pkg = await runtime.getActivePackage(appId);
+  if (pkg.manifest.navigation?.terminal !== command) return null;
   const binEntries = Object.keys(pkg.checksums).filter(name => name.startsWith('dist/bin/'));
-  if (binEntries.length !== 2 || !binEntries.includes('dist/bin/claude') || !binEntries.includes('dist/bin/claude.cmd')) return null;
+  if (binEntries.length !== 2 || !binEntries.includes('dist/bin/' + command) || !binEntries.includes('dist/bin/' + command + '.cmd')) return null;
   const owner = runtime.currentOwner().key;
-  const data = runtime.appDataPath(runtime.dataDir, CLAUDE_APP, 'instances', instanceId);
+  const data = runtime.appDataPath(runtime.dataDir, appId, 'instances', instanceId);
   function currentInstance() {
-    const active = runtime.getInstallation(CLAUDE_APP);
+    const active = runtime.getInstallation(appId);
     const current = runtime.instances.get(instanceId);
     if (runtime.currentOwner().key !== owner || !active?.enabled || !active.grants?.includes(grant)
         || active.activeVersion !== pkg.manifest.version || !current?.enabled || current.incarnationId !== instance.incarnationId) {
@@ -32,11 +34,11 @@ export async function resolveClaudeTerminal(runtime, getMossConnection, trustSto
   currentInstance();
   return {
     bin: path.join(pkg.root, 'dist', 'bin'), launcher: path.join(pkg.root, 'dist', 'launcher.mjs'), data,
-    trustStore,
+    command, trustStore,
     async connection() {
       const { config } = currentInstance();
       if (!config?.custom) return { ...getMossConnection(), custom: false };
-      const { apiKey } = await runtime.credentials.get(CLAUDE_APP, instanceId);
+      const { apiKey } = await runtime.credentials.get(appId, instanceId);
       currentInstance();
       return { model: config.model, url: config.url, apiKey, custom: true };
     },
@@ -45,7 +47,9 @@ export async function resolveClaudeTerminal(runtime, getMossConnection, trustSto
 
 // Each PTY owns its loopback endpoint. The shell receives a revocable local ticket.
 // Upstream credentials stay in Core, including when a project changes Claude settings.
-export async function startClaudeConnection(extension) {
+export async function startTerminalConnection(extension) {
+  const command = extension.command;
+  const prefix = 'MOSS_' + command.toUpperCase() + '_';
   const ticket = randomBytes(32).toString('hex');
   const signingKey = randomBytes(32);
   const upstreamRequests = new Set();
@@ -56,8 +60,9 @@ export async function startClaudeConnection(extension) {
     };
     const route = req.url?.split('?')[0];
     const info = req.method === 'GET' && req.url === '/connection';
-    if (!info && (req.method !== 'POST' || !['/v1/messages', '/v1/messages/count_tokens'].includes(route))) return fail(404, '未知接口。');
-    const auth = req.headers.authorization;
+    const responses = route === '/v1/responses' && command === 'codex';
+    if (!info && (req.method !== 'POST' || (!responses && !['/v1/messages', '/v1/messages/count_tokens'].includes(route)))) return fail(404, '未知接口。');
+    const auth = req.headers.authorization || (command === 'opencode' && req.headers['x-api-key'] ? 'Bearer ' + req.headers['x-api-key'] : '');
     if (req.headers.origin || !auth || (info && auth !== 'Bearer ' + ticket)) return fail(403, '终端未授权。');
     try {
       const { url, apiKey = '', model, fastModel, custom } = await extension.connection();
@@ -67,9 +72,10 @@ export async function startClaudeConnection(extension) {
       const token = createHmac('sha256', signingKey).update(JSON.stringify([url, apiKey, model, fastModel, custom])).digest('hex');
       if (info) {
         res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
-        return res.end(JSON.stringify({ model, fastModel, token }));
+        return res.end(JSON.stringify({ model, fastModel, token, custom: Boolean(custom) }));
       }
-      if (auth !== 'Bearer ' + token) return fail(403, '模型配置已变更，请重新运行 claude。');
+      if (auth !== 'Bearer ' + token) return fail(403, '模型配置已变更，请重新打开终端。');
+      if (command === 'codex' && responses !== Boolean(custom)) return fail(404, '模型连接协议不匹配。');
       target.pathname = target.pathname.replace(/\/+$/, '').replace(/\/v1$/, '') + route;
       for (const [key, value] of new URL(req.url, 'http://localhost').searchParams) {
         if (key === 'beta') target.searchParams.set(key, value);
@@ -79,8 +85,8 @@ export async function startClaudeConnection(extension) {
         if (req.headers[key]) headers[key] = req.headers[key];
       }
       if (apiKey) {
-        headers['x-api-key'] = apiKey;
-        if (!custom) headers.authorization = 'Bearer ' + apiKey;
+        if (!responses) headers['x-api-key'] = apiKey;
+        if (!custom || responses) headers.authorization = 'Bearer ' + apiKey;
       }
       const secure = target.protocol === 'https:';
       const tlsOptions = secure && extension.trustStore ? await extension.trustStore.nodeTlsOptions(target.hostname) : {};
@@ -106,7 +112,7 @@ export async function startClaudeConnection(extension) {
   await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
   server.unref();
   return {
-    env: { MOSS_CLAUDE_ENDPOINT: 'http://127.0.0.1:' + server.address().port, MOSS_CLAUDE_TICKET: ticket, MOSS_CLAUDE_DATA: extension.data },
+    env: { [prefix + 'ENDPOINT']: 'http://127.0.0.1:' + server.address().port, [prefix + 'TICKET']: ticket, [prefix + 'DATA']: extension.data },
     close() {
       server.close();
       server.closeAllConnections();

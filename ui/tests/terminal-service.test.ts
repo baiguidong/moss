@@ -23,8 +23,8 @@ describe('terminal launch', () => {
   });
 
   it('launches an installed Claude extension without Python and puts only its bin directory on the shell PATH', () => {
-    const claudeExtension = { bin: '/app/dist/bin', launcher: '/app/dist/launcher.mjs' };
-    const input = { ...options, pythonPath: null, claudeExtension };
+    const claudeExtension = { command: 'claude', bin: '/app/dist/bin', launcher: '/app/dist/launcher.mjs' };
+    const input = { ...options, pythonPath: null, extensions: [claudeExtension] };
     const repl = buildTerminalLaunch({ ...input, action: 'claude' });
     expect(repl.shell).toBe(options.nodePath);
     expect(repl.args).toEqual([claudeExtension.launcher]);

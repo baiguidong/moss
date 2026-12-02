@@ -9,7 +9,7 @@ import manifestSchema from './app-manifest.schema.json' with { type: 'json' }
 import { getAppCategoryMinimumHostVersion } from '../categories.mjs'
 
 export const APP_MANIFEST_SCHEMA = manifestSchema
-export const APP_HOST_API_VERSION = '3.26.0'
+export const APP_HOST_API_VERSION = '3.27.0'
 
 const ajv = new Ajv2020({ allErrors: true, strict: false, removeAdditional: 'all' })
 const validateManifestSchema = ajv.compile(APP_MANIFEST_SCHEMA)
@@ -335,8 +335,13 @@ function validateNavigation(manifest, contributes, required) {
   const navigation = manifest.navigation
   const settings = contributes?.settings || []
   const invalid = message => { throw new AppServiceError(APP_ERROR_CODES.invalidManifest, message) }
-  if (navigation?.terminal && (manifest.id !== 'moss.claude-code' || !manifest.permissions.includes('terminal:claude') || !semver.subset(manifest.hostApi, '>=3.26.0'))) {
-    invalid('Claude terminal navigation requires moss.claude-code, terminal:claude and Host API >=3.26.0')
+  if (navigation?.terminal) {
+    const command = navigation.terminal
+    const id = command === 'claude' ? 'moss.claude-code' : 'moss.' + command
+    const minimum = command === 'claude' ? '>=3.26.0' : '>=3.27.0'
+    if (manifest.id !== id || !manifest.permissions.includes('terminal:' + command) || !semver.subset(manifest.hostApi, minimum)) {
+      invalid(`Terminal navigation requires ${id}, terminal:${command} and Host API ${minimum}`)
+    }
   }
   if (required && !navigation) invalid('New App builds must explicitly declare navigation by intended use')
   if (!navigation && !settings.some(setting => setting.group)) return

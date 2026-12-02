@@ -1,16 +1,16 @@
 import fs from 'node:fs';
-import { startClaudeConnection } from './apps/claude-terminal.mjs';
+import { startTerminalConnection, terminalApps } from './apps/app-terminal.mjs';
 import path from 'node:path';
 import { prepareTerminalShell } from './terminal-shell.mjs';
 
-const ACTION_TITLES = { terminal: '终端', new: '新会话', resume: '跟随会话', claude: 'Claude Code' };
+const ACTION_TITLES = { terminal: '终端', new: '新会话', resume: '跟随会话', claude: 'Claude Code', codex: 'Codex', opencode: 'OpenCode' };
 const quoteShell = (value) => `'${String(value).replace(/'/g, "'\\''")}'`;
 const quotePowerShell = (value) => `'${String(value).replace(/'/g, "''")}'`;
 const dimension = (value, fallback) => Number.isFinite(value)
   ? Math.min(500, Math.max(2, Math.floor(value))) : fallback;
 
 export function buildTerminalLaunch({
-  action, session, transcriptPath, cliPath, nodePath, pythonPath, mossHome, claudeExtension,
+  action, session, transcriptPath, cliPath, nodePath, pythonPath, mossHome, extensions = [],
   env = process.env, platform = process.platform, fileExists = fs.existsSync,
 }) {
   if (!Object.hasOwn(ACTION_TITLES, action)) throw new Error('未知终端操作。');
@@ -28,9 +28,12 @@ export function buildTerminalLaunch({
   terminalEnv.COLORTERM = 'truecolor';
   if (!nodePath || !fileExists(nodePath)) throw new Error('Node.js 运行时尚未就绪。');
   const hasPython = Boolean(pythonPath && fileExists(pythonPath));
-  if (!hasPython && !(claudeExtension && ['terminal', 'claude'].includes(action))) throw new Error('Python 运行时尚未就绪。');
+  const isApp = Object.hasOwn(terminalApps, action);
+  const selected = extensions.find(extension => extension.command === action);
+  if (isApp && (!selected || !fileExists(selected.launcher))) throw new Error('请先安装并启用对应的终端 App。');
+  if (!hasPython && !isApp && !(action === 'terminal' && extensions.length)) throw new Error('Python 运行时尚未就绪。');
   const pathImpl = platform === 'win32' ? path.win32 : path.posix;
-  const runtimeDirs = [...new Set([...(claudeExtension ? [claudeExtension.bin] : []), pathImpl.dirname(nodePath), ...(hasPython ? [pathImpl.dirname(pythonPath)] : []),
+  const runtimeDirs = [...new Set([...extensions.map(item => item.bin), pathImpl.dirname(nodePath), ...(hasPython ? [pathImpl.dirname(pythonPath)] : []),
     ...(hasPython && platform === 'win32' ? [pathImpl.join(pathImpl.dirname(pythonPath), 'Scripts')] : []),
   ])];
   const pathKey = Object.keys(terminalEnv).find((key) => key.toUpperCase() === 'PATH') || 'PATH';
@@ -40,10 +43,9 @@ export function buildTerminalLaunch({
   if (hasPython) terminalEnv.MOSS_PYTHON_PATH = pythonPath;
   if (mossHome) terminalEnv.MOSS_HOME = mossHome;
   let cliArgs = [];
-  if (action === 'claude') {
-    if (!claudeExtension || !fileExists(claudeExtension.launcher)) throw new Error('请先安装并启用编程终端 App。');
-    return { shell: nodePath, args: [claudeExtension.launcher], cwd, env: terminalEnv,
-      claudeExtension, title: 'Claude Code · ' + (session.title || 'Moss') };
+  if (isApp) {
+    return { shell: nodePath, args: [selected.launcher], cwd, env: terminalEnv,
+      extensions: [selected], title: ACTION_TITLES[action] + ' · ' + (session.title || 'Moss') };
   }
   if (action !== 'terminal') {
     if (!cliPath || !fileExists(cliPath)) throw new Error('Moss CLI 尚未构建，请先运行桌面构建。');
@@ -66,7 +68,7 @@ export function buildTerminalLaunch({
   if (platform === 'win32') {
     const command = [
       ...Object.entries(runtimeEnv).map(([key, value]) => `$env:${key} = ${quotePowerShell(value)}`),
-      ...(claudeExtension ? ['Remove-Item Alias:claude,Function:claude -ErrorAction SilentlyContinue'] : []),
+      ...extensions.map(({ command }) => `Remove-Item Alias:${command},Function:${command} -ErrorAction SilentlyContinue`),
       `$env:Path = ${quotePowerShell(`${runtimeDirs.join(';')};`)} + $env:Path`,
       `Set-Location -LiteralPath ${quotePowerShell(cwd)}`,
       ...(cliArgs.length ? [`& ${cliArgs.map(quotePowerShell).join(' ')}`] : []),
@@ -75,7 +77,7 @@ export function buildTerminalLaunch({
   } else if (path.basename(shell) === 'fish') {
     const command = [
       ...Object.entries(runtimeEnv).map(([key, value]) => `set -gx ${key} ${quoteShell(value)}`),
-      ...(claudeExtension ? ['functions --erase claude'] : []),
+      ...extensions.map(({ command }) => 'functions --erase ' + command),
       `set -gx PATH ${runtimeDirs.map(quoteShell).join(' ')} $PATH`,
       `cd -- ${quoteShell(cwd)}`,
       ...(cliArgs.length ? [cliArgs.map(quoteShell).join(' ')] : []),
@@ -85,13 +87,13 @@ export function buildTerminalLaunch({
     args = ['-l', '-i'];
     startup = [
       ...Object.entries(runtimeEnv).map(([key, value]) => `export ${key}=${quoteShell(value)}`),
-      ...(claudeExtension ? ['unalias claude 2>/dev/null || :', 'unset -f claude 2>/dev/null || :'] : []),
+      ...extensions.flatMap(({ command }) => [`unalias ${command} 2>/dev/null || :`, `unset -f ${command} 2>/dev/null || :`]),
       `export PATH=${quoteShell(runtimeDirs.join(':'))}:"$PATH"`,
       `cd -- ${quoteShell(cwd)}`,
       ...(cliArgs.length ? [cliArgs.map(quoteShell).join(' ')] : []),
     ].join('\n');
   }
-  return { shell, args, cwd, env: terminalEnv, startup, claudeExtension, title: `${ACTION_TITLES[action]} · ${session.title || 'Moss'}` };
+  return { shell, args, cwd, env: terminalEnv, startup, extensions, title: `${ACTION_TITLES[action]} · ${session.title || 'Moss'}` };
 }
 
 export function createTerminalManager({ loadPty = () => import('node-pty') } = {}) {
@@ -130,14 +132,17 @@ export function createTerminalManager({ loadPty = () => import('node-pty') } = {
       entry.requestId = requestId;
       const module = await loadPty();
       if (entry.requestId !== requestId || owner.isDestroyed()) return null;
-      const connection = entry.launch.claudeExtension ? await startClaudeConnection(entry.launch.claudeExtension) : null;
-      if (entry.requestId !== requestId || owner.isDestroyed()) { connection?.close(); return null; }
+      const connections = [];
+      const closeConnections = () => connections.forEach(connection => connection.close());
       let prepared;
       try {
-        prepared = prepareTerminalShell({ ...entry.launch, env: { ...entry.launch.env, ...connection?.env } });
-      } catch (error) { connection?.close(); throw error; }
+        for (const extension of entry.launch.extensions || []) connections.push(await startTerminalConnection(extension));
+        if (entry.requestId !== requestId || owner.isDestroyed()) { closeConnections(); return null; }
+        const env = Object.assign({}, entry.launch.env, ...connections.map(item => item.env));
+        prepared = prepareTerminalShell({ ...entry.launch, env });
+      } catch (error) { closeConnections(); throw error; }
       const { shell, args, cwd, env, title } = prepared;
-      entry.cleanup = () => { connection?.close(); prepared.cleanup?.(); };
+      entry.cleanup = () => { closeConnections(); prepared.cleanup?.(); };
       let pty;
       try {
         pty = (module.default || module).spawn(shell, args, {

@@ -491,7 +491,7 @@ export interface NativeDesktopAdapter {
 
 export type AppCategory = 'communication' | 'knowledge' | 'files' | 'creative' | 'development' | 'data' | 'automation' | 'ai' | 'sales' | 'marketing' | 'finance' | 'business' | 'hr' | 'education' | 'legal' | 'life' | 'diagnostics' | 'other'
 export interface AppCategoryDefinition { readonly id: AppCategory; readonly label: string }
-export type AppNavigation = ({ location: 'more' | 'settings'; viewId: string } | { location: 'none' | 'details'; viewId?: never }) & { terminal?: 'claude' }
+export type AppNavigation = ({ location: 'more' | 'settings'; viewId: string } | { location: 'none' | 'details'; viewId?: never }) & { terminal?: 'claude' | 'codex' | 'opencode' }
 export type AppSettingsGroup = 'integrations' | 'tools' | 'apps'
 export interface AppViewContribution { id: string; title: string; route: string; icon?: string; order?: number; permission?: string }
 export interface AppSettingsContribution { id: string; title: string; viewId?: string; form?: { readAction: string; saveAction: string }; presentation?: { width?: 'default' | 'wide' }; group?: AppSettingsGroup; order?: number; permission?: string }

@@ -1,6 +1,8 @@
 // User-facing explanations for Host grants and App backend actions. Keep the
 // original identifiers visible as secondary detail for support and auditing.
 const permissions = {
+  'terminal:codex': ['打开 Codex 终端', '使用此 App 的模型连接运行 Codex。'],
+  'terminal:opencode': ['打开 OpenCode 终端', '使用此 App 的模型连接运行 OpenCode。'],
   'terminal:claude': ['打开 Claude Code 终端', '在 Moss 内置终端运行随包 Claude Code，并通过本机连接使用所选模型。'],
   'mcp:read': ['查看 MCP 服务', '读取已配置的 MCP 服务列表与状态。'],
   'mcp:manage': ['管理 MCP 服务', '新增、修改、启停或删除 MCP 服务配置。'],
