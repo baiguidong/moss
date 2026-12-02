@@ -190,6 +190,7 @@ export class AppProcessSupervisor {
   unregister(key: string): void
   status(key: string): any
   listStatuses(): any[]
+  listUnmanagedOccupants(ownerKey: string): Promise<Array<{ appId: string; instanceId: string; leaseId: string; ownerPid: number | null; pid: number | null; state: string }>>
   start(key: string, options?: Record<string, any>): Promise<any>
   stop(key: string): Promise<any>
   restart(key: string): Promise<any>

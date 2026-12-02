@@ -80,7 +80,7 @@ test('Host registers owned process IDs before any resource view requests a snaps
         { pid: 123, owner: { key: 'current' } },
         { pid: 789, owner: { key: 'another' } },
       ],
-      leases: { listOccupants: async () => [{ pid: 555, state: 'orphan' }, { pid: 888, state: 'other-host' }] },
+      listUnmanagedOccupants: async () => [{ pid: 555, state: 'orphan' }, { pid: 888, state: 'other-host' }],
     },
   };
   registerResourceMonitorIpc({
@@ -91,6 +91,44 @@ test('Host registers owned process IDs before any resource view requests a snaps
   });
   try {
     await new Promise(resolve => setImmediate(resolve));
-    expect(registrations).toEqual([[456, 123, 555]]);
+    expect(registrations).toEqual([[456, 123], [456, 123, 555]]);
+  } finally { quit(); }
+});
+
+test('snapshots return Go measurements while a shared occupancy query is still pending', async () => {
+  const handlers = new Map();
+  const sender = { mainFrame: {} };
+  const owner = { sender, senderFrame: sender.mainFrame };
+  let quit;
+  let finish;
+  let scans = 0;
+  const runtime = {
+    currentOwner: () => ({ key: 'owner' }), installations: { get: () => ({ enabled: true }) },
+    supervisor: {
+      listStatuses: () => [],
+      listUnmanagedOccupants: () => { scans++; return new Promise(resolve => { finish = resolve; }); },
+    },
+  };
+  const service = registerResourceMonitorIpc({
+    ipcMain: { handle: (name, fn) => handlers.set(name, fn) },
+    app: { once: (_, fn) => { quit = fn; }, getAppMetrics: () => [] },
+    getRuntime: () => runtime, getAppStates: () => [], getApps: () => [],
+    webContents: { getAllWebContents: () => [] }, getWindow: () => ({ isDestroyed: () => false, webContents: sender }),
+    hostdClient: { track: async () => {}, snapshot: async () => ({
+      instanceId: 'go', sampledAt: Date.now(), collectionMs: 1,
+      processes: [{ pid: process.pid, started: 'root', memoryBytes: 100 }],
+    }) },
+  });
+  try {
+    const result = await handlers.get('resource-monitor:snapshot')(owner);
+    expect(result.memoryBytes).toBe(100);
+    expect(scans).toBe(1);
+    finish([{ appId: 'test', instanceId: 'default', leaseId: 'test-lease', state: 'stale' }]);
+    await new Promise(resolve => setImmediate(resolve));
+    await new Promise(resolve => setTimeout(resolve, 2));
+    await service.sample();
+    const updated = await handlers.get('resource-monitor:snapshot')(owner);
+    expect(updated.processes.some(row => row.leaseId === 'test-lease')).toBe(true);
+    expect(scans).toBe(1);
   } finally { quit(); }
 });

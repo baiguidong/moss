@@ -82,12 +82,23 @@ export function registerResourceMonitorIpc(options) {
   let appNames = [];
   let namesReadAt = 0;
   const client = options.hostdClient || desktopHostdClient(app, MOSS_HOME);
-  let orphanPids;
-  const readOccupants = async runtime => {
-    const occupants = await runtime?.supervisor.leases?.listOccupants(runtime.currentOwner().key) || [];
-    orphanPids = occupants.filter(row => row.state === 'orphan' && row.pid > 0).map(row => row.pid);
-    return occupants;
-  };
+  let occupancy;
+  function currentOccupancy(runtime) {
+    const owner = runtime?.currentOwner().key;
+    if (!occupancy || occupancy.runtime !== runtime || occupancy.owner !== owner) {
+      occupancy = { runtime, owner, rows: [], updatedAt: 0, pending: null };
+    }
+    return occupancy;
+  }
+  function refreshOccupancy(state) {
+    if (!state.pending && (!state.updatedAt || Date.now() - state.updatedAt >= 10_000)) {
+      state.pending = Promise.resolve().then(() => state.runtime?.supervisor.listUnmanagedOccupants(state.owner))
+        .then(rows => { state.rows = rows || []; })
+        .catch(error => log('warn', 'resource-monitor', `后台占用状态刷新失败：${error.message || error}`))
+        .finally(() => { state.updatedAt = Date.now(); state.pending = null; });
+    }
+    return state.pending;
+  }
   const getApps = () => {
     if (!namesReadAt || Date.now() - namesReadAt >= 30_000) {
       appNames = options.getApps();
@@ -95,10 +106,12 @@ export function registerResourceMonitorIpc(options) {
     }
     return appNames;
   };
-  const getLabels = async () => {
+  const getLabels = () => {
     const runtime = options.getRuntime();
     const labels = buildProcessLabels({ ...options, getApps });
-    return includeBackendOccupancy(labels, runtime, appNames, await readOccupants(runtime));
+    const state = currentOccupancy(runtime);
+    void refreshOccupancy(state);
+    return includeBackendOccupancy(labels, runtime, appNames, state.rows);
   };
   const background = process.env.MOSS_RESOURCE_SAMPLER !== 'legacy';
   const service = createMonitor({
@@ -129,9 +142,20 @@ export function registerResourceMonitorIpc(options) {
           if (row.owner?.key === host.currentOwner().key) pids.add(row.pid);
         }
       }
-      if (runtime && (!orphanPids || orphanPids.length)) await readOccupants(runtime);
-      for (const pid of orphanPids || []) pids.add(pid);
-      if (!stopped) await client.track([...pids].filter(pid => Number.isInteger(pid) && pid > 0));
+      const state = currentOccupancy(runtime);
+      const orphanPids = () => state.rows.filter(row => row.state === 'orphan' && row.pid > 0).map(row => row.pid);
+      const live = [...pids].filter(pid => Number.isInteger(pid) && pid > 0);
+      const known = orphanPids();
+      // Register live handles immediately, even while a Windows CIM probe is starting.
+      await client.track([...new Set([...live, ...known])]);
+      if (runtime && (!state.updatedAt || known.length)) {
+        await refreshOccupancy(state);
+        const found = orphanPids();
+        if (!stopped && currentOccupancy(options.getRuntime()) === state &&
+            (found.length !== known.length || found.some(pid => !known.includes(pid)))) {
+          await client.track([...new Set([...live, ...found])]);
+        }
+      }
       lastError = '';
     } catch (error) {
       if (error.message !== lastError) log('warn', 'resource-monitor', error.message);
@@ -186,6 +210,8 @@ export function registerResourceMonitorIpc(options) {
     const runtime = options.getRuntime();
     if (!runtime) throw new Error('App 服务尚未就绪。');
     await runtime.releaseBackendOccupancy(appId, leaseId);
+    occupancy = undefined;
+    await refreshOccupancy(currentOccupancy(runtime));
     await service.sample();
   });
   app.once('will-quit', () => { stopped = true; clearInterval(renewal); service.stop(); lag.disable(); });

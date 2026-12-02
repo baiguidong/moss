@@ -65,8 +65,8 @@ export async function waitForProcessTreeGone(pid, timeoutMs = 2_000) {
   return !processTreeExists(pid) && (process.platform === 'win32' || !await readProcessInfo(pid))
 }
 
-async function windowsProcesses(pid) {
-  const filter = pid === undefined ? '' : ` -Filter 'ProcessId = ${pid}'`
+async function windowsProcesses(pids) {
+  const filter = pids ? ` -Filter '${pids.map(pid => `ProcessId = ${pid}`).join(' OR ')}'` : ''
   const script = `@(Get-CimInstance Win32_Process${filter} | Select-Object ProcessId,CommandLine,@{Name='Started';Expression={if ($_.CreationDate) {$_.CreationDate.ToUniversalTime().Ticks.ToString()} else {''}}}) | ConvertTo-Json -Compress`
   // Cold CIM startup on Windows CI can exceed five seconds; stay within the
   // supervisor's 15-second handshake deadline without skipping identity checks.
@@ -77,10 +77,22 @@ async function windowsProcesses(pid) {
   }))
 }
 
+// Batch read-only occupancy checks. Release/recovery still probes the live identity.
+export async function readWindowsLeaseProcesses(pids) {
+  const unique = [...new Set(pids)]
+  if (unique.some(pid => !Number.isSafeInteger(pid) || pid < 1)) throw new TypeError('Invalid process id')
+  const result = new Map()
+  for (let i = 0; i < unique.length; i += 64) {
+    const rows = await windowsProcesses(unique.slice(i, i + 64))
+    for (const row of rows) result.set(row.pid, row)
+  }
+  return result
+}
+
 export async function readProcessInfo(pid) {
   if (!Number.isSafeInteger(pid) || pid < 1) throw new TypeError('Invalid process id')
   if (process.platform === 'win32') {
-    const info = (await windowsProcesses(pid))[0] || null
+    const info = (await windowsProcesses([pid]))[0] || null
     if (info && (typeof info.started !== 'string' || !info.started)) throw new Error(`Cannot read process identity: ${pid}`)
     return info
   }

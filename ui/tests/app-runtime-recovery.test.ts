@@ -232,6 +232,7 @@ probe.once('message', () => import('./main.mjs'))
     children.push(child)
     await once(child, 'spawn')
     await old.recordChild(child.pid!)
+    expect(await leases.listOccupants(appOwner.key, new Set([old.marker]))).toEqual([])
     const exited = once(child, 'exit')
     child.kill('SIGTERM')
     await exited
