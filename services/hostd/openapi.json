@@ -1,0 +1,334 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Moss local host service",
+    "version": "1.0.0",
+    "description": "HTTP over a private Unix socket or Windows named pipe. Read the local endpoint from MOSS_HOME/hostd/endpoint."
+  },
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "summary": "Service instance and API version",
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/resources/snapshot": {
+      "get": {
+        "summary": "Read the latest background sample for a registered target set",
+        "operationId": "getSnapshot",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Snapshot"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "sample_unavailable before the first frame, or sampling_failed with the sampler diagnostic",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "host",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "since",
+            "description": "Exclusive Unix epoch millisecond cursor for earlier frames. The latest frame is always included.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    "/v1/resources/targets/{host}": {
+      "put": {
+        "operationId": "registerTargets",
+        "summary": "Replace and renew a target set. Supply process IDs and their descendant trees. Renew within 60 seconds.",
+        "parameters": [
+          {
+            "name": "host",
+            "in": "path",
+            "description": "Caller-generated identifier for this Host lifetime. Keep it stable when renewing.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Targets"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Targets registered"
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Health": {
+        "type": "object",
+        "properties": {
+          "apiVersion": {
+            "type": "integer",
+            "const": 1
+          },
+          "version": {
+            "type": "string"
+          },
+          "pid": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "instanceId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          }
+        },
+        "required": [
+          "apiVersion",
+          "version",
+          "pid",
+          "instanceId"
+        ]
+      },
+      "Process": {
+        "type": "object",
+        "properties": {
+          "pid": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "ppid": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "started": {
+            "type": "string",
+            "description": "Opaque process start identity. Pair with pid."
+          },
+          "name": {
+            "type": "string"
+          },
+          "cpuSeconds": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "Cumulative user and kernel CPU seconds."
+          },
+          "memoryBytes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "Resident set or Windows working set in bytes."
+          },
+          "cpuPercent": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "Interval CPU utilization. 100 is one fully utilized logical core."
+          }
+        },
+        "required": [
+          "pid",
+          "ppid",
+          "started",
+          "name",
+          "cpuSeconds",
+          "memoryBytes",
+          "cpuPercent"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "unknown_host",
+              "invalid_targets",
+              "invalid_cursor",
+              "service_stopping",
+              "sample_unavailable",
+              "sampling_failed",
+              "host_limit",
+              "host_conflict"
+            ]
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "Frame": {
+        "type": "object",
+        "properties": {
+          "instanceId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "sampledAt": {
+            "type": "integer",
+            "description": "Unix epoch milliseconds at start of sampling."
+          },
+          "collectionMs": {
+            "type": "number",
+            "minimum": 0,
+            "description": "OS sampling duration in milliseconds."
+          },
+          "processes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Process"
+            }
+          }
+        },
+        "required": [
+          "instanceId",
+          "sampledAt",
+          "collectionMs",
+          "processes"
+        ]
+      },
+      "Snapshot": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Frame"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "history": {
+                "type": "array",
+                "description": "Earlier frames newer than since, oldest first. Retention is 15 minutes in memory.",
+                "items": {
+                  "$ref": "#/components/schemas/Frame"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Targets": {
+        "type": "object",
+        "required": [
+          "rootPid"
+        ],
+        "properties": {
+          "rootPid": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "pids": {
+            "type": "array",
+            "maxItems": 4096,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

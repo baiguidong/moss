@@ -1,4 +1,10 @@
 ARG NODE_IMAGE=node:22.22.0-bookworm-slim
+FROM golang:1.25-bookworm AS hostd
+WORKDIR /src
+COPY services/hostd ./
+ARG MOSS_VERSION=dev
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.version=${MOSS_VERSION}" -o /out/moss-hostd .
+
 FROM ${NODE_IMAGE} AS build
 ARG BUN_VERSION=1.3.10
 RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ git ca-certificates curl unzip && rm -rf /var/lib/apt/lists/*
@@ -21,6 +27,7 @@ COPY packages ./packages
 COPY tsconfig.json ./
 COPY ui ./ui
 COPY cloud ./cloud
+COPY --from=hostd /out/moss-hostd ./ui/dist/hostd/moss-hostd
 RUN mkdir -p bin && cd ui && node scripts/build-direct.mjs && node scripts/build-renderer.mjs \
     && node node_modules/@electron/rebuild/lib/cli.js -f -w node-pty \
     && node scripts/prepare-web-image.mjs /opt/moss-release

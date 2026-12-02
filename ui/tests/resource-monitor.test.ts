@@ -226,3 +226,14 @@ describe('resource history and alerts', () => {
     expect((await service.getSnapshot()).alerts.map(event => event.kind)).toEqual(['heartbeat']);
   });
 });
+
+test('first view replays the Go history and aggregates its interval percentages', async () => {
+  const frame = (time, cpu) => ({ instanceId: 'one', sampledAt: time, collectionMs: 1,
+    processes: [{ ...raw(100), cpuPercent: cpu }, { ...raw(200), cpuPercent: cpu }] });
+  const sample = { ...frame(11000, 25), history: [frame(10000, null)] };
+  const service = createResourceMonitor({ rootPid: 100, now: () => 11000,
+    readProcesses: async () => sample, getLabels: () => [{ pid: 200, kind: 'app', name: 'App' }] });
+  const result = await service.getSnapshot();
+  expect(result.history.map(f => f.cpuPercent)).toEqual([null, 50]);
+  expect(result.processes.find(p => p.pid === 200)?.name).toBe('App');
+});

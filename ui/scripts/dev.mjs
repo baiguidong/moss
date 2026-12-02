@@ -1,3 +1,4 @@
+import { buildHostd } from './build-hostd.mjs';
 import './build-mcp-app.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -204,6 +205,7 @@ async function shutdown(viteProcess) {
 }
 
 async function main() {
+  buildHostd();
   await buildElectronDirect();
 
   let vitePort;

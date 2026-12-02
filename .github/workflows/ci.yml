@@ -43,6 +43,11 @@ jobs:
           bun install --frozen-lockfile --cwd admin
           bun install --frozen-lockfile --cwd ui
 
+      - name: Test hostd API, process lock and crash recovery
+        run: |
+          go -C services/hostd test ./...
+          node --test services/hostd/integration.test.mjs
+
       - name: Type checks
         run: |
           bun run --cwd admin check
@@ -82,6 +87,11 @@ jobs:
           bun install --frozen-lockfile
           bun install --frozen-lockfile --cwd admin
           bun install --frozen-lockfile --cwd ui
+
+      - name: Test hostd API, process lock and crash recovery
+        run: |
+          go -C services/hostd test ./...
+          node --test services/hostd/integration.test.mjs
 
       - name: Build and verify macOS arm64 installers
         run: bun run --cwd ui dist:mac
@@ -124,6 +134,11 @@ jobs:
           bun install --frozen-lockfile
           bun install --frozen-lockfile --cwd admin
           bun install --frozen-lockfile --cwd ui
+
+      - name: Test hostd API, process lock and crash recovery
+        run: |
+          go -C services/hostd test ./...
+          node --test services/hostd/integration.test.mjs
 
       - name: Build and verify Windows x64 installers
         run: bun run --cwd ui dist:win

@@ -474,6 +474,7 @@ async function main() {
   }
   requireFile(path.join(paths.resourcesDir, 'licenses', 'open-file-viewer.LICENSE'), 'Open File Viewer license');
   requireFile(path.join(paths.resourcesDir, 'cli', 'cli.js'), 'Moss terminal CLI');
+  requireFile(path.join(paths.resourcesDir, 'hostd', platform === 'win32' ? 'moss-hostd.exe' : 'moss-hostd'), 'Moss host service');
 
   const ripgrepPath = requireFile(
     path.join(paths.resourcesDir, 'ripgrep', `${arch}-${platform}`, platform === 'win32' ? 'rg.exe' : 'rg'),

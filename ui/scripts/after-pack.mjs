@@ -1,3 +1,4 @@
+import { buildHostd } from './build-hostd.mjs';
 import { buildWindowsLauncher } from './build-windows-launcher.mjs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -43,6 +44,7 @@ export default async function afterPack(context) {
   if (!artifacts) throw new Error(`Unsupported package target: ${target}`);
 
   const resourcesDir = resourcesDirectory(context);
+  buildHostd({ directory: path.join(resourcesDir, 'hostd'), platform, arch, version: context.packager.appInfo.version });
   await requireFile(path.join(resourcesDir, 'cli', 'cli.js'), 'Moss terminal CLI');
   if (platform === 'darwin') {
     const helpersDir = path.resolve(resourcesDir, '../Helpers');

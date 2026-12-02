@@ -69,3 +69,28 @@ test('maps App backends and renderers to names and only allows management of the
   expect(labels.find(row => row.pid === 400)?.canManage).toBe(false);
   expect(labels.find(row => row.key === 'stopped')).toMatchObject({ pid: null, state: 'crash-loop' });
 });
+
+test('Host registers owned process IDs before any resource view requests a snapshot', async () => {
+  let quit;
+  const registrations = [];
+  const runtime = {
+    currentOwner: () => ({ key: 'current' }),
+    supervisor: {
+      listStatuses: () => [
+        { pid: 123, owner: { key: 'current' } },
+        { pid: 789, owner: { key: 'another' } },
+      ],
+      leases: { listOccupants: async () => [{ pid: 555, state: 'orphan' }, { pid: 888, state: 'other-host' }] },
+    },
+  };
+  registerResourceMonitorIpc({
+    ipcMain: { handle() {} }, app: { once: (_, callback) => { quit = callback; } },
+    getRuntime: () => runtime, getAppStates: () => [],
+    webContents: { getAllWebContents: () => [{ isDestroyed: () => false, getOSProcessId: () => 456 }] },
+    hostdClient: { track: async pids => registrations.push(pids) },
+  });
+  try {
+    await new Promise(resolve => setImmediate(resolve));
+    expect(registrations).toEqual([[456, 123, 555]]);
+  } finally { quit(); }
+});

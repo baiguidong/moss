@@ -44,6 +44,7 @@ export function ResourceMonitorView() {
     let disposed = false;
     let pending = false;
     let since = 0;
+    let warmup: number | undefined;
     const poll = async () => {
       setClock(Date.now());
       if (pending || document.visibilityState === 'hidden') return;
@@ -54,6 +55,10 @@ export function ResourceMonitorView() {
         since = next.sampledAt;
         setSnapshot(previous => ({ ...next, history: mergeResourceHistory(previous?.history || [], next.history) }));
         setError('');
+        window.clearTimeout(warmup);
+        if (next.lastSuccessAt && next.cpuPercent === null && !next.error) {
+          warmup = window.setTimeout(() => void poll(), 1200);
+        }
       } catch (err) {
         if (!disposed) setError(err instanceof Error ? err.message : String(err));
       } finally { pending = false; }
@@ -66,7 +71,7 @@ export function ResourceMonitorView() {
       else void poll();
     };
     document.addEventListener('visibilitychange', visibilityChanged);
-    return () => { disposed = true; window.clearInterval(timer); document.removeEventListener('visibilitychange', visibilityChanged); release(); };
+    return () => { disposed = true; window.clearInterval(timer); window.clearTimeout(warmup); document.removeEventListener('visibilitychange', visibilityChanged); release(); };
   }, []);
 
   const runAction = async (row: ResourceProcess, action: ProcessAction) => {

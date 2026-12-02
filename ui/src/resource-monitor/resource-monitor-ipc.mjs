@@ -1,3 +1,7 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { MOSS_HOME } from '../moss-home.mjs';
+import { createHostdClient } from './hostd-client.mjs';
 import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { createResourceMonitor } from './resource-monitor.mjs';
 
@@ -56,9 +60,7 @@ export function buildProcessLabels({ app, webContents, getWindow, getRuntime, ge
   return [...labels.values(), ...stopped];
 }
 
-async function includeBackendOccupancy(labels, runtime, apps) {
-  if (!runtime?.supervisor.leases) return labels;
-  const occupants = await runtime.supervisor.leases.listOccupants(runtime.currentOwner().key);
+function includeBackendOccupancy(labels, runtime, apps, occupants) {
   for (const occupant of occupants) {
     if (occupant.state === 'owned') continue;
     const name = apps.find(app => (app.id || app.name) === occupant.appId)?.displayName || occupant.appId;
@@ -81,17 +83,70 @@ export function registerResourceMonitorIpc(options) {
   const lag = createLag({ resolution: 100 });
   let appNames = [];
   let namesReadAt = 0;
+  const directory = app.isPackaged ? path.join(process.resourcesPath, 'hostd') : fileURLToPath(new URL('../../dist/hostd/', import.meta.url));
+  const client = options.hostdClient || createHostdClient({ home: MOSS_HOME, executable: path.join(directory, process.platform === 'win32' ? 'moss-hostd.exe' : 'moss-hostd') });
+  let orphanPids;
+  const readOccupants = async runtime => {
+    const occupants = await runtime?.supervisor.leases?.listOccupants(runtime.currentOwner().key) || [];
+    orphanPids = occupants.filter(row => row.state === 'orphan' && row.pid > 0).map(row => row.pid);
+    return occupants;
+  };
+  const getApps = () => {
+    if (!namesReadAt || Date.now() - namesReadAt >= 30_000) {
+      appNames = options.getApps();
+      namesReadAt = Date.now();
+    }
+    return appNames;
+  };
+  const getLabels = async () => {
+    const runtime = options.getRuntime();
+    const labels = buildProcessLabels({ ...options, getApps });
+    return includeBackendOccupancy(labels, runtime, appNames, await readOccupants(runtime));
+  };
+  const background = process.env.MOSS_RESOURCE_SAMPLER !== 'legacy';
   const service = createMonitor({
-    getLabels: () => includeBackendOccupancy(buildProcessLabels({ ...options, getApps: () => {
-      if (!namesReadAt || Date.now() - namesReadAt >= 30_000) {
-        appNames = options.getApps();
-        namesReadAt = Date.now();
-      }
-      return appNames;
-    } }), options.getRuntime(), appNames),
+    readProcesses: background ? client.snapshot : undefined,
+    getLabels,
     getLoopDelay: () => { const value = Math.max(0, lag.max / 1e6 - 100); lag.reset(); return value; },
     onAlert: event => log(event.phase === 'started' ? 'warn' : 'info', 'resource-monitor', event.message, event),
   });
+  let reporting = false;
+  let stopped = false;
+  let lastError = '';
+  const renewTargets = async () => {
+    if (reporting || stopped) return;
+    reporting = true;
+    try {
+      // Use the Host's live handles for renewals. Full Electron metrics and
+      // display labels are only needed while assembling a user-facing snapshot.
+      const runtime = options.getRuntime();
+      const runtimes = new Set([runtime]);
+      for (const state of options.getAppStates()) runtimes.add(state.runtime);
+      const pids = new Set();
+      for (const contents of options.webContents.getAllWebContents()) {
+        if (!contents.isDestroyed()) pids.add(contents.getOSProcessId());
+      }
+      for (const host of runtimes) {
+        if (!host) continue;
+        for (const row of host.supervisor.listStatuses()) {
+          if (row.owner?.key === host.currentOwner().key) pids.add(row.pid);
+        }
+      }
+      if (runtime && (!orphanPids || orphanPids.length)) await readOccupants(runtime);
+      for (const pid of orphanPids || []) pids.add(pid);
+      if (!stopped) await client.track([...pids].filter(pid => Number.isInteger(pid) && pid > 0));
+      lastError = '';
+    } catch (error) {
+      if (error.message !== lastError) log('warn', 'resource-monitor', error.message);
+      lastError = error.message;
+    } finally { reporting = false; }
+  };
+  let renewal;
+  if (background) {
+    void renewTargets();
+    renewal = setInterval(renewTargets, 15_000);
+    renewal.unref();
+  }
   const assertOwner = event => {
     const window = getWindow();
     const webOwner = event?.transport === 'web' && Boolean(event.principal?.userId);
@@ -116,6 +171,6 @@ export function registerResourceMonitorIpc(options) {
     await runtime.releaseBackendOccupancy(appId, leaseId);
     await service.sample();
   });
-  app.once('will-quit', () => { service.stop(); lag.disable(); });
+  app.once('will-quit', () => { stopped = true; clearInterval(renewal); service.stop(); lag.disable(); });
   return service;
 }

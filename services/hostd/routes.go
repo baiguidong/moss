@@ -1,0 +1,155 @@
+package main
+
+import (
+	"encoding/json"
+	"net/http"
+	"os"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+)
+
+type processRow struct {
+	PID         int      `json:"pid"`
+	PPID        int      `json:"ppid"`
+	Started     string   `json:"started"`
+	Name        string   `json:"name"`
+	CPUSeconds  *float64 `json:"cpuSeconds"`
+	CPUPercent  *float64 `json:"cpuPercent"`
+	MemoryBytes *uint64  `json:"memoryBytes"`
+}
+
+type snapshot struct {
+	Instance     string       `json:"instanceId"`
+	SampledAt    int64        `json:"sampledAt"`
+	CollectionMs float64      `json:"collectionMs"`
+	Processes    []processRow `json:"processes"`
+}
+
+type service struct {
+	instance string
+	sample   func() ([]processRow, error)
+	enrich   func(*processRow)
+	mu       sync.Mutex
+	hosts    map[string]*hostScope
+	active   int
+	lastUse  time.Time
+	stopping bool
+}
+
+func (s *service) expire(idle time.Duration) bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.stopping = s.active == 0 && time.Since(s.lastUse) >= idle
+	return s.stopping
+}
+
+func respond(w http.ResponseWriter, status int, body any) {
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Cache-Control", "no-store")
+	w.WriteHeader(status)
+	json.NewEncoder(w).Encode(body)
+}
+
+func (s *service) register(w http.ResponseWriter, r *http.Request) {
+	id := r.PathValue("host")
+	var targets struct {
+		Root int   `json:"rootPid"`
+		PIDs []int `json:"pids"`
+	}
+	if len(id) > 64 || strings.TrimSpace(id) == "" || json.NewDecoder(http.MaxBytesReader(w, r.Body, 65536)).Decode(&targets) != nil || targets.Root <= 0 || len(targets.PIDs) > 4096 {
+		respond(w, 400, map[string]string{"code": "invalid_targets"})
+		return
+	}
+	for _, pid := range targets.PIDs {
+		if pid <= 0 {
+			respond(w, 400, map[string]string{"code": "invalid_targets"})
+			return
+		}
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.stopping {
+		respond(w, 503, map[string]string{"code": "service_stopping"})
+		return
+	}
+	h := s.hosts[id]
+	if h == nil {
+		if len(s.hosts) >= 128 {
+			respond(w, 503, map[string]string{"code": "host_limit"})
+			return
+		}
+		h = &hostScope{root: targets.Root, seeds: map[int]string{}}
+		s.hosts[id] = h
+	}
+	if h.root != targets.Root {
+		respond(w, 409, map[string]string{"code": "host_conflict"})
+		return
+	}
+	seeds := map[int]string{targets.Root: h.seeds[targets.Root]}
+	for _, pid := range targets.PIDs {
+		seeds[pid] = h.seeds[pid]
+	}
+	h.seeds = seeds
+	h.renewed = time.Now()
+	s.lastUse = h.renewed
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func (s *service) serveSnapshot(w http.ResponseWriter, r *http.Request) {
+	query := r.URL.Query()
+	since := int64(0)
+	if query.Has("since") {
+		var err error
+		since, err = strconv.ParseInt(query.Get("since"), 10, 64)
+		if err != nil || since < 0 {
+			respond(w, 400, map[string]string{"code": "invalid_cursor"})
+			return
+		}
+	}
+	s.mu.Lock()
+	h := s.hosts[query.Get("host")]
+	if h == nil {
+		s.mu.Unlock()
+		respond(w, 404, map[string]string{"code": "unknown_host"})
+		return
+	}
+	if h.err != nil {
+		message := h.err.Error()
+		s.mu.Unlock()
+		respond(w, 503, map[string]string{"code": "sampling_failed", "message": message})
+		return
+	}
+	if len(h.frames) == 0 {
+		s.mu.Unlock()
+		respond(w, 503, map[string]string{"code": "sample_unavailable"})
+		return
+	}
+	latest := h.frames[len(h.frames)-1]
+	var history []snapshot
+	if query.Has("since") {
+		for _, frame := range h.frames[:len(h.frames)-1] {
+			if frame.SampledAt > since {
+				history = append(history, frame)
+			}
+		}
+	}
+	s.active++
+	s.mu.Unlock()
+	defer func() { s.mu.Lock(); s.active--; s.mu.Unlock() }()
+	respond(w, 200, struct {
+		snapshot
+		History []snapshot `json:"history,omitempty"`
+	}{latest, history})
+}
+
+func (s *service) routes() *http.ServeMux {
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /v1/health", func(w http.ResponseWriter, _ *http.Request) {
+		respond(w, 200, map[string]any{"apiVersion": 1, "version": version, "pid": os.Getpid(), "instanceId": s.instance})
+	})
+	mux.HandleFunc("PUT /v1/resources/targets/{host}", s.register)
+	mux.HandleFunc("GET /v1/resources/snapshot", s.serveSnapshot)
+	return mux
+}
