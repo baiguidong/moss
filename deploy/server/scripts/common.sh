@@ -11,6 +11,11 @@ env_value() {
   sed -n -E "s/^${1}=//p" "$ENV_FILE" | tail -n 1
 }
 
+# start.sh and the standalone storage initializer share the installation policy.
+if [[ -f "$ENV_FILE" && "$(env_value MOSS_OFFLINE_INSTALL)" == 1 ]]; then
+  export MOSS_OFFLINE_INSTALL=1 PULL_IMAGES=0
+fi
+
 set_env_value() {
   local key="$1" value="$2" escaped
   escaped="$(printf '%s' "$value" | sed 's/[&|]/\\&/g')"
@@ -34,6 +39,14 @@ ensure_integration_network() {
 compose() {
   local command=(docker compose --project-directory "$SERVER_ROOT" --env-file "$ENV_FILE" -f "$COMPOSE_FILE")
   "${command[@]}" "$@"
+}
+
+compose_up() {
+  if [[ "${MOSS_OFFLINE_INSTALL:-0}" == 1 ]]; then
+    compose up --pull never "$@"
+  else
+    compose up "$@"
+  fi
 }
 
 show_failure_logs() {

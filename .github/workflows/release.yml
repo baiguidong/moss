@@ -314,10 +314,12 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="${RELEASE_TAG#v}"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/public" --jq '.assets[] | select(.state == "uploaded") | .name' > "$RUNNER_TEMP/public-assets"
+          for asset in docker.tar.gz docker.tar.gz.sha256; do
+            grep -Fxq "$asset" "$RUNNER_TEMP/public-assets"
+          done
           OUTPUT_DIR=dist/server-compose
           mkdir -p "$OUTPUT_DIR"
-          deploy/docker/package.sh
-          (cd deploy/docker/dist && sha256sum docker.tar.gz) > "$OUTPUT_DIR/docker.tar.gz.sha256"
           MOSS_RELEASE_IMAGE_PREFIX="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}" \
             deploy/server/package.sh "$VERSION" "$OUTPUT_DIR"
           packaged_env="$(tar -xOzf "$OUTPUT_DIR/moss-server-compose-$VERSION.tar.gz" moss-server/.env.example)"
@@ -336,8 +338,6 @@ jobs:
             "$OUTPUT_DIR/moss-server-compose-$VERSION.tar.gz" \
             "$OUTPUT_DIR/moss-server-compose-$VERSION.tar.gz.sha256" \
             "$OUTPUT_DIR/install-moss-server.sh" \
-            deploy/docker/dist/docker.tar.gz \
-            "$OUTPUT_DIR/docker.tar.gz.sha256" \
             --clobber --repo "$GITHUB_REPOSITORY"
 
   build-webui-linux-amd64:
@@ -402,7 +402,6 @@ jobs:
             "Moss-Portable-$VERSION-x64.exe" latest-mac.yml latest.yml SHA512SUMS
             "moss-server-compose-$VERSION.tar.gz" "moss-server-compose-$VERSION.tar.gz.sha256"
             "install-moss-server.sh"
-            "docker.tar.gz" "docker.tar.gz.sha256"
             "moss-webui-$VERSION-linux-amd64.tar.gz" "moss-webui-$VERSION-linux-amd64.tar.gz.sha256"
             "Moss-Android-$android_version.apk" "Moss-Android-$android_version.apk.sha256"
           )

@@ -16,22 +16,16 @@ Moss 是一个基于 Electron 的桌面客户端，它直接嵌入了 Anthropic 
 
 ## Server Docker Compose 部署
 
-正式版 Release 的 `install-moss-server.sh` 可在 Linux x86_64 上安装同一版本的
-Server、WebUI 和会话 runtime。它会下载校验 Compose 部署包，拉取三个镜像，
-启动浏览器入口，并复用 Server 认证为每个用户保留一个 Linux 容器：
+在 Linux x86_64 服务器下载安装脚本，按终端提示设置访问地址、安装目录和初始管理员密码。
 
 ```bash
-curl -fLO https://github.com/baiguidong/moss/releases/download/v0.0.16/install-moss-server.sh
-sudo env MOSS_PUBLIC_HOST=你的服务器IP bash install-moss-server.sh
+curl -fLO https://github.com/baiguidong/moss/releases/latest/download/install-moss-server.sh
+sudo bash install-moss-server.sh
 ```
 
-登录 `https://服务器IP:8444/` 后，页面提供同版本 macOS 和 Windows 桌面安装包的
-Release 下载链接。详细要求见 [部署说明](deploy/server/README.md#正式版一键安装)。
-独立单用户部署继续支持，见 [WebUI 部署说明](deploy/webui/README.md)。
+离线部署时，在联网机器上执行 `bash install-moss-server.sh download --ubuntu-version 24.04`，把版本号换成目标 Ubuntu 版本。将生成的整个目录复制到服务器，在目录内执行 `sudo bash install-moss-server.sh`。登录地址为 `https://服务器IP/`。[部署说明](deploy/server/README.md#完全离线安装)
 
-目标机需要 Linux x86_64、`curl`、`tar` 和 `sha256sum`。Ubuntu 主机缺少 Docker Engine
-或 Compose 时，一键脚本会从同一 Release 自动安装；缺少 `jq` 或 `openssl` 时通过 apt 安装。Server、Nginx HTTPS 代理和 session runtime 均通过 Docker
-运行。部署脚本、配置和持久化数据统一安装到 `/data/moss-server`：
+部署脚本、配置和持久化数据统一安装到 `/data/moss-server`：
 
 ```bash
 cd deploy/server

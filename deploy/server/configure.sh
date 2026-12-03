@@ -54,6 +54,7 @@ if [[ ! -f "$ENV_FILE" ]]; then
 fi
 
 apply_setting COMPOSE_PROJECT_NAME moss-server
+apply_setting MOSS_OFFLINE_INSTALL 0
 apply_setting MOSS_REGISTRY ghcr.io
 apply_setting MOSS_REGISTRY_USERNAME ''
 apply_setting MOSS_SERVER_IMAGE ''
@@ -85,7 +86,12 @@ apply_setting NEW_API_ADMIN_PASSWORD "$(openssl rand -hex 16)"
 apply_setting MOSS_SERVER_HOME /data/moss-server
 apply_setting MOSS_HTTPS_PORT 443
 apply_setting MOSS_ADMIN_USERNAME admin
-apply_setting MOSS_ADMIN_PASSWORD password
+if [[ -n "${MOSS_ADMIN_PASSWORD_FILE:-}" ]]; then
+  [[ -s "$MOSS_ADMIN_PASSWORD_FILE" ]] || die 'empty or unreadable bootstrap password file'
+  set_env MOSS_ADMIN_PASSWORD ''
+else
+  apply_setting MOSS_ADMIN_PASSWORD password
+fi
 apply_setting TZ Asia/Shanghai
 apply_setting MYSQL_IMAGE mysql:8.4.8
 apply_setting MOSS_DB_NAME moss
@@ -180,10 +186,15 @@ if [[ -f "$config_path" ]]; then
     '.server = ((.server // {}) + {host: "0.0.0.0", port: 43127, publicUrl: $publicUrl})' \
     "$config_path" > "$config_path.new"
 else
+  if [[ -n "${MOSS_ADMIN_PASSWORD_FILE:-}" ]]; then
+    password_arg=(--rawfile password "$MOSS_ADMIN_PASSWORD_FILE")
+  else
+    password_arg=(--arg password "$(read_value MOSS_ADMIN_PASSWORD)")
+  fi
   jq -n \
     --arg publicUrl "$public_url" \
     --arg username "$(read_value MOSS_ADMIN_USERNAME)" \
-    --arg password "$(read_value MOSS_ADMIN_PASSWORD)" \
+    "${password_arg[@]}" \
     --arg root "$server_home" \
     '{
       server: {host: "0.0.0.0", port: 43127, publicUrl: $publicUrl},

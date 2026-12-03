@@ -48,3 +48,5 @@ sudo env DOCKER_DATA_ROOT=/var/lib/docker ./install.sh
 ```
 
 产物为 `dist/docker.tar.gz`，解压后进入 `docker-offline` 目录执行同一个 `install.sh`。
+
+`public` 是 Docker 依赖专用的固定 Release。更新 Docker 或 Compose 时，运行上面的打包命令，在 `dist/` 下执行 `sha256sum docker.tar.gz > docker.tar.gz.sha256`，将这两个文件更新到同一 Release。Moss 版本发布流程只上传该版本的部署文件。[public Release](https://github.com/baiguidong/moss/releases/tag/public)

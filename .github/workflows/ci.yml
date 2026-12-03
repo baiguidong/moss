@@ -203,6 +203,7 @@ jobs:
         run: |
           bash -n deploy/server/prepare-image-context.sh
           bash deploy/server/scripts/validate.sh
+          bash scripts/test-server-release-installer.sh --offline-apt
 
       - name: Build and verify Server images
         shell: bash

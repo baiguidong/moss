@@ -42,11 +42,16 @@ if [[ "${PULL_IMAGES:-1}" == 1 ]]; then
   fi
   log 'Pulling Moss Server, WebUI, MySQL, and Nginx images'
   compose pull
+elif [[ "${MOSS_OFFLINE_INSTALL:-0}" == 1 ]]; then
+  images="$(compose --profile '*' config --images)"
+  while IFS= read -r image; do
+    docker image inspect "$image" >/dev/null || die "required local image is missing: $image"
+  done <<< "$images"
 fi
 
 "$SCRIPT_DIR/scripts/cleanup-legacy.sh"
 log 'Starting New API'
-if ! compose up -d mysql new-api; then
+if ! compose_up -d mysql new-api; then
   show_failure_logs
   die 'failed to start New API'
 fi
@@ -55,14 +60,14 @@ if ! ensure_new_api_admin_key; then
   die 'failed to configure New API gateway'
 fi
 log 'Starting Moss Server and cloud WebUI with HTTPS'
-if ! compose up -d server web-gateway new-api-oidc-init new-api-user-sync; then
+if ! compose_up -d server web-gateway new-api-oidc-init new-api-user-sync; then
   show_failure_logs
   die 'failed to start Moss Server'
 fi
 wait_for_new_api_oidc_init
 # Nginx resolves Docker service names when it starts. Recreate it after a
 # server replacement so it cannot retain the previous container IP address.
-if ! compose up -d --force-recreate nginx; then
+if ! compose_up -d --force-recreate nginx; then
   show_failure_logs
   die 'failed to start Moss Server reverse proxy'
 fi
@@ -86,6 +91,5 @@ printf '\nMoss Server is ready at https://%s' "$(env_value MOSS_PUBLIC_HOST)"
 [[ "$(env_value MOSS_HTTPS_PORT)" == 443 ]] || printf ':%s' "$(env_value MOSS_HTTPS_PORT)"
 printf '/admin/\n'
 if [[ "$show_bootstrap_credentials" == 1 ]]; then
-  printf 'Administrator: %s/%s (change it after first login)\n' \
-    "$(env_value MOSS_ADMIN_USERNAME)" "$(env_value MOSS_ADMIN_PASSWORD)"
+  printf 'Administrator: %s\n' "$(env_value MOSS_ADMIN_USERNAME)"
 fi

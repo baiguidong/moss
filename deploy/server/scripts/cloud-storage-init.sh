@@ -11,7 +11,7 @@ if [[ "$(jq -r '.cloudStorage.endpoint' "$config")" == http://silo:9000 ]]; then
   CLOUD_BUCKET="$(jq -r '.cloudStorage.bucket' "$config")"
   [[ "$CLOUD_BUCKET" =~ ^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$ ]] || die 'Invalid bucket name'
   [[ "${PULL_IMAGES:-1}" == 0 ]] || compose --profile cloud pull silo
-  compose --profile cloud up -d --wait --wait-timeout 180 silo
+  COMPOSE_PROFILES=cloud compose_up -d --wait --wait-timeout 180 silo
   init_dir="$server_home/var/run/cloud-init"
   install -d -m 0700 "$init_dir"
   trap 'rm -f "$init_dir/credentials"' EXIT

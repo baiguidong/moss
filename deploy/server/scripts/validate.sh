@@ -115,6 +115,14 @@ mv "$test_root/home/config.new" "$test_root/home/server.json"
 [[ "$first_password" == "$(sed -n 's/^SILO_ROOT_PASSWORD=//p' "$test_root/deployment/.env")" ]]
 jq -e '.cloudStorage.enabled == false and .cloudStorage.endpoint == "https://external.example" and .cloudStorage.quotaBytes == 123456789' "$test_root/home/server.json" >/dev/null
 
+# Interactive passwords must survive punctuation and spaces without dotenv expansion.
+printf '%s' 'first $HOME # "password" with spaces' > "$test_root/password"
+MOSS_SERVER_HOME="$test_root/custom-home" MOSS_ADMIN_PASSWORD_FILE="$test_root/password" \
+  "$test_root/deployment/configure.sh" >/dev/null
+jq -e --rawfile expected "$test_root/password" '.bootstrapAdmin.password == $expected' \
+  "$test_root/custom-home/server.json" >/dev/null
+grep -Fxq 'MOSS_ADMIN_PASSWORD=' "$test_root/deployment/.env"
+
 mkdir -p "$test_root/upgrade"
 cp "$ROOT/.env.example" "$test_root/upgrade/.env"
 cp "$ROOT/upgrade.sh" "$test_root/upgrade/upgrade.sh"

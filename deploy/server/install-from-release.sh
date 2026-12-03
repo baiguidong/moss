@@ -1,94 +1,259 @@
 #!/usr/bin/env bash
 # The Release workflow replaces @VERSION@ before attaching this file.
 set -Eeuo pipefail
+umask 077
+
+die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
+usage() {
+  cat <<'HELP'
+用法：bash install-moss-server.sh [install|download] [选项]
+
+  install           安装（默认）。优先使用当前目录或脚本旁的同版本离线包。
+                    新服务器需 Linux x86_64，自动安装 Docker 需 Ubuntu。
+  download          在有网络和 Docker Compose 的机器上制作完整离线包。
+  --bundle DIR      指定离线包目录。安装时严格使用该目录。
+  --ubuntu-version VERSION  download 使用的目标 Ubuntu 版本，如 22.04 或 24.04。
+                    默认使用本机 Ubuntu 版本，其他系统默认 24.04。
+  --non-interactive 使用环境变量、已有配置和默认值，跳过终端输入。
+  -h, --help        显示帮助。
+
+首次安装可输入 MOSS_SERVER_HOME（/data/moss-server）、MOSS_PUBLIC_HOST（自动检测）、
+MOSS_HTTPS_PORT（443）、MOSS_WEB_HTTPS_PORT（8444）、MOSS_ADMIN_USERNAME（admin）
+和 MOSS_ADMIN_PASSWORD（password）。回车接受默认值，密码输入隐藏。
+
+在线安装：sudo bash install-moss-server.sh
+制作离线包：bash install-moss-server.sh download --ubuntu-version 24.04
+离线安装：将生成的整个目录复制到服务器，在目录内运行 sudo bash install-moss-server.sh
+HELP
+}
+
+action=install
+case "${1:-}" in install|download) action="$1"; shift ;; esac
+bundle=''
+ubuntu_version=''
+interactive=1
+while (($#)); do
+  case "$1" in
+    -h|--help) usage; exit 0 ;;
+    --bundle|--ubuntu-version)
+      [[ -n "${2:-}" && "$2" != --* ]] || die "$1 requires a value"
+      if [[ "$1" == --bundle ]]; then bundle="$2"; else ubuntu_version="$2"; fi
+      shift 2 ;;
+    --non-interactive) interactive=0; shift ;;
+    *) die "unknown argument: $1 (see --help)" ;;
+  esac
+done
 
 VERSION="${MOSS_RELEASE_VERSION:-@VERSION@}"
 REPOSITORY="${MOSS_RELEASE_REPOSITORY:-baiguidong/moss}"
-[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || {
-  echo 'ERROR: download install-moss-server.sh from a Moss GitHub Release.' >&2
-  exit 1
-}
-[[ "$(uname -s)" == Linux && "$(uname -m)" == x86_64 ]] || {
-  echo 'ERROR: published Moss images require Linux x86_64.' >&2
-  exit 1
-}
-[[ "$EUID" -eq 0 ]] || { echo 'ERROR: run this script with sudo.' >&2; exit 1; }
-for command_name in curl tar sha256sum; do
-  command -v "$command_name" >/dev/null 2>&1 || {
-    echo "ERROR: $command_name is required." >&2
-    exit 1
-  }
-done
-
+[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || die 'download install-moss-server.sh from a Moss Release'
+[[ -z "$ubuntu_version" || "$action" == download ]] || die '--ubuntu-version is a download option'
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 archive="moss-server-compose-$VERSION.tar.gz"
-release_url="https://github.com/$REPOSITORY/releases/download/v$VERSION"
+bundle_name="moss-server-offline-$VERSION-linux-amd64"
+release_url="https://github.com/$REPOSITORY/releases/download"
 stage_dir="$(mktemp -d)"
-trap 'rm -rf "$stage_dir"' EXIT
+unfinished_bundle=''
+cleanup() {
+  rm -rf -- "$stage_dir"
+  [[ -z "$unfinished_bundle" ]] || rm -rf -- "$unfinished_bundle"
+}
+trap cleanup EXIT
+members=(moss-offline.version ubuntu-version "$archive" docker.tar.gz host-packages.tar images.tar install-moss-server.sh)
 
-docker_missing=0
-compose_missing=0
-command -v docker >/dev/null 2>&1 || docker_missing=1
-if [[ "$docker_missing" == 0 ]]; then
-  docker compose version >/dev/null 2>&1 || compose_missing=1
+fetch_asset() {
+  local tag="$1" name="$2" dest="$3"
+  curl -fL --retry 3 -o "$dest/$name" "$release_url/$tag/$name"
+  curl -fL --retry 3 -o "$dest/$name.sha256" "$release_url/$tag/$name.sha256"
+  (cd "$dest" && sha256sum "$name" | cmp - "$name.sha256") || die "SHA-256 mismatch for $name"
+}
+
+unpack_deployment() {
+  local dir="$1"
+  tar -tzf "$dir/$archive" | awk '
+    /^moss-server\// && !/(^|\/)\.\.(\/|$)/ && /^[A-Za-z0-9._\/-]+$/ { next }
+    { print "Unexpected deployment path: " $0 > "/dev/stderr"; exit 1 }'
+  tar -xzf "$dir/$archive" -C "$stage_dir"
+  local image_prefix="ghcr.io/${REPOSITORY%%/*}"
+  export MOSS_SERVER_IMAGE="$image_prefix/moss-server:$VERSION" MOSS_WEB_IMAGE="$image_prefix/moss-webui:$VERSION"
+  local key
+  for key in MOSS_SERVER_IMAGE MOSS_WEB_IMAGE; do
+    grep -Fxq "$key=${!key}" "$stage_dir/moss-server/.env.example" || die "release does not pin $key to $VERSION"
+  done
+}
+
+ubuntu_host_version() (
+  [[ -r /etc/os-release ]] || exit 0
+  . /etc/os-release
+  if [[ "$ID" == ubuntu ]]; then printf '%s' "$VERSION_ID"; fi
+)
+
+# Resolve packages against an empty dpkg status file so tools already installed
+# in the builder cannot hide dependencies needed on a clean offline server.
+download_host_packages() {
+  docker run --rm -i --platform linux/amd64 "ubuntu:$ubuntu_version" bash -se <<'APT'
+set -uo pipefail
+export DEBIAN_FRONTEND=noninteractive
+apt-get update >&2
+apt-get install -y --no-install-recommends dpkg-dev >&2
+mkdir -p /repo/partial
+apt-get -o Dir::State::status=/dev/null -o Dir::Cache::archives=/repo \
+  install --download-only --no-install-recommends -y curl jq openssl iproute2 iptables procps passwd kmod ca-certificates >&2
+cd /repo
+dpkg-scanpackages . /dev/null > Packages
+tar -cf - Packages ./*.deb
+APT
+}
+
+if [[ "$action" == download ]]; then
+  bundle="${bundle:-$PWD/$bundle_name}"
+  ubuntu_version="${ubuntu_version:-$(ubuntu_host_version)}"
+  ubuntu_version="${ubuntu_version:-24.04}"
+  [[ "$ubuntu_version" =~ ^[0-9]{2}\.[0-9]{2}$ ]] || die 'expected Ubuntu version such as 24.04'
+  docker compose version >/dev/null && docker info >/dev/null || die 'download requires a running Docker Engine and Compose'
+  mkdir -p -- "$(dirname -- "$bundle")"
+  mkdir -- "$bundle" || die "choose an unused bundle directory: $bundle"
+  unfinished_bundle="$bundle"
+  bundle="$(cd "$bundle" && pwd -P)"
+  printf '%s\n' "$VERSION" > "$bundle/moss-offline.version"
+  printf '%s\n' "$ubuntu_version" > "$bundle/ubuntu-version"
+  # Also pin the installer when developing with MOSS_RELEASE_VERSION.
+  sed "s/^VERSION=.*/VERSION=$VERSION/" "${BASH_SOURCE[0]}" > "$bundle/install-moss-server.sh"
+  fetch_asset "v$VERSION" "$archive" "$bundle"
+  fetch_asset public docker.tar.gz "$bundle"
+  unpack_deployment "$bundle"
+  # A bundle uses the release defaults, independently of the preparing machine.
+  env -u MYSQL_IMAGE -u NGINX_IMAGE -u MINIO_IMAGE docker compose --project-directory "$stage_dir/moss-server" --env-file "$stage_dir/moss-server/.env.example" \
+    -f "$stage_dir/moss-server/compose.yaml" --profile '*' config --images | sort -u > "$stage_dir/images"
+  images=()
+  while IFS= read -r ref; do
+    [[ -n "$ref" ]] || die 'empty Compose image reference'
+    docker pull --platform linux/amd64 "$ref"
+    images+=("$ref")
+  done < "$stage_dir/images"
+  (( ${#images[@]} )) || die 'no Compose images found'
+  docker image save --platform linux/amd64 -o "$bundle/images.tar" "${images[@]}"
+  download_host_packages > "$bundle/host-packages.tar"
+  (cd "$bundle" && sha256sum "${members[@]}" > SHA256SUMS.tmp && mv SHA256SUMS.tmp SHA256SUMS)
+  unfinished_bundle=''
+  printf '离线包已生成：%s\n将整个目录复制到目标服务器，在目录内运行 sudo bash install-moss-server.sh\n' "$bundle"
+  exit 0
 fi
-if [[ "$docker_missing" == 1 || "$compose_missing" == 1 ]]; then
-  echo 'Installing the missing Docker Engine or Compose component from the Release bundle.'
-  docker_archive=docker.tar.gz
-  curl --fail --location --retry 3 --output "$stage_dir/$docker_archive" "$release_url/$docker_archive"
-  curl --fail --location --retry 3 --output "$stage_dir/$docker_archive.sha256" "$release_url/$docker_archive.sha256"
-  (cd "$stage_dir" && sha256sum --check "$docker_archive.sha256")
-  tar -tzf "$stage_dir/$docker_archive" | awk '
+
+[[ "$(uname -s)/$(uname -m)" == Linux/x86_64 ]] || die 'installation requires Linux x86_64'
+[[ "$EUID" == 0 ]] || die 'run install with sudo'
+if [[ -z "$bundle" ]]; then
+  for dir in "$PWD/$bundle_name" "$script_dir/$bundle_name" "$script_dir" "$PWD"; do
+    if [[ -e "$dir/moss-offline.version" || -e "$dir/host-packages.tar" || ( "${dir##*/}" == "$bundle_name" && -e "$dir" ) ]]; then
+      bundle="$dir"; break
+    fi
+  done
+fi
+if [[ -n "$bundle" ]]; then
+  printf '使用本地离线包：%s\n' "$bundle"
+  [[ -f "$bundle/SHA256SUMS" && -f "$bundle/moss-offline.version" ]] || die 'incomplete offline bundle'
+  [[ "$(<"$bundle/moss-offline.version")" == "$VERSION" ]] || die 'offline bundle release version mismatch'
+  (cd "$bundle" && sha256sum "${members[@]}" | cmp - SHA256SUMS) || die 'offline bundle checksum failure'
+  unpack_deployment "$bundle"
+else
+  export MOSS_OFFLINE_INSTALL=0
+  printf '在线安装 Moss Server %s\n' "$VERSION"
+fi
+
+prompt_setting() {
+  local key="$1" label="$2" fallback="$3" value="${!1:-}" answer=''
+  if [[ -z "$value" && -n "${config_env:-}" && -f "$config_env" ]]; then
+    value="$(sed -n "s/^$key=//p" "$config_env" | tail -1)"
+  fi
+  value="${value:-$fallback}"
+  if [[ -t 0 && "$interactive" == 1 ]]; then
+    if [[ "$key" == MOSS_ADMIN_PASSWORD ]]; then
+      printf '%s（回车使用%s）: ' "$label" "$password_hint" >&2
+      IFS= read -rs answer || die 'input cancelled'
+      printf '\n' >&2
+    else
+      printf '%s [%s]: ' "$label" "$value" >&2
+      IFS= read -r answer || die 'input cancelled'
+    fi
+  fi
+  export "$key=${answer:-$value}"
+}
+
+config_env=''
+prompt_setting MOSS_SERVER_HOME '安装目录' /data/moss-server
+[[ "$MOSS_SERVER_HOME" == /* && "$MOSS_SERVER_HOME" != / && "$MOSS_SERVER_HOME" != *[[:space:]]* ]] || die 'enter an absolute installation path without spaces'
+config_env="$MOSS_SERVER_HOME/.env"
+detected_host="$(hostname -I 2>/dev/null | awk '{print $1}' || true)"
+prompt_setting MOSS_PUBLIC_HOST '服务器 IP 或域名' "${detected_host:-127.0.0.1}"
+prompt_setting MOSS_HTTPS_PORT 'HTTPS 端口' 443
+prompt_setting MOSS_WEB_HTTPS_PORT 'WebUI 兼容端口' 8444
+if [[ ! -f "$MOSS_SERVER_HOME/server.json" ]]; then
+  prompt_setting MOSS_ADMIN_USERNAME '初始管理员账号' admin
+  password_hint='默认密码 password'
+  if [[ -n "${MOSS_ADMIN_PASSWORD:-}" || -f "$config_env" ]]; then password_hint='已有设置'; fi
+  prompt_setting MOSS_ADMIN_PASSWORD '初始管理员密码' password
+  # Pass literal bootstrap input separately from Compose dotenv interpolation.
+  export MOSS_ADMIN_PASSWORD_FILE="$stage_dir/admin-password"
+  printf '%s' "$MOSS_ADMIN_PASSWORD" > "$MOSS_ADMIN_PASSWORD_FILE"
+  unset MOSS_ADMIN_PASSWORD
+fi
+
+commands=(curl jq openssl)
+packages=(curl jq openssl)
+if ! command -v docker >/dev/null; then
+  commands+=(ip iptables ps groupadd modprobe)
+  packages+=(iproute2 iptables procps passwd kmod)
+fi
+missing=()
+for i in "${!commands[@]}"; do
+  command -v "${commands[i]}" >/dev/null || missing+=("${packages[i]}")
+done
+if [[ -f /etc/debian_version && ! -s /etc/ssl/certs/ca-certificates.crt ]]; then
+  missing+=(ca-certificates)
+fi
+if (( ${#missing[@]} )); then
+  command -v apt-get >/dev/null || die "install required host packages: ${missing[*]}"
+  apt_options=()
+  if [[ -n "$bundle" ]]; then
+    [[ "$(ubuntu_host_version)" == "$(<"$bundle/ubuntu-version")" ]] || die 'bundle Ubuntu version differs from host; prepare it with --ubuntu-version'
+    # APT sees only the local file repository, even if the host has stale indexes.
+    apt_stage="$(mktemp -d /tmp/moss-apt.XXXXXXXX)"
+    trap 'rm -rf -- "$apt_stage"; cleanup' EXIT
+    mkdir -p "$apt_stage/repo" "$apt_stage/lists/partial"
+    tar -xf "$bundle/host-packages.tar" -C "$apt_stage/repo"
+    printf 'deb [trusted=yes] file:%s/repo ./\n' "$apt_stage" > "$apt_stage/sources.list"
+    apt_options=(-o "Dir::Etc::sourcelist=$apt_stage/sources.list" -o Dir::Etc::sourceparts=-
+      -o "Dir::State::lists=$apt_stage/lists" -o Dir::Cache::pkgcache= -o Dir::Cache::srcpkgcache=
+      -o APT::Sandbox::User=root)
+  fi
+  apt-get "${apt_options[@]}" update
+  DEBIAN_FRONTEND=noninteractive apt-get "${apt_options[@]}" install --no-install-recommends -y "${missing[@]}"
+fi
+
+if ! docker compose version >/dev/null 2>&1; then
+  docker_dir="${bundle:-$stage_dir}"
+  [[ -n "$bundle" ]] || fetch_asset public docker.tar.gz "$docker_dir"
+  tar -tzf "$docker_dir/docker.tar.gz" | awk '
     /^docker-offline\/$/ { next }
     /^docker-offline\/(docker-[0-9.]+\.tgz|docker-compose-linux-x86_64|install\.sh|README\.md)$/ { next }
-    { print "ERROR: unexpected path in Docker archive: " $0 > "/dev/stderr"; exit 1 }
-  '
-  tar -xzf "$stage_dir/$docker_archive" -C "$stage_dir"
-  if [[ "$docker_missing" == 1 ]]; then
-    bash "$stage_dir/docker-offline/install.sh"
+    { print "Unexpected Docker archive path: " $0 > "/dev/stderr"; exit 1 }'
+  tar -xzf "$docker_dir/docker.tar.gz" -C "$stage_dir"
+  if command -v docker >/dev/null; then
+    install -D -m 0755 "$stage_dir/docker-offline/docker-compose-linux-x86_64" /usr/local/lib/docker/cli-plugins/docker-compose
   else
-    install -d -m 0755 /usr/local/lib/docker/cli-plugins
-    install -m 0755 "$stage_dir/docker-offline/docker-compose-linux-x86_64" /usr/local/lib/docker/cli-plugins/docker-compose
+    bash "$stage_dir/docker-offline/install.sh"
   fi
   export PATH="/usr/local/bin:$PATH"
 fi
-
-docker compose version >/dev/null 2>&1 || { echo 'ERROR: Docker Compose v2 is required.' >&2; exit 1; }
+docker compose version >/dev/null || die 'Docker Compose is required'
 if ! docker info >/dev/null 2>&1; then
-  if command -v systemctl >/dev/null 2>&1; then systemctl start docker.service || true; fi
-  docker info >/dev/null 2>&1 || { echo 'ERROR: Docker Engine is not running.' >&2; exit 1; }
+  systemctl start docker.service && docker info >/dev/null || die 'Docker Engine is not running'
 fi
-
-for command_name in jq openssl; do
-  if command -v "$command_name" >/dev/null 2>&1; then continue; fi
-  if ! command -v apt-get >/dev/null 2>&1; then
-    echo "ERROR: $command_name is required; install it before running this script." >&2
-    exit 1
-  fi
-  apt-get update
-  apt-get install -y "$command_name"
-done
-
-curl --fail --location --retry 3 --output "$stage_dir/$archive" "$release_url/$archive"
-curl --fail --location --retry 3 --output "$stage_dir/$archive.sha256" "$release_url/$archive.sha256"
-(cd "$stage_dir" && sha256sum --check "$archive.sha256")
-tar -tzf "$stage_dir/$archive" | awk '
-  /^moss-server\/$/ { next }
-  /^moss-server\/([A-Za-z0-9._-]+\/)*[A-Za-z0-9._-]+\/?$/ { next }
-  { print "ERROR: unexpected path in deployment archive: " $0 > "/dev/stderr"; exit 1 }
-'
-tar -xzf "$stage_dir/$archive" -C "$stage_dir"
-for name in server webui; do
-  case "$name" in
-    webui) key=MOSS_WEB_IMAGE ;;
-    *) key="MOSS_$(printf '%s' "$name" | tr '[:lower:]' '[:upper:]')_IMAGE" ;;
-  esac
-  image="$(sed -n "s/^${key}=//p" "$stage_dir/moss-server/.env.example")"
-  [[ "$image" == "ghcr.io/${REPOSITORY%%/*}/moss-$name:$VERSION" ]] || {
-    echo "ERROR: deployment package does not pin moss-$name to $VERSION." >&2
-    exit 1
-  }
-done
-image_prefix="ghcr.io/${REPOSITORY%%/*}"
-export MOSS_SERVER_IMAGE="$image_prefix/moss-server:$VERSION"
-export MOSS_WEB_IMAGE="$image_prefix/moss-webui:$VERSION"
+if [[ -n "$bundle" ]]; then
+  docker image load -i "$bundle/images.tar"
+  export PULL_IMAGES=0 MOSS_OFFLINE_INSTALL=1
+else
+  fetch_asset "v$VERSION" "$archive" "$stage_dir"
+  unpack_deployment "$stage_dir"
+fi
 bash "$stage_dir/moss-server/install.sh"

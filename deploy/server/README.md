@@ -41,25 +41,39 @@ New API 仍使用开源镜像，Moss 不修改其源码。`QuotaForNewUser`、�
 
 ### 正式版一键安装
 
-在 [GitHub Release](https://github.com/baiguidong/moss/releases) 中下载
-`install-moss-server.sh`，在 Linux x86_64 主机执行：
+在 Linux x86_64 服务器下载安装脚本并执行。安装前请确保 HTTPS 端口（默认 443 和 8444）及 New API 的 3000 端口可用。
 
 ```bash
-curl -fLO https://github.com/baiguidong/moss/releases/download/v0.0.16/install-moss-server.sh
-sudo env MOSS_PUBLIC_HOST=你的服务器IP bash install-moss-server.sh
+curl -fLO https://github.com/baiguidong/moss/releases/latest/download/install-moss-server.sh
+sudo bash install-moss-server.sh
 ```
 
-脚本下载并校验同一 Release 的 `moss-server-compose-0.0.16.tar.gz`，安装到
-`/data/moss-server`。新版发布包只需 Server 与 WebUI 两个 Moss 镜像。以下统一入口说明适用于控制平面改造后的源码构建或对应新版发布包；旧 `0.0.16` 包仍采用旧架构。
-新版默认启用个人云电脑，首次部署完成后访问 `https://服务器IP/` 登录，
-在登录页下载同版本 macOS 或 Windows 桌面客户端；管理页位于
-`https://服务器IP/admin/`。Desktop 是 Release 中的 `.dmg` 和 `.exe` 安装包，
-不是 Linux Docker 镜像。默认自签名证书需要在客户端信任，初始管理员账号
-`admin / password` 需在首次登录后修改。
+在终端按回车即可接受检测到的 IP、安装目录 `/data/moss-server`、端口和初始管理员 `admin` / `password`。可输入自己的 IP 或域名、绝对目录（不含空格）、端口和凭据，密码输入隐藏。已有安装沿用其配置，已有管理员可在管理页修改密码。首次登录入口为 `https://服务器IP/`，管理入口为 `/admin/`，自签名证书需要在客户端信任。
 
-Ubuntu 主机缺少 Docker Engine 或 Compose 时，脚本会从同一 Release 下载并校验离线包后安装。已有 Docker 的主机沿用现有数据目录。主机仍需 `curl`、`tar` 和 `sha256sum`，缺少 `jq` 或 `openssl` 时通过 apt 安装；开放 443 与 8444 端口。镜像从 GHCR 拉取；部署脚本不
-把桌面安装包复制到服务器。Linux 原生 Docker/Compose 安装可使用
-[Docker 安装包](../docker/README.md)。
+```bash
+bash install-moss-server.sh --help
+sudo env MOSS_PUBLIC_HOST=moss.example.com MOSS_SERVER_HOME=/srv/moss bash install-moss-server.sh --non-interactive
+```
+
+### 完全离线安装
+
+在可访问 GitHub、镜像仓库和 Ubuntu 软件源的机器上运行 `download`。准备机需 Bash、curl、tar、sha256sum，以及正在运行的 Docker Engine 28+ 和 Compose。指定目标服务器的 Ubuntu 版本。跨架构准备机需支持运行 linux/amd64 容器。
+
+```bash
+bash install-moss-server.sh download --ubuntu-version 24.04 --bundle ./moss-offline
+scp -r ./moss-offline root@目标服务器:/opt/
+```
+
+离线服务器上执行：
+
+```bash
+cd /opt/moss-offline
+sudo bash install-moss-server.sh
+```
+
+整目录包含同版本安装脚本和部署包、Docker Engine 和 Compose、Ubuntu 工具及其依赖，以及该版 Compose 所有配置下的 linux/amd64 镜像，包括 Server、WebUI、MySQL、New API、Redis、Nginx 和 Silo。默认生成目录为 `moss-server-offline-<版本>-linux-amd64`。安装器优先检查当前目录和脚本旁的离线包，也可用 `--bundle DIR` 指定路径。校验失败会报错。离线安装从本地软件源补齐缺失工具，导入镜像后禁止 Compose 拉取。离线设置保存在安装目录的 `.env`，之后运行 `start.sh` 仍使用本机镜像。全新主机使用 Ubuntu Server x86_64（systemd、APT、Bash、tar、sha256sum）。
+
+Docker 离线包由所有 Moss 版本共用。[public Release](https://github.com/baiguidong/moss/releases/tag/public)
 
 ### 同时启用个人云电脑 WebUI
 

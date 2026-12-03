@@ -71,7 +71,7 @@ async function hashFile(filename) {
 }
 
 try {
-  token = await login(env.MOSS_ADMIN_USERNAME, env.MOSS_ADMIN_PASSWORD)
+  token = await login(env.MOSS_ADMIN_USERNAME, process.env.MOSS_ADMIN_PASSWORD || env.MOSS_ADMIN_PASSWORD || 'password')
   await waitReady()
   const claims = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString())
   passed('HTTPS authentication, MySQL readiness and private S3 readiness')
