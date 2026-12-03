@@ -107,6 +107,7 @@ export class AppProcessSupervisor {
     this.shouldRestartOnDemand = options.shouldRestartOnDemand || (() => false)
     this.leases = new AppProcessLeases({
       directory: options.processesDir,
+      appLease: options.appLease,
       killTimeoutMs: this.killTimeoutMs,
       onRecover: ({ appId, instanceId, owner, pid }) => this.onLog({ appId, instanceId, owner, level: 'warn', message: 'Recovered orphaned App Backend', details: { pid } }),
     })

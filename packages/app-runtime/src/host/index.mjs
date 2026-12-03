@@ -159,6 +159,7 @@ export class AppRuntimeHost {
     this.events = options.eventBroker || new AppEventBroker()
     this.state = options.stateStore || new JsonAppStateStore(path.join(this.rootDir, 'app-runtime-state.json'))
     this.packages = new AppPackageStore({
+      packageChecksums: options.packageChecksums,
       appsDir: this.appsDir,
       hostApiVersion: options.hostApiVersion,
       trustedPublishers: options.trustedPublishers,

@@ -73,7 +73,7 @@ function classify(relative, sessionKinds) {
 
 // Bounded I/O concurrency, without a file-count or elapsed-time cutoff. In a large
 // profile apps must not consume a global budget before sessions are even visited.
-export async function measureStorage(root, { fileSystem = fs, concurrency = 32, sessionKinds = new Map() } = {}) {
+export async function measureStorage(root, { fileSystem = fs, concurrency = 32, scanProfile, sessionKinds = new Map() } = {}) {
   if (!Number.isInteger(concurrency) || concurrency < 1) throw new Error('Invalid scan concurrency');
   const categories = new Map(groups.map(({ id, label }) => [id, { id, label, bytes: 0, complete: true, entries: new Map() }]));
   const pending = [root], inodes = new Set();
@@ -90,7 +90,20 @@ export async function measureStorage(root, { fileSystem = fs, concurrency = 32, 
     if (!category.entries.has(entry)) category.entries.set(entry, { path: entry, bytes: 0, complete: true, hasContent: false });
     return { category, entry: category.entries.get(entry) };
   }
-  await new Promise(resolve => {
+  const buckets = await scanProfile?.();
+  if (buckets) {
+    for (const [relative, row] of Object.entries(buckets)) {
+      const { category, entry } = entryFor(path.join(root, relative));
+      category.bytes += row.bytes;
+      if (entry) { entry.bytes += row.bytes; entry.hasContent ||= row.content; }
+      if (row.errors) {
+        errorCount += row.errors;
+        category.complete = false;
+        if (entry) entry.complete = false;
+        if (!relative) for (const item of categories.values()) item.complete = false;
+      }
+    }
+  } else await new Promise(resolve => {
     const pump = () => {
       while (active < concurrency && pending.length) {
         const target = pending.pop();

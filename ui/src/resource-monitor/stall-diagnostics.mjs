@@ -31,7 +31,7 @@ function cleanRecord(raw) {
   };
 }
 
-export function createStallDiagnostics({ home, version, onError = () => {}, heartbeat }) {
+export function createStallDiagnostics({ home, version, onError = () => {}, heartbeat, hostdClient }) {
   const dir = path.join(home, 'stall-diagnostics');
   const flag = path.join(dir, 'enabled');
   let enabled = false, timer, lastTick, suspended = false, heartbeatPending = false, lastBeat = 0, generation = 0;
@@ -40,12 +40,15 @@ export function createStallDiagnostics({ home, version, onError = () => {}, hear
   const incidents = new Map();
   let writes = Promise.resolve();
   const files = async () => {
+    const names = await hostdClient?.stallFiles();
+    if (names) return names;
     try { return (await fs.readdir(dir)).filter(n => namePattern.test(n)).sort().reverse(); }
     catch (error) { if (error.code === 'ENOENT') return []; throw error; }
   };
   function persist(id, record) {
     const entry = cleanRecord(record);
     writes = writes.then(async () => {
+      if (await hostdClient?.storeStall(id, entry)) return;
       await fs.mkdir(dir, { recursive: true, mode: 0o700 });
       const target = path.join(dir, id);
       await fs.writeFile(target + '.tmp', JSON.stringify(entry), { mode: 0o600 });
@@ -162,16 +165,20 @@ export function createStallDiagnostics({ home, version, onError = () => {}, hear
       await writes;
       const records = await Promise.all([...new Set(ids)].map(read));
       if (records.some(r => !r)) throw new Error('记录已过期，请刷新后重新选择');
-      const { default: JSZip } = await import('jszip');
-      const zip = new JSZip();
       const lines = records.map(r => {
         const end = r.at + r.durationMs;
         const during = r.operations.filter(x => x.start <= end && x.end >= r.at);
         const names = [...new Set(during.map(x => x.method))].join('、');
         return new Date(r.at).toISOString() + '  ' + kinds[r.kind] + ' ' + r.durationMs + ' ms  Moss ' + r.version + '  ' + r.platform + ' ' + r.release + (names ? '  同期操作 ' + names : '');
       });
-      zip.file('summary.txt', 'Moss 卡顿诊断（UTC）\n' + lines.join('\n') + '\n');
-      zip.file('events.json', JSON.stringify({ schemaVersion:1, records }, null, 2));
+      const summary = 'Moss 卡顿诊断（UTC）\n' + lines.join('\n') + '\n';
+      const events = JSON.stringify({ schemaVersion:1, records }, null, 2);
+      const exported = await hostdClient?.exportStalls(summary, events);
+      if (exported) return exported;
+      const { default: JSZip } = await import('jszip');
+      const zip = new JSZip();
+      zip.file('summary.txt', summary);
+      zip.file('events.json', events);
       return zip.generateAsync({ type:'nodebuffer', compression:'DEFLATE' });
     },
     stop() { switchTo(false); return writes; },

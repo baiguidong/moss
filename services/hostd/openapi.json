@@ -1211,6 +1211,249 @@
           }
         }
       }
+    },
+    "/v1/apps/leases/{operation}": {
+      "post": {
+        "operationId": "manageAppProcessLease",
+        "summary": "Acquire an App lease, record its bootstrapping child, or release the lease",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "operation",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "acquire",
+                "child",
+                "release"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "appId",
+                  "ownerPid"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "appId": {
+                    "type": "string"
+                  },
+                  "instanceId": {
+                    "type": "string"
+                  },
+                  "appOwner": {
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "ownerPid": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "childPid": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Lease marker, or verified child PID and start identity"
+          },
+          "409": {
+            "description": "Competing lease or unverified process identity"
+          }
+        }
+      }
+    },
+    "/v1/storage/usage": {
+      "get": {
+        "operationId": "getStorageUsage",
+        "summary": "Measure allocated bytes and partial reads by profile directory, counting hard links once",
+        "responses": {
+          "200": {
+            "description": "Successful read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "required": [
+                      "bytes",
+                      "content",
+                      "errors"
+                    ],
+                    "properties": {
+                      "bytes": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "content": {
+                        "type": "boolean"
+                      },
+                      "errors": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/apps/packages/checksums": {
+      "post": {
+        "operationId": "getAppPackageChecksums",
+        "summary": "Calculate bounded SHA-256 checksums for an App package",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "root"
+                ],
+                "properties": {
+                  "root": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "pattern": "^sha256-"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid or changing App package"
+          }
+        }
+      }
+    },
+    "/v1/diagnostics/stalls": {
+      "get": {
+        "operationId": "listStallRecords",
+        "responses": {
+          "200": {
+            "description": "Newest 100 stall record filenames in descending order",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/diagnostics/stalls/{id}": {
+      "put": {
+        "operationId": "saveStallRecord",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{13}-[0-9a-f-]{36}\\.json$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Record replaced and retention applied"
+          }
+        }
+      }
+    },
+    "/v1/diagnostics/stalls/export": {
+      "post": {
+        "operationId": "exportStallRecords",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "events",
+                  "summary"
+                ],
+                "properties": {
+                  "events": {
+                    "type": "string"
+                  },
+                  "summary": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "ZIP of filtered events and summary",
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {

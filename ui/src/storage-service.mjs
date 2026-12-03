@@ -31,7 +31,7 @@ async function walk(root, visit, { maxEntries = 200000, deadline = Date.now() + 
   return complete;
 }
 
-export function createStorageService({ root, getRecords, isBusy, removeSession, isArchived = () => false, now = Date.now, getAppRegistry = () => [], getOwnerSegment = () => null }) {
+export function createStorageService({ root, scanProfile, getRecords, isBusy, removeSession, isArchived = () => false, now = Date.now, getAppRegistry = () => [], getOwnerSegment = () => null }) {
   root = path.resolve(root);
   const reviews = new Map();
   let cachedOverview;
@@ -114,7 +114,7 @@ export function createStorageService({ root, getRecords, isBusy, removeSession, 
     const sessionKinds = new Map(getRecords().map(record => [
       record.id, isArchived(record) ? 'archived' : record.isSubAgent || record.parentSessionId ? 'subagents' : 'sessions',
     ]));
-    const request = measureStorage(root, { sessionKinds }).then(result => ({ ...groupAppStorage(result, getAppRegistry(), getOwnerSegment()), measuredAt: now() }));
+    const request = measureStorage(root, { sessionKinds, scanProfile }).then(result => ({ ...groupAppStorage(result, getAppRegistry(), getOwnerSegment()), measuredAt: now() }));
     scan = request;
     try {
       const result = await request;

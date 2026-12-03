@@ -930,6 +930,7 @@ let desktopSettingsState = desktopSettingsStore.state;
 let desktopSettings = desktopSettingsStore.value;
 
 const stallDiagnostics = createStallDiagnostics({
+  hostdClient: isWebHost ? undefined : hostdClient,
   home: MOSS_HOME, version: app.getVersion(),
   heartbeat: (enabled, since) => hostdClient.heartbeat(enabled, since),
   onError: error => mossLog('warn', 'diagnostics', error.message),
@@ -7923,6 +7924,8 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
   });
   appRuntime = await createAppRuntime({
     deferRestore: true,
+    packageChecksums: isWebHost ? undefined : hostdClient.packageChecksums,
+    appLease: isWebHost ? undefined : hostdClient.appLease,
     prepareAppInvocation: request => appSessionStorage.prepare(request),
     pendingSessionScopes: (appId, instanceId) => appSessionStorage.pendingScopes(appId, instanceId),
     automaticStartAllowed: () => !webAutomationsPaused,
@@ -8290,6 +8293,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     }
   };
   const installAppPackage = (packageRoot, options = {}) => publishAppFromBuild(packageRoot, {
+    packageChecksums: isWebHost ? undefined : hostdClient.packageChecksums,
     reason: options.marketplaceSource ? 'marketplace' : 'installed',
     note: options.marketplaceSource ? 'Moss 应用市场' : 'archive',
     sourceRoot: packageRoot,
@@ -8383,6 +8387,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
   }
 
   appMarketplaceService = createAppMarketplaceService({
+    packageChecksums: isWebHost ? undefined : hostdClient.packageChecksums,
     downloads: createMarketplaceDownloads({ home: MOSS_HOME, client: hostdClient, catalog: appMarketConfiguration.indexUrl,
       getOwner: () => appRuntime.currentOwner().key }),
     chooseOfflineKitDestination: async fileName => {
@@ -10653,6 +10658,7 @@ function storageOwnerSegment() {
   return key && key !== 'host' ? Buffer.from(key).toString('base64url') : null;
 }
 const storageService = createStorageService({
+  scanProfile: isWebHost ? undefined : hostdClient.storageUsage,
   getAppRegistry: () => readAppRegistry().apps,
   getOwnerSegment: storageOwnerSegment,
   root: MOSS_HOME,

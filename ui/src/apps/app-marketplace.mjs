@@ -483,7 +483,7 @@ export function createAppMarketplaceService(options = {}) {
           onProgress: report,
           installPackage: async (packageRoot) => {
             report({ phase: 'validating' })
-            const packageInfo = await measureStage('package.verify', () => packageValidator(packageRoot, { trustedPublishers, requireTrustedPublisher: true, platform }))
+            const packageInfo = await measureStage('package.verify', () => packageValidator(packageRoot, { packageChecksums: options.packageChecksums, trustedPublishers, requireTrustedPublisher: true, platform }))
             if (packageInfo.manifest.id !== appId || packageInfo.manifest.version !== version.version) {
               throw new Error(`Downloaded App identity mismatch: expected ${appId}@${version.version}`)
             }
@@ -521,7 +521,7 @@ export function createAppMarketplaceService(options = {}) {
               }
             }
             await assertInstallationUnchanged()
-            assertReviewedPackage(packageInfo, await measureStage('package.verify', () => packageValidator(packageRoot, { trustedPublishers, requireTrustedPublisher: true, platform })))
+            assertReviewedPackage(packageInfo, await measureStage('package.verify', () => packageValidator(packageRoot, { packageChecksums: options.packageChecksums, trustedPublishers, requireTrustedPublisher: true, platform })))
             report({ phase: 'installing' })
             if (resources) {
               try {
@@ -534,6 +534,7 @@ export function createAppMarketplaceService(options = {}) {
             }
             packageInstallStarted = true
             return options.installPackage(packageRoot, {
+              packageChecksums: options.packageChecksums,
               trustedPublishers,
               activateInstallation: app => options.emitChanged?.({ action: 'install', app, grants }),
               onCommit: state => { commitRevision = state.installationRevision },

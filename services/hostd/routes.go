@@ -28,6 +28,9 @@ type snapshot struct {
 }
 
 type service struct {
+	stallMu       sync.Mutex
+	home          string
+	leaseMu       sync.Mutex
 	retire        chan struct{}
 	handoffPath   string
 	binary        os.FileInfo
@@ -190,9 +193,10 @@ func (s *service) heartbeat(w http.ResponseWriter, r *http.Request) {
 }
 func (s *service) routes() *http.ServeMux {
 	mux := http.NewServeMux()
-	caps := []string{"downloadJobs", "diagnosticHeartbeat", "updateDiscovery", "updateSchedule", "updateTransfer", "updateHandoff"}
+	caps := []string{"stallRecords", "storageUsage", "appPackageChecksums", "downloadJobs", "diagnosticHeartbeat", "updateDiscovery", "updateSchedule", "updateTransfer", "updateHandoff"}
 	if inspectProcess != nil {
-		caps = append(caps, "processInspection")
+		caps = append(caps, "processInspection", "appProcessLeases")
+		mux.HandleFunc("POST /v1/apps/leases/{operation}", s.appLease)
 	}
 	mux.HandleFunc("POST /v1/updates/schedule/next", s.waitForUpdateCheck)
 	if platformStage != nil {
@@ -207,6 +211,11 @@ func (s *service) routes() *http.ServeMux {
 	mux.HandleFunc("POST /v1/updates/transfer", s.transferUpdate)
 	mux.HandleFunc("POST /v1/updates/check", s.updateDiscovery)
 	mux.HandleFunc("POST /v1/updates/withdrawn", s.updateDiscovery)
+	mux.HandleFunc("PUT /v1/diagnostics/stalls/{id}", s.stallRecords)
+	mux.HandleFunc("GET /v1/diagnostics/stalls", s.stallRecords)
+	mux.HandleFunc("POST /v1/diagnostics/stalls/export", s.stallBundle)
+	mux.HandleFunc("GET /v1/storage/usage", s.storageUsage)
+	mux.HandleFunc("POST /v1/apps/packages/checksums", s.checksumAppPackage)
 	mux.HandleFunc("POST /v1/processes/inspect", inspectProcesses)
 	mux.HandleFunc("GET /v1/health", func(w http.ResponseWriter, _ *http.Request) {
 		respond(w, 200, map[string]any{"capabilities": caps, "apiVersion": 1, "version": version, "pid": os.Getpid(), "instanceId": s.instance})

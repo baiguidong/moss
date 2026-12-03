@@ -252,6 +252,40 @@ export function createHostdClient({ home, executable, idle }) {
         req.destroy();
       }
     },
+    async stallFiles() {
+      if (!(await request('/v1/health')).capabilities?.includes('stallRecords')) return null;
+      return request('/v1/diagnostics/stalls');
+    },
+    async storeStall(id, entry) {
+      if (!(await request('/v1/health')).capabilities?.includes('stallRecords')) return false;
+      await request('/v1/diagnostics/stalls/' + id, entry, 'PUT');
+      return true;
+    },
+    async exportStalls(summary, events) {
+      if (!(await request('/v1/health')).capabilities?.includes('stallRecords')) return null;
+      const req = http.request({ socketPath: endpoint, path: '/v1/diagnostics/stalls/export', method: 'POST',
+        headers: { 'Content-Type': 'application/json' }, agent: false, signal: AbortSignal.timeout(30000) });
+      const received = once(req, 'response');
+      req.end(JSON.stringify({ summary, events }));
+      const [res] = await received;
+      const chunks = [];
+      for await (const chunk of res) chunks.push(chunk);
+      if (res.statusCode !== 200) throw new Error('hostd 诊断导出失败 (HTTP ' + res.statusCode + ')');
+      return Buffer.concat(chunks);
+    },
+    async storageUsage() {
+      if (!(await request('/v1/health')).capabilities?.includes('storageUsage')) return null;
+      return getJson(endpoint, '/v1/storage/usage', undefined, 'GET', undefined, new AbortController().signal);
+    },
+    async packageChecksums(root) {
+      if (!(await request('/v1/health')).capabilities?.includes('appPackageChecksums')) return null;
+      const values = await getJson(endpoint, '/v1/apps/packages/checksums', { root }, 'POST', undefined, new AbortController().signal);
+      return Object.fromEntries(Object.entries(values).sort(([a], [b]) => a.localeCompare(b)));
+    },
+    async appLease(operation, query) {
+      if (operation === 'acquire' && !(await request('/v1/health')).capabilities?.includes('appProcessLeases')) return null;
+      return request('/v1/apps/leases/' + operation, query, 'POST');
+    },
     async inspectProcesses(queries) {
       if (!queries.length) return [];
       const health = await request('/v1/health');

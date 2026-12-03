@@ -304,6 +304,13 @@ export async function validateAppPackage(packageRoot, options = {}) {
     )
   }
 
+  const computeChecksums = async () => {
+    try { return await options.packageChecksums?.(root) ?? await createPackageChecksums(root) }
+    catch (error) {
+      if (error.code === 'invalid_package') throw new AppServiceError(APP_ERROR_CODES.invalidPackage, error.message)
+      throw error
+    }
+  }
   const checksumsPath = path.join(root, 'checksums.json')
   let declaredChecksums
   try {
@@ -312,12 +319,12 @@ export async function validateAppPackage(packageRoot, options = {}) {
     if (options.requireChecksums !== false) {
       throw new AppServiceError(APP_ERROR_CODES.integrityFailed, `Cannot read checksums.json: ${error.message}`)
     }
-    declaredChecksums = await createPackageChecksums(root)
+    declaredChecksums = await computeChecksums()
   }
   if (!declaredChecksums || typeof declaredChecksums !== 'object' || Array.isArray(declaredChecksums)) {
     throw new AppServiceError(APP_ERROR_CODES.integrityFailed, 'checksums.json must be an object')
   }
-  const actualChecksums = await createPackageChecksums(root)
+  const actualChecksums = await computeChecksums()
   const actualNames = Object.keys(actualChecksums).sort()
   const declaredNames = Object.keys(declaredChecksums).sort()
   if (JSON.stringify(actualNames) !== JSON.stringify(declaredNames)) {
@@ -415,6 +422,7 @@ async function writeInstallationReceipt(receiptPath, manifest, trust, manifestDi
 
 export class AppPackageStore {
   constructor(options) {
+    this.packageChecksums = options.packageChecksums
     this.appsDir = path.resolve(options.appsDir)
     this.hostApiVersion = options.hostApiVersion
     this.trustedPublishers = options.trustedPublishers
@@ -463,6 +471,7 @@ export class AppPackageStore {
     const manifest = await readAppPackageManifest(sourceDir, { hostApiVersion: this.hostApiVersion })
     const destination = this.versionRoot(manifest.id, manifest.version)
     const validationOptions = {
+      packageChecksums: this.packageChecksums,
       hostApiVersion: this.hostApiVersion,
       limits: options.limits,
       trustedPublishers: options.trustedPublishers || this.trustedPublishers,

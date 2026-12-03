@@ -212,6 +212,7 @@ export function refreshAppRegistryFromCurrent(appId) {
 async function publishAppFromBuildNow(buildDir, options = {}) {
   const resolvedBuildDir = path.resolve(buildDir)
   const validationOptions = {
+    packageChecksums: options.packageChecksums,
     trustedPublishers: options.trustedPublishers,
     requireTrustedPublisher: options.requireTrustedPublisher,
   }

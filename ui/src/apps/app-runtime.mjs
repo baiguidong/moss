@@ -227,6 +227,8 @@ export async function createAppRuntime(options) {
     dataDir: path.join(options.mossHome, 'apps-data'),
     runtimeDir: path.join(options.mossHome, 'apps-runtime'),
     nodeExecutable: options.nodeExecutable,
+    packageChecksums: options.packageChecksums,
+    processOptions: { appLease: options.appLease },
     trustedPublishers: options.trustedPublishers,
     requireTrustedPublisher: options.requireTrustedPublisher,
     credentialAdapter: new AppCredentialAdapter(options.mossHome),

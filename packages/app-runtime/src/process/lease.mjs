@@ -36,8 +36,9 @@ async function removeLease(directory, id) {
 }
 
 export class AppProcessLeases {
-  constructor({ directory, killTimeoutMs = 2_000, onRecover = () => {} }) {
+  constructor({ directory, appLease, killTimeoutMs = 2_000, onRecover = () => {} }) {
     this.directory = directory
+    this.appLease = appLease
     this.killTimeoutMs = killTimeoutMs
     this.onRecover = onRecover
   }
@@ -162,10 +163,29 @@ export class AppProcessLeases {
     const base = this.directory || path.join(definition.runtimeDir, 'processes')
     await fs.mkdir(base, { recursive: true, mode: 0o700 })
     const directory = path.join(base, leaseDirectoryName(definition.appId))
-    const owner = await readProcessInfo(process.pid)
-    if (!owner) throw unavailable('Cannot identify the App Backend Host process')
     const id = randomUUID()
     const marker = `--moss-app-process=${id}`
+    if (this.appLease) {
+      const query = { id, appId: definition.appId, instanceId: definition.instanceId,
+        ownerPid: process.pid, appOwner: definition.owner || null }
+      for (let attempt = 0; ; attempt++) {
+        try {
+          const receipt = await this.appLease('acquire', query)
+          if (!receipt) break
+          return {
+            marker,
+            recordChild: pid => this.appLease('child', { ...query, childPid: pid }),
+            release: () => this.appLease('release', query),
+          }
+        } catch (error) {
+          if (error.code !== 'lease_conflict') throw error
+          if (attempt >= 5) throw unavailable(`Cannot acquire App Backend ownership: ${definition.appId}`)
+          await this.recover(directory, definition.appId)
+        }
+      }
+    }
+    const owner = await readProcessInfo(process.pid)
+    if (!owner) throw unavailable('Cannot identify the App Backend Host process')
     const record = {
       schemaVersion: 1, id, marker, appId: definition.appId, instanceId: definition.instanceId,
       appOwner: definition.owner || null, owner: { pid: owner.pid, started: owner.started },

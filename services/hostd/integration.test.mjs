@@ -551,3 +551,95 @@ test('desktop upgrade releases the old lock and acknowledges only the paired ser
   assert.equal((await rollback.ensureUpdateHost('1.2.4', true)).phase, 'rolledBack');
   assert.equal((await journal()).phase, 'rolledBack');
 });
+
+test('App bootstrap publishes a Go lease readable by previous Hosts', { timeout: 60000 }, async t => {
+  const { AppProcessLeases } = await import('../../packages/app-runtime/src/process/lease.mjs');
+  const { AppProcessSupervisor } = await import('../../packages/app-runtime/src/process/index.mjs');
+  const home = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-lease-host-'));
+  const client = createHostdClient({ home, executable: buildHostd({ directory: path.join(home, 'bin') }), idle: '2s' });
+  const directory = path.join(home, 'apps-runtime/processes');
+  const supervisor = new AppProcessSupervisor({ processesDir: directory, appLease: client.appLease });
+  const pid = (await client.health()).pid;
+  t.after(async () => {
+    await supervisor.shutdown();
+    try { process.kill(pid); } catch {}
+    await fs.rm(home, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
+  });
+  const owner = { key: 'fixture-owner' };
+  const appId = 'fixture.lease';
+  await fs.writeFile(path.join(home, 'app.mjs'), `
+    const identity = { generation: 1, launchToken: process.env.MOSS_APP_LAUNCH_TOKEN };
+    const send = (type, payload, id = crypto.randomUUID()) =>
+      process.send({ id, type, timestamp: Date.now(), version: 1, payload: { ...identity, ...payload } });
+    process.on('message', m => {
+      if (m.type === 'service.init') send('service.ready', {}, m.id);
+      if (m.type === 'service.shutdown') process.exit(0);
+    });
+    send('service.hello', { appId: process.env.MOSS_APP_ID, version: '1.0.0', apiVersion: 1, instanceId: 'default' });
+  `);
+  const definition = { key: appId, appId, instanceId: 'default', version: '1.0.0', generation: 1, owner,
+    packageRoot: home, entry: 'app.mjs', dataDir: home, runtimeDir: home, lifecycle: 'persistent' };
+  supervisor.register(definition);
+  const started = await supervisor.start(appId);
+  const legacy = new AppProcessLeases({ directory });
+  const [record] = await legacy.listOccupants(owner.key);
+  assert.equal(record.state, 'owned');
+  assert.equal(record.pid, started.pid);
+  await assert.rejects(legacy.acquire(definition), /already running/);
+  await supervisor.stop(appId);
+  assert.deepEqual(await legacy.listOccupants(owner.key), []);
+});
+
+test('native App checksum and storage results match the desktop readers', { timeout: 60000 }, async t => {
+  const { createPackageChecksums } = await import('../../packages/app-runtime/src/packages/index.mjs');
+  const { measureStorage } = await import('../../ui/src/storage-usage.mjs');
+  const home = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-files-'));
+  const executable = buildHostd({ directory: path.join(home, 'bin') });
+  const client = createHostdClient({ home, executable, idle: '30s' });
+  const pid = (await client.health()).pid;
+  t.after(async () => {
+    try { process.kill(pid); } catch {}
+    await fs.rm(home, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
+  });
+  const root = path.join(home, 'apps', 'example');
+  await fs.mkdir(root, { recursive: true });
+  await fs.writeFile(path.join(root, '说明.txt'), 'bytes');
+  await fs.link(path.join(root, '说明.txt'), path.join(root, 'hardlink'));
+  await fs.writeFile(path.join(root, 'checksums.json'), '{}');
+  assert.deepEqual(await client.packageChecksums(root), await createPackageChecksums(root));
+  const sessionKinds = new Map([['chat', 'archived']]);
+  const chat = path.join(home, 'sessions/chat');
+  await fs.mkdir(chat, { recursive: true });
+  await fs.writeFile(path.join(chat, 'record'), 'sample');
+  assert.deepEqual(await measureStorage(home, { sessionKinds, scanProfile: client.storageUsage }), await measureStorage(home, { sessionKinds }));
+});
+
+test('Go stall retention and ZIP export preserve the allowlisted desktop format', { timeout: 60000 }, async t => {
+  const { createStallDiagnostics } = await import('../../ui/src/resource-monitor/stall-diagnostics.mjs');
+  const { default: JSZip } = await import('../../ui/node_modules/jszip/lib/index.js');
+  const home = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-stalls-'));
+  const client = createHostdClient({ home, executable: buildHostd({ directory: path.join(home, 'bin') }), idle: '30s' });
+  const pid = (await client.health()).pid;
+  t.after(async () => {
+    try { process.kill(pid); } catch {}
+    await fs.rm(home, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
+  });
+  const probe = createStallDiagnostics({ home, version: '1.2.3', hostdClient: client });
+  assert.equal(probe.enabled, false);
+  await probe.configure(true);
+  probe.renderer(Date.now() - 200, 200);
+  await probe.configure(false);
+  const records = await probe.list();
+  const id = records.find(r => r.kind === 'renderer').id;
+  const file = path.join(home, 'stall-diagnostics', id);
+  const record = JSON.parse(await fs.readFile(file, 'utf8'));
+  await fs.writeFile(file, JSON.stringify({ ...record, privateField: 'private fixture' }));
+  const zip = await JSZip.loadAsync(await probe.bundle([id]));
+  assert.ok(!(await zip.file('events.json').async('string')).includes('private fixture'));
+  assert.match(await zip.file('summary.txt').async('string'), /页面长任务 200 ms/);
+  const directory = path.dirname(file);
+  await Promise.all(Array.from({ length: 100 }, (_, n) => fs.writeFile(path.join(directory,
+    String(1000000000000 + n) + '-00000000-0000-0000-0000-000000000000.json'), '{}')));
+  await client.storeStall(id, record);
+  assert.equal((await fs.readdir(directory)).length, 100);
+});
