@@ -16,6 +16,18 @@ async function waitFor(check, label) {
   throw Error('Timed out waiting for ' + label);
 }
 
+async function handoffWhenIdle(client, candidate, label) {
+  await waitFor(async () => {
+    try {
+      await client.handoff(candidate);
+      return true;
+    } catch (error) {
+      if (error.code !== 'hostd_busy') throw error;
+      return false;
+    }
+  }, label);
+}
+
 // Use two isolated directories of the signed-off payload. The real Setup and
 // launcher are exercised, without publishing a synthetic successor version.
 export async function verifyWindowsUpdate(installDir, setup, home) {
@@ -40,7 +52,7 @@ export async function verifyWindowsUpdate(installDir, setup, home) {
     if (!(await hostdClient.health()).capabilities?.includes('updateStage')) throw Error('Update staging capability missing');
     await stage.stage(candidate, setup);
     if (!await stage.prepared(candidate) || app.exitCode !== null) throw Error('Background stage affected running Moss');
-    await hostdClient.handoff(candidate);
+    await handoffWhenIdle(hostdClient, candidate, 'old hostd to finish background work and accept the staged update');
     const helper = spawn(launcher, [], { env: { ...env, MOSS_SWITCH_VERSION: version, MOSS_SWITCH_PID: String(app.pid) }, stdio: 'ignore' });
     const closed = once(helper, 'exit');
     await delay(1200);
@@ -61,7 +73,7 @@ export async function verifyWindowsUpdate(installDir, setup, home) {
       "$p = @(Get-CimInstance Win32_Process -Filter ('ParentProcessId = ' + $env:MOSS_VERIFY_PARENT) | Where-Object { $_.ExecutablePath -eq $env:MOSS_VERIFY_EXE }); if ($p.Count -ne 1) { throw 'Expected one desktop child from the update launcher' }; $p[0].ProcessId"],
     { env: { ...env, MOSS_VERIFY_EXE: activeExe, MOSS_VERIFY_PARENT: String(helper.pid) }, encoding: 'utf8' }).trim());
     if (!Number.isSafeInteger(desktopPid) || desktopPid <= 0) throw Error('Updated desktop process missing');
-    await activeClient.handoff({ version: failedVersion, id: failedId });
+    await handoffWhenIdle(activeClient, { version: failedVersion, id: failedId }, 'updated hostd to finish background work and accept the rollback test');
     const rollback = spawn(launcher, [], { env: { ...env, MOSS_SWITCH_VERSION: failedVersion, MOSS_SWITCH_PID: String(desktopPid) }, stdio: 'ignore' });
     const rolledBack = once(rollback, 'exit');
     process.kill(desktopPid);
