@@ -52,7 +52,7 @@ export function AppAgentTools({ app, onDiscovered, showSkills = true, showSummar
   ];
   return <div data-app-capabilities className="min-w-0 space-y-4">
     {showSummary && <div className="text-sm font-medium">{appCapabilitySummary(showSkills ? current : { ...current, contributes: { ...current.contributes, skills: [] } })}</div>}
-    {skills.length > 0 && <ul className="grid gap-2">{skills.map(skill => <li key={skill.id} className="rounded-md border border-border px-3 py-2 text-xs"><span className="font-medium">{skill.title} · CLI skill</span><p className="mt-1 text-muted-foreground">{skill.description}</p><code className="mt-1 block break-all text-muted-foreground">{skill.id}</code></li>)}</ul>}
+    {skills.length > 0 && <ul className="grid gap-2">{skills.map(skill => <li key={skill.id} className="rounded-md border border-border px-3 py-2 text-xs"><span className="font-medium">{skill.title} · {skill.cli ? 'CLI skill' : '技能'}</span><p className="mt-1 text-muted-foreground">{skill.description}</p><code className="mt-1 block break-all text-muted-foreground">{skill.id}</code></li>)}</ul>}
     {current.mcpServices?.map(service => {
       const key = serviceKey(service), available = current.enabled && ['unchecked', 'authorized', 'connected', 'failed', 'needs-auth'].includes(service.status);
       const error = errors[key] || service.error;

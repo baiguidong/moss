@@ -47,10 +47,19 @@ describe('App manifest V2', () => {
   })
 
   it('advertises Host API 3 and rejects unpublished older contracts', () => {
-    expect(APP_HOST_API_VERSION).toBe('3.28.0')
+    expect(APP_HOST_API_VERSION).toBe('3.29.0')
     expect(validateAppManifest(valid).hostApi).toBe('^3.0.0')
     expect(() => validateAppManifest({ ...valid, hostApi: '^2.9.0' })).toThrow(/Host API/)
-    expect(() => validateAppManifest({ ...valid, hostApi: '^3.29.0' })).toThrow(/Host API/)
+    expect(() => validateAppManifest({ ...valid, hostApi: '^3.30.0' })).toThrow(/Host API/)
+  })
+
+  it('loads standalone instruction skills and rejects empty or incompatible declarations', () => {
+    const { ui, ...base } = valid
+    const skill = { id: 'analyze', title: '分析', description: '分析数据', path: 'resources/analyze/SKILL.md' }
+    const source = { ...base, hostApi: '^3.29.0', navigation: { location: 'none' }, contributes: { skills: [skill] } }
+    expect(validateAppManifest(source).contributes?.skills).toEqual([skill])
+    expect(() => validateAppManifest({ ...source, hostApi: '^3.28.0' })).toThrow(/3.29.0/)
+    expect(() => validateAppManifest({ ...source, contributes: { skills: [] } })).toThrow()
   })
 
   it('requires session storage support and preserves its manifest declaration', () => {
