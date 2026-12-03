@@ -22,6 +22,21 @@ const revisionsPath = path.join(MOSS_HOME, 'app-installation-revisions.json')
 const installationQueues = new Map()
 let listedRegistryCache = null
 let activateInstallation = null
+let installationHost
+export function setAppInstallationHost(client) { installationHost = client }
+
+async function commitInstallation(appId, operation, entry, options = {}) {
+  if (!installationHost) return null
+  const receipt = await installationHost.commitInstallation({
+    appId, operation, requestId: randomUUID(), entry, version: entry?.currentVersion || '',
+    expectedRevision: options.expectedInstallationRevision ?? getAppInstallationRevision(appId),
+    expectedVersion: (options.expectedInstallationRevision === undefined
+      ? readJsonFile(getAppCurrentPath(appId), {})?.version : options.expectedBaseVersion) || '',
+    conditionalRollback: options.conditionalRollback === true,
+  })
+  if (receipt) listedRegistryCache = null
+  return receipt
+}
 export function setAppInstallationActivation(handler) { activateInstallation = handler }
 export function getAppInstallationRevision(appId) { return Number(readJsonFile(revisionsPath, {})[appId]) || 0 }
 function advanceInstallationRevision(appId) {
@@ -204,9 +219,9 @@ export async function publishAppFromBuild(buildDir, options = {}) {
 }
 
 export function refreshAppRegistryFromCurrent(appId) {
-  return upsertAppRegistryEntry(registryEntryFromPublished(
-    getPublishedApp(appId), readAppRegistry().apps.find(item => item.id === appId),
-  ))
+  const entry = registryEntryFromPublished(getPublishedApp(appId), readAppRegistry().apps.find(item => item.id === appId))
+  if (installationHost) return commitInstallation(appId, 'refresh', entry).then(receipt => receipt ? entry : upsertAppRegistryEntry(entry))
+  return upsertAppRegistryEntry(entry)
 }
 
 async function publishAppFromBuildNow(buildDir, options = {}) {
@@ -234,23 +249,25 @@ async function publishAppFromBuildNow(buildDir, options = {}) {
     await tarDirectory(path.resolve(options.sourceRoot), path.join(getAppRoot(source.manifest.id), 'sources', `${source.manifest.version}.tar.gz`))
   }
   await options.validateCommit?.(installedPackage)
-  if (options.expectedInstallationRevision !== undefined
-    && (getAppInstallationRevision(source.manifest.id) !== options.expectedInstallationRevision
-      || (readJsonFile(getAppCurrentPath(source.manifest.id), {})?.version || null) !== options.expectedBaseVersion)) {
-    throw Object.assign(new Error('App installation changed before commit'), { code: 'MOSS_APP_INSTALLATION_CHANGED' })
-  }
-  const installationRevision = advanceInstallationRevision(source.manifest.id)
-  writeJsonFile(getAppCurrentPath(source.manifest.id), { version: source.manifest.version, installationRevision, updatedAt: now() })
-  const published = getPublishedApp(source.manifest.id)
-  const registryEntry = registryEntryFromPublished(
-    published,
-    readAppRegistry().apps.find((item) => item.id === source.manifest.id),
-  )
-  const entry = upsertAppRegistryEntry({
-    ...registryEntry,
+  const published = getPublishedApp(source.manifest.id, source.manifest.version)
+  const entry = {
+    ...registryEntryFromPublished(published, readAppRegistry().apps.find(item => item.id === published.id)),
     ...(options.marketplaceSource ? { marketplaceSource: options.marketplaceSource, localModification: null } : {}),
     ...(options.localModification ? { localModification: options.localModification } : {}),
-  })
+  }
+  let installationRevision
+  const committed = installationHost && await commitInstallation(published.id, 'activate', entry, options)
+  if (committed) installationRevision = committed.installationRevision
+  else {
+    if (options.expectedInstallationRevision !== undefined &&
+      (getAppInstallationRevision(published.id) !== options.expectedInstallationRevision ||
+       (readJsonFile(getAppCurrentPath(published.id), {})?.version || null) !== options.expectedBaseVersion)) {
+      throw Object.assign(new Error('App installation changed before commit'), { code: 'MOSS_APP_INSTALLATION_CHANGED' })
+    }
+    installationRevision = advanceInstallationRevision(published.id)
+    writeJsonFile(getAppCurrentPath(published.id), { version: published.version, installationRevision, updatedAt: now() })
+    upsertAppRegistryEntry(entry)
+  }
   options.onCommit?.({ installationRevision, app: entry })
   const activate = options.activateInstallation || activateInstallation
   if (activate) await activate(entry)
@@ -413,15 +430,16 @@ export function getAppRuntimeStatus(appId) {
   catch (error) { return { state: 'error', error: error.message } }
 }
 
-export function rollbackAppToVersion(appId, version) {
+export function rollbackAppToVersion(appId, version, options = {}) {
   const versionDir = getAppVersionDir(appId, version)
   if (!fs.existsSync(versionDir)) throw new Error(`Unknown App version: ${version}`)
-  writeJsonFile(getAppCurrentPath(appId), { version, installationRevision: advanceInstallationRevision(appId), updatedAt: now() })
   const published = getPublishedApp(appId, version)
-  return upsertAppRegistryEntry(registryEntryFromPublished(
-    published,
-    readAppRegistry().apps.find((item) => item.id === appId),
-  ))
+  const entry = registryEntryFromPublished(published, readAppRegistry().apps.find(item => item.id === appId))
+  const legacy = () => {
+    writeJsonFile(getAppCurrentPath(appId), { version, installationRevision: advanceInstallationRevision(appId), updatedAt: now() })
+    return upsertAppRegistryEntry(entry)
+  }
+  return installationHost ? commitInstallation(appId, 'activate', entry, options).then(receipt => receipt ? entry : legacy()) : legacy()
 }
 
 /** Restore an installation only while its own committed current/registry entry is still active. */
@@ -437,13 +455,20 @@ export async function rollbackAppInstallationIfCurrent(appId, { expectedVersion,
       || current?.installationRevision !== expectedInstallationRevision
       || current?.version !== expectedVersion
       || published?.currentVersion !== expectedVersion) return false
-    if (previousVersion) rollbackAppToVersion(appId, previousVersion)
-    else await deleteApp(appId)
+    const guard = { expectedInstallationRevision, expectedBaseVersion: expectedVersion, conditionalRollback: true }
+    try {
+      if (previousVersion) await rollbackAppToVersion(appId, previousVersion, guard)
+      else await deleteApp(appId, guard)
+    } catch (error) {
+      if (error.code === 'MOSS_APP_INSTALLATION_CHANGED') return false
+      throw error
+    }
     return true
   })
 }
 
-export async function deleteApp(appId) {
+export async function deleteApp(appId, options = {}) {
+  if (await commitInstallation(appId, 'remove', undefined, options)) return
   advanceInstallationRevision(appId)
   await fsp.rm(getAppRoot(appId), { recursive: true, force: true })
   removeAppRegistryEntry(appId)

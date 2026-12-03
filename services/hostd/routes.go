@@ -29,7 +29,11 @@ type snapshot struct {
 
 var clearProfileCaches func(*service, http.ResponseWriter, *http.Request)
 
+var applyAppInstall func(*service, http.ResponseWriter, *http.Request)
+var recoverAppInstall func(*service) error
+
 type service struct {
+	installMu     sync.Mutex
 	runningApps   sync.Map
 	cleanMu       sync.Mutex
 	stallMu       sync.Mutex
@@ -229,6 +233,16 @@ func (s *service) routes() *http.ServeMux {
 			return
 		}
 		clearProfileCaches(s, w, r)
+	})
+	if applyAppInstall != nil {
+		caps = append(caps, "appInstallation")
+	}
+	mux.HandleFunc("POST /v1/apps/installation", func(w http.ResponseWriter, r *http.Request) {
+		if applyAppInstall == nil {
+			respond(w, 501, map[string]string{"code": "unsupported_runtime"})
+			return
+		}
+		applyAppInstall(s, w, r)
 	})
 	mux.HandleFunc("POST /v1/apps/packages/checksums", s.checksumAppPackage)
 	mux.HandleFunc("POST /v1/processes/inspect", inspectProcesses)

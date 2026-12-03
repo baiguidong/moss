@@ -669,3 +669,55 @@ test('Go stall retention and ZIP export preserve the allowlisted desktop format'
   await client.storeStall(id, record);
   assert.equal((await fs.readdir(directory)).length, 100);
 });
+
+test('desktop publication, conditional rollback and removal use the native installation journal', async t => {
+  const home = await fs.mkdtemp(path.join(os.tmpdir(), 'hostd-install-'));
+  const executable = buildHostd({ directory: path.join(home, 'bin') });
+  const options = { home, executable, idle: '30s' };
+  const health = await createHostdClient(options).health();
+  t.after(async () => {
+    try { process.kill(health.pid); } catch {}
+    await fs.rm(home, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
+  });
+  if (!health.capabilities.includes('appInstallation')) return t.skip('requires Go 1.25');
+  const platformUrl = new URL('../../ui/src/app-platform.mjs', import.meta.url).href;
+  const packagesUrl = new URL('../../packages/app-runtime/src/packages/index.mjs', import.meta.url).href;
+  const script = `
+    import assert from 'node:assert/strict';
+    import fs from 'node:fs/promises';
+    import path from 'node:path';
+    import { createHostdClient } from ${JSON.stringify(clientUrl)};
+    import { writePackageChecksums } from ${JSON.stringify(packagesUrl)};
+    import { publishAppFromBuild, getAppInstallationRevision, readAppRegistry,
+      refreshAppRegistryFromCurrent, rollbackAppInstallationIfCurrent, deleteApp, setAppInstallationHost } from ${JSON.stringify(platformUrl)};
+    const client = createHostdClient(JSON.parse(process.argv[1]));
+    setAppInstallationHost(client);
+    const appId = 'fixture.native-install';
+    const stage = path.join(process.env.MOSS_HOME, 'source');
+    await fs.mkdir(stage);
+    await fs.writeFile(path.join(stage, 'index.html'), '<p>fixture</p>');
+    for (const version of ['1.0.0', '2.0.0']) {
+      await fs.writeFile(path.join(stage, 'app.moss.json'), JSON.stringify({
+        schemaVersion: 2, id: appId, version, displayName: 'Fixture', hostApi: '^3.0.0', ui: { entry: 'index.html' }, permissions: [],
+      }));
+      await writePackageChecksums(stage);
+      if (version === '2.0.0') {
+        await assert.rejects(publishAppFromBuild(stage, { requireTrustedPublisher: true }));
+        await assert.rejects(publishAppFromBuild(stage, { validateCommit() { throw new Error('permission changed'); } }), /permission changed/);
+        assert.equal(getAppInstallationRevision(appId), 1);
+      }
+      await publishAppFromBuild(stage);
+    }
+    assert.equal((await refreshAppRegistryFromCurrent(appId)).currentVersion, '2.0.0');
+    assert.equal(getAppInstallationRevision(appId), 2);
+    await assert.rejects(publishAppFromBuild(stage, { expectedInstallationRevision: 1, expectedBaseVersion: '1.0.0' }), { code: 'MOSS_APP_INSTALLATION_CHANGED' });
+    assert.equal(await rollbackAppInstallationIfCurrent(appId, { expectedVersion: '2.0.0', expectedInstallationRevision: 2, previousVersion: '1.0.0' }), true);
+    assert.equal(readAppRegistry().apps[0].currentVersion, '1.0.0');
+    await deleteApp(appId);
+    assert.deepEqual(readAppRegistry().apps, []);
+    assert.equal(JSON.parse(await fs.readFile(path.join(process.env.MOSS_HOME, 'hostd/app-install-receipts', appId + '.json'))).installationRevision, 4);
+  `;
+  await promisify(execFile)(process.execPath, ['--input-type=module', '-e', script, JSON.stringify(options)], {
+    env: { ...process.env, MOSS_HOME: home },
+  });
+});

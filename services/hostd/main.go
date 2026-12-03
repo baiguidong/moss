@@ -80,6 +80,11 @@ func run(home string, idle time.Duration) error {
 		return err
 	}
 	s := &service{home: filepath.Dir(dir), binary: binary, retire: make(chan struct{}), handoffPath: filepath.Join(dir, "update-handoff.json"), jobs: jobs, closed: closed, instance: instance, sample: sampleProcesses, enrich: enrichCounters, hosts: make(map[string]*hostScope), lastUse: time.Now()}
+	if recoverAppInstall != nil {
+		if err := recoverAppInstall(s); err != nil {
+			fmt.Fprintln(os.Stderr, "Pending App installation requires recovery:", err)
+		}
+	}
 	server := &http.Server{Handler: s.routes(), ReadHeaderTimeout: 3 * time.Second, WriteTimeout: 10 * time.Second, IdleTimeout: 5 * time.Second, MaxHeaderBytes: 8192}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()

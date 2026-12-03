@@ -69,7 +69,7 @@ export async function cleanAppStorage({ root, appId, mode, expectedVersion, regi
         for (const file of sidecars) fs.rmSync(file, { force: true });
       }
     } finally {
-      if (removed) updateVersions(appId);
+      if (removed) await updateVersions(appId);
       await fsp.rm(trash, { recursive: true, force: true });
     }
     return { removed };

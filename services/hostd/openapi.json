@@ -1526,6 +1526,138 @@
           }
         }
       }
+    },
+    "/v1/apps/installation": {
+      "post": {
+        "operationId": "commitAppInstallation",
+        "summary": "Commit a reviewed App installation or refresh its registry entry. Retry interrupted requests with the same requestId. Requires appInstallation.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "requestId",
+                  "appId",
+                  "operation",
+                  "expectedRevision",
+                  "expectedVersion"
+                ],
+                "properties": {
+                  "requestId": {
+                    "type": "string"
+                  },
+                  "appId": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "string"
+                  },
+                  "expectedVersion": {
+                    "type": "string"
+                  },
+                  "operation": {
+                    "enum": [
+                      "activate",
+                      "refresh",
+                      "remove"
+                    ]
+                  },
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "conditionalRollback": {
+                    "type": "boolean"
+                  },
+                  "entry": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "currentVersion"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Installation revision, version, or staged manifest changed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "I/O or recovery error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Unsupported hostd runtime",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service stopping",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Committed revision or receipt from the previous attempt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "requestId",
+                    "installationRevision"
+                  ],
+                  "properties": {
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "installationRevision": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {

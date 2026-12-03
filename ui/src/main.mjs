@@ -191,7 +191,7 @@ import { createMossSettingsService } from './moss-settings-service.mjs';
 import { describeSettingsChange, settingsAreaNames } from './moss-settings-labels.mjs';
 import { createMossSettingsAdapters } from './moss-settings-adapters.mjs';
 import { contracts as publicHostContracts } from '../../packages/host-contracts/src/index.mjs';
-import { getAppInstallationRevision, setAppInstallationActivation } from './app-platform.mjs';
+import { getAppInstallationRevision, setAppInstallationActivation, setAppInstallationHost } from './app-platform.mjs';
 import { CloudStorageHost } from './apps/cloud-storage.mjs';
 import {
   createAgentChannelController,
@@ -490,6 +490,7 @@ if (!hasSingleInstanceLock) {
 }
 
 const hostdClient = desktopHostdClient(app, MOSS_HOME);
+if (!isWebHost) setAppInstallationHost(hostdClient);
 
 if (app.isPackaged && (process.env.MOSS_UPDATE_HEALTH || process.env.MOSS_UPDATE_ROLLBACK === '1') && !isWebHost) {
   try {
@@ -4961,7 +4962,7 @@ async function emitAppsChanged(payload = {}) {
       mossLog('error', 'app-runtime', 'App version activation failed', { appId, version, error: error.message || String(error) });
       // Publication callers use their committed revision to roll back after
       // the publish queue releases. Rolling back here would bypass that guard.
-      if (payload.action !== 'install' && previousVersion) rollbackAppToVersion(appId, previousVersion);
+      if (payload.action !== 'install' && previousVersion) await rollbackAppToVersion(appId, previousVersion);
       emitToRenderer('app:runtime-event', { type: 'activation-error', appId, version, error: error.message || String(error) });
       if (openViews.standalone && payload.action !== 'install') launchAppWindow(getPublishedApp(appId), { mode: 'published' });
       broadcast({ action: 'activation-error', appId, version, error: error.message || String(error) });
@@ -8151,7 +8152,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
       const id = artifact.manifest.id, version = artifact.manifest.version;
       // The service has verified the committed package, source and revision.
       await appRuntime.registerInstalled(id, version, { grants: artifact.manifest.permissions });
-      refreshAppRegistryFromCurrent(id);
+      await refreshAppRegistryFromCurrent(id);
     },
     onBind: async (session, context) => {
       pushSessionHistoryEvent(session, { type: 'system', subtype: 'app_context', uuid: randomUUID(), timestamp: Date.now(), appContext: context, content: 'App 项目已绑定到此普通会话。' });
@@ -11035,7 +11036,7 @@ updateGuardedAppIpc.handle('app:rollback', async (_event, { name, versionId }) =
     const registryEntry = listAllStoredApps().find(app => app.name === name || app.id === name);
     if (!registryEntry) throw new Error(`Unknown App: ${name}`);
     const appId = registryEntry.id || name;
-    const rolledBack = rollbackAppToVersion(appId, versionId);
+    const rolledBack = await rollbackAppToVersion(appId, versionId);
     await emitAppsChanged({
       action: 'rolled-back',
       app: rolledBack,
@@ -11082,12 +11083,12 @@ updateGuardedAppIpc.handle('storage:clean-app', async (event, { appId, mode, exp
           ...[...appWindowStates.values()].filter(item => item.id === appId).map(item => item.version),
           ...[...pendingEmbeddedApps.values()].filter(item => item.appEntry.id === appId).map(item => item.appEntry.version),
         ],
-        updateVersions: id => {
+        updateVersions: async id => {
           const versions = listAppVersions(id);
           for (const key of appRuntime.packageCache.keys()) {
             if (key.startsWith(id + '@') && !versions.some(v => key === id + '@' + v.version)) appRuntime.packageCache.delete(key);
           }
-          refreshAppRegistryFromCurrent(id);
+          await refreshAppRegistryFromCurrent(id);
           emitToRenderer('app:changed', { action: 'versions', appId: id, timestamp: Date.now() });
         },
         uninstall: async (name, deleteData) => {

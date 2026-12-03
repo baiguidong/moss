@@ -113,7 +113,7 @@ export function createHostdClient({ home, executable, idle }) {
     throw new Error('等待 hostd 启动超时');
   }
 
-  async function request(route, body, method, owner) {
+  async function request(route, body, method, owner, signal) {
     for (let attempt = 0; ; attempt++) {
       if (switching) throw new Error('正在切换桌面版本。');
       if (!endpoint) {
@@ -122,7 +122,7 @@ export function createHostdClient({ home, executable, idle }) {
       }
       if (switching) throw new Error('正在切换桌面版本。');
       const current = endpoint;
-      try { return await getJson(current, route, body, method, owner); }
+      try { return await getJson(current, route, body, method, owner, signal); }
       catch (error) {
         if (!unavailable(error)) throw error;
         if (endpoint === current) endpoint = null;
@@ -285,6 +285,11 @@ export function createHostdClient({ home, executable, idle }) {
       if (!(await request('/v1/health')).capabilities?.includes('appPackageChecksums')) return null;
       const values = await getJson(endpoint, '/v1/apps/packages/checksums', { root }, 'POST', undefined, new AbortController().signal);
       return Object.fromEntries(Object.entries(values).sort(([a], [b]) => a.localeCompare(b)));
+    },
+    async commitInstallation(spec) {
+      if (!(await request('/v1/health')).capabilities?.includes('appInstallation')) return null;
+      // Retrying this exact ID can only replay the receipt or return a revision conflict.
+      return request('/v1/apps/installation', spec, 'POST', undefined, new AbortController().signal);
     },
     async launchApp(spec) {
       if (!(await request('/v1/health')).capabilities?.includes('appProcessLaunch')) return null;
