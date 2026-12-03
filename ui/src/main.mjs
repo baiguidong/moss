@@ -10658,6 +10658,7 @@ function storageOwnerSegment() {
   return key && key !== 'host' ? Buffer.from(key).toString('base64url') : null;
 }
 const storageService = createStorageService({
+  removeProfileCaches: isWebHost ? undefined : hostdClient.clearCaches,
   scanProfile: isWebHost ? undefined : hostdClient.storageUsage,
   getAppRegistry: () => readAppRegistry().apps,
   getOwnerSegment: storageOwnerSegment,

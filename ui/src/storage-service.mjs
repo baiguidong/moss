@@ -31,7 +31,7 @@ async function walk(root, visit, { maxEntries = 200000, deadline = Date.now() + 
   return complete;
 }
 
-export function createStorageService({ root, scanProfile, getRecords, isBusy, removeSession, isArchived = () => false, now = Date.now, getAppRegistry = () => [], getOwnerSegment = () => null }) {
+export function createStorageService({ root, scanProfile, removeProfileCaches, getRecords, isBusy, removeSession, isArchived = () => false, now = Date.now, getAppRegistry = () => [], getOwnerSegment = () => null }) {
   root = path.resolve(root);
   const reviews = new Map();
   let cachedOverview;
@@ -224,6 +224,8 @@ export function createStorageService({ root, scanProfile, getRecords, isBusy, re
     cacheCleaning = true;
     const result = { deletedBytes: 0, removed: [], failed: 0 };
     try {
+      const removed = await removeProfileCaches?.();
+      if (removed) return removed;
       // These roots contain downloaded/generated material only. Installed App
       // packages and App-owned data are deliberately excluded.
       for (const name of ['app-authoring-previews', 'cloud-transfers', 'expert-hub', 'server', 'cache', '.cache', 'caches', 'browser-binaries', 'whisper-models', 'mcp/python']) {

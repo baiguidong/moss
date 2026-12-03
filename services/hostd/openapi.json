@@ -1454,6 +1454,46 @@
           }
         }
       }
+    },
+    "/v1/storage/caches/clear": {
+      "post": {
+        "operationId": "clearProfileCaches",
+        "description": "Requires storageCacheRemoval. Remove the desktop cache allowlist relative to the private profile. Core checks active sessions before submitting.",
+        "responses": {
+          "200": {
+            "description": "Removal results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "removed",
+                    "deletedBytes",
+                    "failed"
+                  ],
+                  "properties": {
+                    "removed": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "deletedBytes": {
+                      "type": "integer"
+                    },
+                    "failed": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Cache cleanup already in progress"
+          }
+        }
+      }
     }
   },
   "components": {

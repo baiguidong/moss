@@ -27,7 +27,10 @@ type snapshot struct {
 	Processes    []processRow `json:"processes"`
 }
 
+var clearProfileCaches func(*service, http.ResponseWriter, *http.Request)
+
 type service struct {
+	cleanMu       sync.Mutex
 	stallMu       sync.Mutex
 	home          string
 	leaseMu       sync.Mutex
@@ -215,6 +218,10 @@ func (s *service) routes() *http.ServeMux {
 	mux.HandleFunc("GET /v1/diagnostics/stalls", s.stallRecords)
 	mux.HandleFunc("POST /v1/diagnostics/stalls/export", s.stallBundle)
 	mux.HandleFunc("GET /v1/storage/usage", s.storageUsage)
+	if clearProfileCaches != nil {
+		caps = append(caps, "storageCacheRemoval")
+		mux.HandleFunc("POST /v1/storage/caches/clear", func(w http.ResponseWriter, r *http.Request) { clearProfileCaches(s, w, r) })
+	}
 	mux.HandleFunc("POST /v1/apps/packages/checksums", s.checksumAppPackage)
 	mux.HandleFunc("POST /v1/processes/inspect", inspectProcesses)
 	mux.HandleFunc("GET /v1/health", func(w http.ResponseWriter, _ *http.Request) {

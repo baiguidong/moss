@@ -273,6 +273,10 @@ export function createHostdClient({ home, executable, idle }) {
       if (res.statusCode !== 200) throw new Error('hostd 诊断导出失败 (HTTP ' + res.statusCode + ')');
       return Buffer.concat(chunks);
     },
+    async clearCaches() {
+      if (!(await request('/v1/health')).capabilities?.includes('storageCacheRemoval')) return null;
+      return getJson(endpoint, '/v1/storage/caches/clear', {}, 'POST', undefined, new AbortController().signal);
+    },
     async storageUsage() {
       if (!(await request('/v1/health')).capabilities?.includes('storageUsage')) return null;
       return getJson(endpoint, '/v1/storage/usage', undefined, 'GET', undefined, new AbortController().signal);
