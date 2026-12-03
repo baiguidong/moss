@@ -62,6 +62,7 @@ export function createWebAuth({ home, env = process.env, fetchImpl = fetch, onSe
   return {
     mode: serverUrl ? 'server' : 'token', tokenPath,
     getHostAccessToken: () => hostAccessToken,
+    sessionMaxAge: id => Math.max(0, Math.floor(((sessions.get(id)?.expiresAt ?? 0) - Date.now()) / 1000)),
     beginOidc,
     completeOidc,
     async login(input, { trustedToken = false } = {}) {
@@ -69,7 +70,7 @@ export function createWebAuth({ home, env = process.env, fetchImpl = fetch, onSe
       let expiresAt = Date.now() + 12 * 3600_000;
       let account = null;
       if (serverUrl) {
-        const result = trustedToken && input.accessToken ? { access_token: input.accessToken } : await upstream('/api/v1/auth/login', {
+        const result = trustedToken && input.accessToken ? { access_token: input.accessToken, expires_in: input.expiresIn } : await upstream('/api/v1/auth/login', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ username: input.username, password: input.password }),
         });

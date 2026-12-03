@@ -135,7 +135,7 @@ export async function startGateway({ env = process.env, docker = new Docker(), r
     if (!management && !row.operation && row.state === 'ready') await grant(session, row).catch(() => {});
     if (sessions.size >= 1000) removeSession(sessions.keys().next().value);
     sessions.set(id, session);
-    return { id, row };
+    return { id, row, expiresAt: session.expiresAt };
   }
   function proxyHeaders(req, session) {
     const headers = { ...req.headers, cookie: session.hostCookie, host: 'moss-host' };
@@ -201,7 +201,8 @@ export async function startGateway({ env = process.env, docker = new Docker(), r
         const token = await response.json();
         if (!response.ok || !token.access_token) return json(res, 401, { error: token.error || 'OIDC 登录失败。' });
         const established = await establishSession(token.access_token, token.expires_in, false);
-        res.setHeader('Set-Cookie', `moss_cloud=${established.id}; Path=/; HttpOnly; SameSite=Strict${origin.startsWith('https:') ? '; Secure' : ''}`);
+        const persistent = transaction.returnTo === '/m' ? `; Max-Age=${Math.max(0, Math.floor((established.expiresAt - Date.now()) / 1000))}` : '';
+        res.setHeader('Set-Cookie', `moss_cloud=${established.id}; Path=/; HttpOnly; SameSite=Strict${origin.startsWith('https:') ? '; Secure' : ''}${persistent}`);
         return redirect(res, transaction.returnTo);
       }
       if (['GET', 'HEAD'].includes(req.method) && ['/m', '/m/', '/m/index.html', '/m/Moss-Android.apk'].includes(url.pathname)) return await serveLoginAsset(req, res);

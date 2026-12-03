@@ -1363,6 +1363,10 @@ export function SettingsView({
                     onChange={event => setSearchQuery(event.target.value)} />
                 </label>
                 <nav className="mt-3" aria-label="设置分类">
+                  {navigator.userAgent.includes('MossAndroid/') && <a href="/m/android-settings" data-settings-nav="android-server"
+                    className="flex min-h-12 items-center gap-2.5 rounded-lg px-3 text-[13px] font-medium focus-visible:ring-2 focus-visible:ring-ring">
+                    <Monitor className="size-4 shrink-0" aria-hidden="true" />服务器地址
+                  </a>}
                   {visibleNavigationGroups.map(group => <NavigationGroupButton key={group.id} group={group} active={false} onClick={() => selectNavigationGroup(group)} />)}
                 </nav>
                 {!visibleNavigationGroups.length && <p role="status" className="p-4 text-sm text-muted-foreground">没有找到匹配的设置项</p>}

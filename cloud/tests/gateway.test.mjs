@@ -65,6 +65,8 @@ test('gateway authenticates routing, strips client credentials, closes WS on log
     assert.equal(callback.status, 303);
     assert.equal(callback.headers.get('location'), expected);
     assert.match(callback.headers.get('set-cookie'), /HttpOnly; SameSite=Strict; Secure/);
+    if (expected === '/m') assert.match(callback.headers.get('set-cookie'), /Max-Age=(35\d\d|3600)$/);
+    else assert.doesNotMatch(callback.headers.get('set-cookie'), /Max-Age/);
   }
   const mobileLogin = await fetch(base() + '/api/login/oidc?returnTo=/m', { redirect: 'manual' });
   const mobileState = new URL(mobileLogin.headers.get('location')).searchParams.get('state');

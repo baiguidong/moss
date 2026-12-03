@@ -136,9 +136,10 @@ export async function startWebServer({ registry, home, rendererRoot, env = proce
       if (req.method === 'GET' && url.pathname === '/api/oidc/callback') {
         try {
           const token = await auth.completeOidc(url.toString());
-          const id = await auth.login({ accessToken: token.access_token }, { trustedToken: true });
+          const id = await auth.login({ accessToken: token.access_token, expiresIn: token.expires_in }, { trustedToken: true });
           const secure = originFor(req).startsWith('https:') ? '; Secure' : '';
-          res.writeHead(303, { Location: token.returnTo, 'Set-Cookie': `moss_web=${id}; Path=/; HttpOnly; SameSite=Strict${secure}`, 'Cache-Control': 'no-store' }); res.end();
+          const persistent = token.returnTo === '/m' ? `; Max-Age=${auth.sessionMaxAge(id)}` : '';
+          res.writeHead(303, { Location: token.returnTo, 'Set-Cookie': `moss_web=${id}; Path=/; HttpOnly; SameSite=Strict${secure}${persistent}`, 'Cache-Control': 'no-store' }); res.end();
         } catch (error) { res.writeHead(400, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(`<meta charset="utf-8"><title>登录失败</title><h1>登录失败</h1><p>${String(error.message || error).replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</p>`); }
         return;
       }
@@ -169,9 +170,11 @@ export async function startWebServer({ registry, home, rendererRoot, env = proce
         loginAttempts.set(key, attempt);
         if (++attempt.count > 20) return json(res, 429, { error: '登录尝试过多，请稍后重试。' });
         try {
-          const id = await auth.login(await readJson(req));
+          const input = await readJson(req);
+          const id = await auth.login(input);
           const secure = originFor(req).startsWith('https:') ? '; Secure' : '';
-          res.setHeader('Set-Cookie', `moss_web=${id}; Path=/; HttpOnly; SameSite=Strict${secure}`);
+          const persistent = input.mobile === true ? `; Max-Age=${auth.sessionMaxAge(id)}` : '';
+          res.setHeader('Set-Cookie', `moss_web=${id}; Path=/; HttpOnly; SameSite=Strict${secure}${persistent}`);
           return json(res, 200, { ok: true });
         } catch (error) { return json(res, 401, { error: error.message }); }
       }

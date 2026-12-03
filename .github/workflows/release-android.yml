@@ -10,16 +10,26 @@ on:
         description: Existing Android release tag
         required: true
         type: string
+  workflow_call:
+    inputs:
+      release_tag:
+        type: string
+        required: true
+    secrets:
+      ANDROID_RELEASE_KEYSTORE_B64:
+        required: true
+      ANDROID_RELEASE_KEYSTORE_PASSWORD:
+        required: true
 
 permissions:
   contents: write
 
 concurrency:
-  group: android-release-${{ inputs.tag || github.ref_name }}
+  group: android-release-${{ inputs.release_tag || inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 env:
-  ANDROID_RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+  ANDROID_RELEASE_TAG: ${{ inputs.release_tag || inputs.tag || github.ref_name }}
 
 jobs:
   release:
@@ -33,7 +43,10 @@ jobs:
       - name: Verify Android release version
         run: |
           version=$(python3 -c 'import xml.etree.ElementTree as ET; print(ET.parse("mobile/android/AndroidManifest.xml").getroot().attrib["{http://schemas.android.com/apk/res/android}versionName"])')
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$ANDROID_RELEASE_TAG" == "android-v$version" ]]
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if [[ "$ANDROID_RELEASE_TAG" == android-v* ]]; then
+            [[ "$ANDROID_RELEASE_TAG" == "android-v$version" ]]
+          fi
           echo "ANDROID_RELEASE_VERSION=$version" >> "$GITHUB_ENV"
 
       - name: Install Android SDK
@@ -77,6 +90,7 @@ jobs:
           sha256sum "$asset" > "$asset.sha256"
 
       - name: Publish Android release
+        if: ${{ !inputs.release_tag }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -85,3 +99,11 @@ jobs:
             "dist/android/$asset" "dist/android/$asset.sha256" \
             --verify-tag --latest=false --title "Moss Android v$ANDROID_RELEASE_VERSION" \
             --notes-file mobile/android/release-notes.md
+
+      - name: Attach Android APK to product release
+        if: ${{ inputs.release_tag }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          asset="Moss-Android-$ANDROID_RELEASE_VERSION.apk"
+          gh release upload "$ANDROID_RELEASE_TAG" "dist/android/$asset" "dist/android/$asset.sha256"

@@ -10,15 +10,9 @@ if [[ -n ${JAVA_HOME:-} ]]; then export PATH="$JAVA_HOME/bin:$PATH"; fi
 output=${1:-"$root/output/moss-mobile/Moss-Android.apk"}
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-mkdir -p "$work/res"/{drawable,values,xml} "$work/classes" "$work/dex" "$(dirname "$output")"
+mkdir -p "$work/res/xml" "$work/generated" "$work/classes" "$work/dex" "$(dirname "$output")"
+cp -R "$root/mobile/android/res/." "$work/res/"
 cp "$root/ui/build/icon.png" "$work/res/drawable/moss.png"
-cat > "$work/res/values/styles.xml" <<'XML'
-<resources>
-  <style name="MossTheme" parent="android:style/Theme.Material.Light.NoActionBar">
-    <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
-  </style>
-</resources>
-XML
 cat > "$work/res/xml/network_security_config.xml" <<'XML'
 <network-security-config>
   <base-config cleartextTrafficPermitted="false">
@@ -27,11 +21,12 @@ cat > "$work/res/xml/network_security_config.xml" <<'XML'
 </network-security-config>
 XML
 
-"${JAVA_HOME:+$JAVA_HOME/bin/}javac" --release 8 -cp "$ANDROID_PLATFORM_JAR" -d "$work/classes" "$root/mobile/android/MainActivity.java"
+"$ANDROID_BUILD_TOOLS/aapt2" compile --dir "$work/res" -o "$work/resources.zip"
+"$ANDROID_BUILD_TOOLS/aapt2" link -I "$ANDROID_PLATFORM_JAR" --manifest "$root/mobile/android/AndroidManifest.xml" --java "$work/generated" -o "$work/base.apk" "$work/resources.zip"
+"${JAVA_HOME:+$JAVA_HOME/bin/}javac" --release 8 -cp "$ANDROID_PLATFORM_JAR" -d "$work/classes" \
+  "$root/mobile/android/MainActivity.java" "$work/generated/ai/moss/cloudmobile/R.java"
 jar cf "$work/classes.jar" -C "$work/classes" .
 "$ANDROID_BUILD_TOOLS/d8" --min-api 26 --lib "$ANDROID_PLATFORM_JAR" --output "$work/dex" "$work/classes.jar"
-"$ANDROID_BUILD_TOOLS/aapt2" compile --dir "$work/res" -o "$work/resources.zip"
-"$ANDROID_BUILD_TOOLS/aapt2" link -I "$ANDROID_PLATFORM_JAR" --manifest "$root/mobile/android/AndroidManifest.xml" -o "$work/base.apk" "$work/resources.zip"
 (cd "$work/dex" && zip -q "$work/base.apk" classes.dex)
 "$ANDROID_BUILD_TOOLS/zipalign" -f 4 "$work/base.apk" "$work/aligned.apk"
 "$ANDROID_BUILD_TOOLS/apksigner" sign --v4-signing-enabled false --ks "$MOSS_ANDROID_KEYSTORE" --ks-key-alias moss-mobile \

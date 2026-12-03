@@ -63,6 +63,7 @@ function LoginScreen({ mode, mobile, onLogin }: { mode: string; mobile: boolean;
             </fieldset>
             <p className="moss-login-hint" role="status">{pending ? '正在准备你的工作空间，请保持页面打开。' : <><Check aria-hidden="true" />下次登录，继续上次的工作</>}</p>
           </form>}
+          {mobile && navigator.userAgent.includes('MossAndroid/') && <a href="/m/android-settings" className="mt-4 block text-center text-sm text-primary">修改服务器地址</a>}
           <div className="moss-desktop-downloads" aria-label="下载 Moss 桌面客户端">
             <span>桌面客户端 · v{desktopVersion}</span>
             <div>{desktopDownloads.map(item => <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>)}</div>

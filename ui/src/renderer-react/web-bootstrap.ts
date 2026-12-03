@@ -22,7 +22,7 @@ export async function initializeHostClient({ mobile = false } = {}) {
   let auth = await jsonFetch('/api/auth');
   if (!auth.authenticated) {
     await showWebLogin(auth.mode, values => jsonFetch('/api/login', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(values),
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(mobile ? { ...values, mobile: true } : values),
     }), { mobile });
     auth = await jsonFetch('/api/auth');
   }

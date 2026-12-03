@@ -24,7 +24,7 @@ function sessionNavigation(getSession: (payload: { sessionId: string }) => Promi
     activeDetailRef: active, activeSessionIdRef: sessionId,
     setActiveViewRaw(view: string) { state.view = view; },
     setOpeningSessionId(id: string | null) { state.pending = id; },
-    setActiveSessionId() {}, setComposerIntent() {}, setActiveDetail() {},
+    setActiveSessionId() {}, setComposerIntent() {}, setActiveDetail() {}, setShowMobileSessions() {},
     cleanIpcErrorMessage: String, showPermissionNotice(message: string) { state.errors.push(message); },
     composerDraftsRef: { current: {} },
     reconcileComposerIntent: () => 'chat', composerIntentStatesRef: { current: new Map() },
