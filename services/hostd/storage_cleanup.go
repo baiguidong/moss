@@ -80,17 +80,18 @@ func removeProfileCache(root *os.Root, name string, result *cacheRemoval) error 
 	if err != nil {
 		return err
 	}
+	var bytes int64
 	if st.Mode()&os.ModeSymlink == 0 {
 		deadline := time.Now().Add(15 * time.Second)
 		count := 0
-		fs.WalkDir(parent.FS(), leaf, func(_ string, d fs.DirEntry, err error) error {
+		fs.WalkDir(parent.FS(), leaf, func(name string, d fs.DirEntry, err error) error {
 			count++
 			if count > 200000 || time.Now().After(deadline) {
 				return fs.SkipAll
 			}
 			if err == nil && d.Type().IsRegular() {
-				if st, err := d.Info(); err == nil {
-					result.DeletedBytes += st.Size()
+				if st, err := parent.Lstat(filepath.FromSlash(name)); err == nil && st.Mode().IsRegular() {
+					bytes += st.Size()
 				}
 			}
 			return nil
@@ -99,6 +100,7 @@ func removeProfileCache(root *os.Root, name string, result *cacheRemoval) error 
 	if err := parent.RemoveAll(leaf); err != nil {
 		return err
 	}
+	result.DeletedBytes += bytes
 	result.Removed = append(result.Removed, name)
 	return nil
 }

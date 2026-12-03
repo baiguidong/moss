@@ -1584,6 +1584,14 @@
                       "id",
                       "currentVersion"
                     ]
+                  },
+                  "versionMetadata": {
+                    "type": "object",
+                    "description": "Activation metadata published with the version pointer. Requires appInstallationFiles."
+                  },
+                  "hasSourceArchive": {
+                    "type": "boolean",
+                    "description": "Claim sources/.<requestId>.tar.gz and publish it with activation. Requires appInstallationFiles."
                   }
                 }
               }
@@ -1657,6 +1665,10 @@
                     },
                     "installationRevision": {
                       "type": "integer"
+                    },
+                    "filesCommitted": {
+                      "type": "boolean",
+                      "description": "Version metadata and any supplied source archive were committed by hostd."
                     }
                   }
                 }

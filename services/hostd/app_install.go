@@ -16,6 +16,8 @@ import (
 const installJournal = "hostd/app-install-pending.json"
 
 type installRequest struct {
+	VersionMetadata  map[string]any `json:"versionMetadata,omitempty"`
+	HasSourceArchive bool           `json:"hasSourceArchive,omitempty"`
 	ID               string         `json:"requestId"`
 	App              string         `json:"appId"`
 	Op               string         `json:"operation"`
@@ -31,8 +33,9 @@ type appPointer struct {
 	Updated  int64  `json:"updatedAt"`
 }
 type installReceipt struct {
-	RequestID string `json:"requestId"`
-	Revision  int64  `json:"installationRevision"`
+	FilesCommitted bool   `json:"filesCommitted,omitempty"`
+	RequestID      string `json:"requestId"`
+	Revision       int64  `json:"installationRevision"`
 }
 type installIntent struct {
 	Request installRequest `json:"request"`
@@ -135,6 +138,27 @@ func resumeInstall(root *os.Root) error {
 	if err = readInstallJSON(root, "app-registry.json", &registry); err != nil {
 		return err
 	}
+	if q.HasSourceArchive {
+		archive := filepath.Join(appDir, "sources", q.Version+".tar.gz")
+		if err := root.Rename(pendingAppSource(q), archive); err != nil {
+			// Recovery can resume after the archive rename but before the receipt.
+			if !errors.Is(err, os.ErrNotExist) {
+				return err
+			}
+			if st, statErr := root.Lstat(archive); statErr != nil || !st.Mode().IsRegular() {
+				return err
+			}
+		}
+	}
+	if q.VersionMetadata != nil {
+		dir := filepath.Join(appDir, "version-metadata")
+		if err := root.MkdirAll(dir, 0700); err != nil {
+			return err
+		}
+		if err := writeInstallJSON(root, filepath.Join(dir, q.Version+".json"), q.VersionMetadata); err != nil {
+			return err
+		}
+	}
 	if q.Op != "refresh" {
 		revisions[q.App] = i.Pointer.Revision
 		if err = writeInstallJSON(root, "app-installation-revisions.json", revisions); err != nil {
@@ -172,7 +196,7 @@ func resumeInstall(root *os.Root) error {
 	if err = root.MkdirAll("hostd/app-install-receipts", 0700); err != nil {
 		return err
 	}
-	if err = writeInstallJSON(root, installReceiptPath(q.App), installReceipt{q.ID, i.Pointer.Revision}); err != nil {
+	if err = writeInstallJSON(root, installReceiptPath(q.App), installReceipt{RequestID: q.ID, Revision: i.Pointer.Revision, FilesCommitted: q.VersionMetadata != nil || q.HasSourceArchive}); err != nil {
 		return err
 	}
 	return finishInstall(root, q)
@@ -203,7 +227,14 @@ func checkInstallDirectory(root *os.Root, app string) error {
 	return nil
 }
 
+func pendingAppSource(q installRequest) string {
+	return filepath.Join("apps", q.App, "sources", ".pending-"+q.ID+".tar.gz")
+}
+
 func validInstall(q installRequest) bool {
+	if (q.VersionMetadata != nil || q.HasSourceArchive) && q.Op != "activate" {
+		return false
+	}
 	if !leaseIDPattern.MatchString(q.ID) || !appIDPattern.MatchString(q.App) || !filepath.IsLocal(q.App) || q.ExpectedRevision < 0 {
 		return false
 	}
@@ -300,7 +331,24 @@ func (s *service) appInstall(w http.ResponseWriter, r *http.Request) {
 	if q.Op != "refresh" {
 		revision++
 	}
+	if q.HasSourceArchive {
+		// Claim the completed temporary archive before recording the intent.
+		// A disconnected Core can safely clean its own staging filename.
+		staged := filepath.Join("apps", q.App, "sources", "."+q.ID+".tar.gz")
+		info, err := root.Lstat(staged)
+		if err != nil || !info.Mode().IsRegular() {
+			respond(w, 409, map[string]string{"code": "app_source_changed"})
+			return
+		}
+		if err := root.Rename(staged, pendingAppSource(q)); err != nil {
+			failure(err)
+			return
+		}
+	}
 	if err = writeInstallJSON(root, installJournal, installIntent{q, appPointer{q.Version, revision, time.Now().UnixMilli()}}); err != nil {
+		if q.HasSourceArchive {
+			_ = root.Remove(pendingAppSource(q))
+		}
 		failure(err)
 		return
 	}
@@ -308,5 +356,5 @@ func (s *service) appInstall(w http.ResponseWriter, r *http.Request) {
 		failure(err)
 		return
 	}
-	respond(w, 200, installReceipt{q.ID, revision})
+	respond(w, 200, installReceipt{RequestID: q.ID, Revision: revision, FilesCommitted: q.VersionMetadata != nil || q.HasSourceArchive})
 }

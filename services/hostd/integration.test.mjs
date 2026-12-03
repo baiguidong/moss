@@ -628,6 +628,18 @@ test('App bootstrap publishes a Go lease readable by previous Hosts', { timeout:
   assert.equal(supervisor.status(appId).state, 'crash-loop');
   await supervisor.stop(appId);
   assert.deepEqual(await legacy.listOccupants(owner.key), []);
+  if (process.platform !== 'win32') {
+    supervisor.register({ ...definition, lifecycle: 'on-demand' });
+    const active = await supervisor.start(appId, { clearCrashLoop: true });
+    process.kill(pid, 'SIGTERM');
+    const gone = value => {
+      try { process.kill(value, 0); return false; }
+      catch (error) { if (error.code === 'ESRCH') return true; throw error; }
+    };
+    const until = Date.now() + 8000;
+    while ((!gone(pid) || !gone(active.pid)) && Date.now() < until) await delay(40);
+    assert.ok(gone(active.pid) && gone(pid), 'service shutdown must reap the App before the HTTP shutdown timeout');
+  }
 });
 
 test('native App checksum and storage results match the desktop readers', { timeout: 60000 }, async t => {
@@ -720,11 +732,23 @@ test('desktop publication, conditional rollback and removal use the native insta
         await assert.rejects(publishAppFromBuild(stage, { validateCommit() { throw new Error('permission changed'); } }), /permission changed/);
         assert.equal(getAppInstallationRevision(appId), 1);
       }
-      await publishAppFromBuild(stage);
+      await publishAppFromBuild(stage, { note: 'approved', sourceRoot: stage });
     }
     assert.equal((await refreshAppRegistryFromCurrent(appId)).currentVersion, '2.0.0');
     assert.equal(getAppInstallationRevision(appId), 2);
-    await assert.rejects(publishAppFromBuild(stage, { expectedInstallationRevision: 1, expectedBaseVersion: '1.0.0' }), { code: 'MOSS_APP_INSTALLATION_CHANGED' });
+    const root = path.join(process.env.MOSS_HOME, 'apps', appId);
+    const metadata = path.join(root, 'version-metadata/2.0.0.json');
+    const archive = path.join(root, 'sources/2.0.0.tar.gz');
+    const original = await fs.readFile(archive);
+    assert.equal(JSON.parse(await fs.readFile(metadata)).note, 'approved');
+    const otherSource = path.join(process.env.MOSS_HOME, 'other-source');
+    await fs.mkdir(otherSource);
+    await fs.writeFile(path.join(otherSource, 'different'), 'different');
+    await assert.rejects(publishAppFromBuild(stage, { expectedInstallationRevision: 1, expectedBaseVersion: '1.0.0',
+      note: 'stale', sourceRoot: otherSource }), { code: 'MOSS_APP_INSTALLATION_CHANGED' });
+    assert.equal(JSON.parse(await fs.readFile(metadata)).note, 'approved');
+    assert.deepEqual(await fs.readFile(archive), original);
+    assert.deepEqual((await fs.readdir(path.dirname(archive))).sort(), ['1.0.0.tar.gz', '2.0.0.tar.gz']);
     assert.equal(await rollbackAppInstallationIfCurrent(appId, { expectedVersion: '2.0.0', expectedInstallationRevision: 2, previousVersion: '1.0.0' }), true);
     assert.equal(readAppRegistry().apps[0].currentVersion, '1.0.0');
     await deleteApp(appId);

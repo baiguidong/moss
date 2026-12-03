@@ -272,7 +272,7 @@ func (s *service) routes() *http.ServeMux {
 		unpackAppArchive(s, w, r)
 	})
 	if applyAppInstall != nil {
-		caps = append(caps, "appInstallation")
+		caps = append(caps, "appInstallation", "appInstallationFiles")
 	}
 	mux.HandleFunc("POST /v1/apps/installation", func(w http.ResponseWriter, r *http.Request) {
 		if applyAppInstall == nil {

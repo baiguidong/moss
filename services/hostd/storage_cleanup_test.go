@@ -31,6 +31,19 @@ func TestCacheRemovalStaysWithinProfile(t *testing.T) {
 	if err := removeProfileCache(root, "cache", &result); err != nil || result.DeletedBytes != 6 || len(result.Removed) != 1 {
 		t.Fatal(result, err)
 	}
+	if err := root.MkdirAll("mcp/python/packages", 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := root.WriteFile("mcp/python/packages/demo", []byte("nested"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	nested := cacheRemoval{}
+	if err := removeProfileCache(root, filepath.Join("mcp", "python"), &nested); err != nil || nested.DeletedBytes != 6 {
+		t.Fatal(nested, err)
+	}
+	if err := root.Remove("mcp"); err != nil {
+		t.Fatal(err)
+	}
 	if err := os.Symlink(outside, filepath.Join(dir, "mcp")); err != nil {
 		if runtime.GOOS == "windows" {
 			t.Skip("symbolic links unavailable")

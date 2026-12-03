@@ -90,23 +90,30 @@ export function createHostdClient({ home, executable, idle }) {
 
   async function connect() {
     try { return await discover(); } catch (error) { if (!unavailable(error)) throw error; }
-    const child = spawn(executable, ['-home', home, ...(idle ? ['-idle', idle] : [])], {
-      detached: true, stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true,
-    });
-    child.unref();
     let failure;
-    let diagnostic = '';
-    child.stderr.on('data', chunk => { diagnostic = (diagnostic + chunk).slice(-2048); });
-    child.stderr.unref();
-    child.once('error', error => { failure = error; });
-    child.once('exit', (code, signal) => {
-      if (code !== 0) failure = new Error(diagnostic.trim() || `hostd 启动失败 (${code ?? signal})`);
-    });
+    function startCandidate() {
+      const child = spawn(executable, ['-home', home, ...(idle ? ['-idle', idle] : [])], {
+        detached: true, stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true,
+      });
+      child.unref();
+      let diagnostic = '';
+      child.stderr.on('data', chunk => { diagnostic = (diagnostic + chunk).slice(-2048); });
+      child.stderr.unref();
+      child.once('error', error => { failure = error; });
+      child.once('exit', (code, signal) => {
+        if (code !== 0) failure = new Error(diagnostic.trim() || `hostd 启动失败 (${code ?? signal})`);
+      });
+      return child;
+    }
+    let child = startCandidate();
     const deadline = Date.now() + 5000;
     let pause = 20;
     while (Date.now() < deadline) {
       if (failure) throw failure;
       try { return await discover(); } catch (error) { if (!unavailable(error)) throw error; }
+      // A contender exits successfully when the retiring host still holds
+      // the profile lock. Recheck discovery before starting its successor.
+      if (child.exitCode === 0 && !switching) child = startCandidate();
       await delay(pause);
       pause = Math.min(200, pause * 2);
     }

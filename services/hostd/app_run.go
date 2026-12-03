@@ -270,6 +270,8 @@ func (s *service) runApp(w http.ResponseWriter, r *http.Request) {
 	case <-done:
 	case <-ctx.Done():
 		return
+	case <-s.closed:
+		return
 	case <-time.After(15 * time.Second):
 		stop()
 	}
@@ -334,6 +336,7 @@ func (s *service) runApp(w http.ResponseWriter, r *http.Request) {
 		select {
 		case <-done:
 		case <-ctx.Done():
+		case <-s.closed:
 		}
 		conn.Close()
 		ctl.SetReadDeadline(time.Now())

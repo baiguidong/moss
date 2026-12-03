@@ -1160,7 +1160,10 @@ export class AppProcessSupervisor {
   releaseLease(hosted) {
     if (!hosted.lease) return Promise.resolve()
     if (!hosted.leaseRelease) {
-      hosted.leaseRelease = Promise.resolve(hosted.bootstrap).catch(() => {}).then(() => hosted.lease.release())
+      hosted.leaseRelease = Promise.resolve(hosted.bootstrap).catch(() => {}).then(() => hosted.lease.release()).catch(error => {
+        hosted.leaseRelease = null
+        throw error
+      })
     }
     return hosted.leaseRelease
   }

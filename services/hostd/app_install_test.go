@@ -54,6 +54,14 @@ func TestAppInstallTransaction(t *testing.T) {
 	two.Entry = map[string]any{"id": "demo", "currentVersion": "2.0.0"}
 	two.ExpectedVersion = "1.0.0"
 	two.ExpectedRevision = 1
+	two.HasSourceArchive = true
+	two.VersionMetadata = map[string]any{"note": "accepted"}
+	if err := root.MkdirAll("apps/demo/sources", 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := root.WriteFile(pendingAppSource(two), []byte("accepted archive"), 0600); err != nil {
+		t.Fatal(err)
+	}
 	// Interrupted between writing the intent and completing the three compatibility files.
 	if err := writeInstallJSON(root, installJournal, installIntent{two, appPointer{"2.0.0", 2, 12345}}); err != nil {
 		t.Fatal(err)
@@ -61,7 +69,14 @@ func TestAppInstallTransaction(t *testing.T) {
 	if err := recoverAppInstall(s); err != nil {
 		t.Fatal(err)
 	}
-	if submit(two, 200).Revision != 2 {
+	if archive, err := root.ReadFile("apps/demo/sources/2.0.0.tar.gz"); err != nil || string(archive) != "accepted archive" {
+		t.Fatal(err, string(archive))
+	}
+	var metadata map[string]any
+	if err := readInstallJSON(root, "apps/demo/version-metadata/2.0.0.json", &metadata); err != nil || metadata["note"] != "accepted" {
+		t.Fatal(err, metadata)
+	}
+	if replay := submit(two, 200); replay.Revision != 2 || !replay.FilesCommitted {
 		t.Fatal("recovery changed revision")
 	}
 	remove := installRequest{App: "demo", Op: "remove", ID: "00000000-0000-0000-0000-000000000003", ExpectedVersion: "1.0.0", ExpectedRevision: 1, Conditional: true}

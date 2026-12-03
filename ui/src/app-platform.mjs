@@ -25,10 +25,10 @@ let activateInstallation = null
 let installationHost
 export function setAppInstallationHost(client) { installationHost = client }
 
-async function commitInstallation(appId, operation, entry, options = {}) {
+async function commitInstallation(appId, operation, entry, options = {}, publication = {}) {
   if (!installationHost) return null
   const receipt = await installationHost.commitInstallation({
-    appId, operation, requestId: randomUUID(), entry, version: entry?.currentVersion || '',
+    appId, operation, requestId: randomUUID(), ...publication, entry, version: entry?.currentVersion || '',
     expectedRevision: options.expectedInstallationRevision ?? getAppInstallationRevision(appId),
     expectedVersion: (options.expectedInstallationRevision === undefined
       ? readJsonFile(getAppCurrentPath(appId), {})?.version : options.expectedBaseVersion) || '',
@@ -88,7 +88,6 @@ function readAppIconData(packageRoot, relativePath) {
   return `data:${mime};base64,${fs.readFileSync(iconPath).toString('base64')}`
 }
 async function tarDirectory(sourceDir, outPath) {
-  await fsp.rm(outPath, { force: true })
   try {
     await execFileAsync('tar', ['-czf', outPath, '-C', sourceDir, '.'], { maxBuffer: 20 * 1024 * 1024 })
     return true
@@ -171,10 +170,10 @@ export function listAppVersions(appId) {
     .map((entry, index) => ({ ...entry, isLatest: index === 0 }))
 }
 
-function registryEntryFromPublished(published, previous = {}) {
+function registryEntryFromPublished(published, previous = {}, publicationMetadata) {
   const versions = listAppVersions(published.id)
   const latest = versions[0]
-  const metadata = readJsonFile(path.join(getAppRoot(published.id), 'version-metadata', `${published.version}.json`), {})
+  const metadata = publicationMetadata ?? readJsonFile(path.join(getAppRoot(published.id), 'version-metadata', `${published.version}.json`), {})
   return {
     ...previous,
     localModification: metadata.localModification || null,
@@ -235,38 +234,52 @@ async function publishAppFromBuildNow(buildDir, options = {}) {
   const store = new AppPackageStore({ appsDir: APPS_DIR, stagePackage: installationHost?.stageAppPackage, ...validationOptions })
   const installedPackage = await store.installFromDirectory(source.root, validationOptions)
   if (options.expectedPackageChecksums && JSON.stringify(Object.entries(installedPackage.checksums).sort()) !== JSON.stringify(Object.entries(options.expectedPackageChecksums).sort())) throw new Error('Reviewed App package changed before commit')
-  writeJsonFile(path.join(getAppRoot(source.manifest.id), 'version-metadata', `${source.manifest.version}.json`), {
+  const versionMetadata = {
     reason: options.reason || 'published',
     note: options.note || '',
     publishedAt: now(),
     localModification: options.localModification || null,
     ...(options.marketplaceSource ? { marketplaceSource: options.marketplaceSource, localModification: null } : {}),
-  })
-  // Modern packages retain their authoritative source in versions/<version>.
-  // Preserve explicitly supplied legacy sources only; a runtime archive is not source.
-  if (options.sourceRoot && !fs.existsSync(path.join(resolvedBuildDir, 'source-manifest.json'))) {
-    await fsp.mkdir(path.join(getAppRoot(source.manifest.id), 'sources'), { recursive: true })
-    await tarDirectory(path.resolve(options.sourceRoot), path.join(getAppRoot(source.manifest.id), 'sources', `${source.manifest.version}.tar.gz`))
   }
-  await options.validateCommit?.(installedPackage)
-  const published = getPublishedApp(source.manifest.id, source.manifest.version)
-  const entry = {
-    ...registryEntryFromPublished(published, readAppRegistry().apps.find(item => item.id === published.id)),
-    ...(options.marketplaceSource ? { marketplaceSource: options.marketplaceSource, localModification: null } : {}),
-    ...(options.localModification ? { localModification: options.localModification } : {}),
-  }
-  let installationRevision
-  const committed = installationHost && await commitInstallation(published.id, 'activate', entry, options)
-  if (committed) installationRevision = committed.installationRevision
-  else {
-    if (options.expectedInstallationRevision !== undefined &&
-      (getAppInstallationRevision(published.id) !== options.expectedInstallationRevision ||
-       (readJsonFile(getAppCurrentPath(published.id), {})?.version || null) !== options.expectedBaseVersion)) {
-      throw Object.assign(new Error('App installation changed before commit'), { code: 'MOSS_APP_INSTALLATION_CHANGED' })
+  const requestId = randomUUID()
+  const appRoot = getAppRoot(source.manifest.id)
+  const stagedSource = path.join(appRoot, 'sources', `.${requestId}.tar.gz`)
+  let hasSourceArchive = false
+  let entry, installationRevision
+  try {
+    if (options.sourceRoot && !fs.existsSync(path.join(resolvedBuildDir, 'source-manifest.json'))) {
+      await fsp.mkdir(path.dirname(stagedSource), { recursive: true })
+      hasSourceArchive = await tarDirectory(path.resolve(options.sourceRoot), stagedSource)
     }
-    installationRevision = advanceInstallationRevision(published.id)
-    writeJsonFile(getAppCurrentPath(published.id), { version: published.version, installationRevision, updatedAt: now() })
-    upsertAppRegistryEntry(entry)
+    await options.validateCommit?.(installedPackage)
+    const published = getPublishedApp(source.manifest.id, source.manifest.version)
+    entry = registryEntryFromPublished(published, readAppRegistry().apps.find(item => item.id === published.id), versionMetadata)
+    if (options.localModification) entry.localModification = options.localModification
+    const committed = installationHost && await commitInstallation(published.id, 'activate', entry, options, {
+      requestId, versionMetadata, hasSourceArchive,
+    })
+    const writePublicationFiles = () => {
+      if (hasSourceArchive) fs.renameSync(stagedSource, path.join(appRoot, 'sources', `${published.version}.tar.gz`))
+      writeJsonFile(path.join(appRoot, 'version-metadata', `${published.version}.json`), versionMetadata)
+    }
+    if (committed) {
+      installationRevision = committed.installationRevision
+      // An older hostd still owns the registry and version pointer. Finish its
+      // sidecars only while the accepted installation remains current.
+      if (!committed.filesCommitted && getAppInstallationRevision(published.id) === installationRevision) writePublicationFiles()
+    } else {
+      if (options.expectedInstallationRevision !== undefined &&
+        (getAppInstallationRevision(published.id) !== options.expectedInstallationRevision ||
+         (readJsonFile(getAppCurrentPath(published.id), {})?.version || null) !== options.expectedBaseVersion)) {
+        throw Object.assign(new Error('App installation changed before commit'), { code: 'MOSS_APP_INSTALLATION_CHANGED' })
+      }
+      writePublicationFiles()
+      installationRevision = advanceInstallationRevision(published.id)
+      writeJsonFile(getAppCurrentPath(published.id), { version: published.version, installationRevision, updatedAt: now() })
+      upsertAppRegistryEntry(entry)
+    }
+  } finally {
+    if (options.sourceRoot) await fsp.rm(stagedSource, { force: true })
   }
   options.onCommit?.({ installationRevision, app: entry })
   const activate = options.activateInstallation || activateInstallation
