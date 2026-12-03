@@ -122,3 +122,18 @@ node examples/server-app-finance/verify-market.mjs "$demo_creds" live
 - **列出相同工具名能保证契约相同吗？** 版本化 adapter 将 demo 路由到对应服务。当前能力差异按工具名、模板名和 Skill URI 展示。市场独立分页、契约内容摘要与不可变发行历史、撤回规则、单企业同产品多实例仍待实现。一键回滚保留上一次激活版本。
 - **应用授权能代替知识库授权吗？** 新 RAG 应先给员工和实例解析可读库，再调用 RAGFlow 检索。旧服务允许调用者给出 dataset_ids，缺省时枚举 API Key 可见库。共享企业 Key 下须由服务端解析范围，对空范围直接返回空结果。引用指向的库、文档和片段在读取时再次鉴权，验收需准备两人、两库、撤权前取得的引用和另一租户的已知 ID。[现有检索入口](../deploy/rag/mcp-extended/server.py) · [现有员工身份解析](../server/src/ragflow/service.ts)
 - **员工渠道与正式业务。** 本次对话使用真实 Electron 和脚本模型，财务数据为模拟记录。员工 WebUI、RAGFlow 真库及历史库迁移、真实财务员工委托、第三方 MCP OAuth 和真实模型自主选工具仍待联调。
+
+## 企业知识库阶段
+
+签名市场包含 moss.knowledge。Go MCP 提供 search_knowledge 和 read_citation，分别在检索前和读取引用前按组织、员工和安装实例重新读取数据集授权。知识服务接收独立的网关服务身份，企业 Key 仅传给部署方指定的检索端点。知识库所有者通过受控目录中的 grants.json 管理数据集映射，原子替换文件即可撤权。
+
+本轮在 181 使用独立测试语料服务，两份制度分别属于 dataset-a 和 dataset-b。标准 MCP 客户端以两名员工身份分别检索到一份文档，读取自己的引用成功。另一员工拿到相同引用时读取被拒。保留原有连接、撤销甲的数据集授权后，检索为空且原引用失效。只有组织或实例不同的授权记录也无法授予访问。审计能关联实例、员工、工具及失败结果。本轮覆盖引用和数据隔离，向量检索质量与外部 RAGFlow 兼容性需要实际后端验证。
+
+构建演示时增加下面的 Go 产物，随 compose.yaml 一并上传 knowledge、corpus.mjs 和初始 knowledge-policy 目录。运行 prepare.mjs 后还需同步新增的 KNOWLEDGE_GATEWAY_TOKEN 与 KNOWLEDGE_API_KEY 到专用环境。现有部署保留原有数据库、凭据与授权文件。
+
+```sh
+(cd services/server-app-gateway && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o "$demo_dir/knowledge" ./cmd/knowledge)
+node examples/server-app-knowledge/verify.mjs /tmp/moss-server-app-demo-bgd/demo-accounts.json
+```
+
+验收脚本只针对 181 的专用环境，创建或复用知识库实例，测试期间替换演示授权文件，结束时恢复两名演示员工各自的单库授权。

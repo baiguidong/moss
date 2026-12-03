@@ -29,7 +29,24 @@ services:
       MOSS_SERVER_APP_LISTEN: 0.0.0.0:43242
       MOSS_SERVER_APP_GATEWAY_SECRET: ${GATEWAY_SECRET:?}
       MOSS_SERVER_APP_CONTROL_URL: http://control:43241
-      MOSS_SERVER_APP_UPSTREAMS: '{"finance-demo/v1":"http://finance-mcp:43245/mcp","finance-demo/v2":"http://finance-mcp-v2:43245/mcp"}'
+      MOSS_SERVER_APP_UPSTREAMS: '{"finance-demo/v1":"http://finance-mcp:43245/mcp","finance-demo/v2":"http://finance-mcp-v2:43245/mcp","knowledge/v1":"http://knowledge:43246/mcp"}'
+      MOSS_SERVER_APP_UPSTREAM_TOKENS: '{"knowledge/v1":"${KNOWLEDGE_GATEWAY_TOKEN:?}"}'
+  knowledge:
+    <<: *runtime
+    entrypoint: [/demo/knowledge]
+    volumes:
+      - ./knowledge:/demo/knowledge:ro
+      - ./knowledge-policy:/policy:ro
+    environment:
+      KNOWLEDGE_GRANTS_FILE: /policy/grants.json
+      KNOWLEDGE_API_URL: http://corpus:43247/api/v1
+      KNOWLEDGE_GATEWAY_TOKEN: ${KNOWLEDGE_GATEWAY_TOKEN:?}
+  corpus:
+    <<: *runtime
+    entrypoint: [/opt/moss/node/bin/node, /demo/corpus.mjs]
+    volumes: [./corpus.mjs:/demo/corpus.mjs:ro]
+    environment:
+      KNOWLEDGE_API_KEY: ${KNOWLEDGE_API_KEY:?}
   finance-mcp:
     <<: *runtime
     entrypoint: [/demo/finance-mcp]

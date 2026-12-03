@@ -21,10 +21,11 @@ import (
 const maxReply = 2 << 20
 
 type gateway struct {
-	control   string
-	secret    string
-	upstreams map[string]string
-	client    *http.Client
+	control        string
+	secret         string
+	upstreams      map[string]string
+	upstreamTokens map[string]string
+	client         *http.Client
 }
 type grant struct {
 	AuditID   string   `json:"auditId"`
@@ -184,6 +185,10 @@ func (g *gateway) serve(w http.ResponseWriter, r *http.Request) {
 	req.Header.Set("Authorization", "Bearer "+policy.Key)
 	req.Header.Set("X-Moss-Org", policy.Org)
 	req.Header.Set("X-Moss-User", policy.User)
+	req.Header.Set("X-Moss-Instance", r.PathValue("instance"))
+	if key := g.upstreamTokens[policy.Adapter]; key != "" {
+		req.Header.Set("X-Moss-Gateway-Token", key)
+	}
 	req.Header.Set("X-Request-Id", policy.AuditID)
 	if version := r.Header.Get("Mcp-Protocol-Version"); version != "" {
 		req.Header.Set("Mcp-Protocol-Version", version)
@@ -220,6 +225,9 @@ func main() {
 		client: &http.Client{Timeout: 12 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}}
 	if len(g.secret) < 32 || g.control == "" || json.Unmarshal([]byte(os.Getenv("MOSS_SERVER_APP_UPSTREAMS")), &g.upstreams) != nil {
 		log.Fatal("control URL, gateway identity and upstream map are required")
+	}
+	if keys := os.Getenv("MOSS_SERVER_APP_UPSTREAM_TOKENS"); keys != "" && json.Unmarshal([]byte(keys), &g.upstreamTokens) != nil {
+		log.Fatal("invalid upstream identities")
 	}
 	for _, endpoint := range g.upstreams {
 		u, err := url.Parse(endpoint)

@@ -27,20 +27,20 @@ for (const letter of ['a', 'b']) {
 }
 const a = await login('demo-member-a', accounts.a)
 const b = await login('demo-member-b', accounts.b)
-const [release, update] = (await api(manage + '/market', admin)).apps
+const [release, update] = (await api(manage + '/market', admin)).apps.filter(r => r.id === 'moss.finance-demo')
 assert.equal(release.executionTarget, 'server')
 const old = (await api(manage, admin)).apps.find((app) => app.id === release.id)
 if (old) await api(manage + '/' + old.instanceId + '/uninstall', admin, 'POST', {})
 const { instanceId } = await api(manage + '/install', admin, 'POST', release)
 assert.equal((await api(manage + '/install', admin, 'POST', release)).instanceId, instanceId)
 const action = (verb, body = {}) => api(manage + '/' + instanceId + '/' + verb, admin, 'POST', body)
-assert.equal((await api('server-apps', a)).apps.length, 0)
+assert.equal((await api('server-apps', a)).apps.some(app => app.instanceId === instanceId), false)
 await api(manage, a, 'GET', undefined, 403)
 await api(manage + '/' + instanceId + '/publish', admin, 'POST', {}, 409)
 await action('configure', { key: accounts.enterpriseKey })
 await action('publish')
 const catalog = await api('server-apps', a)
-assert.equal(catalog.apps[0].instanceId, instanceId)
+assert.equal(catalog.apps.some(app => app.instanceId === instanceId), true)
 assert.ok(!JSON.stringify(catalog).includes(accounts.enterpriseKey))
 console.log('PASS signed market, idempotent install, draft, enterprise Key, publication and employee catalog')
 async function connect(token, sessionId, generation = 1) {
@@ -86,7 +86,7 @@ try {
   )
   await action('disable')
   await assert.rejects(() => first.client.listTools())
-  assert.equal((await api('server-apps', b)).apps.length, 0)
+  assert.equal((await api('server-apps', b)).apps.some(app => app.instanceId === instanceId), false)
   await action('publish')
   await assert.rejects(() => first.client.listTools())
   const { events } = await api(manage + '/audit', admin)
@@ -119,7 +119,7 @@ try {
   assert.deepEqual(competing.map((r) => r.status).sort(), [200, 409])
   const staged = await installed()
   assert.equal(staged.pending.version, update.version)
-  assert.equal((await api('server-apps', a)).apps[0].version, release.version)
+  assert.equal((await api('server-apps', a)).apps.find(app => app.instanceId === instanceId).version, release.version)
   assert.deepEqual(
     (await v1.client.listTools()).tools.map((t) => t.name),
     release.tools,
