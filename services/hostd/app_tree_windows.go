@@ -31,3 +31,7 @@ func claimAppTree(cmd *exec.Cmd) (func() bool, error) {
 	}
 	return func() bool { return windows.CloseHandle(job) == nil }, nil
 }
+
+// Closing the launching hostd's last Job handle terminates the entire tree.
+// Wait for Windows to finish that termination without targeting a reusable PID.
+func signalRecoveredAppGroup(_ uint32, _ bool) error { return nil }

@@ -1215,7 +1215,7 @@
     "/v1/apps/leases/{operation}": {
       "post": {
         "operationId": "manageAppProcessLease",
-        "summary": "Acquire an App lease, record its bootstrapping child, or release the lease",
+        "summary": "Acquire, record, release or recover a managed App process lease",
         "parameters": [
           {
             "in": "path",
@@ -1226,7 +1226,8 @@
               "enum": [
                 "acquire",
                 "child",
-                "release"
+                "release",
+                "recover"
               ]
             }
           }
@@ -1266,6 +1267,12 @@
                   "childPid": {
                     "type": "integer",
                     "minimum": 1
+                  },
+                  "clearStopped": {
+                    "type": "boolean"
+                  },
+                  "skipActive": {
+                    "type": "boolean"
                   }
                 }
               }
@@ -1274,7 +1281,7 @@
         },
         "responses": {
           "200": {
-            "description": "Lease marker, or verified child PID and start identity"
+            "description": "Lease marker, child identity, or recovery result with handled and optional pid"
           },
           "409": {
             "description": "Competing lease or unverified process identity"
@@ -1498,7 +1505,7 @@
     "/v1/apps/processes/run": {
       "post": {
         "operationId": "runInstalledAppBackend",
-        "description": "Start the Backend entry from the installed App manifest using a matching process lease and managed Node runtime. The private full-duplex stream carries App protocol messages, output, heartbeat control and final exit status. A disconnected Host ends the process tree.",
+        "description": "Start the Backend entry from the installed App manifest using a matching process lease and managed Node runtime. The private full-duplex stream carries App protocol messages, output, heartbeat control and final exit status. A disconnected Host ends the process tree. Optional restart settings in the launch frame include failures (epoch milliseconds), windowMs, threshold, baseMs and maxMs. The exit frame reports the filtered failure history, crashLoop and retryAt.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1655,6 +1662,353 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/v1/apps/packages/extract": {
+      "post": {
+        "operationId": "extractAppPackage",
+        "summary": "Stream a ZIP into the private installation staging tree. A false result requests legacy filename decoding before extraction starts.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "archive",
+                  "destination"
+                ],
+                "properties": {
+                  "archive": {
+                    "type": "string"
+                  },
+                  "destination": {
+                    "type": "string"
+                  },
+                  "offline": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Filesystem operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service stopping",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Operation completed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "extracted"
+                  ],
+                  "properties": {
+                    "extracted": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/storage/sessions/fingerprint": {
+      "post": {
+        "operationId": "fingerprintSessionFiles",
+        "summary": "Compute an opaque revision and logical byte count for a reviewed session family.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "ids",
+                  "stamp",
+                  "timeoutMs"
+                ],
+                "properties": {
+                  "ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "stamp": {
+                    "type": "string"
+                  },
+                  "timeoutMs": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 15000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Filesystem operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service stopping",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Operation completed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "revision",
+                    "bytes"
+                  ],
+                  "properties": {
+                    "revision": {
+                      "type": "string"
+                    },
+                    "bytes": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/storage/sessions/remove": {
+      "post": {
+        "operationId": "removeSessionFiles",
+        "summary": "Remove a session record directory after Core releases the session; supports nested child records.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "sessionId",
+                  "rootSessionId"
+                ],
+                "properties": {
+                  "sessionId": {
+                    "type": "string"
+                  },
+                  "rootSessionId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Filesystem operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service stopping",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Operation completed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "removed"
+                  ],
+                  "properties": {
+                    "removed": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/apps/processes/restart/wait": {
+      "post": {
+        "operationId": "waitForAppRestart",
+        "summary": "Wait until the restart deadline from a managed App exit. Core rechecks installation and authorization before relaunch.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "retryAt"
+                ],
+                "properties": {
+                  "retryAt": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Restart deadline reached"
+          },
+          "400": {
+            "description": "Invalid deadline"
+          },
+          "503": {
+            "description": "Service stopping"
+          }
+        }
+      }
+    },
+    "/v1/apps/packages/stage/{operation}": {
+      "post": {
+        "operationId": "stageAppPackage",
+        "summary": "Copy an App package for review, then publish the verified staging directory as an immutable version.",
+        "parameters": [
+          {
+            "name": "operation",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "copy",
+                "publish"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "appId",
+                  "version"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "appId": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Stage copied or published"
+          },
+          "400": {
+            "description": "Invalid staging request"
+          },
+          "409": {
+            "description": "Package changed, already exists, or could not be staged"
+          },
+          "501": {
+            "description": "Unsupported runtime"
           }
         }
       }

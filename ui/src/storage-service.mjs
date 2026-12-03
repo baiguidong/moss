@@ -31,7 +31,7 @@ async function walk(root, visit, { maxEntries = 200000, deadline = Date.now() + 
   return complete;
 }
 
-export function createStorageService({ root, scanProfile, removeProfileCaches, getRecords, isBusy, removeSession, isArchived = () => false, now = Date.now, getAppRegistry = () => [], getOwnerSegment = () => null }) {
+export function createStorageService({ root, scanProfile, fingerprintSessions, removeProfileCaches, getRecords, isBusy, removeSession, isArchived = () => false, now = Date.now, getAppRegistry = () => [], getOwnerSegment = () => null }) {
   root = path.resolve(root);
   const reviews = new Map();
   let cachedOverview;
@@ -53,6 +53,11 @@ export function createStorageService({ root, scanProfile, removeProfileCaches, g
   async function fingerprint(records, deadline = Date.now() + 15000) {
     assertDirectories(records);
     const stamp = recordStamp(records);
+    const native = await fingerprintSessions?.(records.map(record => record.id), stamp, Math.max(1, deadline - Date.now()));
+    if (native) {
+      if (stamp !== recordStamp(records)) throw new Error('会话在扫描期间发生变化。');
+      return { ...native, stamp };
+    }
     const hash = createHash('sha256');
     hash.update(stamp);
     let bytes = 0;

@@ -29,6 +29,9 @@ type snapshot struct {
 
 var clearProfileCaches func(*service, http.ResponseWriter, *http.Request)
 
+var sessionFiles func(*service, http.ResponseWriter, *http.Request)
+var prepareAppPackage func(*service, http.ResponseWriter, *http.Request)
+var unpackAppArchive func(*service, http.ResponseWriter, *http.Request)
 var applyAppInstall func(*service, http.ResponseWriter, *http.Request)
 var recoverAppInstall func(*service) error
 
@@ -203,9 +206,10 @@ func (s *service) routes() *http.ServeMux {
 	mux := http.NewServeMux()
 	caps := []string{"stallRecords", "storageUsage", "appPackageChecksums", "downloadJobs", "diagnosticHeartbeat", "updateDiscovery", "updateSchedule", "updateTransfer", "updateHandoff"}
 	if inspectProcess != nil {
-		caps = append(caps, "processInspection", "appProcessLeases", "appProcessLaunch")
+		caps = append(caps, "processInspection", "appProcessLeases", "appProcessLaunch", "appLeaseRecovery")
 		mux.HandleFunc("POST /v1/apps/leases/{operation}", s.appLease)
 		mux.HandleFunc("POST /v1/apps/processes/run", s.runApp)
+		mux.HandleFunc("POST /v1/apps/processes/restart/wait", s.waitAppRestart)
 	}
 	mux.HandleFunc("POST /v1/updates/schedule/next", s.waitForUpdateCheck)
 	if platformStage != nil {
@@ -233,6 +237,39 @@ func (s *service) routes() *http.ServeMux {
 			return
 		}
 		clearProfileCaches(s, w, r)
+	})
+	if sessionFiles != nil {
+		caps = append(caps, "sessionFiles")
+	}
+	for _, operation := range []string{"fingerprint", "remove"} {
+		mux.HandleFunc("POST /v1/storage/sessions/"+operation, func(w http.ResponseWriter, r *http.Request) {
+			if sessionFiles == nil {
+				respond(w, 501, map[string]string{"code": "unsupported_runtime"})
+				return
+			}
+			r.SetPathValue("operation", operation)
+			sessionFiles(s, w, r)
+		})
+	}
+	if prepareAppPackage != nil {
+		caps = append(caps, "appPackageStage")
+	}
+	mux.HandleFunc("POST /v1/apps/packages/stage/{operation}", func(w http.ResponseWriter, r *http.Request) {
+		if prepareAppPackage == nil {
+			respond(w, 501, map[string]string{"code": "unsupported_runtime"})
+			return
+		}
+		prepareAppPackage(s, w, r)
+	})
+	if unpackAppArchive != nil {
+		caps = append(caps, "appArchive")
+	}
+	mux.HandleFunc("POST /v1/apps/packages/extract", func(w http.ResponseWriter, r *http.Request) {
+		if unpackAppArchive == nil {
+			respond(w, 501, map[string]string{"code": "unsupported_runtime"})
+			return
+		}
+		unpackAppArchive(s, w, r)
 	})
 	if applyAppInstall != nil {
 		caps = append(caps, "appInstallation")

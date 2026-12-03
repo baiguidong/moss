@@ -149,7 +149,7 @@ export async function installAppArchive(runtime, archivePath, options = {}) {
   const staging = await fsp.mkdtemp(path.join(os.tmpdir(), 'moss-app-install-'))
   try {
     options.onProgress?.({ phase: 'extracting' })
-    await extractAppArchive(archivePath, staging)
+    if (!await runtime.extractArchive?.(archivePath, staging)) await extractAppArchive(archivePath, staging)
     const install = options.installPackage || (packageRoot => runtime.installFromDirectory(packageRoot))
     let packageRoot = staging
     if (!fs.existsSync(path.join(packageRoot, 'app.moss.json'))) {
@@ -184,7 +184,8 @@ async function installOfflineApp(runtime, staging, marker, install) {
     throw new Error('离线包清单无效。')
   }
   const packageRoot = path.join(staging, 'app')
-  await extractAppArchive(path.join(staging, marker.appArchive), packageRoot)
+  const archive = path.join(staging, marker.appArchive)
+  if (!await runtime.extractArchive?.(archive, packageRoot)) await extractAppArchive(archive, packageRoot)
   const { manifest } = await validateAppPackage(packageRoot)
   if (marker.appId !== manifest.id || marker.version !== manifest.version) throw new Error('离线包与内含 App 的标识或版本不匹配。')
 
@@ -228,6 +229,7 @@ export async function createAppRuntime(options) {
     runtimeDir: path.join(options.mossHome, 'apps-runtime'),
     nodeExecutable: options.nodeExecutable,
     packageChecksums: options.packageChecksums,
+    stagePackage: options.stagePackage,
     processOptions: { appLease: options.appLease, launchApp: options.launchApp },
     trustedPublishers: options.trustedPublishers,
     requireTrustedPublisher: options.requireTrustedPublisher,
@@ -237,6 +239,7 @@ export async function createAppRuntime(options) {
       protocols: options.hostProtocols || options.hostCapabilityOptions?.protocols || [],
     },
   })
+  runtime.extractArchive = options.extractArchive
   for (const [protocol, handlers] of Object.entries(options.hostHandlers || {})) {
     for (const [method, handler] of Object.entries(handlers || {})) {
       runtime.registerHostHandler(protocol, method, handler)

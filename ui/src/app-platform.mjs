@@ -232,7 +232,7 @@ async function publishAppFromBuildNow(buildDir, options = {}) {
     requireTrustedPublisher: options.requireTrustedPublisher,
   }
   const source = { root: resolvedBuildDir, manifest: readAppManifestFromDir(resolvedBuildDir) }
-  const store = new AppPackageStore({ appsDir: APPS_DIR, ...validationOptions })
+  const store = new AppPackageStore({ appsDir: APPS_DIR, stagePackage: installationHost?.stageAppPackage, ...validationOptions })
   const installedPackage = await store.installFromDirectory(source.root, validationOptions)
   if (options.expectedPackageChecksums && JSON.stringify(Object.entries(installedPackage.checksums).sort()) !== JSON.stringify(Object.entries(options.expectedPackageChecksums).sort())) throw new Error('Reviewed App package changed before commit')
   writeJsonFile(path.join(getAppRoot(source.manifest.id), 'version-metadata', `${source.manifest.version}.json`), {

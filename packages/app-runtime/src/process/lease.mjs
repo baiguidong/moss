@@ -268,6 +268,13 @@ export class AppProcessLeases {
     }
     if (expectedLeaseId && record.id !== expectedLeaseId) throw unavailable('App 占用状态已变化，请刷新后重试。')
     appId = record.appId
+    if (this.appLease) {
+      const receipt = await this.appLease('recover', { id: record.id, appId, ownerPid: process.pid, skipActive, clearStopped })
+      if (receipt?.handled) {
+        if (receipt.pid) this.onRecover({ appId, instanceId: record.instanceId, owner: record.appOwner, pid: receipt.pid })
+        return
+      }
+    }
     const owner = await readProcessInfo(record.owner.pid)
     if (owner?.started === record.owner.started) {
       // On this Host a failed shutdown can leave a lease after its group has gone.

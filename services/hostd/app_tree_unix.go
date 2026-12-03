@@ -34,3 +34,18 @@ func claimAppTree(cmd *exec.Cmd) (func() bool, error) {
 		return false
 	}, nil
 }
+
+func signalRecoveredAppGroup(pid uint32, force bool) error {
+	if pid < 2 || pid > 1<<31-1 {
+		return errors.New("invalid App process group")
+	}
+	signal := syscall.SIGTERM
+	if force {
+		signal = syscall.SIGKILL
+	}
+	err := syscall.Kill(-int(pid), signal)
+	if errors.Is(err, syscall.ESRCH) {
+		return nil
+	}
+	return err
+}

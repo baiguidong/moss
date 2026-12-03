@@ -284,6 +284,8 @@ export class AppProcessSupervisor {
         child = await this.launchApp({
           id: hosted.lease.marker.slice('--moss-app-process='.length), ownerPid: process.pid, appId: definition.appId,
           version: definition.version, instanceId: definition.instanceId, generation: definition.generation,
+          restart: { failures: hosted.failures, threshold: this.crashLoopThreshold, windowMs: this.crashLoopWindowMs,
+            baseMs: this.restartBaseDelayMs, maxMs: this.maxRestartDelayMs },
           launchToken, packageRoot: definition.packageRoot, node: this.nodeExecutable, dataDir: definition.dataDir,
         })
       }
@@ -1074,6 +1076,7 @@ export class AppProcessSupervisor {
     const hosted = this.processes.get(key)
     if (!hosted) return this.status(key)
     hosted.stopping = true
+    hosted.restartWait?.abort()
     if (hosted.restartTimer) clearTimeout(hosted.restartTimer)
     hosted.state = 'stopping'
     this.emitStatus(key)
@@ -1194,20 +1197,20 @@ export class AppProcessSupervisor {
       return
     }
     const now = Date.now()
-    hosted.failures = [...hosted.failures.filter((timestamp) => now - timestamp < this.crashLoopWindowMs), now]
+    const decision = hosted.child?.restartDecision
+    hosted.failures = decision?.failures ?? [...hosted.failures.filter((timestamp) => now - timestamp < this.crashLoopWindowMs), now]
     this.failureHistory.set(key, hosted.failures)
     const exitMessage = `Backend exited with code ${code ?? 'null'}${signal ? ` (${signal})` : ''}`
     hosted.lastError = hosted.failureReason ? `${hosted.failureReason}; ${exitMessage}` : exitMessage
     this.log(hosted, 'error', hosted.lastError, { pid: hosted.child?.pid, code, signal })
-    hosted.state = hosted.failures.length >= this.crashLoopThreshold ? 'crash-loop' : 'error'
+    hosted.state = (decision?.crashLoop ?? (hosted.failures.length >= this.crashLoopThreshold)) ? 'crash-loop' : 'error'
     this.clearActionWork(hosted, new AppServiceError(APP_ERROR_CODES.backendUnavailable, hosted.lastError))
     this.clearHostWork(hosted, hosted.lastError)
     this.emitStatus(key)
     const recoverPending = hosted.definition.lifecycle === 'on-demand'
       && hosted.definition.protocols?.includes('moss.runtime/v1')
     if (hosted.state === 'crash-loop' || (hosted.definition.lifecycle !== 'persistent' && !recoverPending)) return
-    const delay = Math.min(this.maxRestartDelayMs, this.restartBaseDelayMs * (2 ** Math.max(0, hosted.failures.length - 1)))
-    hosted.restartTimer = setTimeout(() => {
+    const restart = () => {
       const cleanup = hosted.exitCleanup || (hosted.terminating ? this.beginTermination(hosted) : this.releaseLease(hosted))
       void cleanup.then(async () => {
         if (this.processes.get(key) !== hosted || hosted.stopping || this.shuttingDown) return
@@ -1234,8 +1237,22 @@ export class AppProcessSupervisor {
         this.log(hosted, 'error', hosted.lastError)
         this.emitStatus(key)
       })
-    }, delay)
-    hosted.restartTimer.unref?.()
+    }
+    const schedule = delay => {
+      hosted.restartTimer = setTimeout(restart, delay)
+      hosted.restartTimer.unref?.()
+    }
+    if (decision && hosted.child.waitForRestart) {
+      const controller = new AbortController()
+      hosted.restartWait = controller
+      void hosted.child.waitForRestart(decision.retryAt, controller.signal).then(() => {
+        if (!controller.signal.aborted) restart()
+      }, () => {
+        if (!controller.signal.aborted) schedule(Math.max(0, decision.retryAt - Date.now()))
+      })
+    } else {
+      schedule(Math.min(this.maxRestartDelayMs, this.restartBaseDelayMs * (2 ** Math.max(0, hosted.failures.length - 1))))
+    }
   }
 
   clearHostWork(hosted, message = 'App Backend stopped') {

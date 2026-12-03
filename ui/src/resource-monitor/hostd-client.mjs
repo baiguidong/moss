@@ -286,6 +286,26 @@ export function createHostdClient({ home, executable, idle }) {
       const values = await getJson(endpoint, '/v1/apps/packages/checksums', { root }, 'POST', undefined, new AbortController().signal);
       return Object.fromEntries(Object.entries(values).sort(([a], [b]) => a.localeCompare(b)));
     },
+    async fingerprintSessions(ids, stamp, timeoutMs) {
+      if (!(await request('/v1/health')).capabilities?.includes('sessionFiles')) return null;
+      return getJson(endpoint, '/v1/storage/sessions/fingerprint', { ids, stamp, timeoutMs }, 'POST', undefined, new AbortController().signal);
+    },
+    async removeSessionFiles(sessionId, rootSessionId = sessionId) {
+      if (!(await request('/v1/health')).capabilities?.includes('sessionFiles')) return false;
+      // Core has already marked this incarnation deleted. Never replay a deletion after a lost response.
+      return (await getJson(endpoint, '/v1/storage/sessions/remove', { sessionId, rootSessionId }, 'POST', undefined, new AbortController().signal)).removed;
+    },
+    async stageAppPackage(operation, spec) {
+      if (!(await request('/v1/health')).capabilities?.includes('appPackageStage')) return false;
+      const result = await getJson(endpoint, '/v1/apps/packages/stage/' + operation, spec, 'POST', undefined, new AbortController().signal);
+      return result.staged;
+    },
+    async extractArchive(archive, destination, offline = false) {
+      if (!(await request('/v1/health')).capabilities?.includes('appArchive')) return false;
+      // Never replay extraction into a partially written staging tree.
+      const result = await getJson(endpoint, '/v1/apps/packages/extract', { archive, destination, offline }, 'POST', undefined, new AbortController().signal);
+      return result.extracted;
+    },
     async commitInstallation(spec) {
       if (!(await request('/v1/health')).capabilities?.includes('appInstallation')) return null;
       // Retrying this exact ID can only replay the receipt or return a revision conflict.
@@ -294,9 +314,14 @@ export function createHostdClient({ home, executable, idle }) {
     async launchApp(spec) {
       if (!(await request('/v1/health')).capabilities?.includes('appProcessLaunch')) return null;
       const { launchHostdApp } = await import('./hostd-app-child.mjs');
-      return launchHostdApp(endpoint, spec);
+      const socket = endpoint;
+      const child = await launchHostdApp(socket, spec);
+      if (child) child.waitForRestart = (retryAt, signal) =>
+        getJson(socket, '/v1/apps/processes/restart/wait', { retryAt }, 'POST', undefined, signal);
+      return child;
     },
     async appLease(operation, query) {
+      if (operation === 'recover' && !(await request('/v1/health')).capabilities?.includes('appLeaseRecovery')) return null;
       if (operation === 'acquire' && !(await request('/v1/health')).capabilities?.includes('appProcessLeases')) return null;
       return request('/v1/apps/leases/' + operation, query, 'POST');
     },

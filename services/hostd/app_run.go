@@ -2,7 +2,6 @@ package main
 
 import (
 	"bufio"
-
 	"context"
 	"crypto/rand"
 	"encoding/hex"
@@ -23,16 +22,17 @@ import (
 )
 
 type appLaunch struct {
-	AppID      string `json:"appId"`
-	ID         string `json:"id"`
-	Version    string `json:"version"`
-	Instance   string `json:"instanceId"`
-	OwnerPID   uint32 `json:"ownerPid"`
-	Generation int    `json:"generation"`
-	Token      string `json:"launchToken"`
-	Package    string `json:"packageRoot"`
-	Node       string `json:"node"`
-	Data       string `json:"dataDir"`
+	Restart    *appRestartSettings `json:"restart,omitempty"`
+	AppID      string              `json:"appId"`
+	ID         string              `json:"id"`
+	Version    string              `json:"version"`
+	Instance   string              `json:"instanceId"`
+	OwnerPID   uint32              `json:"ownerPid"`
+	Generation int                 `json:"generation"`
+	Token      string              `json:"launchToken"`
+	Package    string              `json:"packageRoot"`
+	Node       string              `json:"node"`
+	Data       string              `json:"dataDir"`
 }
 
 var errAppLayout = errors.New("unsupported App runtime layout")
@@ -343,5 +343,5 @@ func (s *service) runApp(w http.ResponseWriter, r *http.Request) {
 	stop()
 	<-done
 	outputs.Wait()
-	out.send(map[string]any{"exitCode": cmd.ProcessState.ExitCode(), "treeReaped": stop()})
+	out.send(map[string]any{"exitCode": cmd.ProcessState.ExitCode(), "treeReaped": stop(), "restart": q.Restart.afterExit(time.Now().UnixMilli())})
 }

@@ -7924,6 +7924,8 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     }),
   });
   appRuntime = await createAppRuntime({
+    stagePackage: isWebHost ? undefined : hostdClient.stageAppPackage,
+    extractArchive: isWebHost ? undefined : hostdClient.extractArchive,
     deferRestore: true,
     packageChecksums: isWebHost ? undefined : hostdClient.packageChecksums,
     launchApp: isWebHost ? undefined : hostdClient.launchApp,
@@ -10486,6 +10488,12 @@ ipcMain.handle('agent:set-session-permission-mode', async (_event, { sessionId, 
   return getSessionSummary(sessionRecord);
 });
 
+async function removeSessionDirectory(record) {
+  const directory = getLocalSessionDir(record.id, record.storageRootSessionId);
+  if (!isWebHost && await hostdClient.removeSessionFiles(record.id, record.storageRootSessionId)) return;
+  await fsp.rm(directory, { recursive: true, force: true });
+}
+
 async function removeSubAgentSessionRecords(parentSessionId) {
   const children = [];
   const pending = [parentSessionId];
@@ -10509,7 +10517,7 @@ async function removeSubAgentSessionRecords(parentSessionId) {
     subAgentSessions.delete(record.id);
     deletePersistedSession(record.id);
     sessionArchives.forget(record.id);
-    await fsp.rm(getLocalSessionDir(record.id, record.storageRootSessionId), { recursive: true, force: true });
+    await removeSessionDirectory(record);
     emitToRenderer('agent:session-removed', { sessionId: record.id });
   }));
   return children.length;
@@ -10627,7 +10635,7 @@ async function deleteSessionRecordById(sessionId, guard) {
   sessionArchives.forget(sessionId);
   if (!activeProjectTaskRun) projectTaskCancellationRequests.delete(sessionId);
   try {
-    await fsp.rm(getLocalSessionDir(sessionRecord.id, sessionRecord.storageRootSessionId), { recursive: true, force: true });
+    await removeSessionDirectory(sessionRecord);
   } catch (err) {
     console.warn('[session] failed to remove session directory:', err?.message || err);
   }
@@ -10660,6 +10668,7 @@ function storageOwnerSegment() {
   return key && key !== 'host' ? Buffer.from(key).toString('base64url') : null;
 }
 const storageService = createStorageService({
+  fingerprintSessions: isWebHost ? undefined : hostdClient.fingerprintSessions,
   removeProfileCaches: isWebHost ? undefined : hostdClient.clearCaches,
   scanProfile: isWebHost ? undefined : hostdClient.storageUsage,
   getAppRegistry: () => readAppRegistry().apps,

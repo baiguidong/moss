@@ -458,7 +458,9 @@ export function createAppMarketplaceService(options = {}) {
           const file = path.join(temporaryRoot, kit.fileName)
           await downloadOfflineKit(kit, file, { validateUrl: url => safeHttpsUrl(url, undefined, 'offlineKit.downloadUrl'), onProgress })
           report({ phase: 'extracting' })
-          await extractAppArchive(file, media, { maxFileBytes: 2 * 1024 ** 3, maxArchiveBytes: 4 * 1024 ** 3 })
+          if (!await runtime.extractArchive?.(file, media, true)) {
+            await extractAppArchive(file, media, { maxFileBytes: 2 * 1024 ** 3, maxArchiveBytes: 4 * 1024 ** 3 })
+          }
           await fsp.unlink(file)
           if ((await fsp.stat(path.join(media, 'offline.json'))).size > 64 * 1024) throw new Error('完整包内的资源清单过大')
           const marker = JSON.parse(await fsp.readFile(path.join(media, 'offline.json'), 'utf8'))

@@ -18,12 +18,14 @@ var appIDPattern = regexp.MustCompile("^[a-z0-9][a-z0-9._-]{0,159}$")
 var leaseIDPattern = regexp.MustCompile("^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
 
 type appLeaseRequest struct {
-	ID       string          `json:"id"`
-	AppID    string          `json:"appId"`
-	Instance string          `json:"instanceId"`
-	AppOwner json.RawMessage `json:"appOwner"`
-	OwnerPID uint32          `json:"ownerPid"`
-	ChildPID uint32          `json:"childPid"`
+	SkipActive   bool            `json:"skipActive"`
+	ClearStopped bool            `json:"clearStopped"`
+	ID           string          `json:"id"`
+	AppID        string          `json:"appId"`
+	Instance     string          `json:"instanceId"`
+	AppOwner     json.RawMessage `json:"appOwner"`
+	OwnerPID     uint32          `json:"ownerPid"`
+	ChildPID     uint32          `json:"childPid"`
 }
 
 type leaseIdentity struct {
@@ -64,6 +66,10 @@ func (s *service) appLease(w http.ResponseWriter, r *http.Request) {
 	base := filepath.Join(s.home, "apps-runtime", "processes")
 	dir := leasePath(s.home, q.AppID)
 	file := filepath.Join(dir, q.ID+".json")
+	if r.PathValue("operation") == "recover" {
+		s.recoverAppLease(w, r, q, dir)
+		return
+	}
 	owner := inspectProcess(processQuery{PID: q.OwnerPID})
 	if owner.State != "alive" {
 		respond(w, 409, map[string]string{"code": "owner_identity_unavailable"})
@@ -104,7 +110,8 @@ func (s *service) appLease(w http.ResponseWriter, r *http.Request) {
 		identity := leaseIdentity{q.ChildPID, row.Started}
 		result = identity
 		dst := filepath.Join(dir, q.ID+".child.json")
-		content, _ := json.Marshal(identity)
+		_, managed := s.runningApps.Load(q.ID)
+		content, _ := json.Marshal(appChildRecord{identity, managed})
 		previous, readErr := os.ReadFile(dst)
 		if readErr == nil {
 			if !bytes.Equal(content, previous) {
@@ -121,18 +128,7 @@ func (s *service) appLease(w http.ResponseWriter, r *http.Request) {
 	case "release":
 		err = nil
 		if exists {
-			for _, suffix := range []string{".child.tmp", ".child.json", ".json"} {
-				err = os.Remove(filepath.Join(dir, q.ID+suffix))
-				if errors.Is(err, os.ErrNotExist) {
-					err = nil
-				}
-				if err != nil {
-					break
-				}
-			}
-			if err == nil {
-				_ = os.Remove(dir)
-			}
+			err = removeAppLease(dir, q.ID)
 		}
 	default:
 		http.NotFound(w, r)

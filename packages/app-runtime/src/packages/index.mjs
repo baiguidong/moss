@@ -422,6 +422,7 @@ async function writeInstallationReceipt(receiptPath, manifest, trust, manifestDi
 
 export class AppPackageStore {
   constructor(options) {
+    this.stagePackage = options.stagePackage
     this.packageChecksums = options.packageChecksums
     this.appsDir = path.resolve(options.appsDir)
     this.hostApiVersion = options.hostApiVersion
@@ -486,19 +487,22 @@ export class AppPackageStore {
       return { ...current, installed: false }
     }
     const stagingRoot = path.join(this.appRoot(manifest.id), '.staging')
-    const stagingDir = path.join(stagingRoot, randomUUID())
+    const stage = { id: randomUUID(), appId: manifest.id, version: manifest.version, source: path.resolve(sourceDir) }
+    const stagingDir = path.join(stagingRoot, stage.id)
     await fsp.mkdir(stagingRoot, { recursive: true })
     try {
       // Copy-on-write on supported filesystems avoids doubling large builtin
       // packages during upgrades. Node falls back to a regular independent copy.
-      await fsp.cp(sourceDir, stagingDir, { recursive: true, errorOnExist: true, force: false, mode: fs.constants.COPYFILE_FICLONE })
+      if (!await this.stagePackage?.('copy', stage)) {
+        await fsp.cp(sourceDir, stagingDir, { recursive: true, errorOnExist: true, force: false, mode: fs.constants.COPYFILE_FICLONE })
+      }
       const staged = await validateAppPackage(stagingDir, validationOptions)
       if (staged.manifest.id !== manifest.id || staged.manifest.version !== manifest.version) {
         throw new AppServiceError(APP_ERROR_CODES.integrityFailed, 'App package identity changed during installation')
       }
       await fsp.mkdir(path.dirname(destination), { recursive: true })
       try {
-        await fsp.rename(stagingDir, destination)
+        if (!await this.stagePackage?.('publish', stage)) await fsp.rename(stagingDir, destination)
       } catch (error) {
         if (!fs.existsSync(destination)) throw error
         const current = await this.get(manifest.id, manifest.version)

@@ -45,7 +45,7 @@ export async function launchHostdApp(socketPath, spec) {
           if (event.failure) child.emit('failure', event.failure);
           else if (event.message) child.emit('message', event.message);
           else if (event.stream === 'stdout' || event.stream === 'stderr') child[event.stream].emit('data', Buffer.from(event.data, 'base64'));
-          else if (Number.isInteger(event.exitCode)) { code = event.exitCode; reaped = event.treeReaped === true; break; }
+          else if (Number.isInteger(event.exitCode)) { code = event.exitCode; reaped = event.treeReaped === true; child.restartDecision = event.restart; break; }
         }
       } catch (error) { child.emit('error', error); }
       finally {

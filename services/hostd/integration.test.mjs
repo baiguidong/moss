@@ -566,7 +566,7 @@ test('App bootstrap publishes a Go lease readable by previous Hosts', { timeout:
   const nodeExecutable = path.join(home, 'runtimes/node/versions/22.22.2', process.platform === 'win32' ? 'node.exe' : 'bin/node');
   await fs.mkdir(path.dirname(nodeExecutable), { recursive: true });
   await fs.copyFile(process.execPath, nodeExecutable, (await import('node:fs')).constants.COPYFILE_FICLONE);
-  const supervisor = new AppProcessSupervisor({ nodeExecutable, healthCheckIntervalMs: 100, healthCheckTimeoutMs: 15000, processesDir: directory, appLease: client.appLease, launchApp: client.launchApp });
+  const supervisor = new AppProcessSupervisor({ nodeExecutable, restartBaseDelayMs: 100, crashLoopThreshold: 2, healthCheckIntervalMs: 100, healthCheckTimeoutMs: 15000, processesDir: directory, appLease: client.appLease, launchApp: client.launchApp });
   const pid = (await client.health()).pid;
   t.after(async () => {
     await supervisor.shutdown();
@@ -612,6 +612,20 @@ test('App bootstrap publishes a Go lease readable by previous Hosts', { timeout:
   assert.equal(record.state, 'owned');
   assert.equal(record.pid, started.pid);
   await assert.rejects(legacy.acquire(definition), /already running/);
+  // Two unexpected exits must trigger a bounded restart followed by crash-loop.
+  process.kill(started.pid);
+  const deadline = Date.now() + 15000;
+  let replacement;
+  while (Date.now() < deadline) {
+    replacement = supervisor.status(appId);
+    if (replacement.state === 'running' && replacement.pid !== started.pid) break;
+    await delay(40);
+  }
+  assert.equal(replacement.state, 'running');
+  assert.notEqual(replacement.pid, started.pid);
+  process.kill(replacement.pid);
+  while (supervisor.status(appId).state !== 'crash-loop' && Date.now() < deadline) await delay(40);
+  assert.equal(supervisor.status(appId).state, 'crash-loop');
   await supervisor.stop(appId);
   assert.deepEqual(await legacy.listOccupants(owner.key), []);
 });
@@ -720,4 +734,46 @@ test('desktop publication, conditional rollback and removal use the native insta
   await promisify(execFile)(process.execPath, ['--input-type=module', '-e', script, JSON.stringify(options)], {
     env: { ...process.env, MOSS_HOME: home },
   });
+});
+
+test('native App ZIP staging and session cleanup preserve desktop file behavior', async t => {
+  const { extractAppArchive } = await import('../../ui/src/apps/app-runtime.mjs');
+  const { createStorageService } = await import('../../ui/src/storage-service.mjs');
+  const { default: JSZip } = await import('../../ui/node_modules/jszip/lib/index.js');
+  const home = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-app-install-'));
+  const client = createHostdClient({ home, executable: buildHostd({ directory: path.join(home, 'bin') }), idle: '30s' });
+  const health = await client.health();
+  t.after(async () => {
+    try { process.kill(health.pid); } catch {}
+    await fs.rm(home, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
+  });
+  if (!health.capabilities.includes('appArchive')) return t.skip('requires Go 1.25');
+  const archive = path.join(home, 'test.zip');
+  const zip = new JSZip().file('tools/run', 'sample', { unixPermissions: 0o100755 });
+  await fs.writeFile(archive, await zip.generateAsync({ type: 'nodebuffer', platform: 'UNIX' }));
+  const legacy = path.join(home, 'js');
+  const native = path.join(home, 'app');
+  await extractAppArchive(archive, legacy);
+  assert.equal(await client.extractArchive(archive, native), true);
+  for (const property of ['size', 'mode']) {
+    assert.equal((await fs.stat(path.join(legacy, 'tools/run')))[property], (await fs.stat(path.join(native, 'tools/run')))[property]);
+  }
+  await assert.rejects(client.extractArchive(archive, native), { code: 'app_archive_failed' });
+
+  const chat = path.join(home, 'sessions/chat');
+  await fs.mkdir(path.join(chat, 'children/sub'), { recursive: true });
+  await fs.writeFile(path.join(chat, 'children/sub/log'), 'old');
+  const records = [{ id: 'chat', updatedAt: 1 }, { id: 'sub', parentSessionId: 'chat', updatedAt: 1 }];
+  const service = createStorageService({ root: home, fingerprintSessions: client.fingerprintSessions,
+    getRecords: () => records, isBusy: () => false, isArchived: () => true,
+    removeSession: (id, guard) => guard() && client.removeSessionFiles(id),
+  });
+  const preview = await service.review({ days: 90 });
+  assert.equal(preview.items[0].bytes, 3);
+  await fs.writeFile(path.join(chat, 'children/sub/log'), 'changed');
+  assert.deepEqual(await service.remove({ token: preview.token, ids: ['chat'] }), { skipped: 1, deleted: 0, failed: 0 });
+  assert.ok(await client.removeSessionFiles('sub', 'chat'));
+  assert.ok((await fs.stat(chat)).isDirectory());
+  const next = await service.review({ days: 90 });
+  assert.deepEqual(await service.remove({ token: next.token, ids: ['chat'] }), { skipped: 0, deleted: 1, failed: 0 });
 });
