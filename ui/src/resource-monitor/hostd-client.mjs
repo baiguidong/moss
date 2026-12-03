@@ -286,6 +286,11 @@ export function createHostdClient({ home, executable, idle }) {
       const values = await getJson(endpoint, '/v1/apps/packages/checksums', { root }, 'POST', undefined, new AbortController().signal);
       return Object.fromEntries(Object.entries(values).sort(([a], [b]) => a.localeCompare(b)));
     },
+    async launchApp(spec) {
+      if (!(await request('/v1/health')).capabilities?.includes('appProcessLaunch')) return null;
+      const { launchHostdApp } = await import('./hostd-app-child.mjs');
+      return launchHostdApp(endpoint, spec);
+    },
     async appLease(operation, query) {
       if (operation === 'acquire' && !(await request('/v1/health')).capabilities?.includes('appProcessLeases')) return null;
       return request('/v1/apps/leases/' + operation, query, 'POST');

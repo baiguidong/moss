@@ -1494,6 +1494,38 @@
           }
         }
       }
+    },
+    "/v1/apps/processes/run": {
+      "post": {
+        "operationId": "runInstalledAppBackend",
+        "description": "Start the Backend entry from the installed App manifest using a matching process lease and managed Node runtime. The private full-duplex stream carries App protocol messages, output, heartbeat control and final exit status. A disconnected Host ends the process tree.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-ndjson": {
+              "schema": {
+                "type": "string"
+              },
+              "example": "{\"appId\":\"fixture.app\",\"version\":\"1.0.0\",\"id\":\"<lease UUID>\",\"instanceId\":\"default\",\"launchToken\":\"<launch UUID>\",\"ownerPid\":1234,\"generation\":1,\"packageRoot\":\"<installed version>\",\"node\":\"<managed Node executable>\",\"dataDir\":\"<App data directory>\"}\n"
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "PID followed by App events and the process exit",
+            "content": {
+              "application/x-ndjson": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unsupported runtime layout or incompatible lease"
+          }
+        }
+      }
     }
   },
   "components": {

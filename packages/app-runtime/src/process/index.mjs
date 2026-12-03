@@ -80,6 +80,7 @@ function canCompleteActivityAfterAction(hosted, protocol, method, input) {
 
 export class AppProcessSupervisor {
   constructor(options = {}) {
+    this.launchApp = options.launchApp
     this.nodeArgs = options.nodeArgs || []
     this.nodeExecutable = options.nodeExecutable || process.env.MOSS_NODE_PATH || process.execPath
     this.handshakeTimeoutMs = options.handshakeTimeoutMs || 15_000
@@ -279,7 +280,14 @@ export class AppProcessSupervisor {
       if (this.shuttingDown || (options.expectedDefinition && this.definitions.get(key) !== options.expectedDefinition)) {
         throw new AppServiceError(APP_ERROR_CODES.staleGeneration, 'App runtime changed before recovery')
       }
-      child = spawn(this.nodeExecutable, [...this.nodeArgs, '--import', bootstrapUrl, entryPath, hosted.lease.marker], {
+      if (this.launchApp && this.nodeArgs.length === 0 && hosted.lease.native) {
+        child = await this.launchApp({
+          id: hosted.lease.marker.slice('--moss-app-process='.length), ownerPid: process.pid, appId: definition.appId,
+          version: definition.version, instanceId: definition.instanceId, generation: definition.generation,
+          launchToken, packageRoot: definition.packageRoot, node: this.nodeExecutable, dataDir: definition.dataDir,
+        })
+      }
+      child ??= spawn(this.nodeExecutable, [...this.nodeArgs, '--import', bootstrapUrl, entryPath, hosted.lease.marker], {
         cwd: definition.packageRoot,
         env: minimalEnvironment({
           ...(this.nodeExecutable === process.execPath && process.versions.electron ? { ELECTRON_RUN_AS_NODE: '1' } : {}),
@@ -325,6 +333,10 @@ export class AppProcessSupervisor {
       }
       this.handleMessage(key, hosted, message)
     })
+    child.on('failure', reason => {
+      hosted.failureReason = hosted.lastError = reason
+      this.log(hosted, 'error', reason, { pid: child.pid })
+    })
     child.once('error', (error) => this.handleSpawnError(key, hosted, error))
     child.once('exit', (code, signal) => this.handleExit(key, hosted, code, signal))
 
@@ -343,7 +355,8 @@ export class AppProcessSupervisor {
       hosted.state = 'running'
       hosted.lastPongAt = Date.now()
       hosted.healthWatchdog = createAppWatchdog({ timeoutMs: this.healthCheckTimeoutMs, intervalMs: this.healthCheckIntervalMs })
-      hosted.pingTimer = setInterval(() => {
+      if (child.startHeartbeat) child.startHeartbeat(this.healthCheckIntervalMs, this.healthCheckTimeoutMs)
+      else hosted.pingTimer = setInterval(() => {
         if (hosted.stopping) return
         if (hosted.healthWatchdog.expired()) {
           hosted.failureReason = hosted.lastError = 'App Backend health check timed out'
@@ -355,7 +368,7 @@ export class AppProcessSupervisor {
         }
         this.send(hosted, createEnvelope('service.ping', { generation: definition.generation, launchToken }))
       }, this.healthCheckIntervalMs)
-      hosted.pingTimer.unref?.()
+      hosted.pingTimer?.unref?.()
       this.emitStatus(key)
       this.scheduleIdleStop(key, hosted)
       return this.status(key)
@@ -1091,6 +1104,10 @@ export class AppProcessSupervisor {
     if (hosted.pingTimer) clearInterval(hosted.pingTimer)
     this.clearActionWork(hosted, new AppServiceError(APP_ERROR_CODES.backendUnavailable, 'App Backend stopped'))
     this.clearHostWork(hosted)
+    if (hosted.child?.terminateTree && await hosted.child.terminateTree()) {
+      await this.releaseLease(hosted)
+      return
+    }
     const pid = hosted.child?.pid
     if (!pid) {
       await this.releaseLease(hosted)

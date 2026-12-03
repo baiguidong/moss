@@ -43,6 +43,11 @@ type appLeaseRecord struct {
 
 var leaseConflict = errors.New("lease_conflict")
 
+func leasePath(home, appID string) string {
+	hash := sha256.Sum256([]byte(appID))
+	return filepath.Join(home, "apps-runtime", "processes", hex.EncodeToString(hash[:]))
+}
+
 func (s *service) appLease(w http.ResponseWriter, r *http.Request) {
 	var q appLeaseRequest
 	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 32768))
@@ -57,8 +62,7 @@ func (s *service) appLease(w http.ResponseWriter, r *http.Request) {
 	s.leaseMu.Lock()
 	defer s.leaseMu.Unlock()
 	base := filepath.Join(s.home, "apps-runtime", "processes")
-	hash := sha256.Sum256([]byte(q.AppID))
-	dir := filepath.Join(base, hex.EncodeToString(hash[:]))
+	dir := leasePath(s.home, q.AppID)
 	file := filepath.Join(dir, q.ID+".json")
 	owner := inspectProcess(processQuery{PID: q.OwnerPID})
 	if owner.State != "alive" {

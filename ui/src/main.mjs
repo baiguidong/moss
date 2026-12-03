@@ -7925,6 +7925,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
   appRuntime = await createAppRuntime({
     deferRestore: true,
     packageChecksums: isWebHost ? undefined : hostdClient.packageChecksums,
+    launchApp: isWebHost ? undefined : hostdClient.launchApp,
     appLease: isWebHost ? undefined : hostdClient.appLease,
     prepareAppInvocation: request => appSessionStorage.prepare(request),
     pendingSessionScopes: (appId, instanceId) => appSessionStorage.pendingScopes(appId, instanceId),

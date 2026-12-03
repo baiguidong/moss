@@ -30,6 +30,7 @@ type snapshot struct {
 var clearProfileCaches func(*service, http.ResponseWriter, *http.Request)
 
 type service struct {
+	runningApps   sync.Map
 	cleanMu       sync.Mutex
 	stallMu       sync.Mutex
 	home          string
@@ -198,8 +199,9 @@ func (s *service) routes() *http.ServeMux {
 	mux := http.NewServeMux()
 	caps := []string{"stallRecords", "storageUsage", "appPackageChecksums", "downloadJobs", "diagnosticHeartbeat", "updateDiscovery", "updateSchedule", "updateTransfer", "updateHandoff"}
 	if inspectProcess != nil {
-		caps = append(caps, "processInspection", "appProcessLeases")
+		caps = append(caps, "processInspection", "appProcessLeases", "appProcessLaunch")
 		mux.HandleFunc("POST /v1/apps/leases/{operation}", s.appLease)
+		mux.HandleFunc("POST /v1/apps/processes/run", s.runApp)
 	}
 	mux.HandleFunc("POST /v1/updates/schedule/next", s.waitForUpdateCheck)
 	if platformStage != nil {
@@ -220,8 +222,14 @@ func (s *service) routes() *http.ServeMux {
 	mux.HandleFunc("GET /v1/storage/usage", s.storageUsage)
 	if clearProfileCaches != nil {
 		caps = append(caps, "storageCacheRemoval")
-		mux.HandleFunc("POST /v1/storage/caches/clear", func(w http.ResponseWriter, r *http.Request) { clearProfileCaches(s, w, r) })
 	}
+	mux.HandleFunc("POST /v1/storage/caches/clear", func(w http.ResponseWriter, r *http.Request) {
+		if clearProfileCaches == nil {
+			respond(w, 501, map[string]string{"code": "unsupported_runtime"})
+			return
+		}
+		clearProfileCaches(s, w, r)
+	})
 	mux.HandleFunc("POST /v1/apps/packages/checksums", s.checksumAppPackage)
 	mux.HandleFunc("POST /v1/processes/inspect", inspectProcesses)
 	mux.HandleFunc("GET /v1/health", func(w http.ResponseWriter, _ *http.Request) {

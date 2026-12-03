@@ -556,9 +556,17 @@ test('App bootstrap publishes a Go lease readable by previous Hosts', { timeout:
   const { AppProcessLeases } = await import('../../packages/app-runtime/src/process/lease.mjs');
   const { AppProcessSupervisor } = await import('../../packages/app-runtime/src/process/index.mjs');
   const home = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-lease-host-'));
-  const client = createHostdClient({ home, executable: buildHostd({ directory: path.join(home, 'bin') }), idle: '2s' });
+  const client = createHostdClient({ home, executable: buildHostd({ directory: path.join(home, 'resources/hostd') }), idle: '2s' });
   const directory = path.join(home, 'apps-runtime/processes');
-  const supervisor = new AppProcessSupervisor({ processesDir: directory, appLease: client.appLease });
+  const bootstrapDir = path.join(home, 'resources/packages/app-runtime/src/process');
+  await fs.mkdir(bootstrapDir, { recursive: true });
+  for (const name of ['bootstrap.mjs', 'hostd-channel.mjs']) {
+    await fs.copyFile(new URL('../../packages/app-runtime/src/process/' + name, import.meta.url), path.join(bootstrapDir, name));
+  }
+  const nodeExecutable = path.join(home, 'runtimes/node/versions/22.22.2', process.platform === 'win32' ? 'node.exe' : 'bin/node');
+  await fs.mkdir(path.dirname(nodeExecutable), { recursive: true });
+  await fs.copyFile(process.execPath, nodeExecutable, (await import('node:fs')).constants.COPYFILE_FICLONE);
+  const supervisor = new AppProcessSupervisor({ nodeExecutable, healthCheckIntervalMs: 100, healthCheckTimeoutMs: 15000, processesDir: directory, appLease: client.appLease, launchApp: client.launchApp });
   const pid = (await client.health()).pid;
   t.after(async () => {
     await supervisor.shutdown();
@@ -567,20 +575,38 @@ test('App bootstrap publishes a Go lease readable by previous Hosts', { timeout:
   });
   const owner = { key: 'fixture-owner' };
   const appId = 'fixture.lease';
-  await fs.writeFile(path.join(home, 'app.mjs'), `
+  const app = path.join(home, 'apps', appId, 'versions/1.0.0');
+  const data = path.join(home, 'apps-data', appId);
+  await fs.mkdir(app, { recursive: true });
+  await fs.writeFile(path.join(app, 'app.moss.json'), JSON.stringify({ id: appId, version: '1.0.0', backend: { entry: 'app.mjs' } }));
+  await fs.writeFile(path.join(app, 'app.mjs'), `
+    import fs from 'node:fs';
+    import path from 'node:path';
+    fs.writeFileSync(path.join(process.env.MOSS_APP_DATA_DIR, 'parent'), String(process.ppid));
     const identity = { generation: 1, launchToken: process.env.MOSS_APP_LAUNCH_TOKEN };
     const send = (type, payload, id = crypto.randomUUID()) =>
       process.send({ id, type, timestamp: Date.now(), version: 1, payload: { ...identity, ...payload } });
     process.on('message', m => {
       if (m.type === 'service.init') send('service.ready', {}, m.id);
+      if (m.type === 'service.ping') send('service.pong', {}, m.id);
+      if (m.type === 'action.invoke' && m.payload.name === 'echo') send('action.result', { result: m.payload.input }, m.id);
+      if (m.type === 'action.cancel') send('action.result', { result: null }, m.payload.requestId);
       if (m.type === 'service.shutdown') process.exit(0);
     });
     send('service.hello', { appId: process.env.MOSS_APP_ID, version: '1.0.0', apiVersion: 1, instanceId: 'default' });
   `);
   const definition = { key: appId, appId, instanceId: 'default', version: '1.0.0', generation: 1, owner,
-    packageRoot: home, entry: 'app.mjs', dataDir: home, runtimeDir: home, lifecycle: 'persistent' };
+    packageRoot: app, entry: 'app.mjs', dataDir: data, runtimeDir: home, lifecycle: 'persistent' };
   supervisor.register(definition);
   const started = await supervisor.start(appId);
+  assert.equal(Number(await fs.readFile(path.join(data, 'parent'), 'utf8')), pid);
+  assert.deepEqual(await supervisor.invoke(appId, 'echo', { text: '你好' }), { text: '你好' });
+  const controller = new AbortController();
+  const pending = supervisor.invoke(appId, 'wait', {}, { signal: controller.signal });
+  await delay(250);
+  controller.abort();
+  await assert.rejects(pending);
+  assert.ok(supervisor.status(appId).lastHeartbeatAt > started.lastHeartbeatAt);
   const legacy = new AppProcessLeases({ directory });
   const [record] = await legacy.listOccupants(owner.key);
   assert.equal(record.state, 'owned');

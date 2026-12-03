@@ -1,4 +1,10 @@
 const [, entryPath, marker] = process.argv
+if (process.env.MOSS_HOSTD_APP_CHANNEL && !process.connected) {
+  const endpoint = process.env.MOSS_HOSTD_APP_CHANNEL
+  delete process.env.MOSS_HOSTD_APP_CHANNEL
+  const { connectHostdChannel } = await import('./hostd-channel.mjs')
+  await connectHostdChannel(endpoint)
+}
 if (!entryPath || !marker?.startsWith('--moss-app-process=') || !process.connected) process.exit(1)
 
 // Do not execute App code until the Host has durably recorded this process.

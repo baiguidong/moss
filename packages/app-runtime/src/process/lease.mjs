@@ -173,7 +173,7 @@ export class AppProcessLeases {
           const receipt = await this.appLease('acquire', query)
           if (!receipt) break
           return {
-            marker,
+            native: true, marker,
             recordChild: pid => this.appLease('child', { ...query, childPid: pid }),
             release: () => this.appLease('release', query),
           }
