@@ -146,3 +146,9 @@ Web Host 使用发起操作的浏览器登录会话取得员工令牌。每次�
 (cd ui && env -u ELECTRON_RUN_AS_NODE MOSS_DEMO_WEB=1 MOSS_DEMO_ACCOUNTS=/tmp/moss-server-app-demo-bgd/demo-accounts.json ./node_modules/.bin/electron tests/helpers/server-app-demo-main.mjs)
 node --test cloud/tests/gateway.test.mjs ui/tests/web-host.test.mjs
 ```
+
+## 流式调用与审计恢复
+
+财务 v2 的私有 MCP 启用 SSE，v1 使用 JSON。网关从上游流中按当前请求 ID 选取结果，按已发布能力过滤枚举内容，只转发本请求的进度通知。控制面与云路由逐块转发。员工取消调用时，仅中止同一绑定下的对应请求。单网关对每员工和每企业分别限制 8 和 64 个并发调用。
+
+演示部署启用持久回执目录。发往业务服务之前持久化 unknown 回执，得到业务结果后原子替换，再提交给控制面。未确认回执满两分钟后由恢复任务重新提交，任务只重发审计结果。超时未收到结果的起始记录在后台显示 unknown。Go 竞态测试覆盖进度隔离、枚举过滤、截断响应、取消、配额回收和回执重试；181 上以标准 SDK 完成 v1、流式 v2 和回滚。恢复中断的长任务及正式财务写操作仍取决于下游任务 ID 和幂等协议。

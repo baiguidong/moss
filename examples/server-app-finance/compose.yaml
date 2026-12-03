@@ -24,8 +24,9 @@ services:
   gateway:
     <<: *runtime
     entrypoint: [/demo/gateway]
-    volumes: [./gateway:/demo/gateway:ro]
+    volumes: [./gateway:/demo/gateway:ro, ./audit-receipts:/receipts]
     environment:
+      MOSS_SERVER_APP_RECEIPT_DIR: /receipts
       MOSS_SERVER_APP_LISTEN: 0.0.0.0:43242
       MOSS_SERVER_APP_GATEWAY_SECRET: ${GATEWAY_SECRET:?}
       MOSS_SERVER_APP_CONTROL_URL: http://control:43241

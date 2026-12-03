@@ -1,3 +1,5 @@
+import { once } from 'node:events'
+import { Readable } from 'node:stream'
 import { randomBytes, randomUUID, timingSafeEqual } from 'node:crypto'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { audienceOptions, canUse, employeeGroups, readAudience, saveAudience } from './audience.js'
@@ -163,7 +165,7 @@ export function serverAppRoutes(
       const response = await fetch(new URL(path, gateway), {
         method: 'POST',
         redirect: 'error',
-        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(20000)]),
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(60000)]),
         headers: {
           'content-type': 'application/json',
           accept: 'application/json, text/event-stream',
@@ -174,9 +176,15 @@ export function serverAppRoutes(
         },
         body: JSON.stringify(rpc),
       })
-      const body = await response.text()
-      res.writeHead(response.status, { 'content-type': 'application/json', 'cache-control': 'no-store' })
-      res.end(body)
+      const streaming = response.headers.get('content-type')?.startsWith('text/event-stream')
+      res.writeHead(response.status, { 'content-type': streaming ? 'text/event-stream' : 'application/json', 'cache-control': 'no-store' })
+      if (response.body) {
+        res.flushHeaders()
+        for await (const bytes of Readable.fromWeb(response.body)) {
+          if (!res.write(bytes)) await once(res, 'drain', { signal: controller.signal })
+        }
+      }
+      res.end()
       return true
     }
     const auth = await authService.verifyAccessToken(bearer)
@@ -222,8 +230,8 @@ export function serverAppRoutes(
       if (path === '/api/v1/admin/server-apps/audit')
         return send(res, {
           events: await db
-            .prepare('SELECT * FROM server_app_audit WHERE org_id=? ORDER BY created_at DESC LIMIT 100')
-            .all(auth.orgId),
+            .prepare("SELECT id,org_id,user_id,instance_id,session_ref,operation,created_at,CASE WHEN outcome='started' AND created_at<? THEN 'unknown' ELSE outcome END AS outcome FROM server_app_audit WHERE org_id=? ORDER BY created_at DESC LIMIT 100")
+            .all(Date.now() - 120000, auth.orgId),
         })
     }
     if (path === '/api/v1/server-app-bindings') {

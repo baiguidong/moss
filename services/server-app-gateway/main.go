@@ -21,6 +21,8 @@ import (
 const maxReply = 2 << 20
 
 type gateway struct {
+	active         activeCalls
+	receipts       string
 	control        string
 	secret         string
 	upstreams      map[string]string
@@ -38,10 +40,15 @@ type grant struct {
 	SkillURIs []string `json:"skillUris"`
 }
 type operation struct {
-	Method string `json:"method"`
+	ID     json.RawMessage `json:"id"`
+	Method string          `json:"method"`
 	Params struct {
-		Name string `json:"name"`
-		URI  string `json:"uri"`
+		Meta struct {
+			Token json.RawMessage `json:"progressToken"`
+		} `json:"_meta"`
+		RequestID json.RawMessage `json:"requestId"`
+		Name      string          `json:"name"`
+		URI       string          `json:"uri"`
 	} `json:"params"`
 }
 
@@ -163,19 +170,38 @@ func (g *gateway) serve(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	outcome := "unknown"
+	if err := g.saveReceipt(receipt{policy.AuditID, outcome}); err != nil {
+		deny(w, 503)
+		return
+	}
 	defer func() {
-		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
-		defer cancel()
-		if g.controlRequest(ctx, "finish", map[string]string{"auditId": policy.AuditID, "outcome": outcome}, nil) != 200 {
+		r := receipt{policy.AuditID, outcome}
+		if err := g.saveReceipt(r); err != nil {
+			log.Printf("cannot persist completion: %s", policy.AuditID)
+		}
+		if !g.deliver(r) {
 			log.Printf("audit completion pending: %s", policy.AuditID)
 		}
 	}()
+	if op.Method == "notifications/cancelled" {
+		g.active.cancel(token, op.Params.RequestID)
+		outcome = "ok"
+		w.WriteHeader(202)
+		return
+	}
+	ctx, done, err := g.active.start(r.Context(), token, op.ID, policy.Org, policy.User)
+	if err != nil {
+		outcome = "error"
+		deny(w, 429)
+		return
+	}
+	defer done()
 	endpoint, ok := g.upstreams[policy.Adapter]
 	if !ok {
 		deny(w, 503)
 		return
 	}
-	req, err := http.NewRequestWithContext(r.Context(), http.MethodPost, endpoint, bytes.NewReader(body))
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint, bytes.NewReader(body))
 	if err != nil {
 		deny(w, 503)
 		return
@@ -204,6 +230,10 @@ func (g *gateway) serve(w http.ResponseWriter, r *http.Request) {
 		deny(w, 502)
 		return
 	}
+	if strings.EqualFold(strings.TrimSpace(strings.SplitN(response.Header.Get("Content-Type"), ";", 2)[0]), "text/event-stream") {
+		outcome, err = streamReply(w, response.Body, op, policy)
+		return
+	}
 	data, err := limited(response.Body, maxReply)
 	if err != nil {
 		deny(w, 502)
@@ -222,7 +252,7 @@ func (g *gateway) serve(w http.ResponseWriter, r *http.Request) {
 }
 func main() {
 	g := gateway{control: os.Getenv("MOSS_SERVER_APP_CONTROL_URL"), secret: os.Getenv("MOSS_SERVER_APP_GATEWAY_SECRET"),
-		client: &http.Client{Timeout: 12 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}}
+		client: &http.Client{Timeout: 50 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}}
 	if len(g.secret) < 32 || g.control == "" || json.Unmarshal([]byte(os.Getenv("MOSS_SERVER_APP_UPSTREAMS")), &g.upstreams) != nil {
 		log.Fatal("control URL, gateway identity and upstream map are required")
 	}
@@ -235,11 +265,23 @@ func main() {
 			log.Fatal("invalid configured MCP upstream")
 		}
 	}
+	g.receipts = os.Getenv("MOSS_SERVER_APP_RECEIPT_DIR")
+	if g.receipts != "" {
+		if err := os.MkdirAll(g.receipts, 0700); err != nil {
+			log.Fatal(err)
+		}
+		go func() {
+			g.recoverReceipts()
+			for range time.Tick(30 * time.Second) {
+				g.recoverReceipts()
+			}
+		}()
+	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/v1/server-apps/{instance}/mcp", g.serve)
 	addr := os.Getenv("MOSS_SERVER_APP_LISTEN")
 	if addr == "" {
 		addr = "127.0.0.1:43242"
 	}
-	log.Fatal((&http.Server{Addr: addr, Handler: mux, ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 15 * time.Second, WriteTimeout: 30 * time.Second}).ListenAndServe())
+	log.Fatal((&http.Server{Addr: addr, Handler: mux, ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 15 * time.Second, WriteTimeout: 55 * time.Second}).ListenAndServe())
 }
