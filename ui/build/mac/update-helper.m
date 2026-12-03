@@ -78,9 +78,11 @@ int main(int argc, const char **argv) {
                 [NSFileManager.defaultManager removeItemAtPath:ack error:NULL];
             else if (!running.terminated) {
                 [running terminate];
-                for (int i = 0; i < 50 && !running.terminated; ++i) usleep(100000);
+                for (int i = 0; i < 50 && !running.terminated; ++i)
+                    [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.1]];
                 if (!running.terminated) [running forceTerminate];
-                for (int i = 0; i < 50 && !running.terminated; ++i) usleep(100000);
+                for (int i = 0; i < 50 && !running.terminated; ++i)
+                    [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.1]];
                 if (!running.terminated) {
                     NSLog(@"New Moss is still running; preserved previous bundle at %@", replacement);
                     return 6;

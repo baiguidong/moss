@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline';
 import { setTimeout as delay } from 'node:timers/promises';
 
-const unavailable = error => ['ENOENT', 'ECONNREFUSED', 'ECONNRESET', 'EPIPE', 'service_stopping'].includes(error?.code);
+const unavailable = error => ['ENOENT', 'ECONNREFUSED', 'ECONNRESET', 'EPIPE', 'EOF', 'service_stopping'].includes(error?.code);
 
 function getJson(socketPath, route, body, method = body ? 'PUT' : 'GET', owner, signal = AbortSignal.timeout(5000)) {
   return new Promise((resolve, reject) => {
