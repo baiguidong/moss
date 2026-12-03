@@ -1,0 +1,27 @@
+x-employee: &employee
+  image: moss-server-app-review-web:local
+  pull_policy: never
+  restart: unless-stopped
+  environment: &web-env
+    MOSS_WEB_AUTH_SERVER: http://control:43241
+    MOSS_WEB_OWNER_ORG_ID: ${REVIEW_ORG_ID:?}
+services:
+  review-model:
+    image: ${MOSS_DEMO_IMAGE:-ghcr.io/baiguidong/moss-server:0.1.51}
+    restart: unless-stopped
+    entrypoint: [/opt/moss/node/bin/node, /demo/review-model.mjs]
+    volumes: [./review-model.mjs:/demo/review-model.mjs:ro]
+  employee-a:
+    <<: *employee
+    ports: ["127.0.0.1:43248:43128"]
+    volumes: [./employee-a:/home/moss/.moss]
+    environment:
+      <<: *web-env
+      MOSS_WEB_OWNER_ID: ${REVIEW_EMPLOYEE_A:?}
+  employee-b:
+    <<: *employee
+    ports: ["127.0.0.1:43249:43128"]
+    volumes: [./employee-b:/home/moss/.moss]
+    environment:
+      <<: *web-env
+      MOSS_WEB_OWNER_ID: ${REVIEW_EMPLOYEE_B:?}
