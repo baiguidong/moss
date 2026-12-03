@@ -131,14 +131,14 @@ export async function startWebServer({ registry, home, rendererRoot, env = proce
       }
       if (req.method === 'GET' && url.pathname === '/api/login/oidc') {
         if (auth.mode !== 'server') return json(res, 400, { error: '当前 Web Host 未配置 Moss 账号认证。' });
-        res.writeHead(303, { Location: auth.beginOidc(), 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' }); res.end(); return;
+        res.writeHead(303, { Location: auth.beginOidc(url.searchParams.get('returnTo')), 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' }); res.end(); return;
       }
       if (req.method === 'GET' && url.pathname === '/api/oidc/callback') {
         try {
           const token = await auth.completeOidc(url.toString());
           const id = await auth.login({ accessToken: token.access_token }, { trustedToken: true });
           const secure = originFor(req).startsWith('https:') ? '; Secure' : '';
-          res.writeHead(303, { Location: '/', 'Set-Cookie': `moss_web=${id}; Path=/; HttpOnly; SameSite=Strict${secure}`, 'Cache-Control': 'no-store' }); res.end();
+          res.writeHead(303, { Location: token.returnTo, 'Set-Cookie': `moss_web=${id}; Path=/; HttpOnly; SameSite=Strict${secure}`, 'Cache-Control': 'no-store' }); res.end();
         } catch (error) { res.writeHead(400, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(`<meta charset="utf-8"><title>登录失败</title><h1>登录失败</h1><p>${String(error.message || error).replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</p>`); }
         return;
       }
@@ -219,7 +219,7 @@ export async function startWebServer({ registry, home, rendererRoot, env = proce
         return json(res, 404, { error: 'Unknown API' });
       }
       if (!['GET', 'HEAD'].includes(req.method)) return json(res, 405, { error: 'Method not allowed' });
-      const relative = decodeURIComponent(url.pathname).replace(/^\/+/, '') || 'index.html';
+      const relative = ['/m', '/m/'].includes(url.pathname) ? 'm/index.html' : decodeURIComponent(url.pathname).replace(/^\/+/, '') || 'index.html';
       const filename = path.resolve(rendererRoot, relative);
       if (!filename.startsWith(path.resolve(rendererRoot) + path.sep)) return json(res, 403, { error: 'Invalid path' });
       return await serveFile(req, res, filename);

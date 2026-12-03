@@ -1,0 +1,192 @@
+.moss-mobile body, .moss-mobile #root { min-height: 100dvh; }
+.moss-mobile .app-shell {
+  height: var(--moss-mobile-height, 100dvh);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: var(--background);
+}
+.moss-mobile .moss-login-content { padding-top: 12px; }
+.moss-mobile .moss-desktop-downloads, .moss-mobile .moss-login-footer { display: none; }
+.moss-mobile [data-session-navigation-toggle] { display: none; }
+.moss-mobile .composer-surface textarea { font-size: 16px; }
+.moss-mobile .composer-toolbar .composer-send { width: 44px; height: 44px; flex-basis: 44px; }
+.moss-mobile-row {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  color: var(--foreground);
+  font-size: 14px;
+  text-align: left;
+}
+.moss-mobile-row:active, .moss-mobile-row:focus-visible { background: var(--muted); }
+
+.moss-mobile .app-shell {
+  --mobile-surface: color-mix(in oklab, var(--background) 88%, var(--muted));
+  --mobile-line: color-mix(in oklab, var(--border) 75%, transparent);
+  background: var(--mobile-surface);
+}
+.moss-mobile-topbar {
+  display: flex;
+  min-height: 58px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  background: var(--mobile-surface);
+}
+.moss-mobile-topbar[hidden] { display: none; }
+.moss-mobile .moss-mobile-round, .moss-mobile #moss-web-account-slot .moss-web-account-trigger {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid var(--mobile-line);
+  border-radius: 50%;
+  background: var(--card);
+}
+.moss-mobile #moss-web-account-slot .moss-web-account-avatar { background: none; }
+.moss-mobile .moss-mobile-dashboard {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+.moss-mobile-dashboard-scroll { min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+.moss-mobile-dashboard-content, .moss-mobile-new-footer { width: 100%; max-width: 640px; margin-inline: auto; }
+.moss-mobile-dashboard-content { padding: 6px 16px 28px; }
+.moss-mobile-host {
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--mobile-line);
+  border-radius: 16px;
+  background: var(--card);
+}
+.moss-mobile-host-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 11px;
+  background: color-mix(in oklab, var(--primary) 12%, var(--background));
+  color: var(--primary);
+}
+.moss-mobile-search {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-inline: 12px;
+  border: 1px solid var(--mobile-line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.moss-mobile-search:focus-within { border-color: var(--primary); }
+.moss-mobile-filters { display: flex; align-items: center; gap: 3px; margin-top: 9px; }
+.moss-mobile-filters button {
+  min-height: 42px;
+  padding: 0 11px;
+  border-radius: 22px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+.moss-mobile-filters button[aria-pressed="true"] { background: var(--muted); color: var(--foreground); font-weight: 600; }
+.moss-mobile-row { min-height: 57px; padding: 8px 3px; border-bottom: 1px solid var(--mobile-line); border-radius: 0; }
+.moss-mobile-row:last-child { border-bottom-color: transparent; }
+.moss-mobile-row-icon { display: grid; width: 25px; height: 28px; flex-shrink: 0; place-items: center; }
+.moss-mobile-new-footer { flex-shrink: 0; padding: 8px 16px 12px; }
+.moss-mobile-new {
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 7px 6px 15px;
+  border: 1px solid var(--mobile-line);
+  border-radius: 17px;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 550;
+  box-shadow: 0 4px 14px color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+.moss-mobile-new-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.moss-mobile .moss-mobile-chat-header { background: var(--mobile-surface); padding-block: 7px; }
+.moss-mobile .moss-mobile-chat-header > div { gap: 8px; padding-inline: 14px; }
+.moss-mobile .moss-mobile-chat-header [title="New Session"] { font-weight: 600; }
+.moss-mobile .composer-surface { border-radius: 18px; box-shadow: 0 3px 12px color-mix(in oklab, var(--foreground) 6%, transparent); }
+.moss-mobile .composer-surface textarea { box-shadow: none; }
+.moss-mobile .composer-footer { padding: 6px 8px 8px; }
+.moss-mobile .composer-toolbar .session-model { max-width: 72px; }
+.moss-mobile .composer-toolbar .composer-send { width: 42px; height: 42px; flex-basis: 42px; }
+.moss-mobile .moss-login { background: var(--login-bg); }
+.moss-mobile .moss-login-card { box-shadow: none; }
+
+.moss-mobile .new-session-pane { background: var(--mobile-surface); }
+.moss-mobile .new-session-activity:empty { display: none; }
+.moss-mobile .new-session-landing { overflow: hidden; padding: 8px 12px 10px; }
+.moss-mobile .new-session-content { height: 100%; min-height: 0; margin-block: 0; }
+.moss-mobile .new-session-greeting { display: none; }
+.moss-mobile .new-session-content > nav { order: -1; min-height: 0; margin-top: 0; margin-bottom: 8px; overflow-y: auto; }
+.moss-mobile .composer-home-surface { flex-shrink: 0; margin-top: auto; max-height: 100%; overflow: auto; }
+.moss-mobile .composer-surface textarea {
+  min-height: 46px;
+  max-height: min(112px, calc(var(--moss-mobile-height, 100dvh) * .25));
+  padding: 12px 13px 8px;
+  line-height: 1.45;
+}
+.moss-mobile .composer-home-surface textarea { min-height: 62px; }
+.moss-mobile .composer-home-footer { padding: 6px 8px 8px; }
+.moss-mobile .composer-home-toolbar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 4px;
+}
+.moss-mobile .composer-home-options, .moss-mobile .composer-home-actions { display: contents; }
+.moss-mobile .composer-home-workspace { grid-area: 1 / 1 / auto / 3; }
+.moss-mobile .composer-home-model { grid-area: 1 / 3 / auto / 5; }
+.moss-mobile .composer-home-workspace > *, .moss-mobile .composer-home-model > * { width: 100%; max-width: 100%; min-height: 38px; }
+.moss-mobile .composer-home-workspace button { padding-inline: 8px; }
+.moss-mobile .composer-home-model .session-model { justify-content: space-between; padding-inline: 10px; border: 1px solid var(--border); border-radius: 99px; background: var(--muted); }
+.moss-mobile .composer-home-toolbar .composer-home-options > button { max-width: 100%; }
+.moss-mobile .composer-home-send {
+  grid-area: 2 / 4;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  font-size: 0;
+  gap: 0;
+}
+.moss-mobile .composer-toolbar { flex-wrap: wrap; gap: 3px; }
+.moss-mobile .composer-toolbar-options, .moss-mobile .composer-toolbar-actions { flex-wrap: nowrap; gap: 3px; }
+.moss-mobile .composer-toolbar .session-permission { width: 32px; padding: 0; }
+.moss-mobile .composer-toolbar .session-permission > span { display: none; }
+.moss-mobile [data-radix-popper-content-wrapper] [role="menu"] { max-width: var(--radix-popper-available-width); }
+@media (max-width: 350px) {
+  .moss-mobile .composer-toolbar .session-model { max-width: 48px; }
+  .moss-mobile .composer-home-toolbar .composer-control-label { max-width: 58px; overflow: hidden; text-overflow: ellipsis; }
+  .moss-mobile .composer-home-workspace button svg:last-child { display: none; }
+  .moss-mobile [role="tablist"][aria-label="资源类型"] { overflow-x: auto; }
+  .moss-mobile [role="tablist"][aria-label="资源类型"] [role="tab"] { min-width: max-content; }
+}
+.moss-mobile .moss-settings > div > aside { display: none; }
+.moss-mobile .moss-mobile-settings-index { background: var(--mobile-surface); }
+.moss-mobile .moss-mobile-settings-index nav { border: 1px solid var(--mobile-line); border-radius: 13px; background: var(--card); }
+.moss-mobile .moss-mobile-settings-index [data-settings-nav] { min-height: 48px; padding-inline: 12px; color: var(--foreground); }
+.moss-mobile .moss-mobile-settings-index [data-settings-nav] + [data-settings-nav] { border-top: 1px solid var(--mobile-line); }
+.moss-mobile .moss-settings .settings-detail { max-width: 42rem; padding: 14px 12px 24px; }
+.moss-mobile .moss-settings input:not([type="checkbox"]):not([type="range"]),
+.moss-mobile .moss-settings textarea, .moss-mobile .moss-settings select { min-width: 0; max-width: 100%; font-size: 16px; }

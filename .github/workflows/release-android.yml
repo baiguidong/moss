@@ -1,0 +1,66 @@
+name: Release Moss Android
+
+on:
+  push:
+    tags:
+      - 'android-v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Verify Android release version
+        run: |
+          version=$(python3 -c 'import xml.etree.ElementTree as ET; print(ET.parse("mobile/android/AndroidManifest.xml").getroot().attrib["{http://schemas.android.com/apk/res/android}versionName"])')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$GITHUB_REF_NAME" == "android-v$version" ]]
+          echo "ANDROID_RELEASE_VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Install Android SDK
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          sdkmanager --install 'platforms;android-35' 'build-tools;35.0.0'
+
+      - name: Build and verify signed APK
+        env:
+          SIGNING_KEYSTORE: ${{ secrets.ANDROID_RELEASE_KEYSTORE_B64 }}
+          SIGNING_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export ANDROID_BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          export ANDROID_PLATFORM_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
+          : "${SIGNING_KEYSTORE:?Missing Android release keystore}"
+          : "${SIGNING_PASSWORD:?Missing Android release keystore password}"
+          signing_dir=$(mktemp -d "$RUNNER_TEMP/moss-android-signing.XXXXXX")
+          trap 'rm -rf "$signing_dir"' EXIT
+          umask 077
+          export MOSS_ANDROID_KEYSTORE="$signing_dir/keystore.p12"
+          export MOSS_ANDROID_KEYSTORE_PASSWORD_FILE="$signing_dir/password"
+          printf '%s' "$SIGNING_KEYSTORE" | base64 --decode > "$MOSS_ANDROID_KEYSTORE"
+          printf '%s\n' "$SIGNING_PASSWORD" > "$MOSS_ANDROID_KEYSTORE_PASSWORD_FILE"
+          unset SIGNING_KEYSTORE SIGNING_PASSWORD
+          asset="Moss-Android-$ANDROID_RELEASE_VERSION.apk"
+          mobile/android/build-apk.sh "$PWD/dist/android/$asset"
+          cd dist/android
+          "$ANDROID_BUILD_TOOLS/apksigner" verify --verbose --print-certs "$asset"
+          sha256sum "$asset" > "$asset.sha256"
+
+      - name: Publish Android release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          asset="Moss-Android-$ANDROID_RELEASE_VERSION.apk"
+          gh release create "$GITHUB_REF_NAME" \
+            "dist/android/$asset" "dist/android/$asset.sha256" \
+            --verify-tag --latest=false --title "Moss Android v$ANDROID_RELEASE_VERSION" \
+            --notes-file mobile/android/release-notes.md

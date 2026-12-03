@@ -868,6 +868,8 @@ export function SettingsView({
   onOpenAppManagement,
 }: SettingsViewProps) {
   const initialSectionValue = initialSection ?? 'basic-info';
+  const mobile = typeof document !== 'undefined' && document.documentElement.classList.contains('moss-mobile');
+  const [mobileSettingsList, setMobileSettingsList] = React.useState(mobile && initialSectionValue === 'basic-info' && !initialAppSettingId);
   const [searchQuery, setSearchQuery] = React.useState('');
   const ownAuthentication = useServerAuthentication(setSettingsDraft);
   const authentication = serverAuthentication || ownAuthentication;
@@ -1139,6 +1141,7 @@ export function SettingsView({
     setSearchQuery('');
     setSelectedAppSettingId(null);
     setActiveGroupId(group.id);
+    if (mobile) setMobileSettingsList(false);
     if (targetSection) setActiveSection(targetSection);
     window.requestAnimationFrame(() => {
       scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1149,6 +1152,7 @@ export function SettingsView({
     setSelectedAppSettingId(entry.id);
     setActiveGroupId('apps');
     setSearchQuery('');
+    if (mobile) setMobileSettingsList(false);
   };
 
   const selectApp = (item: ReturnType<typeof groupAppSettingsEntries>[number]) => {
@@ -1352,7 +1356,21 @@ export function SettingsView({
 
           <div className="min-w-0 flex-1 overflow-hidden bg-background">
             <div className="flex h-full flex-col">
-              <div className="border-b border-border bg-background px-4 py-3 lg:hidden">
+              {mobile ? (mobileSettingsList ? <div className="moss-mobile-settings-index min-h-0 flex-1 overflow-y-auto px-4 py-3" data-mobile-settings-index>
+                <label className="moss-mobile-search relative">
+                  <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                  <input type="search" value={searchQuery} aria-label="搜索设置" placeholder="搜索设置" className="min-w-0 flex-1 bg-transparent outline-none"
+                    onChange={event => setSearchQuery(event.target.value)} />
+                </label>
+                <nav className="mt-3" aria-label="设置分类">
+                  {visibleNavigationGroups.map(group => <NavigationGroupButton key={group.id} group={group} active={false} onClick={() => selectNavigationGroup(group)} />)}
+                </nav>
+                {!visibleNavigationGroups.length && <p role="status" className="p-4 text-sm text-muted-foreground">没有找到匹配的设置项</p>}
+              </div> : <div className="flex shrink-0 border-b border-border px-3 py-1">
+                <Button type="button" variant="ghost" size="sm" className="min-h-10" onClick={() => { setSearchQuery(''); setMobileSettingsList(true); }}>
+                  <ChevronLeft aria-hidden="true" />设置分类
+                </Button>
+              </div>) : <div className="border-b border-border bg-background px-4 py-3 lg:hidden">
                 <div className="space-y-3">
                   <div className="relative">
                     <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -1383,9 +1401,9 @@ export function SettingsView({
                     </div>
                   )}
                 </div>
-              </div>
+              </div>}
 
-              {selectedAppSetting ? <section className="flex min-h-0 flex-1 flex-col" data-selected-app-setting={selectedAppSetting.id}>
+              {!mobileSettingsList && (selectedAppSetting ? <section className="flex min-h-0 flex-1 flex-col" data-selected-app-setting={selectedAppSetting.id}>
                 <div data-app-settings-header className="shrink-0 space-y-3 border-b border-sidebar-border px-4 py-3 sm:px-5 lg:px-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
@@ -1410,7 +1428,7 @@ export function SettingsView({
                 </div>
                 <div className="min-h-0 flex-1"><EmbeddedAppView key={`${selectedAppSetting.id}:${selectedAppSetting.version}:${selectedAppSetting.route}:${appRefreshKey}`} appName={selectedAppSetting.appName} app={selectedApp} route={selectedAppSetting.route} compact /></div>
               </section> : <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
-                <div className={cn("mx-auto max-w-3xl space-y-6 px-5 py-7 pb-16 sm:px-8 lg:px-10", visibleSections.length === 1 && "[&_.settings-section-heading]:hidden")}>
+                <div className={cn("settings-detail mx-auto max-w-3xl space-y-6 px-5 py-7 pb-16 sm:px-8 lg:px-10", visibleSections.length === 1 && "[&_.settings-section-heading]:hidden")}>
                   <div>
                     <h1 className="text-xl font-semibold tracking-tight text-foreground">
                       {deferredSearchQuery ? '搜索设置' : activeGroup.title}
@@ -2797,7 +2815,7 @@ export function SettingsView({
                 ) : null}
                   {(activeGroup.id === 'apps' || deferredSearchQuery) && Boolean(visibleAppEntries.length) && <AppSettingsGroups entries={visibleAppEntries} onSelect={selectAppSetting} />}
               </div>
-            </div>}
+            </div>)}
           </div>
         </div>
       </div>

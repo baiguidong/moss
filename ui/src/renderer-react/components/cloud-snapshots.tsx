@@ -62,7 +62,7 @@ export function CloudSnapshots({ standalone = false }: { standalone?: boolean })
   const selected = snapshots.find(snapshot => snapshot.id === input?.snapshotId);
   return <section className={`${standalone ? 'rounded-2xl border bg-background p-5' : ''} space-y-4 text-foreground`} aria-label="环境快照">
     <header className={`flex flex-wrap items-start justify-between gap-3 ${standalone ? '' : 'px-1'}`}><div><h2 className={standalone ? 'text-xl font-semibold' : 'text-[15px] font-semibold'}>环境快照</h2><p className="mt-1 text-xs leading-6 text-muted-foreground">保存当前云电脑的 Docker 环境，需要时恢复到这台云电脑。</p></div>
-      <div className="flex gap-2">{standalone && <a className={button} href="/">返回云电脑</a>}{!standalone && <a className={button} href="/?window=cloud-environment">打开管理页</a>}
+      <div className="flex gap-2">{standalone && <a className={button} href={new URLSearchParams(location.search).get('mobile') === '1' ? '/m' : '/'}>返回云电脑</a>}{!standalone && <a className={button} href="/?window=cloud-environment">打开管理页</a>}
         <button className={button} disabled={!environment || !!active} onClick={() => open({ action: 'create', name: '', notes: '', includesDataVolume: false })}>创建快照</button></div></header>
     <div className={standalone ? 'space-y-3' : 'overflow-hidden rounded-[20px] border border-sidebar-border bg-sidebar-accent/58 divide-y divide-sidebar-border backdrop-blur-xl'}>
     {environment && <div className={standalone ? 'rounded-xl border border-sidebar-border bg-background/60 p-3 text-xs leading-6 sm:p-4' : 'px-4 py-3 text-xs leading-6 sm:px-5'}><p className="font-medium">{environment.state === 'ready' ? '环境运行中' : environment.state === 'stopped' ? '环境已停止' : active ? '环境维护中' : '环境需要处理'} · Moss {environment.version || '未知版本'}</p>

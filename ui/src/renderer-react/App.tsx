@@ -3,6 +3,9 @@ import { connectorIdFromApp } from '../../../packages/app-sdk/src/discovery.mjs'
 import { appendSessionRuntimeEvent } from '../shared/assistant-usage-reconcile.mjs';
 import { AppToolSelectionContext, canSelectToolApp, toolAppId, getAppToolServices, parseAppServiceKey } from '@/lib/app-tool-selection';
 import * as React from 'react';
+import { ArrowLeft } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { MobileSessions } from '@/components/mobile-sessions';
 import { subscribeNotificationState } from '../client/notification-sync.mjs';
 import { WebInteractions } from '@/components/web-interactions';
 import { WebAppPreviews } from '@/components/web-app-previews';
@@ -355,6 +358,21 @@ export default function App() {
   const [appNotifications, setAppNotifications] = React.useState<AppNotification[]>([]);
   const [operationDrafts, setOperationDrafts] = React.useState<OperationDraft[]>([]);
   const [selectedOperationDraftId, setSelectedOperationDraftId] = React.useState<string | null>(null);
+  const mobile = document.documentElement.classList.contains('moss-mobile');
+  const [showMobileSessions, setShowMobileSessions] = React.useState(mobile);
+  const mobileShell = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const viewport = window.visualViewport;
+    const shell = mobileShell.current;
+    if (!mobile || !viewport || !shell) return;
+    const resize = () => {
+      if (viewport.scale === 1) shell.style.setProperty('--moss-mobile-height', `${viewport.height}px`);
+      else shell.style.removeProperty('--moss-mobile-height');
+    };
+    resize();
+    viewport.addEventListener('resize', resize);
+    return () => viewport.removeEventListener('resize', resize);
+  }, [mobile]);
   const [activeView, setActiveViewRaw] = React.useState<MainView>('chat');
   const openSessionRequestIdRef = React.useRef(0);
   const [openingSessionId, setOpeningSessionId] = React.useState<string | null>(null);
@@ -363,7 +381,17 @@ export default function App() {
     openSessionRequestIdRef.current++;
     setOpeningSessionId(null);
     setActiveViewRaw(view);
+    setShowMobileSessions(false);
   }, []);
+  React.useEffect(() => {
+    if (!mobile) return;
+    const navigate = (event: Event) => {
+      const view = (event as CustomEvent).detail;
+      if (view === 'settings' || view === 'about') setActiveView(view);
+    };
+    window.addEventListener('moss:account-navigate', navigate);
+    return () => window.removeEventListener('moss:account-navigate', navigate);
+  }, [mobile, setActiveView]);
   const [settingsInitialSection, setSettingsInitialSection] = React.useState<'basic-info' | 'model' | 'permission' | 'agents'>('basic-info');
   const [settingsInitialAppId, setSettingsInitialAppId] = React.useState<string | null>(null);
   const [compactViewport, setCompactViewport] = React.useState(() => window.innerWidth < 720);
@@ -616,7 +644,11 @@ export default function App() {
   const updateSessionPanelLayout = React.useCallback((patch: Partial<SessionPanelLayout>) => {
     setLayout(previous => ({ ...previous, ...patch }));
   }, []);
-  const sessionPanel = useSessionPanelLayout({ enabled: activeView === 'chat' && Boolean(activeSessionId), layout, onChange: updateSessionPanelLayout });
+  const sessionPanel = useSessionPanelLayout({ enabled: activeView === 'chat' && Boolean(activeSessionId), singlePane: mobile, layout, onChange: updateSessionPanelLayout });
+  const selectSessionTab = sessionPanel.selectTab;
+  React.useLayoutEffect(() => {
+    if (mobile) selectSessionTab('conversation');
+  }, [activeSessionId, mobile, selectSessionTab]);
   const activeSessionIdRef = React.useRef<string | null>(null);
   const activeDetailRef = React.useRef<SessionDetail | null>(null);
   const expandedDirsRef = React.useRef<Set<string>>(new Set());
@@ -941,6 +973,7 @@ export default function App() {
       const workspaceChanged = activeDetailRef.current?.id !== sessionId
         || activeDetailRef.current?.workspace !== detail.workspace;
       setActiveViewRaw('chat');
+      setShowMobileSessions(false);
       activeSessionIdRef.current = sessionId;
       activeDetailRef.current = detail;
       setActiveSessionId(sessionId);
@@ -3072,7 +3105,7 @@ export default function App() {
   React.useEffect(() => {
     if (pluginsActive && !pluginsAvailable) void presentation.action({ type: 'select', id: 'workspace' });
   }, [pluginsActive, pluginsAvailable, presentation.action]);
-  const sessionPanelTabs = sessionPanel.tabbed ? <SessionPanelTabs
+  const sessionPanelTabs = !mobile && sessionPanel.tabbed ? <SessionPanelTabs
     conversationTitle={activeDetail ? displaySessionTitle(activeDetail) : '会话'}
     presentationTitle={activePresentationResource?.title || (pluginsActive ? '插件' : presentation.snapshot?.state.activeId === 'browser' ? '浏览器' : presentation.snapshot?.state.activeId === 'workspace' ? '工作区' : '结果')}
     activeTab={sessionPanel.activeTab}
@@ -3080,6 +3113,10 @@ export default function App() {
     onRestoreSplit={sessionPanel.restoreSplit}
     onClosePresentation={() => toggleSidebar('right')}
   /> : undefined;
+  const showMobileChat = mobile && !showMobileSessions && activeView === 'chat' && Boolean(activeSessionId);
+  const backToMobileSessions = () => {
+    if (confirmAppViewLeave()) setShowMobileSessions(true);
+  };
 
   const notificationCenter = (
     <NotificationCenter
@@ -3164,6 +3201,7 @@ export default function App() {
       toolDisplayMode={globalToolDisplayMode}
     >
     <div
+      ref={mobileShell}
       className={`${themeMode === 'dark' ? 'dark' : ''} flex h-screen w-full flex-col overflow-hidden app-shell`}
       style={getChatAppearanceStyle(desktopSettings?.appearance)}
     >
@@ -3207,8 +3245,17 @@ export default function App() {
         notifications={notificationCenter}
       >
 
-      <div className="flex min-h-0 flex-1 overflow-hidden">
-        <div
+      {mobile && <header className="moss-mobile-topbar" hidden={showMobileChat}>
+        {!showMobileSessions && <Button type="button" variant="ghost" size="icon" className="moss-mobile-round" aria-label="返回会话列表"
+          onClick={backToMobileSessions}><ArrowLeft aria-hidden="true" /></Button>}
+        {showMobileSessions && <img src="/build/icon.png" className="size-8 rounded-xl" alt="" />}
+        <span className="min-w-0 flex-1 truncate text-lg font-semibold">{showMobileSessions ? 'Moss' : activeView === 'chat' ? '新会话' : activeView === 'settings' ? '设置' : '我的云电脑'}</span>
+        <div id="moss-web-account-slot" className="w-11 shrink-0" data-collapsed="true" />
+      </header>}
+      {mobile && showMobileSessions && <MobileSessions sessions={sidebarSessions} pending={pendingWorkItems} loading={sessionListState === 'loading'}
+        onSelect={handleSelectSession} onOpenPending={handleOpenPendingWork} onNewSession={handleNewSession} />}
+      <div className={mobile && showMobileSessions ? 'hidden' : 'flex min-h-0 flex-1 overflow-hidden'}>
+        {!mobile && <div
           className="relative min-h-0 shrink-0 border-r border-border/70"
           style={{ width: effectiveLeftCollapsed ? 68 : layout.leftWidth }}
         >
@@ -3270,10 +3317,14 @@ export default function App() {
               setLayout(prev => ({ ...prev, leftWidth: clamp(prev.leftWidth + delta, LEFT_WIDTH_RANGE.min, LEFT_WIDTH_RANGE.max) }));
             }}
           />}
-        </div>
+        </div>}
 
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           {window.mossWeb && sessionPanelTabs && <div className="shrink-0 border-b border-border/70">{sessionPanelTabs}</div>}
+          {showMobileChat && sessionPanel.conversationHidden && <header className="moss-mobile-topbar border-b border-border">
+            <Button type="button" variant="ghost" size="icon" className="moss-mobile-round" aria-label="返回会话" onClick={() => sessionPanel.selectTab('conversation')}><ArrowLeft aria-hidden="true" /></Button>
+            <span className="min-w-0 flex-1 truncate text-sm font-semibold">{activePresentationResource?.title || '工作区与结果'}</span>
+          </header>}
           <div ref={sessionPanel.containerRef} className="flex min-h-0 min-w-0 flex-1">
         <div className={`relative min-h-0 min-w-0 flex-1 overflow-hidden ${sessionPanel.conversationHidden ? 'hidden' : ''}`}>
           {(bootError || permissionNotice) && (
@@ -3397,7 +3448,11 @@ export default function App() {
                 onChange={setInput}
                 onComposerIntentChange={handleComposerIntentChange}
                 onToggleLeftSidebar={() => toggleSidebar('left')}
-                onToggleRightSidebar={() => toggleSidebar('right')}
+                mobileBack={mobile ? backToMobileSessions : undefined}
+                onToggleRightSidebar={() => {
+                  if (!mobile || layout.rightCollapsed) toggleSidebar('right');
+                  if (mobile) sessionPanel.selectTab('presentation');
+                }}
                 onApprovePlan={handleApprovePlan}
                 onRejectPlan={handleRejectPlan}
                 onForkSession={handleForkSession}
@@ -3570,7 +3625,7 @@ export default function App() {
               className={`relative min-h-0 min-w-0 shrink-0 border-l border-border/70 ${sessionPanel.presentationHidden ? 'hidden' : ''}`}
               style={{ width: sessionPanel.rightWidth }}
             >
-              {!layout.rightCollapsed && <PanelResizeHandle onBeginResize={sessionPanel.beginResize} onRestoreSplit={sessionPanel.restoreSplit} width={sessionPanel.rightWidth} />}
+              {!mobile && !layout.rightCollapsed && <PanelResizeHandle onBeginResize={sessionPanel.beginResize} onRestoreSplit={sessionPanel.restoreSplit} width={sessionPanel.rightWidth} />}
               <div className="h-full min-h-0 overflow-hidden">
               <TaskPanel
                 presentationOpenSignal={presentation.openSignal}

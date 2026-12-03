@@ -47,6 +47,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: path.resolve(__dirname, 'index.html'),
+        mobile: path.resolve(__dirname, 'm/index.html'),
       },
       external: [],
     },

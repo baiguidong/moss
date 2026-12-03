@@ -186,6 +186,7 @@ function buildTranscriptPlainText(messages: TranscriptRenderMessage[]): string {
 export function SessionTabBar({
   title,
   projectName,
+  mobileBack,
   onReturnToProject,
   leftCollapsed,
   rightCollapsed,
@@ -214,6 +215,7 @@ export function SessionTabBar({
   agentTeamsStatus,
 }: {
   title: string;
+  mobileBack?: () => void;
   projectName?: string;
   onReturnToProject?: () => void;
   leftCollapsed: boolean;
@@ -261,7 +263,7 @@ export function SessionTabBar({
   };
   const toolbar = (
     <div
-      className={cn('@container/session-header relative z-40 shrink-0', toolbarTarget
+      className={cn('@container/session-header relative z-40 shrink-0', mobileBack && 'moss-mobile-chat-header', toolbarTarget
         ? 'h-9 py-0.5 [&_button.h-8.w-8]:h-7 [&_button.h-8.w-8]:w-7 [&_button.h-8.w-8]:rounded-md'
         : 'border-b border-border/70 bg-background/88 py-2 backdrop-blur')}
       aria-label={title ? `会话操作：${title}` : "会话操作"}
@@ -270,11 +272,14 @@ export function SessionTabBar({
         "mx-auto flex w-full min-w-0 items-center justify-between gap-3",
         toolbarTarget ? 'h-full gap-1 px-2' : "max-w-[1120px] px-4 @[640px]/session-header:px-6 @[1024px]/session-header:px-12",
       )}>
-        {!toolbarTarget && <Button
+        {mobileBack ? <Button type="button" variant="ghost" size="icon" className="moss-mobile-round" aria-label="返回会话列表" onClick={mobileBack}>
+          <ArrowLeft aria-hidden="true" />
+        </Button> : !toolbarTarget && <Button
           variant="ghost"
           size="icon"
           className="h-8 w-8 rounded-full"
           onClick={onToggleLeft}
+          data-session-navigation-toggle
           aria-label={`${leftCollapsed ? "展开" : "收起"}${leftPanelName}`}
         >
           {leftCollapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
@@ -305,7 +310,7 @@ export function SessionTabBar({
           </span>
         </div>
 
-        {agentTeamsStatus || childSessions.length > 0 ? (
+        {!mobileBack && (agentTeamsStatus || childSessions.length > 0) ? (
           <div className="flex shrink-0 items-center gap-1.5 border-r border-border/80 pr-2" role="group" aria-label="Agent 协作状态">
             {agentTeamsStatus}
             <CoordinatorWorkersSummary workers={childSessions} onOpen={onOpenWorkers} />
@@ -316,7 +321,7 @@ export function SessionTabBar({
           {appWorkbenchAction}
           <DropdownMenu modal={false} open={menuOpen} onOpenChange={setMenuOpen}>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full" aria-label="打开会话操作" title="会话操作">
+              <Button variant="ghost" size="icon" className={mobileBack ? 'moss-mobile-round' : 'h-8 w-8 rounded-full'} aria-label="打开会话操作" title="会话操作">
                 {transcriptCopied ? <Check className="size-4 text-primary" /> : <Ellipsis className="size-4" />}
               </Button>
             </DropdownMenuTrigger>
@@ -324,6 +329,8 @@ export function SessionTabBar({
               if (openingPanel.current) event.preventDefault();
               openingPanel.current = false;
             }}>
+              {mobileBack && <DropdownMenuItem onSelect={() => openPanel(onToggleRight)}><PanelRightOpen />工作区与结果</DropdownMenuItem>}
+              {mobileBack && childSessions.length > 0 && <DropdownMenuItem onSelect={() => openPanel(onOpenWorkers)}><Activity />协作状态</DropdownMenuItem>}
               <DropdownMenuItem disabled={!onSideQuestion} onSelect={() => onSideQuestion && openPanel(onSideQuestion)}><MessageSquareText />侧问</DropdownMenuItem>
               <DropdownMenuItem disabled={!onOutline} onSelect={() => onOutline && openPanel(onOutline)}><ListTree />会话大纲</DropdownMenuItem>
               <DropdownMenuItem disabled={!sessionInfo} onSelect={() => openPanel(() => setStatusOpen(true))}><Activity />会话状态</DropdownMenuItem>
@@ -352,7 +359,7 @@ export function SessionTabBar({
           {statusOpen && <SessionDialog wide title="会话状态" onClose={() => setStatusOpen(false)}>
             {sessionInfo}
           </SessionDialog>}
-          <Tooltip>
+          {!mobileBack && <Tooltip>
             <TooltipTrigger asChild>
               <span className="inline-flex">
                 <Button
@@ -367,7 +374,7 @@ export function SessionTabBar({
               </span>
             </TooltipTrigger>
             <TooltipContent>{`${rightCollapsed ? "展开" : "收起"}${rightPanelName}`}</TooltipContent>
-          </Tooltip>
+          </Tooltip>}
         </div>
       </div>
     </div>
@@ -550,6 +557,7 @@ export function ComposerPanel({
   ), [installedApps]);
   const workflowsAvailable = (hasActiveSession ? sessionAgentMode : newSessionMode) === 'local' && hasResourceProviders;
   const isHomeComposer = !hasActiveSession;
+  const mobileComposer = typeof document !== 'undefined' && document.documentElement.classList.contains('moss-mobile');
   const [contextOpen, setContextOpen] = React.useState(false);
   React.useEffect(() => setContextOpen(false), [sessionId]);
   const latestValue = React.useRef(value); latestValue.current = value;
@@ -763,7 +771,7 @@ export function ComposerPanel({
   React.useLayoutEffect(() => {
     const el = textareaRef.current;
     if (!el) return;
-    const maxHeight = isHomeComposer ? 240 : 120;
+    const maxHeight = isHomeComposer && !mobileComposer ? 240 : 120;
     const resize = () => {
       el.style.height = "auto";
       el.style.height = `${Math.min(el.scrollHeight, maxHeight)}px`;
@@ -777,7 +785,7 @@ export function ComposerPanel({
     });
     observer.observe(el);
     return () => observer.disconnect();
-  }, [value, isHomeComposer, defaultPlaceholder, loading, readOnlyReason, homeComposerMode, composerIntent]);
+  }, [value, isHomeComposer, mobileComposer, defaultPlaceholder, loading, readOnlyReason, homeComposerMode, composerIntent]);
 
   const visibleSkillItems = React.useMemo(() => {
     if (mentionFilter === null || !allowSkillSelection) return [];
@@ -1144,6 +1152,7 @@ export function ComposerPanel({
     <div
       className={cn(
         "composer-surface min-w-0 rounded-[26px] border border-border/80 bg-card/92 backdrop-blur",
+        isHomeComposer && 'composer-home-surface',
         isHomeComposer
           ? "shadow-[0_24px_80px_-44px_rgba(0,0,0,0.55)]"
           : "shadow-[0_16px_54px_-38px_rgba(0,0,0,0.45)]",
@@ -1234,8 +1243,8 @@ export function ComposerPanel({
                     ? "描述项目目标、约束，以及希望使用的技能、专家或 App…"
                     : composerIntent === "boss"
                     ? "描述复杂任务，我会启动多个 worker 并行执行..."
-                    : defaultPlaceholder
-              : loading ? '继续补充要求…' : defaultPlaceholder
+                    : mobileComposer ? '想让 Moss 做什么？' : defaultPlaceholder
+              : loading ? '继续补充要求…' : mobileComposer ? '输入消息…' : defaultPlaceholder
               )
           }
           value={value}
@@ -1251,6 +1260,7 @@ export function ComposerPanel({
           }}
           disabled={Boolean(readOnlyReason)}
           ref={textareaRef}
+          aria-label={mobileComposer ? '消息内容' : undefined}
           data-session-composer-input={isHomeComposer ? undefined : true}
           className={cn(
             "resize-none border-0 bg-transparent px-4 pt-4 text-sm leading-6 text-foreground caret-primary placeholder:text-muted-foreground/70 focus-visible:ring-0 sm:px-5",
@@ -1258,7 +1268,7 @@ export function ComposerPanel({
               ? "min-h-[160px] max-h-[240px] overflow-y-auto pb-4 [field-sizing:fixed]"
               : "min-h-[44px] max-h-[120px] overflow-y-auto pb-3 [field-sizing:fixed]",
           )}
-          rows={isHomeComposer ? 5 : 1}
+          rows={isHomeComposer && !mobileComposer ? 5 : 1}
           onKeyDown={(event) => {
             if (mentionFilter !== null) {
               if (mentionTab === 'apps' && mentionServiceAppId && (event.key === 'ArrowLeft' || event.key === 'Escape')) { event.preventDefault(); leaveServiceMenu(); return; }
@@ -1551,18 +1561,20 @@ export function ComposerPanel({
       )}
 
       {isHomeComposer && (
-        <div className="px-4 py-3 sm:px-5">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex min-w-0 flex-1 flex-nowrap items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="composer-home-footer px-4 py-3 sm:px-5">
+          <div className="composer-home-toolbar flex items-center justify-between gap-2">
+            <div className="flex min-w-0 flex-1 flex-nowrap items-center gap-2 overflow-x-auto composer-home-options [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {newSessionAddMenu}
 
 
+              <div className="composer-home-workspace min-w-0 shrink-0">
               <WorkspaceSelector
                 value={workspace}
                 options={workspaceOptions}
                 onChange={(nextWorkspace) => onWorkspaceChange?.(nextWorkspace)}
                 disabled={loading}
               />
+              </div>
 
               <ComposerResourceSelectionArea
                 appResources={appResources.items}
@@ -1598,19 +1610,23 @@ export function ComposerPanel({
               />
             </div>
 
-            <div className="flex shrink-0 flex-nowrap items-center justify-end gap-2">
+            <div className="composer-home-actions flex shrink-0 flex-nowrap items-center justify-end gap-2">
 
+              <div className="composer-home-model min-w-0">
               <ModelSelector
+                compact={mobileComposer}
                 currentModel={currentModel}
                 onModelChange={onModelChange}
                 modelSettings={modelSettings}
                 disabled={loading || Boolean(readOnlyReason)}
               />
+              </div>
 
               <Button
-                className="h-9 rounded-full px-3.5 sm:px-4"
+                className="composer-home-send h-9 rounded-full px-3.5 sm:px-4"
                 disabled={submitDisabled}
                 onClick={handleSendClick}
+                aria-label={loading ? '补充' : '发送'}
                 title={loading ? "在当前轮下一次工具调用前加入补充" : "发送消息"}
               >
                 <Send className="h-4 w-4" />
@@ -1719,9 +1735,9 @@ function HomeLanding({
   homeShortcuts?: HomeShortcutOptions;
 }) {
   return (
-    <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-6 sm:py-8">
-      <div className="my-auto flex w-full shrink-0 flex-col items-center">
-      <div className="mx-auto mb-8 text-center sm:mb-10 w-full max-w-[720px]">
+    <div className="new-session-landing flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-6 sm:py-8">
+      <div className="new-session-content my-auto flex w-full shrink-0 flex-col items-center">
+      <div className={cn('mx-auto mb-8 text-center sm:mb-10 w-full max-w-[720px]', homeComposerMode === 'chat' && 'new-session-greeting')}>
         <h1 className="text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-3xl">
           {homeComposerMode === 'project-create' ? '创建一个项目' : 'Hi，今天有什么安排？'}
         </h1>
@@ -2420,6 +2436,7 @@ export function ChatArea({
   onPermissionModeChange,
   permissionModeChanging = false,
   onToggleLeftSidebar,
+  mobileBack,
   onToggleRightSidebar,
   onApprovePlan,
   onRejectPlan,
@@ -2514,6 +2531,7 @@ export function ChatArea({
   onPermissionModeChange: (mode: PermissionMode) => void | Promise<void>;
   permissionModeChanging?: boolean;
   onToggleLeftSidebar: () => void;
+  mobileBack?: () => void;
   onToggleRightSidebar: () => void;
   onApprovePlan: () => void;
   onRejectPlan: () => void;
@@ -2742,7 +2760,7 @@ export function ChatArea({
 
   if (!hasActiveSession) {
     return (
-      <div className="flex h-full w-full min-h-0 min-w-0 flex-col bg-[radial-gradient(circle_at_top_left,rgba(58,191,129,0.12),transparent_24%),radial-gradient(circle_at_80%_10%,rgba(255,176,32,0.1),transparent_24%),var(--background)]">
+      <div className="new-session-pane flex h-full w-full min-h-0 min-w-0 flex-col bg-[radial-gradient(circle_at_top_left,rgba(58,191,129,0.12),transparent_24%),radial-gradient(circle_at_80%_10%,rgba(255,176,32,0.1),transparent_24%),var(--background)]">
         <div className="mx-auto w-full max-w-3xl px-4 pt-4"><QueuedMessages messages={queuedMessages ?? []} onEdit={onEditQueuedMessage} onRemove={onRemoveQueuedMessage} /></div>
         {projectName && (
           <div className="mx-auto mt-4 flex max-w-full items-center gap-2 px-4 text-sm text-primary">
@@ -2792,7 +2810,7 @@ export function ChatArea({
           newSessionMode={newSessionMode}
           onNewSessionModeChange={onNewSessionModeChange}
         />
-        <div className="shrink-0 px-3 pb-4 sm:px-4">
+        <div className="new-session-activity shrink-0 px-3 pb-4 sm:px-4">
           {loading && loadingStartTime != null ? (
             <ActivityStrip label={waitingForServerModel ? "正在获取服务端模型…" : "正在准备会话…"} startTime={loadingStartTime} />
           ) : null}
@@ -2805,6 +2823,7 @@ export function ChatArea({
     <div className="@container/chat-pane relative flex h-full w-full min-h-0 min-w-0 flex-col overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(58,191,129,0.08),transparent_22%),var(--background)]">
       <SessionTabBar
         key={`toolbar:${sessionId}`}
+        mobileBack={mobileBack}
         title={sessionTitle}
         projectName={projectName}
         onReturnToProject={onReturnToProject}

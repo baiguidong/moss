@@ -9,8 +9,9 @@ export type SessionPanelLayout = {
   rightExpanded: boolean;
 };
 
-export function useSessionPanelLayout({ enabled, layout, onChange }: {
+export function useSessionPanelLayout({ enabled, singlePane = false, layout, onChange }: {
   enabled: boolean;
+  singlePane?: boolean;
   layout: SessionPanelLayout;
   onChange: (patch: Partial<SessionPanelLayout>) => void;
 }) {
@@ -28,7 +29,7 @@ export function useSessionPanelLayout({ enabled, layout, onChange }: {
     return () => observer.disconnect();
   }, []);
 
-  const tabbed = enabled && !layout.rightCollapsed && (layout.rightExpanded
+  const tabbed = enabled && !layout.rightCollapsed && (singlePane || layout.rightExpanded
     || (availableWidth > 0 && availableWidth - layout.rightWidth < MIN_CONVERSATION_WIDTH));
   const conversationHidden = tabbed && activeTab === 'presentation';
   const presentationHidden = !enabled || layout.rightCollapsed || (tabbed && activeTab === 'conversation');
