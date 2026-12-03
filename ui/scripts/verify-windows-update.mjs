@@ -4,6 +4,7 @@ import { spawn, execFileSync } from 'node:child_process';
 import { once } from 'node:events';
 import { setTimeout as delay } from 'node:timers/promises';
 import { randomBytes, createHash } from 'node:crypto';
+import { JsonAppStateStore } from '../../packages/app-runtime/src/state/index.mjs';
 import { createHostdClient } from '../src/resource-monitor/hostd-client.mjs';
 import { createWindowsStage } from '../src/windows-update-stage.mjs';
 
@@ -31,6 +32,12 @@ async function handoffWhenIdle(client, candidate, label) {
 // Use two isolated directories of the signed-off payload. The real Setup and
 // launcher are exercised, without publishing a synthetic successor version.
 export async function verifyWindowsUpdate(installDir, setup, home) {
+  // Installation is verified before this test. Its handoff starts after the
+  // desktop's production shutdown phase, so use an idle fixture with no App backends.
+  const appState = await new JsonAppStateStore(path.join(home, 'app-runtime-state.json')).initialize();
+  await appState.transaction(state => {
+    for (const installation of Object.values(state.installations)) installation.enabled = false;
+  });
   const current = path.join(installDir, 'moss-current');
   const version = (await fs.readFile(current, 'utf8')).trim();
   const versions = path.join(installDir, 'versions');
