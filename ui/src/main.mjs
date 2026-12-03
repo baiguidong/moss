@@ -1,3 +1,4 @@
+import { getHostRequestContext } from './host/request-registry.mjs';
 import { createServerAppClient, serverAppName, isServerApp } from './apps/server-app-client.mjs';
 import { getRemoteDirectCredentials, getWebSearchCredentials, saveRemoteDirectCredentials, saveWebSearchCredentials } from './core-credentials.mjs';
 import { createManagedSchedules } from './host/managed-schedules.mjs';
@@ -1735,8 +1736,8 @@ function assertProjectCreationSession(sessionId) {
 }
 
 const serverAppClient = createServerAppClient({
-  resolveConnection: () => isWebHost && process.env.MOSS_WEB_AUTH_SERVER
-    ? { serverUrl: process.env.MOSS_WEB_AUTH_SERVER, authToken: webServer?.auth.getHostAccessToken() }
+  resolveConnection: loginId => isWebHost
+    ? webServer.auth.serverAppConnection(loginId ?? getHostRequestContext()?.principal?.loginId)
     : resolveEnterpriseAccountConnection(undefined, { fetchImpl: enterpriseAccountTransport.fetch }),
   fetchImpl: (...args) => isWebHost ? fetch(...args) : enterpriseAccountTransport.fetch(...args),
 });

@@ -137,3 +137,12 @@ node examples/server-app-knowledge/verify.mjs /tmp/moss-server-app-demo-bgd/demo
 ```
 
 验收脚本只针对 181 的专用环境，创建或复用知识库实例，测试期间替换演示授权文件，结束时恢复两名演示员工各自的单库授权。
+
+## 员工 WebUI 阶段
+
+Web Host 使用发起操作的浏览器登录会话取得员工令牌。每次发送 MCP 请求重新检查该登录的有效期和归属。云端路由保留工作环境的认证路径，并对目录和绑定请求校验员工属于当前环境。控制面管理接口只有管理后台可以访问。测试在本机启动真实 Web Host，以员工身份登录网页，经标准浏览器传输完成资源勾选、读取 Skill、调用工具、查看回复和登出，后台服务连接 181。云端代理的路由和归属另经 gateway 测试验证。
+
+```sh
+(cd ui && env -u ELECTRON_RUN_AS_NODE MOSS_DEMO_WEB=1 MOSS_DEMO_ACCOUNTS=/tmp/moss-server-app-demo-bgd/demo-accounts.json ./node_modules/.bin/electron tests/helpers/server-app-demo-main.mjs)
+node --test cloud/tests/gateway.test.mjs ui/tests/web-host.test.mjs
+```

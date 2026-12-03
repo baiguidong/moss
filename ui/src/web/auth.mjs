@@ -62,6 +62,12 @@ export function createWebAuth({ home, env = process.env, fetchImpl = fetch, onSe
   return {
     mode: serverUrl ? 'server' : 'token', tokenPath,
     getHostAccessToken: () => hostAccessToken,
+    serverAppConnection(loginId) {
+      const entry = sessions.get(loginId);
+      if (!serverUrl || !entry?.accessToken || entry.expiresAt <= Date.now()) throw new Error('请登录当前企业工作环境。');
+      return { serverUrl, authToken: entry.accessToken, loginId, headers: env.MOSS_WEB_CONTROL_TOKEN
+        ? { 'X-Moss-Environment': env.MOSS_ENVIRONMENT_ID, 'X-Moss-Host-Token': env.MOSS_WEB_CONTROL_TOKEN } : {} };
+    },
     sessionMaxAge: id => Math.max(0, Math.floor(((sessions.get(id)?.expiresAt ?? 0) - Date.now()) / 1000)),
     beginOidc,
     completeOidc,

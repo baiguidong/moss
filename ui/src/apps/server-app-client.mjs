@@ -7,12 +7,13 @@ export const serverAppName = (id) => 'enterprise_' + id.slice(prefix.length)
 
 export function createServerAppClient({ resolveConnection, fetchImpl = fetch }) {
   const leases = new Map()
-  async function account() {
-    const { serverUrl, authToken, headers } = await resolveConnection()
+  async function account(boundLogin) {
+    const { serverUrl, authToken, headers, loginId } = await resolveConnection(boundLogin)
     const { userId, orgId } = decodeAccessTokenIdentity(authToken)
     if (!authToken || !userId || !orgId) throw new Error('请登录 Moss Server')
-    const origin = new URL(serverUrl).origin
-    return { origin, authToken, headers, orgId, userId }
+    const server = new URL(serverUrl)
+    const origin = server.origin + server.pathname.replace(/\/+$/, '')
+    return { origin, authToken, headers, orgId, userId, loginId }
   }
   async function json(conn, path, method = 'GET', data) {
     const response = await fetchImpl(conn.origin + path, {
@@ -97,24 +98,25 @@ export function createServerAppClient({ resolveConnection, fetchImpl = fetch }) 
       transports.set(name, async (input, init = {}) => {
         if (String(input) !== url || record.deleted || !record.appIds?.includes(id))
           throw new Error('企业应用的会话授权已变化')
-        const current = await account()
+        const current = await account(conn.loginId)
         if (current.origin !== conn.origin || current.orgId !== conn.orgId || current.userId !== conn.userId)
           throw new Error('企业账号已变更')
         const key = record.id + '/' + id
         let pending = leases.get(key)
         const previous = pending && (await pending)
-        if (!previous || previous.user !== current.userId || previous.expires < Date.now() + 15000) {
+        if (!previous || previous.user !== current.userId || previous.loginId !== current.loginId || previous.expires < Date.now() + 15000) {
           pending = json(current, '/api/v1/server-app-bindings', 'POST', {
             sessionId: record.id,
             instanceId: app.instanceId,
             generation: app.generation ?? 1,
-          }).then((lease) => ({ ...lease, user: current.userId, org: current.orgId, origin: current.origin }))
+          }).then((lease) => ({ ...lease, loginId: current.loginId, user: current.userId, org: current.orgId, origin: current.origin }))
           leases.set(key, pending)
         }
         try {
           const lease = await pending
           if (!record.appIds.includes(id) || leases.get(key) !== pending) throw new Error('企业应用已从会话移除')
           const headers = new Headers(init.headers)
+          for (const [field, value] of Object.entries(current.headers || {})) headers.set(field, value)
           headers.set('authorization', 'Bearer ' + lease.token)
           const response = await fetchImpl(url, { ...init, headers, credentials: 'omit', redirect: 'error' })
           if ((response.status === 401 || response.status === 403) && leases.get(key) === pending)

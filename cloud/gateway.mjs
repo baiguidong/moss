@@ -247,6 +247,26 @@ export async function startGateway({ env = process.env, docker = new Docker(), r
           }
           return json(res, response.status, payload);
         }
+        const appMcp = req.method === 'POST' && /^\/api\/v1\/server-apps\/[a-zA-Z0-9_-]+\/mcp$/.test(endpoint);
+        if (authBase && (appMcp || (req.method === 'GET' && endpoint === '/api/v1/server-apps') ||
+          (['POST', 'DELETE'].includes(req.method) && endpoint === '/api/v1/server-app-bindings'))) {
+          const authorization = req.headers.authorization || '';
+          if (!appMcp) {
+            const identity = await authRequest(authBase, '/api/v1/auth/me', null, authorization.replace(/^Bearer /, ''));
+            if (!sameIdentity(identity, row)) return json(res, 403, { error: 'Host ownership mismatch' });
+          }
+          const controller = new AbortController();
+          res.once('close', () => controller.abort());
+          const response = await fetch(authBase + endpoint, { method: req.method, redirect: 'error',
+            headers: { Authorization: authorization, 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream',
+              ...(req.headers['mcp-protocol-version'] ? { 'MCP-Protocol-Version': req.headers['mcp-protocol-version'] } : {}) },
+            ...(req.method === 'GET' ? {} : { body: JSON.stringify(await readJson(req)) }),
+            signal: AbortSignal.any([controller.signal, AbortSignal.timeout(60000)]) });
+          res.writeHead(response.status, { 'Content-Type': response.headers.get('content-type') || 'application/json', 'Cache-Control': 'no-store' });
+          if (response.body) await pipeline(Readable.fromWeb(response.body), res);
+          else res.end();
+          return;
+        }
         if (!authBase && req.method === 'GET' && endpoint === '/api/v1/bootstrap') return json(res, 200, { capabilities: {} });
         if (authBase && req.method === 'GET' && (endpoint === '/api/v1/managed-resources/manifest' ||
           /^\/api\/v1\/managed-resources\/(skill|expert)\/[a-zA-Z0-9_-]+\/download$/.test(endpoint))) {

@@ -93,6 +93,15 @@ test('gateway authenticates routing, strips client credentials, closes WS on log
   assert.deepEqual(await (await managed('manifest')).json(), { enabled: true, userId: 'alice', resources: [] });
   assert.deepEqual(new Uint8Array(await (await managed('skill/skill-1/download')).arrayBuffer()), Uint8Array.of(80, 75, 0, 255));
   assert.equal((await managed('skills/install', 'POST')).status, 404);
+  const employeeRoute = (name, user = 'alice', method = 'GET') => fetch(base() + '/_moss-auth/api/v1/' + name, {
+    method, headers: { 'X-Moss-Environment': personal.id, 'X-Moss-Host-Token': personal.controlToken, Authorization: 'Bearer ' + user },
+    ...(method === 'GET' ? {} : { body: '{}' }),
+  });
+  assert.equal((await employeeRoute('server-apps')).status, 200);
+  assert.equal((await employeeRoute('server-apps', 'bob')).status, 403);
+  assert.equal((await employeeRoute('admin/server-apps/market')).status, 404);
+  assert.equal((await employeeRoute('server-app-bindings', 'bob', 'POST')).status, 403);
+  assert.equal((await employeeRoute('server-apps/instance/mcp', 'alice', 'POST')).status, 200);
   const config = await fetch(base() + '/_moss-auth/web-config', { headers: { 'X-Moss-Environment': personal.id, 'X-Moss-Host-Token': personal.controlToken } });
   assert.equal((await config.json()).origin, env.MOSS_WEB_ORIGIN);
   const account = await (await fetch(base() + '/api/auth', { headers: { Cookie: ca } })).json();

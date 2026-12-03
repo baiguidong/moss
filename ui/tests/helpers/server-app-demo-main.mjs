@@ -19,7 +19,12 @@ const login = await fetch(base + '/api/v1/auth/login', {
   body: JSON.stringify({ username: 'demo-member-a', password: accounts.a }),
 })
 assert.ok(login.ok)
-const { access_token } = await login.json()
+const { access_token, user, organization } = await login.json()
+const webMode = process.env.MOSS_DEMO_WEB === '1'
+if (webMode) Object.assign(process.env, {
+  MOSS_WEB_MODE: '1', MOSS_WEB_AUTH_SERVER: base, MOSS_WEB_OWNER_ID: user.id,
+  MOSS_WEB_OWNER_ORG_ID: organization.id, MOSS_WEB_PORT: '0', MOSS_WEB_HOST: '127.0.0.1',
+})
 let phase = 0,
   failure,
   resourceName
@@ -116,9 +121,7 @@ await writeFile(
     url: 'http://127.0.0.1:' + model.address().port,
     apiKey: 'demo-model',
     permissionMode: 'bypassPermissions',
-    enterpriseAccountServerUrl: base,
-    enterpriseAccountAccessToken: access_token,
-    enterpriseAccountUserEmail: 'demo-member-a',
+    ...(webMode ? {} : { enterpriseAccountServerUrl: base, enterpriseAccountAccessToken: access_token, enterpriseAccountUserEmail: 'demo-member-a' }),
   }),
   { mode: 0o600 },
 )
@@ -126,12 +129,30 @@ app.setAppPath(fileURLToPath(new URL('../..', import.meta.url)))
 const workspace = path.join(root, 'workspace')
 await mkdir(workspace)
 let win
-const ready = new Promise((resolve) =>
+const ready = webMode ? startBrowser() : new Promise((resolve) =>
   app.once('browser-window-created', (_event, window) => {
     win = window
     window.webContents.once('did-finish-load', resolve)
   }),
 )
+async function startBrowser() {
+  // The real Web Host picks a free port and reports it after registering its handlers.
+  const port = await new Promise(resolve => {
+    const write = process.stdout.write
+    process.stdout.write = function(buffer, ...args) {
+      const match = /\[moss-web\] Ready on [^ ]+:(\d+)/.exec(String(buffer))
+      if (match) { process.stdout.write = write; resolve(Number(match[1])) }
+      return write.call(this, buffer, ...args)
+    }
+  })
+  win = new BrowserWindow({ show: false, webPreferences: { partition: 'server-app-demo-employee' } })
+  const origin = 'http://127.0.0.1:' + port
+  await win.loadURL(origin + '/api/auth')
+  const status = await win.webContents.executeJavaScript('fetch("/api/login", { method:"POST", headers:{"content-type":"application/json"}, body:' +
+    JSON.stringify(JSON.stringify({username:'demo-member-a', password: accounts.a})) + ' }).then(r=>r.status)')
+  assert.equal(status, 200)
+  await win.loadURL(origin)
+}
 async function run() {
   try {
     await ready
@@ -165,7 +186,7 @@ async function run() {
     await adminAction('停用')
     await until(() => adminJs("document.body.innerText.includes('已停用')"), '停用结果')
     await adminAction('发布给全员')
-    await until(() => adminJs("document.body.innerText.includes('已发布')"), '重新发布结果')
+    await until(() => adminJs("!document.body.innerText.includes('已停用') && ![...document.querySelectorAll('button')].find(b=>b.textContent==='准备版本')?.disabled"), '重新发布结果')
     assert.equal(await adminJs("document.querySelector('input[type=password]').value"), '')
     await adminAction('准备版本')
     await until(() => adminJs("document.body.innerText.includes('+ expense_policy')"), '升级能力差异')
@@ -251,6 +272,12 @@ async function run() {
     assert.notEqual(after.find(a => a.displayName === finance.displayName)?.id, finance.id)
     adminWindow.close()
     console.log('PASS actual admin upgrade/rollback, v2 desktop tool discovery and both Skills')
+    if (webMode) {
+      const status = await js('fetch("/api/logout", {method:"POST"}).then(r=>r.status)')
+      assert.equal(status, 200)
+      assert.equal(await js('fetch("/api/auth").then(r=>r.json()).then(r=>r.authenticated)'), false)
+      console.log('PASS browser WebUI, authenticated employee session, live MCP conversation and logout')
+    }
     await rm(root, { recursive: true, force: true })
     app.exit(0)
   } catch (error) {
