@@ -149,7 +149,7 @@ export async function installAppArchive(runtime, archivePath, options = {}) {
   const staging = await fsp.mkdtemp(path.join(os.tmpdir(), 'moss-app-install-'))
   try {
     options.onProgress?.({ phase: 'extracting' })
-    if (!await runtime.extractArchive?.(archivePath, staging)) await extractAppArchive(archivePath, staging)
+    if (!await runtime?.extractArchive?.(archivePath, staging)) await extractAppArchive(archivePath, staging)
     const install = options.installPackage || (packageRoot => runtime.installFromDirectory(packageRoot))
     let packageRoot = staging
     if (!fs.existsSync(path.join(packageRoot, 'app.moss.json'))) {
@@ -185,7 +185,7 @@ async function installOfflineApp(runtime, staging, marker, install) {
   }
   const packageRoot = path.join(staging, 'app')
   const archive = path.join(staging, marker.appArchive)
-  if (!await runtime.extractArchive?.(archive, packageRoot)) await extractAppArchive(archive, packageRoot)
+  if (!await runtime?.extractArchive?.(archive, packageRoot)) await extractAppArchive(archive, packageRoot)
   const { manifest } = await validateAppPackage(packageRoot)
   if (marker.appId !== manifest.id || marker.version !== manifest.version) throw new Error('离线包与内含 App 的标识或版本不匹配。')
 
