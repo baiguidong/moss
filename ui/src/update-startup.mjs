@@ -4,7 +4,7 @@ import semver from 'semver';
 import { createMacUpdateService } from './mac-update-service.mjs';
 import { createWindowsStage, windowsInstallRoot } from './windows-update-stage.mjs';
 
-export async function applyPreparedUpdate({ app, platform, executable }) {
+export async function applyPreparedUpdate({ app, platform, executable, hostdClient }) {
   const directory = app.getPath('userData');
   const prefsPath = path.join(directory, 'update-preferences.json');
   const prefs = JSON.parse(await fs.readFile(prefsPath, 'utf8').catch(error => {
@@ -18,8 +18,8 @@ export async function applyPreparedUpdate({ app, platform, executable }) {
     || !semver.gt(candidate.version, version) || ready.id !== candidate.id || !/^[a-f0-9]{64}$/.test(ready.id)) return false;
   const quit = () => app.exit(0);
   const root = platform === 'win32' && windowsInstallRoot(executable, version);
-  const service = root ? createWindowsStage({ root, quit }) : platform === 'darwin'
-    ? createMacUpdateService({ executable, downloader: {}, quit, logPath: path.join(directory, 'update-install.log') }) : null;
+  const service = root ? createWindowsStage({ root, quit, hostdClient }) : platform === 'darwin'
+    ? createMacUpdateService({ executable, hostdClient, downloader: {}, quit, logPath: path.join(directory, 'update-install.log') }) : null;
   if (!service) return false;
   // Consume this automatic attempt before handing off, including after crashes.
   delete prefs.ready;
@@ -31,8 +31,9 @@ export async function applyPreparedUpdate({ app, platform, executable }) {
   return true;
 }
 
-export async function acknowledgeUpdateWindow({ app, platform, executable, token }) {
+export async function acknowledgeUpdateWindow({ app, platform, executable, token, hostdClient }) {
   if (!/^[a-f0-9]{32}$/i.test(token || '')) return;
   const directory = platform === 'win32' ? path.dirname(executable) : app.getPath('userData');
+  await hostdClient.ensureUpdateHost(app.getVersion(), true);
   await fs.writeFile(path.join(directory, '.ready-' + token), app.getVersion(), { flag: 'wx', mode: 0o600 });
 }

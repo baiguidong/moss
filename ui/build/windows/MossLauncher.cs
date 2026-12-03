@@ -25,11 +25,14 @@ class MossLauncher {
     return "\"" + Regex.Replace(value, "(\\\\*)(\u0022|$)", m =>
       new string('\\', m.Groups[1].Length * 2) + (m.Groups[2].Length == 0 ? "" : "\\\"")) + "\"";
   }
-  static Process Start(string version, string[] args, string token) {
+  static Process Start(string version, string[] args, string token, bool rollback = false) {
     var info = new ProcessStartInfo(Exe(version), String.Join(" ", args.Select(Quote))) { UseShellExecute = false };
     info.EnvironmentVariables.Remove("MOSS_SWITCH_VERSION");
     info.EnvironmentVariables.Remove("MOSS_SWITCH_PID");
+    info.EnvironmentVariables.Remove("MOSS_UPDATE_HEALTH");
+    info.EnvironmentVariables.Remove("MOSS_UPDATE_ROLLBACK");
     if (token != null) info.EnvironmentVariables["MOSS_UPDATE_HEALTH"] = token;
+    if (rollback) info.EnvironmentVariables["MOSS_UPDATE_ROLLBACK"] = "1";
     return Process.Start(info);
   }
   static void Commit(string version) {
@@ -84,15 +87,24 @@ class MossLauncher {
           if (File.ReadAllText(Current).Trim() != current) throw new IOException("安装位置已发生变化，请重新打开 Moss。");
           string token = Guid.NewGuid().ToString("N");
           string ack = Path.Combine(Root, "versions", target, ".ready-" + token);
-          using (var app = Start(target, args, token)) {
+          Process next;
+          try { next = Start(target, args, token); }
+          catch (System.ComponentModel.Win32Exception) { Start(current, args, null, true); return 1; }
+          using (var app = next) {
             wait.Restart();
             while (!File.Exists(ack)) {
               Application.DoEvents();
               if (app.WaitForExit(80)) {
-                Start(current, args, null);
-                throw new IOException("新版未能启动，已打开原版本。");
+                Start(current, args, null, true);
+                return 1;
               }
-              if (wait.ElapsedMilliseconds > 120000) throw new IOException("新版尚未确认就绪，已保留原版本。");
+              if (wait.ElapsedMilliseconds > 120000) {
+                app.CloseMainWindow();
+                if (!app.WaitForExit(5000)) app.Kill();
+                if (!app.WaitForExit(5000)) throw new IOException("新版仍在运行，已保留原版本。");
+                Start(current, args, null, true);
+                return 1;
+              }
             }
             Commit(target);
             File.Delete(ack);

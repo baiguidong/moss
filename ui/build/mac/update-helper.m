@@ -14,7 +14,9 @@ static NSRunningApplication *launch(NSString *path, NSString *token) {
     config.createsNewApplicationInstance = YES;
     NSMutableDictionary *env = [NSProcessInfo.processInfo.environment mutableCopy];
     [env removeObjectForKey:@"MOSS_UPDATE_HEALTH"];
+    [env removeObjectForKey:@"MOSS_UPDATE_ROLLBACK"];
     if (token) env[@"MOSS_UPDATE_HEALTH"] = token;
+    else env[@"MOSS_UPDATE_ROLLBACK"] = @"1";
     config.environment = env;
     __block BOOL done = NO;
     __block NSRunningApplication *running = nil;
@@ -75,8 +77,15 @@ int main(int argc, const char **argv) {
             if ([NSFileManager.defaultManager fileExistsAtPath:ack])
                 [NSFileManager.defaultManager removeItemAtPath:ack error:NULL];
             else if (!running.terminated) {
-                NSLog(@"Moss window readiness timed out; preserved previous bundle at %@", replacement);
-                return 6;
+                [running terminate];
+                for (int i = 0; i < 50 && !running.terminated; ++i) usleep(100000);
+                if (!running.terminated) [running forceTerminate];
+                for (int i = 0; i < 50 && !running.terminated; ++i) usleep(100000);
+                if (!running.terminated) {
+                    NSLog(@"New Moss is still running; preserved previous bundle at %@", replacement);
+                    return 6;
+                }
+                running = nil;
             } else running = nil;
         }
         if (!running) {

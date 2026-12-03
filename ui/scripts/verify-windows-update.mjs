@@ -4,6 +4,7 @@ import { spawn, execFileSync } from 'node:child_process';
 import { once } from 'node:events';
 import { setTimeout as delay } from 'node:timers/promises';
 import { randomBytes, createHash } from 'node:crypto';
+import { createHostdClient } from '../src/resource-monitor/hostd-client.mjs';
 import { createWindowsStage } from '../src/windows-update-stage.mjs';
 
 async function waitFor(check, label) {
@@ -31,11 +32,15 @@ export async function verifyWindowsUpdate(installDir, setup, home) {
   const before = path.join(old, '.ready-' + token);
   const id = createHash('sha256').update(setup).digest('hex');
   const candidate = { version, id, asset: { windowsStage: 1 } };
-  const stage = createWindowsStage({ root: installDir });
+  const hostdClient = createHostdClient({ home, executable: path.join(old, 'resources', 'hostd', 'moss-hostd.exe') });
+  const stage = createWindowsStage({ root: installDir, hostdClient });
+
   try {
     await waitFor(() => fs.access(before).then(() => true, () => false), 'old window and session list');
+    if (!(await hostdClient.health()).capabilities?.includes('updateStage')) throw Error('Update staging capability missing');
     await stage.stage(candidate, setup);
     if (!await stage.prepared(candidate) || app.exitCode !== null) throw Error('Background stage affected running Moss');
+    await hostdClient.handoff(candidate);
     const helper = spawn(launcher, [], { env: { ...env, MOSS_SWITCH_VERSION: version, MOSS_SWITCH_PID: String(app.pid) }, stdio: 'ignore' });
     const closed = once(helper, 'exit');
     await delay(1200);
@@ -43,6 +48,10 @@ export async function verifyWindowsUpdate(installDir, setup, home) {
     app.kill();
     await waitFor(async () => (await fs.readFile(current, 'utf8')).trim() === version, 'new main window and launcher commit');
     if ((await closed)[0] !== 0) throw Error('Moss launcher failed');
+    const handoff = JSON.parse(await fs.readFile(path.join(home, 'hostd/update-handoff.json'), 'utf8'));
+    if (handoff.phase !== 'ready' || handoff.candidateId !== id || handoff.instanceId === handoff.previousInstance) {
+      throw Error('New desktop did not confirm its own hostd');
+    }
     console.log('Verified background preparation, repeated shortcut activation and new session-list readiness.');
   } finally {
     if (app.exitCode === null) app.kill();

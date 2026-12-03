@@ -159,12 +159,12 @@ export class AppProcessSupervisor {
     return [...this.definitions.keys()].map((key) => this.status(key))
   }
 
-  listUnmanagedOccupants(ownerKey) {
+  listUnmanagedOccupants(ownerKey, inspectProcesses) {
     const liveMarkers = new Set()
     for (const hosted of this.processes.values()) {
       if (hosted.childIdentity && hosted.lease && isChildRunning(hosted.child)) liveMarkers.add(hosted.lease.marker)
     }
-    return this.leases.listOccupants(ownerKey, liveMarkers)
+    return this.leases.listOccupants(ownerKey, liveMarkers, inspectProcesses)
   }
 
   recoverOrphans() { return this.leases.recoverAll() }

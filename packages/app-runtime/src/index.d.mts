@@ -183,6 +183,14 @@ export class AppPackageStore {
   removeApp(appId: string): Promise<void>
 }
 
+type InspectProcesses = (queries: Array<{ pid: number; marker?: string }>) => Promise<Array<{
+  pid: number
+  state: 'alive' | 'missing' | 'unavailable'
+  started?: string
+  treeExists?: boolean
+  markerMatches: boolean
+}> | null>
+
 export class AppProcessSupervisor {
   constructor(options?: Record<string, any>)
   recoverOrphans(): Promise<Error[]>
@@ -190,7 +198,9 @@ export class AppProcessSupervisor {
   unregister(key: string): void
   status(key: string): any
   listStatuses(): any[]
-  listUnmanagedOccupants(ownerKey: string): Promise<Array<{ appId: string; instanceId: string; leaseId: string; ownerPid: number | null; pid: number | null; state: string }>>
+  listUnmanagedOccupants(ownerKey: string, inspectProcesses?: InspectProcesses): Promise<Array<{
+    appId: string; instanceId: string; leaseId: string; ownerPid: number | null; pid: number | null; state: string
+  }>>
   start(key: string, options?: Record<string, any>): Promise<any>
   stop(key: string): Promise<any>
   restart(key: string): Promise<any>

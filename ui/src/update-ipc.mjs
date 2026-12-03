@@ -10,6 +10,7 @@ import { createDownloadService, promoteMacUpdateBase, verifyUpdateFile } from '.
 import { createWindowsStage, windowsInstallRoot } from './windows-update-stage.mjs';
 import { createMacUpdateService } from './mac-update-service.mjs';
 import { createAutoUpdaterService } from './auto-updater-service.mjs';
+import { startUpdateSchedule } from './update-schedule.mjs';
 import { createUpdateCoordinator } from './update-coordinator.mjs';
 import { registerUpdateHandlers } from './update-ipc-handlers.mjs';
 
@@ -17,9 +18,7 @@ const { app, shell, powerMonitor } = electron;
 const DEFAULT_REPO = 'baiguidong/moss';
 let mainWindow = null;
 let coordinator;
-let startupTimer;
-let interval;
-let lastCheck = 0;
+let schedule;
 let finishPromotion;
 
 export async function confirmUpdateCache() {
@@ -31,7 +30,7 @@ export async function confirmUpdateCache() {
 
 export function setMainWindowRef(win) { mainWindow = win; }
 
-export async function initUpdateIpcHandlers({ prepareForInstall, getInstallBlockers }) {
+export async function initUpdateIpcHandlers({ prepareForInstall, getInstallBlockers, hostdClient }) {
   const portable = Boolean(process.env.PORTABLE_EXECUTABLE_FILE || process.env.PORTABLE_EXECUTABLE_DIR);
   const root = process.platform === 'win32' && windowsInstallRoot(process.execPath, app.getVersion());
   const capabilities = getUpdateCapabilities({
@@ -54,18 +53,20 @@ export async function initUpdateIpcHandlers({ prepareForInstall, getInstallBlock
   if (capabilities.mode === 'nativeUpdater' && process.platform === 'win32') {
     const { WindowsUpdateDownloader } = await import('./windows-update-downloader.mjs');
     windowsUpdater = new WindowsUpdateDownloader();
+    windowsUpdater.hostdClient = hostdClient;
   }
+  const verify = (file, asset, signal) => verifyUpdateFile(file, asset, signal, hostdClient);
   async function promote() {
     if (baseFile) {
       try {
-        if (await promoteMacUpdateBase({ directory, arch: process.arch, currentVersion, attempt })) baseVersion = currentVersion;
+        if (await promoteMacUpdateBase({ directory, arch: process.arch, currentVersion, attempt, verify })) baseVersion = currentVersion;
       } catch (error) { log.warn('Update base cache', error.message); }
     }
     if (windowsUpdater && root && attempt.version === currentVersion) {
       const helper = await windowsUpdater.getOrCreateDownloadHelper();
       const name = `Moss-Setup-${currentVersion}-${process.arch}.exe`;
       if (attempt.asset?.name === name && attempt.path === path.join(helper.cacheDirForPendingUpdate, name)) {
-        await verifyUpdateFile(attempt.path, attempt.asset);
+        await verify(attempt.path, attempt.asset);
         const base = path.join(helper.cacheDir, 'installer.exe');
         await fs.promises.copyFile(attempt.path, base + '.tmp');
         await fs.promises.rename(base + '.tmp', base);
@@ -90,20 +91,20 @@ export async function initUpdateIpcHandlers({ prepareForInstall, getInstallBlock
     fs.renameSync(`${prefsPath}.tmp`, prefsPath);
   }
   const expectedBase = finishPromotion && attempt.version === currentVersion ? currentVersion : baseVersion;
-  const downloader = createDownloadService({ directory, baseVersion: expectedBase,
+  const downloader = createDownloadService({ directory, hostdClient, baseVersion: expectedBase,
     baseFile: expectedBase === currentVersion ? baseFile : undefined, fetchImpl: fetchElectronUpdate });
   let nativeUpdater;
   if (capabilities.mode === 'nativeUpdater' && capabilities.platform === 'darwin') {
-    nativeUpdater = createMacUpdateService({ executable: process.execPath, downloader, quit: () => app.quit(),
+    nativeUpdater = createMacUpdateService({ hostdClient, executable: process.execPath, downloader, verify, quit: () => app.quit(),
       logPath: path.join(app.getPath('userData'), 'update-install.log') });
   } else if (capabilities.mode === 'nativeUpdater') {
-    nativeUpdater = createAutoUpdaterService({ updater: windowsUpdater, logger: log });
-    if (root) Object.assign(nativeUpdater, createWindowsStage({ root, quit: () => app.quit(), fullInstaller: nativeUpdater.install }));
+    nativeUpdater = createAutoUpdaterService({ updater: windowsUpdater, verify, logger: log });
+    if (root) Object.assign(nativeUpdater, createWindowsStage({ hostdClient, root, quit: () => app.quit(), fullInstaller: nativeUpdater.install }));
   }
   coordinator = createUpdateCoordinator({
     currentVersion, capabilities, releasePage: `https://github.com/${DEFAULT_REPO}/releases`, preferences,
     savePreferences,
-    releases: createReleaseService({ repo: DEFAULT_REPO, currentVersion, capabilities, fetchImpl: fetchElectronUpdate }),
+    releases: createReleaseService({ hostdClient, repo: DEFAULT_REPO, currentVersion, capabilities, fetchImpl: fetchElectronUpdate }),
     downloader,
     nativeUpdater, prepareForInstall, getInstallBlockers,
     openPath: file => shell.openPath(file), showItemInFolder: file => shell.showItemInFolder(file),
@@ -114,22 +115,17 @@ export async function initUpdateIpcHandlers({ prepareForInstall, getInstallBlock
   registerUpdateHandlers({ ipcMain, coordinator, getWindow: () => mainWindow, openExternal: url => shell.openExternal(url) });
 }
 
-export function startUpdateChecks() {
-  if (!app.isPackaged || process.env.MOSS_DISABLE_AUTO_UPDATE === 'true' || process.env.CI === 'true' || interval) return;
-  const check = () => {
-    if (Date.now() - lastCheck < 60_000) return;
-    lastCheck = Date.now();
-    void coordinator.backgroundCheck().catch(error => log.warn('Background update', error));
-  };
-  startupTimer = setTimeout(check, 5000);
-  interval = setInterval(check, 6 * 60 * 60 * 1000);
-  startupTimer.unref?.();
-  interval.unref?.();
-  powerMonitor.on('resume', check);
+export function startUpdateChecks(hostdClient) {
+  if (!app.isPackaged || process.env.MOSS_DISABLE_AUTO_UPDATE === 'true' || process.env.CI === 'true' || schedule) return;
+  schedule = startUpdateSchedule({
+    client: hostdClient,
+    check: () => coordinator.backgroundCheck(),
+    onError: error => log.warn('Background update', error),
+  });
+  powerMonitor.on('resume', schedule.resume);
   app.once('will-quit', () => {
-    clearTimeout(startupTimer);
-    clearInterval(interval);
-    powerMonitor.off('resume', check);
+    powerMonitor.off('resume', schedule.resume);
+    schedule.stop();
     coordinator.dispose();
   });
 }

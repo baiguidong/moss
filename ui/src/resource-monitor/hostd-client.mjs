@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { once } from 'node:events';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs/promises';
 import http from 'node:http';
@@ -9,10 +10,10 @@ import { setTimeout as delay } from 'node:timers/promises';
 
 const unavailable = error => ['ENOENT', 'ECONNREFUSED', 'ECONNRESET', 'EPIPE', 'service_stopping'].includes(error?.code);
 
-function getJson(socketPath, route, body, method = body ? 'PUT' : 'GET', owner) {
+function getJson(socketPath, route, body, method = body ? 'PUT' : 'GET', owner, signal = AbortSignal.timeout(5000)) {
   return new Promise((resolve, reject) => {
     const request = http.request({ socketPath, path: route, method,
-      headers: { ...(body && { 'Content-Type': 'application/json' }), ...(owner && { 'X-Moss-Owner': owner }) }, agent: false, signal: AbortSignal.timeout(5000) }, response => {
+      headers: { ...(body && { 'Content-Type': 'application/json' }), ...(owner && { 'X-Moss-Owner': owner }) }, agent: false, signal }, response => {
       const chunks = [];
       let bytes = 0;
       response.on('error', reject);
@@ -35,10 +36,39 @@ function getJson(socketPath, route, body, method = body ? 'PUT' : 'GET', owner) 
   });
 }
 
+async function stageWithInstaller(socketPath, query, extract) {
+  const req = http.request({ socketPath, path: '/v1/updates/stage', method: 'POST', agent: false,
+    headers: { 'Content-Type': 'application/x-ndjson' } });
+  const controller = new AbortController();
+  let response, extractionError;
+  req.on('error', error => { controller.abort(error); response?.destroy(error); });
+  try {
+    const received = once(req, 'response');
+    req.write(JSON.stringify(query) + '\n');
+    [response] = await received;
+    response.on('close', () => controller.abort());
+    for await (const line of createInterface({ input: response, crlfDelay: Infinity })) {
+      const message = JSON.parse(line);
+      if (message.code) throw extractionError || Object.assign(new Error(message.message || message.code), { code: message.code });
+      if (message.result) return message.result;
+      if (!message.extractTo) throw new Error('hostd 返回无效的暂存请求。');
+      try { await extract(message.extractTo, controller.signal); }
+      catch (error) { extractionError = error; }
+      req.end(JSON.stringify({ extracted: !extractionError }) + '\n');
+    }
+    throw extractionError || new Error('hostd 暂存请求已中断。');
+  } finally {
+    controller.abort();
+    req.destroy();
+    response?.destroy();
+  }
+}
+
 export function createHostdClient({ home, executable, idle }) {
   const directory = path.join(home, 'hostd');
   let endpoint;
   let connecting;
+  let switching = false;
 
   async function discover() {
     const info = await fs.lstat(directory);
@@ -85,10 +115,12 @@ export function createHostdClient({ home, executable, idle }) {
 
   async function request(route, body, method, owner) {
     for (let attempt = 0; ; attempt++) {
+      if (switching) throw new Error('正在切换桌面版本。');
       if (!endpoint) {
         connecting ??= connect().finally(() => { connecting = null; });
         endpoint = await connecting;
       }
+      if (switching) throw new Error('正在切换桌面版本。');
       const current = endpoint;
       try { return await getJson(current, route, body, method, owner); }
       catch (error) {
@@ -104,6 +136,139 @@ export function createHostdClient({ home, executable, idle }) {
   let pids = [];
   const register = () => request(`/v1/resources/targets/${host}`, { rootPid: process.pid, pids });
   return {
+    async handoff(candidate) {
+      const health = await request('/v1/health');
+      if (!health.capabilities?.includes('updateHandoff')) return;
+      const socket = endpoint;
+      switching = true;
+      try {
+        // Do not auto-retry or reconnect the retiring binary after submitting.
+        try {
+          await getJson(socket, '/v1/updates/handoff', { instanceId: health.instanceId, executable,
+            from: health.version, to: candidate.version, candidateId: candidate.id }, 'POST');
+        } catch (error) {
+          // Shutdown can close the response after the journal has been committed.
+          const receipt = await fs.readFile(path.join(directory, 'update-handoff.json'), 'utf8')
+            .then(JSON.parse).catch(() => null);
+          if (receipt?.phase !== 'switching' || receipt.previousInstance !== health.instanceId
+            || receipt.candidateId !== candidate.id || receipt.to !== candidate.version) throw error;
+        }
+        const deadline = Date.now() + 15_000;
+        while (await fs.readFile(path.join(directory, 'endpoint'), 'utf8').catch(error => {
+          if (error.code !== 'ENOENT') throw error;
+        }) === socket) {
+          if (Date.now() >= deadline) throw new Error('等待旧后台服务退出超时。');
+          await delay(50);
+        }
+      } catch (error) {
+        switching = false;
+        throw error;
+      } finally { endpoint = undefined; }
+    },
+    resumeAfterHandoff() { switching = false; },
+    async ensureUpdateHost(version, acknowledge = false) {
+      const deadline = Date.now() + 85_000;
+      for (;;) {
+        const health = await request('/v1/health');
+        if (health.version === version && health.capabilities?.includes('updateHandoff')) {
+          try {
+            return await request(acknowledge ? '/v1/updates/ready' : '/v1/updates/identity',
+              { instanceId: health.instanceId, executable, to: version }, 'POST');
+          } catch (error) {
+            if (!['instance_changed', 'update_binary_mismatch'].includes(error.code)) throw error;
+          }
+        }
+        // Legacy hosts have no retirement API. Health probes do not renew the
+        // lease. Let the old service finish work and release its process lock.
+        if (Date.now() >= deadline) throw new Error('未能启动与新版桌面匹配的后台服务。');
+        await delay(250);
+      }
+    },
+    async stageUpdate(query, { prepared = false, extract } = {}) {
+      const health = await request('/v1/health');
+      if (!health.capabilities?.includes('updateStage')) return undefined;
+      const route = prepared ? '/v1/updates/stage/prepared' : '/v1/updates/stage';
+      try {
+        if (!extract) return await getJson(endpoint, route, query, 'POST', undefined, new AbortController().signal);
+        return await stageWithInstaller(endpoint, query, extract);
+      } catch (error) {
+        // Another desktop installation can already own this profile's daemon.
+        if (error.code === 'stage_install_mismatch') return undefined;
+        throw error;
+      }
+    },
+    async verifyUpdate(filePath, asset, signal) {
+      const health = await request('/v1/health');
+      signal?.throwIfAborted();
+      if (!health.capabilities?.includes('updateTransfer')) return undefined;
+      return getJson(endpoint, '/v1/updates/verify', { path: filePath, size: asset.size, sha512: asset.sha512 },
+        'POST', undefined, signal || new AbortController().signal);
+    },
+    async transferUpdate(options) {
+      const health = await request('/v1/health');
+      options.signal?.throwIfAborted();
+      if (!health.capabilities?.includes('updateTransfer')) return undefined;
+      const { transferUpdate } = await import('../hostd-update-transfer.mjs');
+      return transferUpdate(endpoint, options);
+    },
+    async waitForUpdateCheck(schedule, signal) {
+      const health = await request('/v1/health');
+      signal.throwIfAborted();
+      if (!health.capabilities?.includes('updateSchedule')) return undefined;
+      const result = await getJson(endpoint, '/v1/updates/schedule/next', schedule, 'POST', undefined, signal);
+      if (!Number.isSafeInteger(result?.dueAt) || result.dueAt <= 0) throw new Error('hostd 返回无效的更新检查时间');
+      return result.dueAt;
+    },
+    async discoverUpdate(operation, query, read) {
+      const health = await request('/v1/health');
+      if (!health.capabilities?.includes('updateDiscovery')) return undefined;
+      const signal = AbortSignal.timeout(operation === 'withdrawn' ? 15_000 : 30_000);
+      const req = http.request({ socketPath: endpoint, path: `/v1/updates/${operation}`, method: 'POST', agent: false,
+        headers: { 'Content-Type': 'application/x-ndjson' }, signal });
+      // Request errors can also arrive after the response headers (e.g. timeout).
+      let response;
+      req.on('error', error => response?.destroy(error));
+      try {
+        const received = once(req, 'response');
+        req.write(JSON.stringify(query) + '\n');
+        [response] = await received;
+        if (response.statusCode !== 200) throw new Error(`hostd 更新请求失败（HTTP ${response.statusCode}）`);
+        for await (const line of createInterface({ input: response, crlfDelay: Infinity })) {
+          const message = JSON.parse(line);
+          if (message.error) throw new Error(message.error);
+          if (Object.hasOwn(message, 'result')) return message.result;
+          let reply;
+          try {
+            reply = { body: await read(message.url, { api: message.api === true, signal }) };
+          } catch (error) {
+            reply = { status: error.status, error: error.message || String(error) };
+          }
+          req.write(JSON.stringify(reply) + '\n');
+        }
+        throw new Error('hostd 更新请求已中断。');
+      } finally {
+        req.end();
+        response?.destroy();
+        req.destroy();
+      }
+    },
+    async inspectProcesses(queries) {
+      if (!queries.length) return [];
+      const health = await request('/v1/health');
+      if (!health.capabilities?.includes('processInspection')) return null;
+      const results = [];
+      for (let i = 0; i < queries.length; i += 256) {
+        const batch = queries.slice(i, i + 256);
+        const rows = await request('/v1/processes/inspect', batch, 'POST');
+        if (!Array.isArray(rows) || rows.length !== batch.length || rows.some((row, index) =>
+          row?.pid !== batch[index].pid || !['alive', 'missing', 'unavailable'].includes(row.state) ||
+          (row.state === 'alive' && (typeof row.started !== 'string' || !row.started.length)) || typeof row.markerMatches !== 'boolean')) {
+          throw new Error('hostd 返回无效的进程核验结果');
+        }
+        results.push(...rows);
+      }
+      return results;
+    },
     async track(targets) { pids = targets; await register(); },
     async snapshot(since) {
       const route = `/v1/resources/snapshot?host=${host}` + (since === undefined ? '' : `&since=${since}`);

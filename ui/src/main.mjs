@@ -489,9 +489,22 @@ if (!hasSingleInstanceLock) {
   await new Promise(() => {});
 }
 
+const hostdClient = desktopHostdClient(app, MOSS_HOME);
+
+if (app.isPackaged && (process.env.MOSS_UPDATE_HEALTH || process.env.MOSS_UPDATE_ROLLBACK === '1') && !isWebHost) {
+  try {
+    await hostdClient.ensureUpdateHost(app.getVersion(), process.env.MOSS_UPDATE_ROLLBACK === '1');
+    delete process.env.MOSS_UPDATE_ROLLBACK;
+  } catch (error) {
+    console.error('Unable to start updated host service', error);
+    app.exit(1);
+    await new Promise(() => {});
+  }
+}
+
 if (app.isPackaged && !isWebHost && !prepareInstall && !selfTestTarget && !process.env.PORTABLE_EXECUTABLE_FILE
   && process.env.MOSS_DISABLE_AUTO_UPDATE !== 'true') {
-  const switching = await applyPreparedUpdate({ app, platform: process.platform, executable: process.execPath })
+  const switching = await applyPreparedUpdate({ app, hostdClient, platform: process.platform, executable: process.execPath })
     .catch(error => { console.warn('Unable to activate prepared update', error); return false; });
   if (switching) await new Promise(() => {});
 }
@@ -915,7 +928,7 @@ const localSettingsAuthConfig = desktopSettingsStore.authConfig;
 let hostControl;
 let desktopSettingsState = desktopSettingsStore.state;
 let desktopSettings = desktopSettingsStore.value;
-const hostdClient = desktopHostdClient(app, MOSS_HOME);
+
 const stallDiagnostics = createStallDiagnostics({
   home: MOSS_HOME, version: app.getVersion(),
   heartbeat: (enabled, since) => hostdClient.heartbeat(enabled, since),
@@ -8527,7 +8540,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
   });
   }
   registerCronIpcHandlers({ ipcMain, mossHome: MOSS_HOME });
-  if (!isWebHost) await initUpdateIpcHandlers({ prepareForInstall: updateInstallPreparation.prepare, getInstallBlockers });
+  if (!isWebHost) await initUpdateIpcHandlers({ hostdClient, prepareForInstall: updateInstallPreparation.prepare, getInstallBlockers });
   registerDocumentIpcHandlers();
   registerLibreOfficeIpcHandlers();
   registerPreviewHistoryIpcHandlers();
@@ -8687,7 +8700,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     createWindow();
     if (!selfTestTarget) {
       initializeAutoUpdater();
-      startUpdateChecks();
+      startUpdateChecks(hostdClient);
     }
     appRuntimeRestoreController = new AbortController();
     const restoreSignal = appRuntimeRestoreController.signal;
@@ -9786,8 +9799,12 @@ ipcMain.handle('agent:list-sessions', (event) => {
   const token = process.env.MOSS_UPDATE_HEALTH;
   if (token && event.sender === mainWindow?.webContents) {
     delete process.env.MOSS_UPDATE_HEALTH;
-    void acknowledgeUpdateWindow({ app, platform: process.platform, executable: process.execPath, token }).then(confirmUpdateCache)
-      .catch(error => mossLog('warn', 'update', 'Unable to confirm update window', { error: String(error) }));
+    void acknowledgeUpdateWindow({ app, platform: process.platform, executable: process.execPath, token, hostdClient })
+      .then(() => confirmUpdateCache().catch(error => mossLog('warn', 'update', 'Unable to promote update cache', { error: String(error) })))
+      .catch(error => {
+        mossLog('error', 'update', 'Unable to confirm update window', { error: String(error) });
+        app.exit(1);
+      });
   }
   return summaries;
 });

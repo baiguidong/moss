@@ -71,10 +71,16 @@ export function assetFromChecksums(text, asset) {
   return { ...asset, sha512: Buffer.from(matches[0][1], 'hex').toString('base64') };
 }
 
-export function createReleaseService({ repo, currentVersion, capabilities, fetchImpl = fetch }) {
+export function createReleaseService({ repo, currentVersion, capabilities, fetchImpl = fetch, hostdClient }) {
+  const discovery = repo === 'baiguidong/moss' ? hostdClient : undefined;
+  const read = (url, options) => readText(url, { ...options, fetchImpl });
   return {
     async withdrawn(candidate) {
       try {
+        const migrated = await discovery?.discoverUpdate('withdrawn', {
+          tag: candidate.tag, name: candidate.asset.name, size: candidate.asset.size,
+        }, read);
+        if (migrated !== undefined) return migrated;
         const raw = await readText(`https://api.github.com/repos/${repo}/releases/tags/${encodeURIComponent(candidate.tag)}`, {
           fetchImpl, api: true, signal: AbortSignal.timeout(15000),
         });
@@ -84,6 +90,10 @@ export function createReleaseService({ repo, currentVersion, capabilities, fetch
       } catch (error) { return error.status === 404; }
     },
     async check() {
+      const migrated = await discovery?.discoverUpdate('check', {
+        currentVersion, platform: capabilities.platform, arch: capabilities.arch, packageType: capabilities.packageType,
+      }, read);
+      if (migrated !== undefined) return migrated;
       if (!semver.valid(currentVersion)) throw new Error('当前版本号无效，无法检查更新。');
       const options = { fetchImpl, signal: AbortSignal.timeout(30_000) };
       const releases = [];

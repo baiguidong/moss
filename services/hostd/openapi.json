@@ -611,6 +611,606 @@
           }
         }
       }
+    },
+    "/v1/processes/inspect": {
+      "post": {
+        "operationId": "inspectProcesses",
+        "summary": "Inspect lease process identities in input order. started is an opaque identity compatible with local lease files. treeExists, when supplied, also counts a surviving process group. Command lines stay inside hostd.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "maxItems": 256,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "pid"
+                  ],
+                  "properties": {
+                    "pid": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 4294967295
+                    },
+                    "marker": {
+                      "type": "string",
+                      "pattern": "^--moss-app-process=[a-f0-9-]{36}$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Per-process identity. unavailable means the identity could not be verified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "pid",
+                      "state",
+                      "markerMatches"
+                    ],
+                    "properties": {
+                      "pid": {
+                        "type": "integer"
+                      },
+                      "state": {
+                        "enum": [
+                          "alive",
+                          "missing",
+                          "unavailable"
+                        ]
+                      },
+                      "started": {
+                        "type": "string"
+                      },
+                      "treeExists": {
+                        "type": "boolean"
+                      },
+                      "markerMatches": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query"
+          },
+          "501": {
+            "description": "Unsupported platform"
+          }
+        }
+      }
+    },
+    "/v1/updates/check": {
+      "post": {
+        "operationId": "checkDesktopUpdate",
+        "summary": "Discover a stable desktop update",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCheck"
+              }
+            },
+            "application/x-ndjson": {
+              "schema": {
+                "type": "string"
+              },
+              "description": "Full-duplex newline-delimited JSON. First send the same query. For each service {url,api} line return {body} or {error,status}. The final line is {result} or {error}."
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UpdateCandidate"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "unsupported": {
+                          "const": true
+                        },
+                        "version": {
+                          "type": "string"
+                        },
+                        "htmlUrl": {
+                          "type": "string"
+                        },
+                        "reason": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unsupported",
+                        "version",
+                        "htmlUrl",
+                        "reason"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "application/x-ndjson": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Full-duplex newline-delimited JSON. First send the same query. For each service {url,api} line return {body} or {error,status}. The final line is {result} or {error}."
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid update query"
+          },
+          "502": {
+            "description": "Release lookup or verification failed"
+          }
+        }
+      }
+    },
+    "/v1/updates/withdrawn": {
+      "post": {
+        "operationId": "checkDesktopUpdateWithdrawal",
+        "summary": "Check whether a prepared release was withdrawn",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateWithdrawal"
+              }
+            },
+            "application/x-ndjson": {
+              "schema": {
+                "type": "string"
+              },
+              "description": "Full-duplex newline-delimited JSON. First send the same query. For each service {url,api} line return {body} or {error,status}. The final line is {result} or {error}."
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              "application/x-ndjson": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Full-duplex newline-delimited JSON. First send the same query. For each service {url,api} line return {body} or {error,status}. The final line is {result} or {error}."
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid update query"
+          },
+          "502": {
+            "description": "Release lookup or verification failed"
+          }
+        }
+      }
+    },
+    "/v1/updates/schedule/next": {
+      "post": {
+        "operationId": "waitForUpdateCheck",
+        "summary": "Wait for the next desktop background update check",
+        "description": "Requires updateSchedule capability. One cancellable long poll per desktop. Startup at 5 seconds, periodic checks every 6 hours from launch and system resume share a 60-second throttle. On resume cancel and resubmit with resumedAt. After dispatch send lastCheckAt on the next request. Disconnection releases the timer.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "startedAt"
+                ],
+                "properties": {
+                  "startedAt": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991,
+                    "description": "Desktop scheduler launch time, in Unix milliseconds."
+                  },
+                  "lastCheckAt": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991,
+                    "description": "Time the desktop last dispatched a background check. Omit or send zero before the first."
+                  },
+                  "resumedAt": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991,
+                    "description": "Most recent pending system resume, or zero."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Check due. Missed triggers coalesce into one delivery.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "dueAt": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "dueAt"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid schedule"
+          },
+          "503": {
+            "description": "Service is shutting down"
+          }
+        }
+      }
+    },
+    "/v1/updates/verify": {
+      "post": {
+        "operationId": "verifyUpdateFile",
+        "summary": "Verify the size and SHA-512 of a cached or staged package",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "path",
+                  "size",
+                  "sha512"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "Absolute path of the regular package file."
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "sha512": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9+/]{86}==$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verified package",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "const": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "422": {
+            "description": "Missing, unreadable, wrong size or incorrect digest"
+          },
+          "503": {
+            "description": "Service stopping"
+          }
+        }
+      }
+    },
+    "/v1/updates/transfer": {
+      "post": {
+        "operationId": "transferUpdatePackage",
+        "summary": "Assemble and verify a full or differential package into an exclusive temporary file",
+        "description": "Requires updateTransfer. Use a full-duplex HTTP request. Start with a single UTF-8 JSON line containing part (absolute new UUID.part path), size and sha512. For differential reconstruction include base (absolute old package path), oldMapBytes and newMapBytes followed by the two gzip blockmaps of those byte lengths (at most 4 MiB each). For each requested [start,end) supply exactly end-start raw bytes from the release. Only publish the temporary file after complete=true; disconnect cancels the transfer.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "NDJSON events: total network bytes, {start,end} download ranges, copying heartbeats, then {complete:true}, {complete:false} for no reusable data, or {error}.",
+            "content": {
+              "application/x-ndjson": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid transfer metadata"
+          },
+          "503": {
+            "description": "Service stopping"
+          }
+        }
+      }
+    },
+    "/v1/updates/stage": {
+      "post": {
+        "operationId": "stageDesktopUpdate",
+        "summary": "Prepare a downloaded desktop version",
+        "description": "Requires updateStage capability. Stage receipt remains compatible with the desktop launchers.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StageQuery"
+              }
+            },
+            "application/x-ndjson": {
+              "schema": {
+                "type": "string"
+              },
+              "description": "Windows duplex NDJSON. Send StageQuery, receive extractTo, run the previously verified NSIS installer and reply with extracted=true or false. Final line carries result or code and message."
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Staging result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StageResult"
+                }
+              },
+              "application/x-ndjson": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Windows duplex NDJSON. Send StageQuery, receive extractTo, run the previously verified NSIS installer and reply with extracted=true or false. Final line carries result or code and message."
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "409": {
+            "description": "Daemon belongs to another installation"
+          },
+          "422": {
+            "description": "Staging or validation failed"
+          },
+          "501": {
+            "description": "Unsupported platform"
+          },
+          "503": {
+            "description": "Service stopping"
+          }
+        }
+      }
+    },
+    "/v1/updates/stage/prepared": {
+      "post": {
+        "operationId": "isDesktopUpdatePrepared",
+        "summary": "Verify a staged version for launcher handoff",
+        "description": "Requires updateStage capability. Stage receipt remains compatible with the desktop launchers.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StageQuery"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Staging result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StageResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "409": {
+            "description": "Daemon belongs to another installation"
+          },
+          "422": {
+            "description": "Staging or validation failed"
+          },
+          "501": {
+            "description": "Unsupported platform"
+          },
+          "503": {
+            "description": "Service stopping"
+          }
+        }
+      }
+    },
+    "/v1/updates/handoff": {
+      "post": {
+        "operationId": "retireForDesktopUpdate",
+        "summary": "Record the version switch and release the service lock",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "instanceId": {
+                    "type": "string"
+                  },
+                  "executable": {
+                    "type": "string"
+                  },
+                  "to": {
+                    "type": "string"
+                  },
+                  "from": {
+                    "type": "string"
+                  },
+                  "candidateId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "instanceId",
+                  "executable",
+                  "to",
+                  "from",
+                  "candidateId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verified service state"
+          },
+          "409": {
+            "description": "Busy service or mismatched instance, version or executable"
+          },
+          "503": {
+            "description": "Service stopping"
+          }
+        }
+      }
+    },
+    "/v1/updates/identity": {
+      "post": {
+        "operationId": "verifyUpdateHost",
+        "summary": "Check the running service against the packaged binary and version",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "instanceId": {
+                    "type": "string"
+                  },
+                  "executable": {
+                    "type": "string"
+                  },
+                  "to": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "instanceId",
+                  "executable",
+                  "to"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verified service state"
+          },
+          "409": {
+            "description": "Busy service or mismatched instance, version or executable"
+          },
+          "503": {
+            "description": "Service stopping"
+          }
+        }
+      }
+    },
+    "/v1/updates/ready": {
+      "post": {
+        "operationId": "acknowledgeUpdateHost",
+        "summary": "Record readiness or rollback after the desktop reports its version",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "instanceId": {
+                    "type": "string"
+                  },
+                  "executable": {
+                    "type": "string"
+                  },
+                  "to": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "instanceId",
+                  "executable",
+                  "to"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verified service state"
+          },
+          "409": {
+            "description": "Busy service or mismatched instance, version or executable"
+          },
+          "503": {
+            "description": "Service stopping"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -902,6 +1502,178 @@
               "storage_error",
               "download_failed"
             ]
+          }
+        }
+      },
+      "UpdateCheck": {
+        "type": "object",
+        "properties": {
+          "currentVersion": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "arch": {
+            "type": "string"
+          },
+          "packageType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "currentVersion",
+          "platform",
+          "arch",
+          "packageType"
+        ]
+      },
+      "UpdateWithdrawal": {
+        "type": "object",
+        "properties": {
+          "tag": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "tag",
+          "name",
+          "size"
+        ]
+      },
+      "UpdateAsset": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "url": {
+            "type": "string"
+          },
+          "sha512": {
+            "type": "string"
+          },
+          "windowsStage": {
+            "const": 1
+          }
+        },
+        "required": [
+          "name",
+          "size",
+          "url",
+          "sha512"
+        ]
+      },
+      "UpdateCandidate": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "tag": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "asset": {
+            "$ref": "#/components/schemas/UpdateAsset"
+          },
+          "feedUrl": {
+            "type": "string"
+          },
+          "htmlUrl": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tag",
+          "version",
+          "asset",
+          "feedUrl",
+          "htmlUrl",
+          "notes"
+        ]
+      },
+      "StageQuery": {
+        "type": "object",
+        "required": [
+          "installed",
+          "id",
+          "version"
+        ],
+        "properties": {
+          "installed": {
+            "type": "string",
+            "description": "Installed app bundle on macOS or installation root on Windows. Must match the serving hostd."
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "version": {
+            "type": "string"
+          },
+          "userData": {
+            "type": "string",
+            "description": "Desktop userData directory (macOS)."
+          },
+          "package": {
+            "type": "string",
+            "description": "Verified ZIP in the candidate cache (macOS stage)."
+          },
+          "asset": {
+            "$ref": "#/components/schemas/UpdateAsset"
+          }
+        }
+      },
+      "StageResult": {
+        "type": "object",
+        "required": [
+          "prepared"
+        ],
+        "properties": {
+          "prepared": {
+            "type": "boolean"
+          },
+          "receipt": {
+            "type": "object",
+            "required": [
+              "id",
+              "directory",
+              "inode",
+              "cdhash"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "directory": {
+                "type": "string"
+              },
+              "inode": {
+                "type": "string"
+              },
+              "cdhash": {
+                "type": "string"
+              }
+            }
           }
         }
       }

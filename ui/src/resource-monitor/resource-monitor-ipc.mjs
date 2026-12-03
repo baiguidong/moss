@@ -92,7 +92,7 @@ export function registerResourceMonitorIpc(options) {
   }
   function refreshOccupancy(state) {
     if (!state.pending && (!state.updatedAt || Date.now() - state.updatedAt >= 10_000)) {
-      state.pending = Promise.resolve().then(() => state.runtime?.supervisor.listUnmanagedOccupants(state.owner))
+      state.pending = Promise.resolve().then(() => state.runtime?.supervisor.listUnmanagedOccupants(state.owner, client.inspectProcesses))
         .then(rows => { state.rows = rows || []; })
         .catch(error => log('warn', 'resource-monitor', `后台占用状态刷新失败：${error.message || error}`))
         .finally(() => { state.updatedAt = Date.now(); state.pending = null; });

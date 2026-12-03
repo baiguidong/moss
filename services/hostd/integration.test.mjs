@@ -47,6 +47,8 @@ test('independent Hosts reuse the lock, recover after a crash and expire after l
   assert.deepEqual(first, second);
   verify('/v1/health', first);
   const client = createHostdClient(options);
+  assert.equal((await client.inspectProcesses([{ pid: process.pid }]))[0].state, 'alive');
+  assert.deepEqual(await client.inspectProcesses([]), []);
   await client.track([]);
   // Keep the UI closed throughout warm-up. Both samples must already exist.
   await delay(1700);
@@ -172,4 +174,380 @@ test('market downloads survive Host exit, reconcile on reopen, and recover after
   const endpoint = path.join(home, 'hostd/endpoint');
   await eventually(async () => !await fs.stat(endpoint).then(() => true, () => false));
   pids.delete(next.pid);
+});
+
+test('native inspection matches legacy lease identities and marker checks',
+  { timeout: 90_000 }, async t => {
+    const { spawn } = await import('node:child_process');
+    const { once } = await import('node:events');
+    const { randomUUID } = await import('node:crypto');
+    const { readProcessInfo, hasProcessMarker } = await import('../../packages/app-runtime/src/process/process-info.mjs');
+    const { AppProcessLeases } = await import('../../packages/app-runtime/src/process/lease.mjs');
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-inspect-'));
+    const executable = buildHostd({ directory: path.join(root, 'bin') });
+    const client = createHostdClient({ executable, home: root, idle: '3s' });
+    const id = randomUUID(), marker = '--moss-app-process=' + id;
+    const child = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)', '--', marker], { stdio: 'ignore' });
+    const exited = once(child, 'exit');
+    await once(child, 'spawn');
+    const pid = child.pid;
+    t.after(async () => {
+      if (child.exitCode === null && child.signalCode === null) child.kill();
+      await exited;
+      await fs.rm(root, { recursive: true, force: true, maxRetries: 25, retryDelay: 100 });
+    });
+    const reference = new Map(await Promise.all([pid, process.pid].map(async id => [id, await readProcessInfo(id)])));
+    const rows = await client.inspectProcesses([{ pid, marker }, { pid, marker: '--moss-app-process=' + randomUUID() }]);
+    assert.equal(rows[0].state, 'alive');
+    assert.equal(rows[0].started, reference.get(pid).started);
+    assert.equal(rows[0].markerMatches, hasProcessMarker(reference.get(pid), marker));
+    assert.equal(rows[0].markerMatches, true);
+    assert.equal(rows[1].markerMatches, false);
+
+    const directory = path.join(root, 'leases');
+    const appId = 'test.lease', ownerKey = 'test-owner';
+    const dir = path.join(directory, createHash('sha256').update(appId).digest('hex'));
+    await fs.mkdir(dir, { recursive: true });
+    const leases = new AppProcessLeases({ directory });
+    const record = { schemaVersion: 1, appId, instanceId: 'default', id, marker, appOwner: { key: ownerKey },
+      owner: { pid: process.pid, started: reference.get(process.pid).started } };
+    const save = () => fs.writeFile(path.join(dir, id + '.json'), JSON.stringify(record));
+    await save();
+    await fs.writeFile(path.join(dir, id + '.child.json'), JSON.stringify({ pid, started: reference.get(pid).started }));
+    const compare = async expected => {
+      const old = await leases.listOccupants(ownerKey);
+      const migrated = await leases.listOccupants(ownerKey, undefined, client.inspectProcesses);
+      assert.deepEqual(migrated, old);
+      assert.equal(migrated[0].state, expected);
+    };
+    await compare('owned');
+    record.owner.started = '1';
+    await save();
+    await compare('orphan');
+    child.kill();
+    await exited;
+    await compare('stale');
+  });
+
+test('lease display preserves the JS states for native batches and legacy fallback', async t => {
+  const { randomUUID } = await import('node:crypto');
+  const { AppProcessLeases } = await import('../../packages/app-runtime/src/process/lease.mjs');
+  const home = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-lease-'));
+  t.after(() => fs.rm(home, { recursive: true, force: true }));
+  const leases = new AppProcessLeases({ directory: home });
+  const ownerKey = 'owner', owner = { pid: process.pid, started: '638987654321000000' };
+  const id = randomUUID(), marker = '--moss-app-process=' + id, appId = 'fixture.backend';
+  const dir = path.join(home, createHash('sha256').update(appId).digest('hex'));
+  const record = { id, appId, instanceId: 'one', marker, schemaVersion: 1, owner, appOwner: { key: ownerKey } };
+  const child = { pid: process.pid, started: owner.started };
+  await fs.mkdir(dir);
+  await fs.writeFile(path.join(dir, id + '.json'), JSON.stringify(record));
+  await fs.writeFile(path.join(dir, id + '.child.json'), JSON.stringify(child));
+  const inspectWith = (hostRow, childRow) => async queries => {
+    assert.deepEqual(queries, [{ pid: owner.pid }, { pid: child.pid, marker }]);
+    return [hostRow, childRow];
+  };
+  const alive = { ...owner, state: 'alive', markerMatches: false };
+  const missing = { pid: owner.pid, state: 'missing', markerMatches: false };
+  const denied = { ...missing, state: 'unavailable' };
+  const reused = { ...alive, started: '638987654322000000' };
+  const activeChild = { ...alive, markerMatches: true };
+  for (const [hostRow, childRow, state, pid] of [
+    [alive, activeChild, 'owned', child.pid], [reused, activeChild, 'orphan', child.pid],
+    [missing, activeChild, 'orphan', child.pid], [alive, missing, 'stale', null],
+    [alive, reused, 'owned', null], [alive, alive, 'owned', null],
+  ]) {
+    const [item] = await leases.listOccupants(ownerKey, undefined, inspectWith(hostRow, childRow));
+    assert.equal(item.state, state);
+    assert.equal(item.pid, pid);
+  }
+  for (const [hostRow, childRow] of [[denied, activeChild], [alive, denied]]) {
+    assert.deepEqual(await leases.listOccupants(ownerKey, undefined, inspectWith(hostRow, childRow)), []);
+  }
+  const legacy = await leases.listOccupants(ownerKey);
+  assert.deepEqual(await leases.listOccupants(ownerKey, undefined, async () => null), legacy);
+  const ambiguous = { ...alive, started: '638987654321000100' };
+  assert.deepEqual(await leases.listOccupants(ownerKey, undefined, inspectWith(ambiguous, activeChild)), legacy);
+  assert.deepEqual(await leases.listOccupants(ownerKey, new Set([marker]), () => assert.fail('live lease queried')), []);
+});
+
+test('the desktop update entry point returns the same results through hostd and JS', async t => {
+  const { createReleaseService } = await import('../../ui/src/update-release-service.mjs');
+  const home = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-release-'));
+  const client = createHostdClient({ home, executable: buildHostd({ directory: path.join(home, 'bin') }), idle: '5s' });
+  const { pid, capabilities } = await client.health();
+  t.after(async () => {
+    try { process.kill(pid); } catch {}
+    await fs.rm(home, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
+  });
+  assert.ok(capabilities.includes('updateDiscovery'));
+  const repo = 'baiguidong/moss', version = '1.10.0', tag = 'v' + version;
+  const base = `https://github.com/${repo}/releases/download/${tag}/`;
+  const sum = createHash('sha512').update('ok').digest();
+  for (const [platform, arch, packageType, name, manifest] of [
+    ['darwin', 'arm64', 'zip', 'Moss-1.10.0-arm64-mac.zip', 'latest-mac.yml'],
+    ['win32', 'x64', 'nsis', 'Moss-Setup-1.10.0-x64.exe', 'latest.yml'],
+    ['win32', 'arm64', 'portable', 'Moss-Portable-1.10.0-arm64.exe', 'SHA512SUMS'],
+  ]) {
+    const assets = [name, manifest].map(name => ({ name, size: 2, browser_download_url: base + name }));
+    const batch = Array.from({ length: 29 }, () => ({ tag_name: 'v2.0.0', prerelease: true }));
+    batch.push({ tag_name: tag, assets });
+    const opts = { repo, currentVersion: '1.0.0', capabilities: { platform, arch, packageType }, fetchImpl: async url => {
+      if (url.startsWith('https://api.github.com/')) {
+        return Response.json(url.endsWith('page=1') ? batch : [{ tag_name: 'v1.2.0', body: '上一个版本' }]);
+      }
+      assert.equal(url, base + manifest);
+      return new Response(packageType === 'portable' ? sum.toString('hex') + '  ' + name :
+        `version: ${version}\nfiles:\n  - url: ${name}\n    size: 2\n    sha512: ${sum.toString('base64')}\nmossWindowsStage: 1\n`);
+    } };
+    const compare = async options => {
+      const reference = await createReleaseService(options).check();
+      const migrated = await createReleaseService({ ...options, hostdClient: client }).check();
+      assert.deepEqual(migrated, reference);
+    };
+    await compare(opts);
+    await compare({ ...opts, currentVersion: '1.10.0' });
+    await compare({ ...opts, capabilities: { ...opts.capabilities, arch: 'other' } });
+    await assert.rejects(createReleaseService({ ...opts, hostdClient: client, currentVersion: 'bad' }).check(), /版本号无效/);
+    for (const [body,status,want] of [
+      [{assets},200,false],[{assets:[]},200,true],[{draft:true},200,true],[{},200,false],[{},404,true],[{},503,false],
+    ]) {
+      const options = { ...opts, fetchImpl: async () => Response.json(body, { status }) };
+      const candidate = { tag, asset: assets[0] };
+      assert.equal(await createReleaseService(options).withdrawn(candidate), want);
+      assert.equal(await createReleaseService({ ...options, hostdClient: client }).withdrawn(candidate), want);
+    }
+  }
+});
+
+test('desktop update schedule survives hostd restart, throttles resume and releases its timer on exit', { timeout: 30_000 }, async t => {
+  const { startUpdateSchedule } = await import('../../ui/src/update-schedule.mjs');
+  const home = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-schedule-'));
+  const client = createHostdClient({ home, executable: buildHostd({ directory: path.join(home, 'bin') }), idle: '2s' });
+  const first = await client.health();
+  const pids = new Set([first.pid]);
+  let checks = 0;
+  const inputs = [];
+  const schedule = startUpdateSchedule({ client: {
+    waitForUpdateCheck(input, signal) {
+      inputs.push(input);
+      return client.waitForUpdateCheck(input, signal);
+    },
+  }, check: async () => { checks++; }, onError() {} });
+  t.after(async () => {
+    schedule.stop();
+    for (const pid of pids) { try { process.kill(pid); } catch {} }
+    await fs.rm(home, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
+  });
+  const until = async predicate => {
+    const end = Date.now() + 12_000;
+    while (!await predicate()) { assert.ok(Date.now() < end, 'timed out'); await delay(30); }
+  };
+
+  await until(() => checks === 1);
+  assert.ok(Date.now() - inputs[0].startedAt >= 5000);
+  assert.equal(inputs.length, 2);
+  schedule.resume();
+  await until(() => inputs.some(input => input.resumedAt));
+  await delay(120);
+  process.kill(first.pid, 'SIGKILL');
+  await until(() => inputs.length >= 4);
+  const next = await client.health();
+  pids.delete(first.pid);
+  pids.add(next.pid);
+  assert.notEqual(next.instanceId, first.instanceId);
+  assert.equal(inputs.at(-1).lastCheckAt, inputs[1].lastCheckAt);
+  schedule.resume();
+  await delay(250);
+  assert.equal(checks, 1);
+  schedule.stop();
+  await until(async () => !await fs.stat(path.join(home, 'hostd/endpoint')).then(() => true, () => false));
+  pids.delete(next.pid);
+});
+
+test('desktop JS and hostd reconstruct identical packages, ranges and cache files', { timeout: 45_000 }, async t => {
+  const { createDownloadService } = await import('../../ui/src/update-download-service.mjs');
+  const { gzipSync } = await import('node:zlib');
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-update-transfer-'));
+  const client = createHostdClient({ home: root, executable: buildHostd({ directory: path.join(root, 'bin') }), idle: '30s' });
+  const { pid, capabilities } = await client.health();
+  t.after(async () => {
+    try { process.kill(pid); } catch {}
+    await fs.rm(root, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
+  });
+  assert.ok(capabilities.includes('updateTransfer'));
+  const map = checksums => gzipSync(JSON.stringify({ version: '2', files: [{ name: 'file', offset: 0, sizes: [4, 4, 4], checksums }] }));
+  const bytes = Buffer.from('CCCCnew!AAAA');
+  const name = 'Moss-1.2.3-arm64-mac.zip';
+  const candidate = { id: 'a'.repeat(64), version: '1.2.3', asset: { name, size: bytes.length,
+    sha512: createHash('sha512').update(bytes).digest('base64'), url: 'https://github.com/baiguidong/moss/releases/download/v1.2.3/' + name } };
+  const baseFile = path.join(root, 'base-arm64.zip');
+  await fs.writeFile(baseFile, 'AAAABBBBCCCC');
+  const results = [];
+  for (const engine of ['js', 'go']) {
+    const directory = path.join(root, engine);
+    const requests = [];
+    let failure;
+    let abort;
+    const service = createDownloadService({ directory, baseFile, baseVersion: '1.0.0', hostdClient: engine === 'go' ? client : undefined,
+      fetchImpl: async (url, { headers }) => {
+        requests.push(headers.Range || url);
+        if (url.endsWith('.blockmap')) {
+          if (failure === 'badMap') return new Response('bad gzip');
+          return new Response(map(url.includes('/v1.0.0/') ? ['A','B','C'] : ['C','N','A']));
+        }
+        if (failure === 'range') return new Response('new!');
+        if (failure === 'abort') abort.abort();
+        if (headers.Range) return new Response(failure === 'digest' ? 'oops' : 'new!', { status: 206, headers: { 'content-range': 'bytes 4-7/12' } });
+        return new Response(bytes);
+      } });
+    let progress;
+    const file = await service.download(candidate, { deltaOnly: true, onProgress: p => { progress = p; } });
+    assert.deepEqual(await fs.readFile(file), bytes);
+    assert.equal(progress.transferred, 4);
+    const initial = requests.slice();
+    await service.download(candidate);
+    assert.deepEqual(requests, initial);
+    await fs.writeFile(file, Buffer.alloc(bytes.length));
+    await assert.rejects(service.verify(file, candidate.asset));
+    await fs.unlink(file);
+    for (failure of ['badMap','range','digest','abort']) {
+      abort = new AbortController();
+      await assert.rejects(service.download(candidate, { signal: abort.signal, deltaOnly: true }));
+      assert.deepEqual(await fs.readdir(path.dirname(file)), []);
+    }
+    failure = undefined;
+    await service.download(candidate, { full: true });
+    assert.deepEqual(await fs.readFile(file), bytes);
+    results.push(initial);
+  }
+  assert.deepEqual(results[0],results[1]);
+  assert.equal(results[1].at(-1), 'bytes=4-7');
+  // Exercise backpressure with more than a pipe/socket buffer. Cancel after
+  // the first bytes are written, then retry in the same destination.
+  const chunk = Buffer.alloc(64 * 1024, 0x61);
+  const count = 256;
+  const hash = createHash('sha512');
+  for (let i = 0; i < count; i++) hash.update(chunk);
+  const large = { ...candidate, asset: { ...candidate.asset, size: chunk.length * count, sha512: hash.digest('base64') } };
+  const directory = path.join(root, 'stream');
+  const stream = () => {
+    let emitted = 0;
+    return new Response(new ReadableStream({
+      pull(controller) { controller.enqueue(chunk); if (++emitted === count) controller.close(); },
+    }));
+  };
+  const service = createDownloadService({ directory, hostdClient: client, fetchImpl: stream });
+  const abort = new AbortController();
+  await assert.rejects(service.download(large, { full: true, signal: abort.signal, onProgress: () => abort.abort() }));
+  assert.deepEqual(await fs.readdir(path.join(directory, candidate.id)), []);
+  const file = await service.download(large, { full: true });
+  assert.equal((await fs.stat(file)).size, large.asset.size);
+  await service.verify(file, large.asset);
+  let canceledStream = false;
+  const stalled = createDownloadService({ directory: path.join(root, 'stall'), hostdClient: client, idleTimeout: 250,
+    fetchImpl: async () => new Response(new ReadableStream({ start(controller) { controller.enqueue(chunk); },
+      cancel() { canceledStream = true; } })) });
+  await assert.rejects(stalled.download(large, { full: true }));
+  assert.equal(canceledStream, true);
+  assert.deepEqual(await fs.readdir(path.join(root, 'stall', candidate.id)), []);
+});
+
+test('macOS stage receipts are interchangeable with JS across restart and reject an invalid bundle', { skip: process.platform !== 'darwin', timeout: 90_000 }, async t => {
+  const { createMacUpdateService } = await import('../../ui/src/mac-update-service.mjs');
+  const { fileURLToPath } = await import('node:url');
+  const run = promisify(execFile);
+  const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-stage-'));
+  const installed = path.join(temp, 'Installed.app'), next = path.join(temp, 'source', 'Moss.app');
+  const executable = path.join(installed, 'Contents/MacOS/Moss');
+  const data = path.join(temp, 'profile');
+  const id = 'b'.repeat(64), name = 'Moss-1.2.3-arm64-mac.zip';
+  const zip = path.join(data, 'updates', id, name);
+  await fs.mkdir(path.dirname(zip), { recursive: true });
+  const host = buildHostd({ directory: path.join(installed, 'Contents/Resources/hostd') });
+  const client = createHostdClient({ home: temp, executable: host, idle: '30s' });
+  const pids = new Set();
+  t.after(async () => {
+    for (const pid of pids) { try { process.kill(pid); } catch {} }
+    await fs.rm(temp, { recursive: true, force: true });
+  });
+  for (const bundle of [installed, next]) {
+    const contents = path.join(bundle, 'Contents');
+    await fs.mkdir(path.join(contents, 'MacOS'), {recursive:true});
+    await fs.copyFile('/usr/bin/true', path.join(contents, 'MacOS/Moss'));
+    await fs.writeFile(path.join(contents, 'Info.plist'), `<plist version="1.0"><dict>
+      <key>CFBundleIdentifier</key><string>com.moss.ai</string><key>CFBundlePackageType</key><string>APPL</string>
+      <key>CFBundleExecutable</key><string>Moss</string><key>CFBundleShortVersionString</key><string>1.2.3</string>
+      </dict></plist>`);
+    if (bundle === installed) {
+      await fs.mkdir(path.join(contents, 'Helpers'));
+      const source = fileURLToPath(new URL('../../ui/build/mac/update-helper.m', import.meta.url));
+      await run('/usr/bin/clang', ['-fobjc-arc', '-framework', 'AppKit', source, '-o', path.join(contents, 'Helpers/MossUpdate')]);
+    }
+    await run('/usr/bin/codesign', ['--force', '--deep', '--sign', '-', bundle]);
+  }
+  await run('/usr/bin/ditto', ['-c', '-k', '--keepParent', next, zip]);
+  const archive = await fs.readFile(zip);
+  const candidate = { id, version: '1.2.3', asset: { name, size: archive.length, sha512: createHash('sha512').update(archive).digest('base64') } };
+  const options = { executable, downloader: {}, logPath: path.join(data, 'update-install.log') };
+  const legacy = createMacUpdateService(options);
+  const migrated = () => createMacUpdateService({ ...options, hostdClient: client });
+  const marker = path.join(data, 'mac-update-stage.json');
+  const health = await client.health(); pids.add(health.pid);
+  assert.ok(health.capabilities.includes('updateStage'));
+  await legacy.stage(candidate, zip);
+  const fromJS = await fs.readFile(marker, 'utf8');
+  const go = migrated();
+  assert.equal(await go.prepared(candidate), true);
+  await go.stage(candidate, zip);
+  assert.equal(await fs.readFile(marker, 'utf8'), fromJS);
+  await go.discard();
+  await go.stage(candidate, zip);
+  assert.equal(await legacy.prepared(candidate), true);
+  const receipt = JSON.parse(await fs.readFile(marker, 'utf8'));
+  assert.match(receipt.directory, /\.moss-update-[A-Za-z0-9]{6}$/);
+  assert.equal(receipt.cdhash, JSON.parse(fromJS).cdhash);
+  process.kill(health.pid, 'SIGKILL');
+  assert.equal(await migrated().prepared(candidate), true);
+  pids.add((await client.health()).pid);
+  await assert.rejects(go.stage({ ...candidate, version:'2.0.0' }, zip), { code: 'INVALID_UPDATE_BUNDLE' });
+  assert.equal((await fs.readdir(temp)).some(n => n.startsWith('.moss-update-')), false);
+  await assert.rejects(fs.stat(marker), { code:'ENOENT' });
+});
+
+test('desktop upgrade releases the old lock and acknowledges only the paired service', { timeout: 60_000 }, async t => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-handoff-'));
+  const home = path.join(root, 'profile');
+  const oldExe = buildHostd({ directory: path.join(root, 'old'), version: '1.2.3' });
+  const newExe = buildHostd({ directory: path.join(root, 'new'), version: '1.2.4' });
+  const connect = executable => createHostdClient({ home, executable, idle: '15s' });
+  const pids = new Set();
+  t.after(async () => {
+    for (const pid of pids) { try { process.kill(pid); } catch {} }
+    await fs.rm(root, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
+  });
+  const journal = () => fs.readFile(path.join(home, 'hostd/update-handoff.json'), 'utf8').then(JSON.parse);
+  const old = connect(oldExe), next = connect(newExe), id = 'a'.repeat(64);
+  const first = await old.health();
+  pids.add(first.pid);
+  await assert.rejects(next.handoff({ id, version: '1.2.4' }), { code: 'update_binary_mismatch' });
+  await old.handoff({ id, version: '1.2.4' });
+  pids.delete(first.pid);
+  assert.equal((await journal()).phase, 'switching');
+  await assert.rejects(old.health(), /正在切换/);
+  const second = await next.health(); pids.add(second.pid);
+  assert.notEqual(first.instanceId, second.instanceId);
+  await next.ensureUpdateHost('1.2.4');
+  assert.equal((await journal()).phase, 'switching');
+  const ready = await next.ensureUpdateHost('1.2.4', true);
+  assert.equal(ready.phase, 'ready');
+  assert.equal((await journal()).instanceId, second.instanceId);
+  // A failed successor exits before acknowledging. The relaunched previous
+  // desktop reconciles the same journal without scheduling another install.
+  await next.handoff({ id: 'b'.repeat(64), version: '1.2.5' });
+  pids.delete(second.pid);
+  const rollback = connect(newExe);
+  pids.add((await rollback.health()).pid);
+  assert.equal((await rollback.ensureUpdateHost('1.2.4', true)).phase, 'rolledBack');
+  assert.equal((await journal()).phase, 'rolledBack');
 });

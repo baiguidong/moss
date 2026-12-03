@@ -4,7 +4,7 @@ import { gunzipSync } from 'node:zlib';
 import { computeOperations, OperationKind } from 'electron-updater/out/differentialDownloader/downloadPlanBuilder.js';
 import { fetchUpdateResource } from './update-release-service.mjs';
 
-async function readMap(url, expectedSize, options) {
+async function readCompressedMap(url, options) {
   const response = await fetchUpdateResource(url, options);
   const chunks = [];
   let length = 0;
@@ -13,7 +13,11 @@ async function readMap(url, expectedSize, options) {
     if (length > 4 * 1024 * 1024) throw new Error('更新分块表过大。');
     chunks.push(chunk);
   }
-  const map = JSON.parse(gunzipSync(Buffer.concat(chunks), { maxOutputLength: 16 * 1024 * 1024 }));
+  return Buffer.concat(chunks);
+}
+
+function parseMap(compressed, expectedSize) {
+  const map = JSON.parse(gunzipSync(compressed, { maxOutputLength: 16 * 1024 * 1024 }));
   const file = map.files?.[0];
   if (map.version !== '2' || map.files?.length !== 1 || file?.offset !== 0 || !Array.isArray(file.sizes)
     || !Array.isArray(file.checksums) || file.checksums.length !== file.sizes.length
@@ -24,16 +28,22 @@ async function readMap(url, expectedSize, options) {
 }
 
 // Return false when there are no reusable blocks. Report transfer errors to the caller.
-export async function downloadDifferential({ asset, version, baseVersion, baseFile, destination, fetchImpl, signal, onProgress, touch = () => {} }) {
+export async function downloadDifferential({ asset, version, baseVersion, baseFile, destination, fetchImpl, signal, onProgress, hostdClient, touch = () => {} }) {
   if (!baseFile || !baseVersion) return false;
   const stat = await fs.lstat(baseFile).catch(error => { if (error.code !== 'ENOENT') throw error; });
   if (!stat?.isFile()) return false;
   const oldName = asset.name.replace(`-${version}-`, `-${baseVersion}-`);
   const oldUrl = new URL(`../v${encodeURIComponent(baseVersion)}/${encodeURIComponent(oldName)}.blockmap`, asset.url);
   const options = { fetchImpl, signal };
-  const oldMap = await readMap(oldUrl.href, stat.size, options);
+  const oldBytes = await readCompressedMap(oldUrl.href, options);
   touch();
-  const newMap = await readMap(asset.url + '.blockmap', asset.size, options);
+  const newBytes = await readCompressedMap(asset.url + '.blockmap', options);
+  touch();
+  const migrated = await hostdClient?.transferUpdate({ asset, baseFile, destination, oldMap: oldBytes, newMap: newBytes,
+    fetchImpl, signal, onProgress, touch });
+  if (migrated !== undefined) return migrated;
+  const oldMap = parseMap(oldBytes, stat.size);
+  const newMap = parseMap(newBytes, asset.size);
   const operations = computeOperations(oldMap, newMap, { info() {}, warn() {} });
   const downloads = operations.filter(op => op.kind === OperationKind.DOWNLOAD);
   const total = downloads.reduce((n, op) => n + op.end - op.start, 0);

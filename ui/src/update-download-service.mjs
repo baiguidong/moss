@@ -7,7 +7,8 @@ import { pipeline } from 'node:stream/promises';
 import { downloadDifferential } from './update-differential.mjs';
 import { fetchUpdateResource } from './update-release-service.mjs';
 
-export async function verifyUpdateFile(filePath, asset, signal) {
+export async function verifyUpdateFile(filePath, asset, signal, hostdClient) {
+  if (await hostdClient?.verifyUpdate(filePath, asset, signal)) return;
   const stat = await fsp.lstat(filePath);
   if (!stat.isFile() || stat.isSymbolicLink() || stat.size !== asset.size) throw new Error('安装包已丢失或大小不匹配，请重新下载。');
   const hash = createHash('sha512');
@@ -16,24 +17,24 @@ export async function verifyUpdateFile(filePath, asset, signal) {
   if (hash.digest('base64') !== asset.sha512) throw new Error('安装包校验失败，请重新下载。');
 }
 
-export async function promoteMacUpdateBase({ directory, arch, currentVersion, attempt }) {
+export async function promoteMacUpdateBase({ directory, arch, currentVersion, attempt, verify = verifyUpdateFile }) {
   const name = `Moss-${currentVersion}-${arch}-mac.zip`;
   const base = path.join(directory, `base-${arch}.zip`);
   if (attempt?.version !== currentVersion || !/^[a-f0-9]{64}$/.test(attempt.candidateId)
     || attempt.asset?.name !== name || attempt.path !== path.join(directory, attempt.candidateId, name)) return false;
   try {
-    await verifyUpdateFile(attempt.path, attempt.asset);
+    await verify(attempt.path, attempt.asset);
   } catch (error) {
     // A previous launch may have moved the ZIP before recording its version.
     if (error.code !== 'ENOENT') throw error;
-    await verifyUpdateFile(base, attempt.asset);
+    await verify(base, attempt.asset);
     return true;
   }
   await fsp.rename(attempt.path, base);
   return true;
 }
 
-export function createDownloadService({ directory, baseFile, baseVersion, fetchImpl = fetch, idleTimeout = 60_000 }) {
+export function createDownloadService({ directory, baseFile, baseVersion, hostdClient, fetchImpl = fetch, idleTimeout = 60_000 }) {
   return {
     async download(candidate, { signal, onProgress, onVerifying, full = false, deltaOnly = false } = {}) {
       const { asset, id } = candidate;
@@ -46,7 +47,7 @@ export function createDownloadService({ directory, baseFile, baseVersion, fetchI
       }
       const filePath = path.join(dir, asset.name);
       try {
-        await verifyUpdateFile(filePath, asset, signal);
+        await verifyUpdateFile(filePath, asset, signal, hostdClient);
         return filePath;
       } catch { signal?.throwIfAborted(); }
       const space = await fsp.statfs(dir);
@@ -67,13 +68,18 @@ export function createDownloadService({ directory, baseFile, baseVersion, fetchI
       try {
         touch();
         if (!full && await downloadDifferential({ asset, version: candidate.version, baseVersion, baseFile, destination: part,
-          fetchImpl, signal: combined, onProgress, touch })) {
+          hostdClient, fetchImpl, signal: combined, onProgress, touch })) {
           combined.throwIfAborted();
           onVerifying?.();
           await fsp.rename(part, filePath);
           return filePath;
         }
         if (deltaOnly) throw new Error('当前版本没有可复用的安装包数据。');
+        if (await hostdClient?.transferUpdate({ asset, destination: part, fetchImpl, signal: combined, onProgress, onVerifying, touch })) {
+          combined.throwIfAborted();
+          await fsp.rename(part, filePath);
+          return filePath;
+        }
         const response = await fetchUpdateResource(asset.url, { fetchImpl, signal: combined });
         if (!response.body) throw new Error('下载内容为空。');
         const length = response.headers.get('content-length');
@@ -107,6 +113,6 @@ export function createDownloadService({ directory, baseFile, baseVersion, fetchI
         await fsp.rm(part, { force: true });
       }
     },
-    verify: verifyUpdateFile,
+    verify: (file, asset, signal) => verifyUpdateFile(file, asset, signal, hostdClient),
   };
 }

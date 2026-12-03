@@ -16,6 +16,11 @@ const ownerFilePattern = /^[a-f0-9-]{36}\.json$/
 const unavailable = message => new AppServiceError(APP_ERROR_CODES.backendUnavailable, message)
 const leaseDirectoryName = appId => createHash('sha256').update(appId).digest('hex')
 
+function ambiguousStart(observed, saved) {
+  return observed?.state === 'alive' && /^\d{17,19}$/.test(observed.started) && observed.started !== saved.started
+    && observed.started.slice(0, -4) === saved.started.slice(0, -4)
+}
+
 async function removeLease(directory, id) {
   // Never recursively remove the shared path: another Host may already own it.
   for (const suffix of ['.child.json', '.child.tmp']) {
@@ -54,7 +59,7 @@ export class AppProcessLeases {
     return errors
   }
 
-  async listOccupants(ownerKey, liveMarkers) {
+  async listOccupants(ownerKey, liveMarkers, inspectProcesses) {
     if (!this.directory) return []
     const entries = await fs.readdir(this.directory, { withFileTypes: true }).catch(error => {
       if (error.code === 'ENOENT') return []
@@ -64,12 +69,45 @@ export class AppProcessLeases {
       .filter(entry => entry.isDirectory() && /^[a-f0-9]{64}$/.test(entry.name))
       .map(entry => this.readOccupantLease(path.join(this.directory, entry.name), null, ownerKey).catch(() => null)))
     const scoped = leases.filter(lease => lease && !liveMarkers?.has(lease.record.marker))
+    if (inspectProcesses && scoped.length) {
+      const occupants = await this.inspectOccupants(scoped, inspectProcesses)
+      if (occupants) return occupants
+    }
     const batch = process.platform === 'win32'
       ? await readWindowsLeaseProcesses(scoped.flatMap(({ record, child }) => child ? [record.owner.pid, child.pid] : [record.owner.pid]))
       : null
     const occupants = await Promise.all(scoped.map(lease =>
       this.describeOccupant(lease, batch).catch(() => null)))
     return occupants.filter(Boolean)
+  }
+
+  async inspectOccupants(leases, inspect) {
+    const ownerPids = [...new Set(leases.map(({ record }) => record.owner.pid))]
+    const children = leases.filter(lease => lease.child)
+    const queries = [
+      ...ownerPids.map(pid => ({ pid })),
+      ...children.map(({ record, child }) => ({ pid: child.pid, marker: record.marker })),
+    ]
+    // Historical lease files accept any positive safe integer. Preserve the
+    // legacy reader for values outside the Windows DWORD range.
+    if (queries.some(({ pid }) => pid > 0xffffffff)) return null
+    const rows = await inspect(queries)
+    if (!rows) return null
+    const owners = new Map(ownerPids.map((pid, i) => [pid, rows[i]]))
+    const processes = new Map(children.map((lease, i) => [lease, rows[ownerPids.length + i]]))
+    const occupants = []
+    for (const lease of leases) {
+      const owner = owners.get(lease.record.owner.pid)
+      const current = processes.get(lease)
+      if (owner.state === 'unavailable' || current?.state === 'unavailable') continue
+      // Recheck an apparent sub-millisecond difference with the CIM reader
+      // that wrote the lease. Never assume two distinct timestamps match.
+      if (ambiguousStart(owner, lease.record.owner) || ambiguousStart(current, lease.child)) return null
+      const treeExists = current?.treeExists ?? (current?.state === 'alive')
+      const stoppedChild = current && current.started !== lease.child.started && !treeExists
+      occupants.push(this.occupantState(lease, owner, current, current?.markerMatches, stoppedChild))
+    }
+    return occupants
   }
 
   async readOccupantLease(directory, appId, ownerKey) {
@@ -84,13 +122,19 @@ export class AppProcessLeases {
     return lease && this.describeOccupant(lease)
   }
 
-  async describeOccupant({ record, child }, batch) {
+  async describeOccupant(lease, batch) {
+    const { record, child } = lease
     const owner = batch ? batch.get(record.owner.pid) : await readProcessInfo(record.owner.pid)
     const current = child && (batch ? batch.get(child.pid) : await readProcessInfo(child.pid))
     if ((owner && !owner.started) || (current && !current.started)) throw unavailable('Cannot verify App process identity')
-    const activeHost = owner?.started === record.owner.started
-    const matchingChild = current?.started === child?.started && hasProcessMarker(current, record.marker)
+
     const stoppedChild = Boolean(child && (!current || current.started !== child.started) && !processTreeExists(child.pid))
+    return this.occupantState(lease, owner, current, hasProcessMarker(current, record.marker), stoppedChild)
+  }
+
+  occupantState({ record, child }, owner, current, markerMatches, stoppedChild) {
+    const activeHost = owner?.started === record.owner.started
+    const matchingChild = child && current?.started === child.started && markerMatches
     return {
       appId: record.appId,
       instanceId: record.instanceId,

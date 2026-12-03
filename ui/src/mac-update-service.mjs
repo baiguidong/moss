@@ -13,11 +13,14 @@ const plist = async (app, key) => (await run('/usr/bin/plutil', [
   '-extract', key, 'raw', '-o', '-', path.join(app, 'Contents/Info.plist'),
 ])).stdout.trim();
 
-export function createMacUpdateService({ executable, downloader, quit, logPath }) {
+export function createMacUpdateService({ executable, downloader, quit, logPath, hostdClient, verify = verifyUpdateFile }) {
   const installed = path.resolve(executable, '../../..');
   const helper = path.join(installed, 'Contents/Helpers/MossUpdate');
   let staged;
   const marker = path.join(path.dirname(logPath), 'mac-update-stage.json');
+  const goStage = (candidate, zip, prepared) => hostdClient?.stageUpdate({
+    installed, userData: path.dirname(logPath), id: candidate.id, version: candidate.version, asset: candidate.asset, package: zip,
+  }, { prepared });
   async function validate(directory, candidate) {
     const next = path.join(directory, 'Moss.app');
     if (!(await fs.lstat(next)).isDirectory() || await fs.realpath(next) !== await fs.realpath(directory) + '/Moss.app') {
@@ -61,6 +64,8 @@ export function createMacUpdateService({ executable, downloader, quit, logPath }
   return {
     download: downloader.download,
     async prepared(candidate) {
+      const result = await goStage(candidate, undefined, true);
+      if (result !== undefined) { staged = result.receipt; return result.prepared; }
       staged = await loadStage();
       if (staged?.id !== candidate.id || !staged.cdhash) return false;
       const before = await fs.lstat(installed, { bigint: true });
@@ -68,6 +73,8 @@ export function createMacUpdateService({ executable, downloader, quit, logPath }
     },
     discard,
     async stage(candidate, zip) {
+      const result = await goStage(candidate, zip, false);
+      if (result !== undefined) { staged = result.receipt; return; }
       if (path.extname(installed) !== '.app' || installed.includes('/AppTranslocation/')) {
         throw new Error('请从可写的“应用程序”目录启动 Moss，再更新。');
       }
@@ -90,7 +97,7 @@ export function createMacUpdateService({ executable, downloader, quit, logPath }
         // Snapshot even if another process replaces the download cache entry.
         const snapshot = path.join(directory, 'update.zip');
         await fs.copyFile(zip, snapshot, fs.constants.COPYFILE_FICLONE);
-        await verifyUpdateFile(snapshot, candidate.asset);
+        await verify(snapshot, candidate.asset);
         const listing = await run('/usr/bin/unzip', ['-Z', '-t', snapshot]);
         const unpackedSize = Number(listing.stdout.match(/(\d+) bytes uncompressed/)?.[1]);
         const space = await fs.statfs(directory);
@@ -111,6 +118,7 @@ export function createMacUpdateService({ executable, downloader, quit, logPath }
       if (staged?.id !== candidate.id) throw new Error('请重新校验更新包。');
       const log = await fs.open(logPath, 'a', 0o600);
       try {
+        await hostdClient?.handoff(candidate);
         const child = spawn(helper, [String(process.pid), installed, staged.directory, staged.inode, path.dirname(logPath)], {
           detached: true, stdio: ['ignore', log.fd, log.fd],
         });
@@ -119,7 +127,8 @@ export function createMacUpdateService({ executable, downloader, quit, logPath }
         staged = undefined;
         await fs.rm(marker, { force: true }).catch(() => {});
         quit();
-      } finally { await log.close(); }
+      } catch (error) { hostdClient?.resumeAfterHandoff(); throw error; }
+      finally { await log.close(); }
     },
   };
 }

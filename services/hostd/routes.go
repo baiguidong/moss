@@ -28,22 +28,27 @@ type snapshot struct {
 }
 
 type service struct {
-	instance string
-	sample   func() ([]processRow, error)
-	enrich   func(*processRow)
-	mu       sync.Mutex
-	hosts    map[string]*hostScope
-	active   int
-	lastUse  time.Time
-	stopping bool
-	jobs     *jobStore
-	closed   <-chan struct{}
+	retire        chan struct{}
+	handoffPath   string
+	binary        os.FileInfo
+	scheduleWaits int
+	stageMu       sync.Mutex
+	instance      string
+	sample        func() ([]processRow, error)
+	enrich        func(*processRow)
+	mu            sync.Mutex
+	hosts         map[string]*hostScope
+	active        int
+	lastUse       time.Time
+	stopping      bool
+	jobs          *jobStore
+	closed        <-chan struct{}
 }
 
 func (s *service) expire(idle time.Duration) bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	s.stopping = s.active == 0 && time.Since(s.lastUse) >= idle
+	s.stopping = s.stopping || s.active == 0 && time.Since(s.lastUse) >= idle
 	return s.stopping
 }
 
@@ -185,8 +190,26 @@ func (s *service) heartbeat(w http.ResponseWriter, r *http.Request) {
 }
 func (s *service) routes() *http.ServeMux {
 	mux := http.NewServeMux()
+	caps := []string{"downloadJobs", "diagnosticHeartbeat", "updateDiscovery", "updateSchedule", "updateTransfer", "updateHandoff"}
+	if inspectProcess != nil {
+		caps = append(caps, "processInspection")
+	}
+	mux.HandleFunc("POST /v1/updates/schedule/next", s.waitForUpdateCheck)
+	if platformStage != nil {
+		caps = append(caps, "updateStage")
+	}
+	mux.HandleFunc("POST /v1/updates/handoff", s.updateHandoff)
+	mux.HandleFunc("POST /v1/updates/identity", s.updateHandoff)
+	mux.HandleFunc("POST /v1/updates/ready", s.updateHandoff)
+	mux.HandleFunc("POST /v1/updates/stage", s.stageUpdate)
+	mux.HandleFunc("POST /v1/updates/stage/prepared", s.stageUpdate)
+	mux.HandleFunc("POST /v1/updates/verify", s.verifyUpdate)
+	mux.HandleFunc("POST /v1/updates/transfer", s.transferUpdate)
+	mux.HandleFunc("POST /v1/updates/check", s.updateDiscovery)
+	mux.HandleFunc("POST /v1/updates/withdrawn", s.updateDiscovery)
+	mux.HandleFunc("POST /v1/processes/inspect", inspectProcesses)
 	mux.HandleFunc("GET /v1/health", func(w http.ResponseWriter, _ *http.Request) {
-		respond(w, 200, map[string]any{"capabilities": []string{"downloadJobs", "diagnosticHeartbeat"}, "apiVersion": 1, "version": version, "pid": os.Getpid(), "instanceId": s.instance})
+		respond(w, 200, map[string]any{"capabilities": caps, "apiVersion": 1, "version": version, "pid": os.Getpid(), "instanceId": s.instance})
 	})
 	mux.HandleFunc("PUT /v1/resources/targets/{host}", s.register)
 	mux.HandleFunc("PUT /v1/resources/heartbeat/{host}", s.heartbeat)

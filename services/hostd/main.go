@@ -71,7 +71,15 @@ func run(home string, idle time.Duration) error {
 		return err
 	}
 	closed := make(chan struct{})
-	s := &service{jobs: jobs, closed: closed, instance: instance, sample: sampleProcesses, enrich: enrichCounters, hosts: make(map[string]*hostScope), lastUse: time.Now()}
+	exe, err := os.Executable()
+	if err != nil {
+		return err
+	}
+	binary, err := os.Stat(exe)
+	if err != nil {
+		return err
+	}
+	s := &service{binary: binary, retire: make(chan struct{}), handoffPath: filepath.Join(dir, "update-handoff.json"), jobs: jobs, closed: closed, instance: instance, sample: sampleProcesses, enrich: enrichCounters, hosts: make(map[string]*hostScope), lastUse: time.Now()}
 	server := &http.Server{Handler: s.routes(), ReadHeaderTimeout: 3 * time.Second, WriteTimeout: 10 * time.Second, IdleTimeout: 5 * time.Second, MaxHeaderBytes: 8192}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
@@ -89,6 +97,7 @@ func run(home string, idle time.Duration) error {
 		case <-gc.C:
 			jobs.prune()
 			continue
+		case <-s.retire:
 		case <-ctx.Done():
 		case <-tick.C:
 			if !s.expire(idle) {

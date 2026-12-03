@@ -81,3 +81,40 @@ describe('release discovery', () => {
     await expect(fetchUpdateResource('https://github.com/file', { fetchImpl: async () => new Response('', { status: 403 }) })).rejects.toThrow('HTTP 403');
   });
 });
+
+describe('desktop update migration reference', () => {
+  // These IDs are persisted in ready, skip and installAttempt across versions.
+  test.each([
+    ['darwin', 'arm64', 'zip', 'Moss-1.10.0-arm64-mac.zip', 'latest-mac.yml', 'daa0072c50c82b1bc423c2a669f521a9a0969394c2c7562766c21226e30a2e6b'],
+    ['win32', 'x64', 'nsis', 'Moss-Setup-1.10.0-x64.exe', 'latest.yml', 'a6c47b33fce3ea5aa42c558173e4d1dbc17e0fe0a1c9967caa72c6991a910464'],
+    ['win32', 'arm64', 'portable', 'Moss-Portable-1.10.0-arm64.exe', 'SHA512SUMS', '2d6fb44142e152d229a03441eacfb4030d85532d019bc4c78f10a7a7ef3f2ca3'],
+  ])('keeps persisted candidate identity for %s %s %s', async (platform, arch, packageType, name, manifest, id) => {
+    const tag = 'v1.10.0', version = '1.10.0';
+    const feedUrl = `https://github.com/${repo}/releases/download/${tag}/`;
+    const assets = [name, manifest].map(n => ({ name: n, size: 2, browser_download_url: feedUrl + n }));
+    const stage = packageType === 'nsis' ? { windowsStage: 1 } : {};
+    const { result } = service([], '1.0.0', { capabilities: { platform, arch, packageType }, fetchImpl: async (url: string) => {
+      if (url.startsWith('https://api.github.com/')) return Response.json([{ tag_name: tag, assets }]);
+      expect(url).toBe(feedUrl + manifest);
+      if (packageType === 'portable') return new Response(Buffer.from(digest, 'base64').toString('hex') + '  ' + name);
+      return Response.json({ version, files: [{ url: name, size: 2, sha512: digest }], mossWindowsStage: packageType === 'nsis' ? 1 : 0 });
+    } });
+    expect(await result.check()).toEqual({ id, tag, version, feedUrl, htmlUrl: `https://github.com/${repo}/releases/tag/${tag}`,
+      asset: { name, size: 2, url: feedUrl + name, sha512: digest, ...stage }, notes: tag + '\n该版本未提供更新说明。' });
+  });
+
+  test('distinguishes withdrawn assets from a transient or incomplete response', async () => {
+    const asset = { name: 'Moss-Setup-1.10.0-x64.exe', size: 10 };
+    const candidate = { tag: 'v1.10.0', asset };
+    for (const [response, withdrawn] of [
+      [Response.json({ assets: [asset] }), false], [Response.json({ assets: [] }), true],
+      [Response.json({ assets: [{ ...asset, size: 9 }] }), true], [Response.json({ draft: true }), true],
+      [Response.json({ prerelease: true }), true], [Response.json({}), false],
+      [new Response(null, { status: 404 }), true], [new Response(null, { status: 503 }), false],
+      [new Response('invalid JSON'), false],
+    ] as const) {
+      const { result } = service([], '1.0.0', { fetchImpl: async () => response });
+      expect(await result.withdrawn(candidate)).toBe(withdrawn);
+    }
+  });
+});
