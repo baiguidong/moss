@@ -96,13 +96,28 @@ export async function market(db: Database, allowOffline = false) {
   const signature = response.headers.get('x-moss-signature') || ''
   const apps = check(bytes, signature, keys)
   const verifiedAt = Date.now()
-  await db
-    .prepare(
-      db.sql(
-        'INSERT INTO server_app_market VALUES (?,?,?,?) ON CONFLICT(source) DO UPDATE SET catalog=excluded.catalog,signature=excluded.signature,verified_at=excluded.verified_at',
-        'INSERT INTO server_app_market VALUES (?,?,?,?) ON DUPLICATE KEY UPDATE catalog=VALUES(catalog),signature=VALUES(signature),verified_at=VALUES(verified_at)',
-      ),
-    )
-    .run(source, bytes.toString(), signature, verifiedAt)
+  await db.transaction(async () => {
+    const known = await db
+      .prepare('SELECT product,version,digest FROM server_app_release_hashes WHERE source=?')
+      .all(source)
+    const pins = new Map(known.map((r) => [JSON.stringify([r.product, r.version]), String(r.digest)]))
+    for (const release of apps) {
+      const fingerprint = digest(JSON.stringify(release))
+      const pinned = pins.get(JSON.stringify([release.id, release.version]))
+      if (pinned && pinned !== fingerprint) throw new AuthServiceError(502, '已发行的版本内容发生变化')
+      if (!pinned)
+        await db
+          .prepare('INSERT INTO server_app_release_hashes VALUES (?,?,?,?)')
+          .run(source, release.id, release.version, fingerprint)
+    }
+    await db
+      .prepare(
+        db.sql(
+          'INSERT INTO server_app_market VALUES (?,?,?,?) ON CONFLICT(source) DO UPDATE SET catalog=excluded.catalog,signature=excluded.signature,verified_at=excluded.verified_at',
+          'INSERT INTO server_app_market VALUES (?,?,?,?) ON DUPLICATE KEY UPDATE catalog=VALUES(catalog),signature=VALUES(signature),verified_at=VALUES(verified_at)',
+        ),
+      )
+      .run(source, bytes.toString(), signature, verifiedAt)
+  })
   return { apps, offline: false, verifiedAt }
 }

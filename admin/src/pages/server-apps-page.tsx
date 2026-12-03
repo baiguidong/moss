@@ -18,6 +18,7 @@ type App = {
   revision?: number
   previousVersion?: string
   pending?: App
+  instanceName?: string
   instanceId?: string
   state?: string
   configured?: boolean
@@ -108,6 +109,8 @@ export default function ServerAppsPage() {
   const [market, setMarket] = useState<App[]>([])
   const [offline, setOffline] = useState(false)
   const [directory, setDirectory] = useState<Directory>({ users: [], departments: [], roles: [] })
+  const [targets, setTargets] = useState<Record<string, string>>({})
+  const [names, setNames] = useState<Record<string, string>>({})
   const [events, setEvents] = useState<Event[]>([])
   const [keys, setKeys] = useState<Record<string, string>>({})
   const [message, setMessage] = useState('')
@@ -152,15 +155,49 @@ export default function ServerAppsPage() {
           <h2 className="font-semibold mb-3">服务端应用市场</h2>
           {offline && <p role="status">市场暂不可用，显示上次验签的版本。</p>}
           {market.map((release) => {
-            const installed = apps.find((app) => app.id === release.id)
+            const instances = apps.filter((app) => app.id === release.id)
+            const target = targets[release.id] ?? instances[0]?.instanceId
+            const installed = instances.find((app) => app.instanceId === target)
+            const creating = target === 'new'
             const current = installed?.version === release.version
             return (
               <div key={release.id + '/' + release.version} className="flex items-center gap-4 border-b py-2">
                 <span className="flex-1">
                   {release.displayName} · {release.version}
                 </span>
+                {instances.length > 0 && (
+                  <select
+                    aria-label="目标实例"
+                    value={target}
+                    className="bg-background"
+                    onChange={(e) => setTargets({ ...targets, [release.id]: e.target.value })}
+                  >
+                    {instances.map((app) => (
+                      <option key={app.instanceId} value={app.instanceId}>
+                        {app.instanceName || '默认实例'}
+                      </option>
+                    ))}
+                    <option value="new">新建实例</option>
+                  </select>
+                )}
+                {creating && (
+                  <Input
+                    className="w-40"
+                    aria-label="新实例名称"
+                    maxLength={64}
+                    placeholder="实例名称"
+                    value={names[release.id] || ''}
+                    onChange={(e) => setNames({ ...names, [release.id]: e.target.value })}
+                  />
+                )}
                 <Button
-                  disabled={busy || offline || current || installed?.pending?.version === release.version}
+                  disabled={
+                    busy ||
+                    (creating && !names[release.id]?.trim()) ||
+                    offline ||
+                    current ||
+                    installed?.pending?.version === release.version
+                  }
                   onClick={() =>
                     run(() =>
                       installed
@@ -168,7 +205,13 @@ export default function ServerAppsPage() {
                             version: release.version,
                             expectedRevision: installed.revision,
                           })
-                        : dcClient.post(api + '/install', { id: release.id, version: release.version }),
+                        : dcClient
+                            .post<{
+                              instanceId: string
+                            }>(api + '/install', { id: release.id, version: release.version, instanceName: creating ? names[release.id].trim() : '' })
+                            .then((result) =>
+                              setTargets((previous) => ({ ...previous, [release.id]: result.instanceId })),
+                            ),
                     )
                   }
                 >
@@ -196,19 +239,19 @@ export default function ServerAppsPage() {
                     autoComplete="new-password"
                     aria-label="企业 Key"
                     placeholder={app.configured ? '替换企业 Key' : '企业 Key'}
-                    value={keys[app.id] || ''}
-                    onChange={(e) => setKeys({ ...keys, [app.id]: e.target.value })}
+                    value={keys[app.instanceId!] || ''}
+                    onChange={(e) => setKeys({ ...keys, [app.instanceId!]: e.target.value })}
                   />
                   <Button
                     variant="outline"
-                    disabled={busy || !keys[app.id]}
+                    disabled={busy || !keys[app.instanceId!]}
                     onClick={() =>
                       run(async () => {
                         await dcClient.post(api + '/' + app.instanceId + '/configure', {
-                          key: keys[app.id],
+                          key: keys[app.instanceId!],
                           expectedRevision: app.revision,
                         })
-                        setKeys((previous) => ({ ...previous, [app.id]: '' }))
+                        setKeys((previous) => ({ ...previous, [app.instanceId!]: '' }))
                       })
                     }
                   >

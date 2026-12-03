@@ -47,6 +47,8 @@ export function serverAppRoutes(
           tool: release.tools[0],
           prompt: release.prompts[0],
           skill: release.skills[0],
+          displayName: row.instance_name ? release.displayName + ' · ' + row.instance_name : release.displayName,
+          instanceName: row.instance_name,
           instanceId: row.id,
           state: row.state,
           generation: Number(row.generation),
@@ -177,7 +179,10 @@ export function serverAppRoutes(
         body: JSON.stringify(rpc),
       })
       const streaming = response.headers.get('content-type')?.startsWith('text/event-stream')
-      res.writeHead(response.status, { 'content-type': streaming ? 'text/event-stream' : 'application/json', 'cache-control': 'no-store' })
+      res.writeHead(response.status, {
+        'content-type': streaming ? 'text/event-stream' : 'application/json',
+        'cache-control': 'no-store',
+      })
       if (response.body) {
         res.flushHeaders()
         for await (const bytes of Readable.fromWeb(response.body)) {
@@ -226,11 +231,25 @@ export function serverAppRoutes(
         return send(res, { apps: await list(auth, admin) })
       if (path === '/api/v1/admin/server-apps/audience-options')
         return send(res, await audienceOptions(db, auth.orgId))
-      if (path === '/api/v1/admin/server-apps/market') return send(res, await market(db, true))
+      if (path === '/api/v1/admin/server-apps/market') {
+        const catalog = await market(db, true)
+        const query = new URL(req.url || '/', 'http://localhost').searchParams
+        const size = Number(query.get('limit') ?? 500)
+        const offset = Number(query.get('offset') ?? 0)
+        if (!Number.isSafeInteger(size) || size < 1 || size > 500 || !Number.isSafeInteger(offset) || offset < 0)
+          return fail(400, '市场分页无效')
+        return send(res, {
+          ...catalog,
+          total: catalog.apps.length,
+          apps: catalog.apps.slice(offset, offset + size),
+        })
+      }
       if (path === '/api/v1/admin/server-apps/audit')
         return send(res, {
           events: await db
-            .prepare("SELECT id,org_id,user_id,instance_id,session_ref,operation,created_at,CASE WHEN outcome='started' AND created_at<? THEN 'unknown' ELSE outcome END AS outcome FROM server_app_audit WHERE org_id=? ORDER BY created_at DESC LIMIT 100")
+            .prepare(
+              "SELECT id,org_id,user_id,instance_id,session_ref,operation,created_at,CASE WHEN outcome='started' AND created_at<? THEN 'unknown' ELSE outcome END AS outcome FROM server_app_audit WHERE org_id=? ORDER BY created_at DESC LIMIT 100",
+            )
             .all(Date.now() - 120000, auth.orgId),
         })
     }
@@ -272,14 +291,22 @@ export function serverAppRoutes(
     }
     if (path === '/api/v1/admin/server-apps/install' && req.method === 'POST') {
       const body = await readBody(req, 8192)
+      const instanceName = body.instanceName ?? ''
+      if (
+        typeof instanceName !== 'string' ||
+        instanceName.length > 64 ||
+        /[\x00-\x1f\x7f]/.test(instanceName) ||
+        instanceName.trim() !== instanceName
+      )
+        return fail(400, '实例名称无效')
       const release = (await market(db)).apps.find((r) => r.id === body.id && r.version === body.version)
       if (!release) return fail(404, '市场中没有此发行版本')
       return send(
         res,
         await db.transaction(async () => {
           const existing = await db
-            .prepare('SELECT id, release_json FROM server_apps WHERE org_id=? AND product=?')
-            .get(auth.orgId, release.id)
+            .prepare('SELECT id, release_json FROM server_apps WHERE org_id=? AND product=? AND instance_name=?')
+            .get(auth.orgId, release.id, instanceName)
           if (existing) {
             if (JSON.stringify(parseSnapshot(existing.release_json)) !== JSON.stringify(release))
               return fail(409, '已有实例，请使用版本管理')
@@ -287,8 +314,10 @@ export function serverAppRoutes(
           }
           const id = randomUUID()
           await db
-            .prepare('INSERT INTO server_apps (id,org_id,product,release_json,state) VALUES (?,?,?,?,?)')
-            .run(id, auth.orgId, release.id, JSON.stringify(release), 'draft')
+            .prepare(
+              'INSERT INTO server_apps (id,org_id,product,release_json,state,instance_name) VALUES (?,?,?,?,?,?)',
+            )
+            .run(id, auth.orgId, release.id, JSON.stringify(release), 'draft', instanceName)
           await audit(auth, id, '', 'install', 'ok')
           return { instanceId: id }
         }),
@@ -302,7 +331,12 @@ export function serverAppRoutes(
     const id = action[1]!,
       verb = action[2]!
     const body = await readBody(req, 8192)
-    const catalog = verb === 'stage' ? (await market(db)).apps : []
+    // A publisher may withdraw an update between staging and activation. Previously
+    // activated snapshots remain eligible for the enterprise's explicit rollback.
+    const before = verb === 'publish' ? await lookup(auth.orgId, id) : null
+    const previousRelease = before?.previous_json ? parseSnapshot(before.previous_json) : null
+    const onlineCheck = before?.pending_json && JSON.stringify(parseSnapshot(before.pending_json)) !== JSON.stringify(previousRelease)
+    const catalog = verb === 'stage' || onlineCheck ? (await market(db)).apps : []
     let oldRef = '',
       newRef = ''
     try {
@@ -348,6 +382,12 @@ export function serverAppRoutes(
         } else {
           if (verb === 'publish' && !row.secret_ref) return fail(409, '请先配置企业 Key')
           if (verb === 'publish' && pending) {
+            if (
+              (!row.previous_json || JSON.stringify(pending) !== JSON.stringify(parseSnapshot(row.previous_json))) &&
+              !catalog.some((release) => JSON.stringify(release) === JSON.stringify(pending))
+            )
+              return fail(409, '待发布版本已撤回或发生变化')
+
             await db
               .prepare(
                 'UPDATE server_apps SET previous_json=release_json,release_json=pending_json,pending_json=NULL,generation=generation+1 WHERE id=?',
