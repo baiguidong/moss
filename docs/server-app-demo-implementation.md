@@ -160,3 +160,5 @@ node --test cloud/tests/gateway.test.mjs ui/tests/web-host.test.mjs
 ```sh
 node examples/server-app-finance/verify-instances.mjs /tmp/moss-server-app-demo-bgd/demo-accounts.json
 ```
+
+会话选定财务实例后，输入框的斜杠菜单会列出该实例的 explain_expense。选择后由宿主用当前会话绑定执行标准 prompts/get，返回的文本作为本次用户请求交给模型。模板参数支持字符串值的 JSON 对象。WebUI 实测模型收到展开后的模板，再读取远程 Skill、查询财务工具并返回单据。

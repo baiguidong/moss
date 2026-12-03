@@ -57,6 +57,7 @@ const model = createServer(async (req, res) => {
     const nextPhase = phase + 1
     let next
     if (nextPhase === 1) {
+      assert.match(JSON.stringify(body.messages), /请按报销查询 Skill 说明我的演示报销进度/, '员工模板应通过 MCP 展开到对话')
       assert.ok(body.tools.some(item => item.name.endsWith('expense_policy')), 'v2 制度工具应已装配')
       assert.ok(JSON.stringify(body.system).includes('moss-skill://finance/expense-policy/SKILL.md'), 'v2 第二个 Skill 应已装配')
       assert.ok(JSON.stringify(body.system).includes(sku), '会话应包含 Skill 摘要')
@@ -236,11 +237,14 @@ async function run() {
       js('window.agentDesktop.setSessionApps(' + JSON.stringify({ sessionId, toggleAppId: finance.id }) + ')')
     assert.equal((await select()).success, true)
     resourceName = 'enterprise_' + finance.id.slice('enterprise:'.length)
+    const commands = await js('window.agentDesktop.listAppCommands(' + JSON.stringify({sessionId}) + ')')
+    const template = commands.find(item => item.name.endsWith(':explain_expense'))
+    assert.ok(template, '已选企业应用模板应出现在会话命令列表')
     const sent = await js(
       'window.agentDesktop.send(' +
         JSON.stringify({
           sessionId,
-          prompt: '请阅读报销查询 Skill，然后查询我自己的演示报销进度。',
+          prompt: '/' + template.name,
           mode: 'chat',
         }) +
         ')',

@@ -130,5 +130,29 @@ export function createServerAppClient({ resolveConnection, fetchImpl = fetch }) 
     }
     return { servers, owners, instructions, transports }
   }
-  return { list, prepare, remove }
+  async function prompts(record) {
+    if (!record || record.isSubAgent || record.channelAppId || record.agentMode === 'remote-direct' || !record.appIds?.some(isServerApp)) return []
+    const apps = await catalog(await account())
+    return apps.filter(app => record.appIds.includes(app.appId)).flatMap(app => (app.prompts || []).map(prompt => ({
+      id: app.appId + '/' + prompt, name: serverAppName(app.appId) + ':' + prompt,
+      description: app.displayName + ' · ' + prompt, appId: app.appId, prompt,
+    })))
+  }
+  async function expandPrompt(record, name, args) {
+    const entry = (await prompts(record)).find(item => item.name === name)
+    if (!entry) throw new Error('此企业模板已失效，请重新选择 App')
+    const runtime = await prepare(record, [entry.appId])
+    const server = serverAppName(entry.appId)
+    const [{ Client }, { StreamableHTTPClientTransport }] = await Promise.all([
+      import('@modelcontextprotocol/sdk/client/index.js'), import('@modelcontextprotocol/sdk/client/streamableHttp.js'),
+    ])
+    const client = new Client({ name: 'moss-prompt', version: '1' })
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(runtime.servers[server].url), { fetch:runtime.transports.get(server) }))
+      const result = await client.getPrompt({ name: entry.prompt, arguments: args })
+      if (!result.messages.length || result.messages.some(m => m.content.type !== 'text')) throw new Error('此模板需要支持多媒体提示的客户端')
+      return entry.description + '\n' + result.messages.map(m => m.content.text).join('\n')
+    } finally { await client.close() }
+  }
+  return { list, prepare, remove, prompts, expandPrompt }
 }

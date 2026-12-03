@@ -11462,10 +11462,18 @@ async function sendAgentPromptNow(event, {
     return runDirectBashCommand(sessionRecord, sender, command);
   }
 
+  let enterprisePrompt;
   if (!sessionRecord.projectCreationMode && trimmedPrompt.startsWith('/') && sourceChannel === 'desktop' && sessionRecord.agentMode !== 'remote-direct' && mode !== 'plan') {
     const match = /^\/([^\s]+)(?:\s+([\s\S]*))?$/.exec(trimmedPrompt);
     const reserved = new Set(['clear','compact','model','effort','help','cost','memory','status','review','btw','skills','init','tasks']);
-    if (match && !reserved.has(match[1])) {
+    if (match && /^enterprise_[a-f0-9]{24}:/.test(match[1])) {
+      let args;
+      try { args = match[2] ? JSON.parse(match[2]) : {}; }
+      catch { throw new Error('模板参数需要 JSON 对象'); }
+      if (!args || Array.isArray(args) || typeof args !== 'object' || Object.values(args).some(v => typeof v !== 'string'))
+        throw new Error('模板参数必须是字符串');
+      enterprisePrompt = await serverAppClient.expandPrompt(sessionRecord, match[1], args);
+    } else if (match && !reserved.has(match[1])) {
       const options = { requestId: randomUUID(), invocation: { surface: 'tool', sessionId, workspace: sessionRecord.workspace } };
       const commands = await appRuntime?.listCommands(options) || [];
       const command = commands.find(item => item.name === match[1] || item.id === match[1]);
@@ -11512,9 +11520,9 @@ async function sendAgentPromptNow(event, {
   const promptSpill = trimmedPrompt
     ? await maybeSpillLargePromptToWorkspace(sessionRecord, trimmedPrompt)
     : null;
-  const effectivePrompt = promptSpill
+  const effectivePrompt = enterprisePrompt ?? (promptSpill
     ? buildLargePromptRuntimePrompt(promptSpill)
-    : trimmedPrompt;
+    : trimmedPrompt);
   const visibleUserPrompt = promptSpill
     ? buildLargePromptVisiblePrompt(promptSpill)
     : trimmedPrompt;
@@ -11777,7 +11785,9 @@ ipcMain.handle('app-ui:composer:prepare', async (event, input) => {
 ipcMain.handle('app:list-commands', async (_event, { sessionId } = {}) => {
   const record = sessionId ? getSessionRecord(sessionId) : null;
   if (!record || record.agentMode === 'remote-direct') return [];
-  return appRuntime?.listCommands({ invocation: { surface: 'tool', sessionId: record.id, workspace: record.workspace } }) || [];
+  const local = await appRuntime?.listCommands({ invocation: { surface: 'tool', sessionId: record.id, workspace: record.workspace } }) || [];
+  const enterprise = await serverAppClient.prompts(record).catch(() => []);
+  return [...local, ...enterprise];
 });
 
 ipcMain.handle('agent:send', (event, payload) => sendAgentPrompt(event, payload));
