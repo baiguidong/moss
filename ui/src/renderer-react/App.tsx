@@ -718,6 +718,19 @@ export default function App() {
   }, [refreshProjects, refreshSummaries]);
 
   // Apply catalog reads in order so a startup snapshot cannot overwrite a later App change.
+  const [serverApps, setServerApps] = React.useState<StoredApp[]>([]);
+  const selectableApps = React.useMemo(() => [...apps, ...serverApps], [apps, serverApps]);
+  const directoryRead = React.useRef(0);
+  const refreshServerApps = React.useCallback(async () => {
+    const generation = ++directoryRead.current;
+    const rows = await window.agentDesktop.listServerApps().catch(() => []);
+    if (generation === directoryRead.current) setServerApps(rows);
+  }, []);
+  React.useEffect(() => {
+    void refreshServerApps();
+    window.addEventListener('focus', refreshServerApps);
+    return () => window.removeEventListener('focus', refreshServerApps);
+  }, [refreshServerApps]);
   const appReads = React.useRef<Promise<unknown>>(Promise.resolve());
   const readApps = React.useCallback((appId?: string) => {
     const read = appReads.current.then(async () => {
@@ -2863,7 +2876,7 @@ export default function App() {
   const handleToggleToolApp = React.useCallback((id: string) => {
     const sessionId = activeSessionIdRef.current;
     if (!sessionId) {
-      const app = apps.find(item => toolAppId(item) === id);
+      const app = selectableApps.find(item => toolAppId(item) === id);
       if (!draftAppIds.includes(id) && (!app || !canSelectToolApp(app))) {
         showPermissionNotice('此 App 暂未提供可用工具，请检查启用状态、授权或服务配置', 'error', 6000);
         return;
@@ -2876,7 +2889,7 @@ export default function App() {
       if (!result.success || !result.data) throw new Error(result.error || 'App 更新失败');
       applyAppSessionDetail(result.data);
     });
-  }, [apps, draftAppIds, showPermissionNotice, enqueueAppSelection, applyAppSessionDetail]);
+  }, [selectableApps, draftAppIds, showPermissionNotice, enqueueAppSelection, applyAppSessionDetail]);
 
   const handleToolServices = React.useCallback((appId: string, ids: string[], toggleId?: string) => {
     const sessionId = activeSessionIdRef.current;
@@ -3185,7 +3198,7 @@ export default function App() {
   );
 
   return (
-    <AppToolSelectionContext.Provider value={{ apps: (activeSessionId ? activeDetail?.agentMode === 'remote-direct' : newSessionAgentMode === 'remote-direct') ? apps.filter(app => app.connectorApp) : apps, selectedIds: selectedToolAppIds, selectedServiceIds: selectedToolServiceIds, toggleService: id => handleToolServices(parseAppServiceKey(id)?.appId || '', [], id), setServices: handleToolServices, enabled: true, pending: appSelectionPending, nextTurn: Boolean(activeDetail?.appToolsPending), toggle: handleToggleToolApp, openManager: () => setActiveView('apps'), openConnectorManager: () => setActiveView('connectors') }}>
+    <AppToolSelectionContext.Provider value={{ apps: (activeSessionId ? activeDetail?.agentMode === 'remote-direct' : newSessionAgentMode === 'remote-direct') ? apps.filter(app => app.connectorApp) : selectableApps, refresh: refreshServerApps, selectedIds: selectedToolAppIds, selectedServiceIds: selectedToolServiceIds, toggleService: id => handleToolServices(parseAppServiceKey(id)?.appId || '', [], id), setServices: handleToolServices, enabled: true, pending: appSelectionPending, nextTurn: Boolean(activeDetail?.appToolsPending), toggle: handleToggleToolApp, openManager: () => setActiveView('apps'), openConnectorManager: () => setActiveView('connectors') }}>
     <InstalledAppsContext.Provider value={apps}>
     <AppComposerContext.Provider value={{ selection: appSelection, select: handleSelectAppResource, submitVisualizationAnnotation: async (sessionId, input) => {
       if (sessionId !== activeSessionIdRef.current || activeDetailRef.current?.agentMode === 'remote-direct' || activeDetailRef.current?.isSubAgent) throw new Error('请在原本地主会话提交标注');

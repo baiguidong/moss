@@ -534,6 +534,7 @@ export interface ClaudeSessionOptions {
   /** Host callback for resource discovery/install in project creation sessions. */
   projectResources?: ProjectResourceProvider
   appTools?: AppToolContributionDescriptor[]
+  serverAppFetch?: (name: string) => typeof fetch | undefined
   appToolPolicy?: AppToolPolicy
   /** Restrict Bash to commands accepted by the core read-only validator. */
   readOnlyBashOnly?: boolean
@@ -901,6 +902,7 @@ export class ClaudeSession {
         desktopCronHostId: opts.desktopCronHostId,
         cron: opts.cron,
         unattended: opts.unattended,
+        serverAppFetch: opts.serverAppFetch,
         appToolPolicy: structuredClone(opts.appToolPolicy || { appIds: [], mcpServers: {} }),
         channelToolAllowlist: opts.channelToolAllowlist,
       },

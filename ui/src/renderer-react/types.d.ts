@@ -1655,6 +1655,7 @@ declare global {
           app?: StoredApp;
         }>;
       };
+      listServerApps: () => Promise<StoredApp[]>;
       listApps: (options?: { appId: string }) => Promise<StoredApp[]>;
       listBuiltinApps: () => Promise<BuiltinApp[]>;
       restoreBuiltinApp: (payload: { id: string }) => Promise<{ ok: boolean; error?: string }>;

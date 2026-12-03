@@ -1086,6 +1086,7 @@ export function ComposerPanel({
   ) : null;
 
   const openResourcePicker = (tab: ComposerResourceTab) => {
+    if (tab === 'apps') toolApps.refresh?.();
     setAddMenuOpen(false);
     setResourcePickerTab(tab);
   };

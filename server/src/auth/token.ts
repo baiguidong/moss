@@ -15,6 +15,7 @@ export type AccessTokenClaims = {
 }
 
 export type AuthContext = {
+  expiresAt?: number
   rawToken: string
   userId: string
   orgId: string
@@ -139,6 +140,7 @@ export function verifyAccessToken(
   }
 
   return {
+    expiresAt: payload.exp * 1000,
     rawToken: token,
     userId: payload.sub,
     orgId: payload.org_id,

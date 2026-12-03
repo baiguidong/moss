@@ -193,7 +193,7 @@ test('version 8 upgrades refresh storage without losing data and remains repeata
     await initializeDatabase(f.db)
     await initializeDatabase(f.db)
     await requireSchema(f.db)
-    assert.equal((await f.db.prepare('SELECT version FROM model_schema WHERE id=1').get())!.version, 9)
+    assert.equal((await f.db.prepare('SELECT version FROM model_schema WHERE id=1').get())!.version, 12)
     assert.ok((await login(f)).refresh_token)
   } finally { await f.close() }
 })

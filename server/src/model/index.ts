@@ -1,3 +1,4 @@
+import { installServerAppSchema, installServerAppRevisions, installServerAppBindings } from './schema/serverApps.js'
 import { join } from 'node:path'
 import type { DatabaseConfig } from './config.js'
 import { Database } from './database.js'
@@ -77,20 +78,21 @@ export async function initializeDatabase(db: Database): Promise<void> {
     const version = await db
       .prepare('SELECT version FROM model_schema WHERE id=1')
       .get()
-    if (version && Number(version.version) === 9) return
-    if (version && Number(version.version) === 8) {
-      await installRefreshTokenSchema(db)
-      await db.prepare('UPDATE model_schema SET version=9 WHERE id=1').run()
-      return
-    }
-    if (version && [1, 2, 3, 4, 5, 6, 7].includes(Number(version.version))) {
-      if (Number(version.version) === 1) await installCronSchema(db)
-      await installUserDeletionSchema(db)
-      await installUsageSchema(db)
-      await installCloudSharesSchema(db)
-      await installControlPlaneSchema(db)
-      await installRefreshTokenSchema(db)
-      await db.prepare('UPDATE model_schema SET version=9 WHERE id=1').run()
+    const previous = Number(version?.version ?? 0)
+    if (previous === 12) return
+    if (previous >= 1 && previous <= 11) {
+      if (previous <= 7) {
+        if (previous === 1) await installCronSchema(db)
+        await installUserDeletionSchema(db)
+        await installUsageSchema(db)
+        await installCloudSharesSchema(db)
+        await installControlPlaneSchema(db)
+      }
+      if (previous <= 8) await installRefreshTokenSchema(db)
+      if (previous <= 9) await installServerAppSchema(db)
+      if (previous <= 10) await installServerAppRevisions(db)
+      await installServerAppBindings(db)
+      await db.prepare('UPDATE model_schema SET version=12 WHERE id=1').run()
       return
     }
     if (version && Number(version.version) !== 0)
@@ -125,7 +127,10 @@ export async function initializeDatabase(db: Database): Promise<void> {
     await installCloudSharesSchema(db)
     await installControlPlaneSchema(db)
     await installRefreshTokenSchema(db)
-    await db.prepare('UPDATE model_schema SET version=9 WHERE id=1').run()
+    await installServerAppSchema(db)
+    await installServerAppRevisions(db)
+    await installServerAppBindings(db)
+    await db.prepare('UPDATE model_schema SET version=12 WHERE id=1').run()
   })
 }
 
@@ -133,6 +138,6 @@ export async function requireSchema(db: Database): Promise<void> {
   const row = await db
     .prepare('SELECT version FROM model_schema WHERE id=1')
     .get()
-  if (Number(row?.version) !== 9)
+  if (Number(row?.version) !== 12)
     throw new Error('Database is not initialized by Moss Server')
 }

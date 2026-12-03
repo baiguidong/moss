@@ -1,0 +1,132 @@
+import { createHash } from 'node:crypto'
+import { decodeAccessTokenIdentity } from '../enterprise-account-client.mjs'
+
+const prefix = 'enterprise:'
+export const isServerApp = (id) => typeof id === 'string' && id.startsWith(prefix)
+export const serverAppName = (id) => 'enterprise_' + id.slice(prefix.length)
+
+export function createServerAppClient({ resolveConnection, fetchImpl = fetch }) {
+  const leases = new Map()
+  async function account() {
+    const { serverUrl, authToken, headers } = await resolveConnection()
+    const { userId, orgId } = decodeAccessTokenIdentity(authToken)
+    if (!authToken || !userId || !orgId) throw new Error('请登录 Moss Server')
+    const origin = new URL(serverUrl).origin
+    return { origin, authToken, headers, orgId, userId }
+  }
+  async function json(conn, path, method = 'GET', data) {
+    const response = await fetchImpl(conn.origin + path, {
+      method,
+      redirect: 'error',
+      credentials: 'omit',
+      headers: { ...conn.headers, authorization: 'Bearer ' + conn.authToken, 'content-type': 'application/json' },
+      ...(data ? { body: JSON.stringify(data) } : {}),
+      signal: AbortSignal.timeout(8000),
+    })
+    if (!response.ok) throw new Error('企业应用请求失败 (' + response.status + ')')
+    return response.json()
+  }
+  const identity = (conn, instance, generation) =>
+    prefix +
+    createHash('sha256')
+      .update(
+        JSON.stringify(
+          generation > 1 ? [conn.origin, conn.orgId, instance, generation] : [conn.origin, conn.orgId, instance],
+        ),
+      )
+      .digest('hex')
+      .slice(0, 24)
+  async function catalog(conn) {
+    const { apps } = await json(conn, '/api/v1/server-apps')
+    return apps.map((app) => ({ ...app, appId: identity(conn, app.instanceId, app.generation) }))
+  }
+  async function list() {
+    const apps = await catalog(await account())
+    return apps.map((app) => ({
+      id: app.appId,
+      name: app.appId,
+      title: app.displayName,
+      displayName: app.displayName,
+      description: '企业提供 · ' + app.description,
+      enabled: true,
+      serverProvided: true,
+      toolScope: 'session',
+      toolSelection: 'app',
+      category: 'ai',
+      grants: [],
+      mcpServices: [{ name: app.displayName, status: 'unchecked', tools: [] }],
+    }))
+  }
+  async function remove(record, ids) {
+    for (const id of ids.filter(isServerApp)) {
+      const key = record.id + '/' + id
+      const pending = leases.get(key)
+      leases.delete(key)
+      if (!pending) continue
+      try {
+        const lease = await pending
+        const conn = await account()
+        if (lease.user === conn.userId && lease.origin === conn.origin && lease.org === conn.orgId)
+          await json(conn, '/api/v1/server-app-bindings', 'DELETE', { token: lease.token })
+      } catch {
+        /* The host has revoked dispatch; offline capabilities expire server-side. */
+      }
+    }
+  }
+  async function prepare(record, ids) {
+    const selected = ids.filter(isServerApp)
+    const servers = {},
+      owners = {},
+      instructions = [],
+      transports = new Map()
+    if (!selected.length) return { servers, owners, instructions, transports }
+    const conn = await account()
+    const apps = await catalog(conn)
+    for (const id of selected) {
+      const app = apps.find((item) => item.appId === id)
+      if (!app) throw new Error('已选企业应用不可用，请从会话移除或重新授权')
+      const name = serverAppName(id)
+      const path = '/api/v1/server-apps/' + encodeURIComponent(app.instanceId) + '/mcp'
+      const url = conn.origin + path
+      servers[name] = { type: 'http', url }
+      owners[name] = { appId: id, appDisplayName: app.displayName, toolScope: 'session', toolSelection: 'app' }
+      for (const skill of app.skills ?? (app.skill ? [app.skill] : []))
+        instructions.push(
+          JSON.stringify({ app: app.displayName, skill: skill.name, server: name, uri: skill.uri }),
+        )
+      transports.set(name, async (input, init = {}) => {
+        if (String(input) !== url || record.deleted || !record.appIds?.includes(id))
+          throw new Error('企业应用的会话授权已变化')
+        const current = await account()
+        if (current.origin !== conn.origin || current.orgId !== conn.orgId || current.userId !== conn.userId)
+          throw new Error('企业账号已变更')
+        const key = record.id + '/' + id
+        let pending = leases.get(key)
+        const previous = pending && (await pending)
+        if (!previous || previous.user !== current.userId || previous.expires < Date.now() + 15000) {
+          pending = json(current, '/api/v1/server-app-bindings', 'POST', {
+            sessionId: record.id,
+            instanceId: app.instanceId,
+            generation: app.generation ?? 1,
+          }).then((lease) => ({ ...lease, user: current.userId, org: current.orgId, origin: current.origin }))
+          leases.set(key, pending)
+        }
+        try {
+          const lease = await pending
+          if (!record.appIds.includes(id) || leases.get(key) !== pending) throw new Error('企业应用已从会话移除')
+          const headers = new Headers(init.headers)
+          headers.set('authorization', 'Bearer ' + lease.token)
+          const response = await fetchImpl(url, { ...init, headers, credentials: 'omit', redirect: 'error' })
+          if ((response.status === 401 || response.status === 403) && leases.get(key) === pending)
+            leases.delete(key)
+          return response
+        } catch (error) {
+          if (leases.get(key) === pending) leases.delete(key)
+          throw error
+        }
+      })
+    }
+    return { servers, owners, instructions, transports }
+  }
+  return { list, prepare, remove }
+}

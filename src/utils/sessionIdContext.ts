@@ -27,6 +27,7 @@ export type SessionRuntime = {
   desktopCronHostId?: string
   cron?: CronProvider
   unattended?: boolean
+  serverAppFetch?: (name: string) => typeof fetch | undefined
   appToolPolicy?: AppToolPolicy
   channelToolAllowlist?: string[]
   channelAppTools?: Tools

@@ -10,7 +10,7 @@ export function canInvokeSessionAppTool(record, contribution) {
 }
 
 /** Main owns validated selection; the running runtime keeps its own snapshot. */
-export function createSessionApps({ getRuntime, getMcpHost, isBusy, disposeRuntime, persist, emit, connectorAvailable = async () => false, onRemoved = async () => {} }) {
+export function createSessionApps({ validateServerApp = async () => false, getRuntime, getMcpHost, isBusy, disposeRuntime, persist, emit, connectorAvailable = async () => false, onRemoved = async () => {} }) {
   async function isConnectorApp(appId) {
     const pkg = await getRuntime()?.getActivePackage?.(appId).catch(() => null)
     return Boolean(connectorIdFromApp(pkg?.manifest))
@@ -78,6 +78,10 @@ export function createSessionApps({ getRuntime, getMcpHost, isBusy, disposeRunti
     const runtime = getRuntime()
     for (const id of ids) {
       if (previous.includes(id)) continue // Retain unavailable selections so they can be removed.
+      if (id.startsWith('enterprise:')) {
+        if (!await validateServerApp(id)) throw new Error('企业应用不可用')
+        continue
+      }
       const installation = runtime?.installations.get(id)
       if (!installation?.enabled) throw new Error('请先启用要加入会话的 App')
       if (await isConnectorApp(id)) {

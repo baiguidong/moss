@@ -1,0 +1,267 @@
+// Runs a complete Moss Desktop against the signed finance release on the demo server.
+import { app, BrowserWindow } from 'electron'
+import assert from 'node:assert/strict'
+import { createServer } from 'node:http'
+import { mkdtemp, readFile, writeFile, mkdir, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { setTimeout as delay } from 'node:timers/promises'
+
+const base = process.env.MOSS_DEMO_URL || 'http://127.0.0.1:43241'
+const root = await mkdtemp(path.join(tmpdir(), 'moss-enterprise-app-'))
+process.env.MOSS_HOME = root
+process.env.MOSS_CONFIG_DIR = root
+const accounts = JSON.parse(await readFile(process.env.MOSS_DEMO_ACCOUNTS, 'utf8'))
+const login = await fetch(base + '/api/v1/auth/login', {
+  method: 'POST',
+  headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ username: 'demo-member-a', password: accounts.a }),
+})
+assert.ok(login.ok)
+const { access_token } = await login.json()
+let phase = 0,
+  failure,
+  resourceName
+const sku = 'moss-skill://finance/expense-status/SKILL.md'
+const model = createServer(async (req, res) => {
+  try {
+    if (req.method === 'GET') return res.end(JSON.stringify({ data: [{ id: 'gpt-5.5' }] }))
+    const chunks = []
+    for await (const chunk of req) chunks.push(chunk)
+    const body = JSON.parse(Buffer.concat(chunks).toString())
+    const tool = body.tools?.find((item) => item.name.endsWith('expense_status'))
+    if (!tool) {
+      res.setHeader('content-type', 'application/json')
+      return res.end(
+        JSON.stringify({
+          id: 'title',
+          type: 'message',
+          role: 'assistant',
+          model: body.model,
+          content: [{ type: 'text', text: '报销查询' }],
+          stop_reason: 'end_turn',
+          usage: { input_tokens: 1, output_tokens: 1 },
+        }),
+      )
+    }
+    const previous = (body.messages || [])
+      .flatMap((msg) => (Array.isArray(msg.content) ? msg.content : []))
+      .filter((block) => block.type === 'tool_result')
+    assert.ok(!previous.some((block) => block.is_error), '工具返回错误 ' + JSON.stringify(previous).slice(-400))
+    const nextPhase = phase + 1
+    let next
+    if (nextPhase === 1) {
+      assert.ok(body.tools.some(item => item.name.endsWith('expense_policy')), 'v2 制度工具应已装配')
+      assert.ok(JSON.stringify(body.system).includes('moss-skill://finance/expense-policy/SKILL.md'), 'v2 第二个 Skill 应已装配')
+      assert.ok(JSON.stringify(body.system).includes(sku), '会话应包含 Skill 摘要')
+      next = { name: 'ReadMcpResourceTool', input: { server: resourceName, uri: sku } }
+    } else if (nextPhase === 2) {
+      assert.ok(JSON.stringify(previous).includes('向员工展示单号'), 'Skill 正文应来自远程网关')
+      next = { name: tool.name, input: {} }
+    } else {
+      assert.match(JSON.stringify(previous), /DEMO-[a-f0-9]+/)
+      assert.ok(JSON.stringify(previous).includes('待打款'))
+    }
+    phase = nextPhase
+    console.log('DEMO model turn', phase, next?.name || 'final')
+    const events = [
+      {
+        type: 'message_start',
+        message: {
+          id: 'demo' + phase,
+          type: 'message',
+          role: 'assistant',
+          model: body.model,
+          content: [],
+          stop_reason: null,
+          usage: { input_tokens: 12, output_tokens: 0 },
+        },
+      },
+      {
+        type: 'content_block_start',
+        index: 0,
+        content_block: next
+          ? { type: 'tool_use', id: 'call' + phase, name: next.name, input: {} }
+          : { type: 'text', text: '' },
+      },
+      {
+        type: 'content_block_delta',
+        index: 0,
+        delta: next
+          ? { type: 'input_json_delta', partial_json: JSON.stringify(next.input) }
+          : { type: 'text_delta', text: '这笔演示报销为 128 元，已审核，待打款。' },
+      },
+      { type: 'content_block_stop', index: 0 },
+      {
+        type: 'message_delta',
+        delta: { stop_reason: next ? 'tool_use' : 'end_turn', stop_sequence: null },
+        usage: { output_tokens: 30 },
+      },
+      { type: 'message_stop' },
+    ]
+    res.setHeader('content-type', 'text/event-stream')
+    res.end(events.map((event) => 'event: ' + event.type + '\ndata: ' + JSON.stringify(event) + '\n\n').join(''))
+  } catch (error) {
+    failure = error
+    res.writeHead(500).end()
+  }
+})
+await new Promise((resolve) => model.listen(0, '127.0.0.1', resolve))
+await writeFile(
+  path.join(root, 'settings.json'),
+  JSON.stringify({
+    localModelEnabled: true,
+    model: 'gpt-5.5',
+    url: 'http://127.0.0.1:' + model.address().port,
+    apiKey: 'demo-model',
+    permissionMode: 'bypassPermissions',
+    enterpriseAccountServerUrl: base,
+    enterpriseAccountAccessToken: access_token,
+    enterpriseAccountUserEmail: 'demo-member-a',
+  }),
+  { mode: 0o600 },
+)
+app.setAppPath(fileURLToPath(new URL('../..', import.meta.url)))
+const workspace = path.join(root, 'workspace')
+await mkdir(workspace)
+let win
+const ready = new Promise((resolve) =>
+  app.once('browser-window-created', (_event, window) => {
+    win = window
+    window.webContents.once('did-finish-load', resolve)
+  }),
+)
+async function run() {
+  try {
+    await ready
+    const js = (code) => win.webContents.executeJavaScript(code)
+    async function until(fn, label) {
+      for (let i = 0; i < 120; i++) {
+        if (await fn()) return
+        await delay(100)
+      }
+      throw Error('UI 缺少 ' + label)
+    }
+    const adminWindow = new BrowserWindow({ show: false, webPreferences: { partition: 'server-app-demo-admin' } })
+    const adminJs = (code) => adminWindow.webContents.executeJavaScript(code)
+    await adminWindow.loadURL(base + '/admin/login')
+    await until(() => adminJs("!!document.querySelector('#username')"), '后台登录表单')
+    await adminJs(`(() => {
+      const set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;
+      for(const [id,value] of Object.entries(${JSON.stringify({ username: 'demo-admin', password: accounts.admin })})) {
+        const input=document.getElementById(id);set.call(input,value);input.dispatchEvent(new Event('input',{bubbles:true}));
+      }
+      document.querySelector('form').requestSubmit()
+    })()`)
+    await until(() => adminJs("!!document.querySelector('a[href$=server-apps]')"), '服务端应用导航')
+    await adminJs("document.querySelector('a[href$=server-apps]').click()")
+    await until(() => adminJs("document.body.innerText.includes('已发布')"), '后台已安装实例')
+    async function adminAction(label) {
+      await adminJs(
+        `[...document.querySelectorAll('button')].find(b=>b.textContent===${JSON.stringify(label)}).click()`,
+      )
+    }
+    await adminAction('停用')
+    await until(() => adminJs("document.body.innerText.includes('已停用')"), '停用结果')
+    await adminAction('发布给全员')
+    await until(() => adminJs("document.body.innerText.includes('已发布')"), '重新发布结果')
+    assert.equal(await adminJs("document.querySelector('input[type=password]').value"), '')
+    await adminAction('准备版本')
+    await until(() => adminJs("document.body.innerText.includes('+ expense_policy')"), '升级能力差异')
+    await adminAction('发布此版本')
+    await until(() => adminJs("document.body.innerText.includes('准备回滚至 1.0.0')"), 'v2 发布结果')
+    console.log('PASS actual admin page: sign in, installed app, disable, publish, write-only key')
+    const rows = await js('window.agentDesktop.listServerApps()')
+    const finance = rows.find((a) => a.displayName === '财务智能体 Demo')
+    assert.ok(finance, '已发布实例需出现在员工目录')
+    assert.ok(!(await js('window.agentDesktop.listApps()')).some((a) => a.id === finance.id), '桌面没有安装企业包')
+    // Exercise the normal new-conversation picker before testing the persisted session API.
+    await until(() => js("!!document.querySelector('[aria-label=添加内容]')"), '新会话添加内容按钮')
+    await js(
+      "document.querySelector('[aria-label=添加内容]').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0,pointerType:'mouse'}))",
+    )
+    await until(
+      () => js("[...document.querySelectorAll('[role=menuitem]')].some(el=>el.textContent.trim()==='App')"),
+      'App 菜单',
+    )
+    await js("[...document.querySelectorAll('[role=menuitem]')].find(el=>el.textContent.trim()==='App').click()")
+    await until(
+      () =>
+        js(
+          "[...document.querySelectorAll('button[aria-pressed]')].some(b=>b.textContent.includes('财务智能体 Demo'))",
+        ),
+      '企业 App 选择项',
+    )
+    await js(
+      "[...document.querySelectorAll('button[aria-pressed]')].find(b=>b.textContent.includes('财务智能体 Demo')).click()",
+    )
+    await js("[...document.querySelectorAll('button')].find(b=>b.textContent==='确定').click()")
+    await until(
+      () =>
+        js(
+          "[...document.querySelectorAll('button')].some(b=>b.getAttribute('aria-label')?.includes('移除 App：财务智能体 Demo'))",
+        ),
+      '已选 App 标签',
+    )
+    console.log('PASS Electron new-conversation resource picker and selected chip')
+    const record = await js(
+      'window.agentDesktop.createSession(' +
+        JSON.stringify({ workspace, agentMode: 'local', mode: 'chat', permissionMode: 'bypassPermissions' }) +
+        ')',
+    )
+    const sessionId = record.summary.id
+    const select = () =>
+      js('window.agentDesktop.setSessionApps(' + JSON.stringify({ sessionId, toggleAppId: finance.id }) + ')')
+    assert.equal((await select()).success, true)
+    resourceName = 'enterprise_' + finance.id.slice('enterprise:'.length)
+    const sent = await js(
+      'window.agentDesktop.send(' +
+        JSON.stringify({
+          sessionId,
+          prompt: '请阅读报销查询 Skill，然后查询我自己的演示报销进度。',
+          mode: 'chat',
+        }) +
+        ')',
+    )
+    if (sent?.success === false) throw Error(sent.error)
+    const deadline = Date.now() + 70000
+    let detail
+    do {
+      if (failure) throw failure
+      detail = await js('window.agentDesktop.getSession(' + JSON.stringify({ sessionId }) + ')')
+      if (phase >= 3 && JSON.stringify(detail.history).includes('这笔演示报销为 128 元')) break
+      await delay(250)
+    } while (Date.now() < deadline)
+    assert.ok(
+      phase >= 3 && JSON.stringify(detail.history).includes('这笔演示报销为 128 元'),
+      '未收到工具结果的最终答复；模型轮次 ' + phase + '；' + JSON.stringify(detail.history).slice(-500),
+    )
+    const removed = await select()
+    assert.equal(removed.success, true)
+    assert.ok(!removed.data.appIds.includes(finance.id))
+    console.log(
+      'PASS local Electron: employee catalog, session selection, remote Skill read, authenticated finance tool, result returned to conversation, removal',
+    )
+    await adminAction('准备回滚至 1.0.0')
+    await until(() => adminJs("document.body.innerText.includes('− expense_policy')"), '回滚能力差异')
+    await adminAction('发布此版本')
+    await until(() => adminJs("document.body.innerText.includes('准备回滚至 2.0.0')"), 'v1 回滚结果')
+    const after = await js('window.agentDesktop.listServerApps()')
+    assert.notEqual(after.find(a => a.displayName === finance.displayName)?.id, finance.id)
+    adminWindow.close()
+    console.log('PASS actual admin upgrade/rollback, v2 desktop tool discovery and both Skills')
+    await rm(root, { recursive: true, force: true })
+    app.exit(0)
+  } catch (error) {
+    console.error('DEMO FAILED', error.stack)
+    await rm(root, { recursive: true, force: true })
+    app.exit(1)
+  }
+}
+setTimeout(() => {
+  console.error('DEMO timed out', phase, failure?.message)
+  app.exit(1)
+}, 110000).unref()
+void run()
+await import('../../src/main.mjs')

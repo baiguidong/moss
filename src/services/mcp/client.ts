@@ -641,7 +641,10 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
       // to remote MCP's directly.
       const sessionIngressToken = getSessionIngressAuthToken()
 
-      if (serverRef.type === 'sse') {
+      const enterpriseFetch = getSessionRuntimeContext()?.serverAppFetch?.(name)
+      if (serverRef.type === 'http' && enterpriseFetch) {
+        transport = new StreamableHTTPClientTransport(new URL(serverRef.url), { fetch: enterpriseFetch })
+      } else if (serverRef.type === 'sse') {
         // Create an auth provider for this server
         const authProvider = new McpAuthProvider(name, serverRef)
 

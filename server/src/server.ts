@@ -1,3 +1,4 @@
+import { serverAppRoutes } from './serverApps/routes.js'
 import { createHash } from 'crypto'
 import { existsSync } from 'fs'
 import { readFile, stat } from 'fs/promises'
@@ -530,6 +531,7 @@ export function startServer(
   stop: () => Promise<void>
 } {
   const adminDistDir = resolveAdminDistDir()
+  const handleServerApp = serverAppRoutes(models.db, authService, config.rootDir, readJsonBody)
   const managedResources = new ManagedResourcesService()
   const agentMailService = new AgentMailService(
     new AgentMailRepository(models.db),
@@ -854,6 +856,8 @@ export function startServer(
       }
 
       if (await handlePublicShare(req, res, url, cloudShares)) return
+
+      if (await handleServerApp(req, res, pathname)) return
 
       const auth = await authenticateRequest(req, authService) || await authenticateHostReport(req, models)
       if (!auth) {

@@ -1,0 +1,367 @@
+import { randomBytes, randomUUID, timingSafeEqual } from 'node:crypto'
+import type { IncomingMessage, ServerResponse } from 'node:http'
+import { audienceOptions, canUse, employeeGroups, readAudience, saveAudience } from './audience.js'
+import { digest, market, parseSnapshot } from './market.js'
+import { AuthService, AuthServiceError } from '../auth/service.js'
+import type { AuthContext } from '../auth/token.js'
+import type { Database } from '../model/database.js'
+import { ServerCredentialStore } from '../security/credentialStore.js'
+
+type Actor = Pick<AuthContext, 'orgId' | 'userId'>
+const fail = (status: number, message: string): never => {
+  throw new AuthServiceError(status, message)
+}
+
+export function serverAppRoutes(
+  db: Database,
+  authService: AuthService,
+  rootDir: string,
+  readBody: (req: IncomingMessage, max?: number) => Promise<Record<string, unknown>>,
+) {
+  const credentials = new ServerCredentialStore(rootDir)
+  const audit = async (actor: Actor, instance: string, session: string, op: string, outcome: string) => {
+    const id = randomUUID()
+    await db
+      .prepare('INSERT INTO server_app_audit VALUES (?,?,?,?,?,?,?,?)')
+      .run(id, actor.orgId, actor.userId, instance, session, op, outcome, Date.now())
+    return id
+  }
+  const instanceQuery =
+    'SELECT a.*, p.policy FROM server_apps a LEFT JOIN server_app_audiences p ON p.instance_id=a.id'
+  const lookup = (org: string, id: string) =>
+    db.prepare(instanceQuery + ' WHERE a.org_id=? AND a.id=?').get(org, id)
+  const list = async (actor: Actor, admin: boolean) => {
+    const rows = await db
+      .prepare(instanceQuery + " WHERE a.org_id=? AND (a.state='published' OR ?=1) ORDER BY a.product")
+      .all(actor.orgId, Number(admin))
+    const employee = admin ? null : await employeeGroups(db, actor.orgId, actor.userId)
+    return rows
+      .filter((row) => !employee || canUse(readAudience(row.policy), employee))
+      .map((row) => {
+        const release = parseSnapshot(row.release_json)
+        return {
+          ...release,
+          // Older desktops read the first Skill from the singular field.
+          tool: release.tools[0],
+          prompt: release.prompts[0],
+          skill: release.skills[0],
+          instanceId: row.id,
+          state: row.state,
+          generation: Number(row.generation),
+          ...(admin
+            ? {
+                audience: readAudience(row.policy),
+                revision: Number(row.revision),
+                configured: !!row.secret_ref,
+                pending: row.pending_json ? parseSnapshot(row.pending_json) : null,
+                previousVersion: row.previous_json ? parseSnapshot(row.previous_json).version : null,
+              }
+            : {}),
+        }
+      })
+  }
+  const send = (res: ServerResponse, value: unknown) => {
+    res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' })
+    res.end(JSON.stringify(value))
+    return true
+  }
+  return async function route(req: IncomingMessage, res: ServerResponse, path: string) {
+    const bearer = /^Bearer (.+)$/i.exec(String(req.headers.authorization || ''))?.[1] || ''
+    if (path.startsWith('/internal/server-apps/')) {
+      const serviceKey = process.env.MOSS_SERVER_APP_GATEWAY_SECRET
+      if (
+        req.method !== 'POST' ||
+        !serviceKey ||
+        !timingSafeEqual(Buffer.from(digest(bearer)), Buffer.from(digest(serviceKey)))
+      ) {
+        return fail(403, '需要企业网关身份')
+      }
+      const input = await readBody(req, 8192)
+      if (path === '/internal/server-apps/finish') {
+        if (!['ok', 'error', 'unknown'].includes(String(input.outcome))) return fail(400, '无效审计结果')
+        await db
+          .prepare("UPDATE server_app_audit SET outcome=? WHERE id=? AND outcome='started'")
+          .run(String(input.outcome), String(input.auditId))
+        return send(res, { ok: true })
+      }
+      if (path !== '/internal/server-apps/authorize') return fail(404, 'Not found')
+      const tokenHash = await authService.serverAppBindingHash(String(input.token))
+      const decision = await db.transaction(async () => {
+        const binding = await db.prepare('SELECT * FROM server_app_bindings WHERE token_hash=?').get(tokenHash)
+        if (!binding || Number(binding.expires_at) <= Date.now() || binding.instance_id !== input.instance)
+          return new AuthServiceError(401, '会话绑定无效或已过期')
+        const auth = { orgId: String(binding.org_id), userId: String(binding.user_id) }
+        const instance = String(binding.instance_id),
+          session = String(binding.session_ref)
+        const row = await lookup(auth.orgId, instance)
+        try {
+          await authService.requireServerAppEmployee(auth.orgId, auth.userId)
+          if (
+            Number(binding.revoked) ||
+            row?.state !== 'published' ||
+            Number(row.generation) !== Number(binding.generation) ||
+            !canUse(readAudience(row.policy), await employeeGroups(db, auth.orgId, auth.userId))
+          )
+            fail(403, '企业应用授权已变化，请重新选择')
+        } catch (error) {
+          if (!(error instanceof AuthServiceError)) throw error
+          await audit(auth, instance, session, 'mcp', 'denied')
+          return error
+        }
+        const release = parseSnapshot(row!.release_json)
+        const method = String(input.method)
+        const allowed =
+          [
+            'initialize',
+            'notifications/initialized',
+            'ping',
+            'tools/list',
+            'prompts/list',
+            'resources/list',
+            'notifications/cancelled',
+          ].includes(method) ||
+          (method === 'tools/call' && release.tools.includes(String(input.name))) ||
+          (method === 'prompts/get' && release.prompts.includes(String(input.name))) ||
+          (method === 'resources/read' && release.skills.some((skill) => skill.uri === input.uri))
+        if (!allowed) {
+          await audit(auth, instance, session, 'unsupported-method-or-capability', 'denied')
+          return new AuthServiceError(403, '应用没有发布该能力')
+        }
+        const key = (await credentials.get('server-app', String(row!.secret_ref))).key
+        if (!key) return fail(503, '企业应用凭据不可用')
+        const operation = method === 'tools/call' ? method + '/' + String(input.name) : method
+        const auditId = await audit(auth, instance, session, operation, 'started')
+        return {
+          auditId,
+          org: auth.orgId,
+          user: auth.userId,
+          key,
+          adapter: release.adapter,
+          tools: release.tools,
+          prompts: release.prompts,
+          skillUris: release.skills.map((s) => s.uri),
+        }
+      })
+      if (decision instanceof AuthServiceError) throw decision
+      return send(res, decision)
+    }
+    const admin = path.startsWith('/api/v1/admin/server-apps')
+    if (!admin && !path.startsWith('/api/v1/server-apps') && path !== '/api/v1/server-app-bindings') return false
+    // Same-origin fallback for a standalone control plane; production ingress can route MCP directly to Go.
+    if (/^\/api\/v1\/server-apps\/[\w-]+\/mcp$/.test(path)) {
+      if (req.method !== 'POST') {
+        res.writeHead(405, { allow: 'POST' })
+        res.end()
+        return true
+      }
+      if (req.headers.origin) return fail(403, 'MCP 应由会话宿主访问')
+      const gateway = process.env.MOSS_SERVER_APP_GATEWAY_URL
+      if (!gateway) return fail(503, '企业网关未配置')
+      const rpc = await readBody(req, 128 * 1024)
+      const controller = new AbortController()
+      res.once('close', () => controller.abort())
+      const response = await fetch(new URL(path, gateway), {
+        method: 'POST',
+        redirect: 'error',
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(20000)]),
+        headers: {
+          'content-type': 'application/json',
+          accept: 'application/json, text/event-stream',
+          authorization: 'Bearer ' + bearer,
+          ...(req.headers['mcp-protocol-version']
+            ? { 'mcp-protocol-version': String(req.headers['mcp-protocol-version']) }
+            : {}),
+        },
+        body: JSON.stringify(rpc),
+      })
+      const body = await response.text()
+      res.writeHead(response.status, { 'content-type': 'application/json', 'cache-control': 'no-store' })
+      res.end(body)
+      return true
+    }
+    const auth = await authService.verifyAccessToken(bearer)
+    if (!auth) return fail(401, '请登录 Moss')
+    if (admin) {
+      const operation = path.split('/').at(-1)
+      let scopes: string[]
+      switch (operation) {
+        case 'server-apps':
+          scopes = ['install', 'configure', 'publish']
+          break
+        case 'audit':
+          scopes = ['audit']
+          break
+        case 'audience-options':
+        case 'audience':
+        case 'publish':
+        case 'disable':
+          scopes = ['publish']
+          break
+        case 'configure':
+          scopes = ['configure']
+          break
+        case 'market':
+        case 'install':
+        case 'stage':
+        case 'rollback':
+        case 'discard':
+        case 'uninstall':
+          scopes = ['install']
+          break
+        default:
+          return fail(404, 'Not found')
+      }
+      await authService.requireAnyCurrentScope(auth, ['admin:settings', ...scopes.map((s) => 'server-apps:' + s)])
+    } else await authService.requireCurrentScope(auth, 'sessions:create')
+    if (req.method === 'GET') {
+      if (path === '/api/v1/server-apps' || path === '/api/v1/admin/server-apps')
+        return send(res, { apps: await list(auth, admin) })
+      if (path === '/api/v1/admin/server-apps/audience-options')
+        return send(res, await audienceOptions(db, auth.orgId))
+      if (path === '/api/v1/admin/server-apps/market') return send(res, await market(db, true))
+      if (path === '/api/v1/admin/server-apps/audit')
+        return send(res, {
+          events: await db
+            .prepare('SELECT * FROM server_app_audit WHERE org_id=? ORDER BY created_at DESC LIMIT 100')
+            .all(auth.orgId),
+        })
+    }
+    if (path === '/api/v1/server-app-bindings') {
+      const input = await readBody(req, 8192)
+      if (req.method === 'DELETE') {
+        const token = await authService.serverAppBindingHash(String(input.token || ''))
+        await db
+          .prepare('UPDATE server_app_bindings SET revoked=1 WHERE token_hash=? AND user_id=? AND org_id=?')
+          .run(token, auth.userId, auth.orgId)
+        return send(res, { ok: true })
+      }
+      if (req.method !== 'POST') return fail(405, 'Method not allowed')
+      const session = String(input.sessionId || '')
+      if (!session || session.length > 128) return fail(400, '会话标识无效')
+      const instance = String(input.instanceId || '')
+      const token = randomBytes(32).toString('base64url')
+      const expires = Math.min(Date.now() + 15 * 60_000, auth.expiresAt ?? 0)
+      const hash = await authService.serverAppBindingHash(token)
+      await db.transaction(async () => {
+        const row = await lookup(auth.orgId, instance)
+        if (
+          row?.state !== 'published' ||
+          !canUse(readAudience(row.policy), await employeeGroups(db, auth.orgId, auth.userId))
+        )
+          return fail(403, '无权使用企业应用')
+        const generation = Number(row.generation)
+        if ((input.generation ?? 1) !== generation) return fail(409, '应用版本已变化，请重新选择')
+        await db.prepare('DELETE FROM server_app_bindings WHERE expires_at<=?').run(Date.now())
+        const active = await db.prepare('SELECT COUNT(*) AS count FROM server_app_bindings').get()
+        if (Number(active?.count) >= 20_000) return fail(429, '企业应用并发绑定已达上限')
+        await db
+          .prepare(
+            'INSERT INTO server_app_bindings (token_hash,org_id,user_id,instance_id,session_ref,generation,expires_at) VALUES (?,?,?,?,?,?,?)',
+          )
+          .run(hash, auth.orgId, auth.userId, instance, session, generation, expires)
+      })
+      return send(res, { token, expires, path: '/api/v1/server-apps/' + instance + '/mcp' })
+    }
+    if (path === '/api/v1/admin/server-apps/install' && req.method === 'POST') {
+      const body = await readBody(req, 8192)
+      const release = (await market(db)).apps.find((r) => r.id === body.id && r.version === body.version)
+      if (!release) return fail(404, '市场中没有此发行版本')
+      return send(
+        res,
+        await db.transaction(async () => {
+          const existing = await db
+            .prepare('SELECT id, release_json FROM server_apps WHERE org_id=? AND product=?')
+            .get(auth.orgId, release.id)
+          if (existing) {
+            if (JSON.stringify(parseSnapshot(existing.release_json)) !== JSON.stringify(release))
+              return fail(409, '已有实例，请使用版本管理')
+            return { instanceId: existing.id }
+          }
+          const id = randomUUID()
+          await db
+            .prepare('INSERT INTO server_apps (id,org_id,product,release_json,state) VALUES (?,?,?,?,?)')
+            .run(id, auth.orgId, release.id, JSON.stringify(release), 'draft')
+          await audit(auth, id, '', 'install', 'ok')
+          return { instanceId: id }
+        }),
+      )
+    }
+    const action =
+      /^\/api\/v1\/admin\/server-apps\/([\w-]+)\/(configure|publish|disable|uninstall|stage|rollback|discard|audience)$/.exec(
+        path,
+      )
+    if (!action || req.method !== 'POST') return fail(404, 'Not found')
+    const id = action[1]!,
+      verb = action[2]!
+    const body = await readBody(req, 8192)
+    const catalog = verb === 'stage' ? (await market(db)).apps : []
+    let oldRef = '',
+      newRef = ''
+    try {
+      await db.transaction(async () => {
+        const row = await lookup(auth.orgId, id)
+        if (!row) return fail(404, '应用实例不存在')
+        const current = parseSnapshot(row.release_json)
+        const pending = row.pending_json ? parseSnapshot(row.pending_json) : null
+        const requiresRevision =
+          ['stage', 'rollback', 'discard', 'audience'].includes(verb) || (verb === 'publish' && !!pending)
+        if (
+          (requiresRevision || body.expectedRevision !== undefined) &&
+          body.expectedRevision !== Number(row.revision)
+        )
+          return fail(409, '实例已变化，请刷新后重试')
+        let operation = verb
+        if (verb === 'audience') {
+          await saveAudience(db, auth.orgId, id, body.audience)
+        } else if (verb === 'stage' || verb === 'rollback') {
+          const target =
+            verb === 'rollback'
+              ? row.previous_json
+                ? parseSnapshot(row.previous_json)
+                : null
+              : catalog.find((r) => r.id === row.product && r.version === body.version)
+          if (!target) return fail(404, '目标发行版本不可用')
+          if (target.version === current.version) return fail(409, '当前已使用此版本')
+          await db.prepare('UPDATE server_apps SET pending_json=? WHERE id=?').run(JSON.stringify(target), id)
+          operation += '/' + String(target.version)
+        } else if (verb === 'discard') {
+          await db.prepare('UPDATE server_apps SET pending_json=NULL WHERE id=?').run(id)
+        } else if (verb === 'configure') {
+          if (typeof body.key !== 'string' || !/^[\x21-\x7e]{1,2048}$/.test(body.key))
+            return fail(400, '企业 Key 格式无效')
+          newRef = randomUUID()
+          await credentials.set('server-app', newRef, { key: body.key })
+          oldRef = String(row.secret_ref || '')
+          await db.prepare('UPDATE server_apps SET secret_ref=? WHERE id=?').run(newRef, id)
+        } else if (verb === 'uninstall') {
+          oldRef = String(row.secret_ref || '')
+          await db.prepare('DELETE FROM server_app_audiences WHERE instance_id=?').run(id)
+          await db.prepare('DELETE FROM server_apps WHERE id=?').run(id)
+        } else {
+          if (verb === 'publish' && !row.secret_ref) return fail(409, '请先配置企业 Key')
+          if (verb === 'publish' && pending) {
+            await db
+              .prepare(
+                'UPDATE server_apps SET previous_json=release_json,release_json=pending_json,pending_json=NULL,generation=generation+1 WHERE id=?',
+              )
+              .run(id)
+            operation += '/' + current.version + '/' + pending.version
+          }
+          await db
+            .prepare('UPDATE server_apps SET state=? WHERE id=?')
+            .run(verb === 'publish' ? 'published' : 'disabled', id)
+        }
+        if (['audience', 'uninstall', 'disable'].includes(verb) || (verb === 'publish' && pending))
+          await db.prepare('UPDATE server_app_bindings SET revoked=1 WHERE instance_id=?').run(id)
+        if (verb !== 'uninstall')
+          await db.prepare('UPDATE server_apps SET revision=revision+1 WHERE id=?').run(id)
+        await audit(auth, id, '', operation, 'ok')
+      })
+    } catch (error) {
+      if (newRef) await credentials.remove('server-app', newRef)
+      throw error
+    }
+    if (oldRef) await credentials.remove('server-app', oldRef)
+    return send(res, { ok: true })
+  }
+}

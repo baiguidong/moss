@@ -1,4 +1,4 @@
-import { createHash, randomBytes, randomUUID } from 'crypto'
+import { createHash, createHmac, randomBytes, randomUUID } from 'crypto'
 import { flatMapAsync, mapAsync, someAsync } from '../model/async.js'
 import type { Database } from '../model/database.js'
 import {
@@ -205,6 +205,21 @@ export class AuthService {
     if (!hasScope(await this.getEffectiveScopes(auth.userId), scope)) {
       throw new AuthServiceError(403, `Missing current scope: ${scope}`)
     }
+  }
+
+  async serverAppBindingHash(token: string): Promise<string> {
+    const issuer = await this.db.getIssuer()
+    return createHmac('sha256', await this.db.getJwtSecret())
+      .update(JSON.stringify(['server-app-binding', issuer, token])).digest('hex')
+  }
+
+  // A delegated binding was minted with sessions:create and expires with its parent access token.
+  async requireServerAppEmployee(orgId: string, userId: string): Promise<void> {
+    const user = await this.db.getUserByIdAndOrg(userId, orgId)
+    if (user?.status !== 'active' || !(await this.db.getOrganization(orgId)))
+      throw new AuthServiceError(401, '员工账号已失效')
+    if (!hasScope(await this.getEffectiveScopes(userId), 'sessions:create'))
+      throw new AuthServiceError(403, '员工会话权限已撤销')
   }
 
   // Public shares outlive the owner's login token, but never their account or permission.

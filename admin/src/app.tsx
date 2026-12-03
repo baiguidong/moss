@@ -9,6 +9,7 @@ const SessionsPage = lazy(() => import('./pages/computers-page'))
 const UsersPage = lazy(() => import('./pages/users-page'))
 const UsagePage = lazy(() => import('./pages/usage-page'))
 const SystemSettingsPage = lazy(() => import('./pages/system-settings-page'))
+const ServerAppsPage = lazy(() => import('./pages/server-apps-page'))
 const ManagedResourcesPage = lazy(() => import('./pages/managed-resources-page'))
 
 function RouteLoader() {
@@ -89,6 +90,7 @@ export default function App() {
             </SuspendedRoute>
           }
         />
+        <Route path="/server-apps" element={<SuspendedRoute><ServerAppsPage /></SuspendedRoute>} />
         <Route
           path="/managed-resources"
           element={

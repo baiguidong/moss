@@ -51,6 +51,7 @@ const menuItems: NavItem[] = [
 ]
 
 const systemItems: NavItem[] = [
+  { title: '服务端应用', url: '/server-apps', icon: Puzzle, requiredAnyScopes: ['admin:settings', 'server-apps:install', 'server-apps:publish', 'server-apps:configure', 'server-apps:audit'] },
   {
     title: '技能与专家',
     url: '/managed-resources',

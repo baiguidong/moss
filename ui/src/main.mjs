@@ -1,3 +1,4 @@
+import { createServerAppClient, serverAppName, isServerApp } from './apps/server-app-client.mjs';
 import { getRemoteDirectCredentials, getWebSearchCredentials, saveRemoteDirectCredentials, saveWebSearchCredentials } from './core-credentials.mjs';
 import { createManagedSchedules } from './host/managed-schedules.mjs';
 import { createHostControlClient } from './host/control-plane-client.mjs';
@@ -1733,6 +1734,13 @@ function assertProjectCreationSession(sessionId) {
   if (!record || record.deleted || record.isSubAgent || !record.projectCreationMode) throw new Error('项目创建会话不可用。');
 }
 
+const serverAppClient = createServerAppClient({
+  resolveConnection: () => isWebHost && process.env.MOSS_WEB_AUTH_SERVER
+    ? { serverUrl: process.env.MOSS_WEB_AUTH_SERVER, authToken: webServer?.auth.getHostAccessToken() }
+    : resolveEnterpriseAccountConnection(undefined, { fetchImpl: enterpriseAccountTransport.fetch }),
+  fetchImpl: (...args) => isWebHost ? fetch(...args) : enterpriseAccountTransport.fetch(...args),
+});
+
 const managedResourceClient = createManagedResourceClient({
   accountKey() {
     if (isWebHost && process.env.MOSS_WEB_AUTH_SERVER) return JSON.stringify([process.env.MOSS_WEB_AUTH_SERVER, process.env.MOSS_WEB_OWNER_ID]);
@@ -2081,6 +2089,7 @@ function reconcileSessionMcpAccess(record) {
   const allowed = Object.keys({
     ...(appMcpHost?.enabledServers(record.appIds || [], record.workspace, record.appServiceIds || []) || {}),
     ...getConnectorMcpServers(getRuntimeSessionConnectorIds(record)),
+    ...Object.fromEntries((record.appIds || []).filter(isServerApp).map(id => [serverAppName(id), true])),
   });
   return record.runtime?.reconcileAppMcpServers?.(allowed);
 }
@@ -3093,7 +3102,8 @@ async function buildClaudeSessionConfig(cwd, sessionRecord, runtimeSystemPrompt,
       .map(name => [name, {
         appId, toolScope: 'session', toolSelection: 'app', serviceId: `mcp/${appId}--default/connector-${getStoredConnectorId(appId)}-${name}`,
       }])));
-  const appToolPolicy = { appIds: selectedAppIds, appServiceIds: selectedAppServiceIds, ...(appScoped ? { isolatedAppId: sessionRecord.channelAppId } : {}), mcpServers: appScoped ? {} : { ...(appMcpHost?.serverOwners() || {}), ...connectorOwners } };
+  const enterpriseApps = await serverAppClient.prepare(sessionRecord, appScoped || sessionRecord?.isSubAgent || sessionRecord?.agentMode === 'remote-direct' ? [] : selectedAppIds);
+  const appToolPolicy = { appIds: selectedAppIds, appServiceIds: selectedAppServiceIds, ...(appScoped ? { isolatedAppId: sessionRecord.channelAppId } : {}), mcpServers: appScoped ? {} : { ...(appMcpHost?.serverOwners() || {}), ...connectorOwners, ...enterpriseApps.owners } };
   const appNames = new Map(listAllStoredApps().map(app => [app.id || app.name, app.displayName || app.title || app.name]));
   for (const owner of Object.values(appToolPolicy.mcpServers)) {
     const name = appNames.get(owner.appId);
@@ -3118,11 +3128,12 @@ async function buildClaudeSessionConfig(cwd, sessionRecord, runtimeSystemPrompt,
     runtimeSystemPrompt,
     appSessionResponseStylePrompt(sessionRecord),
     appSkills.prompt,
+    enterpriseApps.instructions.length ? "Available enterprise App skills. Read the relevant URI with ReadMcpResourceTool before use.\n" + enterpriseApps.instructions.join("\n") : undefined,
   ]
     .map((entry) => (typeof entry === 'string' ? entry.trim() : ''))
     .filter(Boolean)
     .join('\n\n');
-  const mcpServers = getSessionMcpServers(sessionRecord, connectorRuntimeCredentials, selectedAppIds, selectedAppServiceIds);
+  const mcpServers = { ...getSessionMcpServers(sessionRecord, connectorRuntimeCredentials, selectedAppIds, selectedAppServiceIds), ...enterpriseApps.servers };
   if (sessionRecord) sessionRecord.runtimeToolAppIds = new Set([
     ...appSkills.skills.map(skill => skill.appId),
     ...appTools.map(tool => tool.appId || tool.id.split('/')[0]),
@@ -3180,6 +3191,7 @@ async function buildClaudeSessionConfig(cwd, sessionRecord, runtimeSystemPrompt,
       return projectCreationResources.discover(input);
     } : undefined,
     appToolPolicy,
+    serverAppFetch: name => enterpriseApps.transports.get(name),
     addDirs: [...new Set([...getSessionAddDirs(sessionRecord), ...appSkills.directories])],
     resourceReadDirs: appSkills.readDirectories || [],
     disabledAgentTypes: desktopSettings.agentSettings?.disabled || ['verification'],
@@ -10852,6 +10864,7 @@ function enabledAppContributions(manifest, installation) {
 }
 
 let appListPending = null;
+ipcMain.handle('agent:list-server-apps', async () => serverAppClient.list());
 ipcMain.handle('app:list', (_event, options) => {
   if (options?.appId) return listAppsForRenderer(options.appId);
   if (!appListPending) {
@@ -11703,11 +11716,12 @@ function sendAgentPrompt(event, payload, options = {}) {
 }
 
 const sessionApps = createSessionApps({
+  validateServerApp: async id => (await serverAppClient.list()).some(app => app.id === id),
   getRuntime: () => appRuntime, getMcpHost: () => appMcpHost,
   connectorAvailable: async appId => (await listInstalledConnectors()).some(item => item.appId === appId && item.enabled && item.connected),
   isBusy: record => record.busy || record.preparingPrompt || hasActiveAgentTeam(record) || (record.projectId && getProjectWorkerTasks(record).some(isActiveProjectWorker)),
   disposeRuntime, persist: schedulePersistSession, emit: emitSessionMeta,
-  onRemoved: async (record, removed) => { await reconcileSessionMcpAccess(record); await computerUseService.removedFromSession(record.id, removed); },
+  onRemoved: async (record, removed) => { await serverAppClient.remove(record, removed); await reconcileSessionMcpAccess(record); await computerUseService.removedFromSession(record.id, removed); },
 });
 ipcMain.handle('agent:set-apps', async (_event, { sessionId, appIds, appServiceIds, toggleAppId, toggleServiceId, serviceAppId }) => {
   try {
