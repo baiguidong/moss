@@ -58,8 +58,8 @@ export async function verifyWindowsUpdate(installDir, setup, home) {
     const failedVersion = version === '0.0.1' ? '0.0.2' : '0.0.1';
     const failedId = createHash('sha256').update(id + '-missing').digest('hex');
     const desktopPid = Number(execFileSync('powershell.exe', ['-NoProfile', '-Command',
-      '(Get-Process Moss | Where-Object { $_.Path -eq $env:MOSS_VERIFY_EXE } | Select-Object -First 1).Id'],
-    { env: { ...env, MOSS_VERIFY_EXE: activeExe }, encoding: 'utf8' }).trim());
+      "$p = @(Get-CimInstance Win32_Process -Filter ('ParentProcessId = ' + $env:MOSS_VERIFY_PARENT) | Where-Object { $_.ExecutablePath -eq $env:MOSS_VERIFY_EXE }); if ($p.Count -ne 1) { throw 'Expected one desktop child from the update launcher' }; $p[0].ProcessId"],
+    { env: { ...env, MOSS_VERIFY_EXE: activeExe, MOSS_VERIFY_PARENT: String(helper.pid) }, encoding: 'utf8' }).trim());
     if (!Number.isSafeInteger(desktopPid) || desktopPid <= 0) throw Error('Updated desktop process missing');
     await activeClient.handoff({ version: failedVersion, id: failedId });
     const rollback = spawn(launcher, [], { env: { ...env, MOSS_SWITCH_VERSION: failedVersion, MOSS_SWITCH_PID: String(desktopPid) }, stdio: 'ignore' });
