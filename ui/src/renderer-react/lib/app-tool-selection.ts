@@ -81,7 +81,7 @@ export function toolAppDescription(app: StoredApp) {
   const needsGrant = app.agentTools?.some(tool => tool.permission && !app.grants?.includes(tool.permission)) || services.some(service => service.status === 'unauthorized');
   const status = !app.enabled ? 'App 已停用'
     : unavailable ? needsGrant ? '工具需要授权' : '工具服务已停用或未配置'
-    : waiting ? (count ? `至少 ${count} 个工具` : '连接时加载工具') : app.contributes?.skills?.length ? `${app.contributes.skills.length} 个 CLI skill${count ? ` · ${count} 个工具` : ''}` : `${count} 个工具`;
+    : waiting ? (count ? `至少 ${count} 个工具` : '连接时加载工具') : app.contributes?.skills?.length ? `${app.contributes.skills.length} 个${app.contributes.skills.every(skill => skill.cli) ? ' CLI skill' : '技能'}${count ? ` · ${count} 个工具` : ''}` : `${count} 个工具`;
   return `${app.toolScope === 'global' ? app.toolLoading === 'always' ? '全局常驻，无需选择' : '全局按需，无需选择' : '按会话选择'} · ${status}${app.description ? ` · ${app.description}` : ''}`;
 }
 export function filterToolApps(apps: StoredApp[], query: string, selectedIds: string[] = [], category = 'all') {

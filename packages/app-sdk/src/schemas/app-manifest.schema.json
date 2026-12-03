@@ -27,6 +27,9 @@
       "required": [
         "connectorApp"
       ]
+    },
+    {
+      "required": ["contributes"]
     }
   ],
   "properties": {
@@ -708,8 +711,7 @@
               "id",
               "title",
               "description",
-              "path",
-              "cli"
+              "path"
             ],
             "properties": {
               "id": {

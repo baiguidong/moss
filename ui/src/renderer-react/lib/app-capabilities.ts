@@ -15,7 +15,7 @@ export function appCapabilitySummary(app: StoredApp) {
   const pending = services.some(service => service.truncated || !hasMcpCatalog(service));
   const parts: string[] = [];
   if (native + mcp) parts.push(`${pending ? '至少 ' : ''}${native + mcp} 个 AI 工具`);
-  if (skills) parts.push(`${skills} 个 CLI skill`);
+  if (skills) parts.push(`${skills} 个${app.contributes?.skills?.every(skill => skill.cli) ? ' CLI skill' : '技能'}`);
   if (services.some(service => service.status === 'failed')) parts.push('连接失败');
   else if (services.some(service => ['unauthorized','needs-auth','credentials-missing'].includes(service.status))) parts.push('需要授权或配置');
   else if (services.some(service => ['app-disabled','instance-disabled','disabled'].includes(service.status))) parts.push('服务已停用');

@@ -26,7 +26,12 @@ export function createConnectorAppHost({ getRuntime, isCurrentActivation = () =>
         }
         const pkg = await runtime.getActivePackage(installation.appId)
         const id = connectorIdFromApp(pkg.manifest)
-        if (!id) return
+        if (!id) {
+          const previous = appServiceStorage.list().find(record => record.appId === installation.appId && record.enabled)
+          if (previous) await removeConnectorAppData(previous.id)
+          identities.delete(installation.appId)
+          return
+        }
         identities.set(installation.appId, id)
         await activateConnectorApp(pkg,
           () => runtime.getInstallation(installation.appId)?.activeVersion === pkg.manifest.version)

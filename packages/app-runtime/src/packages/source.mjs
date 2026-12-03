@@ -139,7 +139,10 @@ export async function inspectSourceProject(root, { appRoot = '.', packageManager
   const toolSource = manifest.connectorApp && files.some(file => file.path === 'app.json')
   if (connectorSource) await readConnectorAppPackage(appPath, manifest)
   if (toolSource) await readConnectorToolSource(appPath, manifest)
-  if (!connectorSource && !toolSource && !(manifest.mcpApp && files.some(file => file.path === 'app.json')) && !files.some(file => /^(src\/|public\/|index\.)/.test(file.path) || (!file.path.includes('/') && /\.(?:[cm]?js|tsx?|jsx|html|py)$/.test(file.path) && !/^(?:build|vite\.config|webpack\.config|rollup\.config|eslint\.config|postcss\.config)\./.test(file.path)))) invalid('missing editable source files')
+  const declaredSkills = manifest.contributes?.skills
+  const instructionSource = !manifest.backend && !manifest.ui && declaredSkills?.length &&
+    declaredSkills.every(skill => !skill.cli && files.some(file => file.path === skill.path))
+  if (!instructionSource && !connectorSource && !toolSource && !(manifest.mcpApp && files.some(file => file.path === 'app.json')) && !files.some(file => /^(src\/|public\/|index\.)/.test(file.path) || (!file.path.includes('/') && /\.(?:[cm]?js|tsx?|jsx|html|py)$/.test(file.path) && !/^(?:build|vite\.config|webpack\.config|rollup\.config|eslint\.config|postcss\.config)\./.test(file.path)))) invalid('missing editable source files')
   const workspaces = Array.isArray(workspace.workspaces) ? workspace.workspaces : workspace.workspaces?.packages || []
   // Exported workspaces must be explicit, so validation never guesses which
   // sibling projects an original monorepo glob happened to include.

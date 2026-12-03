@@ -78,7 +78,7 @@ export async function confirmAppInstallation(dialog, manifest, permissions = [],
     toolAvailability(manifest),
     ...tools.map(tool => `• ${tool.title}（${tool.id}） · ${effectLabels[tool.effect]}\n  工具名称：${tool.name}\n  ${tool.description}`),
   ].join('\n'))
-  if (skills.length) sections.push(['CLI skills', ...skills.map(skill => `• ${skill.title}: ${skill.description}`)].join('\n'))
+  if (skills.length) sections.push([skills.every(skill => skill.cli) ? 'CLI skills' : '技能', ...skills.map(skill => `• ${skill.title}: ${skill.description}`)].join('\n'))
   const result = await dialog.showMessageBox({
     type: 'question', title: '安装 Moss App',
     message: `确认“${manifest.displayName || manifest.id}”提供的能力`,
