@@ -275,6 +275,7 @@ export function SessionTabBar({
           size="icon"
           className="h-8 w-8 rounded-full"
           onClick={onToggleLeft}
+          data-session-navigation-toggle
           aria-label={`${leftCollapsed ? "展开" : "收起"}${leftPanelName}`}
         >
           {leftCollapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
@@ -1553,7 +1554,7 @@ export function ComposerPanel({
       {isHomeComposer && (
         <div className="px-4 py-3 sm:px-5">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex min-w-0 flex-1 flex-nowrap items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex min-w-0 flex-1 flex-nowrap items-center gap-2 overflow-x-auto composer-home-options [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {newSessionAddMenu}
 
 

@@ -7,7 +7,7 @@ export function SessionPanelTabs({ conversationTitle, presentationTitle, activeT
   presentationTitle: string;
   activeTab: 'conversation' | 'presentation';
   onSelect: (tab: 'conversation' | 'presentation') => void;
-  onRestoreSplit: () => void;
+  onRestoreSplit?: () => void;
   onClosePresentation: () => void;
 }) {
   const tabs = [
@@ -30,6 +30,6 @@ export function SessionPanelTabs({ conversationTitle, presentationTitle, activeT
         {id === 'presentation' && <button type="button" aria-label="关闭内容面板" title="关闭内容面板" className="mr-1 flex h-6 w-6 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-background hover:text-foreground" onClick={onClosePresentation}><X size={13}/></button>}
       </div>)}
     </div>
-    <button type="button" aria-label="恢复左右分栏" title="恢复左右分栏" onClick={onRestoreSplit} className="flex h-7 w-7 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"><Columns2 size={15}/></button>
+    {onRestoreSplit && <button type="button" aria-label="恢复左右分栏" title="恢复左右分栏" onClick={onRestoreSplit} className="flex h-7 w-7 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"><Columns2 size={15}/></button>}
   </div>;
 }

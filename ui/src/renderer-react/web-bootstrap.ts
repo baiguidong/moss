@@ -10,7 +10,7 @@ async function jsonFetch(url: string, init?: RequestInit) {
   return body;
 }
 
-export async function initializeHostClient() {
+export async function initializeHostClient({ mobile = false } = {}) {
   if (window.agentDesktop) return;
   // Desktop terminals intentionally expose only their dedicated IPC bridge.
   // They must not try to authenticate against a file:///api/auth endpoint.
@@ -23,11 +23,11 @@ export async function initializeHostClient() {
   if (!auth.authenticated) {
     await showWebLogin(auth.mode, values => jsonFetch('/api/login', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(values),
-    }));
+    }), { mobile });
     auth = await jsonFetch('/api/auth');
   }
   environmentGeneration = auth.managed ? auth.environment?.generation || 0 : undefined;
-  if (auth.managed && (auth.environment?.operation || auth.hostUnavailable || auth.environment?.state !== 'ready')) { location.replace('/?window=cloud-environment'); await new Promise(() => {}); }
+  if (auth.managed && (auth.environment?.operation || auth.hostUnavailable || auth.environment?.state !== 'ready')) { location.replace(mobile ? '/?window=cloud-environment&mobile=1' : '/?window=cloud-environment'); await new Promise(() => {}); }
   const updateStatus = mountWebSessionControls(async () => {
     await jsonFetch('/api/logout', { method: 'POST' });
     const { clearUserDrafts } = await import('./lib/web-drafts');

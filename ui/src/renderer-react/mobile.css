@@ -1,0 +1,24 @@
+.moss-mobile body, .moss-mobile #root { min-height: 100dvh; }
+.moss-mobile .app-shell {
+  height: var(--moss-mobile-height, 100dvh);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: var(--background);
+}
+.moss-mobile .moss-login-content { padding-top: 12px; }
+.moss-mobile .moss-desktop-downloads, .moss-mobile .moss-login-footer { display: none; }
+.moss-mobile [data-session-navigation-toggle] { display: none; }
+.moss-mobile .composer-surface textarea { font-size: 16px; }
+.moss-mobile .composer-toolbar .composer-send { width: 44px; height: 44px; flex-basis: 44px; }
+.moss-mobile .composer-home-options { flex-wrap: wrap; overflow: visible; }
+.moss-mobile-row {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  color: var(--foreground);
+  font-size: 14px;
+  text-align: left;
+}
+.moss-mobile-row:active, .moss-mobile-row:focus-visible { background: var(--muted); }

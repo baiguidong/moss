@@ -10,9 +10,12 @@ const respond = (res, data) => { res.setHeader('Content-Type', 'application/json
 test('gateway authenticates routing, strips client credentials, closes WS on logout, persists mapping', async t => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-gateway-'));
   await fs.mkdir(path.join(dir, 'renderer')); await fs.writeFile(path.join(dir, 'renderer/index.html'), '<h1>Login</h1>');
+  await fs.mkdir(path.join(dir, 'renderer/m'));
+  await fs.writeFile(path.join(dir, 'renderer/m/index.html'), '<h1>Mobile</h1>');
   let revokedHost;
   const identity = user => ({ user: { id: user, name: `Server ${user}`, email: `${user}@example.test` }, organization: { id: 'org' } });
   const auth = http.createServer(async (req, res) => {
+    if (req.url === '/oidc/token') return respond(res, { access_token: 'alice', expires_in: 3600 });
     if (req.url.endsWith('/login')) {
       let body = ''; for await (const chunk of req) body += chunk;
       const input = JSON.parse(body);
@@ -45,6 +48,7 @@ test('gateway authenticates routing, strips client credentials, closes WS on log
   const base = () => `http://127.0.0.1:${gateway.server.address().port}`;
   const post = (route, body, cookie) => fetch(base() + route, { method: 'POST', headers: { Origin: env.MOSS_WEB_ORIGIN, Cookie: cookie || '' }, body: JSON.stringify(body) });
   assert.match(await (await fetch(base())).text(), /Login/);
+  for (const route of ['/m', '/m/']) assert.match(await (await fetch(base() + route)).text(), /Mobile/);
   assert.equal((await fetch(base() + '/api/private')).status, 401);
   assert.equal((await fetch(base() + '/internal/status')).status, 403);
   assert.equal((await fetch(base() + '/_moss-auth/api/v1/auth/me')).status, 403);
@@ -53,6 +57,15 @@ test('gateway authenticates routing, strips client credentials, closes WS on log
   const loginA = await post('/api/login', { username: 'alice', password: 'test' });
   assert.equal(loginA.status, 200); assert.match(loginA.headers.get('set-cookie'), /HttpOnly; SameSite=Strict; Secure/);
   const ca = loginA.headers.get('set-cookie').split(';')[0];
+  assert.match(await (await fetch(base() + '/m', { headers: { Cookie: ca } })).text(), /Mobile/);
+  for (const [returnTo, expected] of [['/m', '/m'], ['https://elsewhere.example/', '/']]) {
+    const begin = await fetch(base() + '/api/login/oidc?' + new URLSearchParams({ returnTo }), { redirect: 'manual' });
+    const state = new URL(begin.headers.get('location')).searchParams.get('state');
+    const callback = await fetch(base() + '/api/oidc/callback?' + new URLSearchParams({ code: 'test', state }), { redirect: 'manual' });
+    assert.equal(callback.status, 303);
+    assert.equal(callback.headers.get('location'), expected);
+    assert.match(callback.headers.get('set-cookie'), /HttpOnly; SameSite=Strict; Secure/);
+  }
   const desktopLogin = (token, origin = env.MOSS_WEB_ORIGIN) => fetch(base() + '/api/desktop/login', {
     method: 'POST', headers: { Origin: origin, ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: '{}',
   });

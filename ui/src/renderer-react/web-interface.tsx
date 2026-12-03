@@ -13,7 +13,7 @@ const desktopDownloads = [
   { label: 'Windows 64 位', href: `${releaseAssets}/Moss-Setup-${desktopVersion}-x64.exe` },
 ];
 
-function LoginScreen({ mode, onLogin }: { mode: string; onLogin: (values: Record<string, FormDataEntryValue>) => Promise<void> }) {
+function LoginScreen({ mode, mobile, onLogin }: { mode: string; mobile: boolean; onLogin: (values: Record<string, FormDataEntryValue>) => Promise<void> }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const [showSecret, setShowSecret] = useState(false);
@@ -32,7 +32,7 @@ function LoginScreen({ mode, onLogin }: { mode: string; onLogin: (values: Record
 
   return <main className="moss-login">
     <div className="moss-login-layout">
-      <header className="moss-login-brand"><img src="./build/icon.png" alt="" /><span>moss</span><span className="moss-login-brand-label">云电脑</span></header>
+      <header className="moss-login-brand"><img src={mobile ? '/build/icon.png' : './build/icon.png'} alt="" /><span>moss</span><span className="moss-login-brand-label">云电脑</span></header>
       <div className="moss-login-content">
         <section className="moss-login-intro">
           <div className="moss-login-eyebrow"><span />你的专属工作空间</div>
@@ -45,7 +45,7 @@ function LoginScreen({ mode, onLogin }: { mode: string; onLogin: (values: Record
           <h2 id="moss-login-title">登录你的云电脑</h2>
           <p className="moss-login-subtitle">{server ? '欢迎回来，使用 Moss 账号继续。' : '输入此云电脑的访问密钥以继续。'}</p>
           {server ? <div className="moss-login-oidc">
-            <button className="moss-login-submit" type="button" onClick={() => { if (!pending) { setPending(true); location.assign('/api/login/oidc'); } }} disabled={pending}>{pending ? <><LoaderCircle className="moss-web-spinner" />正在跳转 Moss 登录…</> : <>使用 Moss 账号登录<ArrowRight aria-hidden="true" /></>}</button>
+            <button className="moss-login-submit" type="button" onClick={() => { if (!pending) { setPending(true); location.assign(mobile ? '/api/login/oidc?returnTo=/m' : '/api/login/oidc'); } }} disabled={pending}>{pending ? <><LoaderCircle className="moss-web-spinner" />正在跳转 Moss 登录…</> : <>使用 Moss 账号登录<ArrowRight aria-hidden="true" /></>}</button>
             {error && <p id="moss-login-error" className="moss-login-error" role="alert">{error}</p>}
           </div> : <form onSubmit={submit} aria-busy={pending}>
             <fieldset disabled={pending}>
@@ -74,10 +74,10 @@ function LoginScreen({ mode, onLogin }: { mode: string; onLogin: (values: Record
   </main>;
 }
 
-export function showWebLogin(mode: string, onLogin: (values: Record<string, FormDataEntryValue>) => Promise<{ reload?: boolean }>) {
+export function showWebLogin(mode: string, onLogin: (values: Record<string, FormDataEntryValue>) => Promise<{ reload?: boolean }>, { mobile = false } = {}) {
   const root = createRoot(document.getElementById('root')!);
   return new Promise<void>(resolve => {
-    root.render(<LoginScreen mode={mode} onLogin={async values => {
+    root.render(<LoginScreen mode={mode} mobile={mobile} onLogin={async values => {
       const result = await onLogin(values);
       if (result.reload) { location.reload(); return; }
       root.unmount(); resolve();

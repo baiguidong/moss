@@ -35,13 +35,13 @@ export function createWebAuth({ home, env = process.env, fetchImpl = fetch, onSe
   }
   const oidcClientId = env.MOSS_OIDC_WEB_CLIENT_ID || 'moss-web';
   const oidcOrigin = env.MOSS_WEB_ORIGIN || '';
-  const beginOidc = () => {
+  const beginOidc = (returnTo = '/') => {
     if (!serverUrl || !oidcOrigin) throw new Error('OIDC 登录需要配置公开的 Moss Server 地址。');
     const state = randomBytes(32).toString('base64url');
     const verifier = randomBytes(48).toString('base64url');
     const challenge = createHash('sha256').update(verifier, 'ascii').digest('base64url');
     const redirectUri = `${oidcOrigin}/api/oidc/callback`;
-    oidcTransactions.set(state, { verifier, redirectUri, expiresAt: Date.now() + 10 * 60_000 });
+    oidcTransactions.set(state, { verifier, redirectUri, returnTo: returnTo === '/m' ? '/m' : '/', expiresAt: Date.now() + 10 * 60_000 });
     const url = new URL(`${serverUrl}/oidc/authorize`);
     url.search = new URLSearchParams({ client_id: oidcClientId, redirect_uri: redirectUri, response_type: 'code', scope: 'openid profile email', state, code_challenge: challenge, code_challenge_method: 'S256' }).toString();
     return url.toString();
@@ -56,7 +56,7 @@ export function createWebAuth({ home, env = process.env, fetchImpl = fetch, onSe
     const response = await fetchImpl(`${serverUrl}/oidc/token`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'authorization_code', client_id: oidcClientId, ...(env.MOSS_OIDC_WEB_CLIENT_SECRET ? { client_secret: env.MOSS_OIDC_WEB_CLIENT_SECRET } : {}), code: url.searchParams.get('code') || '', redirect_uri: transaction.redirectUri, code_verifier: transaction.verifier }).toString(), redirect: 'error', signal: AbortSignal.timeout(10_000) });
     const value = await response.json();
     if (!response.ok || !value.access_token) throw new Error(value.error || 'OIDC 登录失败。');
-    return value;
+    return { ...value, returnTo: transaction.returnTo };
   };
   const cookieId = req => /(?:^|;\s*)moss_web=([A-Za-z0-9_-]+)/.exec(req.headers.cookie || '')?.[1];
   return {

@@ -152,9 +152,9 @@ export async function startGateway({ env = process.env, docker = new Docker(), r
   }
   async function serveLoginAsset(req, res) {
     const pathname = decodeURIComponent(new URL(req.url, origin).pathname);
-    const filename = path.resolve(rendererRoot, pathname === '/' ? 'index.html' : `.${pathname}`);
+    const filename = path.resolve(rendererRoot, pathname === '/' ? 'index.html' : ['/m', '/m/'].includes(pathname) ? 'm/index.html' : `.${pathname}`);
     if (!filename.startsWith(path.resolve(rendererRoot) + path.sep)) return json(res, 403, { error: 'Forbidden' });
-    const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
+    const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.apk': 'application/vnd.android.package-archive' };
     try { if (!(await fsp.stat(filename)).isFile()) throw new Error('Not a file'); }
     catch { return json(res, 404, { error: 'Not found' }); }
     res.writeHead(200, { 'Content-Type': mime[path.extname(filename)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
@@ -184,7 +184,8 @@ export async function startGateway({ env = process.env, docker = new Docker(), r
         const verifier = randomBytes(48).toString('base64url');
         const challenge = createHash('sha256').update(verifier, 'ascii').digest('base64url');
         const redirectUri = `${origin}/api/oidc/callback`;
-        oidcLogins.set(state, { verifier, redirectUri, expiresAt: Date.now() + 10 * 60_000 });
+        const returnTo = url.searchParams.get('returnTo') === '/m' ? '/m' : '/';
+        oidcLogins.set(state, { verifier, redirectUri, returnTo, expiresAt: Date.now() + 10 * 60_000 });
         const authorization = new URL(`${env.MOSS_OIDC_ISSUER || origin}/oidc/authorize`);
         authorization.search = new URLSearchParams({ client_id: env.MOSS_OIDC_WEB_CLIENT_ID || 'moss-web', redirect_uri: redirectUri, response_type: 'code', scope: 'openid profile email', state, code_challenge: challenge, code_challenge_method: 'S256' }).toString();
         return redirect(res, authorization.toString());
@@ -200,8 +201,9 @@ export async function startGateway({ env = process.env, docker = new Docker(), r
         if (!response.ok || !token.access_token) return json(res, 401, { error: token.error || 'OIDC 登录失败。' });
         const established = await establishSession(token.access_token, token.expires_in, false);
         res.setHeader('Set-Cookie', `moss_cloud=${established.id}; Path=/; HttpOnly; SameSite=Strict${origin.startsWith('https:') ? '; Secure' : ''}`);
-        return redirect(res, '/');
+        return redirect(res, transaction.returnTo);
       }
+      if (['GET', 'HEAD'].includes(req.method) && ['/m', '/m/', '/m/index.html', '/m/Moss-Android.apk'].includes(url.pathname)) return await serveLoginAsset(req, res);
       if (url.pathname.startsWith('/_moss-auth/')) {
         const row = store.get(String(req.headers['x-moss-environment'] || ''));
         if (!row || !timingSafeEqual(hash(row.controlToken), hash(req.headers['x-moss-host-token']))) return json(res, 403, { error: 'Forbidden' });
