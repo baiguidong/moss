@@ -52,7 +52,26 @@ export async function verifyWindowsUpdate(installDir, setup, home) {
     if (handoff.phase !== 'ready' || handoff.candidateId !== id || handoff.instanceId === handoff.previousInstance) {
       throw Error('New desktop did not confirm its own hostd');
     }
-    console.log('Verified background preparation, repeated shortcut activation and new session-list readiness.');
+    const activeDir = path.join(versions, version);
+    const activeExe = path.join(activeDir, 'Moss.exe');
+    const activeClient = createHostdClient({ home, executable: path.join(activeDir, 'resources', 'hostd', 'moss-hostd.exe') });
+    const failedVersion = version === '0.0.1' ? '0.0.2' : '0.0.1';
+    const failedId = createHash('sha256').update(id + '-missing').digest('hex');
+    const desktopPid = Number(execFileSync('powershell.exe', ['-NoProfile', '-Command',
+      '(Get-Process Moss | Where-Object { $_.Path -eq $env:MOSS_VERIFY_EXE } | Select-Object -First 1).Id'],
+    { env: { ...env, MOSS_VERIFY_EXE: activeExe }, encoding: 'utf8' }).trim());
+    if (!Number.isSafeInteger(desktopPid) || desktopPid <= 0) throw Error('Updated desktop process missing');
+    await activeClient.handoff({ version: failedVersion, id: failedId });
+    const rollback = spawn(launcher, [], { env: { ...env, MOSS_SWITCH_VERSION: failedVersion, MOSS_SWITCH_PID: String(desktopPid) }, stdio: 'ignore' });
+    const rolledBack = once(rollback, 'exit');
+    process.kill(desktopPid);
+    if ((await rolledBack)[0] !== 1) throw Error('Launcher accepted a missing candidate');
+    await waitFor(async () => {
+      const journal = JSON.parse(await fs.readFile(path.join(home, 'hostd/update-handoff.json'), 'utf8'));
+      return journal.phase === 'rolledBack' && journal.candidateId === failedId;
+    }, 'restored desktop and hostd after launch failure');
+    if ((await fs.readFile(current, 'utf8')).trim() !== version) throw Error('Rollback changed current version');
+    console.log('Verified background preparation, repeated shortcut activation, new session-list readiness and failed launch rollback.');
   } finally {
     if (app.exitCode === null) app.kill();
     // Stop only Electron processes launched from this temporary installation.
