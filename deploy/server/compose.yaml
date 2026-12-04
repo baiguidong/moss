@@ -264,7 +264,7 @@ services:
 
   server-app-host:
     image: ${MOSS_SERVER_IMAGE}
-    entrypoint: [/opt/moss/node/bin/node, /opt/moss/app/bin/server-app-host.mjs]
+    entrypoint: [/opt/moss/app/bin/server-app-host]
     environment:
       MOSS_SERVER_APP_CONTROL_URL: http://server:43127
       MOSS_SERVER_APP_GATEWAY_SECRET: ${MOSS_SERVER_APP_GATEWAY_SECRET}

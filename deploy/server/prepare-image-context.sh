@@ -57,8 +57,9 @@ install -d \
   "$APP_ROOT/resources" \
   "$NODE_ROOT/bin"
 install -m 0644 "$ROOT_DIR/bin/moss-server.mjs" "$APP_ROOT/bin/moss-server.mjs"
-(cd "$ROOT_DIR/services/server-app-gateway" && CGO_ENABLED=0 GOOS=linux GOARCH="$ARCH" go build -trimpath -o "$APP_ROOT/bin/server-app-gateway" .)
-(cd "$ROOT_DIR" && bun build services/server-app-host/main.mjs --target=node --format=esm --outfile="$APP_ROOT/bin/server-app-host.mjs")
+for service in server-app-gateway server-app-host; do
+  (cd "$ROOT_DIR/services/$service" && CGO_ENABLED=0 GOOS=linux GOARCH="$ARCH" go build -trimpath -o "$APP_ROOT/bin/$service" .)
+done
 cp -a "$ROOT_DIR/admin/dist" "$APP_ROOT/admin/dist"
 
 for resource in skills assistants; do

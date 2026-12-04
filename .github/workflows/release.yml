@@ -86,6 +86,7 @@ jobs:
         env:
           MOSS_RIPGREP_PATH: /usr/bin/rg
         run: |
+          go -C services/server-app-host test -race ./...
           bun run --cwd admin check
           bun run --cwd server check
           bun run --cwd ui check
