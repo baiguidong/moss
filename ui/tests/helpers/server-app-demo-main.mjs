@@ -200,6 +200,7 @@ async function run() {
         input.dispatchEvent(new Event('input',{bubbles:true}))
       })()`)
     }
+    await adminTab('应用市场')
     const financeCard = 'button[aria-label="查看 财务智能体 Demo"]'
     await until(() => adminJs(`!!document.querySelector('${financeCard}')`), '财务市场卡片')
     assert.equal(await adminJs(`document.querySelectorAll('${financeCard}').length`), 1)
@@ -233,6 +234,7 @@ async function run() {
     await until(() => adminJs("document.body.innerText.includes('已配置企业 Key') && document.querySelector('input[type=password]').value === ''"), '已保存且清空 Key')
     await adminAction('发布给全员')
     await adminAction('停用')
+    await adminAction('确认停用')
     await until(() => adminJs("document.body.innerText.includes('已停用')"), '停用结果')
     await adminAction('发布给全员')
     await adminTab('版本')
@@ -395,6 +397,7 @@ async function run() {
     const after = await js('window.agentDesktop.listServerApps()')
     assert.notEqual(after.find(a => a.displayName === finance.displayName)?.id, finance.id)
     await adminAction('停用')
+    await adminAction('确认停用')
     await until(() => adminJs("document.body.innerText.includes('已停用')"), '回滚后停用')
     await adminJs(`document.querySelector('[aria-label="应用管理"]').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0,pointerType:'mouse'}))`)
     await adminAction('卸载应用')

@@ -111,15 +111,27 @@ async function run(win) {
   await js('(' + hub + ').click()')
   const start = "[...document.querySelectorAll('button')].find(b => b.getAttribute('aria-label') === " + JSON.stringify('使用' + displayName + '开始对话') + ")"
   await until(() => js('!!(' + start + ')'), 'clock in enterprise directory')
+  if (process.env.MOSS_CLOCK_SCREENSHOTS) {
+    await mkdir(process.env.MOSS_CLOCK_SCREENSHOTS, { recursive: true })
+    await writeFile(path.join(process.env.MOSS_CLOCK_SCREENSHOTS, 'employee-directory.png'), (await win.webContents.capturePage()).toPNG())
+  }
   await js('(' + start + ').click()')
   await until(() => js("[...document.querySelectorAll('button')].some(b=>b.getAttribute('aria-label')?.includes('移除 App：世界时钟'))"),'selected App')
-  const {summary} = await call('createSession',{workspace, agentMode:'local',mode:'chat',permissionMode:'bypassPermissions'})
-  const sessionId = summary.id
-  assert.equal((await call('setSessionApps',{sessionId,toggleAppId:appRow.id})).success,true)
-  await call('send',{sessionId,prompt:'查询上海的当前时间',mode:'chat'})
-  await until(async () => phase >= 2 && JSON.stringify((await call('getSession',{sessionId})).history).includes('时钟结果：'), 'tool result in conversation',75000)
-  assert.equal((await call('setSessionApps',{sessionId,toggleAppId:appRow.id})).success,true)
-  console.log('PASS local Electron enterprise directory, selected app in composer, authenticated MCP time lookup and reply in session history')
+  await js(`(() => {
+    const input = document.querySelector('.new-session-pane textarea')
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(input, '查询上海的当前时间')
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+  })()`)
+  await until(() => js("!!document.querySelector('.new-session-pane button[aria-label=发送]:not(:disabled)')"), 'composer send button')
+  await js("document.querySelector('.new-session-pane button[aria-label=发送]').click()")
+  await until(() => js("document.body.innerText.includes('时钟结果：')") , 'reply visible in the selected conversation', 75000)
+  assert.ok(phase >= 2)
+  const sessions = await call('listSessions')
+  const sessionId = sessions.find(item => !item.isSubAgent)?.id
+  const detail = await call('getSession', { sessionId })
+  assert.ok(detail.appIds.includes(appRow.id))
+  assert.match(JSON.stringify(detail.history), /Asia\/Shanghai/)
+  console.log('PASS local Electron enterprise directory, composer send, authenticated MCP time lookup and visible reply')
 }
 app.once('browser-window-created',(_event, win) => win.webContents.once('did-finish-load', () => {
   run(win).then(() => app.exit(0), e => {console.error(e.message);app.exit(1)})
