@@ -21,11 +21,12 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { dcClient } from '@/lib/api/client'
+import { RuntimeStatus } from './runtime-status'
 import { LiveCapabilities } from './live-capabilities'
 import { ToolPermissions } from './tool-permissions'
 import { AudienceEditor } from './audience-editor'
 import { DetailHeader, Section, selectStyle } from './presentation'
-import { api, hasUpdate, stateLabels, type Access, type Directory, type Instance, type Release } from './model'
+import { api, audienceLabel, needsCredential, hasUpdate, stateLabels, type Access, type Directory, type Instance, type Release } from './model'
 
 type Action = (verb: string, body?: Record<string, unknown>) => Promise<boolean>
 
@@ -94,7 +95,7 @@ function Versions({
             })}
             <div className="flex flex-wrap gap-2">
               {access.install && access.publish && (
-                <Button disabled={busy || !app.configured} onClick={() => act('publish')}>
+                <Button disabled={busy || needsCredential(app, app.pending)} onClick={() => act('publish')}>
                   发布此版本
                 </Button>
               )}
@@ -188,6 +189,7 @@ export function InstanceDetail({
   )
   const [secret, setSecret] = useState('')
   const [removing, setRemoving] = useState(false)
+  const [disabling, setDisabling] = useState(false)
   const live = app.state === 'published'
   const update = hasUpdate(app, releases[0])
   const toggleLabel = live ? '停用' : app.audience.mode === 'selected' ? '发布给授权对象' : '发布给全员'
@@ -232,14 +234,14 @@ export function InstanceDetail({
           {stateLabels[app.state]}
         </span>
         <span className="text-muted-foreground">
-          {app.version} · {app.audience.mode === 'all' ? '全员' : '指定人员'}
+          v{app.version} · {live ? '可见范围' : '计划发布范围'} · {audienceLabel(app.audience)}
         </span>
         {access.publish && (
           <Button
             size="sm"
             variant="outline"
-            disabled={busy || (!live && (!app.configured || !!app.pending))}
-            onClick={() => act(live ? 'disable' : 'publish')}
+            disabled={busy || (!live && (needsCredential(app) || !!app.pending))}
+            onClick={() => live ? setDisabling(true) : act('publish')}
           >
             <Power />
             {toggleLabel}
@@ -252,6 +254,19 @@ export function InstanceDetail({
           </Button>
         )}
       </div>
+      <section className="flex flex-wrap items-center gap-3 rounded-xl border bg-muted/30 px-4 py-3">
+        <div className="min-w-48 flex-1 text-sm">
+          <h2 className="font-semibold">{live ? '员工可以在哪里找到应用' : '员工暂时看不到此应用'}</h2>
+          <p className="mt-1 text-muted-foreground">{live
+            ? '授权员工登录企业账号后，打开「插件 → 企业应用」，选择此应用并开始对话。'
+            : app.pending ? '有版本等待发布。请先核对工具权限和使用范围，再发布给员工。'
+            : needsCredential(app) ? '当前版本需要企业 Key。请配置凭据，确认使用范围后发布。'
+            : '确认使用范围和各工具权限，然后发布给员工。'}</p>
+        </div>
+        <Button size="sm" variant="outline" onClick={() => setTab('settings')}>
+          {needsCredential(app) && access.configure ? '配置凭据与范围' : '查看使用范围'}
+        </Button>
+      </section>
       <Tabs value={tab} onValueChange={setTab} className="gap-5">
         <TabsList aria-label="实例详情">
           <TabsTrigger value="overview">应用信息</TabsTrigger>
@@ -261,7 +276,8 @@ export function InstanceDetail({
         </TabsList>
         <TabsContent value="overview" className="space-y-7">
           <LiveCapabilities key={app.revision} app={app} enabled={canPreview && live} />
-          <Section title="后台服务">
+          {app.artifact && <RuntimeStatus id={app.instanceId} repair={access.install && !busy ? () => act('repair') : undefined} />}
+          <details className="text-sm"><summary className="cursor-pointer text-muted-foreground">运行信息</summary>
             <dl className="grid grid-cols-[6rem_1fr] gap-2 break-all text-sm">
               <dt className="text-muted-foreground">运行位置</dt>
               <dd>企业服务端</dd>
@@ -272,7 +288,7 @@ export function InstanceDetail({
               <dt className="text-muted-foreground">实例 ID</dt>
               <dd>{app.instanceId}</dd>
             </dl>
-          </Section>
+          </details>
         </TabsContent>
         <TabsContent value="tools">
           <ToolPermissions
@@ -284,7 +300,7 @@ export function InstanceDetail({
           />
         </TabsContent>
         <TabsContent value="settings" className="space-y-7">
-          <Section title="企业凭据">
+          {(app.requiresKey !== false || (app.pending && !app.configured && needsCredential(app, app.pending))) && <Section title="企业凭据">
             <p className="mb-3 text-sm text-muted-foreground">
               {app.configured ? '已配置企业 Key' : '发布前需要配置企业 Key'} · 仅服务端可读取
             </p>
@@ -312,7 +328,7 @@ export function InstanceDetail({
                 </Button>
               </form>
             )}
-          </Section>
+          </Section>}
           <Section title="使用范围">
             {access.publish && directory ? (
               <AudienceEditor
@@ -331,13 +347,20 @@ export function InstanceDetail({
           <Versions app={app} releases={releases} access={access} busy={busy} offline={offline} act={act} />
         </TabsContent>
       </Tabs>
+      <AlertDialog open={disabling} onOpenChange={setDisabling}>
+        <AlertDialogContent><AlertDialogHeader><AlertDialogTitle>停用「{app.displayName}」？</AlertDialogTitle>
+          <AlertDialogDescription>员工目录将移除此应用，已有会话的授权会同时撤销。管理员可以重新发布。</AlertDialogDescription>
+        </AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>取消</AlertDialogCancel>
+          <AlertDialogAction onClick={() => act('disable')}>确认停用</AlertDialogAction>
+        </AlertDialogFooter></AlertDialogContent>
+      </AlertDialog>
       <AlertDialog open={removing} onOpenChange={setRemoving}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>卸载「{app.displayName}」？</AlertDialogTitle>
             <AlertDialogDescription>
               {live && '请先停用此实例。'}将删除此实例的企业 Key
-              和授权配置，终止员工对此实例的访问。审计记录保留。
+              和授权配置，移除应用容器。服务端保留业务数据目录和审计记录。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

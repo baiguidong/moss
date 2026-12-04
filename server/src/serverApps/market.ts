@@ -35,6 +35,8 @@ export const releaseSchema = z
   })
   .refine((r) => [r.tools, r.prompts, r.skills.map((s) => s.uri)].every((a) => new Set(a).size === a.length))
 export type Release = z.infer<typeof releaseSchema>
+// Only a signed, container-backed release may declare that it needs no upstream secret.
+export const requiresKey = (release: Release) => !release.artifact || release.adapter !== 'node/mcp-no-credentials'
 export const parseSnapshot = (json: unknown) => releaseSchema.parse(JSON.parse(String(json)))
 export const digest = (value: string) => createHash('sha256').update(value).digest('hex')
 

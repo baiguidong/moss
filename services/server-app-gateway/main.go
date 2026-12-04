@@ -279,7 +279,9 @@ func (g *gateway) serve(w http.ResponseWriter, r *http.Request) {
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/json, text/event-stream")
-	req.Header.Set("Authorization", "Bearer "+policy.Key)
+	if policy.Key != "" {
+		req.Header.Set("Authorization", "Bearer "+policy.Key)
+	}
 	req.Header.Set("X-Moss-Org", policy.Org)
 	req.Header.Set("X-Moss-User", policy.User)
 	req.Header.Set("X-Moss-Instance", r.PathValue("instance"))

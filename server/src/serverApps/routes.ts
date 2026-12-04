@@ -4,7 +4,7 @@ import { randomBytes, randomUUID, timingSafeEqual } from 'node:crypto'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { audienceOptions, canUse, employeeGroups, readAudience, saveAudience, saveToolAudience } from './audience.js'
 import { previewServerApp } from './preview.js'
-import { digest, market, parseSnapshot } from './market.js'
+import { digest, market, parseSnapshot, requiresKey } from './market.js'
 import { AuthService, AuthServiceError } from '../auth/service.js'
 import type { AuthContext } from '../auth/token.js'
 import type { Database } from '../model/database.js'
@@ -115,6 +115,7 @@ export function serverAppRoutes(
                 toolAudiences: Object.fromEntries(policies.get(String(row.id)) ?? []),
                 revision: Number(row.revision),
                 configured: !!row.secret_ref,
+                requiresKey: requiresKey(release),
                 pending: row.pending_json ? parseSnapshot(row.pending_json) : null,
                 previousVersion: row.previous_json ? parseSnapshot(row.previous_json).version : null,
               }
@@ -208,8 +209,8 @@ export function serverAppRoutes(
             return { code: 'tool_access_denied' } as const
           }
         }
-        const key = (await credentials.get('server-app', String(row!.secret_ref))).key
-        if (!key) return fail(503, '企业应用凭据不可用')
+        const key = requiresKey(release) && row!.secret_ref ? (await credentials.get('server-app', String(row!.secret_ref))).key : ''
+        if (requiresKey(release) && !key) return fail(503, '企业应用凭据不可用')
         const operation = method === 'tools/call' ? method + '/' + String(input.name) : method
         const auditId = await audit(auth, instance, session, operation, 'started')
         return {
@@ -279,11 +280,12 @@ export function serverAppRoutes(
     if (!auth) return fail(401, '请登录 Moss')
     if (admin) {
       const operation = path.split('/').at(-1)
-      if (['install', 'stage', 'rollback', 'discard', 'uninstall'].includes(operation || '')) {
+      if (['install', 'stage', 'rollback', 'discard', 'uninstall', 'repair'].includes(operation || '')) {
         await requireInstaller(auth)
       }
       let scopes: string[]
       switch (operation) {
+        case 'runtime':
         case 'preview':
         case 'server-apps':
           scopes = ['install', 'configure', 'publish']
@@ -304,6 +306,7 @@ export function serverAppRoutes(
         case 'configure':
           scopes = ['configure']
           break
+        case 'repair':
         case 'market':
         case 'install':
         case 'stage':
@@ -317,6 +320,35 @@ export function serverAppRoutes(
       }
       await authService.requireAnyCurrentScope(auth, ['admin:settings', ...scopes.map((s) => 'server-apps:' + s)])
     } else await authService.requireCurrentScope(auth, 'sessions:create')
+    const runtime = /^\/api\/v1\/admin\/server-apps\/([a-f0-9-]+)\/(runtime|repair)$/.exec(path)
+    if (runtime) {
+      const [, id, verb] = runtime
+      const row = await lookup(auth.orgId, id!)
+      if (!row) return fail(404, '应用不存在')
+      if (!parseSnapshot(row.release_json).artifact) return fail(409, '此应用使用外部服务')
+      if (verb === 'repair' && req.method === 'POST') {
+        try {
+          await syncRuntime(id!)
+        } catch (error) {
+          await audit(auth, id!, '', 'repair', 'error')
+          throw error
+        }
+        await audit(auth, id!, '', 'repair', 'ok')
+        return send(res, { ok: true })
+      }
+      if (verb !== 'runtime' || req.method !== 'GET') return fail(405, '请求方法无效')
+      try {
+        const response = await fetch(new URL('/runtime/' + id, process.env.MOSS_SERVER_APP_HOST_URL), {
+          headers: { authorization: 'Bearer ' + process.env.MOSS_SERVER_APP_GATEWAY_SECRET },
+          signal: AbortSignal.timeout(5000), redirect: 'error',
+        })
+        if (!response.ok) throw Error()
+        const {state} = await response.json() as {state: string}
+        return send(res, { state: ['healthy','unhealthy','starting','missing','stopped'].includes(state) ? state : 'unknown' })
+      } catch {
+        return fail(503, '暂时无法读取容器状态')
+      }
+    }
     if (req.method === 'GET') {
       if (path === '/api/v1/server-apps' || path === '/api/v1/admin/server-apps')
         return send(res, { apps: await list(auth, admin) })
@@ -428,9 +460,9 @@ export function serverAppRoutes(
     const onlineCheck = before?.pending_json && JSON.stringify(parseSnapshot(before.pending_json)) !== JSON.stringify(previousRelease)
     const catalog = verb === 'stage' || onlineCheck ? (await market(db)).apps : []
     if (before?.pending_json && parseSnapshot(before.pending_json).artifact) {
-      if (!before.secret_ref || body.expectedRevision !== Number(before.revision))
-        return fail(409, '请配置企业 Key 并刷新后重试')
       const pending = parseSnapshot(before.pending_json)
+      if (body.expectedRevision !== Number(before.revision)) return fail(409, '实例已变化，请刷新后重试')
+      if (requiresKey(pending) && !before.secret_ref) return fail(409, '请先配置企业 Key')
       if (onlineCheck && !catalog.some(release => JSON.stringify(release) === JSON.stringify(pending)))
         return fail(409, '待发布版本已撤回或发生变化')
       await syncRuntime(id, Number(before.revision))
@@ -487,7 +519,7 @@ export function serverAppRoutes(
           await db.prepare('DELETE FROM server_app_audiences WHERE instance_id=?').run(id)
           await db.prepare('DELETE FROM server_apps WHERE id=?').run(id)
         } else {
-          if (verb === 'publish' && !row.secret_ref) return fail(409, '请先配置企业 Key')
+          if (verb === 'publish' && requiresKey(pending ?? current) && !row.secret_ref) return fail(409, '请先配置企业 Key')
           if (verb === 'publish' && pending) {
             runtimeChanged = !!(pending.artifact || current.artifact)
             if (

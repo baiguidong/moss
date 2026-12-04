@@ -22,6 +22,7 @@ import (
 const idExpr = "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
 
 var installationID = regexp.MustCompile("^" + idExpr + "$")
+var runtimePath = regexp.MustCompile("^/runtime/(" + idExpr + ")$")
 var syncPath = regexp.MustCompile("^/sync/(" + idExpr + ")(/prepare/([0-9]+))?$")
 
 type app struct {
@@ -248,7 +249,21 @@ func (h *host) converge(ctx context.Context, id string, revision *int64, abort b
 func (h *host) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	m := syncPath.FindStringSubmatch(r.URL.Path)
 	got, want := sha256.Sum256([]byte(r.Header.Get("Authorization"))), sha256.Sum256([]byte("Bearer "+h.secret))
-	if r.Method != "POST" || m == nil || subtle.ConstantTimeCompare(got[:], want[:]) != 1 {
+	if subtle.ConstantTimeCompare(got[:], want[:]) != 1 {
+		w.WriteHeader(403)
+		return
+	}
+	if status := runtimePath.FindStringSubmatch(r.URL.Path); r.Method == "GET" && status != nil {
+		state, err := h.engine.runtimeState(r.Context(), status[1])
+		if err != nil {
+			w.WriteHeader(http.StatusServiceUnavailable)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(object{"state": state})
+		return
+	}
+	if r.Method != "POST" || m == nil {
 		w.WriteHeader(403)
 		return
 	}

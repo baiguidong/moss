@@ -9,6 +9,7 @@ export type Release = {
   version: string
   displayName: string
   description: string
+  artifact?: { runtime: string }
   adapter: string
   tools: string[]
   prompts: string[]
@@ -20,6 +21,7 @@ export type Instance = Release & {
   state: 'draft' | 'published' | 'disabled'
   audience: Audience
   toolAudiences?: Record<string, Audience>
+  requiresKey?: boolean
   configured: boolean
   generation: number
   revision: number
@@ -57,4 +59,15 @@ export function hasUpdate(app: Instance, release?: Release) {
   return (
     !!release && !!valid(app.version) && !!valid(release.version) && rcompare(release.version, app.version) < 0
   )
+}
+
+export function needsCredential(app: Instance, target: Release = app) {
+  return !app.configured && !(target.artifact && target.adapter === 'node/mcp-no-credentials')
+}
+export function audienceLabel(audience: Audience) {
+  if (audience.mode === 'all') return '全体员工'
+  const parts = [audience.users.length && audience.users.length + ' 位员工',
+    audience.departments.length && audience.departments.length + ' 个部门',
+    audience.roles.length && audience.roles.length + ' 个角色'].filter(Boolean)
+  return parts.join('、') || '尚未选择人员'
 }

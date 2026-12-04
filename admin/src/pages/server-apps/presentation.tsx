@@ -1,11 +1,10 @@
 import type { ReactNode } from 'react'
-import { Blocks, BookOpen, Boxes, ChevronRight, ReceiptText } from 'lucide-react'
-import { Switch } from '@/components/ui/switch'
-import type { Instance, Release } from './model'
+import { Blocks, BookOpen, Boxes, Clock3, ChevronRight, ReceiptText } from 'lucide-react'
+import type { Release } from './model'
 
 export const selectStyle = 'h-9 max-w-full rounded-md border border-input bg-background px-3 text-sm'
 export function AppIcon({ id, large = false }: { id: string; large?: boolean }) {
-  const Icon = id === 'moss.finance-demo' ? ReceiptText : id === 'moss.knowledge' ? BookOpen : Blocks
+  const Icon = id === 'moss.clock' ? Clock3 : id === 'moss.finance-demo' ? ReceiptText : id === 'moss.knowledge' ? BookOpen : Blocks
   return (
     <span
       className={`inline-flex shrink-0 items-center justify-center bg-primary/10 text-primary ${large ? 'size-14 rounded-2xl' : 'size-10 rounded-lg'}`}
@@ -16,18 +15,12 @@ export function AppIcon({ id, large = false }: { id: string; large?: boolean }) 
 }
 export function AppCard({
   app,
-  instance,
   note,
   onOpen,
-  onToggle,
-  disabled,
 }: {
   app: Release
-  instance?: Instance
   note: string
   onOpen(): void
-  onToggle?(): void
-  disabled?: boolean
 }) {
   return (
     <article className="relative flex min-w-0 flex-col rounded-xl border bg-card transition-colors hover:border-primary/45">
@@ -40,7 +33,7 @@ export function AppCard({
         <AppIcon id={app.id} />
         <span className="min-w-0 flex-1">
           <strong className="block truncate text-sm font-semibold">{app.displayName}</strong>
-          <span className="block truncate font-mono text-xs text-muted-foreground">{app.id}</span>
+          <span className="block text-xs text-muted-foreground">{app.tools.length} 个工具</span>
           <span className="mt-2 line-clamp-2 min-h-9 text-xs leading-[18px] text-muted-foreground">
             {app.description}
           </span>
@@ -54,14 +47,6 @@ export function AppCard({
         </span>
         <span className="flex items-center gap-2">
           {note}
-          {instance && onToggle && (
-            <Switch
-              checked={instance.state === 'published'}
-              disabled={disabled}
-              aria-label={`${instance.state === 'published' ? '停用' : '发布'} ${app.displayName}`}
-              onCheckedChange={onToggle}
-            />
-          )}
         </span>
       </div>
     </article>

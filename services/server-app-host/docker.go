@@ -186,6 +186,34 @@ func (d *docker) remove(ctx context.Context, c *container) error {
 	}
 	return err
 }
+func (d *docker) runtimeState(ctx context.Context, id string) (string, error) {
+	var info struct {
+		Config struct{ Labels map[string]string }
+		State  struct {
+			Running bool
+			Health  struct{ Status string }
+		}
+	}
+	err := d.call(ctx, "GET", "/containers/moss-app-"+id+"/json", nil, &info)
+	if statusIs(err, 404) {
+		return "missing", nil
+	}
+	if err != nil {
+		return "", err
+	}
+	if info.Config.Labels[ownerLabel] != d.owner || info.Config.Labels[installationLabel] != id {
+		return "", errors.New("unexpected container ownership")
+	}
+	if !info.State.Running {
+		return "stopped", nil
+	}
+	switch info.State.Health.Status {
+	case "healthy", "unhealthy", "starting":
+		return info.State.Health.Status, nil
+	default:
+		return "unknown", nil
+	}
+}
 func (d *docker) ready(ctx context.Context, id string) error {
 	for i := 0; i < 25; i++ {
 		var info struct {

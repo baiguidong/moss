@@ -12,6 +12,8 @@ import { AppCard } from './server-apps/presentation'
 import {
   api,
   groupReleases,
+  audienceLabel,
+  needsCredential,
   hasUpdate,
   stateLabels,
   type AuditEvent,
@@ -44,8 +46,8 @@ export default function ServerAppsPage() {
     audit = can('audit')
   const manage = install || configure || publish
   const tabs: Tab[] = []
-  if (install) tabs.push('market')
   if (manage) tabs.push('installed')
+  if (install) tabs.push('market')
   if (audit) tabs.push('audit')
   const [params, setParams] = useSearchParams()
   const tab = tabs.find((key) => key === params.get('tab')) || tabs[0]
@@ -149,9 +151,10 @@ export default function ServerAppsPage() {
         (filter === 'update' && hasUpdate(app, products.get(app.id)?.[0]))),
   )
   const instanceNames = new Map(apps.map((app) => [app.instanceId, app.displayName]))
+  const peopleNames = new Map(directory?.users.map(person => [person.id, person.name]))
   const visibleEvents = events.filter(
     (e) =>
-      matches(query, e.operation, e.user_id, e.instance_id, instanceNames.get(e.instance_id) || '') &&
+      matches(query, e.operation, e.user_id, peopleNames.get(e.user_id) || '', e.instance_id, instanceNames.get(e.instance_id) || '') &&
       (filter === 'all' || e.outcome === filter),
   )
   const count =
@@ -288,7 +291,7 @@ export default function ServerAppsPage() {
                 ))}
               </div>
               <span className="text-xs text-muted-foreground">
-                {count} {tab === 'audit' ? '条记录 · 最近 100 条' : tab === 'installed' ? '个实例' : '款应用'}
+                {count} {tab === 'audit' ? '条记录 · 最近 100 条' : tab === 'installed' ? '个应用' : '款应用'}
               </span>
             </div>
             {count === 0 ? (
@@ -304,7 +307,7 @@ export default function ServerAppsPage() {
                 <table className="w-full text-left text-sm">
                   <thead className="bg-muted/50 text-xs text-muted-foreground">
                     <tr>
-                      {['时间', '应用实例', '员工 ID', '操作', '结果'].map((l) => (
+                      {['时间', '应用', '操作人', '操作', '结果'].map((l) => (
                         <th className="p-3 font-medium" key={l}>
                           {l}
                         </th>
@@ -318,7 +321,7 @@ export default function ServerAppsPage() {
                           {new Date(Number(e.created_at)).toLocaleString()}
                         </td>
                         <td className="p-3">{instanceNames.get(e.instance_id) || e.instance_id}</td>
-                        <td className="p-3">{e.user_id}</td>
+                        <td className="p-3">{peopleNames.get(e.user_id) || e.user_id}</td>
                         <td className="p-3">{e.operation}</td>
                         <td className="whitespace-nowrap p-3">{outcomes[e.outcome] || e.outcome}</td>
                       </tr>
@@ -333,7 +336,7 @@ export default function ServerAppsPage() {
                       <AppCard
                         key={app.id}
                         app={app}
-                        note={`${1 + others.length} 个发行版本`}
+                        note={apps.some(a => a.id === app.id) ? '已安装 · 查看管理' : `${1 + others.length} 个发行版本`}
                         onOpen={() => navigate(tab, app.id)}
                       />
                     ))
@@ -341,23 +344,18 @@ export default function ServerAppsPage() {
                       <AppCard
                         key={app.instanceId}
                         app={app}
-                        instance={app}
                         note={[
                           app.pending
                             ? '待发布 ' + app.pending.version
                             : hasUpdate(app, products.get(app.id)?.[0])
                               ? '可更新'
                               : '',
+                          app.state === 'published' ? audienceLabel(app.audience)
+                            : needsCredential(app) ? '员工不可见 · 待配置' : '员工不可见',
                           stateLabels[app.state],
                         ]
                           .filter(Boolean)
                           .join(' · ')}
-                        disabled={locked || (app.state !== 'published' && (!app.configured || !!app.pending))}
-                        onToggle={
-                          publish
-                            ? () => action(app, app.state === 'published' ? 'disable' : 'publish')
-                            : undefined
-                        }
                         onOpen={() => navigate(tab, app.instanceId)}
                       />
                     ))}
