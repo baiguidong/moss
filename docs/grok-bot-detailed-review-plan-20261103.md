@@ -4,7 +4,7 @@
 
 状态：**方案 review 完成；实施与发布进度见 [交付记录](grok-bot-delivery-20261104.md)。本文保留原分批方案，不代表所有后续批次均已实现。**
 
-关联证据：[REA 分析与初版建议](grok-bot-rea-analysis-20261103.md)、[静态证据摘录](../output/grok-bot-analysis-20261103/evidence-excerpts.md)、[REA 摘要](../output/grok-bot-analysis-20261103/rea-summary.json)。
+关联证据：[静态证据摘录](../output/grok-bot-analysis-20261103/evidence-excerpts.md)、[REA 摘要](../output/grok-bot-analysis-20261103/rea-summary.json)。
 
 本文把 Grok Bot 0.78.1 的静态逆向事实、对 Moss 的映射、实施设计和 review 结果放在一起。文中“已确认”只指安装包中能直接看到的客户端逻辑；没有把静态代码推断成已经验证的云端服务能力。
 
