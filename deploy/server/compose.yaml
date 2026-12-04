@@ -60,12 +60,11 @@ services:
     networks: [moss-server]
 
   cloud-worker:
-    image: ${MOSS_WEB_IMAGE:-ghcr.io/baiguidong/moss-webui:latest}
+    image: ${MOSS_WORKER_IMAGE:-ghcr.io/baiguidong/moss-cloud-worker:latest}
     scale: ${MOSS_LOCAL_WORKER_ENABLED:-1}
     depends_on:
       web-gateway: { condition: service_healthy }
     user: "0:0"
-    entrypoint: [/usr/bin/tini, --, /usr/local/bin/moss-cloud-worker]
     environment:
       MOSS_OFFLINE_INSTALL: ${MOSS_OFFLINE_INSTALL:-0}
       MOSS_CLOUD_UPGRADE_IDLE_SECONDS: ${MOSS_CLOUD_UPGRADE_IDLE_SECONDS:-600}
@@ -80,7 +79,7 @@ services:
       MOSS_CLOUD_MEMORY_MB: ${MOSS_CLOUD_MEMORY_MB:-1024}
       MOSS_CLOUD_PIDS: ${MOSS_CLOUD_PIDS:-512}
       MOSS_CLOUD_STARTUP_TIMEOUT_SECONDS: ${MOSS_CLOUD_STARTUP_TIMEOUT_SECONDS:-300}
-      NODE_EXTRA_CA_CERTS: /run/moss-control.crt
+      MOSS_WORKER_CONTROL_CA: /run/moss-control.crt
     volumes:
       - ./local-worker:/worker:ro
       - ./tls/server.crt:/run/moss-control.crt:ro
@@ -94,7 +93,7 @@ services:
       net.ipv4.ip_forward: "0"
       net.ipv6.conf.all.forwarding: "0"
     healthcheck:
-      test: [CMD, curl, -fsS, http://127.0.0.1:43128/healthz]
+      test: [CMD, wget, -qO, /dev/null, http://127.0.0.1:43128/healthz]
       interval: 10s
       timeout: 3s
       retries: 10

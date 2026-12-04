@@ -5,11 +5,6 @@ COPY services/hostd ./
 ARG MOSS_VERSION=dev
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.version=${MOSS_VERSION}" -o /out/moss-hostd .
 
-FROM golang:1.25-bookworm AS cloudworker
-WORKDIR /src
-COPY services/cloud-worker ./
-RUN CGO_ENABLED=0 go build -trimpath -o /out/moss-cloud-worker .
-
 FROM ${NODE_IMAGE} AS build
 ARG BUN_VERSION=1.3.10
 RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ git ca-certificates curl unzip && rm -rf /var/lib/apt/lists/*
@@ -53,7 +48,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && chmod 0440 /etc/sudoers.d/moss
 COPY --from=build /opt/moss-release /opt/moss-releases/bootstrap
 RUN ln -s /opt/moss-releases/bootstrap /opt/moss
-COPY --from=cloudworker /out/moss-cloud-worker /usr/local/bin/moss-cloud-worker
 COPY docker/webui/entrypoint.sh /usr/local/bin/moss-web-entrypoint
 RUN chmod +x /usr/local/bin/moss-web-entrypoint \
     && ELECTRON_RUN_AS_NODE=1 /opt/moss/ui/node_modules/electron/dist/electron --version

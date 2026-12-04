@@ -324,9 +324,10 @@ jobs:
           MOSS_RELEASE_IMAGE_PREFIX="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}" \
             deploy/server/package.sh "$VERSION" "$OUTPUT_DIR"
           packaged_env="$(tar -xOzf "$OUTPUT_DIR/moss-server-compose-$VERSION.tar.gz" moss-server/.env.example)"
-          for name in server webui; do
+          for name in server webui cloud-worker; do
             case "$name" in
               webui) key=MOSS_WEB_IMAGE ;;
+              cloud-worker) key=MOSS_WORKER_IMAGE ;;
               *) key="MOSS_${name^^}_IMAGE" ;;
             esac
             grep -Fxq "$key=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/moss-$name:$VERSION" <<<"$packaged_env"

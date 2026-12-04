@@ -102,6 +102,15 @@ export async function startGateway({ env = process.env, rendererRoot = renderer 
       }
       const remote = await route(req, url);
       if (remote) {
+        // Management and mobile pages belong to the gateway renderer. Personal
+        // computers may run a different release and serve their own assets.
+        if (remote.session && ['GET', 'HEAD'].includes(req.method)) {
+          if ((url.pathname === '/' && url.searchParams.get('window') === 'cloud-environment') ||
+              ['/m', '/m/', '/m/index.html', '/m/Moss-Android.apk'].includes(url.pathname))
+            return await serveLoginAsset(req, res, origin, rendererRoot);
+          if (url.pathname.startsWith('/assets/') && await fsp.stat(path.join(rendererRoot, url.pathname.slice(1))).then(info => info.isFile(), () => false))
+            return await serveLoginAsset(req, res, origin, rendererRoot);
+        }
         if (remote.id && url.pathname === '/api/logout' && req.method === 'POST' && req.headers.origin === origin) {
           forget(remote.id);
           res.setHeader('Set-Cookie', 'moss_cloud=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0');

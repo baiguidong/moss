@@ -12,13 +12,10 @@ import (
 	"encoding/json"
 	"encoding/pem"
 	"errors"
-	"fmt"
 	"log"
 	"net/http"
-	"net/http/httputil"
 	"net/url"
 	"os"
-	"os/exec"
 	"os/signal"
 	"path/filepath"
 	"sync"
@@ -34,11 +31,12 @@ type binding struct {
 	Preview     string `json:"preview"`
 }
 type worker struct {
-	mu    sync.RWMutex
-	dir   string
-	peer  []byte
-	bound chan binding
-	proxy *httputil.ReverseProxy
+	mu       sync.RWMutex
+	dir      string
+	peer     []byte
+	bound    chan binding
+	runtime  *workerRuntime
+	requests sync.WaitGroup
 }
 
 func certificate(s string) (*x509.Certificate, error) {
@@ -125,12 +123,26 @@ func (w *worker) ServeHTTP(rw http.ResponseWriter, r *http.Request) {
 		rw.WriteHeader(http.StatusNoContent)
 		return
 	}
-	w.proxy.ServeHTTP(rw, r)
+	w.mu.RLock()
+	runtime := w.runtime
+	if runtime != nil {
+		w.requests.Add(1)
+	}
+	w.mu.RUnlock()
+	if runtime == nil {
+		writeJSONError(rw, 503, "Worker is starting")
+		return
+	}
+	defer w.requests.Done()
+	ctx, cancel := context.WithCancel(r.Context())
+	defer cancel()
+	unwatch := context.AfterFunc(runtime.ctx, cancel)
+	defer unwatch()
+	runtime.ServeHTTP(rw, r.WithContext(ctx))
 }
 func run() error {
 	dir := workerDir()
-	upstream, _ := url.Parse("http://127.0.0.1:43128")
-	w := &worker{dir: dir, bound: make(chan binding, 1), proxy: httputil.NewSingleHostReverseProxy(upstream)}
+	w := &worker{dir: dir, bound: make(chan binding, 1)}
 	if clientCert := os.Getenv("MOSS_LOCAL_CONTROL_CERT"); clientCert != "" {
 		public, err := os.ReadFile(clientCert)
 		if err != nil {
@@ -170,42 +182,26 @@ func run() error {
 	defer signal.Stop(sig)
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	var child *exec.Cmd
-	childDone := make(chan error, 1)
+	var runtimeDone chan error
+	defer srv.Close()
 	for {
 		select {
 		case b := <-w.bound:
-			child = exec.Command("node", "/opt/moss/cloud/worker-runtime.mjs")
-			child.Env = append(os.Environ(), "MOSS_WEB_ORIGIN="+b.Origin, "MOSS_WEB_AUTH_SERVER="+b.Control, "MOSS_CLOUD_MODEL_UPSTREAM="+b.Control, "MOSS_WEB_PREVIEW_DOMAIN="+b.Preview, "MOSS_CLOUD_NODE_RUNTIME=1")
-			if b.ControlCA != "" {
-				caPath := filepath.Join(dir, "joined-control-ca.pem")
-				if e := os.WriteFile(caPath, []byte(b.ControlCA), 0644); e != nil {
-					return e
-				}
-				child.Env = append(child.Env, "NODE_EXTRA_CA_CERTS="+caPath)
+			runtimeDone = make(chan error, 1)
+			go func() { runtimeDone <- runRuntime(ctx, b, w) }()
+		case err := <-runtimeDone:
+			return err
+		case err := <-serviceDone:
+			cancel()
+			if runtimeDone != nil {
+				<-runtimeDone
 			}
-			child.Stdout = os.Stdout
-			child.Stderr = os.Stderr
-			if e := child.Start(); e != nil {
-				return e
-			}
-			go scheduleChecks(ctx)
-			go func(cmd *exec.Cmd) { childDone <- cmd.Wait() }(child)
-		case e := <-childDone:
-			return fmt.Errorf("node runtime exited: %v", e)
-		case e := <-serviceDone:
-			return e
+			return err
 		case <-sig:
 			cancel()
 			srv.Close()
-			if child != nil {
-				child.Process.Signal(syscall.SIGTERM)
-				select {
-				case <-childDone:
-				case <-time.After(30 * time.Second):
-					child.Process.Kill()
-					<-childDone
-				}
+			if runtimeDone != nil {
+				return <-runtimeDone
 			}
 			return nil
 		}

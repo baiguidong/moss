@@ -68,6 +68,7 @@ apply_setting MOSS_CLOUD_MEMORY_MB 1024
 apply_setting MOSS_CLOUD_PIDS 512
 apply_setting MOSS_CLOUD_STARTUP_TIMEOUT_SECONDS 300
 apply_setting MOSS_WEB_IMAGE ghcr.io/baiguidong/moss-webui:latest
+apply_setting MOSS_WORKER_IMAGE ghcr.io/baiguidong/moss-cloud-worker:latest
 apply_setting MOSS_WEB_HTTPS_PORT 8444
 apply_setting NGINX_IMAGE docker.m.daocloud.io/library/nginx:alpine
 apply_setting MINIO_IMAGE docker.1ms.run/pgsty/silo:RELEASE.2026-08-06T00-00-00Z

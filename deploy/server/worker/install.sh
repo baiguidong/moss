@@ -22,7 +22,7 @@ if [[ -n "${MOSS_WORKER_CONTROL_CA:-}" ]]; then
 elif [[ ! -f identity/control-ca.pem ]]; then
   cp /etc/ssl/certs/ca-certificates.crt identity/control-ca.pem
 fi
-printf 'MOSS_WEB_IMAGE=%s\nMOSS_WORKER_ADDRESS=%s\nMOSS_WORKER_ID=%s\nMOSS_CLOUD_MAX_USERS=%s\n' "${MOSS_WEB_IMAGE:?}" "$address" "$id" "${MOSS_CLOUD_MAX_USERS:-$(existing MOSS_CLOUD_MAX_USERS)}" > .env.tmp
+printf 'MOSS_WORKER_IMAGE=%s\nMOSS_WEB_IMAGE=%s\nMOSS_WORKER_ADDRESS=%s\nMOSS_WORKER_ID=%s\nMOSS_CLOUD_MAX_USERS=%s\n' "${MOSS_WORKER_IMAGE:?}" "${MOSS_WEB_IMAGE:?}" "$address" "$id" "${MOSS_CLOUD_MAX_USERS:-$(existing MOSS_CLOUD_MAX_USERS)}" > .env.tmp
 printf 'MOSS_OFFLINE_INSTALL=%s\nMOSS_CLOUD_UPGRADE_IDLE_SECONDS=%s\n' "${MOSS_OFFLINE_INSTALL:-$(existing MOSS_OFFLINE_INSTALL)}" "${MOSS_CLOUD_UPGRADE_IDLE_SECONDS:-$(existing MOSS_CLOUD_UPGRADE_IDLE_SECONDS)}" >> .env.tmp
 mv .env.tmp .env
 install -m 0644 "$src/compose.yaml" compose.yaml
@@ -34,8 +34,10 @@ else
   rm -f pair.json
 fi
 if [[ "$(existing MOSS_OFFLINE_INSTALL)" == 1 ]]; then
+  docker image inspect "$MOSS_WEB_IMAGE" >/dev/null
   docker compose up -d --pull never --wait
 else
+  docker pull "$MOSS_WEB_IMAGE"
   docker compose up -d --wait
 fi
 if [[ -f pair.json ]]; then echo "Worker 已就绪。请从控制端取得一次性凭据，执行 docker exec moss-cloud-worker moss-cloud-worker join --ticket <凭据>。"; else echo 'Paired Worker ready.'; fi

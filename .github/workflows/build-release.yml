@@ -81,6 +81,17 @@ jobs:
           VERSION: ${{ steps.release.outputs.version }}
           IMAGE: ${{ steps.release.outputs.image }}
         run: node scripts/docker-webui.mjs build --platform linux/amd64 --tag "$IMAGE" --version "$VERSION" --progress plain
+      - name: Build Alpine Cloud Worker
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          worker_image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/moss-cloud-worker:$VERSION"
+          docker buildx build --platform linux/amd64 --tag "$worker_image" --load services/cloud-worker
+          docker run --rm --entrypoint sh "$worker_image" -ec 'test -f /etc/alpine-release && ! command -v node'
+          echo "WORKER_IMAGE=$worker_image" >> "$GITHUB_ENV"
+      - name: Verify Go Worker and personal WebUI on Docker Engine
+        if: ${{ inputs.runtime_tests }}
+        run: node scripts/test-cloud-worker-image.mjs "$WORKER_IMAGE" "${{ steps.release.outputs.image }}"
       - name: Install browser validation tools
         if: ${{ inputs.runtime_tests }}
         run: |
@@ -107,7 +118,7 @@ jobs:
           IMAGE: ${{ steps.release.outputs.image }}
         run: |
           node scripts/docker-webui.mjs package --skip-build --platform linux/amd64 --tag "$IMAGE" --version "$VERSION" --output-dir dist/webui-release
-          MOSS_WEB_PACKAGE_IMAGE="$IMAGE" deploy/server/package.sh "$VERSION" dist/webui-release
+          MOSS_RELEASE_IMAGE_PREFIX="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}" MOSS_WEB_PACKAGE_IMAGE="$IMAGE" deploy/server/package.sh "$VERSION" dist/webui-release
       - name: Publish validated image
         if: ${{ inputs.publish }}
         env:
@@ -117,10 +128,13 @@ jobs:
         run: |
           printf '%s' "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
           docker push "$IMAGE"
+          docker push "$WORKER_IMAGE"
           if [[ "$PUBLISH_LATEST" == true ]]; then
             latest="${IMAGE%:*}:latest"
             docker tag "$IMAGE" "$latest"
             docker push "$latest"
+            docker tag "$WORKER_IMAGE" "${WORKER_IMAGE%:*}:latest"
+            docker push "${WORKER_IMAGE%:*}:latest"
           fi
       - name: Upload deployment packages
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

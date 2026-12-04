@@ -396,8 +396,8 @@ sudo bash install-moss-server.sh --role worker
 docker exec moss-cloud-worker moss-cloud-worker join --ticket '<一次性加入凭据>'
 ```
 
-凭据包含控制端 HTTPS 地址和公开证书，15 分钟内可用于一台节点。Worker 使用安装时配置的内网地址，通过控制端的 443 登记，控制端回连 Worker 的 9443 验证身份。初始调度容量为 20，管理员可在节点列表随时调整容量和「接收新用户」。从旧版升级时在原部署目录沿用同一 Compose 项目和身份目录，安装器将容器名更新为 `moss-cloud-worker`，已绑定的节点继续使用原身份和容量。
+凭据包含控制端 HTTPS 地址和公开证书，15 分钟内可用于一台节点。Worker 使用安装时配置的内网地址，通过控制端的 443 登记，控制端回连 Worker 的 9443 验证身份。初始调度容量为 20，管理员可在节点列表随时调整容量和「接收新用户」。全新部署使用空的节点状态卷和快照卷。Go Worker 将本节点的环境、发行目标和快照操作日志保存到 `/state/worker.sqlite`。
 
-控制主机默认启动独立的 cloud-worker 服务，自动登记为 local。将控制主机 .env 中的 MOSS_LOCAL_WORKER_ENABLED 设为 0 后执行 start.sh，可以只使用远程 Worker。节点归属保存在 Gateway 的持久 SQLite 卷；远端节点的 Go 入口负责 TLS、配对及运行时管理，复用 WebUI 镜像内的 Node 环境控制器管理容器、数据卷和快照。Gateway、Worker 的状态目录及证书应与部署一起备份。Worker 离线时，已分配用户保留原归属。控制端主动探活。每个节点的本机资源上限由安装环境变量 `MOSS_CLOUD_MAX_USERS` 配置，默认 20。
+控制主机默认启动独立的 cloud-worker 服务，自动登记为 local。将控制主机 .env 中的 MOSS_LOCAL_WORKER_ENABLED 设为 0 后执行 start.sh，可以只使用远程 Worker。节点归属保存在 Gateway 的持久 SQLite 卷；各节点使用独立的 Alpine Go 镜像 `MOSS_WORKER_IMAGE`，管理容器、数据卷和快照。Gateway、Worker 的状态目录及证书应与部署一起备份。Worker 离线时，已分配用户保留原归属。控制端主动探活。每个节点的本机资源上限由安装环境变量 `MOSS_CLOUD_MAX_USERS` 配置，默认 20。
 
-离线准备使用 `bash install-moss-server.sh download --role worker --bundle ./moss-worker-offline`。在目标机的离线包目录中执行 `sudo bash install-moss-server.sh --role worker`。Worker 与 WebUI 使用同一发行镜像，包含创建个人云电脑所需运行时。
+离线准备使用 `bash install-moss-server.sh download --role worker --bundle ./moss-worker-offline`。在目标机的离线包目录中执行 `sudo bash install-moss-server.sh --role worker`。离线包包含同版本的两个镜像：Alpine Worker 用于节点服务，WebUI 用于创建个人云电脑。

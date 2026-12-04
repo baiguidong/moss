@@ -1,9 +1,8 @@
 services:
   worker:
     container_name: moss-cloud-worker
-    image: ${MOSS_WEB_IMAGE:?}
+    image: ${MOSS_WORKER_IMAGE:?}
     user: '0:0'
-    entrypoint: [/usr/bin/tini, --, /usr/local/bin/moss-cloud-worker]
     ports: ["${MOSS_WORKER_ADDRESS}:9443:9443"]
     environment:
       MOSS_OFFLINE_INSTALL: ${MOSS_OFFLINE_INSTALL:-0}
@@ -12,7 +11,7 @@ services:
       MOSS_CLOUD_STATE: /state
       MOSS_CLOUD_SNAPSHOTS: /snapshots
       MOSS_CLOUD_MAX_USERS: ${MOSS_CLOUD_MAX_USERS:-20}
-      NODE_EXTRA_CA_CERTS: /worker/control-ca.pem
+      MOSS_WORKER_CONTROL_CA: /worker/control-ca.pem
     volumes:
       - ./identity:/worker
       - state:/state
@@ -26,7 +25,7 @@ services:
     restart: unless-stopped
     stop_grace_period: 60s
     healthcheck:
-      test: [CMD-SHELL, 'test -s /worker/server.crt && (test ! -f /worker/binding.json || curl -fsS http://127.0.0.1:43128/healthz)']
+      test: [CMD-SHELL, 'test -s /worker/server.crt && (test ! -f /worker/binding.json || wget -qO /dev/null http://127.0.0.1:43128/healthz)']
       interval: 10s
       timeout: 3s
       retries: 10
