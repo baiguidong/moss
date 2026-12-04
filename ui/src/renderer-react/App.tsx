@@ -50,6 +50,7 @@ import { reconcileComposerIntent, restoreComposerIntent, type ComposerIntent, ty
 import { EmbeddedAppView } from '@/components/embedded-app-view';
 import { AppDetailsView } from '@/components/app-details-view';
 import { AppWorkspaceView } from '@/components/app-workspace-view';
+import { EnterpriseAppsPanel } from '@/components/enterprise-apps-panel';
 import { ResourceHubView } from '@/components/resource-hub-view';
 import { previewIpc } from '@/ipc/preview.ipc';
 import { AboutView } from '@/components/about-view';
@@ -720,17 +721,39 @@ export default function App() {
   // Apply catalog reads in order so a startup snapshot cannot overwrite a later App change.
   const [serverApps, setServerApps] = React.useState<StoredApp[]>([]);
   const selectableApps = React.useMemo(() => [...apps, ...serverApps], [apps, serverApps]);
+  const [serverAppsLoading, setServerAppsLoading] = React.useState(false);
+  const [serverAppsError, setServerAppsError] = React.useState('');
   const directoryRead = React.useRef(0);
   const refreshServerApps = React.useCallback(async () => {
     const generation = ++directoryRead.current;
-    const rows = await window.agentDesktop.listServerApps().catch(() => []);
-    if (generation === directoryRead.current) setServerApps(rows);
+    setServerAppsLoading(true);
+    try {
+      const rows = await window.agentDesktop.listServerApps();
+      if (generation === directoryRead.current) {
+        setServerApps(rows);
+        setServerAppsError('');
+      }
+    } catch (error) {
+      if (generation === directoryRead.current) {
+        setServerApps([]);
+        const message = error instanceof Error ? error.message : String(error);
+        setServerAppsError(/登录|401/.test(message) ? '请先在设置中登录 Moss Server，再读取企业应用。' :
+          /403/.test(message) ? '当前账号没有访问企业应用的权限，请联系企业管理员。' : '无法读取企业应用，请检查企业连接后重试。');
+      }
+    } finally {
+      if (generation === directoryRead.current) setServerAppsLoading(false);
+    }
   }, []);
   React.useEffect(() => {
+    setServerApps([]);
+    setServerAppsError('');
     void refreshServerApps();
     window.addEventListener('focus', refreshServerApps);
     return () => window.removeEventListener('focus', refreshServerApps);
-  }, [refreshServerApps]);
+  }, [refreshServerApps, desktopSettings?.enterpriseAccountServerUrl, desktopSettings?.enterpriseAccountAccessToken]);
+  React.useEffect(() => {
+    if (activeView === 'enterprise-apps') void refreshServerApps();
+  }, [activeView, refreshServerApps]);
   const appReads = React.useRef<Promise<unknown>>(Promise.resolve());
   const readApps = React.useCallback((appId?: string) => {
     const read = appReads.current.then(async () => {
@@ -3591,12 +3614,18 @@ export default function App() {
               enabled={agentMailEnabled}
               onOpenSettings={() => { setSettingsInitialAppId(null); setActiveView('settings'); }}
             />
-          ) : activeView === 'common' || activeView === 'skills' || activeView === 'experts' || activeView === 'connectors' || activeView === 'apps' ? (
+          ) : activeView === 'common' || activeView === 'skills' || activeView === 'experts' || activeView === 'connectors' || activeView === 'apps' || activeView === 'enterprise-apps' ? (
             <ResourceHubView
               activeTab={activeView}
               onChangeTab={setActiveView}
               apps={apps}
               onOpenApp={handleLaunchApp}
+              enterpriseContent={<EnterpriseAppsPanel apps={serverApps} loading={serverAppsLoading} error={serverAppsError}
+                onRefresh={refreshServerApps} onStart={app => {
+                  if (!navigateToHome() || !app.id) return;
+                  setDraftAppIds([app.id]);
+                  setDraftAppServiceIds([]);
+                }} />}
               appsContent={
                 <AppsPanel kind="app" apps={apps} loading={!appsLoaded} onLaunch={handleLaunchApp} onRefresh={refreshApps} initialTab={appHubTab} onTabChange={setAppHubTab}
                 />
@@ -3658,7 +3687,7 @@ export default function App() {
                   />
                 )}
                 showBrowser={presentation.snapshot?.state.activeId === 'browser' || presentation.snapshot?.resources.some(resource => resource.id === presentation.snapshot.state.activeId && resource.source.type === 'browser-tab' && resource.availability !== 'expired' && resource.availability !== 'unavailable')}
-                content={pluginsActive && activeDetail ? <SessionPluginsPanel session={activeDetail} apps={apps} installedAssistants={installedAssistants} />
+                content={pluginsActive && activeDetail ? <SessionPluginsPanel session={activeDetail} apps={selectableApps} installedAssistants={installedAssistants} />
                   : presentation.snapshot && !['workspace', 'browser', 'plugins'].includes(presentation.snapshot.state.activeId) ? <PresentationContent snapshot={presentation.snapshot} action={presentation.action}/> : undefined}
                 collapsed={layout.rightCollapsed}
                 searchQuery={workspaceQuery}

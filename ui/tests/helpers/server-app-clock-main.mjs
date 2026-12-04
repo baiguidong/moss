@@ -2,7 +2,9 @@
 import { app } from 'electron'
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { X509Certificate } from 'node:crypto'
+import { createRemoteDirectTrustStore } from '../../src/remote-direct-tls.mjs'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
@@ -12,6 +14,13 @@ const workspace = path.join(root, 'workspace')
 const displayName = process.env.MOSS_CLOCK_DISPLAY
 const token = process.env.MOSS_CLOCK_EMPLOYEE_TOKEN
 delete process.env.MOSS_CLOCK_EMPLOYEE_TOKEN
+// The disposable profile pins the same production leaf certificate verified over SSH.
+const pinned = new X509Certificate(await readFile(process.env.NODE_EXTRA_CA_CERTS))
+const store = createRemoteDirectTrustStore({ trustDir:path.join(root,'certificates','remote-direct') })
+const observed = await store.ensureTrusted(process.env.MOSS_ACCEPT_URL, {
+  confirmUntrustedCertificate: ({newFingerprint}) => newFingerprint === pinned.fingerprint256,
+})
+assert.equal(observed.fingerprint256, pinned.fingerprint256)
 let phase = 0, reply = '', failure
 const model = createServer(async (req, res) => {
   try {
@@ -55,7 +64,7 @@ const model = createServer(async (req, res) => {
         index: 0,
         delta: next
           ? { type: 'input_json_delta', partial_json: JSON.stringify(next.input) }
-          : { type: 'text_delta', text: '时钟结果：' + reply + '' },
+          : { type: 'text_delta', text: '时钟结果：' + reply },
       },
       { type: 'content_block_stop', index: 0 },
       {
@@ -96,14 +105,13 @@ async function run(win) {
   assert.ok(appRow, 'employee catalog')
   assert.ok(!(await call('listApps')).some(row => row.id === appRow.id))
   await until(() => js("!!document.querySelector('[aria-label=添加内容]')"),'new session composer')
-  await js("document.querySelector('[aria-label=添加内容]').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0,pointerType:'mouse'}))")
-  const menu = "[...document.querySelectorAll('[role=menuitem]')].find(el => el.textContent.trim()==='App')"
-  await until(() => js('!!(' + menu + ')'),'App menu')
-  await js('(' + menu + ').click()')
-  const pick = "[...document.querySelectorAll('button[aria-pressed]')].find(b=>b.textContent.includes(" + JSON.stringify(displayName) + "))"
-  await until(() => js('!!(' + pick + ')'),'clock in picker')
-  await js('(' + pick + ').click()')
-  await js("[...document.querySelectorAll('button')].find(b=>b.textContent==='确定').click()")
+  await js("document.querySelector('button[title=插件]').click()")
+  const hub = "[...document.querySelectorAll('[role=tab]')].find(el => el.textContent === '企业应用')"
+  await until(() => js('!!(' + hub + ')'), 'enterprise directory tab')
+  await js('(' + hub + ').click()')
+  const start = "[...document.querySelectorAll('button')].find(b => b.getAttribute('aria-label') === " + JSON.stringify('使用' + displayName + '开始对话') + ")"
+  await until(() => js('!!(' + start + ')'), 'clock in enterprise directory')
+  await js('(' + start + ').click()')
   await until(() => js("[...document.querySelectorAll('button')].some(b=>b.getAttribute('aria-label')?.includes('移除 App：世界时钟'))"),'selected App')
   const {summary} = await call('createSession',{workspace, agentMode:'local',mode:'chat',permissionMode:'bypassPermissions'})
   const sessionId = summary.id
@@ -111,7 +119,7 @@ async function run(win) {
   await call('send',{sessionId,prompt:'查询上海的当前时间',mode:'chat'})
   await until(async () => phase >= 2 && JSON.stringify((await call('getSession',{sessionId})).history).includes('时钟结果：'), 'tool result in conversation',75000)
   assert.equal((await call('setSessionApps',{sessionId,toggleAppId:appRow.id})).success,true)
-  console.log('PASS local Electron picker, authenticated MCP time lookup and reply in session history')
+  console.log('PASS local Electron enterprise directory, selected app in composer, authenticated MCP time lookup and reply in session history')
 }
 app.once('browser-window-created',(_event, win) => win.webContents.once('did-finish-load', () => {
   run(win).then(() => app.exit(0), e => {console.error(e.message);app.exit(1)})

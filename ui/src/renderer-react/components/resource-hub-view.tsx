@@ -9,7 +9,7 @@ import { ResourceHubSearchTarget } from "@/components/resource-hub-search";
 import type { MainView } from "@/components/app-sidebar";
 import type { StoredApp } from "../types";
 
-export type ResourceHubTab = Extract<MainView, "skills" | "experts" | "connectors" | "common" | "apps">;
+export type ResourceHubTab = Extract<MainView, "skills" | "experts" | "connectors" | "common" | "apps" | "enterprise-apps">;
 
 const RESOURCE_HUB_TABS = [
   { view: "common", label: "常用" },
@@ -17,6 +17,7 @@ const RESOURCE_HUB_TABS = [
   { view: "experts", label: "专家" },
   { view: "connectors", label: "连接器" },
   { view: "apps", label: "Apps" },
+  { view: "enterprise-apps", label: "企业应用" },
 ] as const;
 
 export function ResourceHubTabs({
@@ -51,11 +52,12 @@ export function ResourceHubTabs({
   );
 }
 
-export function ResourceHubView({ activeTab, onChangeTab, apps, appsContent, connectorsContent, onOpenApp }: {
+export function ResourceHubView({ activeTab, onChangeTab, apps, appsContent, enterpriseContent, connectorsContent, onOpenApp }: {
   activeTab: ResourceHubTab;
   onChangeTab: (tab: ResourceHubTab) => void;
   apps?: StoredApp[];
   appsContent: React.ReactNode;
+  enterpriseContent?: React.ReactNode;
   connectorsContent: React.ReactNode;
   onOpenApp?: (name: string) => void;
 }) {
@@ -79,7 +81,7 @@ export function ResourceHubView({ activeTab, onChangeTab, apps, appsContent, con
             onOpenConnectors={() => onChangeTab('connectors')}
             onOpenApps={() => onChangeTab('apps')}
           />
-        ) : activeTab === 'skills' ? <SkillHubView /> : activeTab === 'experts' ? <ExpertHubView /> : activeTab === 'connectors' ? connectorsContent : appsContent}
+        ) : activeTab === 'skills' ? <SkillHubView /> : activeTab === 'experts' ? <ExpertHubView /> : activeTab === 'connectors' ? connectorsContent : activeTab === 'enterprise-apps' ? enterpriseContent : appsContent}
       </div>
     </div>
   </ResourceHubSearchTarget.Provider>;

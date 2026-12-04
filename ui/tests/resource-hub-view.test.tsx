@@ -22,12 +22,12 @@ describe('unified resource hub tabs', () => {
     expect(html).not.toContain('border-b');
     expect(html).toContain('py-1');
     expect(html).toContain('h-7');
-    expect(html.match(/role="tab"/g)).toHaveLength(5);
+    expect(html.match(/role="tab"/g)).toHaveLength(6);
     expect(html.match(/aria-selected="true"/g)).toHaveLength(1);
   });
 
   test('marks direct resource entries as the active tab', () => {
-    for (const [tab, label] of [['skills', '技能'], ['apps', 'Apps']] as const) {
+    for (const [tab, label] of [['skills', '技能'], ['apps', 'Apps'], ['enterprise-apps', '企业应用']] as const) {
       const html = renderToStaticMarkup(
         <ResourceHubTabs activeTab={tab} onChangeTab={() => {}} />,
       );

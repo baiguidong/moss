@@ -961,6 +961,8 @@ export type AppDiscoveryPreferenceUpdate = { action?: 'section'; surface?: 'inst
 export type BuiltinApp = { id: string; version: string; displayName: string; description: string; installed: boolean; installedVersion?: string | null; error: string | null };
 
 export type StoredApp = {
+  serverProvided?: boolean;
+  enterprise?: { version: string; tools: string[]; prompts: string[]; skills: string[] };
   overview?: { description?: string; examples?: string[] };
   mcpPresentation?: { headline?: string; examples?: string[]; usage?: string };
   publisher?: { id: string; name: string };
