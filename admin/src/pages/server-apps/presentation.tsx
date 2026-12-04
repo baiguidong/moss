@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react'
 import { Blocks, BookOpen, Boxes, ChevronRight, ReceiptText } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
-import { stateLabels, type Instance, type Release } from './model'
+import type { Instance, Release } from './model'
 
 export const selectStyle = 'h-9 max-w-full rounded-md border border-input bg-background px-3 text-sm'
 export function AppIcon({ id, large = false }: { id: string; large?: boolean }) {
@@ -139,28 +138,5 @@ export function DetailHeader({ release, children }: { release: Release; children
       </div>
       {children}
     </header>
-  )
-}
-export function InstancesList({ apps, open }: { apps: Instance[]; open(id: string): void }) {
-  return (
-    <Section title={`企业已安装 · ${apps.length}`}>
-      <ul className="divide-y">
-        {apps.map((app) => (
-          <li key={app.instanceId}>
-            <Button
-              variant="ghost"
-              className="h-auto w-full justify-between whitespace-normal px-1 py-3 text-left"
-              onClick={() => open(app.instanceId)}
-            >
-              <span className="break-all">{app.instanceName || '默认实例'}</span>
-              <span className="flex items-center gap-2 text-xs text-muted-foreground">
-                {app.version} · {stateLabels[app.state]}
-                <ChevronRight className="size-4" />
-              </span>
-            </Button>
-          </li>
-        ))}
-      </ul>
-    </Section>
   )
 }

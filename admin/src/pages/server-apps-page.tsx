@@ -90,8 +90,8 @@ export default function ServerAppsPage() {
       request.current++
     }
   }, [refresh])
-  function navigate(next: Tab, item?: string) {
-    setParams(item ? { tab: next, id: item } : { tab: next })
+  function navigate(next: Tab, item?: string, versions = false) {
+    setParams({ tab: next, ...(item && { id: item }), ...(versions && { panel: 'versions' }) })
     setQuery('')
     setFilter('all')
     setActionError('')
@@ -242,7 +242,7 @@ export default function ServerAppsPage() {
               releases={versions}
               instances={apps.filter((a) => a.id === id)}
               disabled={locked || catalog.offline}
-              open={(key) => navigate('installed', key)}
+              open={(key, versions) => navigate('installed', key, versions)}
               install={(release, instanceName) =>
                 mutate(async () => {
                   const result = await dcClient.post<{ instanceId: string }>(api + '/install', {
@@ -256,6 +256,7 @@ export default function ServerAppsPage() {
             />
           ) : instance ? (
             <InstanceDetail
+              showVersions={params.get('panel') === 'versions'}
               canPreview={hasAnyScope(scopes, ['sessions:create'])}
               key={instance.instanceId}
               app={instance}

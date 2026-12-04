@@ -166,6 +166,7 @@ export function InstanceDetail({
   releases,
   access,
   canPreview,
+  showVersions,
   busy,
   offline,
   directory,
@@ -176,11 +177,12 @@ export function InstanceDetail({
   access: Access
   busy: boolean
   offline: boolean
+  showVersions: boolean
   canPreview: boolean
   directory: Directory | null
   act: Action
 }) {
-  const [tab, setTab] = useState(app.pending ? 'versions' : 'overview')
+  const [tab, setTab] = useState((showVersions || app.pending) && (access.publish || access.install) ? 'versions' : 'overview')
   const [secret, setSecret] = useState('')
   const [removing, setRemoving] = useState(false)
   const live = app.state === 'published'
