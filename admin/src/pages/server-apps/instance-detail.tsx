@@ -93,7 +93,7 @@ function Versions({
               )
             })}
             <div className="flex flex-wrap gap-2">
-              {access.publish && (
+              {access.install && access.publish && (
                 <Button disabled={busy || !app.configured} onClick={() => act('publish')}>
                   发布此版本
                 </Button>
