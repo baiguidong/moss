@@ -9,10 +9,18 @@ import {
   Settings,
   Puzzle,
   LogOut,
+  ChevronsUpDown,
+  Monitor,
+  Moon,
+  Sun,
 } from 'lucide-react'
 
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
-import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
+  DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import { useAppearance } from '@/lib/hooks/use-appearance'
 import { useAuth } from '@/lib/hooks/use-auth'
 import { hasAnyScope, hasScope } from '@/lib/api/client'
 
@@ -71,6 +79,8 @@ export function AppSidebar() {
   const navigate = useNavigate()
   const { user, scopes, logout } = useAuth()
 
+  const { mode, setMode } = useAppearance()
+
   const visibleMenuItems = menuItems.filter((item) => {
     if ('requiredScope' in item && item.requiredScope) {
       return hasScope(scopes, item.requiredScope)
@@ -97,7 +107,7 @@ export function AppSidebar() {
   }
 
   return (
-    <aside className="flex h-full w-14 shrink-0 flex-col md:w-[248px] border-r border-border/70 bg-[var(--sidebar)]">
+    <aside className="flex h-full w-14 shrink-0 flex-col md:w-56 border-r border-border/70 bg-[var(--sidebar)]">
       {/* Header */}
       <div className="flex h-14 items-center justify-center gap-3 border-b border-border/70 md:h-[68px] md:justify-start md:px-4">
         <div className="flex size-9 items-center justify-center overflow-hidden rounded-xl bg-white shadow-[0_5px_14px_rgba(52,118,80,0.18)]">
@@ -128,7 +138,7 @@ export function AppSidebar() {
                     className={`flex items-center justify-center gap-3 rounded-lg py-2.5 text-sm md:justify-start md:px-3 transition-colors ${
                       isActive
                         ? 'bg-primary/10 font-medium text-primary'
-                        : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
+                        : 'text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
                     }`}
                   >
                     <item.icon className="size-4" />
@@ -157,7 +167,7 @@ export function AppSidebar() {
                     className={`flex items-center justify-center gap-3 rounded-lg py-2.5 text-sm md:justify-start md:px-3 transition-colors ${
                       isActive
                         ? 'bg-primary/10 text-primary font-medium'
-                        : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
+                        : 'text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
                     }`}
                   >
                     <item.icon className="size-4" />
@@ -172,27 +182,35 @@ export function AppSidebar() {
 
       {/* Footer */}
       <div className="border-t border-border/70 p-1.5 md:p-3">
-        <div className="flex items-center justify-center gap-3 md:justify-start">
-          <Avatar className="hidden size-9 md:flex">
-            <AvatarFallback className="bg-primary/10 text-primary text-xs">
-              {user?.name?.slice(0, 1) || 'U'}
-            </AvatarFallback>
-          </Avatar>
-          <div className="hidden min-w-0 flex-1 md:block">
-            <p className="truncate text-sm font-medium">{user?.name || 'User'}</p>
-            <p className="truncate text-[11px] text-muted-foreground">{user?.role ? roleLabels[user.role] : '已登录'}</p>
-          </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label="退出登录"
-            title="退出登录"
-            onClick={() => void handleLogout()}
-            className="shrink-0 rounded-lg text-muted-foreground hover:text-foreground"
-          >
-            <LogOut className="size-4" />
-          </Button>
-        </div>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button type="button" aria-label="个人中心" title="个人中心"
+              className="flex w-full items-center justify-center gap-2 rounded-lg py-1.5 text-left hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-ring md:px-2">
+              <Avatar className="size-8 shrink-0">
+                <AvatarFallback className="bg-primary/10 text-xs text-primary">{user?.name?.slice(0, 1)}</AvatarFallback>
+              </Avatar>
+              <span className="hidden min-w-0 flex-1 md:block">
+                <span className="block truncate text-sm font-medium">{user?.name}</span>
+                <span className="block text-xs text-muted-foreground">个人中心</span>
+              </span>
+              <ChevronsUpDown className="hidden size-4 text-muted-foreground md:block" />
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent side="top" align="start" sideOffset={8} className="w-52" aria-label="个人中心">
+            <DropdownMenuLabel className="truncate">{user?.name} · {user && roleLabels[user.role]}</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">外观</DropdownMenuLabel>
+            <DropdownMenuRadioGroup aria-label="外观" value={mode} onValueChange={value => {
+              if (value === 'system' || value === 'light' || value === 'dark') setMode(value)
+            }}>
+              <DropdownMenuRadioItem value="system"><Monitor className="size-4" />跟随系统</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="light"><Sun className="size-4" />浅色</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="dark"><Moon className="size-4" />深色</DropdownMenuRadioItem>
+            </DropdownMenuRadioGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onSelect={() => void handleLogout()}><LogOut />退出登录</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </aside>
   )

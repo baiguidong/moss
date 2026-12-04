@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpCircle, History, KeyRound, MoreHorizontal, Power, Trash2 } from 'lucide-react'
+import { ArrowUpCircle, History, MoreHorizontal, Power, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
+import { valid, lt } from 'semver'
+import { CredentialsEditor } from './credentials-editor'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -25,8 +26,8 @@ import { RuntimeStatus } from './runtime-status'
 import { LiveCapabilities } from './live-capabilities'
 import { ToolPermissions } from './tool-permissions'
 import { AudienceEditor } from './audience-editor'
-import { DetailHeader, Section, selectStyle } from './presentation'
-import { api, audienceLabel, needsCredential, hasUpdate, stateLabels, type Access, type Directory, type Instance, type Release } from './model'
+import { DetailHeader, Section } from './presentation'
+import { api, audienceLabel, credentialFields, needsCredential, hasUpdate, stateLabels, type Access, type Directory, type Instance, type Release } from './model'
 
 type Action = (verb: string, body?: Record<string, unknown>) => Promise<boolean>
 
@@ -45,9 +46,17 @@ function Versions({
   offline: boolean
   act: Action
 }) {
-  const choices = releases.filter((release) => release.version !== app.version)
-  const [selected, setSelected] = useState('')
-  const target = choices.find((r) => r.version === selected) || choices[0]
+  const latest = releases[0]
+  const update = hasUpdate(app, latest) ? latest : null
+  const alternatives = [...new Set([...releases.map(release => release.version), ...(app.previousVersion ? [app.previousVersion] : [])])]
+    .filter(version => version !== app.version && version !== update?.version)
+  function direction(version: string) {
+    if (valid(app.version) && valid(version)) return lt(version, app.version) ? '回滚' : '升级'
+    return version === app.previousVersion ? '恢复' : '切换'
+  }
+  function review(version: string) {
+    return version === app.previousVersion ? act('rollback') : act('stage', { version })
+  }
   const [events, setEvents] = useState<{ id: string; operation: string; created_at: number }[]>([])
   const [historyError, setHistoryError] = useState('')
   useEffect(() => {
@@ -69,16 +78,17 @@ function Versions({
   }, [app])
   return (
     <div className="space-y-7">
-      <Section title="版本管理">
+      <Section title="当前版本">
         <p className="mb-3 text-sm">
-          当前版本 <strong>{app.version}</strong> · {stateLabels[app.state]}
+          <strong className="font-mono text-lg">{app.version}</strong> · {stateLabels[app.state]}
+          {access.install && !offline && latest?.version === app.version && valid(app.version) && <span className="ml-2 text-primary">已是最新版本</span>}
         </p>
         {app.pending ? (
           <div className="space-y-3 rounded-lg border border-primary/30 bg-primary/5 p-4 text-sm">
-            <h3 className="font-semibold">待发布版本 {app.pending.version}</h3>
-            <p className="text-muted-foreground">发布后，员工需在已有会话中重新选择此应用。</p>
-            {(['tools', 'prompts', 'skills'] as const).map((kind) => {
-              const names = (r: Release) => (kind === 'skills' ? r.skills.map((s) => s.uri) : r[kind])
+            <h3 className="font-semibold">待发布 · {direction(app.pending.version)}至 {app.pending.version}</h3>
+            <p className="text-muted-foreground">当前仍使用 {app.version}。发布后，员工需在已有会话中重新选择此应用。</p>
+            {(['tools', 'prompts', 'skills', 'credentials'] as const).map((kind) => {
+              const names = (r: Release) => kind === 'credentials' ? credentialFields(r).map(f => f.label + ' (' + f.key + (f.required === false ? '，选填)' : '，必填)')) : kind === 'skills' ? r.skills.map(s => s.uri) : r[kind]
               const before = names(app),
                 after = names(app.pending!)
               const changes = [
@@ -88,7 +98,7 @@ function Versions({
               return (
                 changes.length > 0 && (
                   <div key={kind} className="break-all">
-                    {{ tools: '工具', prompts: '模板', skills: 'Skill' }[kind]} · {changes.join('，')}
+                    {{ tools: '工具', prompts: '模板', skills: 'Skill', credentials: '密钥' }[kind]} · {changes.join('，')}
                   </div>
                 )
               )
@@ -96,7 +106,7 @@ function Versions({
             <div className="flex flex-wrap gap-2">
               {access.install && access.publish && (
                 <Button disabled={busy || needsCredential(app, app.pending)} onClick={() => act('publish')}>
-                  发布此版本
+                  确认发布 {app.pending.version}
                 </Button>
               )}
               {access.install && (
@@ -108,33 +118,20 @@ function Versions({
           </div>
         ) : (
           access.install && (
-            <div className="flex flex-wrap items-center gap-2">
-              {target && (
-                <>
-                  <select
-                    aria-label="目标版本"
-                    className={selectStyle}
-                    value={target.version}
-                    onChange={(event) => setSelected(event.target.value)}
-                  >
-                    {choices.map((r) => (
-                      <option key={r.version}>{r.version}</option>
-                    ))}
-                  </select>
-                  <Button disabled={busy || offline} onClick={() => act('stage', { version: target.version })}>
-                    <ArrowUpCircle />
-                    准备版本
-                  </Button>
-                </>
-              )}
-              {app.previousVersion && (
-                <Button variant="outline" disabled={busy} onClick={() => act('rollback')}>
-                  准备回滚至 {app.previousVersion}
-                </Button>
-              )}
-              {!target && !app.previousVersion && (
-                <span className="text-sm text-muted-foreground">暂无其他可切换版本</span>
-              )}
+            <div className="space-y-4">
+              {update && <Button disabled={busy || (offline && update.version !== app.previousVersion)} onClick={() => review(update.version)}>
+                <ArrowUpCircle />选择升级至 {update.version}
+              </Button>}
+              {!!alternatives.length && <details className="border-t pt-3 text-sm">
+                <summary className="w-fit cursor-pointer font-medium">历史及其他版本（{alternatives.length}）</summary>
+                <p className="mt-2 text-xs text-muted-foreground">选定版本后可核对变更，确认发布后生效。</p>
+                <ul className="mt-2 divide-y">{alternatives.map(version => <li key={version} className="flex flex-wrap items-center gap-2 py-2">
+                  <span className="font-mono">{version}</span>
+                  {version === app.previousVersion && <small className="text-muted-foreground">上次使用</small>}
+                  <Button className="ml-auto" size="sm" variant="outline" disabled={busy || (offline && version !== app.previousVersion)}
+                    onClick={() => review(version)}>选择{direction(version)}至 {version}</Button>
+                </li>)}</ul>
+              </details>}
             </div>
           )
         )}
@@ -168,7 +165,9 @@ export function InstanceDetail({
   releases,
   access,
   canPreview,
-  showVersions,
+  initialPanel,
+  setTab,
+  configurations,
   busy,
   offline,
   directory,
@@ -179,15 +178,18 @@ export function InstanceDetail({
   access: Access
   busy: boolean
   offline: boolean
-  showVersions: boolean
+  configurations: React.ReactNode
+  setTab(panel: string): void
+  initialPanel: string | null
   canPreview: boolean
   directory: Directory | null
   act: Action
 }) {
-  const [tab, setTab] = useState(
-    (showVersions || app.pending) && (access.publish || access.install) ? 'versions' : 'overview',
-  )
-  const [secret, setSecret] = useState('')
+  const allowedPanels = ['overview', 'settings', 'configs']
+  if (app.tools.length || app.pending?.tools.length) allowedPanels.push('tools')
+  if (access.install || access.publish) allowedPanels.push('versions')
+  const tab = initialPanel && allowedPanels.includes(initialPanel) ? initialPanel :
+    app.pending && allowedPanels.includes('versions') ? 'versions' : 'overview'
   const [removing, setRemoving] = useState(false)
   const [disabling, setDisabling] = useState(false)
   const live = app.state === 'published'
@@ -209,12 +211,6 @@ export function InstanceDetail({
                 <History />
                 版本历史
               </DropdownMenuItem>
-              {access.install && (
-                <DropdownMenuItem onSelect={() => setTab('versions')}>
-                  <ArrowUpCircle />
-                  更新应用
-                </DropdownMenuItem>
-              )}
               {access.install && (
                 <>
                   <DropdownMenuSeparator />
@@ -254,24 +250,16 @@ export function InstanceDetail({
           </Button>
         )}
       </div>
-      <section className="flex flex-wrap items-center gap-3 rounded-xl border bg-muted/30 px-4 py-3">
-        <div className="min-w-48 flex-1 text-sm">
-          <h2 className="font-semibold">{live ? '员工可以在哪里找到应用' : '员工暂时看不到此应用'}</h2>
-          <p className="mt-1 text-muted-foreground">{live
-            ? '授权员工登录企业账号后，打开「插件 → 企业应用」，选择此应用并开始对话。'
-            : app.pending ? '有版本等待发布。请先核对工具权限和使用范围，再发布给员工。'
-            : needsCredential(app) ? '当前版本需要企业 Key。请配置凭据，确认使用范围后发布。'
-            : '确认使用范围和各工具权限，然后发布给员工。'}</p>
-        </div>
-        <Button size="sm" variant="outline" onClick={() => setTab('settings')}>
-          {needsCredential(app) && access.configure ? '配置凭据与范围' : '查看使用范围'}
-        </Button>
-      </section>
+      {needsCredential(app, app.pending || app) && tab !== 'settings' && <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+        发布前需填写应用密钥。
+        {access.configure && <Button size="sm" variant="outline" onClick={() => setTab('settings')}>去配置密钥</Button>}
+      </div>}
       <Tabs value={tab} onValueChange={setTab} className="gap-5">
-        <TabsList aria-label="实例详情">
+        <TabsList className="app-tabs" aria-label="实例详情">
           <TabsTrigger value="overview">应用信息</TabsTrigger>
           <TabsTrigger value="settings">设置</TabsTrigger>
-          <TabsTrigger value="tools">工具权限</TabsTrigger>
+          {(app.tools.length > 0 || !!app.pending?.tools.length) && <TabsTrigger value="tools">工具权限</TabsTrigger>}
+          <TabsTrigger value="configs">独立配置</TabsTrigger>
           {(access.publish || access.install) && <TabsTrigger value="versions">版本</TabsTrigger>}
         </TabsList>
         <TabsContent value="overview" className="space-y-7">
@@ -290,6 +278,7 @@ export function InstanceDetail({
             </dl>
           </details>
         </TabsContent>
+        <TabsContent value="configs" className="space-y-4">{configurations}</TabsContent>
         <TabsContent value="tools">
           <ToolPermissions
             app={app}
@@ -300,35 +289,7 @@ export function InstanceDetail({
           />
         </TabsContent>
         <TabsContent value="settings" className="space-y-7">
-          {(app.requiresKey !== false || (app.pending && !app.configured && needsCredential(app, app.pending))) && <Section title="企业凭据">
-            <p className="mb-3 text-sm text-muted-foreground">
-              {app.configured ? '已配置企业 Key' : '发布前需要配置企业 Key'} · 仅服务端可读取
-            </p>
-            {access.configure && (
-              <form
-                className="flex flex-wrap gap-2"
-                onSubmit={async (event) => {
-                  event.preventDefault()
-                  if (await act('configure', { key: secret })) setSecret('')
-                }}
-              >
-                <Input
-                  type="password"
-                  autoComplete="new-password"
-                  aria-label="企业 Key"
-                  maxLength={2048}
-                  placeholder={app.configured ? '输入新的企业 Key' : '输入企业 Key'}
-                  className="max-w-sm"
-                  value={secret}
-                  onChange={(e) => setSecret(e.target.value)}
-                />
-                <Button variant="outline" disabled={!secret || busy}>
-                  <KeyRound />
-                  保存 Key
-                </Button>
-              </form>
-            )}
-          </Section>}
+          <CredentialsEditor key={app.revision} app={app} canEdit={access.configure} busy={busy} save={credentials => act('configure', { credentials })} />
           <Section title="使用范围">
             {access.publish && directory ? (
               <AudienceEditor
@@ -339,7 +300,7 @@ export function InstanceDetail({
                 save={(audience) => act('audience', { audience })}
               />
             ) : (
-              <p className="text-sm">{app.audience.mode === 'all' ? '全员' : '指定人员'}</p>
+              <p className="text-sm">{audienceLabel(app.audience)}</p>
             )}
           </Section>
         </TabsContent>

@@ -7,6 +7,7 @@ import { createAuthService } from '../auth/service.js'
 import { initializeDatabase, requireSchema } from '../model/index.js'
 import { AuthRepository } from '../model/repositories/auth.js'
 import { SessionRepository } from '../model/repositories/session.js'
+import { audienceOptions, saveAudience } from '../serverApps/audience.js'
 import { startServer } from '../server.js'
 import type { ServerConfig } from '../types.js'
 import { openTestDatabase } from './databaseTestUtils.js'
@@ -112,6 +113,8 @@ try {
     assert.deepEqual(await response.json(), { ok: true })
     assert.equal((await remove(victim.id, adminLogin.access_token)).status, 404)
     assert.equal((await auth.listUsers(admin.orgId)).users.some(user => user.id === victim.id), false)
+    assert.equal((await audienceOptions(db, admin.orgId)).users.some(user => user.id === victim.id), false)
+    await assert.rejects(saveAudience(db, admin.orgId, 'sample', { mode: 'selected', users: [victim.id], departments: [], roles: [] }), /授权对象/)
     assert.equal((await auth.listDirectory(admin.orgId)).users.some(user => user.id === victim.id), false)
     assert.equal((await auth.listDepartments(admin.orgId)).departments.find(item => item.id === childDepartment.id)?.userCount, 0)
     assert.equal(await repo.getUserById(victim.id), null)

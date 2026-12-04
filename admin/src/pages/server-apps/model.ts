@@ -1,15 +1,19 @@
 import { rcompare, valid } from 'semver'
 
+import { missingCredentials, type AppCredentialField } from '../../../../shared/serverAppCredentials'
+export { credentialFields } from '../../../../shared/serverAppCredentials'
+
 export const api = '/api/v1/admin/server-apps'
 export type Group = 'users' | 'departments' | 'roles'
 export type Audience = { mode: 'all' } | ({ mode: 'selected' } & Record<Group, string[]>)
-export type Directory = Record<Group, { id: string; name: string }[]>
+export type Directory = Record<Group, { id: string; name: string; email?: string; department?: string }[]>
 export type Release = {
   id: string
   version: string
   displayName: string
   description: string
-  artifact?: { runtime: string }
+  artifact?: { runtime: string; url?: string }
+  credentialFields?: AppCredentialField[]
   adapter: string
   tools: string[]
   prompts: string[]
@@ -22,6 +26,7 @@ export type Instance = Release & {
   audience: Audience
   toolAudiences?: Record<string, Audience>
   requiresKey?: boolean
+  configuredKeys?: string[]
   configured: boolean
   generation: number
   revision: number
@@ -31,6 +36,10 @@ export type Instance = Release & {
 export type AuditEvent = {
   id: string
   instance_id: string
+  user_name?: string
+  app_name?: string
+  session_ref: string
+  org_id: string
   user_id: string
   created_at: number
   operation: string
@@ -62,7 +71,7 @@ export function hasUpdate(app: Instance, release?: Release) {
 }
 
 export function needsCredential(app: Instance, target: Release = app) {
-  return !app.configured && !(target.artifact && target.adapter === 'node/mcp-no-credentials')
+  return !!missingCredentials(target, app.configuredKeys ?? (app.configured ? ['key'] : [])).length
 }
 export function audienceLabel(audience: Audience) {
   if (audience.mode === 'all') return '全体员工'

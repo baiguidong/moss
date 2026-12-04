@@ -92,6 +92,16 @@ export class ServerCredentialStore {
     })
   }
 
+  fieldNames(namespace: string, recordIds: string[]): Map<string, string[]> {
+    const names = new Map<string, string[]>()
+    if (!recordIds.length) return names
+    const path = existsSync(this.storagePath) ? this.storagePath : this.legacyStoragePath
+    if (!existsSync(path)) return names
+    const document = JSON.parse(readPrivateFile(path).toString('utf8')) as EncryptedDocument
+    for (const id of recordIds) names.set(id, Object.keys(document.values[this.key(namespace, id)] || {}))
+    return names
+  }
+
   async get(namespace: string, recordId: string): Promise<Record<string, string>> {
     return this.read().values[this.key(namespace, recordId)] || {}
   }

@@ -253,6 +253,10 @@ func (h *host) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(403)
 		return
 	}
+	if r.Method == "POST" && r.URL.Path == "/packages/import" {
+		h.importPackage(w, r)
+		return
+	}
 	if status := runtimePath.FindStringSubmatch(r.URL.Path); r.Method == "GET" && status != nil {
 		state, err := h.engine.runtimeState(r.Context(), status[1])
 		if err != nil {

@@ -3,12 +3,16 @@ import { Readable } from 'node:stream'
 import { randomBytes, randomUUID, timingSafeEqual } from 'node:crypto'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { audienceOptions, canUse, employeeGroups, readAudience, saveAudience, saveToolAudience } from './audience.js'
+import { importPackage } from './importPackage.js'
+import { serveAudit } from './audit.js'
 import { previewServerApp } from './preview.js'
-import { digest, market, parseSnapshot, requiresKey } from './market.js'
+import { digest, market, parseSnapshot } from './market.js'
 import { AuthService, AuthServiceError } from '../auth/service.js'
 import type { AuthContext } from '../auth/token.js'
 import type { Database } from '../model/database.js'
 import { ServerCredentialStore } from '../security/credentialStore.js'
+
+import { credentialFields, missingCredentials } from '../../../shared/serverAppCredentials.js'
 
 type Actor = Pick<AuthContext, 'orgId' | 'userId'>
 const fail = (status: number, message: string): never => {
@@ -41,6 +45,14 @@ export function serverAppRoutes(
       return fail(403, '仅企业管理员可以安装、更新和卸载应用')
   }
   const credentials = new ServerCredentialStore(rootDir)
+  const storedCredentials = (ref: unknown): Promise<Record<string, string>> =>
+    ref ? credentials.get('server-app', String(ref)) : Promise.resolve({})
+  async function requireCredentials(release: ReturnType<typeof parseSnapshot>, ref: unknown) {
+    const saved = await storedCredentials(ref)
+    const missing = missingCredentials(release, Object.keys(saved))
+    if (missing.length) return fail(409, '请先配置' + missing.map(field => field.label).join('、'))
+    return Object.fromEntries(credentialFields(release).filter(field => saved[field.key]).map(field => [field.key, saved[field.key]!]))
+  }
   const audit = async (actor: Actor, instance: string, session: string, op: string, outcome: string) => {
     const id = randomUUID()
     await db
@@ -94,10 +106,12 @@ export function serverAppRoutes(
       }
     }
     const employee = admin ? null : await employeeGroups(db, actor.orgId, actor.userId)
+    const configured = credentials.fieldNames('server-app', admin ? rows.flatMap(row => row.secret_ref ? [String(row.secret_ref)] : []) : [])
     return rows
       .filter((row) => !employee || canUse(readAudience(row.policy), employee))
       .map((row) => {
         const release = parseSnapshot(row.release_json)
+        const savedKeys = configured.get(String(row.secret_ref)) || []
         return {
           ...release,
           // Older desktops read the first Skill from the singular field.
@@ -114,8 +128,9 @@ export function serverAppRoutes(
                 audience: readAudience(row.policy),
                 toolAudiences: Object.fromEntries(policies.get(String(row.id)) ?? []),
                 revision: Number(row.revision),
-                configured: !!row.secret_ref,
-                requiresKey: requiresKey(release),
+                configuredKeys: savedKeys,
+                configured: !!savedKeys.length && !missingCredentials(release, savedKeys).length,
+                requiresKey: credentialFields(release).some(field => field.required !== false),
                 pending: row.pending_json ? parseSnapshot(row.pending_json) : null,
                 previousVersion: row.previous_json ? parseSnapshot(row.previous_json).version : null,
               }
@@ -209,15 +224,15 @@ export function serverAppRoutes(
             return { code: 'tool_access_denied' } as const
           }
         }
-        const key = requiresKey(release) && row!.secret_ref ? (await credentials.get('server-app', String(row!.secret_ref))).key : ''
-        if (requiresKey(release) && !key) return fail(503, '企业应用凭据不可用')
+        const values = await requireCredentials(release, row!.secret_ref)
         const operation = method === 'tools/call' ? method + '/' + String(input.name) : method
         const auditId = await audit(auth, instance, session, operation, 'started')
         return {
           auditId,
           org: auth.orgId,
           user: auth.userId,
-          key,
+          key: values.key || '',
+          credentials: release.credentialFields ? values : {},
           adapter: release.adapter,
           ...(release.artifact ? { packageDigest: release.artifact.sha256 } : {}),
           tools: release.tools,
@@ -280,7 +295,7 @@ export function serverAppRoutes(
     if (!auth) return fail(401, '请登录 Moss')
     if (admin) {
       const operation = path.split('/').at(-1)
-      if (['install', 'stage', 'rollback', 'discard', 'uninstall', 'repair'].includes(operation || '')) {
+      if (['import', 'install', 'stage', 'rollback', 'discard', 'uninstall', 'repair'].includes(operation || '')) {
         await requireInstaller(auth)
       }
       let scopes: string[]
@@ -308,6 +323,7 @@ export function serverAppRoutes(
           break
         case 'repair':
         case 'market':
+        case 'import':
         case 'install':
         case 'stage':
         case 'rollback':
@@ -376,13 +392,8 @@ export function serverAppRoutes(
         return send(res, { events })
       }
       if (path === '/api/v1/admin/server-apps/audit')
-        return send(res, {
-          events: await db
-            .prepare(
-              "SELECT id,org_id,user_id,instance_id,session_ref,operation,created_at,CASE WHEN outcome='started' AND created_at<? THEN 'unknown' ELSE outcome END AS outcome FROM server_app_audit WHERE org_id=? ORDER BY created_at DESC LIMIT 100",
-            )
-            .all(Date.now() - 120000, auth.orgId),
-        })
+        return serveAudit(db, auth.orgId, new URL(req.url!, 'http://localhost').searchParams, res)
+
     }
     const preview = /^\/api\/v1\/admin\/server-apps\/([\w-]+)\/preview$/.exec(path)
     if (preview && req.method === 'POST') {
@@ -410,8 +421,9 @@ export function serverAppRoutes(
       if (req.method !== 'POST') return fail(405, 'Method not allowed')
       return send(res, await bind(auth, String(input.sessionId || ''), String(input.instanceId || ''), input.generation ?? 1))
     }
-    if (path === '/api/v1/admin/server-apps/install' && req.method === 'POST') {
-      const body = await readBody(req, 8192)
+    const importing = path === '/api/v1/admin/server-apps/import'
+    if ((importing || path === '/api/v1/admin/server-apps/install') && req.method === 'POST') {
+      const body = importing ? {} : await readBody(req, 8192)
       const instanceName = body.instanceName ?? ''
       if (
         typeof instanceName !== 'string' ||
@@ -420,17 +432,30 @@ export function serverAppRoutes(
         instanceName.trim() !== instanceName
       )
         return fail(400, '实例名称无效')
-      const release = (await market(db)).apps.find((r) => r.id === body.id && r.version === body.version)
+      const source = typeof body.sourceInstance === 'string' ? await lookup(auth.orgId, body.sourceInstance) : null
+      const snapshot = source ? parseSnapshot(source.release_json) : null
+      const localClone = instanceName && snapshot?.artifact?.url.startsWith('moss-upload:') && snapshot.id === body.id && snapshot.version === body.version
+      const release = importing ? await importPackage(req, db) : localClone ? snapshot :
+        (await market(db)).apps.find(r => r.id === body.id && r.version === body.version)
       if (!release) return fail(404, '市场中没有此发行版本')
       if (release.artifact && !process.env.MOSS_SERVER_APP_HOST_URL) return fail(503, '应用容器宿主未配置')
+      if (body.audience !== undefined)
+        await authService.requireAnyCurrentScope(auth, ['admin:settings', 'server-apps:publish'])
       const installed = await db.transaction(async () => {
           const existing = await db
-            .prepare('SELECT id, release_json FROM server_apps WHERE org_id=? AND product=? AND instance_name=?')
+            .prepare('SELECT id, release_json,pending_json FROM server_apps WHERE org_id=? AND product=? AND instance_name=?')
             .get(auth.orgId, release.id, instanceName)
           if (existing) {
-            if (JSON.stringify(parseSnapshot(existing.release_json)) !== JSON.stringify(release))
-              return fail(409, '已有实例，请使用版本管理')
-            return { instanceId: existing.id }
+            const current = parseSnapshot(existing.release_json)
+            if (JSON.stringify(current) === JSON.stringify(release)) return { instanceId: existing.id }
+            if (!importing || current.version === release.version) return fail(409, '此配置已安装其他发行包，请核对版本号')
+            if (existing.pending_json && JSON.stringify(parseSnapshot(existing.pending_json)) !== JSON.stringify(release))
+              return fail(409, '已有待发布变更，请先发布或取消变更')
+            if (!existing.pending_json) {
+              await db.prepare('UPDATE server_apps SET pending_json=?,revision=revision+1 WHERE id=?').run(JSON.stringify(release), String(existing.id))
+              await audit(auth, String(existing.id), '', 'stage/' + release.version, 'ok')
+            }
+            return { instanceId: existing.id, staged: true }
           }
           const id = randomUUID()
           await db
@@ -438,6 +463,7 @@ export function serverAppRoutes(
               'INSERT INTO server_apps (id,org_id,product,release_json,state,instance_name) VALUES (?,?,?,?,?,?)',
             )
             .run(id, auth.orgId, release.id, JSON.stringify(release), 'draft', instanceName)
+          if (body.audience !== undefined) await saveAudience(db, auth.orgId, id, body.audience)
           await audit(auth, id, '', 'install', 'ok')
           return { instanceId: id }
       })
@@ -451,18 +477,19 @@ export function serverAppRoutes(
     if (!action || req.method !== 'POST') return fail(404, 'Not found')
     const id = action[1]!,
       verb = action[2]!
-    const body = await readBody(req, verb === 'tool-audience' || verb === 'audience' ? 128 * 1024 : 8192)
+    const body = await readBody(req, verb === 'tool-audience' || verb === 'audience' || verb === 'configure' ? 128 * 1024 : 8192)
     // A publisher may withdraw an update between staging and activation. Previously
     // activated snapshots remain eligible for the enterprise's explicit rollback.
     const before = verb === 'publish' ? await lookup(auth.orgId, id) : null
     if (before?.pending_json) await requireInstaller(auth)
     const previousRelease = before?.previous_json ? parseSnapshot(before.previous_json) : null
-    const onlineCheck = before?.pending_json && JSON.stringify(parseSnapshot(before.pending_json)) !== JSON.stringify(previousRelease)
+    const uploaded = before?.pending_json && parseSnapshot(before.pending_json).artifact?.url.startsWith('moss-upload:')
+    const onlineCheck = before?.pending_json && !uploaded && JSON.stringify(parseSnapshot(before.pending_json)) !== JSON.stringify(previousRelease)
     const catalog = verb === 'stage' || onlineCheck ? (await market(db)).apps : []
     if (before?.pending_json && parseSnapshot(before.pending_json).artifact) {
       const pending = parseSnapshot(before.pending_json)
       if (body.expectedRevision !== Number(before.revision)) return fail(409, '实例已变化，请刷新后重试')
-      if (requiresKey(pending) && !before.secret_ref) return fail(409, '请先配置企业 Key')
+      await requireCredentials(pending, before.secret_ref)
       if (onlineCheck && !catalog.some(release => JSON.stringify(release) === JSON.stringify(pending)))
         return fail(409, '待发布版本已撤回或发生变化')
       await syncRuntime(id, Number(before.revision))
@@ -506,10 +533,18 @@ export function serverAppRoutes(
         } else if (verb === 'discard') {
           await db.prepare('UPDATE server_apps SET pending_json=NULL WHERE id=?').run(id)
         } else if (verb === 'configure') {
-          if (typeof body.key !== 'string' || !/^[\x21-\x7e]{1,2048}$/.test(body.key))
-            return fail(400, '企业 Key 格式无效')
+          const patch = body.credentials ?? { key: body.key }
+          if (!patch || typeof patch !== 'object' || Array.isArray(patch) || !Object.keys(patch).length)
+            return fail(400, '请输入密钥')
+          const fields = [...credentialFields(current), ...(pending ? credentialFields(pending) : [])]
+          const values = await storedCredentials(row.secret_ref)
+          for (const [name, value] of Object.entries(patch)) {
+            if (!fields.some(field => field.key === name) || typeof value !== 'string' || !/^[\x21-\x7e]{1,2048}$/.test(value))
+              return fail(400, '密钥名称或格式无效')
+            values[name] = value
+          }
           newRef = randomUUID()
-          await credentials.set('server-app', newRef, { key: body.key })
+          await credentials.set('server-app', newRef, values)
           oldRef = String(row.secret_ref || '')
           await db.prepare('UPDATE server_apps SET secret_ref=? WHERE id=?').run(newRef, id)
         } else if (verb === 'uninstall') {
@@ -519,10 +554,11 @@ export function serverAppRoutes(
           await db.prepare('DELETE FROM server_app_audiences WHERE instance_id=?').run(id)
           await db.prepare('DELETE FROM server_apps WHERE id=?').run(id)
         } else {
-          if (verb === 'publish' && requiresKey(pending ?? current) && !row.secret_ref) return fail(409, '请先配置企业 Key')
+          if (verb === 'publish') await requireCredentials(pending ?? current, row.secret_ref)
           if (verb === 'publish' && pending) {
             runtimeChanged = !!(pending.artifact || current.artifact)
             if (
+              !pending.artifact?.url.startsWith('moss-upload:') &&
               (!row.previous_json || JSON.stringify(pending) !== JSON.stringify(parseSnapshot(row.previous_json))) &&
               !catalog.some((release) => JSON.stringify(release) === JSON.stringify(pending))
             )

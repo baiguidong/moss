@@ -45,7 +45,7 @@ async function validateAudience(db: Database, org: string, value: unknown) {
       if (!members.length) continue
       const placeholders = members.map(() => '?').join(',')
       const rows = await db
-        .prepare(`SELECT id FROM ${table} WHERE org_id=? AND id IN (${placeholders})`)
+        .prepare(`SELECT id FROM ${table} WHERE org_id=? ${table === 'users' ? "AND deleted_at IS NULL AND status='active'" : ''} AND id IN (${placeholders})`)
         .all(org, ...members)
       if (rows.length !== members.length) throw new AuthServiceError(400, '授权对象不属于当前企业或已删除')
     }
@@ -71,5 +71,8 @@ export async function saveAudience(db: Database, org: string, instance: string, 
 export async function audienceOptions(db: Database, org: string) {
   const list = (table: 'users' | 'departments' | 'roles') =>
     db.prepare(`SELECT id,name FROM ${table} WHERE org_id=? ORDER BY name,id`).all(org)
-  return { users: await list('users'), departments: await list('departments'), roles: await list('roles') }
+  const users = await db.prepare(`SELECT u.id,u.name,u.email,d.name AS department
+    FROM users u LEFT JOIN departments d ON d.id=u.department_id AND d.org_id=u.org_id
+    WHERE u.org_id=? AND u.deleted_at IS NULL AND u.status='active' ORDER BY u.name,u.id`).all(org)
+  return { users, departments: await list('departments'), roles: await list('roles') }
 }

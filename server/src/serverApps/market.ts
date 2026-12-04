@@ -6,6 +6,11 @@ import type { Database } from '../model/database.js'
 
 const name = z.string().regex(/^[a-zA-Z0-9_-]{1,64}$/)
 const skill = z.object({ name: z.string().min(1).max(100), uri: z.string().url().max(256) })
+const credentialFields = z.array(z.object({
+  key: z.string().regex(/^[A-Z][A-Z0-9_]{0,47}$/),
+  label: z.string().trim().min(1).max(80),
+  required: z.boolean().optional(),
+}).strict()).max(6).refine(fields => new Set(fields.map(field => field.key)).size === fields.length)
 const common = z.object({
   id: z.string().regex(/^[a-z0-9.-]{1,100}$/),
   version: z.string().min(1).max(32),
@@ -13,9 +18,10 @@ const common = z.object({
   displayName: z.string().min(1).max(100),
   description: z.string().max(300),
   artifact: z.object({
-    runtime: z.literal('node'), url: z.string().url().regex(/^https:\/\//),
+    runtime: z.literal('node'), url: z.string().url().regex(/^(https:\/\/|moss-upload:[a-f0-9]{64}$)/),
     sha256: z.string().regex(/^[a-f0-9]{64}$/), size: z.number().int().positive().max(10 * 1024 * 1024),
   }).strict().optional(),
+  credentialFields: credentialFields.optional(),
   adapter: z.string().regex(/^[a-z0-9/-]{1,80}$/),
 })
 const capabilities = common
@@ -33,10 +39,9 @@ export const releaseSchema = z
     const { tool, prompt, skill, ...metadata } = r
     return { ...metadata, tools: [tool], prompts: [prompt], skills: [skill] }
   })
+  .refine(r => r.credentialFields === undefined || !!r.artifact || r.credentialFields.some(field => field.required !== false))
   .refine((r) => [r.tools, r.prompts, r.skills.map((s) => s.uri)].every((a) => new Set(a).size === a.length))
 export type Release = z.infer<typeof releaseSchema>
-// Only a signed, container-backed release may declare that it needs no upstream secret.
-export const requiresKey = (release: Release) => !release.artifact || release.adapter !== 'node/mcp-no-credentials'
 export const parseSnapshot = (json: unknown) => releaseSchema.parse(JSON.parse(String(json)))
 export const digest = (value: string) => createHash('sha256').update(value).digest('hex')
 
@@ -52,6 +57,7 @@ function check(bytes: Buffer, signature: string, keys: string[]) {
     const { apps } = z
       .object({ schemaVersion: z.union([z.literal(1), z.literal(2)]), apps: z.array(releaseSchema).max(500) })
       .parse(JSON.parse(bytes.toString()))
+    if (apps.some(app => app.artifact && !app.artifact.url.startsWith('https://'))) throw Error()
     if (new Set(apps.map((r) => JSON.stringify([r.id, r.version]))).size !== apps.length) throw Error()
     return apps
   } catch {

@@ -29,7 +29,7 @@ type artifact struct {
 
 func (a artifact) validate() error {
 	u, err := url.Parse(a.URL)
-	if err != nil || u.Scheme != "https" || u.Host == "" || !digestPattern.MatchString(a.SHA256) || a.Size < 1 || a.Size > 10<<20 {
+	if err != nil || (!(u.Scheme == "https" && u.Host != "") && a.URL != "moss-upload:"+a.SHA256) || !digestPattern.MatchString(a.SHA256) || a.Size < 1 || a.Size > 10<<20 {
 		return errors.New("invalid Node package declaration")
 	}
 	return nil
@@ -44,28 +44,107 @@ func limitedRead(r io.Reader, limit int64) ([]byte, error) {
 	}
 	return data, nil
 }
+
+// Existing catalog archives contain only server.mjs. Self-contained imports also carry release.json.
+func readPackage(wire []byte) ([]byte, json.RawMessage, error) {
+	archive, err := zip.NewReader(bytes.NewReader(wire), int64(len(wire)))
+	if err != nil || len(archive.File) < 1 || len(archive.File) > 2 {
+		return nil, nil, errors.New("ZIP 根目录应包含 server.mjs，可附带 release.json")
+	}
+	var entry, manifest []byte
+	for _, f := range archive.File {
+		var target *[]byte
+		var limit int64
+		switch f.Name {
+		case "server.mjs":
+			target, limit = &entry, 8<<20
+		case "release.json":
+			target, limit = &manifest, 64<<10
+		default:
+			return nil, nil, errors.New("安装包包含不支持的文件")
+		}
+		if *target != nil || !f.Mode().IsRegular() || f.UncompressedSize64 == 0 || f.UncompressedSize64 > uint64(limit) {
+			return nil, nil, errors.New("安装包文件重复、为空或超出大小限制")
+		}
+		r, err := f.Open()
+		if err != nil {
+			return nil, nil, err
+		}
+		*target, err = limitedRead(r, limit)
+		r.Close()
+		if err != nil {
+			return nil, nil, err
+		}
+	}
+	if len(entry) == 0 || (manifest != nil && !json.Valid(manifest)) {
+		return nil, nil, errors.New("缺少 server.mjs 或 release.json 格式无效")
+	}
+	return entry, manifest, nil
+}
 func unpack(a artifact, wire []byte) ([]byte, error) {
 	sum := sha256.Sum256(wire)
 	if int64(len(wire)) != a.Size || hex.EncodeToString(sum[:]) != a.SHA256 {
 		return nil, errors.New("package checksum or size mismatch")
 	}
-	archive, err := zip.NewReader(bytes.NewReader(wire), int64(len(wire)))
+	entry, _, err := readPackage(wire)
+	return entry, err
+}
+
+func (h *host) importPackage(w http.ResponseWriter, r *http.Request) {
+	wire, err := limitedRead(r.Body, 10<<20)
+	if err != nil {
+		http.Error(w, "ZIP 最大为 10 MiB", 413)
+		return
+	}
+	_, manifest, err := readPackage(wire)
+	if err != nil {
+		http.Error(w, err.Error(), 400)
+		return
+	}
+	sum := sha256.Sum256(wire)
+	hash := hex.EncodeToString(sum[:])
+	dir := filepath.Join(h.root, "imports")
+	if err = os.MkdirAll(dir, 0700); err == nil {
+		var tmp *os.File
+		tmp, err = os.CreateTemp(dir, ".upload-")
+		if err == nil {
+			defer os.Remove(tmp.Name())
+			_, err = tmp.Write(wire)
+			err = errors.Join(err, tmp.Close())
+			if err == nil {
+				err = os.Rename(tmp.Name(), filepath.Join(dir, hash+".zip"))
+			}
+		}
+	}
+	if err != nil {
+		http.Error(w, "安装包保存失败", 500)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(object{"sha256": hash, "size": len(wire), "manifest": manifest})
+}
+func (h *host) packageBytes(ctx context.Context, a artifact) ([]byte, error) {
+	f, err := os.Open(filepath.Join(h.root, "imports", a.SHA256+".zip"))
+	if err == nil {
+		defer f.Close()
+		return limitedRead(f, a.Size)
+	}
+	if !errors.Is(err, os.ErrNotExist) || a.URL == "moss-upload:"+a.SHA256 {
+		return nil, err
+	}
+	req, err := http.NewRequestWithContext(ctx, "GET", a.URL, nil)
 	if err != nil {
 		return nil, err
 	}
-	if len(archive.File) != 1 {
-		return nil, errors.New("expected a single Node entry")
-	}
-	f := archive.File[0]
-	if f.Name != "server.mjs" || !f.Mode().IsRegular() || f.UncompressedSize64 == 0 || f.UncompressedSize64 > 8<<20 {
-		return nil, errors.New("invalid Node entry")
-	}
-	r, err := f.Open()
+	res, err := h.http.Do(req)
 	if err != nil {
 		return nil, err
 	}
-	defer r.Close()
-	return limitedRead(r, 8<<20)
+	defer res.Body.Close()
+	if res.StatusCode != 200 {
+		return nil, fmt.Errorf("package download HTTP %d", res.StatusCode)
+	}
+	return limitedRead(res.Body, a.Size)
 }
 func (h *host) stage(ctx context.Context, a artifact) (string, error) {
 	if err := a.validate(); err != nil {
@@ -80,19 +159,7 @@ func (h *host) stage(ctx context.Context, a artifact) (string, error) {
 	}
 	ctx, cancel := context.WithTimeout(ctx, time.Minute)
 	defer cancel()
-	req, err := http.NewRequestWithContext(ctx, "GET", a.URL, nil)
-	if err != nil {
-		return "", err
-	}
-	res, err := h.http.Do(req)
-	if err != nil {
-		return "", err
-	}
-	defer res.Body.Close()
-	if res.StatusCode != 200 {
-		return "", fmt.Errorf("package download HTTP %d", res.StatusCode)
-	}
-	b, err := limitedRead(res.Body, a.Size)
+	b, err := h.packageBytes(ctx, a)
 	if err != nil {
 		return "", err
 	}

@@ -33,14 +33,15 @@ type gateway struct {
 type grant struct {
 	PackageDigest string `json:"packageDigest"`
 	denialCode    string
-	AuditID       string   `json:"auditId"`
-	Adapter       string   `json:"adapter"`
-	User          string   `json:"user"`
-	Org           string   `json:"org"`
-	Key           string   `json:"key"`
-	Tools         []string `json:"tools"`
-	Prompts       []string `json:"prompts"`
-	SkillURIs     []string `json:"skillUris"`
+	AuditID       string            `json:"auditId"`
+	Adapter       string            `json:"adapter"`
+	User          string            `json:"user"`
+	Org           string            `json:"org"`
+	Credentials   map[string]string `json:"credentials"`
+	Key           string            `json:"key"`
+	Tools         []string          `json:"tools"`
+	Prompts       []string          `json:"prompts"`
+	SkillURIs     []string          `json:"skillUris"`
 }
 type operation struct {
 	ID     json.RawMessage `json:"id"`
@@ -89,7 +90,7 @@ func (g *gateway) controlRequest(ctx context.Context, path string, value any, re
 		}
 		return res.StatusCode
 	}
-	if result != nil && json.NewDecoder(io.LimitReader(res.Body, 32768)).Decode(result) != nil {
+	if result != nil && json.NewDecoder(io.LimitReader(res.Body, 256<<10)).Decode(result) != nil {
 		return 502
 	}
 	return 200
@@ -281,6 +282,9 @@ func (g *gateway) serve(w http.ResponseWriter, r *http.Request) {
 	req.Header.Set("Accept", "application/json, text/event-stream")
 	if policy.Key != "" {
 		req.Header.Set("Authorization", "Bearer "+policy.Key)
+	}
+	for name, value := range policy.Credentials {
+		req.Header.Set("X-Moss-Credential-"+strings.ReplaceAll(name, "_", "-"), value)
 	}
 	req.Header.Set("X-Moss-Org", policy.Org)
 	req.Header.Set("X-Moss-User", policy.User)

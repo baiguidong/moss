@@ -90,3 +90,38 @@ func TestRestoreNodeUpgradeJournal(t *testing.T) {
 		t.Fatal("journal not cleared", err)
 	}
 }
+
+func TestLocalImportCanStageWithoutDownload(t *testing.T) {
+	var buf bytes.Buffer
+	z := zip.NewWriter(&buf)
+	for name, data := range map[string]string{"server.mjs": "export {}", "release.json": `{"id":"example.app"}`} {
+		f, err := z.Create(name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err = f.Write([]byte(data)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := z.Close(); err != nil {
+		t.Fatal(err)
+	}
+	h := &host{root: t.TempDir(), secret: "test"}
+	r := httptest.NewRequest("POST", "/packages/import", bytes.NewReader(buf.Bytes()))
+	r.Header.Set("Authorization", "Bearer test")
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, r)
+	if w.Code != 200 {
+		t.Fatalf("import HTTP %d", w.Code)
+	}
+	sum := sha256.Sum256(buf.Bytes())
+	hash := hex.EncodeToString(sum[:])
+	dir, err := h.stage(context.Background(), artifact{"moss-upload:" + hash, int64(buf.Len()), hash})
+	if err != nil {
+		t.Fatal(err)
+	}
+	data, err := os.ReadFile(filepath.Join(dir, "server.mjs"))
+	if err != nil || string(data) != "export {}" {
+		t.Fatal("uploaded entry mismatch", err)
+	}
+}

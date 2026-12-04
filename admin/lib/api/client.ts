@@ -104,7 +104,8 @@ export class ApiClient {
 
   private async request<T>(
     path: string,
-    options: RequestInit = {}
+    options: RequestInit = {},
+    asBlob = false
   ): Promise<T> {
     const token = getToken()
     const headers = new Headers(options.headers)
@@ -147,7 +148,7 @@ export class ApiClient {
       throw new ApiRequestError(response.status, message)
     }
 
-    return response.json()
+    return asBlob ? response.blob() as Promise<T> : response.json()
   }
 
   get<T>(path: string): Promise<T> {
@@ -159,6 +160,14 @@ export class ApiClient {
       method: 'POST',
       body: body ? JSON.stringify(body) : undefined,
     })
+  }
+
+  uploadZip<T>(path: string, file: File): Promise<T> {
+    return this.request<T>(path, { method: 'POST', headers: { 'Content-Type': 'application/zip' }, body: file })
+  }
+
+  download(path: string): Promise<Blob> {
+    return this.request<Blob>(path, {}, true)
   }
 
   patch<T>(path: string, body?: unknown): Promise<T> {

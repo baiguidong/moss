@@ -15,11 +15,11 @@ export function AppIcon({ id, large = false }: { id: string; large?: boolean }) 
 }
 export function AppCard({
   app,
-  note,
+  children,
   onOpen,
 }: {
   app: Release
-  note: string
+  children: ReactNode
   onOpen(): void
 }) {
   return (
@@ -33,7 +33,6 @@ export function AppCard({
         <AppIcon id={app.id} />
         <span className="min-w-0 flex-1">
           <strong className="block truncate text-sm font-semibold">{app.displayName}</strong>
-          <span className="block text-xs text-muted-foreground">{app.tools.length} 个工具</span>
           <span className="mt-2 line-clamp-2 min-h-9 text-xs leading-[18px] text-muted-foreground">
             {app.description}
           </span>
@@ -46,7 +45,7 @@ export function AppCard({
           {app.version}
         </span>
         <span className="flex items-center gap-2">
-          {note}
+          {children}
         </span>
       </div>
     </article>
@@ -76,10 +75,11 @@ export function Capabilities({
       items: release.skills.map((skill) => ({ name: skill.name, id: skill.uri })),
     },
   ]
+  if (!groups.some(group => group.items.length)) return null
   return (
     <Section title="会话能力">
       <dl className="divide-y">
-        {groups.map(({ label, kind, items }) => (
+        {groups.filter(group => group.items.length).map(({ label, kind, items }) => (
           <div key={label} className="grid gap-2 py-3 text-sm first:pt-0 sm:grid-cols-[7rem_1fr]">
             <dt className="text-muted-foreground">
               {label} <small>{items.length}</small>
