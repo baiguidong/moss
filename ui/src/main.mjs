@@ -8425,6 +8425,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
   });
   registerAppMarketplaceIpc({
     ipcMain: updateGuardedAppIpc,
+    catalogIpc: isWebHost ? updateGuardedAppIpc : ipcMain,
     service: appMarketplaceService,
   });
 

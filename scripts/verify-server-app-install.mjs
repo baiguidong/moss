@@ -88,11 +88,11 @@ try {
     const ui = fileURLToPath(new URL('../ui/', import.meta.url))
     try {
       const env = { ...process.env, MOSS_HOME:appHome, MOSS_CONFIG_DIR:appHome,
-        MOSS_CLOCK_EMPLOYEE_TOKEN:employee, MOSS_CLOCK_EMPLOYEE_NAME:name,
+        MOSS_CLOCK_EMPLOYEE_PASSWORD:password, MOSS_CLOCK_EMPLOYEE_NAME:name,
         MOSS_CLOCK_DISPLAY:(await installed()).displayName }
       delete env.ELECTRON_RUN_AS_NODE
       execFileSync(path.join(ui,'node_modules/.bin/electron'), ['tests/helpers/server-app-clock-main.mjs'],
-        {cwd:ui,env,stdio:['ignore','inherit','inherit'],timeout:125000})
+        {cwd:ui,env,stdio:['ignore','inherit','inherit'],timeout:180000})
     } finally { await rm(appHome,{recursive:true,force:true,maxRetries:5,retryDelay:200}) }
   }
   await action('tool-audience', { tool: 'current_time', audience: { mode: 'selected', users: [], roles: [], departments: [] } })

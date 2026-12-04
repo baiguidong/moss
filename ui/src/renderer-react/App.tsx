@@ -723,9 +723,16 @@ export default function App() {
   const selectableApps = React.useMemo(() => [...apps, ...serverApps], [apps, serverApps]);
   const [serverAppsLoading, setServerAppsLoading] = React.useState(false);
   const [serverAppsError, setServerAppsError] = React.useState('');
+  const enterpriseSignedIn = Boolean(window.mossWeb || desktopSettings?.serverSignedIn);
   const directoryRead = React.useRef(0);
   const refreshServerApps = React.useCallback(async () => {
     const generation = ++directoryRead.current;
+    if (!enterpriseSignedIn) {
+      setServerApps([]);
+      setServerAppsError('');
+      setServerAppsLoading(false);
+      return;
+    }
     setServerAppsLoading(true);
     try {
       const rows = await window.agentDesktop.listServerApps();
@@ -743,7 +750,7 @@ export default function App() {
     } finally {
       if (generation === directoryRead.current) setServerAppsLoading(false);
     }
-  }, []);
+  }, [enterpriseSignedIn]);
   React.useEffect(() => {
     setServerApps([]);
     setServerAppsError('');
@@ -3620,7 +3627,7 @@ export default function App() {
               onChangeTab={setActiveView}
               apps={apps}
               onOpenApp={handleLaunchApp}
-              enterpriseContent={<EnterpriseAppsPanel apps={serverApps} loading={serverAppsLoading} error={serverAppsError}
+              enterpriseContent={<EnterpriseAppsPanel signedIn={enterpriseSignedIn} onLogin={handleServerLogin} apps={serverApps} loading={serverAppsLoading} error={serverAppsError}
                 onRefresh={refreshServerApps} onStart={app => {
                   if (!navigateToHome() || !app.id) return;
                   setDraftAppIds([app.id]);

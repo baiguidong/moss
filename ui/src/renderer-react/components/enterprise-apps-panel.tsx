@@ -5,6 +5,8 @@ import { ResourceHubSearch } from '@/components/resource-hub-search';
 import type { StoredApp } from '@/types';
 
 type Props = {
+  signedIn: boolean;
+  onLogin(): void;
   apps: StoredApp[];
   loading: boolean;
   error: string;
@@ -12,11 +14,16 @@ type Props = {
   onStart(app: StoredApp): void;
 };
 
-export function EnterpriseAppsPanel({ apps, loading, error, onRefresh, onStart }: Props) {
+export function EnterpriseAppsPanel({ apps, loading, error, onRefresh, onStart, signedIn, onLogin }: Props) {
   const [query, setQuery] = useState('');
   const term = query.trim().toLocaleLowerCase();
   const visible = apps.filter(app => [app.displayName, app.description, ...(app.enterprise?.tools || [])]
     .some(value => value?.toLocaleLowerCase().includes(term)));
+  if (!signedIn) return <section aria-label="企业应用目录" className="grid justify-items-center gap-3 px-4 py-16 text-center text-sm">
+    <Building2 className="size-6 text-muted-foreground" />
+    <p>登录企业账号后，可以使用管理员发布给你的应用。</p>
+    <Button size="sm" onClick={onLogin}>登录企业账号</Button>
+  </section>;
   return <section className="h-full overflow-y-auto px-4 py-4 sm:px-5" aria-label="企业应用目录">
     <ResourceHubSearch value={query} onChange={setQuery} label="搜索企业应用" placeholder="搜索企业应用或工具" refresh={
       <Button variant="ghost" size="icon" className="size-8" aria-label="刷新企业应用" disabled={loading} onClick={onRefresh}>

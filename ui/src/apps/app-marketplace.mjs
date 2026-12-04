@@ -644,9 +644,9 @@ export function createAppMarketplaceService(options = {}) {
   return { list, getDetails, install, saveOfflineKit, cancelDownload: id => options.downloads.cancel(id) }
 }
 
-export function registerAppMarketplaceIpc({ ipcMain, service }) {
-  ipcMain.handle('app-market:list', (_event, payload = {}) => service.list(payload))
-  ipcMain.handle('app-market:get-details', (_event, payload = {}) => service.getDetails(payload.appId, payload))
+export function registerAppMarketplaceIpc({ ipcMain, catalogIpc = ipcMain, service }) {
+  catalogIpc.handle('app-market:list', (_event, payload = {}) => service.list(payload))
+  catalogIpc.handle('app-market:get-details', (_event, payload = {}) => service.getDetails(payload.appId, payload))
   ipcMain.handle('app-market:save-offline-kit', (_event, payload = {}) => service.saveOfflineKit(payload))
   ipcMain.handle('app-market:cancel-download', (_event, { id }) => {
     if (!/^[a-f0-9]{64}$/.test(id)) throw new Error('无效的下载任务')

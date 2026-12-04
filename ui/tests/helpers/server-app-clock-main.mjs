@@ -1,5 +1,5 @@
 // Opens a temporary employee profile and exercises the production conversation picker and tool loop.
-import { app } from 'electron'
+import { app, BrowserWindow } from 'electron'
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { X509Certificate } from 'node:crypto'
@@ -12,8 +12,8 @@ import { setTimeout as delay } from 'node:timers/promises'
 const root = process.env.MOSS_HOME
 const workspace = path.join(root, 'workspace')
 const displayName = process.env.MOSS_CLOCK_DISPLAY
-const token = process.env.MOSS_CLOCK_EMPLOYEE_TOKEN
-delete process.env.MOSS_CLOCK_EMPLOYEE_TOKEN
+const password = process.env.MOSS_CLOCK_EMPLOYEE_PASSWORD
+delete process.env.MOSS_CLOCK_EMPLOYEE_PASSWORD
 // The disposable profile pins the same production leaf certificate verified over SSH.
 const pinned = new X509Certificate(await readFile(process.env.NODE_EXTRA_CA_CERTS))
 const store = createRemoteDirectTrustStore({ trustDir:path.join(root,'certificates','remote-direct') })
@@ -86,8 +86,9 @@ await mkdir(workspace, {recursive:true})
 await writeFile(path.join(root, 'settings.json'), JSON.stringify({
   localModelEnabled:true, model:'gpt-5.5', url:'http://127.0.0.1:' + model.address().port,
   apiKey:'clock-acceptance', permissionMode:'bypassPermissions', enterpriseAccountServerUrl:process.env.MOSS_ACCEPT_URL,
-  enterpriseAccountAccessToken:token, enterpriseAccountUserEmail:process.env.MOSS_CLOCK_EMPLOYEE_NAME,
 }), {mode:0o600})
+// Reproduce a signed-out desktop that had a failed heartbeat in a previous run.
+await writeFile(path.join(root, 'host-control-state.json'), JSON.stringify({account:null,accessDenied:'企业身份验证失败，请重新登录或联系管理员。'}), {mode:0o600})
 app.setAppPath(fileURLToPath(new URL('../..',import.meta.url)))
 async function until(test, label, ms = 15000) {
   const deadline = Date.now() + ms
@@ -101,16 +102,48 @@ async function until(test, label, ms = 15000) {
 async function run(win) {
   const js = code => win.webContents.executeJavaScript(code)
   const call = (method, args) => js('window.agentDesktop.' + method + '(' + (args ? JSON.stringify(args) : '') + ')')
-  const appRow = (await call('listServerApps')).find(row => row.displayName === displayName)
-  assert.ok(appRow, 'employee catalog')
-  assert.ok(!(await call('listApps')).some(row => row.id === appRow.id))
   await until(() => js("!!document.querySelector('[aria-label=添加内容]')"),'new session composer')
   await js("document.querySelector('button[title=插件]').click()")
+  const marketTab = "[...document.querySelectorAll('[role=tab]')].find(el => el.textContent === 'Apps')"
+  await until(() => js('!!(' + marketTab + ')'), 'Apps tab')
+  await js('(' + marketTab + ').click()')
+  await until(() => js("!!document.querySelector('[data-app-market-open]')"), 'signed-out public marketplace entries', 45000)
   const hub = "[...document.querySelectorAll('[role=tab]')].find(el => el.textContent === '企业应用')"
   await until(() => js('!!(' + hub + ')'), 'enterprise directory tab')
   await js('(' + hub + ').click()')
+  const login = "[...document.querySelectorAll('button')].find(el => el.textContent === '登录企业账号')"
+  await until(() => js('!!(' + login + ')'), 'signed-out enterprise directory')
+  await js('(' + login + ').click()')
+  let authWindow
+  await until(async () => {
+    authWindow = BrowserWindow.getAllWindows().find(w => w !== win && w.webContents.getURL().startsWith(process.env.MOSS_ACCEPT_URL + '/api/v1/auth/oauth/authorize/'))
+    return authWindow && !authWindow.webContents.isLoadingMainFrame()
+  }, 'enterprise OAuth login form', 30000)
+  const browser = authWindow.webContents.debugger
+  browser.attach('1.3')
+  const {root: page} = await browser.sendCommand('DOM.getDocument')
+  async function focus(selector) {
+    const {nodeId} = await browser.sendCommand('DOM.querySelector', {nodeId:page.nodeId, selector})
+    assert.ok(nodeId, 'Login page field: ' + selector)
+    await browser.sendCommand('DOM.focus', {nodeId})
+  }
+  await browser.sendCommand('Network.enable')
+  browser.on('message', (_event,method,params) => {
+    if (method === 'Network.responseReceived' && params.type === 'Document') console.log('OAuth form HTTP', params.response.status)
+  })
+  await focus('#login_identifier')
+  await browser.sendCommand('Input.insertText', {text:process.env.MOSS_CLOCK_EMPLOYEE_NAME})
+  await focus('#password')
+  await browser.sendCommand('Input.insertText', {text:password})
+  const {nodeId: submit} = await browser.sendCommand('DOM.querySelector', {nodeId:page.nodeId,selector:'button[value=authorize]'})
+  const {model: box} = await browser.sendCommand('DOM.getBoxModel', {nodeId:submit})
+  const x = (box.content[0] + box.content[4]) / 2, y = (box.content[1] + box.content[5]) / 2
+  for (const type of ['mousePressed','mouseReleased']) await browser.sendCommand('Input.dispatchMouseEvent', {type, x, y, button:'left', clickCount:1})
   const start = "[...document.querySelectorAll('button')].find(b => b.getAttribute('aria-label') === " + JSON.stringify('使用' + displayName + '开始对话') + ")"
   await until(() => js('!!(' + start + ')'), 'clock in enterprise directory')
+  const appRow = (await call('listServerApps')).find(row => row.displayName === displayName)
+  assert.ok(appRow, 'employee catalog')
+  assert.ok(!(await call('listApps')).some(row => row.id === appRow.id))
   if (process.env.MOSS_CLOCK_SCREENSHOTS) {
     await mkdir(process.env.MOSS_CLOCK_SCREENSHOTS, { recursive: true })
     await writeFile(path.join(process.env.MOSS_CLOCK_SCREENSHOTS, 'employee-directory.png'), (await win.webContents.capturePage()).toPNG())
@@ -131,10 +164,10 @@ async function run(win) {
   const detail = await call('getSession', { sessionId })
   assert.ok(detail.appIds.includes(appRow.id))
   assert.match(JSON.stringify(detail.history), /Asia\/Shanghai/)
-  console.log('PASS local Electron enterprise directory, composer send, authenticated MCP time lookup and visible reply')
+  console.log('PASS signed-out desktop marketplace, 181 OAuth login, live enterprise directory, composer send, authenticated MCP time lookup and visible reply')
 }
 app.once('browser-window-created',(_event, win) => win.webContents.once('did-finish-load', () => {
   run(win).then(() => app.exit(0), e => {console.error(e.message);app.exit(1)})
 }))
-setTimeout(() => app.exit(1), 110000).unref()
+setTimeout(() => app.exit(1), 170000).unref()
 await import('../../src/main.mjs')
