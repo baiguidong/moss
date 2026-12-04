@@ -49,6 +49,8 @@ function request(route, body, auth = false) {
   });
 }
 async function ready() {
+  // Docker can allocate a new published port when the container restarts.
+  port = Number((await docker('port', name, '9443/tcp')).split(':').at(-1));
   for (let i = 0; i < 60; i++) {
     try { if ((await request('/healthz')).releaseProtocol === 1) return; } catch {}
     await delay(1000);
@@ -78,7 +80,6 @@ try {
     '-v', volumes[0] + ':/state', '-v', volumes[1] + ':/snapshots',
     ...['server.crt', 'server.key', 'binding.json'].flatMap(file => ['-v', path.join(dir, file) + ':/worker/' + file + ':ro']),
     '-e', 'MOSS_WEB_IMAGE=' + webImage, '-e', 'MOSS_CLOUD_STARTUP_TIMEOUT_SECONDS=120', workerImage);
-  port = Number((await docker('port', name, '9443/tcp')).split(':').at(-1));
   await ready();
   assert.deepEqual(await request('/v1/environments'), []);
   await request('/api/desktop/login', {}, true);
