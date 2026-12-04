@@ -33,6 +33,7 @@ if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; 
     and (.services | keys | sort) == ["mysql", "new-api", "new-api-database-init", "new-api-oidc-init", "new-api-user-sync", "nginx", "redis", "server", "server-app-gateway", "server-app-host", "silo", "web-gateway"]
     and (.services["server-app-host"].volumes | any(.target == "/var/run/docker.sock"))
     and (.services["server-app-gateway"].ports // [] | length) == 0
+    and .services["server-app-host"].entrypoint == ["/opt/moss/app/bin/server-app-host"]
     and .services["server-app-host"].image == .services.server.image
     and .services.silo.image == "docker.1ms.run/pgsty/silo:RELEASE.2026-08-06T00-00-00Z"
     and (.services.server.networks["moss-integration"].aliases | index("moss-server")) != null

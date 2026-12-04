@@ -51,6 +51,7 @@ jobs:
 
       - name: Test hostd API, process lock and crash recovery
         run: |
+          go -C services/server-app-host test -race ./...
           go -C services/hostd test ./...
           node --test services/hostd/integration.test.mjs
 
