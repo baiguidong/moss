@@ -30,6 +30,8 @@ files=(
   scripts/silo-init.sh
   scripts/new-api-oidc-init.sh
   scripts/new-api-user-sync.sh
+  worker/compose.yaml
+  worker/install.sh
   scripts/validate.sh
 )
 for file in "${files[@]}"; do
@@ -45,7 +47,7 @@ checksum="$archive.sha256"
 tmp_dir="$(mktemp -d)"
 trap 'rm -rf "$tmp_dir"' EXIT
 
-mkdir -p "$tmp_dir/$PACKAGE_ROOT/scripts"
+mkdir -p "$tmp_dir/$PACKAGE_ROOT/scripts" "$tmp_dir/$PACKAGE_ROOT/worker"
 for file in "${files[@]}"; do
   install -m 0644 "$SCRIPT_DIR/$file" "$tmp_dir/$PACKAGE_ROOT/$file"
 done

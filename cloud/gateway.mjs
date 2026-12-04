@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { randomBytes, randomUUID, createHash, timingSafeEqual } from 'node:crypto';
 import { pipeline } from 'node:stream/promises';
 import { createModelProxy } from './model-proxy.mjs';
+import { WorkerPool } from './worker-pool.mjs';
 import { Docker } from './docker.mjs';
 import { EnvironmentStore } from './store.mjs';
 import { Environments } from './environments.mjs';
@@ -39,6 +40,8 @@ export async function startGateway({ env = process.env, docker = new Docker(), r
   const modelProxy = env.MOSS_CLOUD_MODEL_UPSTREAM ? createModelProxy(env.MOSS_CLOUD_MODEL_UPSTREAM) : null;
   const store = new EnvironmentStore(stateRoot, { maxUsers: number(env.MOSS_CLOUD_MAX_USERS, 20, 1, 10000) });
   store.acquire();
+  const workerRuntime = env.MOSS_CLOUD_NODE_RUNTIME === '1';
+  const pool = workerRuntime ? null : new WorkerPool(store, stateRoot, env);
   const installationPath = path.join(stateRoot, 'installation-id');
   let installation;
   try { installation = await fsp.readFile(installationPath, 'utf8'); }
@@ -124,6 +127,19 @@ export async function startGateway({ env = process.env, docker = new Docker(), r
   async function establishSession(accessToken, expiresIn, management = false) {
     if (!accessToken) throw Object.assign(new Error('认证中心未返回凭据'), { status: 401 });
     const identity = await authRequest(authBase, '/api/v1/auth/me', null, accessToken);
+    if (pool && authBase) {
+      const environmentId = 'env-' + createHash('sha256').update(JSON.stringify([identity.organization?.id || '', identity.user.id])).digest('hex').slice(0,24);
+      await checkHostAccess(accessToken, {id: environmentId});
+      const node = await pool.place(identity);
+      if (node) {
+        const cookie = await pool.login(node, accessToken, management);
+        const id = randomBytes(32).toString('base64url');
+        const expiresAt = Date.now() + Math.min(Number(expiresIn) || 3600, 43200) * 1000;
+        if (sessions.size >= 1000) removeSession(sessions.keys().next().value);
+        sessions.set(id, {nodeId:node.id, cookie, environmentId, expiresAt});
+        return {id, expiresAt};
+      }
+    }
     let row = store.ensure(identity);
     await checkHostAccess(accessToken, row);
     if (!management || !row.containerId) {
@@ -160,12 +176,68 @@ export async function startGateway({ env = process.env, docker = new Docker(), r
     res.writeHead(200, { 'Content-Type': mime[path.extname(filename)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     await pipeline(fs.createReadStream(filename), res);
   }
+  function publicLookup(req) {
+    const url = new URL(req.url, origin);
+    const hostname = String(req.headers.host || '').split(':')[0].toLowerCase();
+    if (previewDomain && hostname.endsWith('.' + previewDomain)) {
+      const key = hostname.slice(0,-previewDomain.length-1);
+      if (/^[a-f0-9]{48}$/.test(key) && !portRoutes.has(key)) return {key,kind:'port'};
+    }
+    if (url.pathname === '/api/oauth/callback') {
+      const key = url.searchParams.get('state');
+      if (/^[\w-]{16,256}$/.test(key || '') && !oauthCallbacks.has(key)) return {key,kind:'oauth'};
+    }
+    const token = /^\/_moss\/resource\/([\w-]{43})\//.exec(url.pathname)?.[1];
+    if (token && !resourceRoutes.has(token)) return {key:token,kind:'resource'};
+  }
+  async function remoteRoute(req) {
+    if (!pool || !req.url.startsWith('/') || req.url.startsWith('//')) return null;
+    const pathname = new URL(req.url,origin).pathname;
+    if (pathname.startsWith('/v1/') || pathname.startsWith('/_moss-auth/')) return null;
+    const lookup = publicLookup(req);
+    if (lookup) {
+      const node = await pool.publicRoute(hash(lookup.key).toString('hex'),lookup.kind);
+      return node ? {node} : null;
+    }
+    if (pathname === '/api/oauth/callback' || pathname.startsWith('/_moss/resource/') ||
+        (previewDomain && String(req.headers.host || '').split(':')[0].toLowerCase().endsWith('.' + previewDomain))) return null;
+    if (['/api/login','/api/desktop/login','/api/login/oidc','/api/oidc/callback','/healthz'].includes(pathname)) return null;
+    const id=getCookie(req), session=sessions.get(id);
+    if (session?.nodeId && session.expiresAt > Date.now()) return {node:pool.get(session.nodeId),cookie:session.cookie,id};
+    return null;
+  }
   const server = http.createServer(async (req, res) => {
     res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('Referrer-Policy', 'no-referrer');
     try {
       store.assertLease();
       if (closing) return json(res, 503, { error: 'Gateway is restarting' });
       if (!req.url.startsWith('/') || req.url.startsWith('//')) return json(res, 400, { error: 'Invalid request URL' });
+      const pathname = new URL(req.url,origin).pathname;
+      if (workerRuntime && !['127.0.0.1','::ffff:127.0.0.1','::1'].includes(req.socket.remoteAddress) && !pathname.startsWith('/_moss-auth/')) return json(res,403,{error:'Worker transport required'});
+      if (pathname.startsWith('/v1/')) {
+        if (workerRuntime && pathname === '/v1/environments' && req.method === 'GET')
+          return json(res,200,store.all().map(publicEnvironment));
+        if (workerRuntime && req.method === 'POST' && ['/v1/stop','/v1/upgrade'].includes(pathname)) {
+          const {id,image}=await readJson(req);
+          const result=pathname === '/v1/stop' ? await computers.stop(id) : await computers.upgrade(id,image);
+          if (pathname === '/v1/stop') for (const [key,session] of sessions) if (session.environmentId===id) removeSession(key);
+          return json(res,200,publicEnvironment(result));
+        }
+        if (workerRuntime && req.method === 'POST' && pathname === '/v1/route') {
+          const {key,kind} = await readJson(req);
+          const routes = {port:portRoutes,resource:resourceRoutes,oauth:oauthCallbacks}[kind];
+          return json(res,200,{found:routes instanceof Map && [...routes.keys()].some(k=>hash(k).toString('hex')===key)});
+        }
+        return json(res,404,{error:'Not found'});
+      }
+      const remote = await remoteRoute(req);
+      if (remote) {
+        if (pathname === '/api/logout' && req.method === 'POST' && req.headers.origin === origin) {
+          removeSession(remote.id);
+          res.setHeader('Set-Cookie','moss_cloud=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0');
+        }
+        pool.forward(remote.node, req, res, remote.cookie); return;
+      }
       const preview = previewRoute(req);
       if (preview) {
         if (!['GET', 'HEAD'].includes(req.method) && req.headers.origin !== preview.origin) return json(res, 403, { error: 'Invalid preview origin' });
@@ -177,7 +249,9 @@ export async function startGateway({ env = process.env, docker = new Docker(), r
       }
       const url = new URL(req.url, origin);
       if (url.origin !== origin || url.pathname.startsWith('//')) return json(res, 400, { error: 'Invalid request URL' });
-      if (url.pathname === '/healthz') return json(res, 200, { ok: true, mode: 'cloud' });
+      if (url.pathname === '/healthz') {
+        return json(res, 200, workerRuntime ? { ok: true, mode: 'worker', protocol: 1, capacity:store.maxUsers } : { ok: true, mode:'cloud' });
+      }
       if (req.method === 'GET' && url.pathname === '/api/login/oidc') {
         if (!authBase) return json(res, 400, { error: '当前部署未配置 Moss 账号认证。' });
         const state = randomBytes(32).toString('base64url');
@@ -403,6 +477,9 @@ export async function startGateway({ env = process.env, docker = new Docker(), r
   });
   server.on('upgrade', async (req, socket, head) => {
     try {
+      if (workerRuntime && !['127.0.0.1','::ffff:127.0.0.1','::1'].includes(req.socket.remoteAddress)) throw new Error('Worker transport required');
+      const remote = await remoteRoute(req);
+      if (remote) { pool.forward(remote.node, req, socket, remote.cookie, head); return; }
       const preview = previewRoute(req);
       if (preview) {
         if (closing || req.headers.origin !== preview.origin || !req.url.startsWith('/') || req.url.startsWith('//')) throw new Error('Forbidden');
@@ -447,14 +524,45 @@ export async function startGateway({ env = process.env, docker = new Docker(), r
   await snapshots.collectRetired();
   await snapshots.reapHelpers().catch(error => console.error('[snapshot helpers]', error.message));
   const garbageCollection = setInterval(() => { if (!closing) void snapshots.collectRetired().catch(error => console.error('[snapshot cleanup]', error.message)); }, 3600_000); garbageCollection.unref();
+  async function manageWorkers(req,res) {
+    try {
+      store.assertLease();
+      if (closing || !pool) return json(res,503,{error:'Worker management unavailable'});
+      if (req.url !== '/workers') return json(res,404,{error:'Not found'});
+      if (req.method === 'GET') return json(res,200,await pool.status());
+      if (req.method === 'POST') return json(res,200,await pool.add(await readJson(req)));
+      if (req.method === 'PATCH') {
+        const {id,capacity,accepting}=await readJson(req);
+        return json(res,200,pool.configure(id,capacity,accepting));
+      }
+      return json(res,405,{error:'Method not allowed'});
+    } catch(error) { json(res,409,{error:error.message}); }
+  }
+  let workerAdmin;
+  if (pool && env.MOSS_WORKER_ADMIN_SOCKET) {
+    const socketPath = env.MOSS_WORKER_ADMIN_SOCKET;
+    await fsp.rm(socketPath,{force:true});
+    workerAdmin = http.createServer(manageWorkers);
+    await new Promise((resolve,reject)=>{ workerAdmin.once('error',reject);workerAdmin.listen(socketPath,resolve); });
+    await fsp.chmod(socketPath,0o600);
+  }
   const adminPath = path.join(stateRoot, 'admin.sock'); await fsp.rm(adminPath, { force: true });
   const admin = http.createServer(async (req, res) => {
     try {
       store.assertLease();
       if (closing) return json(res, 503, { error: 'Gateway is restarting' });
-      if (req.method === 'GET' && req.url === '/environments') return json(res, 200, store.all().map(publicEnvironment));
+      if (pool && req.url === '/workers') return await manageWorkers(req,res);
+      if (req.method === 'GET' && req.url === '/environments') return json(res, 200, [...store.all().map(publicEnvironment),...(pool ? await pool.environments() : [])]);
       if (req.method !== 'POST') return json(res, 404, { error: 'Unknown command' });
       const { id, image } = await readJson(req);
+      if (pool && ['/stop','/upgrade'].includes(req.url)) {
+        const remote=pool.placements().find(row=>row.id===id);
+        if (remote) {
+          const result=await pool.json(pool.get(remote.workerId),'/v1'+req.url,{id,image},{},600000);
+          if (req.url === '/stop') for (const [key,session] of sessions) if (session.environmentId===id) removeSession(key);
+          return json(res,200,result.body);
+        }
+      }
       if (req.url === '/adopt') {
         if (identityProvider.mode !== 'token') throw new Error('接管命令只用于明确的本地单用户部署');
         return json(res, 200, publicEnvironment(await adoptStandalone(computers, id)));
@@ -471,7 +579,7 @@ export async function startGateway({ env = process.env, docker = new Docker(), r
     modelProxy.listen(Number(env.MOSS_CLOUD_MODEL_PORT || 43129), env.MOSS_WEB_HOST || '0.0.0.0', resolve);
   });
   await new Promise((resolve, reject) => { server.once('error', reject); server.listen(Number(env.MOSS_WEB_PORT || 43128), env.MOSS_WEB_HOST || '0.0.0.0', resolve); });
-  return { server, store, computers, snapshots, identityProvider, async close() { closing = true; if (modelProxy) { modelProxy.close(); modelProxy.closeAllConnections(); } clearInterval(cleanup); clearInterval(garbageCollection); for (const socket of previewSockets) socket.destroy(); for (const id of sessions.keys()) removeSession(id); await new Promise(resolve => server.close(resolve)); await new Promise(resolve => admin.close(resolve)); await Promise.allSettled([...computers.locks.values()]); store.close(); } };
+  return { server, store, computers, snapshots, identityProvider, async close() { closing = true; if (workerAdmin) await new Promise(resolve=>workerAdmin.close(resolve)); if (modelProxy) { modelProxy.close(); modelProxy.closeAllConnections(); } clearInterval(cleanup); clearInterval(garbageCollection); for (const socket of previewSockets) socket.destroy(); for (const id of sessions.keys()) removeSession(id); await new Promise(resolve => server.close(resolve)); await new Promise(resolve => admin.close(resolve)); await Promise.allSettled([...computers.locks.values()]); store.close(); } };
 }
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const gateway = await startGateway();

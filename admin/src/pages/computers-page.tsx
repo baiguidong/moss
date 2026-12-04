@@ -1,3 +1,4 @@
+import { CloudWorkers } from "./cloud-workers"
 import { useCallback, useEffect, useState } from 'react'
 import { Cloud, Monitor, RefreshCw } from 'lucide-react'
 import { DashboardLayout } from '@/components/dashboard-layout'
@@ -71,6 +72,7 @@ export default function ComputersPage() {
       </div>{host.mailbox && <p className="mt-3 text-xs text-muted-foreground">此用户的协作邮箱由这台电脑接收；请在电脑设置中启用协作邮箱。</p>}
     </article>)}</div>
     {!hosts.length && <p className="rounded-xl border p-8 text-sm text-muted-foreground">尚未登记工作电脑。用户登录云电脑，或在 Desktop 启用企业账号连接后，电脑会自动登记。</p>}
+    {hasScope(scopes, "admin:settings") && <CloudWorkers />}
     {activeHost && <section className="mt-6 rounded-xl border p-5"><h2 className="mb-3 font-medium">{activeHost.name} · 任务明细</h2>
       <p className="mb-3 text-xs text-muted-foreground">显示最近上报的最多 100 个会话。离线时显示最后记录；取消请求以电脑回执为准。</p>
       {(activeHost.status.tasks || []).map(task => <div key={task.id} className="flex items-center gap-3 border-t py-3 text-sm"><div className="min-w-0 flex-1"><p className="truncate">{task.title || task.id}</p><p className="text-xs text-muted-foreground">{task.state === 'running' ? '执行中' : '空闲'} · {new Date(task.updatedAt).toLocaleString()}</p></div>{task.state === 'running' && <Button size="sm" variant="outline" disabled={pending} onClick={() => void submit(activeHost, 'cancel-session', { sessionId: task.id })}>取消执行</Button>}</div>)}

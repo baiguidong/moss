@@ -1,0 +1,32 @@
+services:
+  worker:
+    image: ${MOSS_WEB_IMAGE:?}
+    user: '0:0'
+    entrypoint: [/usr/bin/tini, --, /usr/local/bin/moss-cloud-worker]
+    ports: ["${MOSS_WORKER_ADDRESS}:9443:9443"]
+    environment:
+      MOSS_WEB_IMAGE: ${MOSS_WEB_IMAGE}
+      MOSS_CLOUD_STATE: /state
+      MOSS_CLOUD_SNAPSHOTS: /snapshots
+      MOSS_CLOUD_MAX_USERS: ${MOSS_CLOUD_MAX_USERS:-20}
+      NODE_EXTRA_CA_CERTS: /worker/control-ca.pem
+    volumes:
+      - ./identity:/worker
+      - state:/state
+      - snapshots:/snapshots
+      - /var/run/docker.sock:/var/run/docker.sock
+    read_only: true
+    cap_drop: [ALL]
+    sysctls:
+      net.ipv4.ip_forward: '0'
+      net.ipv6.conf.all.forwarding: '0'
+    restart: unless-stopped
+    stop_grace_period: 60s
+    healthcheck:
+      test: [CMD-SHELL, 'test -s /worker/server.crt && (test ! -f /worker/binding.json || curl -fsS http://127.0.0.1:43128/healthz)']
+      interval: 10s
+      timeout: 3s
+      retries: 10
+volumes:
+  state:
+  snapshots:

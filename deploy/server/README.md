@@ -379,3 +379,19 @@ and accepts the target in a short transaction after verification.
 初次启动时业务 App 数量为零。Go 服务 server-app-host 通过 Docker socket 管理应用容器的生命周期，server-app-gateway 核验员工调用权限后转发 MCP。管理员在市场安装应用时，宿主检查正式清单的签名所绑定的 ZIP 摘要，以固定的 Node 22 slim 镜像、非 root 用户启动一个容器。每个安装有独立网络。应用从只读 /app/server.mjs 启动，监听 8080，提供 /healthz 和 /mcp。
 
 业务文件写入 /data，宿主位置为 `$MOSS_SERVER_HOME/var/lib/server-apps/data/<安装 ID>`。Moss Server 管理凭据、授权和审计。准备版本时旧容器继续运行，发布版本时停止旧容器、备份该安装的数据、替换容器并检查健康状况。版本切换有短暂停机。备份在同级 backups 目录。代码回滚继续使用当前数据；如有不兼容的数据迁移，需由管理员恢复切换前的备份或使用业务系统自身的备份。卸载会回收容器和专属网络，保留业务目录；重新安装会获得新的安装 ID。生产备份应包含此目录和数据库。
+
+### 在另一台 Docker 主机增加云电脑容量
+
+用同一版本的 Release 安装器，在控制机执行默认安装即可使用本机云电脑。在新增主机执行：
+
+```bash
+sudo bash install-moss-server.sh --role worker
+```
+
+安装器默认使用第一个 IPv4 地址。多网卡机器可指定 `MOSS_WORKER_ADDRESS`，节点名可通过 `MOSS_WORKER_ID` 指定。使用自建 HTTPS CA 的控制机时，用 `MOSS_WORKER_CONTROL_CA=/path/to/ca.pem` 指定该 CA 的公共证书。新增主机默认使用 `/data/moss-cloud-worker`，可用 `MOSS_WORKER_HOME` 修改。
+
+在控制机管理后台的「工作电脑 → 云电脑 Worker 节点」导入新增主机上的 `pair.json`，填写容量，点击「添加节点」。配对码有效期为 15 分钟；首次配对超时可在新增主机重跑同一安装命令。控制机按文件内的节点证书建立 TLS，完成配对后 Worker 仅接受该控制机的客户端证书。将内网 9443 开放给 Gateway 来源，Worker 需能访问控制面的公共 HTTPS 地址。控制机管理页刷新后显示本机与远端的可用情况、容量和分配数。「接收新用户」可独立切换。
+
+本机继续运行现有云电脑控制器。节点归属保存在 Gateway 的持久 SQLite 卷；远端节点的 Go 入口负责 TLS、配对及运行时管理，复用 WebUI 镜像内的 Node 环境控制器管理容器、数据卷和快照。Gateway、Worker 的状态目录及证书应与部署一起备份。Worker 离线时，已分配用户保留原归属。控制端主动探活。每个节点的本机资源上限由安装环境变量 `MOSS_CLOUD_MAX_USERS` 配置，默认 20。
+
+离线准备使用 `bash install-moss-server.sh download --role worker --bundle ./moss-worker-offline`。在目标机的离线包目录中执行 `sudo bash install-moss-server.sh --role worker`。Worker 与 WebUI 使用同一发行镜像，包含创建个人云电脑所需运行时。

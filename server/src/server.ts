@@ -1,3 +1,4 @@
+import { manageCloudWorkers } from './cloudWorkers.js'
 import { serverAppRoutes } from './serverApps/routes.js'
 import { createHash } from 'crypto'
 import { existsSync } from 'fs'
@@ -1029,6 +1030,16 @@ export function startServer(
             resource_control: { enabled: resourceControlEnabled },
           },
         })
+        return
+      }
+
+      if (pathname === '/api/v1/admin/cloud-workers' && ['GET', 'POST', 'PATCH'].includes(req.method || '')) {
+        await authService.requireCurrentScope(auth, 'admin:settings')
+        // Worker placement is installation-wide. Scope management to the
+        // bootstrap organization, which owns the installation settings.
+        if ((await models.auth.listOrganizations())[0]?.id !== auth.orgId) throw new HttpError(403, 'Installation administrator required')
+        const result = await manageCloudWorkers(req.method!, req.method === 'GET' ? undefined : await readJsonBody(req))
+        writeNoStoreJson(res, result.status, result.data)
         return
       }
 
