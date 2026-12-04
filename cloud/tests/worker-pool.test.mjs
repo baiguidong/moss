@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -37,4 +38,38 @@ test('placement survives simultaneous logins, drain, offline nodes and controlle
   pool = new WorkerPool(store, dir, {});
   assert.equal((await pool.place(user('new'))).id, 'w1');
   assert.equal(await pool.place(user('old')), null);
+});
+
+test('join tickets expire and reserve one worker across concurrent redemption and retries', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'moss-join-'));
+  const store = new EnvironmentStore(dir);
+  store.acquire();
+  t.after(() => { store.close(); fs.rmSync(dir, { recursive: true, force: true }); });
+  const cert = path.join(dir, 'server.crt');
+  execFileSync('openssl', ['req', '-x509', '-newkey', 'ec', '-pkeyopt', 'ec_paramgen_curve:P-256',
+    '-nodes', '-days', '1', '-subj', '/CN=test', '-addext', 'subjectAltName=IP:127.0.0.1',
+    '-keyout', path.join(dir, 'server.key'), '-out', cert], { stdio: 'ignore' });
+  const pool = new WorkerPool(store, dir, { MOSS_WEB_ORIGIN: 'https://controller.test', MOSS_WORKER_CONTROL_CERT: cert });
+  const issue = () => JSON.parse(Buffer.from(pool.issueTicket().ticket, 'base64url'));
+  const worker = { id: 'test', endpoint: 'https://127.0.0.1:9443', ca: fs.readFileSync(cert, 'utf8'), code: 'ab'.repeat(32) };
+  const expired = issue();
+  store.db.exec('UPDATE worker_join_tickets SET expires=0');
+  await assert.rejects(pool.redeem(expired.secret, worker), { status: 403 });
+  const { secret } = issue();
+  let finish;
+  let calls = 0;
+  pool.json = () => {
+    calls++;
+    return new Promise(resolve => { finish = resolve; });
+  };
+  const pending = pool.redeem(secret, worker);
+  await assert.rejects(pool.redeem(secret, { ...worker, id: 'second' }), { status: 403 });
+  finish();
+  assert.equal((await pending).capacity, 20);
+  pool.configure(worker.id, 4, false);
+  await pool.redeem(secret, worker);
+  assert.equal(calls, 1);
+  assert.equal(pool.get(worker.id).capacity, 4);
+  assert.equal(pool.get(worker.id).accepting, 0);
+  await assert.rejects(pool.redeem(secret, { ...worker, id: 'second' }), { status: 403 });
 });

@@ -3,12 +3,14 @@ package main
 import (
 	"bytes"
 	"crypto/tls"
+	"encoding/base64"
 	"encoding/json"
 	"encoding/pem"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -39,5 +41,31 @@ func TestPairOnceAndRequireClientIdentity(t *testing.T) {
 	w.ServeHTTP(res, r)
 	if res.Code != 403 {
 		t.Fatal("accepted anonymous request")
+	}
+}
+
+func TestJoinKeepsLegacyBinding(t *testing.T) {
+	controller := httptest.NewTLSServer(http.NotFoundHandler())
+	defer controller.Close()
+	ca := string(pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: controller.Certificate().Raw}))
+	dir := t.TempDir()
+	saved, _ := json.Marshal(binding{Certificate: ca, Control: controller.URL, Origin: controller.URL})
+	file := filepath.Join(dir, "binding.json")
+	if err := os.WriteFile(file, saved, 0600); err != nil {
+		t.Fatal(err)
+	}
+	makeTicket := func(control string) string {
+		data, _ := json.Marshal(joinTicket{Origin: control, CA: ca, Secret: strings.Repeat("a", 43)})
+		return base64.RawURLEncoding.EncodeToString(data)
+	}
+	if err := join(dir, makeTicket(controller.URL)); err != nil {
+		t.Fatal(err)
+	}
+	if err := join(dir, makeTicket("https://other.test")); err == nil {
+		t.Fatal("accepted different controller")
+	}
+	after, err := os.ReadFile(file)
+	if err != nil || !bytes.Equal(saved, after) {
+		t.Fatal("legacy binding changed")
 	}
 }

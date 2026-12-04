@@ -37,4 +37,4 @@ if [[ "${MOSS_OFFLINE_INSTALL:-0}" == 1 ]]; then
 else
   docker compose up -d --wait
 fi
-if [[ -f pair.json ]]; then echo "Worker ready to pair. Import $dir/pair.json at the controller within 15 minutes."; else echo 'Paired Worker ready.'; fi
+if [[ -f pair.json ]]; then echo "Worker 已就绪。请从控制端取得一次性凭据，执行 docker exec moss-cloud-worker moss-cloud-worker join --ticket <凭据>。"; else echo 'Paired Worker ready.'; fi

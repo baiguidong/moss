@@ -47,6 +47,7 @@ services:
       MOSS_CLOUD_PIDS: ${MOSS_CLOUD_PIDS:-512}
       MOSS_CLOUD_STARTUP_TIMEOUT_SECONDS: ${MOSS_CLOUD_STARTUP_TIMEOUT_SECONDS:-300}
     volumes:
+      - ./tls/server.crt:/run/moss-control.crt:ro
       - moss-worker-admin:/run/moss-workers
       - moss-cloud-state:/state
       - moss-cloud-snapshots:/snapshots

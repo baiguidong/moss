@@ -1,5 +1,6 @@
 services:
   worker:
+    container_name: moss-cloud-worker
     image: ${MOSS_WEB_IMAGE:?}
     user: '0:0'
     entrypoint: [/usr/bin/tini, --, /usr/local/bin/moss-cloud-worker]

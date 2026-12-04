@@ -26,6 +26,7 @@ import (
 )
 
 type binding struct {
+	ControlCA   string `json:"controlCA,omitempty"`
 	Certificate string `json:"certificate"`
 	Origin      string `json:"origin"`
 	Control     string `json:"control"`
@@ -75,6 +76,13 @@ func (w *worker) pair(rw http.ResponseWriter, r *http.Request) {
 		return
 	}
 	codeFile := filepath.Join(w.dir, "pair-code")
+	if input.ControlCA != "" {
+		if _, err := certificate(input.ControlCA); err != nil {
+			http.Error(rw, "invalid control certificate", 400)
+			return
+		}
+		codeFile = filepath.Join(w.dir, "join-code")
+	}
 	info, e := os.Stat(codeFile)
 	if e != nil || time.Since(info.ModTime()) > 15*time.Minute {
 		http.Error(rw, "pairing expired", 403)
@@ -82,7 +90,7 @@ func (w *worker) pair(rw http.ResponseWriter, r *http.Request) {
 	}
 	code, e := os.ReadFile(codeFile)
 	a, b := sha256.Sum256(bytes.TrimSpace(code)), sha256.Sum256([]byte(input.Code))
-	if e != nil || subtle.ConstantTimeCompare(a[:], b[:]) != 1 {
+	if e != nil || input.Code == "" || subtle.ConstantTimeCompare(a[:], b[:]) != 1 {
 		http.Error(rw, "invalid pairing", 403)
 		return
 	}
@@ -112,13 +120,14 @@ func (w *worker) ServeHTTP(rw http.ResponseWriter, r *http.Request) {
 		http.Error(rw, "worker certificate required", 403)
 		return
 	}
+	if r.URL.Path == "/v1/paired" && r.Method == http.MethodGet {
+		rw.WriteHeader(http.StatusNoContent)
+		return
+	}
 	w.proxy.ServeHTTP(rw, r)
 }
 func run() error {
-	dir := os.Getenv("MOSS_WORKER_STATE")
-	if dir == "" {
-		dir = "/worker"
-	}
+	dir := workerDir()
 	upstream, _ := url.Parse("http://127.0.0.1:43128")
 	w := &worker{dir: dir, bound: make(chan binding, 1), proxy: httputil.NewSingleHostReverseProxy(upstream)}
 	if data, e := os.ReadFile(filepath.Join(dir, "binding.json")); e == nil {
@@ -150,6 +159,13 @@ func run() error {
 		case b := <-w.bound:
 			child = exec.Command("node", "/opt/moss/cloud/gateway.mjs")
 			child.Env = append(os.Environ(), "MOSS_WEB_ORIGIN="+b.Origin, "MOSS_WEB_AUTH_SERVER="+b.Control, "MOSS_CLOUD_MODEL_UPSTREAM="+b.Control, "MOSS_WEB_PREVIEW_DOMAIN="+b.Preview, "MOSS_CLOUD_NODE_RUNTIME=1")
+			if b.ControlCA != "" {
+				caPath := filepath.Join(dir, "joined-control-ca.pem")
+				if e := os.WriteFile(caPath, []byte(b.ControlCA), 0644); e != nil {
+					return e
+				}
+				child.Env = append(child.Env, "NODE_EXTRA_CA_CERTS="+caPath)
+			}
 			child.Stdout = os.Stdout
 			child.Stderr = os.Stderr
 			if e := child.Start(); e != nil {
@@ -176,6 +192,16 @@ func run() error {
 	}
 }
 func main() {
+	if len(os.Args) > 1 {
+		args := os.Args[2:]
+		if os.Args[1] != "join" || len(args) != 2 || args[0] != "--ticket" {
+			log.Fatal("usage: moss-cloud-worker join --ticket <ticket>")
+		}
+		if err := join(workerDir(), args[1]); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
 	if e := run(); e != nil {
 		log.Fatal(e)
 	}

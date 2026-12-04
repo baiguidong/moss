@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import https from 'node:https';
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
+import { isIPv4 } from 'node:net';
+import { createHash, randomBytes, X509Certificate } from 'node:crypto';
 
 function ownerKey(identity) {
   if (!identity.user?.id || typeof identity.user.id !== 'string') throw new Error('Invalid user identity');
@@ -16,6 +17,7 @@ export class WorkerPool {
     this.env = env;
     this.db
       .exec(`CREATE TABLE IF NOT EXISTS workers(id TEXT PRIMARY KEY, endpoint TEXT UNIQUE NOT NULL, ca TEXT NOT NULL, capacity INTEGER NOT NULL, accepting INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS worker_join_tickets(hash TEXT PRIMARY KEY, expires INTEGER NOT NULL, claimant TEXT, completed INTEGER NOT NULL DEFAULT 0);
       CREATE TABLE IF NOT EXISTS local_worker_settings(id INTEGER PRIMARY KEY CHECK(id=1),capacity INTEGER NOT NULL,accepting INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS worker_placements(owner TEXT PRIMARY KEY, worker TEXT NOT NULL REFERENCES workers(id));`);
   }
@@ -121,10 +123,47 @@ export class WorkerPool {
       req.end(data === undefined ? undefined : JSON.stringify(data));
     });
   }
-  async add(input) {
+  issueTicket() {
+    this.store.assertLease();
+    const origin = this.env.MOSS_CLOUD_PUBLIC_CONTROL || this.env.MOSS_WEB_ORIGIN;
+    if (!origin || new URL(origin).origin !== origin || !origin.startsWith('https://'))
+      throw new Error('请先配置控制端的 HTTPS 地址');
+    const ca = this.controlCA();
+    const secret = randomBytes(32).toString('base64url');
+    const expires = Date.now() + 15 * 60_000;
+    this.db.prepare('DELETE FROM worker_join_tickets WHERE expires <= ?').run(Date.now());
+    this.db.prepare('INSERT INTO worker_join_tickets(hash,expires) VALUES(?,?)')
+      .run(createHash('sha256').update(secret).digest('hex'), expires);
+    const ticket = Buffer.from(JSON.stringify({ origin, ca, secret })).toString('base64url');
+    return { ticket, expires };
+  }
+  controlCA() {
+    return new X509Certificate(fs.readFileSync(this.env.MOSS_WORKER_CONTROL_CERT || '/run/moss-control.crt')).toString();
+  }
+  async redeem(secret, input) {
+    const hash = createHash('sha256').update(secret).digest('hex');
+    const ticket = this.db.prepare('SELECT expires,claimant,completed FROM worker_join_tickets WHERE hash=?').get(hash);
+    const denied = () => Object.assign(new Error('加入凭据无效、已过期或已被其他节点使用'), { status: 403 });
+    if (!ticket || ticket.expires <= Date.now()) throw denied();
+    const { id, endpoint, ca, code } = input;
+    const address = new URL(endpoint);
+    if (!isIPv4(address.hostname) || endpoint !== `https://${address.hostname}:9443` ||
+        typeof ca !== 'string' || !new X509Certificate(ca).checkIP(address.hostname) ||
+        typeof code !== 'string' || !/^[a-f0-9]{64}$/.test(code))
+      throw new Error('Invalid Worker address or identity');
+    // Reserve before the callback. A retry may finish the same identity after a lost response.
+    const claimant = createHash('sha256').update(JSON.stringify([id, endpoint, ca])).digest('hex');
+    if (ticket.claimant !== null && ticket.claimant !== claimant) throw denied();
+    if (ticket.completed) return { id, endpoint };
+    this.db.prepare('UPDATE worker_join_tickets SET claimant=? WHERE hash=?').run(claimant, hash);
+    const registered = await this.add({ id, endpoint, ca, code, capacity: 20 }, true);
+    this.db.prepare('UPDATE worker_join_tickets SET completed=1 WHERE hash=?').run(hash);
+    return registered;
+  }
+  async add(input, joining = false) {
     const { id, endpoint, ca, code, capacity } = input;
     if (
-      !/^[a-z0-9][a-z0-9-]{0,62}$/.test(id) ||
+      typeof id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,62}$/.test(id) ||
       id === 'local' ||
       !Number.isSafeInteger(capacity) ||
       capacity < 1 ||
@@ -140,21 +179,24 @@ export class WorkerPool {
     const node = { id, endpoint, ca };
     // A lost pairing response is recoverable with the same persisted controller key.
     try {
-      await this.json(node, '/healthz');
+      await this.json(node, joining ? '/v1/paired' : '/healthz');
     } catch {
       await this.json(node, '/v1/pair', {
         code,
+        ...(joining ? { controlCA: this.controlCA() } : {}),
         certificate: this.credentials().cert.toString(),
         origin: this.env.MOSS_WEB_ORIGIN,
         control: this.env.MOSS_CLOUD_PUBLIC_CONTROL || this.env.MOSS_WEB_ORIGIN,
         preview: this.env.MOSS_WEB_PREVIEW_DOMAIN || ''
       });
+      if (joining) await this.json(node, '/v1/paired');
     }
     this.store.assertLease();
-    this.db
-      .prepare('INSERT INTO workers VALUES(?,?,?,?,1) ON CONFLICT(id) DO UPDATE SET capacity=excluded.capacity')
-      .run(id, endpoint, ca, capacity);
-    return { id, endpoint, capacity };
+    this.db.prepare('INSERT INTO workers VALUES(?,?,?,?,1) ON CONFLICT DO NOTHING').run(id, endpoint, ca, capacity);
+    const registered = this.get(id);
+    if (registered?.endpoint !== endpoint || registered.ca !== ca) throw new Error('Worker identity already in use');
+    if (!joining) this.db.prepare('UPDATE workers SET capacity=? WHERE id=?').run(capacity, id);
+    return { id, endpoint, capacity: joining ? registered.capacity : capacity };
   }
   configure(id, capacity, accepting) {
     if (!Number.isSafeInteger(capacity) || capacity < 1 || capacity > 10000 || typeof accepting !== 'boolean')

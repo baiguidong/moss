@@ -388,9 +388,15 @@ and accepts the target in a short transaction after verification.
 sudo bash install-moss-server.sh --role worker
 ```
 
-安装器默认使用第一个 IPv4 地址。多网卡机器可指定 `MOSS_WORKER_ADDRESS`，节点名可通过 `MOSS_WORKER_ID` 指定。使用自建 HTTPS CA 的控制机时，用 `MOSS_WORKER_CONTROL_CA=/path/to/ca.pem` 指定该 CA 的公共证书。新增主机默认使用 `/data/moss-cloud-worker`，可用 `MOSS_WORKER_HOME` 修改。
+安装器默认使用第一个 IPv4 地址。多网卡机器可指定 `MOSS_WORKER_ADDRESS`，节点名可通过 `MOSS_WORKER_ID` 指定。新增主机默认使用 `/data/moss-cloud-worker`，可用 `MOSS_WORKER_HOME` 修改。
 
-在控制机管理后台的「工作电脑 → 云电脑 Worker 节点」导入新增主机上的 `pair.json`，填写容量，点击「添加节点」。配对码有效期为 15 分钟；首次配对超时可在新增主机重跑同一安装命令。控制机按文件内的节点证书建立 TLS，完成配对后 Worker 仅接受该控制机的客户端证书。将内网 9443 开放给 Gateway 来源，Worker 需能访问控制面的公共 HTTPS 地址。控制机管理页刷新后显示本机与远端的可用情况、容量和分配数。「接收新用户」可独立切换。
+在控制机管理后台的「工作电脑 → 云电脑 Worker 节点」点击「生成加入凭据」并复制。在已安装或离线部署好的 Worker 主机执行：
+
+```bash
+docker exec moss-cloud-worker moss-cloud-worker join --ticket '<一次性加入凭据>'
+```
+
+凭据包含控制端 HTTPS 地址和公开证书，15 分钟内可用于一台节点。Worker 使用安装时配置的内网地址，通过控制端的 443 登记，控制端回连 Worker 的 9443 验证身份。初始调度容量为 20，管理员可在节点列表随时调整容量和「接收新用户」。从旧版升级时在原部署目录沿用同一 Compose 项目和身份目录，安装器将容器名更新为 `moss-cloud-worker`，已绑定的节点继续使用原身份和容量。
 
 本机继续运行现有云电脑控制器。节点归属保存在 Gateway 的持久 SQLite 卷；远端节点的 Go 入口负责 TLS、配对及运行时管理，复用 WebUI 镜像内的 Node 环境控制器管理容器、数据卷和快照。Gateway、Worker 的状态目录及证书应与部署一起备份。Worker 离线时，已分配用户保留原归属。控制端主动探活。每个节点的本机资源上限由安装环境变量 `MOSS_CLOUD_MAX_USERS` 配置，默认 20。
 

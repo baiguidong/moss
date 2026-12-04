@@ -214,6 +214,11 @@ export async function startGateway({ env = process.env, docker = new Docker(), r
       if (!req.url.startsWith('/') || req.url.startsWith('//')) return json(res, 400, { error: 'Invalid request URL' });
       const pathname = new URL(req.url,origin).pathname;
       if (workerRuntime && !['127.0.0.1','::ffff:127.0.0.1','::1'].includes(req.socket.remoteAddress) && !pathname.startsWith('/_moss-auth/')) return json(res,403,{error:'Worker transport required'});
+      if (pathname === '/_moss/worker-join' && pool && req.method === 'POST') {
+        const token = /^Bearer ([A-Za-z0-9_-]{43})$/.exec(req.headers.authorization || '');
+        if (!token) return json(res,403,{error:'需要加入凭据'});
+        return json(res,200,await pool.redeem(token[1],await readJson(req)));
+      }
       if (pathname.startsWith('/v1/')) {
         if (workerRuntime && pathname === '/v1/environments' && req.method === 'GET')
           return json(res,200,store.all().map(publicEnvironment));
@@ -528,6 +533,7 @@ export async function startGateway({ env = process.env, docker = new Docker(), r
     try {
       store.assertLease();
       if (closing || !pool) return json(res,503,{error:'Worker management unavailable'});
+      if (req.url === '/workers/tickets' && req.method === 'POST') return json(res,201,pool.issueTicket());
       if (req.url !== '/workers') return json(res,404,{error:'Not found'});
       if (req.method === 'GET') return json(res,200,await pool.status());
       if (req.method === 'POST') return json(res,200,await pool.add(await readJson(req)));
@@ -551,7 +557,7 @@ export async function startGateway({ env = process.env, docker = new Docker(), r
     try {
       store.assertLease();
       if (closing) return json(res, 503, { error: 'Gateway is restarting' });
-      if (pool && req.url === '/workers') return await manageWorkers(req,res);
+      if (pool && ['/workers','/workers/tickets'].includes(req.url)) return await manageWorkers(req,res);
       if (req.method === 'GET' && req.url === '/environments') return json(res, 200, [...store.all().map(publicEnvironment),...(pool ? await pool.environments() : [])]);
       if (req.method !== 'POST') return json(res, 404, { error: 'Unknown command' });
       const { id, image } = await readJson(req);

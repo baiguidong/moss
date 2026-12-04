@@ -11,7 +11,7 @@ usage() {
   install           安装（默认）。优先使用当前目录或脚本旁的同版本离线包。
                     新服务器需 Linux x86_64，自动安装 Docker 需 Ubuntu。
   download          在有网络和 Docker Compose 的机器上制作完整离线包。
-  --role worker     仅在本机安装云电脑 Worker，安装后将配对文件导入控制节点。
+  --role worker     仅在本机安装云电脑 Worker，安装后用控制端签发的一次性凭据加入。
   --bundle DIR      指定离线包目录。安装时严格使用该目录。
   --ubuntu-version VERSION  download 使用的目标 Ubuntu 版本，如 22.04 或 24.04。
                     默认使用本机 Ubuntu 版本，其他系统默认 24.04。

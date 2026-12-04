@@ -1,10 +1,10 @@
 import http from 'node:http'
 
-export function manageCloudWorkers(method: string, body?: unknown): Promise<{ status: number; data: unknown }> {
+export function manageCloudWorkers(method: string, body?: unknown, path: '/workers' | '/workers/tickets' = '/workers'): Promise<{ status: number; data: unknown }> {
   const socketPath = process.env.MOSS_WORKER_ADMIN_SOCKET
   if (!socketPath) return Promise.resolve({ status: 503, data: { error: '云电脑节点管理未启用' } })
   return new Promise((resolve, reject) => {
-    const req = http.request({ socketPath, path: '/workers', method, headers: { 'Content-Type': 'application/json' } }, async res => {
+    const req = http.request({ socketPath, path, method, headers: { 'Content-Type': 'application/json' } }, async res => {
       try {
         let text = ''
         for await (const chunk of res) text += chunk

@@ -1033,12 +1033,13 @@ export function startServer(
         return
       }
 
-      if (pathname === '/api/v1/admin/cloud-workers' && ['GET', 'POST', 'PATCH'].includes(req.method || '')) {
+      const issueWorkerTicket = pathname === '/api/v1/admin/cloud-workers/tickets' && req.method === 'POST'
+      if (issueWorkerTicket || (pathname === '/api/v1/admin/cloud-workers' && ['GET', 'POST', 'PATCH'].includes(req.method || ''))) {
         await authService.requireCurrentScope(auth, 'admin:settings')
         // Worker placement is installation-wide. Scope management to the
         // bootstrap organization, which owns the installation settings.
         if ((await models.auth.listOrganizations())[0]?.id !== auth.orgId) throw new HttpError(403, 'Installation administrator required')
-        const result = await manageCloudWorkers(req.method!, req.method === 'GET' ? undefined : await readJsonBody(req))
+        const result = await manageCloudWorkers(req.method!, req.method === 'GET' || issueWorkerTicket ? undefined : await readJsonBody(req), issueWorkerTicket ? '/workers/tickets' : '/workers')
         writeNoStoreJson(res, result.status, result.data)
         return
       }
