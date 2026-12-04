@@ -27,6 +27,7 @@ if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; 
     and (.services.server.networks | has("moss-db"))
     and (.services.server.environment | has("MYSQL_ROOT_PASSWORD") | not)
     and .services.server.depends_on.mysql.condition == "service_healthy"
+    and .services.server.environment.MOSS_NEW_API_ENABLED == "1"
     and (.services.mysql.volumes | any(.target == "/var/lib/mysql"))
     and .networks["moss-storage"].internal == true
     and (.services.silo.ports // [] | length) == 0
@@ -94,6 +95,7 @@ jq -e \
 openssl x509 -in "$test_root/deployment/tls/server.crt" -noout -text \
   | grep -Fq 'IP Address:10.0.1.181'
 grep -Fxq 'MOSS_WEB_ORIGIN=https://10.0.1.181' "$test_root/deployment/.env"
+grep -Fxq 'MOSS_NEW_API_ENABLED=1' "$test_root/deployment/.env"
 grep -Fxq 'MOSS_NEW_API_PUBLIC_BASE_URL=http://10.0.1.181:3000' "$test_root/deployment/.env"
 grep -Fxq 'MOSS_NEW_API_NODE_NAME=moss-router' "$test_root/deployment/.env"
 grep -Fq 'return 308 https://10.0.1.181$request_uri;' "$test_root/deployment/nginx.conf"

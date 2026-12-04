@@ -1,7 +1,10 @@
 // Runs against a real deployment. Uses a unique test employee and restricts the test app to that employee.
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import os from 'node:os'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { execFileSync } from 'node:child_process'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
@@ -80,6 +83,18 @@ try {
   connection = await connect()
   assert.match((await call(connection)).content[0].text, /Asia\/Shanghai/)
   assert.ok(!JSON.stringify(await api(employee, '/api/v1/server-apps')).includes(key))
+  if (process.env.MOSS_ACCEPT_DESKTOP === '1') {
+    const appHome = await mkdtemp(path.join(os.tmpdir(), 'moss-clock-desktop-'))
+    const ui = fileURLToPath(new URL('../ui/', import.meta.url))
+    try {
+      const env = { ...process.env, MOSS_HOME:appHome, MOSS_CONFIG_DIR:appHome,
+        MOSS_CLOCK_EMPLOYEE_TOKEN:employee, MOSS_CLOCK_EMPLOYEE_NAME:name,
+        MOSS_CLOCK_DISPLAY:(await installed()).displayName }
+      delete env.ELECTRON_RUN_AS_NODE
+      execFileSync(path.join(ui,'node_modules/.bin/electron'), ['tests/helpers/server-app-clock-main.mjs'],
+        {cwd:ui,env,stdio:['ignore','inherit','inherit'],timeout:125000})
+    } finally { await rm(appHome,{recursive:true,force:true,maxRetries:5,retryDelay:200}) }
+  }
   await action('tool-audience', { tool: 'current_time', audience: { mode: 'selected', users: [], roles: [], departments: [] } })
   const denied = await call(connection)
   assert.equal(denied.isError, true)

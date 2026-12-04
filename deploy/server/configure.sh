@@ -71,7 +71,7 @@ apply_setting MINIO_IMAGE docker.1ms.run/pgsty/silo:RELEASE.2026-08-06T00-00-00Z
 apply_setting SILO_ROOT_USER moss-admin
 apply_setting SILO_ROOT_PASSWORD "$(openssl rand -hex 32)"
 apply_setting MOSS_INTEGRATION_NETWORK moss-integrations
-apply_setting MOSS_NEW_API_ENABLED 0
+apply_setting MOSS_NEW_API_ENABLED 1
 apply_setting MOSS_NEW_API_BASE_URL http://new-api:3000
 apply_setting MOSS_NEW_API_API_KEY ''
 apply_setting MOSS_NEW_API_CATALOG_API_KEY ''
