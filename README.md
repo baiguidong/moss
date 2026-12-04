@@ -1,219 +1,100 @@
-# Moss - Claude Code Electron UI
+# Moss
 
-Moss 是一个基于 Electron 的桌面客户端，它直接嵌入了 Anthropic 的 Claude Code Agent 逻辑，提供了可视化的聊天界面、工作区浏览以及生成式 Mini App 的运行环境。
+Moss 是一个让 AI 在你的工作区里处理任务的桌面应用，也可以部署成团队共用的服务。你可以打开一个项目，让 Agent 阅读文件、修改代码、运行命令，再在同一个窗口里查看结果、预览文档或比较改动。工作区可以在自己的电脑上，也可以在团队提供的个人 Linux 云电脑上。
 
-## 文档
+[下载桌面客户端](https://github.com/baiguidong/moss/releases/latest) · [第一次使用](#第一次使用) · [团队一键部署](#团队一键部署) · [部署架构](#部署架构) · [参与开发](#参与开发)
 
-- [部署总览](deploy/README.md)
-- [Moss Server API](server/API.md)
-- [Moss Server Docker Compose 部署](deploy/server/README.md)
-- [Moss 单用户 WebUI 镜像与部署](deploy/webui/README.md)
-- [个人云电脑实施状态与后续计划](ui/docs/webui-next-steps.md)
-- [飞书 App 配置与完整权限清单](https://github.com/baiguidong/moss-apps/tree/main/apps/feishu)
+## 用 Moss 做什么
 
-服务端源码位于独立的 `server/` package，远程客户端位于
-`src/remote/`，共享连接协议位于 `packages/direct-connect-protocol/`。
+**处理一个项目里的文件。** 比如把几份会议记录放进同一个工作区，请 Moss 整理待办事项，并把每项待办链接回原始记录。生成的 Markdown 文件直接保存在工作区，可以打开预览、继续修改，或连同原始材料一起交给同事。文件预览支持文本、代码、图片、PDF、Word、Excel 和 PowerPoint。
 
-## Server Docker Compose 部署
+**在代码旁边使用 Agent。** 打开代码仓库后，可以让 Moss 梳理一个功能的调用关系，或修复问题并运行项目已有的测试。桌面端可以在对话中查看工具执行过程，打开终端复核结果，也可以通过工作区版本历史比较和恢复文件。偏好终端的开发者可以从同一个项目目录启动 Moss CLI。
 
-在 Linux x86_64 服务器下载安装脚本，按终端提示设置访问地址、安装目录和初始管理员密码。
+**让重复任务使用同一套工具和步骤。** Skill 为 Agent 提供可复用的操作说明，App 则可以提供具体的业务工具。你可以按需从应用市场安装 App，再在对话中使用它提供的能力。定时任务适合在指定电脑上重复执行同一项工作，例如定期整理项目进展。企业管理员可以为成员授权使用企业 App。[官方 App 目录](https://github.com/baiguidong/moss-apps)
+
+**从另一台设备继续云端工作。** 团队账号拥有自己的云电脑。用桌面端的「我的云电脑」或浏览器登录同一账号，就能回到这台电脑上的项目、文件和已安装的软件。「此电脑」使用的是当前设备的本地工作区。
+
+## 第一次使用
+
+1. **选择工作电脑。** 在 macOS Apple Silicon 或 Windows x64 上下载 Moss Desktop，选择「此电脑」。如果团队已经部署 Moss，也可以直接在浏览器打开团队的 HTTPS 地址，登录个人云电脑。[桌面安装包](https://github.com/baiguidong/moss/releases/latest)
+2. **连接模型。** 个人使用时，在设置中填入模型服务地址、API Key 和模型名称。团队管理员启用企业模型后，成员登录企业账号即可按组织策略使用模型。
+3. **从一个小任务开始。** 选择包含几份文档或代码的工作目录，新建会话，试试下面的请求。完成后打开生成的文件，检查其中的路径和内容，再在原会话里提出修改。
+
+> 请阅读这个目录，写一份「项目导读.md」。说明项目解决什么问题、从哪个文件开始读，以及你是根据哪些文件得出这些结论的。
+
+## 团队一键部署
+
+一台 Docker 主机就可以提供登录、管理后台和个人云电脑。在联网的 **Linux x86_64** 服务器上执行：
 
 ```bash
-curl -fLO https://github.com/baiguidong/moss/releases/latest/download/install-moss-server.sh
-sudo bash install-moss-server.sh
+curl -fL --retry 3 -o install-moss-server.sh https://github.com/baiguidong/moss/releases/latest/download/install-moss-server.sh && sudo bash install-moss-server.sh
 ```
 
-离线部署时，在联网机器上执行 `bash install-moss-server.sh download --ubuntu-version 24.04`，把版本号换成目标 Ubuntu 版本。将生成的整个目录复制到服务器，在目录内执行 `sudo bash install-moss-server.sh`。登录地址为 `https://服务器IP/`。[部署说明](deploy/server/README.md#完全离线安装)
+全新 Ubuntu Server 可由安装器补齐 Docker 和 Compose。按提示填写成员和计算节点都能访问的 IP 或域名，设置管理员密码。默认目录为 `/data/moss-server`。使用默认自签名证书时，客户端需要信任该目录中的 `tls/server.crt`。
 
-部署脚本、配置和持久化数据统一安装到 `/data/moss-server`：
+| 安装后打开 | 用途 |
+| --- | --- |
+| `https://服务器地址/admin/` | 管理员配置成员、模型、企业 App 和工作电脑 |
+| `https://服务器地址/` | 成员首次登录时创建云电脑，之后登录复用原环境 |
+| `https://服务器地址/readyz` | 检查控制服务是否就绪，正常时返回 `"ready":true` |
+
+安装命令获取最新稳定版。本文的功能与节点接入流程以当前主分支为准，固定版本的操作说明随对应 Release 提供。[发行版本](https://github.com/baiguidong/moss/releases) · [端口、配置与升级手册](deploy/server/README.md)
+
+## 部署架构
+
+桌面端在「此电脑」模式下直接运行本地 Agent。下图展示团队模式，以 `181` 为控制主机、`180` 为可选 Worker。每个主机框中列出容器、主要进程和监听端口。
+
+![Moss 团队部署。181 运行 HTTPS 入口、控制服务、Web Gateway、本机云电脑、企业 App 与基础设施。180 通过内网 9443 提供更多云电脑。](docs/images/deployment.svg)
+
+- **用户请求**经 Nginx 的 HTTPS 入口进入。Moss Server 负责身份、授权和管理 API。Web Gateway 把浏览器会话转到该用户所属的云电脑。模型请求通过 New API 路由。
+- **云电脑**按用户分配。控制主机默认也运行个人容器。扩容后，Web Gateway 可以通过双向 TLS 调用远程 Go Worker，由它操作所在主机的 Docker。网关的 SQLite 卷保存节点和用户归属，个人文件保存在所属节点。新增节点能承接新用户，已有用户继续使用原环境。
+- **企业 App** 由 Go App Host 安装和管理，Go App Gateway 校验授权并转发工具调用。默认部署包含 MySQL、Silo 对象存储和 Redis。[企业 App 架构](docs/server-app-platform-architecture.md) · [云存储](docs/cloud-storage.md)
+
+### 加入 Worker
+
+在新主机使用与控制端配套的安装脚本。已装好相应版本 Worker 的主机可以直接执行接入步骤。
 
 ```bash
-cd deploy/server
-sudo env \
-  MOSS_PUBLIC_HOST=10.0.1.181 \
-  MOSS_REGISTRY_USERNAME='<github-user>' \
-  MOSS_REGISTRY_TOKEN='<read-packages-token>' \
-  ./install.sh
+sudo bash install-moss-server.sh --role worker
 ```
 
-默认持久化目录为 `/data/moss-server`，HTTPS 端口为 `443`。首次运行生成
-匹配内网 IP 的自签证书；客户端需要信任 `/data/moss-server/tls/server.crt`。详细配置见
-[部署文档](deploy/server/README.md)。
-
-更新三个镜像的配置标签时执行 `sudo /data/moss-server/upgrade.sh 0.0.16`。
-已有个人云电脑需要再逐个运行 `webui.sh upgrade`，以保留原容器和已安装软件。
-
-## App 市场
-
-官方 App 清单由 `https://baiguidong.github.io/moss-apps/v1/index.json` 提供，App ZIP 由
-`baiguidong/moss-apps` 的 GitHub Releases 托管。桌面端可在“Apps → 应用市场”中查看详情、
-安装、更新或选择历史版本；所有下载都会校验锁定的发布者签名与 SHA-256。
-
-Moss 的 CI 和发布安装包不下载、锁定或预装任何 App。新安装的 Moss 默认没有业务 App，用户统一从应用市场选择版本并安装；已安装 App 的版本由本地 App 状态管理，Moss 自身升级不会替换它。
-
-各 App 的业务配置、权限和验收说明由 `moss-apps` 独立维护。例如飞书配置见
-[飞书 App README](https://github.com/baiguidong/moss-apps/tree/main/apps/feishu)。
-
-## 快速启动
-
-### 1. 编译依赖 (重要)
-
-由于程序采用了嵌入式架构，启动前需要先编译 Agent 的核心逻辑：
+在控制端「工作电脑 → 云电脑 Worker 节点」点击「生成加入凭据」，将凭据复制到 Worker 主机执行：
 
 ```bash
-# 在仓库根目录执行，生成 Node CLI、Desktop Direct Runtime 和 Server 产物
-bun install
-bun install --cwd admin
+docker exec moss-cloud-worker moss-cloud-worker join --ticket '<控制端生成的一次性凭据>'
+```
+
+凭据包含控制端地址和公开证书，有效期 15 分钟，可供一台节点加入。Worker 访问控制端 HTTPS 入口，控制端通过内网 `9443` 回连 Worker。成功后终端显示 `已接入 https://控制端地址`。刷新节点列表即可查看在线状态、调整容量或暂停接收新用户。
+
+### 离线部署
+
+在能访问 GitHub、镜像仓库和 Ubuntu 软件源的准备机上运行 Docker Engine 与 Compose。按目标 Ubuntu 版本准备对应角色的包，例如：
+
+```bash
+bash install-moss-server.sh download --ubuntu-version 24.04 --bundle ./moss-offline
+bash install-moss-server.sh download --role worker --ubuntu-version 24.04 --bundle ./moss-worker-offline
+```
+
+将对应的整个目录复制到目标主机。在控制主机包目录执行 `sudo bash install-moss-server.sh`，在 Worker 包目录执行 `sudo bash install-moss-server.sh --role worker`。装好的 Worker 通过内网使用同一套加入凭据流程。[完整离线安装说明](deploy/server/README.md#完全离线安装)
+
+## 参与开发
+
+仓库包含 Agent 运行时与 CLI（`src/`）、桌面与 WebUI（`ui/`）、管理后台（`admin/`）、控制平面（`server/`）、云电脑调度（`cloud/`）和 Go 服务（`services/`）。远程连接协议位于 `packages/direct-connect-protocol/`。
+
+使用 Node.js 22.22.2、Bun 1.3.10 和 ripgrep，在仓库根目录安装依赖并构建：
+
+```bash
+bun install --frozen-lockfile
+bun install --frozen-lockfile --cwd admin
+bun install --frozen-lockfile --cwd ui
 bun run build:node
 ```
 
-只构建服务端与 Admin UI：
+| 操作 | 命令 |
+| --- | --- |
+| 启动 CLI | `node bin/cli.js` |
+| 启动桌面开发环境 | `bun run --cwd ui dev` |
+| 核心、控制平面与界面测试 | `bun run test`、`bun run --cwd server test`、`bun run --cwd ui test` |
+| Worker 与云电脑网关测试 | `go -C services/cloud-worker test -race ./...`、`node --test cloud/tests/*.test.mjs` |
 
-```bash
-bun run --cwd server build
-```
-
-`bin/cli.js` 是 Node.js 目标产物，可直接用 `node bin/cli.js` 运行；不再生成
-`bin/cli-node.js`。同一命令也会生成 Electron 与 Server 所需的运行产物。
-
-### 2. 启动 UI
-
-```bash
-# 进入 ui 目录
-cd ui
-
-# 安装 UI 依赖 (仅首次需要)
-bun install
-
-# 启动程序 (会自动执行 vite build 并运行 electron)
-bun run start
-```
-
-## 开发与部署
-
-### 1. 构建核心 Agent 逻辑
-
-```bash
-# 生成 bin/cli.js、electron-direct.mjs 和 Server 运行产物
-bun run build:node
-```
-
-### 2. 应用打包 (EXE/DMG)
-
-确保已执行上述二进制准备步骤，然后进入 `ui` 目录执行打包命令：
-
-```bash
-cd ui
-
-# 打包 Windows x64 (exe)
-bun run dist:win
-
-# 打包 macOS Apple Silicon / arm64 (dmg + zip)
-bun run dist:mac
-```
-
-生成的安装包将位于 `ui/dist/installers` 目录下。
-打包命令会下载并校验内置 Node、Python（Windows 还包括 PortableGit），
-并在生成安装包后实际运行 Node、Python、Sharp 和 ripgrep，检查连接器目录与
-其他必需资源。当前桌面安装包不执行 macOS/Windows 代码签名或 macOS 公证。
-
-### 3. Server 控制平面与个人云电脑
-
-Desktop 提供“此电脑”和“我的云电脑”两种入口。云电脑是当前账号的持久环境；浏览器 WebUI 只操作自己的电脑，不展示模式选择。
-
-Moss Server 负责企业账号、电脑登记与授权、策略、任务配置、协作邮箱归属和用量汇总。模型、工具、文件、终端、App 和定时任务都在 Desktop 或云电脑 Host 上执行。Server 镜像不再包含 Agent Runner，也不挂载 Docker socket。
-
-Compose 部署使用 `MOSS_SERVER_IMAGE` 与 `MOSS_WEB_IMAGE`；云电脑 Controller 保留管理持久环境的能力。统一 HTTPS 地址的 `/` 是云电脑，`/admin/` 是企业管理，`/api/v1/` 是控制平面。旧 8444 入口重定向到统一入口。
-
-```bash
-bun run server:prepare
-```
-
-部署与升级步骤见 [部署说明](deploy/server/README.md)。企业管理的“工作电脑”页提供暂停、恢复、撤销、任务取消、邮箱电脑和定时任务配置。离线电脑显示等待，控制结果以实际电脑回执为准。历史会话不自动迁移，现有电脑文件保留。
-
-## 核心功能
-
-- **可视化 Agent 对话**：直接连接本地 Agent，支持流式输出和思考过程展示。
-- **工作区管理**：右侧面板实时展示当前工作区文件树，支持文件预览和变更监听。
-- **工作区版本（本地）**：右侧“工作区版本”一行提供打开目录、搜索、保存、历史和刷新图标；搜索默认收起，刷新同时更新文件列表和版本状态，图标支持悬停说明。保存时只展开一行“版本:”和输入框，输入框预填下一个版本号，可直接确认。版本号自动按 `1.0、1.1…1.9、2.0` 递增，创建真实 Git annotated tag；自定义输入作为别名保存在 tag 注释中，不创建额外的别名文件。只有文件发生变化时才允许保存并创建新 tag，无变化时仅显示一行可关闭提示且不消耗版本号；旧版历史会自动补上 tag，保留原提交和名称。历史版本支持只读文件预览和整目录恢复，恢复前自动保留当前状态。数据存储在 `MOSS_HOME/workspace-versions` 下的独立 Git 仓库，不修改项目原有分支和暂存区；同一目录的会话共享历史。需安装 Git（Windows 可使用内置 Git 运行时）。排除 `.git`、依赖与构建缓存、环境配置、符号链接及超过 50 MB 的文件，不记录空目录；最多 10,000 个文件、总计 512 MB。运行中的任务和未保存的预览编辑会阻止保存／恢复。
-- **Mini App 生成**：支持通过自然语言描述生成单文件 HTML 应用，并提供 Host API 访问宿主能力。
-- **工作区隔离**：每个新会话创建独立工作区目录，不自动初始化 Git 仓库。
-- **Server 内置窗口认证**：客户端通过隔离的 Moss 认证窗口、Authorization Code + PKCE 和本地回环 callback 登录 Moss Server，取得只展示一次的永久 API Key；不依赖系统浏览器，Server 默认可用且无需外部 OAuth 配置，客户端支持取消认证并使用加密凭据存储。
-
-## 配置文件
-
-桌面端配置存储在 `~/.moss/settings.json`，服务端配置存储在 `$MOSS_SERVER_HOME/settings.json`（Compose 默认是 `/data/moss-server/settings.json`）。模型配置统一写在 `models.text` 和 `models.image` 下；运行时需要传给模型进程时，再由程序注入 `MOSS_MODEL_BASE_URL` / `MOSS_MODEL_AUTH_TOKEN`。
-
-本地会话使用桌面端模型配置，远程会话只使用服务端模型配置，客户端不能覆盖服务端的模型或凭据。
-没有内置文本模型默认值；未配置 `models.text.model` 时会提示补充配置。
-
-CLI 也会读取当前项目的 `.moss/settings.json`（项目共享）和
-`.moss/settings.local.json`（本机配置）。目录信任记录独立保存在
-`~/.moss/moss.json` 的 `projects[绝对路径].hasTrustDialogAccepted` 中，信任父目录也适用于子目录。
-项目配置不能自行声明目录可信。启动 CLI 时可传入 `--trust-directory /path/to/project`
-（可重复），显式信任该目录及其子目录；仅对本次启动生效，不跳过工具权限检查。
-
-Desktop 顶部「终端 → 新会话 / 跟随会话」自动传入当前工作目录的信任参数，
-并固定使用 Moss 内置 Node；CLI 子命令的 PATH 也优先使用该 Node。
-「跟随会话」读写原会话的同一份 JSONL transcript。Desktop 打开过的本地会话会检查文件变化
-（约 1 秒），以完整落盘的记录刷新聊天，并在继续对话时从文件恢复上下文。
-
-### 配置示例
-
-```json
-{
-  "bypassPermissions": true,
-  "models": {
-    "text": {
-      "baseUrl": "https://model.example.com",
-      "apiKey": "your-model-api-key",
-      "model": "gpt-5.5",
-      "maxTurns": 100,
-      "thinking": {
-        "mode": "disabled",
-        "budgetTokens": 128000
-      }
-    },
-    "image": {
-      "provider": "openai",
-      "baseUrl": "https://image.example.com",
-      "apiKey": "your-image-api-key",
-      "model": "gpt-image-2"
-    }
-  }
-}
-```
-
-### 参数说明
-
-- **models.text.model**: 指定文本模型名称。
-- **models.text.baseUrl / models.text.apiKey**: 文本模型 API 地址和 key。
-- **models.text.maxTurns**: 单次会话的最大轮数。
-- **models.text.thinking**: 思考模式和 Token 预算。
-- **models.image**: 图片模型 provider、API 地址、key 和模型名称。
-- **bypassPermissions**: 是否跳过工具执行的权限确认（建议仅在受控环境下开启）。
-- **env**: 仅保留非模型运行环境变量；模型 API 地址和 key 不再写在这里。
-
-UI 的设置页面会以增量方式更新此文件，不会删除你手动添加的自定义 Key。
-
-### 多实例数据隔离
-
-Desktop 默认使用 `~/.moss`。为不同进程设置不同的 `MOSS_HOME`，可以在同一台机器上同时运行多个 Desktop：
-
-```bash
-# macOS
-MOSS_HOME="$HOME/.moss-work" /Applications/Moss.app/Contents/MacOS/Moss &
-MOSS_HOME="$HOME/.moss-test" /Applications/Moss.app/Contents/MacOS/Moss &
-```
-
-```powershell
-# Windows PowerShell
-$exe = "<Moss.exe 路径>"
-$env:MOSS_HOME = "$HOME\.moss-work"
-Start-Process $exe
-$env:MOSS_HOME = "$HOME\.moss-test"
-Start-Process $exe
-Remove-Item Env:MOSS_HOME
-```
-
-`MOSS_HOME` 会同时隔离设置、会话、项目、内存、Skill、连接器、App 数据、凭据、日志、缓存及 Electron 浏览器数据。不同目录使用独立的单实例锁；同一目录仍只允许运行一个 Desktop，避免并发写入同一份数据。
+[开发与贡献约定](AGENTS.md) · [Server API](server/API.md) · [部署目录](deploy/README.md) · [独立单用户 WebUI](deploy/webui/README.md)
