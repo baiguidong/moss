@@ -26,7 +26,7 @@ case "$ARCH" in
     ;;
 esac
 
-for command_name in bun curl npm tar; do
+for command_name in bun curl go npm tar; do
   command -v "$command_name" >/dev/null 2>&1 || {
     echo "$command_name is required" >&2
     exit 1
@@ -57,6 +57,8 @@ install -d \
   "$APP_ROOT/resources" \
   "$NODE_ROOT/bin"
 install -m 0644 "$ROOT_DIR/bin/moss-server.mjs" "$APP_ROOT/bin/moss-server.mjs"
+(cd "$ROOT_DIR/services/server-app-gateway" && CGO_ENABLED=0 GOOS=linux GOARCH="$ARCH" go build -trimpath -o "$APP_ROOT/bin/server-app-gateway" .)
+(cd "$ROOT_DIR" && bun build services/server-app-host/main.mjs --target=node --format=esm --outfile="$APP_ROOT/bin/server-app-host.mjs")
 cp -a "$ROOT_DIR/admin/dist" "$APP_ROOT/admin/dist"
 
 for resource in skills assistants; do

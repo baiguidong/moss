@@ -21,6 +21,25 @@ export function serverAppRoutes(
   rootDir: string,
   readBody: (req: IncomingMessage, max?: number) => Promise<Record<string, unknown>>,
 ) {
+  async function syncRuntime(id: string, revision?: number) {
+    const host = process.env.MOSS_SERVER_APP_HOST_URL
+    if (!host) return fail(503, '应用容器宿主未配置')
+    try {
+      const response = await fetch(new URL('/sync/' + id + (revision === undefined ? '' : '/prepare/' + revision), host), {
+        method: 'POST', headers: { authorization: 'Bearer ' + process.env.MOSS_SERVER_APP_GATEWAY_SECRET },
+        redirect: 'error', signal: AbortSignal.timeout(120000),
+      })
+      if (!response.ok) throw Error()
+    } catch {
+      return fail(503, '配置已保存，应用容器尚未就绪。宿主将自动重试，请检查宿主日志。')
+    }
+  }
+  async function requireInstaller(auth: Parameters<typeof authService.requireSystemAdmin>[0]) {
+    authService.requireSystemAdmin(auth)
+    const current = await authService.getUserOrNull(auth.userId, auth.orgId)
+    if (!(current?.role === 'admin' || current?.roles.some(role => role.systemKey === 'admin')))
+      return fail(403, '仅企业管理员可以安装、更新和卸载应用')
+  }
   const credentials = new ServerCredentialStore(rootDir)
   const audit = async (actor: Actor, instance: string, session: string, op: string, outcome: string) => {
     const id = randomUUID()
@@ -120,6 +139,14 @@ export function serverAppRoutes(
         return fail(403, '需要企业网关身份')
       }
       const input = await readBody(req, 8192)
+      if (path === '/internal/server-apps/runtime-plan') {
+        const rows = await db.prepare('SELECT id,revision,release_json,pending_json FROM server_apps').all()
+        return send(res, { apps: rows.flatMap(row => {
+          const { artifact } = parseSnapshot(row.release_json)
+          const pending = row.pending_json ? parseSnapshot(row.pending_json).artifact : undefined
+          return artifact ? [{ id: row.id, artifact, revision: Number(row.revision), pending }] : []
+        }) })
+      }
       if (path === '/internal/server-apps/finish') {
         if (!['ok', 'error', 'unknown'].includes(String(input.outcome))) return fail(400, '无效审计结果')
         await db
@@ -191,6 +218,7 @@ export function serverAppRoutes(
           user: auth.userId,
           key,
           adapter: release.adapter,
+          ...(release.artifact ? { packageDigest: release.artifact.sha256 } : {}),
           tools: release.tools,
           prompts: release.prompts,
           skillUris: release.skills.map((s) => s.uri),
@@ -251,6 +279,9 @@ export function serverAppRoutes(
     if (!auth) return fail(401, '请登录 Moss')
     if (admin) {
       const operation = path.split('/').at(-1)
+      if (['install', 'stage', 'rollback', 'discard', 'uninstall'].includes(operation || '')) {
+        await requireInstaller(auth)
+      }
       let scopes: string[]
       switch (operation) {
         case 'preview':
@@ -359,9 +390,8 @@ export function serverAppRoutes(
         return fail(400, '实例名称无效')
       const release = (await market(db)).apps.find((r) => r.id === body.id && r.version === body.version)
       if (!release) return fail(404, '市场中没有此发行版本')
-      return send(
-        res,
-        await db.transaction(async () => {
+      if (release.artifact && !process.env.MOSS_SERVER_APP_HOST_URL) return fail(503, '应用容器宿主未配置')
+      const installed = await db.transaction(async () => {
           const existing = await db
             .prepare('SELECT id, release_json FROM server_apps WHERE org_id=? AND product=? AND instance_name=?')
             .get(auth.orgId, release.id, instanceName)
@@ -378,8 +408,9 @@ export function serverAppRoutes(
             .run(id, auth.orgId, release.id, JSON.stringify(release), 'draft', instanceName)
           await audit(auth, id, '', 'install', 'ok')
           return { instanceId: id }
-        }),
-      )
+      })
+      if (release.artifact) await syncRuntime(String(installed.instanceId))
+      return send(res, installed)
     }
     const action =
       /^\/api\/v1\/admin\/server-apps\/([\w-]+)\/(configure|publish|disable|uninstall|stage|rollback|discard|audience|tool-audience)$/.exec(
@@ -392,9 +423,19 @@ export function serverAppRoutes(
     // A publisher may withdraw an update between staging and activation. Previously
     // activated snapshots remain eligible for the enterprise's explicit rollback.
     const before = verb === 'publish' ? await lookup(auth.orgId, id) : null
+    if (before?.pending_json) await requireInstaller(auth)
     const previousRelease = before?.previous_json ? parseSnapshot(before.previous_json) : null
     const onlineCheck = before?.pending_json && JSON.stringify(parseSnapshot(before.pending_json)) !== JSON.stringify(previousRelease)
     const catalog = verb === 'stage' || onlineCheck ? (await market(db)).apps : []
+    if (before?.pending_json && parseSnapshot(before.pending_json).artifact) {
+      if (!before.secret_ref || body.expectedRevision !== Number(before.revision))
+        return fail(409, '请配置企业 Key 并刷新后重试')
+      const pending = parseSnapshot(before.pending_json)
+      if (onlineCheck && !catalog.some(release => JSON.stringify(release) === JSON.stringify(pending)))
+        return fail(409, '待发布版本已撤回或发生变化')
+      await syncRuntime(id, Number(before.revision))
+    }
+    let runtimeChanged = false
     let oldRef = '',
       newRef = ''
     try {
@@ -440,6 +481,7 @@ export function serverAppRoutes(
           oldRef = String(row.secret_ref || '')
           await db.prepare('UPDATE server_apps SET secret_ref=? WHERE id=?').run(newRef, id)
         } else if (verb === 'uninstall') {
+          runtimeChanged = !!current.artifact
           oldRef = String(row.secret_ref || '')
           await db.prepare('DELETE FROM server_app_tool_audiences WHERE instance_id=?').run(id)
           await db.prepare('DELETE FROM server_app_audiences WHERE instance_id=?').run(id)
@@ -447,6 +489,7 @@ export function serverAppRoutes(
         } else {
           if (verb === 'publish' && !row.secret_ref) return fail(409, '请先配置企业 Key')
           if (verb === 'publish' && pending) {
+            runtimeChanged = !!(pending.artifact || current.artifact)
             if (
               (!row.previous_json || JSON.stringify(pending) !== JSON.stringify(parseSnapshot(row.previous_json))) &&
               !catalog.some((release) => JSON.stringify(release) === JSON.stringify(pending))
@@ -475,6 +518,7 @@ export function serverAppRoutes(
       throw error
     }
     if (oldRef) await credentials.remove('server-app', oldRef)
+    if (runtimeChanged) await syncRuntime(id)
     return send(res, { ok: true })
   }
 }

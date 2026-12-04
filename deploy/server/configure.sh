@@ -54,6 +54,7 @@ if [[ ! -f "$ENV_FILE" ]]; then
 fi
 
 apply_setting COMPOSE_PROJECT_NAME moss-server
+apply_setting MOSS_SERVER_APP_GATEWAY_SECRET "$(openssl rand -hex 32)"
 apply_setting MOSS_OFFLINE_INSTALL 0
 apply_setting MOSS_REGISTRY ghcr.io
 apply_setting MOSS_REGISTRY_USERNAME ''

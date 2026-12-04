@@ -12,6 +12,10 @@ const common = z.object({
   executionTarget: z.literal('server'),
   displayName: z.string().min(1).max(100),
   description: z.string().max(300),
+  artifact: z.object({
+    runtime: z.literal('node'), url: z.string().url().regex(/^https:\/\//),
+    sha256: z.string().regex(/^[a-f0-9]{64}$/), size: z.number().int().positive().max(10 * 1024 * 1024),
+  }).strict().optional(),
   adapter: z.string().regex(/^[a-z0-9/-]{1,80}$/),
 })
 const capabilities = common

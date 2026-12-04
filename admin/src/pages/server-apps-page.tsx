@@ -35,9 +35,10 @@ function matches(query: string, ...values: string[]) {
 }
 
 export default function ServerAppsPage() {
-  const { scopes } = useAuth()
+  const { user, scopes } = useAuth()
   const can = (scope: string) => hasAnyScope(scopes, ['admin:settings', 'server-apps:' + scope])
-  const install = can('install'),
+  const admin = user?.role === 'admin' || user?.roles.some(role => role.systemKey === 'admin')
+  const install = admin && can('install'),
     publish = can('publish'),
     configure = can('configure'),
     audit = can('audit')

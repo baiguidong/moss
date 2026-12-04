@@ -13,6 +13,7 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"regexp"
 	"slices"
 	"strings"
 	"time"
@@ -30,15 +31,16 @@ type gateway struct {
 	client         *http.Client
 }
 type grant struct {
-	denialCode string
-	AuditID    string   `json:"auditId"`
-	Adapter    string   `json:"adapter"`
-	User       string   `json:"user"`
-	Org        string   `json:"org"`
-	Key        string   `json:"key"`
-	Tools      []string `json:"tools"`
-	Prompts    []string `json:"prompts"`
-	SkillURIs  []string `json:"skillUris"`
+	PackageDigest string `json:"packageDigest"`
+	denialCode    string
+	AuditID       string   `json:"auditId"`
+	Adapter       string   `json:"adapter"`
+	User          string   `json:"user"`
+	Org           string   `json:"org"`
+	Key           string   `json:"key"`
+	Tools         []string `json:"tools"`
+	Prompts       []string `json:"prompts"`
+	SkillURIs     []string `json:"skillUris"`
 }
 type operation struct {
 	ID     json.RawMessage `json:"id"`
@@ -181,6 +183,9 @@ func canonicalRequest(body []byte) ([]byte, error) {
 	return json.Marshal(envelope)
 }
 
+var packageDigest = regexp.MustCompile(`^[0-9a-f]{64}$`)
+var installationID = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`)
+
 func (g *gateway) serve(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		w.Header().Set("Allow", "POST")
@@ -254,6 +259,15 @@ func (g *gateway) serve(w http.ResponseWriter, r *http.Request) {
 	}
 	defer done()
 	endpoint, ok := g.upstreams[policy.Adapter]
+	if policy.PackageDigest != "" {
+		id := r.PathValue("instance")
+		if !installationID.MatchString(id) || !packageDigest.MatchString(policy.PackageDigest) {
+			deny(w, 503)
+			return
+		}
+		endpoint = "http://app-" + strings.ReplaceAll(id, "-", "") + "-" + policy.PackageDigest[:16] + ":8080/mcp"
+		ok = true
+	}
 	if !ok {
 		deny(w, 503)
 		return

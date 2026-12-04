@@ -244,11 +244,49 @@ services:
     restart: unless-stopped
     networks: [moss-storage]
 
+  server-app-gateway:
+    image: ${MOSS_SERVER_IMAGE}
+    container_name: ${COMPOSE_PROJECT_NAME:-moss-server}-app-gateway
+    entrypoint: [/opt/moss/app/bin/server-app-gateway]
+    user: "0:0"
+    environment:
+      MOSS_SERVER_APP_CONTROL_URL: http://server:43127
+      MOSS_SERVER_APP_LISTEN: 0.0.0.0:43242
+      MOSS_SERVER_APP_GATEWAY_SECRET: ${MOSS_SERVER_APP_GATEWAY_SECRET}
+      MOSS_SERVER_APP_UPSTREAMS: '{}'
+      MOSS_SERVER_APP_RECEIPT_DIR: /receipts
+    volumes:
+      - ${MOSS_SERVER_HOME}/var/lib/server-app-receipts:/receipts
+    cap_drop: [ALL]
+    read_only: true
+    restart: unless-stopped
+    networks: [moss-server]
+
+  server-app-host:
+    image: ${MOSS_SERVER_IMAGE}
+    entrypoint: [/opt/moss/node/bin/node, /opt/moss/app/bin/server-app-host.mjs]
+    environment:
+      MOSS_SERVER_APP_CONTROL_URL: http://server:43127
+      MOSS_SERVER_APP_GATEWAY_SECRET: ${MOSS_SERVER_APP_GATEWAY_SECRET}
+      MOSS_APP_PROJECT: ${COMPOSE_PROJECT_NAME:-moss-server}
+      MOSS_APP_GATEWAY_CONTAINER: ${COMPOSE_PROJECT_NAME:-moss-server}-app-gateway
+      MOSS_APP_NODE_IMAGE: ${MOSS_APP_NODE_IMAGE:-node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb}
+      MOSS_APP_STATE: ${MOSS_SERVER_HOME}/var/lib/server-apps
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${MOSS_SERVER_HOME}/var/lib/server-apps:${MOSS_SERVER_HOME}/var/lib/server-apps
+    read_only: true
+    restart: unless-stopped
+    networks: [moss-server]
+
   server:
     image: ${MOSS_SERVER_IMAGE}
     depends_on:
       mysql: { condition: service_healthy }
     environment:
+      MOSS_SERVER_APP_HOST_URL: http://server-app-host:43243
+      MOSS_SERVER_APP_GATEWAY_URL: http://server-app-gateway:43242
+      MOSS_SERVER_APP_GATEWAY_SECRET: ${MOSS_SERVER_APP_GATEWAY_SECRET}
       MOSS_DB_USER: ${MOSS_DB_USER}
       MOSS_DB_PASSWORD: ${MOSS_DB_PASSWORD}
       HOME: /root

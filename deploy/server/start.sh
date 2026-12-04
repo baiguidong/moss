@@ -60,7 +60,7 @@ if ! ensure_new_api_admin_key; then
   die 'failed to configure New API gateway'
 fi
 log 'Starting Moss Server and cloud WebUI with HTTPS'
-if ! compose_up -d server web-gateway new-api-oidc-init new-api-user-sync; then
+if ! compose_up -d server server-app-gateway server-app-host web-gateway new-api-oidc-init new-api-user-sync; then
   show_failure_logs
   die 'failed to start Moss Server'
 fi

@@ -373,3 +373,9 @@ and legacy database schemas are not migrated.
 before executing it with the same configuration and environment. It shares an
 exclusive owner lock with Server, verifies objects outside a database transaction,
 and accepts the target in a short transaction after verification.
+
+## 服务端 App
+
+初次启动时业务 App 数量为零。server-app-host 管理 Docker 生命周期，server-app-gateway 核验员工调用权限后转发 MCP。管理员在市场安装应用时，宿主检查正式清单的签名所绑定的 ZIP 摘要，以固定的 Node 22 slim 镜像、非 root 用户启动一个容器。每个安装有独立网络。应用从只读 /app/server.mjs 启动，监听 8080，提供 /healthz 和 /mcp。
+
+业务文件写入 /data，宿主位置为 `$MOSS_SERVER_HOME/var/lib/server-apps/data/<安装 ID>`。Moss Server 管理凭据、授权和审计。准备版本时旧容器继续运行，发布版本时停止旧容器、备份该安装的数据、替换容器并检查健康状况。版本切换有短暂停机。备份在同级 backups 目录。代码回滚继续使用当前数据；如有不兼容的数据迁移，需由管理员恢复切换前的备份或使用业务系统自身的备份。卸载会回收容器和专属网络，保留业务目录；重新安装会获得新的安装 ID。生产备份应包含此目录和数据库。
