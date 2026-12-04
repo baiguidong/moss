@@ -193,6 +193,11 @@ func (s storage) restore(ctx context.Context, record *snapshot) error {
 	if err != nil {
 		return err
 	}
+	// os.Rename rejects an existing destination directory on Unix. The random
+	// name is under the host-only backups directory, so it is safe to reserve it first.
+	if err = os.Remove(rejected); err != nil {
+		return err
+	}
 	if err = os.Rename(s.data, rejected); err != nil && !errors.Is(err, os.ErrNotExist) {
 		return err
 	}
