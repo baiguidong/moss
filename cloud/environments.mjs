@@ -137,7 +137,11 @@ export class Environments {
     } else { await this.control(row, 'resume', {}); }
     const status = await this.ready(row, journal.previousVersion);
     if (journal.helper) await this.docker.removeHelper(journal.helper).catch(() => {});
-    return this.store.update(row.id, { state: 'ready', version: status.version, programImage: journal.previousProgramImage || row.programImage, upgrade: null, error: 'Interrupted update rolled back; original container retained.' });
+    return this.store.update(row.id, {
+      state: 'ready', version: status.version, programImage: journal.previousProgramImage || row.programImage,
+      upgrade: null, error: 'Interrupted update rolled back; original container retained.',
+      ...(journal.automatic ? { autoUpgrade: { image: journal.image, status: 'paused', reason: '上次升级中断，已回退' } } : {})
+    });
   }
   stop(id) {
     return this.locked(id, async () => {
@@ -153,33 +157,40 @@ export class Environments {
       return this.store.update(id, { state: 'stopped', desiredState: 'stopped' });
     });
   }
-  upgrade(id, imageReference) {
+  upgrade(id, imageReference, automatic) {
     return this.locked(id, async () => {
       let row = this.store.get(id); if (!row) throw new Error('Unknown environment');
       if (row.operation) throw new Error('快照维护任务正在进行');
+      if (automatic && (row.desiredState !== 'running' || row.upgrade || row.state !== 'ready')) throw new Error('等待环境就绪');
       if (row.upgrade) row = await this.recoverUpgrade(row);
       const info = await this.inspect(row); if (!info.State.Running) throw new Error('Start the cloud computer before upgrading');
       const base = await this.docker.image(row.programImage || info.Image), image = await this.docker.image(imageReference);
       for (const key of ['io.moss.web.runtime', 'io.moss.web.data-schema']) {
-        if (!base.Config.Labels?.[key] || base.Config.Labels[key] !== image.Config.Labels?.[key]) throw new Error('Runtime/schema compatibility differs; an in-place program update is not supported');
+        if (!base.Config.Labels?.[key] || base.Config.Labels[key] !== image.Config.Labels?.[key]) throw Object.assign(new Error('Runtime/schema compatibility differs; an in-place program update is not supported'), { pauseAutomatic: true });
       }
-      if (base.Architecture !== image.Architecture || image.Os !== 'linux') throw new Error('Release architecture mismatch');
+      if (base.Architecture !== image.Architecture || image.Os !== 'linux') throw Object.assign(new Error('Release architecture mismatch'), { pauseAutomatic: true });
       const version = image.Config.Labels['org.opencontainers.image.version'];
       if (!version) throw new Error('Image has no release version');
       const before = await this.control(row, 'status');
-      if (before.version === version) return { ...row, unchanged: true };
+      if (before.version === version) return { ...this.store.update(id, { version }), unchanged: true };
       const directory = `/opt/moss-releases/${image.Id.replace('sha256:', '')}`;
+      if (automatic && !automatic.eligible(before)) throw new Error('等待云电脑空闲或目标版本已变更');
       let helper; let previous; let switched = false;
+      await this.control(row, 'drain', {});
       try {
-        await this.control(row, 'drain', {});
         previous = await this.docker.exec(info.Id, ['node', '-e', 'const fs=require("fs");if(!fs.lstatSync("/opt/moss").isSymbolicLink())throw Error("Runtime does not support program switching");console.log(fs.realpathSync("/opt/moss"));']);
-        this.store.update(id, { state: 'upgrading', programDigest: null, upgrade: { image: image.Id, version, previous, previousVersion: before.version, previousProgramImage: row.programImage || info.Image, startedAt: Date.now() } });
+        this.store.update(id, { state: 'upgrading', programDigest: null, upgrade: { automatic: Boolean(automatic), image: image.Id, version, previous, previousVersion: before.version, previousProgramImage: row.programImage || info.Image, startedAt: Date.now() } });
         await this.docker.exec(info.Id, ['node', '-e', 'require("fs").mkdirSync(process.argv[1],{recursive:true})', directory]);
         helper = (await this.docker.create(`moss-release-${randomUUID()}`, { Image: image.Id, Labels: { 'io.moss.role': 'release-helper' }, Entrypoint: ['/bin/true'] })).Id;
         this.store.update(id, { upgrade: { ...this.store.get(id).upgrade, helper } });
         // Copy the real directory, not the image's /opt/moss symlink.
         await this.docker.putArchive(info.Id, directory, await this.docker.archive(helper, '/opt/moss-releases/bootstrap/.'));
         await this.docker.exec(info.Id, ['env', 'ELECTRON_RUN_AS_NODE=1', `${directory}/ui/node_modules/electron/dist/electron`, '--version']);
+        if (automatic) {
+          const final = await this.control(row, 'status');
+          if (!automatic.eligible({ ...final, maintenance: false })) throw new Error('云电脑状态或升级目标已变更');
+          await this.control(row, 'drain', {});
+        }
         switched = true; await this.switchProgram(info.Id, directory);
         await this.docker.restart(info.Id);
         await this.ready(row, version);
@@ -190,6 +201,7 @@ export class Environments {
           catch (rollbackError) { this.store.update(id, { state: 'error', error: `${error.message}; rollback: ${rollbackError.message}` }); throw rollbackError; }
         } else { await this.control(row, 'resume', {}).catch(() => {}); }
         this.store.update(id, { state: 'ready', error: error.message, upgrade: null });
+        if (switched) error.pauseAutomatic = true;
         throw error;
       } finally { if (helper) await this.docker.removeHelper(helper).catch(() => {}); }
     });

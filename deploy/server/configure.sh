@@ -59,6 +59,9 @@ apply_setting MOSS_OFFLINE_INSTALL 0
 apply_setting MOSS_REGISTRY ghcr.io
 apply_setting MOSS_REGISTRY_USERNAME ''
 apply_setting MOSS_SERVER_IMAGE ''
+apply_setting MOSS_CLOUD_UPGRADE_IDLE_SECONDS 600
+apply_setting MOSS_LOCAL_WORKER_ENABLED 1
+[[ "$(read_file_value "$ENV_FILE" MOSS_LOCAL_WORKER_ENABLED)" =~ ^[01]$ ]] || { echo 'MOSS_LOCAL_WORKER_ENABLED must be 0 or 1' >&2; exit 1; }
 apply_setting MOSS_CLOUD_MAX_USERS 20
 apply_setting MOSS_CLOUD_CPUS 1
 apply_setting MOSS_CLOUD_MEMORY_MB 1024
@@ -252,6 +255,15 @@ if [[ ! -f "$cert_path" || ! -f "$key_path" || "$cert_host" != "$public_host" ]]
     -subj "/CN=$public_host" -addext "subjectAltName=$certificate_san" \
     -keyout "$key_path" -out "$cert_path" >/dev/null 2>&1
   printf '%s\n' "$public_host" > "$cert_host_path"
+fi
+
+# Only the public Worker certificate is mounted by the router.
+local_identity="$ROOT_DIR/local-worker"
+install -d -m 0700 "$local_identity"
+if [[ ! -s "$local_identity/server.crt" || ! -s "$local_identity/server.key" ]]; then
+  openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 825 \
+    -subj /CN=cloud-worker -addext subjectAltName=DNS:cloud-worker \
+    -keyout "$local_identity/server.key" -out "$local_identity/server.crt" >/dev/null 2>&1
 fi
 
 chmod 0600 "$ENV_FILE" "$config_path" "$settings_path" "$key_path" "$cert_host_path"

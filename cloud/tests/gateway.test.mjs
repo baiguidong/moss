@@ -4,7 +4,7 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { startGateway } from '../gateway.mjs';
+import { startWorkerRuntime } from '../worker-runtime.mjs';
 const listen = async server => { await new Promise(resolve => server.listen(0, '127.0.0.1', resolve)); return `http://127.0.0.1:${server.address().port}`; };
 const respond = (res, data) => { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(data)); };
 test('gateway authenticates routing, strips client credentials, closes WS on logout, persists mapping', async t => {
@@ -38,7 +38,7 @@ test('gateway authenticates routing, strips client credentials, closes WS on log
   host.on('upgrade', (req, socket) => { upstreamSockets.add(socket); socket.on('error', () => {}); socket.on('close', () => upstreamSockets.delete(socket)); socket.write('HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\nUpgrade: websocket\r\n\r\n'); });
   const authBase = await listen(auth), hostBase = await listen(host);
   const env = { MOSS_CLOUD_STATE: dir, MOSS_WEB_ORIGIN: 'https://portal.example', MOSS_WEB_AUTH_SERVER: authBase, MOSS_WEB_IMAGE: 'test', MOSS_WEB_HOST: '127.0.0.1', MOSS_WEB_PORT: '0' };
-  let gateway = await startGateway({ env, docker: {}, rendererRoot: path.join(dir, 'renderer') });
+  let gateway = await startWorkerRuntime({ env, docker: {}, rendererRoot: path.join(dir, 'renderer') });
   const adapters = () => {
     gateway.computers.ensure = async id => { const row = gateway.store.ensure(id); return gateway.store.update(row.id, { containerId: row.id, state: 'ready' }); };
     gateway.computers.target = async () => hostBase;
@@ -145,7 +145,7 @@ test('gateway authenticates routing, strips client credentials, closes WS on log
   revokedHost = null;
   const ids = gateway.store.all().map(r => r.containerId);
   await gateway.close();
-  gateway = await startGateway({ env, docker: {}, rendererRoot: path.join(dir, 'renderer') }); adapters();
+  gateway = await startWorkerRuntime({ env, docker: {}, rendererRoot: path.join(dir, 'renderer') }); adapters();
   assert.deepEqual(gateway.store.all().map(r => r.containerId), ids);
   assert.equal((await fetch(base() + '/api/auth', { headers: { Cookie: cb } })).status, 200);
   assert.equal((await (await fetch(base() + '/api/auth', { headers: { Cookie: cb } })).json()).authenticated, false);
@@ -157,7 +157,7 @@ test('gateway executable starts through the versioned image symlink', async t =>
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-gateway-launch-'));
   const launcher = path.join(dir, 'gateway.mjs');
   await fs.symlink(fileURLToPath(new URL('../gateway.mjs', import.meta.url)), launcher);
-  const child = spawn(process.execPath, [launcher], { env: { ...process.env, MOSS_CLOUD_STATE: path.join(dir, 'state'), MOSS_WEB_ORIGIN: 'http://localhost', MOSS_WEB_AUTH_SERVER: 'http://localhost', MOSS_WEB_IMAGE: 'unused-test-image', MOSS_WEB_PORT: '0' }, stdio: ['ignore', 'pipe', 'pipe'] });
+  const child = spawn(process.execPath, [launcher], { env: { ...process.env, MOSS_CLOUD_STATE: path.join(dir, 'state'), MOSS_WEB_ORIGIN: 'http://localhost', MOSS_WEB_AUTH_SERVER: 'http://localhost', MOSS_WEB_IMAGE: 'unused-test-image', MOSS_LOCAL_WORKER_ENABLED: '0', MOSS_WEB_PORT: '0' }, stdio: ['ignore', 'pipe', 'pipe'] });
   t.after(async () => { child.kill(); await fs.rm(dir, { recursive: true, force: true }); });
   let errors = ''; child.stderr.on('data', data => errors += data);
   const exited = new Promise(resolve => child.once('exit', resolve));
@@ -179,7 +179,7 @@ test('opaque OAuth and resource routes select the registered Host without login 
   });
   const hostBase = await listen(host);
   const env = { MOSS_CLOUD_STATE: dir, MOSS_WEB_ORIGIN: 'https://portal.example', MOSS_WEB_PREVIEW_DOMAIN: 'preview.example', MOSS_WEB_AUTH_SERVER: 'https://auth.example', MOSS_WEB_IMAGE: 'test', MOSS_WEB_HOST: '127.0.0.1', MOSS_WEB_PORT: '0' };
-  const gateway = await startGateway({ env, docker: {}, rendererRoot: dir });
+  const gateway = await startWorkerRuntime({ env, docker: {}, rendererRoot: dir });
   t.after(async () => { await gateway.close(); await new Promise(resolve => host.close(resolve)); await fs.rm(dir, { recursive: true, force: true }); });
   const row = gateway.store.ensure({ user: { id: 'alice' }, organization: { id: 'org' } });
   gateway.computers.target = async selected => { assert.equal(selected.id, row.id); return hostBase; };
@@ -224,7 +224,7 @@ test('cloud heartbeat supplies a private streaming Router endpoint with the user
     req.socket.once('close', () => res.destroy());
   });
   const upstream = await listen(backend);
-  const gateway = await startGateway({ env: {
+  const gateway = await startWorkerRuntime({ env: {
     MOSS_WEB_ORIGIN: 'https://moss.example', MOSS_WEB_AUTH_SERVER: upstream, MOSS_WEB_IMAGE: 'test',
     MOSS_CLOUD_MODEL_UPSTREAM: upstream, MOSS_CLOUD_MODEL_PORT: '0', MOSS_CLOUD_STATE: dir,
     MOSS_WEB_HOST: '127.0.0.1', MOSS_WEB_PORT: '0',
@@ -252,4 +252,34 @@ test('cloud heartbeat supplies a private streaming Router endpoint with the user
   const reader = stream.body.getReader();
   assert.equal(new TextDecoder().decode((await reader.read()).value), 'data: first\n\n');
   await reader.cancel();
+});
+
+test('the controller cannot allocate a local environment when its Worker pool is empty', async t => {
+  const { startGateway } = await import('../gateway.mjs');
+  const { DatabaseSync } = await import('node:sqlite');
+  const state = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-controller-'));
+  const auth = http.createServer((req, res) => respond(res, req.url === '/api/v1/auth/me' ? { user: { id: 'alice' } } : { hosts: [] }));
+  const origin = 'https://portal.example';
+  const gateway = await startGateway({ env: {
+    MOSS_WEB_AUTH_SERVER: await listen(auth), MOSS_WEB_IMAGE: 'test', MOSS_LOCAL_WORKER_ENABLED: '0',
+    MOSS_CLOUD_STATE: state, MOSS_WEB_ORIGIN: origin, MOSS_WEB_HOST: '127.0.0.1', MOSS_WEB_PORT: '0'
+  } });
+  t.after(async () => {
+    await gateway.close();
+    await new Promise(resolve => auth.close(resolve));
+    await fs.rm(state, { recursive: true, force: true });
+  });
+  const base = 'http://127.0.0.1:' + gateway.server.address().port;
+  const response = await fetch(base + '/api/desktop/login', {
+    method: 'POST', headers: { Origin: origin, Authorization: 'Bearer test' }, body: '{}'
+  });
+  assert.equal(response.status, 503);
+  assert.match((await response.json()).error, /没有可用的云电脑节点/);
+  assert.equal((await fetch(base + '/v1/environments')).status, 404);
+  assert.equal((await fetch(base + '/_moss-auth/web-config')).status, 404);
+  const db = new DatabaseSync(path.join(state, 'environments.sqlite'), { readOnly: true });
+  try {
+    assert.equal(db.prepare("SELECT name FROM sqlite_master WHERE name='environments'").get(), undefined);
+    assert.equal(db.prepare('SELECT count(*) AS n FROM worker_placements').get().n, 0);
+  } finally { db.close(); }
 });

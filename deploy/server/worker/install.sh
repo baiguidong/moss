@@ -23,6 +23,7 @@ elif [[ ! -f identity/control-ca.pem ]]; then
   cp /etc/ssl/certs/ca-certificates.crt identity/control-ca.pem
 fi
 printf 'MOSS_WEB_IMAGE=%s\nMOSS_WORKER_ADDRESS=%s\nMOSS_WORKER_ID=%s\nMOSS_CLOUD_MAX_USERS=%s\n' "${MOSS_WEB_IMAGE:?}" "$address" "$id" "${MOSS_CLOUD_MAX_USERS:-$(existing MOSS_CLOUD_MAX_USERS)}" > .env.tmp
+printf 'MOSS_OFFLINE_INSTALL=%s\nMOSS_CLOUD_UPGRADE_IDLE_SECONDS=%s\n' "${MOSS_OFFLINE_INSTALL:-$(existing MOSS_OFFLINE_INSTALL)}" "${MOSS_CLOUD_UPGRADE_IDLE_SECONDS:-$(existing MOSS_CLOUD_UPGRADE_IDLE_SECONDS)}" >> .env.tmp
 mv .env.tmp .env
 install -m 0644 "$src/compose.yaml" compose.yaml
 if [[ ! -s identity/binding.json ]]; then
@@ -32,7 +33,7 @@ if [[ ! -s identity/binding.json ]]; then
 else
   rm -f pair.json
 fi
-if [[ "${MOSS_OFFLINE_INSTALL:-0}" == 1 ]]; then
+if [[ "$(existing MOSS_OFFLINE_INSTALL)" == 1 ]]; then
   docker compose up -d --pull never --wait
 else
   docker compose up -d --wait

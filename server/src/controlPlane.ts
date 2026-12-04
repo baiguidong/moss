@@ -67,7 +67,7 @@ export async function handleControlPlaneRoute({ req, res, url, auth, authService
     const environments = (cloudAvailable ? cloud.data as Record<string, unknown>[] : [])
       .filter(row => row.orgId === auth.orgId && names.has(String(row.userId)))
       .map(row => ({ id: row.id, userId: row.userId, owner: names.get(String(row.userId)),
-        workerId: row.workerId, version: row.version, state: row.state }))
+        workerId: row.workerId, version: row.version, state: row.state, autoUpgrade: row.autoUpgrade }))
     writeJson(res, 200, {
       hosts: hostRows.filter(row => names.has(String(row.userId))).map(row => ({ ...row, owner: names.get(String(row.userId)) })),
       environments, cloudAvailable,

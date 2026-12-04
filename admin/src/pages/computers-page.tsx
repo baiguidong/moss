@@ -69,7 +69,9 @@ export default function ComputersPage() {
           <div className="space-y-5 px-4 pb-6 text-sm"><dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2">
             <dt>电脑 ID</dt><dd className="break-all font-mono text-xs">{detail.id}</dd>
             {detail.environment && <><dt>Worker 节点</dt><dd>{workerName(detail.environment.workerId)}</dd><dt>环境状态</dt><dd>{environmentStates[detail.environment.state] || detail.environment.state}</dd>
-            <dt>环境登记版本</dt><dd>{detail.environment.version || '未知'}</dd></>}
+            <dt>环境登记版本</dt><dd>{detail.environment.version || '未知'}</dd>
+            {detail.environment.autoUpgrade?.targetVersion && <><dt>目标版本</dt><dd>{detail.environment.autoUpgrade.targetVersion}</dd></>}
+            {detail.environment.autoUpgrade && <><dt>自动升级</dt><dd>{detail.environment.autoUpgrade.status === 'current' ? '已是目标版本' : detail.environment.autoUpgrade.status === 'paused' ? '已暂停' : '等待中'} · {detail.environment.autoUpgrade.reason}</dd></>}</>}
             <dt>Host 上报版本</dt><dd>{detail.host?.version || '尚未上报'}</dd>
             <dt>最后心跳</dt><dd>{detail.host ? new Date(detail.host.lastSeen).toLocaleString() : '尚未上报'}</dd></dl>
             {detail.host && <ComputerControls key={detail.id} host={detail.host} admin={admin} scopes={scopes} own={detail.host.userId === user?.id} refresh={refresh} />}

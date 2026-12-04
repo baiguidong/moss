@@ -4,6 +4,7 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"crypto/sha256"
 	"crypto/subtle"
 	"crypto/tls"
@@ -130,7 +131,22 @@ func run() error {
 	dir := workerDir()
 	upstream, _ := url.Parse("http://127.0.0.1:43128")
 	w := &worker{dir: dir, bound: make(chan binding, 1), proxy: httputil.NewSingleHostReverseProxy(upstream)}
-	if data, e := os.ReadFile(filepath.Join(dir, "binding.json")); e == nil {
+	if clientCert := os.Getenv("MOSS_LOCAL_CONTROL_CERT"); clientCert != "" {
+		public, err := os.ReadFile(clientCert)
+		if err != nil {
+			return err
+		}
+		cert, err := certificate(string(public))
+		if err != nil {
+			return err
+		}
+		endpoint := os.Getenv("MOSS_WEB_ORIGIN")
+		if !origin(endpoint) {
+			return errors.New("expected HTTPS control origin")
+		}
+		w.peer = cert.Raw
+		w.bound <- binding{Certificate: string(public), Origin: endpoint, Control: endpoint, Preview: os.Getenv("MOSS_WEB_PREVIEW_DOMAIN")}
+	} else if data, e := os.ReadFile(filepath.Join(dir, "binding.json")); e == nil {
 		var b binding
 		if e = json.Unmarshal(data, &b); e != nil {
 			return e
@@ -152,12 +168,14 @@ func run() error {
 	sig := make(chan os.Signal, 1)
 	signal.Notify(sig, os.Interrupt, syscall.SIGTERM)
 	defer signal.Stop(sig)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
 	var child *exec.Cmd
 	childDone := make(chan error, 1)
 	for {
 		select {
 		case b := <-w.bound:
-			child = exec.Command("node", "/opt/moss/cloud/gateway.mjs")
+			child = exec.Command("node", "/opt/moss/cloud/worker-runtime.mjs")
 			child.Env = append(os.Environ(), "MOSS_WEB_ORIGIN="+b.Origin, "MOSS_WEB_AUTH_SERVER="+b.Control, "MOSS_CLOUD_MODEL_UPSTREAM="+b.Control, "MOSS_WEB_PREVIEW_DOMAIN="+b.Preview, "MOSS_CLOUD_NODE_RUNTIME=1")
 			if b.ControlCA != "" {
 				caPath := filepath.Join(dir, "joined-control-ca.pem")
@@ -171,12 +189,14 @@ func run() error {
 			if e := child.Start(); e != nil {
 				return e
 			}
+			go scheduleChecks(ctx)
 			go func(cmd *exec.Cmd) { childDone <- cmd.Wait() }(child)
 		case e := <-childDone:
 			return fmt.Errorf("node runtime exited: %v", e)
 		case e := <-serviceDone:
 			return e
 		case <-sig:
+			cancel()
 			srv.Close()
 			if child != nil {
 				child.Process.Signal(syscall.SIGTERM)

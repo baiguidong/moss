@@ -49,6 +49,10 @@ elif [[ "${MOSS_OFFLINE_INSTALL:-0}" == 1 ]]; then
   done <<< "$images"
 fi
 
+web_image_id="$(docker image inspect -f '{{.Id}}' "$(env_value MOSS_WEB_IMAGE)")"
+[[ "$web_image_id" =~ ^sha256:[a-f0-9]{64}$ ]] || die 'Cannot resolve WebUI release image'
+set_env_value MOSS_WEB_IMAGE_ID "$web_image_id"
+
 "$SCRIPT_DIR/scripts/cleanup-legacy.sh"
 log 'Starting New API'
 if ! compose_up -d mysql new-api; then
@@ -60,7 +64,7 @@ if ! ensure_new_api_admin_key; then
   die 'failed to configure New API gateway'
 fi
 log 'Starting Moss Server and cloud WebUI with HTTPS'
-if ! compose_up -d server server-app-gateway server-app-host web-gateway new-api-oidc-init new-api-user-sync; then
+if ! compose_up -d server server-app-gateway server-app-host web-gateway cloud-worker new-api-oidc-init new-api-user-sync; then
   show_failure_logs
   die 'failed to start Moss Server'
 fi
@@ -72,6 +76,14 @@ if ! compose_up -d --force-recreate nginx; then
   die 'failed to start Moss Server reverse proxy'
 fi
 wait_for_server
+if [[ "$(env_value MOSS_LOCAL_WORKER_ENABLED)" == 1 ]]; then
+  for attempt in $(seq 1 60); do
+    if compose exec -T web-gateway curl -fsS --unix-socket /run/moss-workers/admin.sock http://localhost/workers \
+        | jq -e 'any(.[]; .id == "local" and .online)' >/dev/null; then break; fi
+    [[ "$attempt" != 60 ]] || die 'Local cloud Worker did not become ready'
+    sleep 2
+  done
+fi
 if ! "$SCRIPT_DIR/scripts/cloud-storage-init.sh"; then
   echo 'Cloud storage initialization failed. Moss Server remains available; rerun scripts/cloud-storage-init.sh to retry.' >&2
 fi

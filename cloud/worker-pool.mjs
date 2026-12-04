@@ -18,8 +18,16 @@ export class WorkerPool {
     this.db
       .exec(`CREATE TABLE IF NOT EXISTS workers(id TEXT PRIMARY KEY, endpoint TEXT UNIQUE NOT NULL, ca TEXT NOT NULL, capacity INTEGER NOT NULL, accepting INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS worker_join_tickets(hash TEXT PRIMARY KEY, expires INTEGER NOT NULL, claimant TEXT, completed INTEGER NOT NULL DEFAULT 0);
-      CREATE TABLE IF NOT EXISTS local_worker_settings(id INTEGER PRIMARY KEY CHECK(id=1),capacity INTEGER NOT NULL,accepting INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS worker_placements(owner TEXT PRIMARY KEY, worker TEXT NOT NULL REFERENCES workers(id));`);
+  }
+  registerLocal(certPath = '/run/local-worker.crt', trustDir = '/run/local-trust') {
+    if (this.env.MOSS_LOCAL_WORKER_ENABLED === '0') return;
+    const ca = new X509Certificate(fs.readFileSync(certPath)).toString();
+    const { cert } = this.credentials();
+    fs.writeFileSync(path.join(trustDir, 'controller.crt.tmp'), cert);
+    fs.renameSync(path.join(trustDir, 'controller.crt.tmp'), path.join(trustDir, 'controller.crt'));
+    this.db.prepare(`INSERT INTO workers VALUES('local','https://cloud-worker:9443',?,?,1)
+      ON CONFLICT(id) DO UPDATE SET endpoint=excluded.endpoint,ca=excluded.ca`).run(ca, this.store.maxUsers);
   }
   nodes() {
     return this.db
@@ -27,19 +35,6 @@ export class WorkerPool {
         'SELECT id,endpoint,capacity,accepting,(SELECT count(*) FROM worker_placements WHERE worker=workers.id) AS assigned FROM workers ORDER BY id'
       )
       .all();
-  }
-  local() {
-    const configured = this.db.prepare('SELECT capacity,accepting FROM local_worker_settings WHERE id=1').get();
-    const assigned = this.db.prepare('SELECT count(*) AS n FROM environments').get().n;
-    return {
-      id: 'local',
-      endpoint: '',
-      assigned,
-      online: true,
-      capacity: this.store.maxUsers,
-      accepting: Number(this.env.MOSS_CLOUD_LOCAL_ACCEPTING !== '0'),
-      ...configured
-    };
   }
   async status() {
     const nodes = await Promise.all(
@@ -52,7 +47,7 @@ export class WorkerPool {
         }
       })
     );
-    return [this.local(), ...nodes];
+    return nodes;
   }
   credentials() {
     if (this.clientIdentity) return this.clientIdentity;
@@ -112,7 +107,7 @@ export class WorkerPool {
             body += chunk;
             if (body.length > 131072) throw new Error('Worker response too large');
           }
-          if (res.statusCode >= 300) throw new Error(`Worker ${node.id} returned ${res.statusCode}`);
+          if (res.statusCode >= 300) throw Object.assign(new Error(`Worker ${node.id} returned ${res.statusCode}`), { workerStatus: res.statusCode });
           resolve({ body: body ? JSON.parse(body) : null, headers: res.headers });
         } catch (e) {
           reject(e);
@@ -201,13 +196,6 @@ export class WorkerPool {
   configure(id, capacity, accepting) {
     if (!Number.isSafeInteger(capacity) || capacity < 1 || capacity > 10000 || typeof accepting !== 'boolean')
       throw new Error('Invalid worker settings');
-    if (id === 'local') {
-      this.db
-        .prepare('INSERT OR REPLACE INTO local_worker_settings VALUES(1,?,?)')
-        .run(capacity, Number(accepting));
-      this.store.maxUsers = capacity;
-      return this.local();
-    }
     if (
       !this.db.prepare('UPDATE workers SET capacity=?,accepting=? WHERE id=?').run(capacity, Number(accepting), id)
         .changes
@@ -220,46 +208,43 @@ export class WorkerPool {
   }
   async place(identity) {
     const owner = ownerKey(identity);
-    const localId = 'env-' + createHash('sha256').update(owner).digest('hex').slice(0, 24);
     const existing = () =>
       this.db
         .prepare('SELECT workers.* FROM worker_placements JOIN workers ON workers.id=worker WHERE owner=?')
         .get(owner);
-    if (this.store.get(localId)) return null;
     const pinned = existing();
     if (pinned) return pinned;
-    const nodes = this.nodes().filter((n) => n.accepting && n.assigned < n.capacity);
+    const nodes = this.nodes().filter((n) => !(n.id === 'local' && this.env.MOSS_LOCAL_WORKER_ENABLED === '0') && n.accepting && n.assigned < n.capacity);
     const live = new Map();
     await Promise.all(
       nodes.map(async (n) => {
         try {
           const { body } = await this.json(this.get(n.id), '/healthz', undefined, {}, 2000);
-          if (body.protocol === 1 && Number.isSafeInteger(body.capacity)) live.set(n.id, body.capacity);
+          if (body.protocol === 1 && (!this.env.MOSS_WEB_IMAGE_ID || body.releaseProtocol === 1) && Number.isSafeInteger(body.capacity)) live.set(n.id, body.capacity);
         } catch {}
       })
     );
     // No await between checking capacity and persisting the reservation. The
     // controller lease and the unique owner key serialize concurrent logins.
     this.store.assertLease();
-    if (this.store.get(localId)) return null;
     const assigned = existing();
     if (assigned) return assigned;
-    const local = this.local();
-    this.store.maxUsers = local.capacity;
     const options = this.nodes()
       .map((n) => ({ ...n, capacity: Math.min(n.capacity, live.get(n.id) || 0) }))
       .filter((n) => n.accepting && n.assigned < n.capacity);
-    if (local.accepting && local.assigned < local.capacity) options.push(local);
     options.sort((a, b) => a.assigned / a.capacity - b.assigned / b.capacity || a.id.localeCompare(b.id));
     if (!options.length) throw new Error('没有可用的云电脑节点或节点配额已满');
-    if (options[0].id === 'local') {
-      this.store.ensure(identity);
-      return null;
-    }
     this.db.prepare('INSERT INTO worker_placements VALUES(?,?)').run(owner, options[0].id);
     return this.get(options[0].id);
   }
+  async syncTarget(node) {
+    if (this.env.MOSS_WEB_IMAGE_ID)
+      await this.json(node, '/v1/update-target', { image: this.env.MOSS_WEB_IMAGE_ID, ref: this.env.MOSS_WEB_IMAGE });
+  }
   async login(node, accessToken, management) {
+    // Keep an already assigned user on an older node during a rolling deployment.
+    try { await this.syncTarget(node); }
+    catch (error) { if (error.workerStatus !== 404) throw error; }
     const r = await this.json(
       node,
       '/api/desktop/login',

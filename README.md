@@ -47,8 +47,10 @@ curl -fL --retry 3 -o install-moss-server.sh https://github.com/baiguidong/moss/
 ![Moss 团队部署。181 运行 HTTPS 入口、控制服务、Web Gateway、本机云电脑、企业 App 与基础设施。180 通过内网 9443 提供更多云电脑。](docs/images/deployment.svg)
 
 - **用户请求**经 Nginx 的 HTTPS 入口进入。Moss Server 负责身份、授权和管理 API。Web Gateway 把浏览器会话转到该用户所属的云电脑。模型请求通过 New API 路由。
-- **云电脑**按用户分配。控制主机默认也运行个人容器。扩容后，Web Gateway 可以通过双向 TLS 调用远程 Go Worker，由它操作所在主机的 Docker。网关的 SQLite 卷保存节点和用户归属，个人文件保存在所属节点。新增节点能承接新用户，已有用户继续使用原环境。
+- **云电脑**按用户分配。控制主机默认自带 Go Worker。Web Gateway 通过双向 TLS 将请求发给所属 Worker，本机与跨机使用同一套协议。每个 Worker 只操作自己主机上的 Docker。网关的 SQLite 卷保存节点和用户归属，个人文件保存在所属节点。新增节点能承接新用户，已有用户继续使用原环境。
 - **企业 App** 由 Go App Host 安装和管理，Go App Gateway 校验授权并转发工具调用。默认部署包含 MySQL、Silo 对象存储和 Redis。[企业 App 架构](docs/server-app-platform-architecture.md) · [云存储](docs/cloud-storage.md)
+
+控制端部署时记录 WebUI 镜像 ID。各 Worker 后台检查版本，等用户断开、任务结束并连续空闲后，在原容器中更新程序。管理后台的电脑详情显示升级状态。默认空闲窗口为 10 分钟。[升级方案与配置](docs/cloud-computer-auto-upgrade.md)
 
 ### 加入 Worker
 

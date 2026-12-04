@@ -43,7 +43,7 @@ const marker = async (id, system, home) => docker.exec(id, ['node', '-e', 'const
 const read = (id, file) => docker.exec(id, ['cat', file]);
 try {
   await docker.createVolume(state, labels); await docker.createVolume(archives, labels);
-  await docker.create(gateway, { Image: image, User: '0', Entrypoint: ['node', '/opt/moss/cloud/gateway.mjs'], Cmd: [], Labels: labels,
+  await docker.create(gateway, { Image: image, User: '0', Entrypoint: ['node', '/opt/moss/cloud/worker-runtime.mjs'], Cmd: [], Labels: labels,
     Env: [`MOSS_WEB_ORIGIN=${origin}`, `MOSS_WEB_IMAGE=${image}`, `MOSS_WEB_TOKEN=${token}`, `MOSS_CLOUD_GATEWAY_CONTAINER=${gateway}`, 'MOSS_CLOUD_STATE=/state', 'MOSS_CLOUD_SNAPSHOTS=/snapshots', 'MOSS_CLOUD_CPUS=2', 'MOSS_CLOUD_MEMORY_MB=2048'],
     HostConfig: { Binds: [`${state}:/state`, `${archives}:/snapshots`, '/var/run/docker.sock:/var/run/docker.sock'], PortBindings: { '43128/tcp': [{ HostIp: '127.0.0.1', HostPort: new URL(origin).port }] }, CapDrop: ['ALL'], Sysctls: { 'net.ipv4.ip_forward': '0', 'net.ipv6.conf.all.forwarding': '0' } } });
   await docker.start(gateway); await ready(); await login();

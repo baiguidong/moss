@@ -1,3 +1,4 @@
+import { createInterface } from 'node:readline';
 import http from 'node:http';
 import { pipeline } from 'node:stream/promises';
 
@@ -26,6 +27,14 @@ export class Docker {
   }
   commit(id, reference) { return this.request('POST', `/commit?container=${encodeURIComponent(id)}&repo=${encodeURIComponent(reference)}&pause=false`); }
   saveImage(id) { return this.request('GET', `/images/${encodeURIComponent(id)}/get`, undefined, { stream: true, timeout: 3600000 }); }
+  async pull(ref) {
+    const response = await this.request('POST', '/images/create?fromImage=' + encodeURIComponent(ref), undefined, { stream: true, timeout: 600000 });
+    for await (const line of createInterface({ input: response })) {
+      if (!line) continue;
+      const event = JSON.parse(line);
+      if (event.error) throw new Error(event.error);
+    }
+  }
   async loadImage(input) {
     const response = await this.request('POST', '/images/load?quiet=1', undefined, { input, stream: true, timeout: 3600000 });
     let output = ''; for await (const chunk of response) { output += chunk; if (output.length > 1024 * 1024) throw new Error('Image load response too large'); }

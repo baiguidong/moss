@@ -24,7 +24,7 @@ flowchart LR
 
 UI 和业务处理器共用，传输分别使用 Electron IPC 与 HTTP/WS。Host 暂时仍为完整 Electron 主进程，Linux 使用 headless 平台且不创建 BrowserWindow；不启动 Moss renderer、Xvfb 或整个桌面。镜像保留 Electron 动态链接所需系统库，它们不意味着云端绘制客户界面。未来可逐步将 Host 服务抽离 Electron，不先重写全部业务。
 
-`cloud/gateway.mjs` 是独立 Node 网关，与用户 Host 使用同一发布镜像。网关负责账号认证、环境目录、代理、资源限制和受控程序升级。网关独占 Docker socket；用户容器没有该 socket，也不接入其他用户的桥接网络。
+`cloud/gateway.mjs` 是独立 Node 网关，与用户 Host 使用同一发布镜像。网关负责登录、节点分配和会话转发。各节点上的 Go Worker 启动 `cloud/worker-runtime.mjs`，通过本机 Docker socket 管理用户环境、资源限制、快照和程序升级。用户容器使用独立的桥接网络。
 
 ## 登录与环境身份
 

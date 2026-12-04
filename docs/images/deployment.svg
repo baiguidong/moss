@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 724" width="1040" height="724" role="img" aria-labelledby="title desc">
 <title id="title">Moss 单机部署与远程 Worker</title>
-<desc id="desc">181 上的 Nginx 接收 HTTPS 请求，转交控制服务、Web Gateway 或模型路由。Web Gateway 管理本机云电脑，并通过 9443 调用 180 上的 Worker。各计算主机通过本机 Docker 运行用户容器。基础设施默认随 181 部署。</desc>
+<desc id="desc">181 上的 Nginx 接收 HTTPS 请求，转交控制服务、Web Gateway 或模型路由。Web Gateway 通过双向 TLS 调用本机和远程 Worker。各计算主机通过本机 Docker 运行用户容器。基础设施默认随 181 部署。</desc>
 <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#376b58"/></marker></defs>
 <style>text{font-family:Inter,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#153c30}.host{font-size:21px;font-weight:700}.name{font-size:17px;font-weight:650}.info{font-size:14px;fill:#3b564a}.line{fill:none;stroke:#376b58;stroke-width:2;marker-end:url(#arrow)}</style>
 <rect x="1" y="1" width="1038" height="722" rx="14" fill="#fafcf9" stroke="#cbd8ce"/>
@@ -35,8 +35,8 @@
 <text x="718" y="181" class="info">访问控制端 · HTTPS 443</text>
 <path d="M476 320 V351" class="line"/>
 <rect x="332" y="353" width="288" height="63" rx="9" fill="#fff" stroke="#b5c9bc"/>
-<text x="345" y="378" class="name">本机个人云电脑 × N</text>
-<text x="345" y="400" class="info">每位用户一个容器 · 独立 HOME 卷</text>
+<text x="345" y="378" class="name">cloud-worker · Go · 内网 9443</text>
+<text x="345" y="400" class="info">本机 Docker Engine</text>
 <rect x="40" y="353" width="272" height="63" rx="9" fill="#fff" stroke="#b5c9bc"/>
 <text x="53" y="378" class="name">new-api</text>
 <text x="53" y="400" class="info">模型路由 · 3000</text>
@@ -44,6 +44,9 @@
 <rect x="744" y="403" width="258" height="66" rx="9" fill="#fff" stroke="#b5c9bc"/>
 <text x="757" y="428" class="name">远程个人云电脑 × N</text>
 <text x="757" y="450" class="info">由本机 Worker 管理 · 独立 HOME 卷</text>
+<path d="M476 416 V428" class="line"/>
+<rect x="332" y="430" width="288" height="31" rx="7" fill="#fff" stroke="#b5c9bc"/>
+<text x="345" y="451" class="info">个人云电脑 × N · 每台独立 HOME 卷</text>
 <text x="40" y="452" class="name">企业 App</text>
 <rect x="40" y="467" width="275" height="63" rx="9" fill="#fff" stroke="#b5c9bc"/>
 <text x="53" y="492" class="name">server-app-gateway</text>

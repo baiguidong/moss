@@ -3,11 +3,11 @@ import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 
-export class EnvironmentStore {
+export class ControllerStore {
   constructor(directory, { maxUsers = 20 } = {}) {
     fs.mkdirSync(directory, { recursive: true, mode: 0o700 });
     this.db = new DatabaseSync(path.join(directory, 'environments.sqlite'));
-    this.db.exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS environments (id TEXT PRIMARY KEY, owner TEXT UNIQUE NOT NULL, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS controller (id INTEGER PRIMARY KEY, owner TEXT, until INTEGER);');
+    this.db.exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS controller (id INTEGER PRIMARY KEY, owner TEXT, until INTEGER);');
     this.maxUsers = maxUsers; this.instance = randomUUID();
   }
   acquire() {
@@ -20,6 +20,14 @@ export class EnvironmentStore {
   assertLease() {
     const lease = this.db.prepare('SELECT * FROM controller WHERE id=1').get();
     if (lease?.owner !== this.instance || lease.until < Date.now()) throw new Error('Another environment controller is active; retry after it stops.');
+  }
+  close() { clearInterval(this.heartbeat); this.db.prepare('DELETE FROM controller WHERE owner=?').run(this.instance); this.db.close(); }
+}
+
+export class EnvironmentStore extends ControllerStore {
+  constructor(directory, options) {
+    super(directory, options);
+    this.db.exec('CREATE TABLE IF NOT EXISTS environments (id TEXT PRIMARY KEY, owner TEXT UNIQUE NOT NULL, data TEXT NOT NULL)');
   }
   all() { return this.db.prepare('SELECT data FROM environments ORDER BY id').all().map(row => JSON.parse(row.data)); }
   get(id) { const row = this.db.prepare('SELECT data FROM environments WHERE id=?').get(id); return row ? JSON.parse(row.data) : null; }
@@ -46,5 +54,5 @@ export class EnvironmentStore {
     this.db.prepare('UPDATE environments SET data=? WHERE id=?').run(JSON.stringify(result), id);
     return result;
   }
-  close() { clearInterval(this.heartbeat); this.db.prepare('DELETE FROM controller WHERE owner=?').run(this.instance); this.db.close(); }
+
 }

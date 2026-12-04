@@ -6,6 +6,8 @@ services:
     entrypoint: [/usr/bin/tini, --, /usr/local/bin/moss-cloud-worker]
     ports: ["${MOSS_WORKER_ADDRESS}:9443:9443"]
     environment:
+      MOSS_OFFLINE_INSTALL: ${MOSS_OFFLINE_INSTALL:-0}
+      MOSS_CLOUD_UPGRADE_IDLE_SECONDS: ${MOSS_CLOUD_UPGRADE_IDLE_SECONDS:-600}
       MOSS_WEB_IMAGE: ${MOSS_WEB_IMAGE}
       MOSS_CLOUD_STATE: /state
       MOSS_CLOUD_SNAPSHOTS: /snapshots

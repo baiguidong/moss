@@ -34,11 +34,45 @@ services:
     environment:
       MOSS_WORKER_ADMIN_SOCKET: /run/moss-workers/admin.sock
       MOSS_WEB_AUTH_SERVER: http://server:43127
-      MOSS_CLOUD_MODEL_UPSTREAM: ${MOSS_NEW_API_BASE_URL:-http://new-api:3000}
+      MOSS_WEB_IMAGE_ID: ${MOSS_WEB_IMAGE_ID:-}
+      MOSS_LOCAL_WORKER_ENABLED: ${MOSS_LOCAL_WORKER_ENABLED:-1}
       MOSS_WEB_IMAGE: ${MOSS_WEB_IMAGE:-ghcr.io/baiguidong/moss-webui:latest}
+      MOSS_WEB_PREVIEW_DOMAIN: ${MOSS_WEB_PREVIEW_DOMAIN:-}
       MOSS_WEB_ORIGIN: ${MOSS_WEB_ORIGIN:-}
       MOSS_OIDC_WEB_CLIENT_ID: ${MOSS_OIDC_WEB_CLIENT_ID:-moss-web}
       MOSS_OIDC_WEB_CLIENT_SECRET: ${MOSS_OIDC_WEB_CLIENT_SECRET:-}
+      MOSS_CLOUD_STATE: /state
+      MOSS_CLOUD_MAX_USERS: ${MOSS_CLOUD_MAX_USERS:-20}
+    volumes:
+      - ./tls/server.crt:/run/moss-control.crt:ro
+      - moss-worker-admin:/run/moss-workers
+      - moss-cloud-state:/state
+      - ./local-worker/server.crt:/run/local-worker.crt:ro
+      - moss-local-trust:/run/local-trust
+    read_only: true
+    cap_drop: [ALL]
+    sysctls:
+      net.ipv4.ip_forward: "0"
+      net.ipv6.conf.all.forwarding: "0"
+    mem_limit: 256m
+    stop_grace_period: 60s
+    restart: unless-stopped
+    networks: [moss-server]
+
+  cloud-worker:
+    image: ${MOSS_WEB_IMAGE:-ghcr.io/baiguidong/moss-webui:latest}
+    scale: ${MOSS_LOCAL_WORKER_ENABLED:-1}
+    depends_on:
+      web-gateway: { condition: service_healthy }
+    user: "0:0"
+    entrypoint: [/usr/bin/tini, --, /usr/local/bin/moss-cloud-worker]
+    environment:
+      MOSS_OFFLINE_INSTALL: ${MOSS_OFFLINE_INSTALL:-0}
+      MOSS_CLOUD_UPGRADE_IDLE_SECONDS: ${MOSS_CLOUD_UPGRADE_IDLE_SECONDS:-600}
+      MOSS_LOCAL_CONTROL_CERT: /run/local-trust/controller.crt
+      MOSS_WEB_PREVIEW_DOMAIN: ${MOSS_WEB_PREVIEW_DOMAIN:-}
+      MOSS_WEB_ORIGIN: ${MOSS_WEB_ORIGIN}
+      MOSS_WEB_IMAGE: ${MOSS_WEB_IMAGE:-ghcr.io/baiguidong/moss-webui:latest}
       MOSS_CLOUD_STATE: /state
       MOSS_CLOUD_SNAPSHOTS: /snapshots
       MOSS_CLOUD_MAX_USERS: ${MOSS_CLOUD_MAX_USERS:-20}
@@ -46,18 +80,24 @@ services:
       MOSS_CLOUD_MEMORY_MB: ${MOSS_CLOUD_MEMORY_MB:-1024}
       MOSS_CLOUD_PIDS: ${MOSS_CLOUD_PIDS:-512}
       MOSS_CLOUD_STARTUP_TIMEOUT_SECONDS: ${MOSS_CLOUD_STARTUP_TIMEOUT_SECONDS:-300}
+      NODE_EXTRA_CA_CERTS: /run/moss-control.crt
     volumes:
+      - ./local-worker:/worker:ro
       - ./tls/server.crt:/run/moss-control.crt:ro
-      - moss-worker-admin:/run/moss-workers
-      - moss-cloud-state:/state
-      - moss-cloud-snapshots:/snapshots
+      - moss-local-trust:/run/local-trust:ro
+      - moss-local-environments:/state
+      - moss-local-snapshots:/snapshots
       - /var/run/docker.sock:/var/run/docker.sock
     read_only: true
     cap_drop: [ALL]
     sysctls:
       net.ipv4.ip_forward: "0"
       net.ipv6.conf.all.forwarding: "0"
-    mem_limit: 256m
+    healthcheck:
+      test: [CMD, curl, -fsS, http://127.0.0.1:43128/healthz]
+      interval: 10s
+      timeout: 3s
+      retries: 10
     stop_grace_period: 60s
     restart: unless-stopped
     networks: [moss-server]
@@ -354,7 +394,9 @@ services:
 
 volumes:
   moss-worker-admin:
-  moss-cloud-snapshots:
+  moss-local-trust:
+  moss-local-environments:
+  moss-local-snapshots:
   moss-cloud-state:
   # pg_data:
   # mysql_data:

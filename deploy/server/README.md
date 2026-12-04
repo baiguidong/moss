@@ -2,7 +2,7 @@
 
 This deployment runs the Moss control plane, personal-computer gateway, and HTTPS
 Nginx proxy in containers. Agent execution runs on Desktop or a persistent personal
-cloud computer. Only the gateway has the host Docker socket; Server has no Runner.
+cloud computer. Each cloud Worker manages its own Docker Engine. The Web Gateway stores placements and proxies sessions over mutual TLS.
 The deployment also creates the external `moss-integrations` network so managed
 dependencies can use stable container DNS names instead of host IP addresses.
 
@@ -90,7 +90,7 @@ gh run list --workflow build-release.yml
 
 Server 安装始终启用多用户 cloud WebUI。升级旧版时，脚本会将旧固定用户 `webui` 容器提交为本地 `moss-legacy-webui:<container-id>` 镜像，记录原 HOME 卷名到 `legacy-webui-backups.tsv`，随后移除旧容器及两个旧代理容器。旧 HOME 卷不会删除。新的多用户环境独立创建，旧数据不会自动导入；需要迁移时先保留备份镜像和 HOME 卷。
 
-网关单独保存环境映射卷并持有 Docker socket。**个人容器没有 Docker socket**，使用独立 HOME 卷和私有网络。网关关闭 IP 转发并移除 Linux capabilities，用户网络之间仅通过经过身份验证的应用代理访问各自 Host。`MOSS_CLOUD_MAX_USERS`、`MOSS_CLOUD_CPUS`、`MOSS_CLOUD_MEMORY_MB`、`MOSS_CLOUD_PIDS` 设置数量和单容器资源上限；磁盘目前没有硬配额，按宿主容量设置用户上限并监控增长。`MOSS_CLOUD_STARTUP_TIMEOUT_SECONDS` 默认 300 秒，适应有磁盘负载的主机冷启动；可在 30–900 秒之间调整。
+网关单独保存节点和用户分配。每个 Worker 持有所在主机的 Docker socket，保存环境状态和快照。**个人容器没有 Docker socket**，使用独立 HOME 卷和私有网络。Worker 关闭 IP 转发并移除 Linux capabilities，用户网络之间仅通过经过身份验证的应用代理访问各自 Host。`MOSS_CLOUD_MAX_USERS`、`MOSS_CLOUD_CPUS`、`MOSS_CLOUD_MEMORY_MB`、`MOSS_CLOUD_PIDS` 设置数量和单容器资源上限；磁盘目前没有硬配额，按宿主容量设置用户上限并监控增长。`MOSS_CLOUD_STARTUP_TIMEOUT_SECONDS` 默认 300 秒，适应有磁盘负载的主机冷启动；可在 30–900 秒之间调整。
 
 ```bash
 ./webui.sh list
@@ -98,7 +98,7 @@ Server 安装始终启用多用户 cloud WebUI。升级旧版时，脚本会将�
 ./webui.sh upgrade <environment-id> ghcr.io/baiguidong/moss-webui:<version>
 ```
 
-升级会检查空闲和运行时/schema 兼容性，在原容器内切换 Moss 程序并重启，保留 container ID、apt 安装、`/etc` 与 HOME；失败或中断时回退程序。新镜像不自动覆盖已有个人电脑。私有仓库先执行宿主 `docker login ghcr.io`；离线部署先 `docker load`，升级命令可直接使用已载入镜像。
+升级会检查空闲和运行时/schema 兼容性，在原容器内切换 Moss 程序并重启，保留 container ID、apt 安装、`/etc` 与 HOME；失败或中断时回退程序。Worker 定期检查控制端的镜像 ID，并在连续空闲后自动升级。跨机器手工升级前，在该电脑所属节点准备目标镜像。私有仓库可在节点上登录并执行 `docker pull`，离线环境执行 `docker load`。[升级条件和状态](../../docs/cloud-computer-auto-upgrade.md)
 
 `stop.sh` 停止 Compose 服务与门户，不删除个人容器；cloud 模式下也不会自动停止全部用户电脑。`webui.sh stop` 只停止指定空闲电脑，再次登录会启动原容器。需要限制账号访问时使用认证中心账号管理。
 
@@ -179,7 +179,7 @@ bash deploy/server/local.sh "$HOME/moss-server-local"
 ```
 
 Use the same overrides when rebuilding. The Server image does not include Docker
-CLI. The gateway talks to the host Docker daemon to manage persistent personal
+CLI. The Worker talks to its host Docker daemon to manage persistent personal
 computers. Dependency image references are preserved in the installation directory.
 
 To verify a disposable local installation through HTTPS, including a 2 GiB
@@ -398,6 +398,6 @@ docker exec moss-cloud-worker moss-cloud-worker join --ticket '<一次性加入�
 
 凭据包含控制端 HTTPS 地址和公开证书，15 分钟内可用于一台节点。Worker 使用安装时配置的内网地址，通过控制端的 443 登记，控制端回连 Worker 的 9443 验证身份。初始调度容量为 20，管理员可在节点列表随时调整容量和「接收新用户」。从旧版升级时在原部署目录沿用同一 Compose 项目和身份目录，安装器将容器名更新为 `moss-cloud-worker`，已绑定的节点继续使用原身份和容量。
 
-本机继续运行现有云电脑控制器。节点归属保存在 Gateway 的持久 SQLite 卷；远端节点的 Go 入口负责 TLS、配对及运行时管理，复用 WebUI 镜像内的 Node 环境控制器管理容器、数据卷和快照。Gateway、Worker 的状态目录及证书应与部署一起备份。Worker 离线时，已分配用户保留原归属。控制端主动探活。每个节点的本机资源上限由安装环境变量 `MOSS_CLOUD_MAX_USERS` 配置，默认 20。
+控制主机默认启动独立的 cloud-worker 服务，自动登记为 local。将控制主机 .env 中的 MOSS_LOCAL_WORKER_ENABLED 设为 0 后执行 start.sh，可以只使用远程 Worker。节点归属保存在 Gateway 的持久 SQLite 卷；远端节点的 Go 入口负责 TLS、配对及运行时管理，复用 WebUI 镜像内的 Node 环境控制器管理容器、数据卷和快照。Gateway、Worker 的状态目录及证书应与部署一起备份。Worker 离线时，已分配用户保留原归属。控制端主动探活。每个节点的本机资源上限由安装环境变量 `MOSS_CLOUD_MAX_USERS` 配置，默认 20。
 
 离线准备使用 `bash install-moss-server.sh download --role worker --bundle ./moss-worker-offline`。在目标机的离线包目录中执行 `sudo bash install-moss-server.sh --role worker`。Worker 与 WebUI 使用同一发行镜像，包含创建个人云电脑所需运行时。

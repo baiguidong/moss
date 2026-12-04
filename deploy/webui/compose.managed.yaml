@@ -4,7 +4,7 @@ services:
   gateway:
     image: ${MOSS_WEB_IMAGE:-moss-webui:local}
     user: '0:0'
-    entrypoint: [node, /opt/moss/cloud/gateway.mjs]
+    entrypoint: [node, /opt/moss/cloud/worker-runtime.mjs]
     ports:
       - '${MOSS_WEB_BIND:-127.0.0.1}:${MOSS_WEB_PUBLISHED_PORT:-43128}:43128'
     environment:

@@ -1,3 +1,4 @@
 .env
 tls/
 dist/
+local-worker/

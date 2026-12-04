@@ -31,7 +31,7 @@ if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; 
     and (.services.mysql.volumes | any(.target == "/var/lib/mysql"))
     and .networks["moss-storage"].internal == true
     and (.services.silo.ports // [] | length) == 0
-    and (.services | keys | sort) == ["mysql", "new-api", "new-api-database-init", "new-api-oidc-init", "new-api-user-sync", "nginx", "redis", "server", "server-app-gateway", "server-app-host", "silo", "web-gateway"]
+    and (.services | keys | sort) == ["cloud-worker", "mysql", "new-api", "new-api-database-init", "new-api-oidc-init", "new-api-user-sync", "nginx", "redis", "server", "server-app-gateway", "server-app-host", "silo", "web-gateway"]
     and (.services["server-app-host"].volumes | any(.target == "/var/run/docker.sock"))
     and (.services["server-app-gateway"].ports // [] | length) == 0
     and .services["server-app-host"].entrypoint == ["/opt/moss/app/bin/server-app-host"]
@@ -41,7 +41,9 @@ if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; 
     and (.services["web-gateway"].volumes | any(.target == "/state"))
     and .services["web-gateway"].sysctls["net.ipv4.ip_forward"] == "0"
     and (.services["web-gateway"].cap_drop | index("ALL")) != null
-    and (.services["web-gateway"].volumes | any(.target == "/var/run/docker.sock"))
+    and (.services["web-gateway"].volumes | any(.target == "/var/run/docker.sock") | not)
+    and (.services["cloud-worker"].volumes | any(.target == "/var/run/docker.sock"))
+    and (.services["cloud-worker"].ports // [] | length) == 0
     and .services["web-gateway"].environment.MOSS_WEB_AUTH_SERVER == "http://server:43127"
     and .services.nginx.depends_on["web-gateway"].condition == "service_healthy"
     and .services.nginx.depends_on["new-api"].condition == "service_healthy"
