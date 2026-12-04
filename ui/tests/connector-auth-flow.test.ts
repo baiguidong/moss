@@ -48,13 +48,13 @@ describe('connector authorization session flow', () => {
     const end = renderer.indexOf('\n  React.useEffect', start);
     const created: any[] = [], opened: string[] = [], tabs: any[] = [];
     const context = {
-      React: { useCallback: (fn: any) => fn }, activeSessionIdRef: { current: 'esp32-project' },
+      React: { useCallback: (fn: any) => fn }, activeSessionIdRef: { current: 'esp32-project' as string | null },
       openSession: async (id: string) => { opened.push(id); return true; },
       window: { agentDesktop: { createSession: async (payload: any) => {
         created.push(payload); return { summary: { id: `auth-${created.length}` } };
       }, presentation: { action: async () => {} } } },
       setSummaries: () => {}, openBrowserPanelUrl: async (...args: any[]) => { tabs.push(args); },
-      setActiveView: () => {}, setLayout: () => {}, setBrowserOpenSignal: () => {}, showPermissionNotice: () => {},
+      setBrowserSessionId: () => {}, setActiveView: () => {}, setLayout: () => {}, setBrowserOpenSignal: () => {}, showPermissionNotice: () => {},
     };
     const open = vm.runInNewContext(new Bun.Transpiler({ loader: 'tsx' }).transformSync(renderer.slice(start, end)) + '; openRightBrowser;', context);
     await open({ url: 'https://auth.example.test', connectorAuth: { connectorId: 'baidu-netdisk', displayName: '百度网盘' } });
@@ -66,6 +66,10 @@ describe('connector authorization session flow', () => {
     expect(tabs[1][0]).toBe('explicit-owner');
     await open({ url: 'https://example.test' });
     expect(tabs[2][0]).toBe('esp32-project');
+    context.activeSessionIdRef.current = null;
+    await open({ url: 'https://example.test' });
+    expect(tabs[3][0]).toBeNull();
+    expect(created).toHaveLength(1);
   });
 
   it('App authorization IPC forwards the created session to the browser authentication flow', async () => {

@@ -1,12 +1,12 @@
 import * as React from 'react';
-import { ArrowLeft, ArrowRight, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Globe2, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 type ToolbarTargets = { session: HTMLDivElement | null; presentation: HTMLDivElement | null; presentationTabbed?: boolean };
 
 export const WindowToolbarContext = React.createContext<ToolbarTargets>({ session: null, presentation: null });
 
-export function WindowChrome({ desktop, isMacOS, sidebarWidth, rightWidth, sessionActive, sessionTabs, leftCollapsed, rightCollapsed, onToggleLeft, canGoBack, canGoForward, onBack, onForward, notifications, children }: {
+export function WindowChrome({ desktop, isMacOS, sidebarWidth, rightWidth, sessionActive, sessionTabs, leftCollapsed, rightCollapsed, onToggleLeft, canGoBack, canGoForward, onBack, onForward, onOpenBrowser, browserActive, notifications, children }: {
   desktop: boolean;
   isMacOS: boolean;
   sidebarWidth: number;
@@ -20,6 +20,8 @@ export function WindowChrome({ desktop, isMacOS, sidebarWidth, rightWidth, sessi
   canGoForward: boolean;
   onBack: () => void;
   onForward: () => void;
+  onOpenBrowser?: () => void;
+  browserActive?: boolean;
   notifications: React.ReactNode;
   children: React.ReactNode;
 }) {
@@ -31,7 +33,7 @@ export function WindowChrome({ desktop, isMacOS, sidebarWidth, rightWidth, sessi
     presentationTabbed: sessionActive && Boolean(sessionTabs),
   }), [desktop, sessionActive, sessionTabs, rightCollapsed, sessionTarget, presentationTarget]);
   const showPresentation = sessionActive && !sessionTabs && !rightCollapsed;
-  const controlsWidth = isMacOS ? 40 : 180;
+  const controlsWidth = (isMacOS ? 40 : 180) + (onOpenBrowser ? 32 : 0);
 
   return <WindowToolbarContext.Provider value={targets}>
     {desktop && <div className={cn('moss-window-chrome moss-window-drag relative z-40 flex h-9 shrink-0 items-center', !isMacOS && 'moss-window-chrome-native')}>
@@ -51,7 +53,12 @@ export function WindowChrome({ desktop, isMacOS, sidebarWidth, rightWidth, sessi
         <div ref={setPresentationTarget} data-window-toolbar="presentation" className="h-full min-w-0" />
       </div>}
       {!showPresentation && <div className="h-full shrink-0" style={{ width: controlsWidth }} />}
-      <div className="moss-no-drag absolute top-1" style={{ right: isMacOS ? 8 : 144 }}>{notifications}</div>
+      <div className="moss-no-drag absolute top-1 flex items-center gap-1" style={{ right: isMacOS ? 8 : 144 }}>
+        {onOpenBrowser && <button type="button" aria-label="浏览器" title="浏览器" aria-pressed={Boolean(browserActive)}
+          className={cn('inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', browserActive && 'bg-muted text-primary')}
+          onClick={onOpenBrowser}><Globe2 className="h-3.5 w-3.5" /></button>}
+        {notifications}
+      </div>
     </div>}
     {children}
   </WindowToolbarContext.Provider>;

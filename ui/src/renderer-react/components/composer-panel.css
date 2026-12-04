@@ -2,6 +2,47 @@
   container: chat-composer / inline-size;
 }
 
+.composer-surface .composer-picker-trigger {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  gap: 0;
+  justify-content: center;
+}
+
+.composer-surface .composer-picker-trigger .composer-control-label,
+.composer-surface .composer-picker-trigger .composer-control-count,
+.composer-surface .composer-picker-trigger .composer-control-detail {
+  display: none;
+}
+
+.composer-selected-resources {
+  scrollbar-width: thin;
+}
+
+.composer-selected-resources > * {
+  flex-shrink: 0;
+}
+
+.composer-app-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.composer-app-icon:hover,
+.composer-app-icon:focus-visible {
+  background: var(--muted);
+}
+
+.composer-app-icon:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
 /* Follow the conversation pane, including when a preview narrows a wide window. */
 @container chat-composer (max-width: 760px) {
   .composer-footer {
@@ -33,14 +74,6 @@
   .composer-toolbar .composer-control-label,
   .composer-toolbar .composer-control-detail {
     display: none;
-  }
-
-  .composer-toolbar .composer-control-count {
-    position: absolute;
-    top: -5px;
-    right: -5px;
-    background: var(--background);
-    box-shadow: 0 0 0 1px var(--border);
   }
 
   .composer-toolbar .composer-control-status {

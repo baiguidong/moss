@@ -185,7 +185,7 @@ function DesktopBrowserPanel({ sessionId, tabId, onReady }: { sessionId?: string
     observer.observe(host);
     window.addEventListener("resize", scheduleBounds);
     window.addEventListener("scroll", scheduleBounds, true);
-    scheduleBounds();
+    publishBounds();
     return () => {
       if (frame) cancelAnimationFrame(frame);
       observer.disconnect();

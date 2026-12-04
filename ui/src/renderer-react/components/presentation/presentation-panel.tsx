@@ -16,6 +16,7 @@ type PresentationToolbarProps = {
   snapshot: PresentationSnapshot | null;
   action: Action;
   sessionTasks?: SessionTask[];
+  browserInTitleBar?: boolean;
   tasksActive?: boolean;
   pluginsAvailable?: boolean;
   pluginsActive?: boolean;
@@ -30,6 +31,7 @@ export function PresentationToolbar({
   snapshot,
   action,
   sessionTasks = [],
+  browserInTitleBar = false,
   tasksActive = false,
   pluginsAvailable = false,
   pluginsActive = false,
@@ -45,12 +47,13 @@ export function PresentationToolbar({
   const resultCount = snapshot?.resources.filter(item => item.kind !== 'collection' && item.source.type !== 'browser-tab' && item.isResult !== false).length || 0;
   const browserHasContent = Boolean(snapshot?.resources.some(item => item.source.type === 'browser-tab'
     && item.availability !== 'expired' && item.availability !== 'unavailable'));
+  const browserView = { id: 'browser', title: '浏览器', icon: Globe2, count: 0 };
   const views = [
     ...(sessionTasks.length ? [{ id: 'tasks', title: '会话任务', icon: ListChecks, count: sessionTasks.length }] : []),
     ...(pluginsAvailable ? [{ id: 'plugins', title: '插件', icon: Blocks, count: 0 }] : []),
     { id: 'workspace', title: '工作区', icon: FolderOpen, count: 0 },
     { id: 'results', title: '结果', icon: PanelsTopLeft, count: resultCount },
-    { id: 'browser', title: '浏览器', icon: Globe2, count: 0 },
+    ...(browserInTitleBar ? [] : [browserView]),
   ];
   const visibleViews = views.filter(view => view.id === 'workspace'
     || view.id === activeView
@@ -59,7 +62,7 @@ export function PresentationToolbar({
     || (view.id === 'results' && resultCount > 0)
     || (view.id === 'browser' && browserHasContent));
   const hiddenViews = views.filter(view => !visibleViews.some(visible => visible.id === view.id));
-  const selected = views.find(view => view.id === activeView) || views[0];
+  const selected = activeView === 'browser' ? browserView : views.find(view => view.id === activeView) || views[0];
   const selectView = (id: string) => {
     if (id === 'tasks') { onSelectTasks?.(); return; }
     if (id === 'plugins') { onSelectPresentation?.(); onSelectPlugins?.(); return; }

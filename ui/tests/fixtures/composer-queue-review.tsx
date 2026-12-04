@@ -270,6 +270,11 @@ api.runSessionInteractionReview = async () => {
   const file = toolbar.querySelector('[aria-label="添加文件"]')!;
   const resources = toolbar.querySelector<HTMLButtonElement>('button[aria-label^="选择资源"]')!;
   const effort = toolbar.querySelector('[aria-label^="推理强度"]')!;
+  const permission = toolbar.querySelector<HTMLButtonElement>('button[aria-label^="权限模式"]')!;
+  for (const trigger of [resources, permission]) {
+    assert(trigger.innerText.trim() === '' && trigger.querySelector('svg')?.getBoundingClientRect().width, 'Composer picker should show only its icon');
+    assert(trigger.title, 'Icon-only picker should have a tooltip');
+  }
   assert(file.nextElementSibling === resources, 'Resource picker should follow Add file');
   const compact = toolbar.querySelector<HTMLButtonElement>('button[aria-label="压缩会话"]')!;
   assert(document.querySelectorAll('button[aria-label^="选择资源"]').length === 1, 'Session has duplicate resource picker triggers');

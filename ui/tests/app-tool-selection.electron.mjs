@@ -40,6 +40,27 @@ try {
   win.webContents.on('console-message', event => { if (event.level === 'error') console.error(event.message); });
   await win.loadURL(`http://127.0.0.1:${server.httpServer.address().port}/tests/fixtures/app-tool-selection.html`);
   for (let i = 0; i < 100 && !await evaluate("Boolean(document.querySelector('textarea'))"); i++) await wait();
+  if (process.argv.includes('--composer-icons')) {
+    await evaluate("document.querySelector('[data-picker]').click()"); await wait();
+    await evaluate(`[...document.querySelectorAll('[role="dialog"] button[aria-pressed="false"]')].filter(button => button.textContent.includes('测试工具')).forEach(button => button.click())`);
+    await evaluate("[...document.querySelectorAll('button')].find(b => b.textContent === '确定').click()"); await wait();
+    const layout = await evaluate(`(() => {
+      const bar = document.querySelector('[aria-label="已选资源"]');
+      const icons = [...bar.querySelectorAll('.composer-app-icon')];
+      const main = document.querySelector('main');
+      main.style.width = '450px';
+      const send = main.querySelector('button[title="发送消息"], .composer-send');
+      const sendRect = send.getBoundingClientRect(), strip = bar.getBoundingClientRect();
+      const result = { count: icons.length, iconOnly: icons.every(button => !button.innerText.trim() && button.title && button.querySelector('svg, img')),
+        overflow: bar.scrollWidth > bar.clientWidth, aligned: strip.top < sendRect.bottom && sendRect.top < strip.bottom,
+        sendFits: sendRect.right <= main.getBoundingClientRect().right };
+      main.style.width = '';
+      return result;
+    })()`);
+    assert.deepEqual(layout, { count: 18, iconOnly: true, overflow: true, aligned: true, sendFits: true });
+    console.log('PASS selected App icons, hover names and single-row overflow');
+    return;
+  }
   if (process.argv.includes('--workflow-resources')) {
     await wait(); await wait();
     assert.deepEqual(await evaluate('window.resourceQueries'), []);
@@ -124,7 +145,7 @@ try {
   await openMention();
   assert.equal((await mentionState()).count, 19);
   assert(!(await mentionState()).text.includes('目录工具'), 'even selected disabled Apps must be hidden from @');
-  assert(await evaluate("document.querySelector('[aria-label=\"移除 App：目录工具\"]').textContent.includes('不可用')"));
+  assert(await evaluate("document.querySelector('[aria-label=\"移除 App：目录工具\"]').title.includes('不可用')"));
   await press('Escape');
   await evaluate("document.querySelector('[aria-label=\"移除 App：目录工具\"]').click()"); await wait();
   assert.equal(await evaluate("document.querySelector('[data-selected]').textContent"), 'mcp,extra-18');
@@ -134,7 +155,7 @@ try {
   if (win) { const screenshot = '/tmp/moss-app-tool-selection-failure.png'; await fs.writeFile(screenshot, (await win.webContents.capturePage()).toPNG()); console.error(screenshot); }
   process.exitCode = 1;
 } finally {
-  win?.destroy(); await server?.close(); clearTimeout(watchdog); await fs.rm(temp, { recursive: true, force: true }); app.exit(process.exitCode || 0);
+  win?.destroy(); await server?.close(); clearTimeout(watchdog); await fs.rm(temp, { recursive: true, force: true, maxRetries: 3 }); app.exit(process.exitCode || 0);
 }
 
 }

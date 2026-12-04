@@ -14,6 +14,7 @@ import {
   TriangleAlert,
   X,
 } from "lucide-react";
+import { acquireNativeOverlayVisibility } from "@/lib/native-overlay-visibility";
 import { cn } from "@/lib/utils";
 import type { AppNotification, AppNotificationSeverity } from "@/lib/app-notifications";
 
@@ -79,11 +80,15 @@ export function NotificationCenter({
 
   React.useEffect(() => {
     if (!open) return;
+    const release = acquireNativeOverlayVisibility();
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      release();
+    };
   }, [open]);
 
   React.useEffect(() => {

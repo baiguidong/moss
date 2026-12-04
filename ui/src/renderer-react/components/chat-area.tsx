@@ -1,5 +1,5 @@
 import { getAppKind } from '@/lib/app-discovery';
-import { AppToolSelectionContext, canSelectToolApp, getToolPickerItems, getAppToolServices, parseAppServiceKey, type ToolPickerItem, toolAppId, toolAppTitle, toolAppDescription } from '@/lib/app-tool-selection';
+import { AppToolSelectionContext, canSelectToolApp, getToolPickerItems, getAppToolServices, parseAppServiceKey, type ToolPickerItem, toolAppId, toolAppTitle } from '@/lib/app-tool-selection';
 import { getAppCategoryForApp } from '@/lib/app-categories';
 import { AppIcon } from '@/components/app-icon';
 import type { StoredApp } from '@/types';
@@ -1008,12 +1008,14 @@ export function ComposerPanel({
     || Boolean(canSelectAgents && selectedAgent)
     || (allowSkillSelection && selectedSkills.length > 0);
   const selectedResourceIcons = hasSelectedResources ? (
-    <div className="flex flex-wrap gap-1.5" aria-label="已选资源">
+    <div role="group" className="composer-selected-resources flex min-w-7 items-center gap-1 overflow-x-auto whitespace-nowrap" aria-label="已选资源">
       {toolApps.enabled && toolApps.selectedIds.map(id => {
         const app = toolApps.apps.find(item => toolAppId(item) === id);
-        return <button type="button" key={id} className="composer-resource-chip inline-flex h-7 max-w-full items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 text-xs text-primary"
-          aria-label={`移除 App：${app ? toolAppTitle(app) : id}`} onClick={() => toolApps.toggle(id)} title={`${app ? toolAppTitle(app) : id} · ${app ? toolAppDescription(app) : 'App 已卸载'} · 点击移除`}>
-          <AppIcon icon={app?.icon} className="h-4 w-4" /><span className="composer-resource-label truncate">{app ? toolAppTitle(app) : id}{(!app || !canSelectToolApp(app)) && '（不可用）'}</span><X className="composer-resource-remove h-3 w-3 shrink-0" />
+        const name = app ? toolAppTitle(app) : id;
+        const unavailable = !app || !canSelectToolApp(app);
+        return <button type="button" key={id} className="composer-app-icon"
+          aria-label={`移除 App：${name}`} title={`${name}${unavailable ? '（不可用）' : ''} · 点击移除`} onClick={() => toolApps.toggle(id)}>
+          <AppIcon icon={app?.icon} className="size-5" />
         </button>;
       })}
       {toolApps.enabled && (toolApps.selectedServiceIds || []).map(id => {
@@ -1021,8 +1023,9 @@ export function ComposerPanel({
         const app = toolApps.apps.find(item => toolAppId(item) === ref?.appId);
         const service = app && getAppToolServices(app).find(item => item.id === id);
         const title = `${app ? toolAppTitle(app) : ref?.appId || 'App'} · ${service?.title || '已移除的服务'}`;
-        return <button type="button" key={id} className="composer-resource-chip inline-flex h-7 max-w-full items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 text-xs text-primary" aria-label={`移除服务：${title}`} title={`${title} · 点击移除`} onClick={() => toolApps.toggleService?.(id)}>
-          <AppIcon icon={app?.icon} className="h-4 w-4 shrink-0" /><span className="composer-resource-label truncate">{title}{!service?.available && '（不可用）'}</span><X className="composer-resource-remove h-3 w-3 shrink-0" />
+        return <button type="button" key={id} className="composer-app-icon"
+          aria-label={`移除服务：${title}`} title={`${title}${!service?.available ? '（不可用）' : ''} · 点击移除`} onClick={() => toolApps.toggleService?.(id)}>
+          <AppIcon icon={app?.icon} className="size-5" />
         </button>;
       })}
       {toolApps.enabled && toolApps.nextTurn && <span className="self-center text-xs text-muted-foreground">资源变更等待应用</span>}
@@ -1474,7 +1477,6 @@ export function ComposerPanel({
 
       {!isHomeComposer && (
         <div className="composer-footer px-4 py-2 sm:px-5">
-          {selectedResourceIcons ? <div className="mb-2">{selectedResourceIcons}</div> : null}
           {attachments.length > 0 && (
             <div className="mb-3 flex flex-wrap gap-2">
               {attachments.map((file, index) => (
@@ -1488,8 +1490,8 @@ export function ComposerPanel({
             </div>
           )}
 
-          <div key={sessionId} className="composer-toolbar flex flex-wrap items-center justify-between gap-2">
-            <div className="composer-toolbar-options flex min-w-0 flex-wrap items-center gap-2">
+          <div key={sessionId} className="composer-toolbar flex items-center justify-between gap-2">
+            <div className="composer-toolbar-options flex min-w-0 flex-1 items-center gap-2 overflow-x-auto">
               <button type="button" onClick={handleSelectFile} className="session-composer-icon" title="添加文件" aria-label="添加文件">
                 <Plus className="size-4" />
               </button>
@@ -1518,6 +1520,7 @@ export function ComposerPanel({
                 onChange={onPermissionModeChange}
                 disabled={loading || permissionModeChanging || Boolean(readOnlyReason)}
               />
+              {selectedResourceIcons}
             </div>
 
             <div className="composer-toolbar-actions ml-auto flex shrink-0 items-center justify-end gap-2">
@@ -1609,6 +1612,7 @@ export function ComposerPanel({
                 value={permissionMode}
                 onChange={onPermissionModeChange}
               />
+              {selectedResourceIcons}
             </div>
 
             <div className="composer-home-actions flex shrink-0 flex-nowrap items-center justify-end gap-2">
@@ -1636,7 +1640,6 @@ export function ComposerPanel({
             </div>
           </div>
 
-          {selectedResourceIcons ? <div className="mt-3">{selectedResourceIcons}</div> : null}
           {attachments.length > 0 && (
             <div className="mt-3 pt-1">
               <div className="flex flex-wrap items-center gap-2">

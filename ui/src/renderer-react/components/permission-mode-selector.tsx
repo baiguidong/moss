@@ -85,8 +85,8 @@ export function PermissionModeSelector({
     {centered ? <>
       <button type="button" disabled={disabled} onClick={() => setOpen(true)} aria-haspopup="dialog"
         aria-label={`权限模式：${getPermissionModeLabel(value)}`} title={getPermissionModeLabel(value)}
-        className="session-permission">
-        <ShieldCheck className="size-3.5 shrink-0" /><span className="truncate">{getPermissionModeLabel(value)}</span>
+        className="composer-picker-trigger session-permission">
+        <ShieldCheck className="size-3.5 shrink-0" /><span className="composer-control-label truncate">{getPermissionModeLabel(value)}</span>
       </button>
       {open && <SessionDialog title="权限模式" onClose={() => setOpen(false)}>
         <div className="p-2">{PERMISSION_MODE_OPTIONS.map(option =>
@@ -102,7 +102,7 @@ export function PermissionModeSelector({
         <button
           type="button"
           className={cn(
-            'composer-control inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border/70 bg-muted/35 text-xs text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50',
+            'composer-picker-trigger composer-control inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border/70 bg-muted/35 text-xs text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50',
             compact ? 'px-2.5 py-1.5' : 'h-9 px-3',
           )}
           aria-label={`权限模式：${getPermissionModeLabel(value)}`}

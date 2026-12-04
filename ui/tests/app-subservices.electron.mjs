@@ -42,7 +42,7 @@ app.whenReady().then(async () => {
     await press('Enter')
     assert.deepEqual(await selected(), ['["customer.services","mcp/default/database"]'])
     assert.equal(await evaluate("document.querySelector('[data-selected]').textContent"), '')
-    assert.ok(await evaluate("document.querySelector('[aria-label=\"已选资源\"]').textContent.includes('客户服务管理 · 公司数据库')"))
+    assert.ok(await evaluate("document.querySelector('[aria-label=\"已选资源\"] button').title.includes('客户服务管理 · 公司数据库')"))
     await click('[data-picker]')
     await clickText('[role="dialog"] button', '客户服务管理')
     assert.equal(await evaluate("[...document.querySelectorAll('[role=\"dialog\"] button')].find(b=>b.textContent.includes('公司数据库')).getAttribute('aria-pressed')"), 'true')
@@ -74,6 +74,6 @@ app.whenReady().then(async () => {
     process.exitCode = 1
   } finally {
     win?.destroy(); await server?.close(); clearTimeout(watchdog)
-    await fs.rm(temp, { recursive: true, force: true }); app.exit(process.exitCode || 0)
+    await fs.rm(temp, { recursive: true, force: true, maxRetries: 3 }); app.exit(process.exitCode || 0)
   }
 })

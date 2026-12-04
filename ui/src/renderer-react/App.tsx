@@ -68,7 +68,7 @@ import { UserAvatarContext } from '@/components/user-avatar';
 import { getChatAppearanceStyle } from '@/components/chat/chat-appearance';
 import { ProjectWorkspace } from '@/components/projects/project-workspace';
 import { ProjectCreationDraftCard } from '@/components/projects/project-creation-draft-card';
-import { openBrowserPanelUrl } from '@/components/browser-panel';
+import { BrowserPanel, openBrowserPanelUrl } from '@/components/browser-panel';
 import { NotificationCenter, NotificationToast } from '@/components/notification-center';
 import { PendingWorkPanel } from '@/components/pending-work-panel';
 import { buildPendingWorkItems, countPendingWorkItems, type PendingWorkItem } from '@/lib/pending-work-items';
@@ -474,6 +474,7 @@ export default function App() {
     const off = window.agentDesktop.operationDrafts.onChanged(refresh);
     return () => { active = false; off(); };
   }, []);
+  const [browserSessionId, setBrowserSessionId] = React.useState<string | null>(null);
   const [browserOpenSignal, setBrowserOpenSignal] = React.useState(0);
   const [summaries, setSummaries] = React.useState<SessionSummary[]>([]);
   const [sessionListState, setSessionListState] = React.useState<'loading' | 'ready' | 'error'>('loading');
@@ -1912,13 +1913,13 @@ export default function App() {
     // Unscoped authorization belongs to a new session, even when a project
     // conversation remains selected behind Apps or Settings.
     const unscopedAuth = !payloadSessionId && Boolean(payload.connectorAuth || payload.mcpAuth);
-    let targetSessionId = payloadSessionId || (unscopedAuth ? null : activeSessionIdRef.current);
+    let targetSessionId = payloadSessionId || (unscopedAuth || payload.alreadyOpened ? null : activeSessionIdRef.current);
     if (payloadSessionId && payloadSessionId !== activeSessionIdRef.current) {
       const opened = await openSession(payloadSessionId);
       if (!opened) return;
       targetSessionId = payloadSessionId;
     }
-    if (!targetSessionId && !payload.alreadyOpened) {
+    if (!targetSessionId && !payload.alreadyOpened && (unscopedAuth || window.mossWeb)) {
       const name = payload.connectorAuth?.displayName || payload.mcpAuth?.displayName;
       const created = await window.agentDesktop.createSession({ title: name ? `${name}授权` : '浏览器授权', agentMode: 'local' });
       setSummaries((previous) => upsertSummary(previous, created.summary));
@@ -1934,7 +1935,10 @@ export default function App() {
           showPermissionNotice('授权页面打开失败，请重试。', 'error', 6000);
         });
     }
-    if (targetSessionId) {
+    if (!window.mossWeb && !targetSessionId) {
+      setBrowserSessionId(null);
+      setActiveView('browser');
+    } else if (targetSessionId) {
       void window.agentDesktop.presentation.action({ sessionId: targetSessionId, action: { type: 'select', id: 'browser' } });
       setActiveView('chat');
       setLayout((prev) => ({
@@ -2823,11 +2827,12 @@ export default function App() {
   const navigationEntry = React.useMemo<NavigationEntry>(() => ({
     view: activeView,
     ...(activeView === 'chat' ? { sessionId: activeSessionId } : {}),
+    ...(activeView === 'browser' ? { sessionId: browserSessionId } : {}),
     ...(activeView === 'projects' ? { projectId: activeProjectId } : {}),
     ...(activeView === 'embedded-app' ? { appName: embeddedAppName, appRoute: embeddedAppRoute } : {}),
     ...(activeView === 'app-info' ? { appName: appInfoName, ...(appInfoSettings ? { appRoute: '#/settings' } : {}) } : {}),
     ...(activeView === 'settings' ? { settingsSection: settingsInitialSection, settingsAppId: settingsInitialAppId } : {}),
-  }), [activeView, activeSessionId, activeProjectId, embeddedAppName, embeddedAppRoute, appInfoName, appInfoSettings, settingsInitialSection, settingsInitialAppId]);
+  }), [activeView, activeSessionId, browserSessionId, activeProjectId, embeddedAppName, embeddedAppRoute, appInfoName, appInfoSettings, settingsInitialSection, settingsInitialAppId]);
   const navigationHistory = useNavigationHistory(navigationEntry, async (entry, signal) => {
     if (!confirmAppViewLeave()) return false;
     if (entry.view === 'chat') {
@@ -2855,6 +2860,7 @@ export default function App() {
       handleOpenEmbeddedApp(entry.appName!, entry.appRoute);
       return true;
     }
+    if (entry.view === 'browser') setBrowserSessionId(entry.sessionId || null);
     if (entry.view === 'projects') setActiveProjectId(entry.projectId || null);
     if (entry.view === 'settings') {
       setSettingsInitialSection(entry.settingsSection || 'basic-info');
@@ -3285,6 +3291,12 @@ export default function App() {
         canGoForward={navigationHistory.canGoForward}
         onBack={() => { void navigationHistory.back(); }}
         onForward={() => { void navigationHistory.forward(); }}
+        onOpenBrowser={window.mossWeb ? undefined : () => {
+          if (activeView === 'browser') return;
+          setBrowserSessionId(activeView === 'chat' ? activeSessionId : null);
+          setActiveView('browser');
+        }}
+        browserActive={activeView === 'browser'}
         notifications={notificationCenter}
       >
 
@@ -3610,6 +3622,10 @@ export default function App() {
                 onNewSessionModeChange={draftProject ? undefined : handleNewSessionModeChange}
               />
             )
+          ) : activeView === 'browser' ? (
+            <div className="flex h-full min-h-0 flex-col">
+              <BrowserPanel key={browserSessionId} sessionId={browserSessionId} />
+            </div>
           ) : activeView === 'overview' ? (
             <OverviewView />
           ) : activeView === 'cron' ? (
@@ -3682,6 +3698,7 @@ export default function App() {
                 onBrowserReady={() => { const request = presentation.snapshot?.request; if (request) void window.agentDesktop.presentation.acknowledge({ sessionId: activeSessionId, ...request, state: 'shown' }).catch(() => {}); }}
                 navigation={({ tasksActive, onSelectTasks, onSelectPresentation }) => (
                   <PresentationToolbar
+                    browserInTitleBar={!window.mossWeb}
                     snapshot={presentation.snapshot}
                     action={presentation.action}
                     sessionTasks={activeDetail?.tasks || []}
@@ -3731,7 +3748,7 @@ export default function App() {
           </div>
         </div>
 
-        <AppWidgetHost apps={apps} enabled={activeView !== 'about' && activeView !== 'settings' && activeView !== 'projects' && desktopSettings?.appWidgets?.enabled !== false && !presentation.snapshot?.resources.some(resource => resource.id === presentation.snapshot?.state.activeId && resource.kind === 'file')} />
+        <AppWidgetHost apps={apps} enabled={activeView !== 'browser' && activeView !== 'about' && activeView !== 'settings' && activeView !== 'projects' && desktopSettings?.appWidgets?.enabled !== false && !presentation.snapshot?.resources.some(resource => resource.id === presentation.snapshot?.state.activeId && resource.kind === 'file')} />
         <GlobalSessionSearch
           open={globalSearchOpen}
           onClose={() => setGlobalSearchOpen(false)}
