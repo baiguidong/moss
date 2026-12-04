@@ -3,7 +3,6 @@ import base64
 import hashlib
 import http.client
 import http.server
-import ipaddress
 import json
 from pathlib import Path
 import socket
@@ -121,9 +120,6 @@ def exercise(image, web_image):
     for folder in ("admin", "state"):
         (directory / folder).mkdir()
     docker("network", "create", name)
-    subnet = docker("network", "inspect", "-f", "{{(index .IPAM.Config 0).Subnet}}", name)
-    address = str(ipaddress.ip_network(subnet)[3])
-    cert(private, "server", "test-worker", "IP:" + address)
     cert(directory, "control", "control", "DNS:host.docker.internal")
     bridge = docker("network", "inspect", "-f", "{{(index .IPAM.Config 0).Gateway}}", "bridge")
     server = http.server.ThreadingHTTPServer((bridge, 0), Control)
@@ -153,10 +149,15 @@ def exercise(image, web_image):
     assert local("/v1/environments")[0] == 404
     assert local("/internal/login")[0] == 403
     assert local("/api/desktop/login", "{}")[0] == 403
-    docker("run", "-d", "--name", worker, *common, "--ip", address,
+    docker("run", "-d", "--name", worker, *common, "--entrypoint", "sh",
            "--sysctl", "net.ipv4.ip_forward=0", "-v", str(private) + ":/worker",
            "-v", name + "-ws:/state", "-v", name + "-snap:/snapshots",
-           "-v", "/var/run/docker.sock:/var/run/docker.sock", image)
+           "-v", "/var/run/docker.sock:/var/run/docker.sock", image, "-ec",
+           "until test -f /worker/start; do sleep 0.1; done; exec /usr/local/bin/moss-cloud-worker")
+    # Sign for the address actually allocated to the node on this Docker Engine.
+    address = docker("inspect", "-f", "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}", worker)
+    cert(private, "server", "test-worker", "IP:" + address)
+    (private / "start").touch()
     issued = admin("/workers/tickets", "{}")
     drop_join_reply = True
     for _ in range(10):
