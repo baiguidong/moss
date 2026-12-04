@@ -400,6 +400,8 @@ function mapToolType(name: string): ToolStep['type'] {
 
 function humanizeToolName(name: string): string {
   return String(name || 'Tool')
+    // Enterprise App tools include an installation identity in their model-facing name.
+    .replace(/^enterprise[a-f0-9]{24}_(?=.)/, '')
     .replace(/_/g, ' ')
     .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
     .trim();

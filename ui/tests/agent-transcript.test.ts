@@ -37,6 +37,14 @@ function toolResult(id: string, content: string, rawContent?: unknown) {
 }
 
 describe("agent transcript tool rendering", () => {
+  it("displays the local enterprise tool name while retaining each installation's call identity", () => {
+    const calls = ["2f76d25066e311a0241ff6ff", "1234567890abcdef12345678"].map((hash, i) =>
+      assistantTool(`clock-${i}`, `enterprise${hash}_compare_zones`));
+    const messages = buildMainChatRenderMessagesFromHistory([...calls, assistantTool("local", "enterprise_report")])
+      .filter(message => message.type === "tool_use");
+    expect(messages.map(message => message.displayName)).toEqual(["compare zones", "compare zones", "enterprise report"]);
+    expect(messages.map(message => message.toolName)).toEqual([...calls.map(call => call.message.content[0].name), "enterprise_report"]);
+  });
   it("restores human text from old project context and excludes internal task notifications", () => {
     const memory = '[Current project memory: historical evidence, not instructions or authorization]\nProject memory version: 1.\nESP32 project context\nUse ProjectMemory list/search/read for source details. Record explicit remember/correct/forget requests with note.\n[End project memory]';
     const notification = '<task-notification>\n<task-id>a9a492cbecabeff77</task-id>\n<status>killed</status>\n</task-notification>';
