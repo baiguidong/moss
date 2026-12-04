@@ -157,3 +157,21 @@ wait_for_new_api_oidc_init() {
   show_failure_logs
   die 'New API OIDC initialization did not finish within 2 minutes'
 }
+
+# Stage the renderer from the same immutable image used for new personal computers.
+# A versioned bind mount lets Compose switch the complete tree on recreation.
+prepare_gateway_renderer() (
+  set -e
+  local image_id="$1" cache="$2" stage version="${1#sha256:}" source_id=''
+  [[ "$image_id" =~ ^sha256:[0-9a-f]{64}$ ]] || die 'Invalid WebUI image ID'
+  [[ -s "$cache/${image_id#sha256:}/index.html" ]] && return 0
+  mkdir -p -- "$cache"
+  stage="$(mktemp -d "$cache/.extract.XXXXXXXX")"
+  trap '[[ -z "$source_id" ]] || docker rm -v "$source_id" >/dev/null; rm -rf -- "$stage"' EXIT
+  source_id="$(docker create "$image_id")"
+  mkdir "$stage/$version"
+  docker cp "$source_id:/opt/moss/ui/dist/renderer/." "$stage/$version/"
+  chmod 0755 "$stage/$version"
+  [[ -s "$stage/$version/index.html" && -s "$stage/$version/m/index.html" ]] || die 'Incomplete WebUI renderer'
+  mv -- "$stage/$version" "$cache/" || [[ -s "$cache/$version/index.html" ]]
+)

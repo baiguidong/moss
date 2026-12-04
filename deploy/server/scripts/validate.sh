@@ -38,6 +38,9 @@ if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; 
     and .services["server-app-host"].image == .services.server.image
     and .services.silo.image == "docker.1ms.run/pgsty/silo:RELEASE.2026-08-06T00-00-00Z"
     and (.services.server.networks["moss-integration"].aliases | index("moss-server")) != null
+    and .services["web-gateway"].image == .services["cloud-worker"].image
+    and .services["web-gateway"].entrypoint == ["/usr/local/bin/moss-web-gateway"]
+    and (.services["web-gateway"].volumes | any(.target == "/renderer" and .read_only))
     and (.services["web-gateway"].volumes | any(.target == "/state"))
     and .services["web-gateway"].sysctls["net.ipv4.ip_forward"] == "0"
     and (.services["web-gateway"].cap_drop | index("ALL")) != null

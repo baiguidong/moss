@@ -26,11 +26,16 @@ networks:
 
 services:
   web-gateway:
-    image: ${MOSS_WEB_IMAGE:-ghcr.io/baiguidong/moss-webui:latest}
+    image: ${MOSS_WORKER_IMAGE:-ghcr.io/baiguidong/moss-cloud-worker:latest}
     depends_on:
       server: { condition: service_healthy }
     user: "0:0"
-    entrypoint: [node, /opt/moss/cloud/gateway.mjs]
+    entrypoint: [/usr/local/bin/moss-web-gateway]
+    healthcheck:
+      test: [CMD, /usr/local/bin/moss-web-gateway, healthcheck]
+      interval: 10s
+      timeout: 5s
+      retries: 6
     environment:
       MOSS_WORKER_ADMIN_SOCKET: /run/moss-workers/admin.sock
       MOSS_WEB_AUTH_SERVER: http://server:43127
@@ -47,6 +52,7 @@ services:
       - ./tls/server.crt:/run/moss-control.crt:ro
       - moss-worker-admin:/run/moss-workers
       - moss-cloud-state:/state
+      - ./gateway-renderer/${MOSS_GATEWAY_RENDERER_VERSION:-bootstrap}:/renderer:ro
       - ./local-worker/server.crt:/run/local-worker.crt:ro
       - moss-local-trust:/run/local-trust
     read_only: true

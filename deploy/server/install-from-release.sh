@@ -131,7 +131,9 @@ if [[ "$action" == download ]]; then
     printf '%s\n' "$MOSS_WEB_IMAGE" "$MOSS_WORKER_IMAGE" > "$stage_dir/images"
   else
     env -u MYSQL_IMAGE -u NGINX_IMAGE -u MINIO_IMAGE docker compose --project-directory "$stage_dir/moss-server" --env-file "$stage_dir/moss-server/.env.example" \
-      -f "$stage_dir/moss-server/compose.yaml" --profile '*' config --images | sort -u > "$stage_dir/images"
+      -f "$stage_dir/moss-server/compose.yaml" --profile '*' config --images > "$stage_dir/images"
+    printf '%s\n' "$MOSS_WEB_IMAGE" >> "$stage_dir/images"
+    sort -u -o "$stage_dir/images" "$stage_dir/images"
   fi
   images=()
   while IFS= read -r ref; do

@@ -1,15 +1,14 @@
 package main
 
 import (
-	"bytes"
 	"crypto/rand"
 	"crypto/sha256"
 	"database/sql"
 	"encoding/base64"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"moss/cloud-worker/internal/cloudid"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -85,12 +84,7 @@ func token() string {
 	return base64.RawURLEncoding.EncodeToString(data[:])
 }
 func environmentID(org, user string) string {
-	var buf bytes.Buffer
-	enc := json.NewEncoder(&buf)
-	enc.SetEscapeHTML(false)
-	_ = enc.Encode([]string{org, user})
-	hash := sha256.Sum256(bytes.TrimSuffix(buf.Bytes(), []byte{'\n'}))
-	return "env-" + hex.EncodeToString(hash[:12])
+	return cloudid.Environment(cloudid.Key(org, user))
 }
 
 func openRuntimeStore(dir string, capacity int) (*runtimeStore, error) {

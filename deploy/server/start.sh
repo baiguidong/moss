@@ -42,6 +42,7 @@ if [[ "${PULL_IMAGES:-1}" == 1 ]]; then
   fi
   log 'Pulling Moss Server, WebUI, MySQL, and Nginx images'
   compose pull
+  docker pull "$(env_value MOSS_WEB_IMAGE)"
 elif [[ "${MOSS_OFFLINE_INSTALL:-0}" == 1 ]]; then
   images="$(compose --profile '*' config --images)"
   while IFS= read -r image; do
@@ -51,7 +52,9 @@ fi
 
 web_image_id="$(docker image inspect -f '{{.Id}}' "$(env_value MOSS_WEB_IMAGE)")"
 [[ "$web_image_id" =~ ^sha256:[a-f0-9]{64}$ ]] || die 'Cannot resolve WebUI release image'
+prepare_gateway_renderer "$web_image_id" "$SCRIPT_DIR/gateway-renderer"
 set_env_value MOSS_WEB_IMAGE_ID "$web_image_id"
+set_env_value MOSS_GATEWAY_RENDERER_VERSION "${web_image_id#sha256:}"
 
 "$SCRIPT_DIR/scripts/cleanup-legacy.sh"
 log 'Starting New API'
@@ -78,7 +81,7 @@ fi
 wait_for_server
 if [[ "$(env_value MOSS_LOCAL_WORKER_ENABLED)" == 1 ]]; then
   for attempt in $(seq 1 60); do
-    if compose exec -T web-gateway curl -fsS --unix-socket /run/moss-workers/admin.sock http://localhost/workers \
+    if compose exec -T web-gateway moss-web-gateway workers \
         | jq -e 'any(.[]; .id == "local" and .online)' >/dev/null; then break; fi
     [[ "$attempt" != 60 ]] || die 'Local cloud Worker did not become ready'
     sleep 2

@@ -81,17 +81,20 @@ jobs:
           VERSION: ${{ steps.release.outputs.version }}
           IMAGE: ${{ steps.release.outputs.image }}
         run: node scripts/docker-webui.mjs build --platform linux/amd64 --tag "$IMAGE" --version "$VERSION" --progress plain
-      - name: Build Alpine Cloud Worker
+      - name: Build shared Alpine Worker and Gateway image
         env:
           VERSION: ${{ steps.release.outputs.version }}
         run: |
           worker_image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/moss-cloud-worker:$VERSION"
           docker buildx build --platform linux/amd64 --tag "$worker_image" --load services/cloud-worker
-          docker run --rm --entrypoint sh "$worker_image" -ec 'test -f /etc/alpine-release && ! command -v node'
+          docker run --rm --entrypoint sh "$worker_image" -ec 'test -f /etc/alpine-release && test -x /usr/local/bin/moss-web-gateway && ! command -v node'
           echo "WORKER_IMAGE=$worker_image" >> "$GITHUB_ENV"
       - name: Verify Go Worker and personal WebUI on Docker Engine
         if: ${{ inputs.runtime_tests }}
         run: node scripts/test-cloud-worker-image.mjs "$WORKER_IMAGE" "${{ steps.release.outputs.image }}"
+      - name: Verify shared image gateway, pairing and WebSocket
+        if: ${{ inputs.runtime_tests }}
+        run: sudo python3 scripts/test-cloud-gateway-image.py "$WORKER_IMAGE" "${{ steps.release.outputs.image }}"
       - name: Install browser validation tools
         if: ${{ inputs.runtime_tests }}
         run: |

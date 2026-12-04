@@ -2,7 +2,7 @@
 
 正式 Compose 在控制主机默认启动 Web Gateway 和 Go Worker。网关保存用户到节点的分配，使用 mTLS 向本机和远程 Worker 转发登录、任务管理和预览。每个 Worker 在自己的 Docker Engine 上运行个人云电脑，拥有独立的环境状态和快照卷。控制主机的 Worker 只监听 Compose 网络，远程节点沿用内网 9443 和一次性加入凭据。
 
-控制面入口为 `cloud/gateway.mjs`，负责账号登录、用户归属、HTTP 和 WebSocket 转发以及向节点下发升级目标。Go Worker 使用独立的 Alpine 镜像 `MOSS_WORKER_IMAGE`，直接调用 Docker 并处理快照和原位升级。新节点使用空的状态卷和快照卷。个人云电脑使用 `MOSS_WEB_IMAGE`，独立单机 WebUI 继续使用 JavaScript 运行时。
+控制面入口为 `moss-web-gateway`，负责账号登录、用户归属、HTTP 和 WebSocket 转发以及向节点下发升级目标。Go Worker 和 Gateway 共用 Alpine 镜像 `MOSS_WORKER_IMAGE`。Worker 直接调用 Docker 并处理快照和原位升级。新节点使用空的状态卷和快照卷。个人云电脑使用 `MOSS_WEB_IMAGE`，独立单机 WebUI 继续使用 JavaScript 运行时。
 
 ## 部署和身份
 
