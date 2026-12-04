@@ -1,4 +1,5 @@
 import type http from 'node:http'
+import { manageCloudWorkers } from './cloudWorkers.js'
 import { Cron } from 'croner'
 import { getSystemSettings } from './systemSettings.js'
 import type { createModels } from './model/index.js'
@@ -50,6 +51,28 @@ export async function handleControlPlaneRoute({ req, res, url, auth, authService
       if (settings.useEnterpriseModel === true && !newApiService?.enabled()) fail(400, '请先配置 New API 网关')
       writeJson(res, 200, await hosts.setPolicy(auth.orgId, auth.userId, settings))
     } else fail(405, 'Method not allowed')
+    return true
+  }
+  if (url.pathname === '/api/v1/hosts/inventory' && req.method === 'GET') {
+    const all = hasScope(auth.scopes, 'admin:users')
+    if (all) await authService.requireCurrentScope(auth, 'admin:users')
+    const members = all ? await authService.listResourceUsers(auth.orgId, auth)
+      : [await authService.getUserOrNull(auth.userId, auth.orgId)].filter(user => user != null)
+    const names = new Map(members.map(user => [user.id, user.name || user.id]))
+    const [hostRows, cloud] = await Promise.all([
+      hosts.list(auth.orgId, all ? undefined : auth.userId),
+      manageCloudWorkers('GET', undefined, '/workers/environments'),
+    ])
+    const cloudAvailable = cloud.status === 200 && Array.isArray(cloud.data)
+    const environments = (cloudAvailable ? cloud.data as Record<string, unknown>[] : [])
+      .filter(row => row.orgId === auth.orgId && names.has(String(row.userId)))
+      .map(row => ({ id: row.id, userId: row.userId, owner: names.get(String(row.userId)),
+        workerId: row.workerId, version: row.version, state: row.state }))
+    writeJson(res, 200, {
+      hosts: hostRows.filter(row => names.has(String(row.userId))).map(row => ({ ...row, owner: names.get(String(row.userId)) })),
+      environments, cloudAvailable,
+      manageWorkers: hasScope(auth.scopes, 'admin:settings') && (await models.auth.listOrganizations())[0]?.id === auth.orgId,
+    })
     return true
   }
   if (url.pathname === '/api/v1/hosts' && req.method === 'GET') {

@@ -1,87 +1,80 @@
-import { CloudWorkers } from "./cloud-workers"
-import { useCallback, useEffect, useState } from 'react'
-import { Cloud, Monitor, RefreshCw } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Cloud, Monitor, Network, RefreshCw, Search, SlidersHorizontal } from 'lucide-react'
 import { DashboardLayout } from '@/components/dashboard-layout'
 import { Button } from '@/components/ui/button'
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { dcClient, hasScope } from '@/lib/api/client'
-import { HostSchedules } from './host-schedules'
 import { useAuth } from '@/lib/hooks/use-auth'
-
-type Host = { id: string; userId: string; name: string; kind: string; version: string; platform: string; online: boolean;
-  access: { allowed: boolean; reason?: string }; mailbox: boolean;
-  lastSeen: number; status: { activeSessions: number; paused: boolean; policyRevision: number; tasks?: { id: string; title: string; state: string; updatedAt: number }[] } }
-type Command = { id: string; action: string; state: string; createdAt: number; result?: { error?: string } }
-const states: Record<string, string> = { pending: '等待电脑接收', running: '已接收，等待结果', succeeded: '已完成', failed: '失败', expired: '已过期' }
+import { CloudWorkers } from './cloud-workers'
+import { ComputerControls, ExecutionPolicy } from './computer-controls'
+import { computers, environmentStates, workerName, type Inventory } from './computer-inventory'
 
 export default function ComputersPage() {
-  const { scopes } = useAuth()
-  const [hosts, setHosts] = useState<Host[]>([])
-  const [selected, setSelected] = useState<string | null>(null)
-  const [commands, setCommands] = useState<Command[]>([])
+  const { scopes, user } = useAuth()
+  const [tab, setTab] = useState('cloud')
+  const [query, setQuery] = useState('')
+  const [status, setStatus] = useState('all')
+  const [selected, setSelected] = useState('')
+  const [data, setData] = useState<Inventory>()
   const [error, setError] = useState('')
-  const [pending, setPending] = useState(false)
-  const [policy, setPolicy] = useState<Record<string, boolean>>({})
-  const [revision, setRevision] = useState(0)
+  const seq = useRef(0)
   const refresh = useCallback(async () => {
+    const request = ++seq.current
     try {
-      const list = await dcClient.get<{ hosts: Host[] }>(`/api/v1/hosts${hasScope(scopes, 'admin:users') ? '?all=true' : ''}`)
-      setHosts(list.hosts)
-      if (selected) setCommands((await dcClient.get<{ commands: Command[] }>(`/api/v1/hosts/${selected}/commands`)).commands)
-      setError('')
-    } catch (cause) { setError(cause instanceof Error ? cause.message : String(cause)) }
-  }, [scopes, selected])
-  useEffect(() => { void refresh(); const timer = setInterval(() => void refresh(), 15000); return () => clearInterval(timer) }, [refresh])
-  useEffect(() => {
-    void dcClient.get<{ revision: number; settings: Record<string, boolean> }>('/api/v1/host-policy')
-      .then(value => { setPolicy(value.settings); setRevision(value.revision) }).catch(cause => setError(String(cause)))
+      const result = await dcClient.get<Inventory>('/api/v1/hosts/inventory')
+      if (request === seq.current) { setData(result); setError('') }
+    } catch (e) { if (request === seq.current) setError(String(e)) }
   }, [])
-  const submit = async (host: Host, action: string, input?: { sessionId: string }) => {
-    setPending(true)
-    try { await dcClient.post(`/api/v1/hosts/${host.id}/commands`, { id: crypto.randomUUID(), action, input }); setSelected(host.id); await refresh() }
-    catch (cause) { setError(cause instanceof Error ? cause.message : String(cause)) }
-    finally { setPending(false) }
-  }
-  const configure = async (host: Host, route: string, body: unknown) => {
-    setPending(true)
-    try { await dcClient.put(`/api/v1/hosts/${host.id}/${route}`, body); await refresh() }
-    catch (cause) { setError(cause instanceof Error ? cause.message : String(cause)) }
-    finally { setPending(false) }
-  }
-  const removeOfflineRecord = async (host: Host) => {
-    setPending(true)
-    try {
-      await dcClient.delete(`/api/v1/hosts/${host.id}`)
-      if (selected === host.id) { setSelected(null); setCommands([]) }
-      await refresh()
-    } catch (cause) { setError(cause instanceof Error ? cause.message : String(cause)) }
-    finally { setPending(false) }
-  }
-  const activeHost = hosts.find(host => host.id === selected)
+  useEffect(() => {
+    void refresh()
+    const timer = setInterval(refresh, 15000)
+    return () => { ++seq.current; clearInterval(timer) }
+  }, [refresh])
+  const cloud = tab === 'cloud'
+  const rows = data ? computers(data, cloud) : []
+  const detail = rows.find(row => row.id === selected)
+  const needle = query.trim().toLowerCase()
+  const filtered = rows.filter(row => (status === 'all' || (status === 'online' ? row.host?.online : row.host && !row.host.online)) &&
+    [row.name, row.owner, row.id, row.environment?.workerId].some(field => field?.toLowerCase().includes(needle)))
+  const admin = hasScope(scopes, 'admin:users')
   return <DashboardLayout title="工作电脑">
-    <div className="mb-5 flex items-center justify-between gap-3"><p className="text-sm text-muted-foreground">{hosts.length} 台电脑 · {hosts.filter(host => host.online).length} 台在线</p>
-      <div className="flex gap-2"><Button variant="outline" asChild><a href="/">进入我的云电脑</a></Button><Button variant="outline" onClick={() => void refresh()}><RefreshCw className="mr-2 size-4" />刷新</Button></div></div>
-    {error && <p role="alert" className="mb-4 text-sm text-destructive">{error}</p>}
-    <div className="grid gap-4 lg:grid-cols-2">{hosts.map(host => <article key={host.id} className="rounded-xl border p-5">
-      <div className="flex items-center gap-3">{host.kind === 'cloud' ? <Cloud className="size-6" /> : <Monitor className="size-6" />}<div className="min-w-0 flex-1"><h2 className="font-medium">{host.name}</h2><p className="truncate text-xs text-muted-foreground">{host.platform} · {host.version}</p></div><span className="text-sm">{host.online ? '在线' : '离线'}</span></div>
-      <p className="my-3 text-sm">{host.access?.allowed === false ? host.access.reason : host.status.paused ? '已暂停接收新任务' : '允许接收任务'} · {host.status.activeSessions} 个活动会话</p>
-      <p className="mb-3 text-xs text-muted-foreground">最后上报：{new Date(host.lastSeen).toLocaleString()} · 策略版本 {host.status.policyRevision}<br />用户：{host.userId}</p>
-      <div className="flex flex-wrap gap-2"><Button size="sm" disabled={pending || host.access?.allowed === false} onClick={() => void submit(host, host.status.paused ? 'resume' : 'pause')}>{host.status.paused ? '恢复接收任务' : '暂停接收任务'}</Button><Button size="sm" variant="outline" onClick={() => setSelected(host.id)}>任务与控制</Button>
-        <Button size="sm" variant="outline" disabled={pending || host.access?.allowed === false} onClick={() => void configure(host, 'mailbox', { assigned: !host.mailbox })}>{host.mailbox ? '停止接收邮箱' : '指定为邮箱电脑'}</Button>
-        {hasScope(scopes, 'admin:users') && <Button size="sm" variant="outline" disabled={pending} onClick={() => void configure(host, 'access', { revoked: host.access?.allowed !== false })}>{host.access?.allowed === false ? '恢复电脑授权' : '撤销电脑授权'}</Button>}
-        {!host.online && <Button size="sm" variant="outline" disabled={pending} onClick={() => void removeOfflineRecord(host)}>移除离线记录</Button>}
-      </div>{host.mailbox && <p className="mt-3 text-xs text-muted-foreground">此用户的协作邮箱由这台电脑接收；请在电脑设置中启用协作邮箱。</p>}
-    </article>)}</div>
-    {!hosts.length && <p className="rounded-xl border p-8 text-sm text-muted-foreground">尚未登记工作电脑。用户登录云电脑，或在 Desktop 启用企业账号连接后，电脑会自动登记。</p>}
-    {hasScope(scopes, "admin:settings") && <CloudWorkers />}
-    {activeHost && <section className="mt-6 rounded-xl border p-5"><h2 className="mb-3 font-medium">{activeHost.name} · 任务明细</h2>
-      <p className="mb-3 text-xs text-muted-foreground">显示最近上报的最多 100 个会话。离线时显示最后记录；取消请求以电脑回执为准。</p>
-      {(activeHost.status.tasks || []).map(task => <div key={task.id} className="flex items-center gap-3 border-t py-3 text-sm"><div className="min-w-0 flex-1"><p className="truncate">{task.title || task.id}</p><p className="text-xs text-muted-foreground">{task.state === 'running' ? '执行中' : '空闲'} · {new Date(task.updatedAt).toLocaleString()}</p></div>{task.state === 'running' && <Button size="sm" variant="outline" disabled={pending} onClick={() => void submit(activeHost, 'cancel-session', { sessionId: task.id })}>取消执行</Button>}</div>)}
-      <HostSchedules hostId={activeHost.id} />
-    </section>}
-    {selected && <section className="mt-6 rounded-xl border p-5"><h2 className="mb-3 font-medium">控制记录</h2>{!commands.length && <p className="text-sm text-muted-foreground">暂无控制记录</p>}{commands.map(command => <div key={command.id} className="border-t py-3 text-sm"><span>{command.action === 'pause' ? '暂停接收任务' : command.action === 'resume' ? '恢复接收任务' : '取消会话'} · {states[command.state] || command.state}</span><span className="ml-3 text-muted-foreground">{new Date(command.createdAt).toLocaleString()}</span>{command.result?.error && <p className="mt-1 text-destructive">{command.result.error}</p>}</div>)}</section>}
-    {hasScope(scopes, 'admin:settings') && <section className="mt-6 rounded-xl border p-5"><h2 className="font-medium">企业执行策略</h2><p className="my-2 text-xs text-muted-foreground">当前版本 {revision}。电脑连接后应用并上报版本；离线电脑保留已应用策略。</p>
-      {([['agentTeamsEnabled', 'Agent Teams'], ['bypassPermissions', '自动批准工具权限'], ['useEnterpriseModel', '使用企业模型配置']] as const).map(([key, label]) => <label key={key} className="my-3 flex items-center justify-between gap-4 text-sm">{label}<select className="rounded-md border bg-background p-2" value={key in policy ? String(policy[key]) : 'inherit'} onChange={event => setPolicy(current => { const next = { ...current }; if (event.target.value === 'inherit') delete next[key]; else next[key] = event.target.value === 'true'; return next })}><option value="inherit">由电脑配置</option><option value="false">强制关闭</option><option value="true">强制开启</option></select></label>)}
-      <Button disabled={pending} onClick={async () => { setPending(true); try { const value = await dcClient.put<{ revision: number; settings: Record<string, boolean> }>('/api/v1/host-policy', { settings: policy }); setRevision(value.revision); setPolicy(value.settings) } catch (cause) { setError(String(cause)) } finally { setPending(false) } }}>保存策略</Button>
-    </section>}
+    <Tabs value={tab} onValueChange={value => { setTab(value); setSelected(''); setQuery(''); setStatus('all') }}>
+      <TabsList className="max-w-full flex-wrap h-auto justify-start">
+        <TabsTrigger value="cloud"><Cloud />云电脑</TabsTrigger><TabsTrigger value="desktop"><Monitor />个人主机</TabsTrigger>
+        {data?.manageWorkers && <TabsTrigger value="workers"><Network />Worker 节点</TabsTrigger>}
+        {hasScope(scopes, 'admin:settings') && <TabsTrigger value="policy"><SlidersHorizontal />执行策略</TabsTrigger>}
+      </TabsList>
+    </Tabs>
+    {error && <p role="alert" className="my-3 text-sm text-destructive">{error}</p>}
+    {tab === 'workers' ? <CloudWorkers environments={data?.environments || []} /> : tab === 'policy' ? <ExecutionPolicy /> : <>
+      <div className="my-5 flex flex-wrap items-center gap-2">
+        <label className="flex items-center gap-2 rounded-md border px-3 py-1.5"><Search className="size-4 text-muted-foreground"/><input aria-label="搜索电脑" placeholder="搜索成员、电脑或节点" className="w-44 bg-transparent text-sm outline-none" value={query} onChange={e => setQuery(e.target.value)} /></label>
+        <select className="rounded-md border bg-background px-2 py-1.5 text-sm" aria-label="连接状态" value={status} onChange={e => setStatus(e.target.value)}><option value="all">全部连接状态</option><option value="online">在线</option><option value="offline">离线</option></select>
+        <span className="mr-auto text-xs text-muted-foreground">{admin ? '可管理成员' : '我的电脑'} · {filtered.length} 台</span>
+        <Button size="sm" variant="outline" onClick={() => void refresh()}><RefreshCw />刷新</Button>
+      </div>
+      {cloud && data && !data.cloudAvailable && <p role="status" className="mb-3 text-sm text-muted-foreground">环境清单暂不可用，当前显示已登记的电脑。</p>}
+      <div className="overflow-x-auto rounded-lg border"><table className="w-full whitespace-nowrap text-left text-sm">
+        <thead className="bg-muted/50 text-xs text-muted-foreground"><tr>{['电脑','所属成员',cloud ? 'Worker 节点' : '系统','连接状态','版本',''].map(label => <th scope="col" key={label} className="px-4 py-3 font-medium">{label}</th>)}</tr></thead>
+        <tbody>{filtered.map(row => <tr key={row.id} className="border-t hover:bg-muted/30">
+          <td className="px-4 py-3 font-medium">{row.name}</td><td className="px-4">{row.owner}</td>
+          <td className="px-4">{cloud ? workerName(row.environment?.workerId) : row.host?.platform}</td>
+          <td className="px-4"><span className="inline-flex items-center gap-2"><i className={'size-2 rounded-full '+(row.host?.online ? 'bg-emerald-500' : 'bg-muted-foreground/40')}/>{row.host ? row.host.online ? '在线' : '离线' : '未上报'}</span></td>
+          <td className="px-4 tabular-nums">{row.host?.version || row.environment?.version || '—'}</td>
+          <td className="px-4 text-right"><Button size="sm" variant="ghost" onClick={() => setSelected(row.id)}>查看</Button></td></tr>)}</tbody>
+      </table>{!filtered.length && <p className="p-8 text-center text-sm text-muted-foreground">{!data ? error ? '加载失败，请刷新重试' : '加载中…' : '没有符合条件的电脑'}</p>}</div>
+      <Sheet open={!!detail} onOpenChange={open => { if (!open) setSelected('') }}>
+        {detail && <SheetContent className="w-full overflow-y-auto sm:max-w-xl"><SheetHeader><SheetTitle>{detail.name}</SheetTitle><SheetDescription>{detail.owner} · {cloud ? '云电脑' : '个人主机'}</SheetDescription></SheetHeader>
+          <div className="space-y-5 px-4 pb-6 text-sm"><dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2">
+            <dt>电脑 ID</dt><dd className="break-all font-mono text-xs">{detail.id}</dd>
+            {detail.environment && <><dt>Worker 节点</dt><dd>{workerName(detail.environment.workerId)}</dd><dt>环境状态</dt><dd>{environmentStates[detail.environment.state] || detail.environment.state}</dd>
+            <dt>环境登记版本</dt><dd>{detail.environment.version || '未知'}</dd></>}
+            <dt>Host 上报版本</dt><dd>{detail.host?.version || '尚未上报'}</dd>
+            <dt>最后心跳</dt><dd>{detail.host ? new Date(detail.host.lastSeen).toLocaleString() : '尚未上报'}</dd></dl>
+            {detail.host && <ComputerControls key={detail.id} host={detail.host} admin={admin} scopes={scopes} own={detail.host.userId === user?.id} refresh={refresh} />}
+          </div></SheetContent>}
+      </Sheet>
+    </>}
   </DashboardLayout>
 }
