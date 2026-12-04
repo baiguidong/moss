@@ -39,7 +39,7 @@ function toolResult(id: string, content: string, rawContent?: unknown) {
 describe("agent transcript tool rendering", () => {
   it("displays the local enterprise tool name while retaining each installation's call identity", () => {
     const calls = ["2f76d25066e311a0241ff6ff", "1234567890abcdef12345678"].map((hash, i) =>
-      assistantTool(`clock-${i}`, `enterprise${hash}_compare_zones`));
+      assistantTool(`clock-${i}`, `${i === 0 ? "enterprise" : "ent"}${hash}_compare_zones`));
     const messages = buildMainChatRenderMessagesFromHistory([...calls, assistantTool("local", "enterprise_report")])
       .filter(message => message.type === "tool_use");
     expect(messages.map(message => message.displayName)).toEqual(["compare zones", "compare zones", "enterprise report"]);

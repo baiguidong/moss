@@ -75,6 +75,19 @@ test('App MCP names use the App prefix in the API and call the original upstream
   expect(calls).toMatchObject([{ name: 'sequentialthinking', arguments: { thought: 'demo' } }])
 })
 
+test('enterprise calls use ent and saved rules remain scoped to the original installation', async () => {
+  const hash = '2f76d25066e311a0241ff6ff'
+  const oldName = `enterprise${hash}_compare_zones`
+  const [clock] = (await convert(`enterprise:${hash}`, `enterprise_${hash}`, ['compare_zones'])).tools
+  const [other] = (await convert('enterprise:1234567890abcdef12345678', 'enterprise_1234567890abcdef12345678', ['compare_zones'])).tools
+  expect(clock!.name).toBe(`ent${hash}_compare_zones`)
+  const permission = { ...getEmptyToolPermissionContext(), alwaysDenyRules: { session: [oldName] } }
+  expect(getDenyRuleForTool(permission, clock!)).not.toBeNull()
+  expect(getDenyRuleForTool(permission, other!)).toBeNull()
+  expect(matchesToolSelector(clock!, [oldName])).toBe(true)
+  expect(matchesToolSelector(other!, [oldName])).toBe(false)
+})
+
 test('only builtin Apps omit prefixes; ordinary MCP and Host authentication remain namespaced', async () => {
   const builtin = await convert('moss.spreadsheets', 'sheets', ['read_sheet'])
   expect(builtin.tools[0]!.name).toBe('read_sheet')

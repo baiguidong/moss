@@ -1,3 +1,4 @@
+import { legacyEnterpriseToolName } from '../../packages/app-sdk/src/tool-names.mjs'
 import { getMcpPrefix } from '../services/mcp/mcpStringUtils.js'
 import type { Tool } from '../Tool.js'
 
@@ -31,6 +32,11 @@ export function matchesToolSelector(tool: NamedTool & Pick<Tool, 'aliases'>, sel
     const localId = tool.appInfo.contributionId?.split('/').at(-1) || tool.name
     names.push(`app__${normalize(tool.appInfo.appId)}__${normalize(localId)}`.slice(0, 64))
   }
-  if (tool.mcpInfo?.appId) names.push(getMcpPrefix(tool.mcpInfo.serverName, tool.mcpInfo.appId) + tool.mcpInfo.toolName.replace(/[^a-zA-Z0-9_-]/g, '_'))
+  if (tool.mcpInfo?.appId) {
+    const { serverName, appId, toolName } = tool.mcpInfo
+    names.push(getMcpPrefix(serverName, appId) + toolName.replace(/[^a-zA-Z0-9_-]/g, '_'))
+    const previous = legacyEnterpriseToolName(toolName, appId)
+    if (previous) names.push(previous)
+  }
   return names.some(name => selectors.some(selector => selector === name || (selector.endsWith('*') && name.startsWith(selector.slice(0, -1)))))
 }

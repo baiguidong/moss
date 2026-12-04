@@ -1,3 +1,4 @@
+import { legacyEnterpriseToolName } from '../../../packages/app-sdk/src/tool-names.mjs'
 import { APIUserAbortError } from '@anthropic-ai/sdk'
 import type { CanUseToolFn } from '../../hooks/useCanUseTool.js'
 import {
@@ -214,6 +215,7 @@ function toolMatchesRule(
       || rule.ruleValue.toolName === prefix + '*') return true
   }
   if (tool.mcpInfo) {
+    if (rule.ruleValue.toolName === legacyEnterpriseToolName(tool.mcpInfo.toolName, tool.mcpInfo.appId)) return true
     const legacyName = getMcpPrefix(tool.mcpInfo.serverName, tool.mcpInfo.appId) + tool.mcpInfo.toolName.replace(/[^a-zA-Z0-9_-]/g, '_')
     if (tool.mcpInfo.appId && rule.ruleValue.toolName === legacyName) return true
     const server = getMcpPrefix(tool.mcpInfo.serverName, tool.mcpInfo.appId).slice(0, -2)
