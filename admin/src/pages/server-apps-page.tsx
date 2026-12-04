@@ -1,405 +1,368 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { ArrowLeft, Layers, Plus, RefreshCw, Search } from 'lucide-react'
 import { useAuth } from '@/lib/hooks/use-auth'
 import { dcClient, hasAnyScope } from '@/lib/api/client'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { InstanceDetail } from './server-apps/instance-detail'
+import { MarketDetail } from './server-apps/market-detail'
+import { AppCard } from './server-apps/presentation'
+import {
+  api,
+  groupReleases,
+  hasUpdate,
+  stateLabels,
+  type AuditEvent,
+  type Directory,
+  type Instance,
+  type Release,
+} from './server-apps/model'
 
-type Group = 'users' | 'departments' | 'roles'
-type Audience = { mode: 'all' } | ({ mode: 'selected' } & Record<Group, string[]>)
-type Directory = Record<Group, { id: string; name: string }[]>
-type App = {
-  audience?: Audience
-  id: string
-  version: string
-  displayName: string
-  tools: string[]
-  prompts: string[]
-  skills: { name: string; uri: string }[]
-  revision?: number
-  previousVersion?: string
-  pending?: App
-  instanceName?: string
-  instanceId?: string
-  state?: string
-  configured?: boolean
+type Tab = 'market' | 'installed' | 'audit'
+const labels = { market: '应用市场', installed: '已安装', audit: '审计记录' }
+const outcomes: Record<string, string> = {
+  ok: '成功',
+  denied: '拒绝',
+  error: '失败',
+  started: '进行中',
+  unknown: '结果待核实',
 }
-type Event = { id: string; operation: string; outcome: string; user_id: string; created_at: number }
-const api = '/api/v1/admin/server-apps'
-
-function AudienceEditor({
-  audience,
-  directory,
-  disabled,
-  save,
-}: {
-  audience: Audience
-  directory: Directory
-  disabled: boolean
-  save: (value: Audience) => void
-}) {
-  const [value, setValue] = useState<Audience>(audience)
-  const labels = { users: '员工', departments: '直属部门', roles: '角色' }
-  return (
-    <details className="w-full">
-      <summary className="cursor-pointer text-sm">
-        使用范围 · {audience.mode === 'all' ? '全员' : '指定人员'}
-      </summary>
-      <fieldset disabled={disabled} className="mt-2 space-y-2">
-        <select
-          aria-label="使用范围"
-          value={value.mode}
-          onChange={(e) =>
-            setValue(
-              e.target.value === 'all'
-                ? { mode: 'all' }
-                : { mode: 'selected', users: [], departments: [], roles: [] },
-            )
-          }
-        >
-          <option value="all">全员可用</option>
-          <option value="selected">匹配任一授权对象</option>
-        </select>
-        {value.mode === 'selected' &&
-          (['users', 'departments', 'roles'] as const).map((group) => (
-            <fieldset key={group}>
-              <legend>{labels[group]}</legend>
-              <div className="max-h-32 overflow-auto flex flex-wrap gap-3">
-                {directory[group].map((item) => (
-                  <label key={item.id} className="flex gap-1 items-center">
-                    <input
-                      type="checkbox"
-                      checked={value[group].includes(item.id)}
-                      onChange={(e) =>
-                        setValue({
-                          ...value,
-                          [group]: e.target.checked
-                            ? [...value[group], item.id]
-                            : value[group].filter((id) => id !== item.id),
-                        })
-                      }
-                    />
-                    {item.name}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          ))}
-        <Button
-          size="sm"
-          variant="outline"
-          disabled={JSON.stringify(value) === JSON.stringify(audience)}
-          onClick={() => save(value)}
-        >
-          保存范围
-        </Button>
-      </fieldset>
-    </details>
-  )
+const catalogDefault = { apps: [] as Release[], offline: false }
+function matches(query: string, ...values: string[]) {
+  return values.join(' ').toLowerCase().includes(query.trim().toLowerCase())
 }
 
 export default function ServerAppsPage() {
   const { scopes } = useAuth()
-  const can = (permission: string) => hasAnyScope(scopes, ['admin:settings', 'server-apps:' + permission])
+  const can = (scope: string) => hasAnyScope(scopes, ['admin:settings', 'server-apps:' + scope])
   const install = can('install'),
-    configure = can('configure'),
     publish = can('publish'),
+    configure = can('configure'),
     audit = can('audit')
   const manage = install || configure || publish
-  const [apps, setApps] = useState<App[]>([])
-  const [market, setMarket] = useState<App[]>([])
-  const [offline, setOffline] = useState(false)
-  const [directory, setDirectory] = useState<Directory>({ users: [], departments: [], roles: [] })
-  const [targets, setTargets] = useState<Record<string, string>>({})
-  const [names, setNames] = useState<Record<string, string>>({})
-  const [events, setEvents] = useState<Event[]>([])
-  const [keys, setKeys] = useState<Record<string, string>>({})
-  const [message, setMessage] = useState('')
+  const tabs: Tab[] = []
+  if (install) tabs.push('market')
+  if (manage) tabs.push('installed')
+  if (audit) tabs.push('audit')
+  const [params, setParams] = useSearchParams()
+  const tab = tabs.find((key) => key === params.get('tab')) || tabs[0]
+  const id = params.get('id')
+  const [apps, setApps] = useState<Instance[]>([])
+  const [catalog, setCatalog] = useState(catalogDefault)
+  const [directory, setDirectory] = useState<Directory | null>(null)
+  const [events, setEvents] = useState<AuditEvent[]>([])
+  const [query, setQuery] = useState('')
+  const [filter, setFilter] = useState('all')
+  const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
+  const [errors, setErrors] = useState<string[]>([])
+  const [actionError, setActionError] = useState('')
+  const request = useRef(0)
+  const mutating = useRef(false)
   const refresh = useCallback(async () => {
-    const [installed, history, directory] = await Promise.all([
-      manage ? dcClient.get<{ apps: App[] }>(api) : { apps: [] },
-      audit ? dcClient.get<{ events: Event[] }>(api + '/audit') : { events: [] },
-      publish ? dcClient.get<Directory>(api + '/audience-options') : { users: [], roles: [], departments: [] },
+    const serial = ++request.current
+    setLoading(true)
+    const [installed, market, history, people] = await Promise.allSettled([
+      manage ? dcClient.get<{ apps: Instance[] }>(api) : { apps: [] },
+      install ? dcClient.get<typeof catalogDefault>(api + '/market') : catalogDefault,
+      audit ? dcClient.get<{ events: AuditEvent[] }>(api + '/audit') : { events: [] },
+      publish ? dcClient.get<Directory>(api + '/audience-options') : null,
     ])
-    setApps(installed.apps)
-    setEvents(history.events)
-    setDirectory(directory)
-    if (!install) {
-      setMarket([])
-      return
+    if (serial !== request.current) return
+    setApps(installed.status === 'fulfilled' ? installed.value.apps : [])
+    setCatalog(market.status === 'fulfilled' ? market.value : catalogDefault)
+    setEvents(history.status === 'fulfilled' ? history.value.events : [])
+    setDirectory(people.status === 'fulfilled' ? people.value : null)
+    setErrors(
+      [installed, market, history, people].flatMap((result, i) =>
+        result.status === 'rejected'
+          ? [['已安装应用', '应用市场', '审计记录', '授权目录'][i] + ' · ' + result.reason.message]
+          : [],
+      ),
+    )
+    setLoading(false)
+  }, [install, manage, audit, publish])
+  useEffect(() => {
+    void refresh()
+    return () => {
+      request.current++
     }
-    setMarket([])
-    const catalog = await dcClient.get<{ apps: App[]; offline: boolean }>(api + '/market')
-    setMarket(catalog.apps)
-    setOffline(catalog.offline)
-  }, [install, audit, publish, manage])
-  async function run(operation: () => Promise<unknown>) {
+  }, [refresh])
+  function navigate(next: Tab, item?: string) {
+    setParams(item ? { tab: next, id: item } : { tab: next })
+    setQuery('')
+    setFilter('all')
+    setActionError('')
+  }
+  async function mutate(operation: () => Promise<unknown>) {
+    if (mutating.current) return false
+    mutating.current = true
     setBusy(true)
-    setMessage('')
+    setActionError('')
     try {
       await operation()
-      await refresh()
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : '操作失败')
+      return true
+    } catch (e) {
+      setActionError(e instanceof Error ? e.message : '操作失败')
+      return false
     } finally {
+      await refresh()
+      mutating.current = false
       setBusy(false)
     }
   }
-  useEffect(() => {
-    void refresh().catch((error) => setMessage(error.message))
-  }, [refresh])
+  function action(app: Instance, verb: string, body?: Record<string, unknown>) {
+    return mutate(async () => {
+      await dcClient.post(api + '/' + app.instanceId + '/' + verb, { ...body, expectedRevision: app.revision })
+      if (verb === 'uninstall') navigate('installed')
+    })
+  }
+  const products = groupReleases(catalog.apps)
+  const versions = tab === 'market' && id ? products.get(id) : undefined
+  const instance = tab === 'installed' && id ? apps.find((a) => a.instanceId === id) : undefined
+  const detail = !!id && tab !== 'audit'
+  const locked = busy || loading
+  const filters =
+    tab === 'market'
+      ? [
+          ['all', '全部应用'],
+          ['tools', 'MCP 工具'],
+          ['prompts', '提示模板'],
+          ['skills', 'Skill'],
+        ]
+      : tab === 'installed'
+        ? [['all', '全部状态'], ['update', '可更新'], ...Object.entries(stateLabels)]
+        : [['all', '全部结果'], ...Object.entries(outcomes)]
+  const visibleProducts = Array.from(products.values()).filter(
+    ([app]) =>
+      matches(query, app.id, app.displayName, app.description) &&
+      (filter === 'all' || !!app[filter as 'tools' | 'prompts' | 'skills']?.length),
+  )
+  const visibleApps = apps.filter(
+    (app) =>
+      matches(query, app.id, app.displayName, app.description) &&
+      (filter === 'all' ||
+        filter === app.state ||
+        (filter === 'update' && hasUpdate(app, products.get(app.id)?.[0]))),
+  )
+  const instanceNames = new Map(apps.map((app) => [app.instanceId, app.displayName]))
+  const visibleEvents = events.filter(
+    (e) =>
+      matches(query, e.operation, e.user_id, e.instance_id, instanceNames.get(e.instance_id) || '') &&
+      (filter === 'all' || e.outcome === filter),
+  )
+  const count =
+    tab === 'market' ? visibleProducts.length : tab === 'installed' ? visibleApps.length : visibleEvents.length
+  const reload = (
+    <Button
+      size="icon"
+      variant="ghost"
+      title="刷新"
+      aria-label="刷新"
+      disabled={locked}
+      onClick={() => {
+        setActionError('')
+        void refresh()
+      }}
+    >
+      <RefreshCw className={loading ? 'animate-spin' : ''} />
+    </Button>
+  )
+  if (!tab) return <main className="p-6 text-sm">当前账号没有服务端应用管理权限。</main>
   return (
-    <main className="flex-1 overflow-auto p-6 space-y-6">
-      {install && (
-        <section>
-          <h2 className="font-semibold mb-3">服务端应用市场</h2>
-          {offline && <p role="status">市场暂不可用，显示上次验签的版本。</p>}
-          {market.map((release) => {
-            const instances = apps.filter((app) => app.id === release.id)
-            const target = targets[release.id] ?? instances[0]?.instanceId
-            const installed = instances.find((app) => app.instanceId === target)
-            const creating = target === 'new'
-            const current = installed?.version === release.version
-            return (
-              <div key={release.id + '/' + release.version} className="flex items-center gap-4 border-b py-2">
-                <span className="flex-1">
-                  {release.displayName} · {release.version}
-                </span>
-                {instances.length > 0 && (
-                  <select
-                    aria-label="目标实例"
-                    value={target}
-                    className="bg-background"
-                    onChange={(e) => setTargets({ ...targets, [release.id]: e.target.value })}
-                  >
-                    {instances.map((app) => (
-                      <option key={app.instanceId} value={app.instanceId}>
-                        {app.instanceName || '默认实例'}
-                      </option>
-                    ))}
-                    <option value="new">新建实例</option>
-                  </select>
-                )}
-                {creating && (
-                  <Input
-                    className="w-40"
-                    aria-label="新实例名称"
-                    maxLength={64}
-                    placeholder="实例名称"
-                    value={names[release.id] || ''}
-                    onChange={(e) => setNames({ ...names, [release.id]: e.target.value })}
-                  />
-                )}
-                <Button
-                  disabled={
-                    busy ||
-                    (creating && !names[release.id]?.trim()) ||
-                    offline ||
-                    current ||
-                    installed?.pending?.version === release.version
-                  }
-                  onClick={() =>
-                    run(() =>
-                      installed
-                        ? dcClient.post(api + '/' + installed.instanceId + '/stage', {
-                            version: release.version,
-                            expectedRevision: installed.revision,
-                          })
-                        : dcClient
-                            .post<{
-                              instanceId: string
-                            }>(api + '/install', { id: release.id, version: release.version, instanceName: creating ? names[release.id].trim() : '' })
-                            .then((result) =>
-                              setTargets((previous) => ({ ...previous, [release.id]: result.instanceId })),
-                            ),
-                    )
-                  }
-                >
-                  {current ? '已安装' : installed ? '准备版本' : '安装'}
-                </Button>
-              </div>
-            )
-          })}
-        </section>
-      )}
-      {manage && (
-        <section>
-          <h2 className="font-semibold mb-3">企业已安装</h2>
-          {apps.map((app) => (
-            <div key={app.instanceId} className="flex flex-wrap items-center gap-3 border-b py-3">
-              <span className="flex-1">
-                {app.displayName} · {app.version} ·{' '}
-                {app.state === 'published' ? '已发布' : app.state === 'disabled' ? '已停用' : '草稿'}
-              </span>
-              {configure && (
-                <>
-                  <Input
-                    className="w-48"
-                    type="password"
-                    autoComplete="new-password"
-                    aria-label="企业 Key"
-                    placeholder={app.configured ? '替换企业 Key' : '企业 Key'}
-                    value={keys[app.instanceId!] || ''}
-                    onChange={(e) => setKeys({ ...keys, [app.instanceId!]: e.target.value })}
-                  />
-                  <Button
-                    variant="outline"
-                    disabled={busy || !keys[app.instanceId!]}
-                    onClick={() =>
-                      run(async () => {
-                        await dcClient.post(api + '/' + app.instanceId + '/configure', {
-                          key: keys[app.instanceId!],
-                          expectedRevision: app.revision,
-                        })
-                        setKeys((previous) => ({ ...previous, [app.instanceId!]: '' }))
-                      })
-                    }
-                  >
-                    保存 Key
-                  </Button>
-                </>
-              )}
-              <Button
-                disabled={busy || !publish || !app.configured || (!!app.pending && app.state !== 'published')}
-                onClick={() =>
-                  run(() =>
-                    dcClient.post(
-                      api + '/' + app.instanceId + (app.state === 'published' ? '/disable' : '/publish'),
-                      { expectedRevision: app.revision },
-                    ),
-                  )
-                }
-              >
-                {app.state === 'published'
-                  ? '停用'
-                  : app.audience?.mode === 'selected'
-                    ? '发布给授权对象'
-                    : '发布给全员'}
-              </Button>
-              <Button
-                variant="outline"
-                disabled={busy || !install || app.state === 'published'}
-                onClick={() =>
-                  run(() =>
-                    dcClient.post(api + '/' + app.instanceId + '/uninstall', { expectedRevision: app.revision }),
-                  )
-                }
-              >
-                卸载
-              </Button>
-              {publish && app.audience && (
-                <AudienceEditor
-                  key={app.revision}
-                  audience={app.audience}
-                  directory={directory}
-                  disabled={busy}
-                  save={(audience) =>
-                    run(() =>
-                      dcClient.post(api + '/' + app.instanceId + '/audience', {
-                        expectedRevision: app.revision,
-                        audience,
-                      }),
-                    )
-                  }
-                />
-              )}
-              {install && app.previousVersion && !app.pending && (
-                <Button
-                  variant="outline"
-                  disabled={busy}
-                  onClick={() =>
-                    run(() =>
-                      dcClient.post(api + '/' + app.instanceId + '/rollback', { expectedRevision: app.revision }),
-                    )
-                  }
-                >
-                  准备回滚至 {app.previousVersion}
-                </Button>
-              )}
-              {app.pending && (
-                <div className="w-full space-y-2 text-sm">
-                  <p>待发布版本 {app.pending.version}</p>
-                  {(['tools', 'prompts', 'skills'] as const).map((kind) => {
-                    const names = (r: App) => (kind === 'skills' ? r.skills.map((s) => s.uri) : r[kind])
-                    const before = names(app),
-                      after = names(app.pending!)
-                    const added = after.filter((n) => !before.includes(n)),
-                      removed = before.filter((n) => !after.includes(n))
-                    return added.length || removed.length ? (
-                      <p key={kind}>
-                        {{ tools: '工具', prompts: '模板', skills: 'Skill' }[kind]}{' '}
-                        {added
-                          .map((n) => '+ ' + n)
-                          .concat(removed.map((n) => '− ' + n))
-                          .join('，')}
-                      </p>
-                    ) : null
-                  })}
-                  <div className="flex gap-2">
-                    <Button
-                      disabled={busy || !publish || !app.configured}
-                      onClick={() =>
-                        run(() =>
-                          dcClient.post(api + '/' + app.instanceId + '/publish', {
-                            expectedRevision: app.revision,
-                          }),
-                        )
-                      }
-                    >
-                      发布此版本
-                    </Button>
-                    <Button
-                      variant="outline"
-                      disabled={busy || !install}
-                      onClick={() =>
-                        run(() =>
-                          dcClient.post(api + '/' + app.instanceId + '/discard', {
-                            expectedRevision: app.revision,
-                          }),
-                        )
-                      }
-                    >
-                      取消变更
-                    </Button>
-                  </div>
-                </div>
-              )}
-            </div>
-          ))}
-        </section>
-      )}
-      {audit && (
-        <section>
-          <div className="flex justify-between">
-            <h2 className="font-semibold">最近审计记录</h2>
-            <Button variant="outline" disabled={busy} onClick={() => run(async () => {})}>
-              刷新
+    <main className="min-w-0 flex-1 overflow-auto">
+      <div
+        className={
+          detail
+            ? 'mx-auto max-w-3xl space-y-6 px-4 py-5 sm:px-8'
+            : 'mx-auto max-w-[1180px] space-y-5 px-4 py-5 sm:px-6'
+        }
+      >
+        {detail ? (
+          <nav aria-label="应用详情导航" className="flex items-center justify-between">
+            <Button variant="ghost" size="sm" disabled={busy} onClick={() => navigate(tab)}>
+              <ArrowLeft />
+              {labels[tab]}
             </Button>
-          </div>
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr>
-                {['时间', '员工 ID', '操作', '结果'].map((label) => (
-                  <th key={label} className="py-2">
-                    {label}
-                  </th>
+            {reload}
+          </nav>
+        ) : (
+          <div className="flex flex-wrap items-center gap-2">
+            <Tabs value={tab} onValueChange={(value) => navigate(value as Tab)}>
+              <TabsList aria-label="App 来源">
+                {tabs.map((key) => (
+                  <TabsTrigger key={key} value={key} disabled={busy}>
+                    {labels[key]}
+                    {key === 'installed' ? ' ' + apps.length : ''}
+                  </TabsTrigger>
                 ))}
-              </tr>
-            </thead>
-            <tbody>
-              {events.map((item) => (
-                <tr key={item.id} className="border-t">
-                  <td>{new Date(Number(item.created_at)).toLocaleString()}</td>
-                  <td>{item.user_id}</td>
-                  <td>{item.operation}</td>
-                  <td>{item.outcome}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-      )}
-      {message && <p role="alert">{message}</p>}
+              </TabsList>
+            </Tabs>
+            <label className="relative min-w-32 max-w-sm flex-1">
+              <Search aria-hidden className="absolute left-3 top-2.5 size-4 text-muted-foreground" />
+              <Input
+                className="pl-9"
+                type="search"
+                aria-label="搜索"
+                placeholder={tab === 'audit' ? '搜索员工、应用或操作' : '搜索应用名称或描述'}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </label>
+            {reload}
+            {tab === 'installed' && install && (
+              <Button size="sm" className="ml-auto" onClick={() => navigate('market')}>
+                <Plus />
+                添加应用
+              </Button>
+            )}
+          </div>
+        )}
+        {actionError && (
+          <p role="alert" className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">
+            {actionError}
+          </p>
+        )}
+        {errors.map((message) => (
+          <p role="alert" key={message} className="text-sm text-destructive">
+            {message}
+          </p>
+        ))}
+        {catalog.offline && tab !== 'audit' && (
+          <p role="status" className="text-sm text-muted-foreground">
+            市场离线，当前显示上次验签的发行版本。连接恢复后可安装和准备市场版本。
+          </p>
+        )}
+        {detail ? (
+          versions ? (
+            <MarketDetail
+              key={id}
+              releases={versions}
+              instances={apps.filter((a) => a.id === id)}
+              disabled={locked || catalog.offline}
+              open={(key) => navigate('installed', key)}
+              install={(release, instanceName) =>
+                mutate(async () => {
+                  const result = await dcClient.post<{ instanceId: string }>(api + '/install', {
+                    id: release.id,
+                    version: release.version,
+                    instanceName,
+                  })
+                  navigate('installed', result.instanceId)
+                })
+              }
+            />
+          ) : instance ? (
+            <InstanceDetail
+              key={instance.instanceId}
+              app={instance}
+              releases={products.get(instance.id) || []}
+              access={{ install, publish, configure, audit }}
+              directory={directory}
+              busy={locked}
+              offline={catalog.offline}
+              act={(verb, body) => action(instance, verb, body)}
+            />
+          ) : (
+            <p className="text-sm text-muted-foreground">{loading ? '正在读取应用…' : '此应用当前不可用。'}</p>
+          )
+        ) : (
+          <>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div role="group" aria-label="筛选" className="flex flex-wrap gap-1">
+                {filters.map(([value, label]) => (
+                  <button
+                    type="button"
+                    key={value}
+                    aria-pressed={filter === value}
+                    className={`rounded-full px-3 py-1.5 text-xs font-medium ${filter === value ? 'bg-primary/12 text-primary' : 'text-muted-foreground hover:bg-muted'}`}
+                    onClick={() => setFilter(value)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <span className="text-xs text-muted-foreground">
+                {count} {tab === 'audit' ? '条记录 · 最近 100 条' : tab === 'installed' ? '个实例' : '款应用'}
+              </span>
+            </div>
+            {count === 0 ? (
+              <div
+                role="status"
+                className="grid justify-items-center gap-3 py-16 text-sm text-muted-foreground"
+              >
+                <Layers className="size-7" />
+                {loading ? '正在读取…' : query || filter !== 'all' ? '没有匹配的结果' : '暂无' + labels[tab]}
+              </div>
+            ) : tab === 'audit' ? (
+              <div className="overflow-x-auto rounded-lg border bg-card">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-muted/50 text-xs text-muted-foreground">
+                    <tr>
+                      {['时间', '应用实例', '员工 ID', '操作', '结果'].map((l) => (
+                        <th className="p-3 font-medium" key={l}>
+                          {l}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {visibleEvents.map((e) => (
+                      <tr key={e.id} className="border-t">
+                        <td className="whitespace-nowrap p-3">
+                          {new Date(Number(e.created_at)).toLocaleString()}
+                        </td>
+                        <td className="p-3">{instanceNames.get(e.instance_id) || e.instance_id}</td>
+                        <td className="p-3">{e.user_id}</td>
+                        <td className="p-3">{e.operation}</td>
+                        <td className="whitespace-nowrap p-3">{outcomes[e.outcome] || e.outcome}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <div className="grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr))]">
+                {tab === 'market'
+                  ? visibleProducts.map(([app, ...others]) => (
+                      <AppCard
+                        key={app.id}
+                        app={app}
+                        note={`${1 + others.length} 个发行版本`}
+                        onOpen={() => navigate(tab, app.id)}
+                      />
+                    ))
+                  : visibleApps.map((app) => (
+                      <AppCard
+                        key={app.instanceId}
+                        app={app}
+                        instance={app}
+                        note={[
+                          app.pending
+                            ? '待发布 ' + app.pending.version
+                            : hasUpdate(app, products.get(app.id)?.[0])
+                              ? '可更新'
+                              : '',
+                          stateLabels[app.state],
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')}
+                        disabled={locked || (app.state !== 'published' && (!app.configured || !!app.pending))}
+                        onToggle={
+                          publish
+                            ? () => action(app, app.state === 'published' ? 'disable' : 'publish')
+                            : undefined
+                        }
+                        onOpen={() => navigate(tab, app.instanceId)}
+                      />
+                    ))}
+              </div>
+            )}
+          </>
+        )}
+      </div>
     </main>
   )
 }

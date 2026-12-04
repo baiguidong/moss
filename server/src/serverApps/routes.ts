@@ -201,6 +201,9 @@ export function serverAppRoutes(
         case 'server-apps':
           scopes = ['install', 'configure', 'publish']
           break
+        case 'versions':
+          scopes = ['install', 'publish']
+          break
         case 'audit':
           scopes = ['audit']
           break
@@ -243,6 +246,14 @@ export function serverAppRoutes(
           total: catalog.apps.length,
           apps: catalog.apps.slice(offset, offset + size),
         })
+      }
+      const versions = /^\/api\/v1\/admin\/server-apps\/([\w-]+)\/versions$/.exec(path)
+      if (versions) {
+        if (!(await lookup(auth.orgId, versions[1]!))) return fail(404, '应用实例不存在')
+        const events = await db.prepare(
+          "SELECT id,operation,created_at FROM server_app_audit WHERE org_id=? AND instance_id=? AND (operation='install' OR operation LIKE 'publish/%') ORDER BY created_at DESC, id DESC LIMIT 100",
+        ).all(auth.orgId, versions[1]!)
+        return send(res, { events })
       }
       if (path === '/api/v1/admin/server-apps/audit')
         return send(res, {

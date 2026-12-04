@@ -28,6 +28,8 @@ if (webMode) Object.assign(process.env, {
 let phase = 0,
   failure,
   resourceName
+const instanceName = '界面验收-' + Date.now()
+const displayName = '财务智能体 Demo · ' + instanceName
 const sku = 'moss-skill://finance/expense-status/SKILL.md'
 const model = createServer(async (req, res) => {
   try {
@@ -178,24 +180,61 @@ async function run() {
     })()`)
     await until(() => adminJs("!!document.querySelector('a[href$=server-apps]')"), '服务端应用导航')
     await adminJs("document.querySelector('a[href$=server-apps]').click()")
-    await until(() => adminJs("document.body.innerText.includes('已发布')"), '后台已安装实例')
+    const adminButton = label => `[...document.querySelectorAll('button,[role=menuitem]')].find(b=>b.textContent.trim()===${JSON.stringify(label)} && !b.disabled)`
     async function adminAction(label) {
-      await adminJs(
-        `[...document.querySelectorAll('button')].find(b=>b.textContent===${JSON.stringify(label)}).click()`,
-      )
+      const selector = adminButton(label)
+      await until(() => adminJs(`!!(${selector})`), label)
+      await adminJs(`(${selector}).click()`)
     }
+    async function adminTab(label) {
+      const selector = adminButton(label)
+      await until(() => adminJs(`!!(${selector})`), label)
+      await adminJs(`(${selector}).dispatchEvent(new MouseEvent('mousedown',{bubbles:true,button:0}))`)
+    }
+    async function fill(selector, value) {
+      await adminJs(`(() => {
+        const input = document.querySelector(${JSON.stringify(selector)})
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,${JSON.stringify(value)})
+        input.dispatchEvent(new Event('input',{bubbles:true}))
+      })()`)
+    }
+    const financeCard = 'button[aria-label="查看 财务智能体 Demo"]'
+    await until(() => adminJs(`!!document.querySelector('${financeCard}')`), '财务市场卡片')
+    assert.equal(await adminJs(`document.querySelectorAll('${financeCard}').length`), 1)
+    adminWindow.setContentSize(1280, 800)
+    await delay(120)
+    if (process.env.MOSS_DEMO_SCREENSHOTS) {
+      await writeFile(path.join(process.env.MOSS_DEMO_SCREENSHOTS, 'market.png'), (await adminWindow.webContents.capturePage()).toPNG())
+    }
+    adminWindow.setContentSize(400, 720)
+    await delay(120)
+    assert.ok(await adminJs('document.querySelector("main").scrollWidth <= document.querySelector("main").clientWidth'), '窄窗口市场应正常换行')
+    await fill('input[type=search]', '没有此应用')
+    await until(() => adminJs("document.body.innerText.includes('没有匹配的结果')"), '搜索空态')
+    await fill('input[type=search]', '财务')
+    await adminJs(`document.querySelector('${financeCard}').click()`)
+    adminWindow.setContentSize(1100, 760)
+    await until(() => adminJs("!!document.querySelector('main select')"), '发行版本')
+    await adminJs("const version=document.querySelector('main select');version.value='1.0.0';version.dispatchEvent(new Event('change',{bubbles:true}))")
+    await fill('main input[maxlength="64"]', instanceName)
+    await adminAction('安装')
+    await until(() => adminJs(`document.querySelector('h1')?.textContent === ${JSON.stringify(displayName)}`), '具名实例详情')
+    await adminTab('设置')
+    await fill('input[type=password]', accounts.enterpriseKey)
+    await adminAction('保存 Key')
+    await until(() => adminJs("document.body.innerText.includes('已配置企业 Key') && document.querySelector('input[type=password]').value === ''"), '已保存且清空 Key')
+    await adminAction('发布给全员')
     await adminAction('停用')
     await until(() => adminJs("document.body.innerText.includes('已停用')"), '停用结果')
     await adminAction('发布给全员')
-    await until(() => adminJs("!document.body.innerText.includes('已停用') && ![...document.querySelectorAll('button')].find(b=>b.textContent==='准备版本')?.disabled"), '重新发布结果')
-    assert.equal(await adminJs("document.querySelector('input[type=password]').value"), '')
+    await adminTab('版本')
     await adminAction('准备版本')
     await until(() => adminJs("document.body.innerText.includes('+ expense_policy')"), '升级能力差异')
     await adminAction('发布此版本')
-    await until(() => adminJs("document.body.innerText.includes('准备回滚至 1.0.0')"), 'v2 发布结果')
-    console.log('PASS actual admin page: sign in, installed app, disable, publish, write-only key')
+    await until(() => adminJs("document.body.innerText.includes('准备回滚至 1.0.0') && document.body.innerText.includes('发布 1.0.0 → 2.0.0')"), 'v2 发布和版本历史')
+    console.log('PASS admin login, grouped catalog, narrow layout, search, named install, configure, publish, disable and upgrade')
     const rows = await js('window.agentDesktop.listServerApps()')
-    const finance = rows.find((a) => a.displayName === '财务智能体 Demo')
+    const finance = rows.find((a) => a.displayName === displayName)
     assert.ok(finance, '已发布实例需出现在员工目录')
     assert.ok(!(await js('window.agentDesktop.listApps()')).some((a) => a.id === finance.id), '桌面没有安装企业包')
     // Exercise the normal new-conversation picker before testing the persisted session API.
@@ -211,12 +250,12 @@ async function run() {
     await until(
       () =>
         js(
-          "[...document.querySelectorAll('button[aria-pressed]')].some(b=>b.textContent.includes('财务智能体 Demo'))",
+          `[...document.querySelectorAll('button[aria-pressed]')].some(b=>b.textContent.includes(${JSON.stringify(displayName)}))`,
         ),
       '企业 App 选择项',
     )
     await js(
-      "[...document.querySelectorAll('button[aria-pressed]')].find(b=>b.textContent.includes('财务智能体 Demo')).click()",
+      `[...document.querySelectorAll('button[aria-pressed]')].find(b=>b.textContent.includes(${JSON.stringify(displayName)})).click()`,
     )
     await js("[...document.querySelectorAll('button')].find(b=>b.textContent==='确定').click()")
     await until(
@@ -274,6 +313,15 @@ async function run() {
     await until(() => adminJs("document.body.innerText.includes('准备回滚至 2.0.0')"), 'v1 回滚结果')
     const after = await js('window.agentDesktop.listServerApps()')
     assert.notEqual(after.find(a => a.displayName === finance.displayName)?.id, finance.id)
+    await adminAction('停用')
+    await until(() => adminJs("document.body.innerText.includes('已停用')"), '回滚后停用')
+    await adminJs(`document.querySelector('[aria-label="应用管理"]').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0,pointerType:'mouse'}))`)
+    await adminAction('卸载应用')
+    await adminAction('确认卸载')
+    await until(() => adminJs("document.querySelector('[role=tab][aria-selected=true]')?.textContent.startsWith('已安装') && !location.search.includes('id=')"), '卸载后回到实例列表')
+    assert.ok(!(await js('window.agentDesktop.listServerApps()')).some(a => a.displayName === displayName))
+    await adminTab('审计记录')
+    await until(() => adminJs("document.querySelector('main table')?.innerText.includes('uninstall')"), '卸载审计')
     adminWindow.close()
     console.log('PASS actual admin upgrade/rollback, v2 desktop tool discovery and both Skills')
     if (webMode) {
