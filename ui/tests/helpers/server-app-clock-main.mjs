@@ -2,7 +2,9 @@
 import { app } from 'electron'
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { X509Certificate } from 'node:crypto'
+import { createRemoteDirectTrustStore } from '../../src/remote-direct-tls.mjs'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
@@ -12,6 +14,13 @@ const workspace = path.join(root, 'workspace')
 const displayName = process.env.MOSS_CLOCK_DISPLAY
 const token = process.env.MOSS_CLOCK_EMPLOYEE_TOKEN
 delete process.env.MOSS_CLOCK_EMPLOYEE_TOKEN
+// The disposable profile pins the same production leaf certificate verified over SSH.
+const pinned = new X509Certificate(await readFile(process.env.NODE_EXTRA_CA_CERTS))
+const store = createRemoteDirectTrustStore({ trustDir:path.join(root,'certificates','remote-direct') })
+const observed = await store.ensureTrusted(process.env.MOSS_ACCEPT_URL, {
+  confirmUntrustedCertificate: ({newFingerprint}) => newFingerprint === pinned.fingerprint256,
+})
+assert.equal(observed.fingerprint256, pinned.fingerprint256)
 let phase = 0, reply = '', failure
 const model = createServer(async (req, res) => {
   try {
@@ -55,7 +64,7 @@ const model = createServer(async (req, res) => {
         index: 0,
         delta: next
           ? { type: 'input_json_delta', partial_json: JSON.stringify(next.input) }
-          : { type: 'text_delta', text: '时钟结果：' + reply + '' },
+          : { type: 'text_delta', text: '时钟结果：' + reply },
       },
       { type: 'content_block_stop', index: 0 },
       {
