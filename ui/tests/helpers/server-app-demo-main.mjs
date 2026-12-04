@@ -232,6 +232,34 @@ async function run() {
     await until(() => adminJs("document.body.innerText.includes('+ expense_policy')"), '升级能力差异')
     await adminAction('发布此版本')
     await until(() => adminJs("document.body.innerText.includes('准备回滚至 1.0.0') && document.body.innerText.includes('发布 1.0.0 → 2.0.0')"), 'v2 发布和版本历史')
+    await adminTab('应用信息')
+    await adminAction('测试 MCP 连接')
+    await until(() => adminJs("document.querySelector('[role=dialog]')?.innerText.includes('MCP 连接正常')"), '连接测试')
+    await adminJs("document.querySelector('[data-slot=dialog-close]').click()")
+    for (const [label, content] of [['报销制度', '使用 expense_policy 查看企业报销制度'], ['explain_expense', '说明我的演示报销进度']]) {
+      await adminAction(label)
+      await until(() => adminJs(`document.querySelector('[role=dialog]')?.innerText.includes(${JSON.stringify(content)})`), label + ' 实时预览')
+      await adminJs("document.querySelector('[data-slot=dialog-close]').click()")
+    }
+    await adminTab('设置')
+    async function saveAudience(mode) {
+      await adminJs(`(() => {
+        const el = document.querySelector('select[aria-label=使用范围]')
+        el.value = ${JSON.stringify(mode)}
+        el.dispatchEvent(new Event('change',{bubbles:true}))
+      })()`)
+      await adminAction('保存范围')
+      await until(() => adminJs("document.querySelector('[aria-label=刷新]')?.disabled === false && !(" + adminButton('保存范围') + ")"), '使用范围已保存')
+    }
+    await saveAudience('selected')
+    await adminTab('应用信息')
+    await adminAction('测试 MCP 连接')
+    await until(() => adminJs("document.querySelector('[role=dialog] [role=alert]')?.innerText.includes('无权使用企业应用')"), '预览遵守实例授权范围')
+    await adminJs("document.querySelector('[data-slot=dialog-close]').click()")
+    await adminTab('设置')
+    await saveAudience('all')
+    await adminTab('版本')
+    console.log('PASS admin MCP connection, scoped Skill and prompt preview')
     console.log('PASS admin login, grouped catalog, narrow layout, search, named install, configure, publish, disable and upgrade')
     const rows = await js('window.agentDesktop.listServerApps()')
     const finance = rows.find((a) => a.displayName === displayName)
@@ -334,6 +362,23 @@ async function run() {
     app.exit(0)
   } catch (error) {
     console.error('DEMO FAILED', error.stack)
+    // Clean up only this run's named test instance, including failures before the UI returns its ID.
+    try {
+      const res = await fetch(base + '/api/v1/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ username: 'demo-admin', password: accounts.admin }) })
+      if (!res.ok) throw Error('后台登录失败')
+      const headers = { authorization: 'Bearer ' + (await res.json()).access_token, 'content-type': 'application/json' }
+      const url = base + '/api/v1/admin/server-apps'
+      const installed = await (await fetch(url, { headers })).json()
+      const owned = installed.apps.find(a => a.id === 'moss.finance-demo' && a.instanceName === instanceName)
+      if (owned) {
+        const removed = await fetch(url + '/' + owned.instanceId + '/uninstall', { method: 'POST', headers,
+          body: JSON.stringify({ expectedRevision: owned.revision }) })
+        if (!removed.ok) throw Error('卸载返回 ' + removed.status)
+      }
+    } catch (cleanupError) {
+      console.error('请检查测试实例', instanceName, cleanupError.message)
+    }
     await rm(root, { recursive: true, force: true })
     app.exit(1)
   }

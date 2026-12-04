@@ -256,6 +256,7 @@ export default function ServerAppsPage() {
             />
           ) : instance ? (
             <InstanceDetail
+              canPreview={hasAnyScope(scopes, ['sessions:create'])}
               key={instance.instanceId}
               app={instance}
               releases={products.get(instance.id) || []}

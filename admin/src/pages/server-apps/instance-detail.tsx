@@ -21,8 +21,9 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { dcClient } from '@/lib/api/client'
+import { LiveCapabilities } from './live-capabilities'
 import { AudienceEditor } from './audience-editor'
-import { Capabilities, DetailHeader, Section, selectStyle } from './presentation'
+import { DetailHeader, Section, selectStyle } from './presentation'
 import { api, hasUpdate, stateLabels, type Access, type Directory, type Instance, type Release } from './model'
 
 type Action = (verb: string, body?: Record<string, unknown>) => Promise<boolean>
@@ -164,6 +165,7 @@ export function InstanceDetail({
   app,
   releases,
   access,
+  canPreview,
   busy,
   offline,
   directory,
@@ -174,6 +176,7 @@ export function InstanceDetail({
   access: Access
   busy: boolean
   offline: boolean
+  canPreview: boolean
   directory: Directory | null
   act: Action
 }) {
@@ -251,7 +254,7 @@ export function InstanceDetail({
           {(access.publish || access.install) && <TabsTrigger value="versions">版本</TabsTrigger>}
         </TabsList>
         <TabsContent value="overview" className="space-y-7">
-          <Capabilities release={app} />
+          <LiveCapabilities key={app.revision} app={app} enabled={canPreview && live} />
           <Section title="后台服务">
             <dl className="grid grid-cols-[6rem_1fr] gap-2 break-all text-sm">
               <dt className="text-muted-foreground">运行位置</dt>

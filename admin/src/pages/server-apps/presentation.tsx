@@ -76,16 +76,26 @@ export function Section({ title, children }: { title: string; children: ReactNod
     </section>
   )
 }
-export function Capabilities({ release }: { release: Release }) {
+export function Capabilities({
+  release,
+  preview,
+}: {
+  release: Release
+  preview?: (kind: 'skill' | 'prompt', target: string, title: string) => void
+}) {
   const groups = [
-    { label: 'MCP 工具', items: release.tools.map((name) => ({ name, id: name })) },
-    { label: '提示模板', items: release.prompts.map((name) => ({ name, id: name })) },
-    { label: 'Skill', items: release.skills.map((skill) => ({ name: skill.name, id: skill.uri })) },
+    { label: 'MCP 工具', kind: null, items: release.tools.map((name) => ({ name, id: name })) },
+    { label: '提示模板', kind: 'prompt' as const, items: release.prompts.map((name) => ({ name, id: name })) },
+    {
+      label: 'Skill',
+      kind: 'skill' as const,
+      items: release.skills.map((skill) => ({ name: skill.name, id: skill.uri })),
+    },
   ]
   return (
     <Section title="会话能力">
       <dl className="divide-y">
-        {groups.map(({ label, items }) => (
+        {groups.map(({ label, kind, items }) => (
           <div key={label} className="grid gap-2 py-3 text-sm first:pt-0 sm:grid-cols-[7rem_1fr]">
             <dt className="text-muted-foreground">
               {label} <small>{items.length}</small>
@@ -94,7 +104,18 @@ export function Capabilities({ release }: { release: Release }) {
               {items.length
                 ? items.map((item) => (
                     <div key={item.id} className="break-all">
-                      {item.name}
+                      {kind && preview ? (
+                        <button
+                          type="button"
+                          className="text-left text-primary underline-offset-4 hover:underline"
+                          aria-label={'预览 ' + item.name}
+                          onClick={() => preview(kind, item.id, item.name)}
+                        >
+                          {item.name}
+                        </button>
+                      ) : (
+                        item.name
+                      )}
                       {item.id !== item.name && (
                         <code className="block text-xs text-muted-foreground">{item.id}</code>
                       )}

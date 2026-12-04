@@ -20,6 +20,7 @@ export type Instance = Release & {
   state: 'draft' | 'published' | 'disabled'
   audience: Audience
   configured: boolean
+  generation: number
   revision: number
   previousVersion: string | null
   pending: Release | null

@@ -3,6 +3,7 @@ import { Readable } from 'node:stream'
 import { randomBytes, randomUUID, timingSafeEqual } from 'node:crypto'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { audienceOptions, canUse, employeeGroups, readAudience, saveAudience } from './audience.js'
+import { previewServerApp } from './preview.js'
 import { digest, market, parseSnapshot } from './market.js'
 import { AuthService, AuthServiceError } from '../auth/service.js'
 import type { AuthContext } from '../auth/token.js'
@@ -32,6 +33,31 @@ export function serverAppRoutes(
     'SELECT a.*, p.policy FROM server_apps a LEFT JOIN server_app_audiences p ON p.instance_id=a.id'
   const lookup = (org: string, id: string) =>
     db.prepare(instanceQuery + ' WHERE a.org_id=? AND a.id=?').get(org, id)
+  async function bind(auth: AuthContext, session: string, instance: string, requestedGeneration: unknown) {
+    if (!session || session.length > 128) return fail(400, '会话标识无效')
+    const token = randomBytes(32).toString('base64url')
+    const expires = Math.min(Date.now() + 15 * 60_000, auth.expiresAt ?? 0)
+    const hash = await authService.serverAppBindingHash(token)
+    await db.transaction(async () => {
+      const row = await lookup(auth.orgId, instance)
+      if (
+        row?.state !== 'published' ||
+        !canUse(readAudience(row.policy), await employeeGroups(db, auth.orgId, auth.userId))
+      )
+        return fail(403, '无权使用企业应用')
+      const generation = Number(row.generation)
+      if (requestedGeneration !== generation) return fail(409, '应用版本已变化，请重新选择')
+      await db.prepare('DELETE FROM server_app_bindings WHERE expires_at<=?').run(Date.now())
+      const active = await db.prepare('SELECT COUNT(*) AS count FROM server_app_bindings').get()
+      if (Number(active?.count) >= 20_000) return fail(429, '企业应用并发绑定已达上限')
+      await db
+        .prepare(
+          'INSERT INTO server_app_bindings (token_hash,org_id,user_id,instance_id,session_ref,generation,expires_at) VALUES (?,?,?,?,?,?,?)',
+        )
+        .run(hash, auth.orgId, auth.userId, instance, session, generation, expires)
+    })
+    return { token, expires, path: '/api/v1/server-apps/' + instance + '/mcp' }
+  }
   const list = async (actor: Actor, admin: boolean) => {
     const rows = await db
       .prepare(instanceQuery + " WHERE a.org_id=? AND (a.state='published' OR ?=1) ORDER BY a.product")
@@ -198,6 +224,7 @@ export function serverAppRoutes(
       const operation = path.split('/').at(-1)
       let scopes: string[]
       switch (operation) {
+        case 'preview':
         case 'server-apps':
           scopes = ['install', 'configure', 'publish']
           break
@@ -264,6 +291,20 @@ export function serverAppRoutes(
             .all(Date.now() - 120000, auth.orgId),
         })
     }
+    const preview = /^\/api\/v1\/admin\/server-apps\/([\w-]+)\/preview$/.exec(path)
+    if (preview && req.method === 'POST') {
+      await authService.requireCurrentScope(auth, 'sessions:create')
+      const body = await readBody(req, 8192)
+      const gateway = process.env.MOSS_SERVER_APP_GATEWAY_URL
+      if (!gateway) return fail(503, '企业网关未配置')
+      const binding = await bind(auth, 'admin-preview-' + randomUUID(), preview[1]!, body.generation)
+      try {
+        return send(res, await previewServerApp(new URL(binding.path, gateway), binding.token, body))
+      } finally {
+        await db.prepare('DELETE FROM server_app_bindings WHERE token_hash=?')
+          .run(await authService.serverAppBindingHash(binding.token))
+      }
+    }
     if (path === '/api/v1/server-app-bindings') {
       const input = await readBody(req, 8192)
       if (req.method === 'DELETE') {
@@ -274,31 +315,7 @@ export function serverAppRoutes(
         return send(res, { ok: true })
       }
       if (req.method !== 'POST') return fail(405, 'Method not allowed')
-      const session = String(input.sessionId || '')
-      if (!session || session.length > 128) return fail(400, '会话标识无效')
-      const instance = String(input.instanceId || '')
-      const token = randomBytes(32).toString('base64url')
-      const expires = Math.min(Date.now() + 15 * 60_000, auth.expiresAt ?? 0)
-      const hash = await authService.serverAppBindingHash(token)
-      await db.transaction(async () => {
-        const row = await lookup(auth.orgId, instance)
-        if (
-          row?.state !== 'published' ||
-          !canUse(readAudience(row.policy), await employeeGroups(db, auth.orgId, auth.userId))
-        )
-          return fail(403, '无权使用企业应用')
-        const generation = Number(row.generation)
-        if ((input.generation ?? 1) !== generation) return fail(409, '应用版本已变化，请重新选择')
-        await db.prepare('DELETE FROM server_app_bindings WHERE expires_at<=?').run(Date.now())
-        const active = await db.prepare('SELECT COUNT(*) AS count FROM server_app_bindings').get()
-        if (Number(active?.count) >= 20_000) return fail(429, '企业应用并发绑定已达上限')
-        await db
-          .prepare(
-            'INSERT INTO server_app_bindings (token_hash,org_id,user_id,instance_id,session_ref,generation,expires_at) VALUES (?,?,?,?,?,?,?)',
-          )
-          .run(hash, auth.orgId, auth.userId, instance, session, generation, expires)
-      })
-      return send(res, { token, expires, path: '/api/v1/server-apps/' + instance + '/mcp' })
+      return send(res, await bind(auth, String(input.sessionId || ''), String(input.instanceId || ''), input.generation ?? 1))
     }
     if (path === '/api/v1/admin/server-apps/install' && req.method === 'POST') {
       const body = await readBody(req, 8192)
