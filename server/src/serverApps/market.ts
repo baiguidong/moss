@@ -53,19 +53,42 @@ function check(bytes: Buffer, signature: string, keys: string[]) {
   }
 }
 
+const officialCatalog = 'https://baiguidong.github.io/moss-apps/v1/server-apps.json'
+// Pin the publisher key in the server bundle so verifying the marketplace is independent of its transport.
+const officialPublisher = `-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAdQLwQoCsNT0ntYHPsfUF4hEbLM2YvQoDtA1M4Ib+RlM=
+-----END PUBLIC KEY-----`
+const maxCatalogBytes = 512 * 1024
+
+export function readSignedCatalog(bytes: Buffer, signatureHeader: string | null) {
+  if (signatureHeader) return { bytes, signature: signatureHeader }
+  // Static Pages hosts serve the catalog and signature in one file, including during a release switch.
+  try {
+    const { catalog, signature } = JSON.parse(bytes.toString('utf8'))
+    if (typeof catalog !== 'string' || typeof signature !== 'string' || signature.length !== 88)
+      throw Error()
+    const payload = Buffer.from(catalog)
+    if (payload.length > maxCatalogBytes) throw Error()
+    return { bytes: payload, signature }
+  } catch {
+    throw new AuthServiceError(502, '应用市场签名文件无效')
+  }
+}
+
 export async function market(db: Database, allowOffline = false) {
-  const url = process.env.MOSS_SERVER_APP_MARKET_URL
+  const url = process.env.MOSS_SERVER_APP_MARKET_URL || officialCatalog
   const file = process.env.MOSS_SERVER_APP_MARKET_PUBLIC_KEY_FILE
-  if (!url || !file) return { apps: [], offline: false }
-  const keys =
-    (await readFile(file, 'utf8')).match(/-----BEGIN PUBLIC KEY-----[\s\S]*?-----END PUBLIC KEY-----/g) || []
+  if (url !== officialCatalog && !file) throw new AuthServiceError(503, '请配置私有应用市场的验签公钥')
+  const pem = file ? await readFile(file, 'utf8') : officialPublisher
+  const keys = pem.match(/-----BEGIN PUBLIC KEY-----[\s\S]*?-----END PUBLIC KEY-----/g) || []
   const source = digest(url)
   let response: Response
-  let bytes: Buffer
+  let body: Buffer
   try {
     response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(5000) })
     if (response.status >= 500) throw Error()
     if (!response.ok || !response.body) throw new AuthServiceError(502, '应用市场拒绝请求')
+    const wireLimit = response.headers.has('x-moss-signature') ? maxCatalogBytes : 2 * maxCatalogBytes + 256
     const reader = response.body.getReader()
     const chunks: Uint8Array[] = []
     let size = 0
@@ -73,13 +96,13 @@ export async function market(db: Database, allowOffline = false) {
       const { done, value } = await reader.read()
       if (done) break
       size += value.length
-      if (size > 512 * 1024) {
+      if (size > wireLimit) {
         await reader.cancel()
         throw new AuthServiceError(502, '应用市场索引过大')
       }
       chunks.push(value)
     }
-    bytes = Buffer.concat(chunks)
+    body = Buffer.concat(chunks)
   } catch (error) {
     if (error instanceof AuthServiceError) throw error
     if (allowOffline) {
@@ -93,7 +116,7 @@ export async function market(db: Database, allowOffline = false) {
     }
     throw new AuthServiceError(503, '企业应用市场暂不可用')
   }
-  const signature = response.headers.get('x-moss-signature') || ''
+  const { bytes, signature } = readSignedCatalog(body, response.headers.get('x-moss-signature'))
   const apps = check(bytes, signature, keys)
   const verifiedAt = Date.now()
   await db.transaction(async () => {

@@ -6,6 +6,10 @@ x-employee: &employee
     MOSS_WEB_AUTH_SERVER: http://control:43241
     MOSS_WEB_OWNER_ORG_ID: ${REVIEW_ORG_ID:?}
 services:
+  control:
+    environment:
+      MOSS_SERVER_APP_MARKET_URL: https://baiguidong.github.io/moss-apps/v1/server-apps.json
+      MOSS_SERVER_APP_MARKET_PUBLIC_KEY_FILE: ""
   review-model:
     image: ${MOSS_DEMO_IMAGE:-ghcr.io/baiguidong/moss-server:0.1.51}
     restart: unless-stopped

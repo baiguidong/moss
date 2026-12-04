@@ -33,7 +33,9 @@ jq -rj '."demo-member-a"' ~/.local/state/moss-server-app-review/logins.json | pb
 
 ## 验收时的数据与服务
 
-登录、数据库、签名市场、Go 网关、MCP、财务 HTTP 服务、知识检索和审计均在 181 运行。两个网页的模型是验收用脚本，根据实际工具响应生成回复。报销记录与两份制度为测试数据。第三方 MCP 客户端可通过标准协议使用工具、模板和资源，目前先经 Moss 员工登录接口取得会话绑定。外部 RAGFlow、真实财务接口、付款及真实模型质量属于独立业务联调。
+181 的 Moss Server 从 [moss-apps 的正式索引](https://baiguidong.github.io/moss-apps/v1/server-apps.json) 读取服务端应用，并使用内置的 Moss 发布公钥验签。
+
+登录、数据库、Go 网关、MCP、财务 HTTP 服务、知识检索和审计均在 181 运行。两个网页的模型是验收用脚本，根据实际工具响应生成回复。报销记录与两份制度为测试数据。第三方 MCP 客户端可通过标准协议使用工具、模板和资源，目前先经 Moss 员工登录接口取得会话绑定。外部 RAGFlow、真实财务接口、付款及真实模型质量属于独立业务联调。
 
 ```sh
 node examples/server-app-finance/verify-review.mjs /tmp/moss-server-app-demo-bgd/demo-accounts.json
