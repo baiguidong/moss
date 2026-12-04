@@ -7293,7 +7293,11 @@ const applyManagedSchedules = createManagedSchedules({ home: MOSS_HOME,
   ownerExists: id => sessions.has(id) && !sessions.get(id).deleted,
 });
 hostControl = createHostControlClient({ home: MOSS_HOME, db: sessionDb, kind: isWebHost ? 'cloud' : 'desktop',
-  environmentId: process.env.MOSS_ENVIRONMENT_ID, version: app.getVersion(),
+  environmentId: process.env.MOSS_ENVIRONMENT_ID,
+  // Electron launched with a script can report its engine version instead of the Moss package version.
+  version: app.getVersion() === process.versions.electron
+    ? JSON.parse(fs.readFileSync(path.join(uiRoot, 'package.json'), 'utf8')).version
+    : app.getVersion(),
   onAccountChange: account => {
     if (account === hostControlAccount) return;
     if (hostControlAccount) { hostPausedAccounts[hostControlAccount] = hostControlPaused; hostAccessAccounts[hostControlAccount] = hostAccessDenied; }

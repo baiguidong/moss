@@ -82,6 +82,13 @@ try {
   const adminHost = { ...heartbeat, id: 'desktop-admin' }
   await call('/api/v1/hosts/enroll', admin.access_token, adminHost)
   assert.equal((await call('/api/v1/hosts/desktop-admin', alice.access_token, undefined, 'DELETE')).status, 404)
+  const memberInventory = (await call('/api/v1/hosts/inventory', alice.access_token)).body
+  assert.deepEqual(memberInventory.hosts.map((host: any) => host.id), ['desktop-alice'])
+  assert.equal(memberInventory.manageWorkers, false)
+  const adminInventory = (await call('/api/v1/hosts/inventory')).body
+  assert.equal(adminInventory.hosts.find((host: any) => host.id === 'desktop-alice').owner, 'Alice')
+  assert.ok(adminInventory.hosts.some((host: any) => host.id === 'desktop-admin'))
+  assert.equal(adminInventory.manageWorkers, true)
   const command = { id: 'command-one', action: 'pause' }
   assert.equal((await call('/api/v1/hosts/desktop-alice/commands', admin.access_token, command)).status, 202)
   assert.equal((await call('/api/v1/hosts/desktop-alice/commands', admin.access_token, command)).status, 202)

@@ -2,10 +2,14 @@ import { useCallback, useEffect, useState } from 'react'
 import { dcClient } from '@/lib/api/client'
 import { Button } from '@/components/ui/button'
 
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet'
+import { type Environment, workerName } from './computer-inventory'
+
 type Worker = { id: string; endpoint: string; capacity: number; assigned: number; accepting: number; online: boolean }
 const route = '/api/v1/admin/cloud-workers'
 
-export function CloudWorkers() {
+export function CloudWorkers({ environments }: { environments: Environment[] }) {
+  const [selected, setSelected] = useState('')
   const [nodes, setNodes] = useState<Worker[]>([])
   const [error, setError] = useState('')
   const [issued, setIssued] = useState<{ ticket: string; expires: number } | null>(null)
@@ -34,7 +38,7 @@ export function CloudWorkers() {
     finally { setBusy(false) }
   }
   return <section className="my-6 space-y-3">
-    <div className="flex flex-wrap items-center gap-3"><h2 className="font-medium">云电脑 Worker 节点</h2>
+    <div className="flex flex-wrap items-center gap-3"><span className="mr-auto text-sm text-muted-foreground">{nodes.length} 个节点 · {nodes.filter(n => n.online).length} 个在线</span>
       <Button size="sm" disabled={busy} onClick={() => void issueTicket()}>生成加入凭据</Button>
       <Button size="sm" variant="outline" disabled={busy} onClick={() => void change(refresh)}>刷新节点</Button></div>
     {issued && <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -45,19 +49,26 @@ export function CloudWorkers() {
       }}>{copied ? '已复制' : '复制凭据'}</Button>
       <span className="text-muted-foreground">{new Date(issued.expires).toLocaleTimeString()} 到期</span>
     </div>}
-    {nodes.map(node => <div key={node.id} className="flex flex-wrap items-center gap-3 border-b py-2 text-sm">
-      <strong>{node.id === 'local' ? '本机' : node.id}</strong><span>{node.endpoint}</span>
-      <span>{node.online ? '在线' : '离线'} · 已分配 {node.assigned} / {node.capacity}</span>
-      <form className="flex items-center gap-2" onSubmit={event => {
-        event.preventDefault()
-        const data = new FormData(event.currentTarget)
-        void change(() => dcClient.patch(route, {id:node.id, capacity:Number(data.get('capacity')), accepting:data.has('accept')}))
-      }}>
-        <label>容量 <input className="w-16 rounded border bg-background px-1" key={node.capacity} name="capacity" type="number" min={1} max={10000} defaultValue={node.capacity} required /></label>
-        <label><input key={node.accepting} name="accept" type="checkbox" defaultChecked={Boolean(node.accepting)} /> 接收新用户</label>
-        <Button size="sm" variant="outline" disabled={busy}>保存</Button>
-      </form>
-    </div>)}
+    <div className="overflow-x-auto rounded-lg border"><table className="w-full whitespace-nowrap text-left text-sm">
+      <thead className="bg-muted/50 text-xs text-muted-foreground"><tr>{['节点','管理地址','状态','分配 / 容量','新用户调度',''].map(h => <th key={h} className="p-3 font-medium">{h}</th>)}</tr></thead>
+      <tbody>{nodes.map(node => <tr key={node.id} className="border-t"><td className="p-3 font-medium">{workerName(node.id)}</td>
+        <td className="p-3">{node.endpoint || '本机 Docker'}</td><td className="p-3">{node.online ? '在线' : '离线'}</td>
+        <td className="p-3">{node.assigned} / {node.capacity}</td><td className="p-3">{node.accepting ? '接收' : '暂停'}</td>
+        <td><Button variant="ghost" size="sm" onClick={() => setSelected(node.id)}>查看</Button></td></tr>)}</tbody></table></div>
+    {nodes.filter(n => n.id === selected).map(node => <Sheet key={node.id} open onOpenChange={open => { if (!open) setSelected('') }}>
+      <SheetContent className="overflow-y-auto"><SheetHeader><SheetTitle>{workerName(node.id)}</SheetTitle>
+        <SheetDescription>{node.endpoint || '本机 Docker'} · {node.online ? '在线' : '离线'}</SheetDescription></SheetHeader>
+        <div className="space-y-5 px-4 text-sm"><form className="space-y-3" onSubmit={e => {
+          e.preventDefault(); const form = new FormData(e.currentTarget)
+          void change(() => dcClient.patch(route,{ id:node.id,capacity:Number(form.get('capacity')),accepting:form.has('accept') }))
+        }}><label className="flex items-center justify-between">调度容量<input className="w-24 rounded border bg-background p-2" key={node.capacity} type="number" min={1} max={10000} name="capacity" defaultValue={node.capacity} required /></label>
+          <label className="flex items-center gap-2"><input key={node.accepting} type="checkbox" name="accept" defaultChecked={!!node.accepting}/>接收新用户</label>
+          <Button size="sm" disabled={busy}>保存配置</Button></form>
+          <h3 className="border-t pt-4 font-medium">可见成员的云电脑</h3>
+          {environments.filter(env => env.workerId === node.id).map(env => <p key={env.id}>{env.owner}<span className="block break-all text-xs text-muted-foreground">{env.id}</span></p>)}
+          {!environments.some(env => env.workerId === node.id) && <p className="text-muted-foreground">暂无可见云电脑</p>}
+          {error && <p role="alert" className="text-destructive">{error}</p>}</div>
+      </SheetContent></Sheet>)}
     {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
   </section>
 }

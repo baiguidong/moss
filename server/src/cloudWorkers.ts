@@ -1,6 +1,6 @@
 import http from 'node:http'
 
-export function manageCloudWorkers(method: string, body?: unknown, path: '/workers' | '/workers/tickets' = '/workers'): Promise<{ status: number; data: unknown }> {
+export function manageCloudWorkers(method: string, body?: unknown, path: '/workers' | '/workers/tickets' | '/workers/environments' = '/workers'): Promise<{ status: number; data: unknown }> {
   const socketPath = process.env.MOSS_WORKER_ADMIN_SOCKET
   if (!socketPath) return Promise.resolve({ status: 503, data: { error: '云电脑节点管理未启用' } })
   return new Promise((resolve, reject) => {

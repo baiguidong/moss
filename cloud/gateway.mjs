@@ -533,6 +533,10 @@ export async function startGateway({ env = process.env, docker = new Docker(), r
     try {
       store.assertLease();
       if (closing || !pool) return json(res,503,{error:'Worker management unavailable'});
+      if (req.url === '/workers/environments' && req.method === 'GET') {
+        const local = store.all().map(row => ({ ...publicEnvironment(row), workerId: 'local' }));
+        return json(res,200,[...local,...await pool.environments()]);
+      }
       if (req.url === '/workers/tickets' && req.method === 'POST') return json(res,201,pool.issueTicket());
       if (req.url !== '/workers') return json(res,404,{error:'Not found'});
       if (req.method === 'GET') return json(res,200,await pool.status());
