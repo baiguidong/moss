@@ -49,6 +49,12 @@ jobs:
           bun install --frozen-lockfile --cwd admin
           bun install --frozen-lockfile --cwd ui
 
+      - name: Test cloud Worker pairing and placement
+        run: |
+          go -C services/cloud-worker test -race ./...
+          go -C services/cloud-worker vet ./...
+          node --test cloud/tests/*.test.mjs
+
       - name: Test hostd API, process lock and crash recovery
         run: |
           go -C services/server-app-host test -race ./...

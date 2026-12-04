@@ -11,6 +11,7 @@ usage() {
   install           安装（默认）。优先使用当前目录或脚本旁的同版本离线包。
                     新服务器需 Linux x86_64，自动安装 Docker 需 Ubuntu。
   download          在有网络和 Docker Compose 的机器上制作完整离线包。
+  --role worker     仅在本机安装云电脑 Worker，安装后将配对文件导入控制节点。
   --bundle DIR      指定离线包目录。安装时严格使用该目录。
   --ubuntu-version VERSION  download 使用的目标 Ubuntu 版本，如 22.04 或 24.04。
                     默认使用本机 Ubuntu 版本，其他系统默认 24.04。
@@ -27,6 +28,7 @@ MOSS_HTTPS_PORT（443）、MOSS_WEB_HTTPS_PORT（8444）、MOSS_ADMIN_USERNAME�
 HELP
 }
 
+role=server
 action=install
 case "${1:-}" in install|download) action="$1"; shift ;; esac
 bundle=''
@@ -35,6 +37,7 @@ interactive=1
 while (($#)); do
   case "$1" in
     -h|--help) usage; exit 0 ;;
+    --role) [[ "${2:-}" == worker ]] || die "expected --role worker"; role=worker; shift 2 ;;
     --bundle|--ubuntu-version)
       [[ -n "${2:-}" && "$2" != --* ]] || die "$1 requires a value"
       if [[ "$1" == --bundle ]]; then bundle="$2"; else ubuntu_version="$2"; fi
@@ -51,7 +54,8 @@ REPOSITORY="${MOSS_RELEASE_REPOSITORY:-baiguidong/moss}"
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 archive="moss-server-compose-$VERSION.tar.gz"
 bundle_name="moss-server-offline-$VERSION-linux-amd64"
-release_url="https://github.com/$REPOSITORY/releases/download"
+[[ "$role" != worker ]] || bundle_name="moss-worker-offline-$VERSION-linux-amd64"
+release_url="${MOSS_RELEASE_BASE_URL:-https://github.com/$REPOSITORY/releases/download}"
 stage_dir="$(mktemp -d)"
 unfinished_bundle=''
 cleanup() {
@@ -123,8 +127,12 @@ if [[ "$action" == download ]]; then
   fetch_asset public docker.tar.gz "$bundle"
   unpack_deployment "$bundle"
   # A bundle uses the release defaults, independently of the preparing machine.
-  env -u MYSQL_IMAGE -u NGINX_IMAGE -u MINIO_IMAGE docker compose --project-directory "$stage_dir/moss-server" --env-file "$stage_dir/moss-server/.env.example" \
-    -f "$stage_dir/moss-server/compose.yaml" --profile '*' config --images | sort -u > "$stage_dir/images"
+  if [[ "$role" == worker ]]; then
+    printf '%s\n' "$MOSS_WEB_IMAGE" > "$stage_dir/images"
+  else
+    env -u MYSQL_IMAGE -u NGINX_IMAGE -u MINIO_IMAGE docker compose --project-directory "$stage_dir/moss-server" --env-file "$stage_dir/moss-server/.env.example" \
+      -f "$stage_dir/moss-server/compose.yaml" --profile '*' config --images | sort -u > "$stage_dir/images"
+  fi
   images=()
   while IFS= read -r ref; do
     [[ -n "$ref" ]] || die 'empty Compose image reference'
@@ -136,6 +144,10 @@ if [[ "$action" == download ]]; then
   download_host_packages > "$bundle/host-packages.tar"
   (cd "$bundle" && sha256sum "${members[@]}" > SHA256SUMS.tmp && mv SHA256SUMS.tmp SHA256SUMS)
   unfinished_bundle=''
+  if [[ "$role" == worker ]]; then
+    printf 'Worker 离线包已生成：%s\n在目标机执行 sudo bash install-moss-server.sh --role worker\n' "$bundle"
+    exit 0
+  fi
   printf '离线包已生成：%s\n将整个目录复制到目标服务器，在目录内运行 sudo bash install-moss-server.sh\n' "$bundle"
   exit 0
 fi
@@ -180,22 +192,25 @@ prompt_setting() {
 }
 
 config_env=''
-prompt_setting MOSS_SERVER_HOME '安装目录' /data/moss-server
-[[ "$MOSS_SERVER_HOME" == /* && "$MOSS_SERVER_HOME" != / && "$MOSS_SERVER_HOME" != *[[:space:]]* ]] || die 'enter an absolute installation path without spaces'
-config_env="$MOSS_SERVER_HOME/.env"
-detected_host="$(hostname -I 2>/dev/null | awk '{print $1}' || true)"
-prompt_setting MOSS_PUBLIC_HOST '服务器 IP 或域名' "${detected_host:-127.0.0.1}"
-prompt_setting MOSS_HTTPS_PORT 'HTTPS 端口' 443
-prompt_setting MOSS_WEB_HTTPS_PORT 'WebUI 兼容端口' 8444
-if [[ ! -f "$MOSS_SERVER_HOME/server.json" ]]; then
-  prompt_setting MOSS_ADMIN_USERNAME '初始管理员账号' admin
-  password_hint='默认密码 password'
-  if [[ -n "${MOSS_ADMIN_PASSWORD:-}" || -f "$config_env" ]]; then password_hint='已有设置'; fi
-  prompt_setting MOSS_ADMIN_PASSWORD '初始管理员密码' password
-  # Pass literal bootstrap input separately from Compose dotenv interpolation.
-  export MOSS_ADMIN_PASSWORD_FILE="$stage_dir/admin-password"
-  printf '%s' "$MOSS_ADMIN_PASSWORD" > "$MOSS_ADMIN_PASSWORD_FILE"
-  unset MOSS_ADMIN_PASSWORD
+if [[ "$role" == server ]]; then
+  prompt_setting MOSS_SERVER_HOME '安装目录' /data/moss-server
+  [[ "$MOSS_SERVER_HOME" == /* && "$MOSS_SERVER_HOME" != / && "$MOSS_SERVER_HOME" != *[[:space:]]* ]] || die 'enter an absolute installation path without spaces'
+  config_env="$MOSS_SERVER_HOME/.env"
+  detected_host="$(hostname -I 2>/dev/null | awk '{print $1}' || true)"
+  prompt_setting MOSS_PUBLIC_HOST '服务器 IP 或域名' "${detected_host:-127.0.0.1}"
+  prompt_setting MOSS_HTTPS_PORT 'HTTPS 端口' 443
+  prompt_setting MOSS_WEB_HTTPS_PORT 'WebUI 兼容端口' 8444
+  if [[ ! -f "$MOSS_SERVER_HOME/server.json" ]]; then
+    prompt_setting MOSS_ADMIN_USERNAME '初始管理员账号' admin
+    password_hint='默认密码 password'
+    if [[ -n "${MOSS_ADMIN_PASSWORD:-}" || -f "$config_env" ]]; then password_hint='已有设置'; fi
+    prompt_setting MOSS_ADMIN_PASSWORD '初始管理员密码' password
+    # Pass literal bootstrap input separately from Compose dotenv interpolation.
+    export MOSS_ADMIN_PASSWORD_FILE="$stage_dir/admin-password"
+    printf '%s' "$MOSS_ADMIN_PASSWORD" > "$MOSS_ADMIN_PASSWORD_FILE"
+    unset MOSS_ADMIN_PASSWORD
+  fi
+
 fi
 
 commands=(curl jq openssl)
@@ -255,5 +270,9 @@ if [[ -n "$bundle" ]]; then
 else
   fetch_asset "v$VERSION" "$archive" "$stage_dir"
   unpack_deployment "$stage_dir"
+fi
+if [[ "$role" == worker ]]; then
+  bash "$stage_dir/moss-server/worker/install.sh"
+  exit 0
 fi
 bash "$stage_dir/moss-server/install.sh"

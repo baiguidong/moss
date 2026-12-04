@@ -32,6 +32,7 @@ services:
     user: "0:0"
     entrypoint: [node, /opt/moss/cloud/gateway.mjs]
     environment:
+      MOSS_WORKER_ADMIN_SOCKET: /run/moss-workers/admin.sock
       MOSS_WEB_AUTH_SERVER: http://server:43127
       MOSS_CLOUD_MODEL_UPSTREAM: ${MOSS_NEW_API_BASE_URL:-http://new-api:3000}
       MOSS_WEB_IMAGE: ${MOSS_WEB_IMAGE:-ghcr.io/baiguidong/moss-webui:latest}
@@ -46,6 +47,7 @@ services:
       MOSS_CLOUD_PIDS: ${MOSS_CLOUD_PIDS:-512}
       MOSS_CLOUD_STARTUP_TIMEOUT_SECONDS: ${MOSS_CLOUD_STARTUP_TIMEOUT_SECONDS:-300}
     volumes:
+      - moss-worker-admin:/run/moss-workers
       - moss-cloud-state:/state
       - moss-cloud-snapshots:/snapshots
       - /var/run/docker.sock:/var/run/docker.sock
@@ -284,6 +286,7 @@ services:
     depends_on:
       mysql: { condition: service_healthy }
     environment:
+      MOSS_WORKER_ADMIN_SOCKET: /run/moss-workers/admin.sock
       MOSS_SERVER_APP_HOST_URL: http://server-app-host:43243
       MOSS_SERVER_APP_GATEWAY_URL: http://server-app-gateway:43242
       MOSS_SERVER_APP_GATEWAY_SECRET: ${MOSS_SERVER_APP_GATEWAY_SECRET}
@@ -315,6 +318,7 @@ services:
       NODE_ENV: production
       TZ: ${TZ}
     volumes:
+      - moss-worker-admin:/run/moss-workers:ro
       - ${MOSS_SERVER_HOME}:${MOSS_SERVER_HOME}
     expose:
       - "43127"
@@ -348,6 +352,7 @@ services:
     networks: [moss-server]
 
 volumes:
+  moss-worker-admin:
   moss-cloud-snapshots:
   moss-cloud-state:
   # pg_data:
