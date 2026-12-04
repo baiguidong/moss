@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, ChevronDown, FolderOpen, LoaderCircle, Plus, Search, X } from "lucide-react";
+import { Check, FolderOpen, LoaderCircle, Plus, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -109,11 +109,21 @@ export function WorkspaceSelector({
     }
   };
 
+  const currentPath = value || options?.[0];
+  const triggerClass = cn(
+    "inline-flex size-8 shrink-0 items-center justify-center rounded-full border transition-colors",
+    currentPath
+      ? "border-green-500/30 bg-green-500/10 text-green-600 hover:bg-green-500/15 dark:text-green-400"
+      : "border-border/70 bg-muted/35 text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+  );
   if (options?.length) return (
-    <select aria-label="项目工作目录" title={value} disabled={disabled} value={value || options[0]}
-      onChange={event => onChange(event.target.value)} className="max-w-[240px] rounded-full border border-border bg-background px-3 py-1.5 text-xs">
-      {options.map(directory => <option key={directory} value={directory}>{directory}</option>)}
-    </select>
+    <label className={cn(triggerClass, "relative focus-within:ring-2 focus-within:ring-ring")}>
+      <FolderOpen aria-hidden="true" className="size-3.5" />
+      <select aria-label="项目工作目录" title={currentPath} disabled={disabled} value={currentPath}
+        onChange={event => onChange(event.target.value)} className="absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed">
+        {options.map(directory => <option key={directory} value={directory}>{directory}</option>)}
+      </select>
+    </label>
   );
   return (
     <>
@@ -128,18 +138,11 @@ export function WorkspaceSelector({
           <button
             type="button"
             disabled={disabled}
-            className={cn(
-              "inline-flex max-w-[220px] shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition-colors",
-              value
-                ? "border-green-500/30 bg-green-500/10 text-green-600 hover:bg-green-500/15 dark:text-green-400"
-                : "border-border/70 bg-muted/35 text-muted-foreground hover:bg-muted/60 hover:text-foreground",
-            )}
+            className={triggerClass}
             title={value || "选择工作空间"}
             aria-label={value ? `工作空间：${workspaceLabel(value)}` : "选择工作空间"}
           >
-            <FolderOpen className="h-3.5 w-3.5 shrink-0" />
-            <span className="truncate">{workspaceLabel(value)}</span>
-            <ChevronDown className="h-3 w-3 shrink-0 opacity-60" />
+            <FolderOpen aria-hidden="true" className="size-3.5" />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent

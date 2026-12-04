@@ -163,8 +163,8 @@
 .moss-mobile .composer-home-options, .moss-mobile .composer-home-actions { display: contents; }
 .moss-mobile .composer-home-workspace { grid-area: 1 / 1 / auto / 3; }
 .moss-mobile .composer-home-model { grid-area: 1 / 3 / auto / 5; }
-.moss-mobile .composer-home-workspace > *, .moss-mobile .composer-home-model > * { width: 100%; max-width: 100%; min-height: 38px; }
-.moss-mobile .composer-home-workspace button { padding-inline: 8px; }
+.moss-mobile .composer-home-model > * { width: 100%; max-width: 100%; min-height: 38px; }
+.moss-mobile .composer-home-workspace > :first-child { width: 38px; height: 38px; }
 .moss-mobile .composer-home-model .session-model { justify-content: space-between; padding-inline: 10px; border: 1px solid var(--border); border-radius: 99px; background: var(--muted); }
 .moss-mobile .composer-home-toolbar .composer-home-options > button { max-width: 100%; }
 .moss-mobile .composer-home-send {
@@ -183,7 +183,6 @@
 @media (max-width: 350px) {
   .moss-mobile .composer-toolbar .session-model { max-width: 48px; }
   .moss-mobile .composer-home-toolbar .composer-control-label { max-width: 58px; overflow: hidden; text-overflow: ellipsis; }
-  .moss-mobile .composer-home-workspace button svg:last-child { display: none; }
   .moss-mobile [role="tablist"][aria-label="资源类型"] { overflow-x: auto; }
   .moss-mobile [role="tablist"][aria-label="资源类型"] [role="tab"] { min-width: max-content; }
 }
