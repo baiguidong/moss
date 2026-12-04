@@ -19,6 +19,7 @@ export type Instance = Release & {
   instanceId: string
   state: 'draft' | 'published' | 'disabled'
   audience: Audience
+  toolAudiences?: Record<string, Audience>
   configured: boolean
   generation: number
   revision: number

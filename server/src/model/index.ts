@@ -1,4 +1,4 @@
-import { installServerAppSchema, installServerAppRevisions, installServerAppBindings, installNamedServerApps } from './schema/serverApps.js'
+import { installServerAppSchema, installServerAppRevisions, installServerAppBindings, installNamedServerApps, installServerAppToolAudiences } from './schema/serverApps.js'
 import { join } from 'node:path'
 import type { DatabaseConfig } from './config.js'
 import { Database } from './database.js'
@@ -79,8 +79,8 @@ export async function initializeDatabase(db: Database): Promise<void> {
       .prepare('SELECT version FROM model_schema WHERE id=1')
       .get()
     const previous = Number(version?.version ?? 0)
-    if (previous === 13) return
-    if (previous >= 1 && previous <= 12) {
+    if (previous === 14) return
+    if (previous >= 1 && previous <= 13) {
       if (previous <= 7) {
         if (previous === 1) await installCronSchema(db)
         await installUserDeletionSchema(db)
@@ -92,8 +92,9 @@ export async function initializeDatabase(db: Database): Promise<void> {
       if (previous <= 9) await installServerAppSchema(db)
       if (previous <= 10) await installServerAppRevisions(db)
       if (previous <= 11) await installServerAppBindings(db)
-      await installNamedServerApps(db)
-      await db.prepare('UPDATE model_schema SET version=13 WHERE id=1').run()
+      if (previous <= 12) await installNamedServerApps(db)
+      await installServerAppToolAudiences(db)
+      await db.prepare('UPDATE model_schema SET version=14 WHERE id=1').run()
       return
     }
     if (version && Number(version.version) !== 0)
@@ -132,7 +133,8 @@ export async function initializeDatabase(db: Database): Promise<void> {
     await installServerAppRevisions(db)
     await installServerAppBindings(db)
     await installNamedServerApps(db)
-    await db.prepare('UPDATE model_schema SET version=13 WHERE id=1').run()
+    await installServerAppToolAudiences(db)
+    await db.prepare('UPDATE model_schema SET version=14 WHERE id=1').run()
   })
 }
 
@@ -140,6 +142,6 @@ export async function requireSchema(db: Database): Promise<void> {
   const row = await db
     .prepare('SELECT version FROM model_schema WHERE id=1')
     .get()
-  if (Number(row?.version) !== 13)
+  if (Number(row?.version) !== 14)
     throw new Error('Database is not initialized by Moss Server')
 }

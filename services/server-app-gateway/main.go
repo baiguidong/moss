@@ -30,14 +30,15 @@ type gateway struct {
 	client         *http.Client
 }
 type grant struct {
-	AuditID   string   `json:"auditId"`
-	Adapter   string   `json:"adapter"`
-	User      string   `json:"user"`
-	Org       string   `json:"org"`
-	Key       string   `json:"key"`
-	Tools     []string `json:"tools"`
-	Prompts   []string `json:"prompts"`
-	SkillURIs []string `json:"skillUris"`
+	denialCode string
+	AuditID    string   `json:"auditId"`
+	Adapter    string   `json:"adapter"`
+	User       string   `json:"user"`
+	Org        string   `json:"org"`
+	Key        string   `json:"key"`
+	Tools      []string `json:"tools"`
+	Prompts    []string `json:"prompts"`
+	SkillURIs  []string `json:"skillUris"`
 }
 type operation struct {
 	ID     json.RawMessage `json:"id"`
@@ -76,6 +77,14 @@ func (g *gateway) controlRequest(ctx context.Context, path string, value any, re
 	}
 	defer res.Body.Close()
 	if res.StatusCode != 200 {
+		if policy, ok := result.(*grant); ok && res.StatusCode == http.StatusForbidden {
+			var refusal struct {
+				Code string `json:"code"`
+			}
+			if json.NewDecoder(io.LimitReader(res.Body, 2048)).Decode(&refusal) == nil {
+				policy.denialCode = refusal.Code
+			}
+		}
 		return res.StatusCode
 	}
 	if result != nil && json.NewDecoder(io.LimitReader(res.Body, 32768)).Decode(result) != nil {
@@ -138,6 +147,40 @@ func projectReply(method string, data []byte, policy grant) ([]byte, string, err
 	projected, err := json.Marshal(envelope)
 	return projected, "ok", err
 }
+
+// Use the same canonical routing fields for the permission decision and the forwarded request.
+// RawMessage keeps tool arguments and numeric IDs at their original precision.
+func canonicalRequest(body []byte) ([]byte, error) {
+	var envelope map[string]json.RawMessage
+	if err := json.Unmarshal(body, &envelope); err != nil || envelope["method"] == nil {
+		return nil, errors.New("invalid MCP request")
+	}
+	for key := range envelope {
+		switch key {
+		case "jsonrpc", "id", "method", "params":
+		default:
+			delete(envelope, key)
+		}
+	}
+	if raw := envelope["params"]; raw != nil && string(raw) != "null" {
+		var params map[string]json.RawMessage
+		if err := json.Unmarshal(raw, &params); err != nil {
+			return nil, err
+		}
+		for key := range params {
+			if (strings.EqualFold(key, "name") && key != "name") || (strings.EqualFold(key, "uri") && key != "uri") {
+				return nil, errors.New("invalid MCP parameter")
+			}
+		}
+		normalized, err := json.Marshal(params)
+		if err != nil {
+			return nil, err
+		}
+		envelope["params"] = normalized
+	}
+	return json.Marshal(envelope)
+}
+
 func (g *gateway) serve(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		w.Header().Set("Allow", "POST")
@@ -158,13 +201,27 @@ func (g *gateway) serve(w http.ResponseWriter, r *http.Request) {
 		deny(w, 413)
 		return
 	}
+	body, err = canonicalRequest(body)
 	var op operation
-	if json.Unmarshal(body, &op) != nil || op.Method == "" {
+	if err != nil || json.Unmarshal(body, &op) != nil || op.Method == "" {
 		deny(w, 400)
 		return
 	}
 	var policy grant
 	status := g.controlRequest(r.Context(), "authorize", map[string]string{"token": token, "instance": r.PathValue("instance"), "method": op.Method, "name": op.Params.Name, "uri": op.Params.URI}, &policy)
+	if status == http.StatusForbidden && policy.denialCode == "tool_access_denied" && op.Method == "tools/call" {
+		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("Cache-Control", "no-store")
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"jsonrpc": "2.0", "id": op.ID,
+			"result": map[string]any{
+				"isError": true,
+				"content": []map[string]string{{"type": "text", "text": "无权使用工具「" + op.Params.Name + "」。请向企业管理员申请此工具的使用权限。"}},
+				"_meta":   map[string]string{"moss/errorCode": "tool_access_denied"},
+			},
+		})
+		return
+	}
 	if status != 200 {
 		deny(w, status)
 		return

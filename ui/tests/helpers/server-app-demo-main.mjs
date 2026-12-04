@@ -1,4 +1,6 @@
 // Runs a complete Moss Desktop against the signed finance release on the demo server.
+import { Client } from '@modelcontextprotocol/sdk/client/index.js'
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
 import { app, BrowserWindow } from 'electron'
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
@@ -264,6 +266,51 @@ async function run() {
     await adminJs("document.querySelector('[data-slot=dialog-close]').click()")
     await adminTab('设置')
     await saveAudience('all')
+    const bobLogin = await fetch(base + '/api/v1/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ username: 'demo-member-b', password: accounts.b }) })
+    assert.equal(bobLogin.status, 200)
+    const bob = await bobLogin.json()
+    const connections = []
+    try {
+      for (const token of [access_token, bob.access_token]) {
+        const headers = { authorization: 'Bearer ' + token, 'content-type': 'application/json' }
+        const catalog = await (await fetch(base + '/api/v1/server-apps', { headers })).json()
+        const app = catalog.apps.find(entry => entry.displayName === displayName)
+        assert.ok(app && !('toolAudiences' in app))
+        const res = await fetch(base + '/api/v1/server-app-bindings', { method: 'POST', headers,
+          body: JSON.stringify({ instanceId: app.instanceId, generation: app.generation, sessionId: 'verify-tool-grants' }) })
+        assert.equal(res.status, 200)
+        const lease = await res.json()
+        const client = new Client({ name: 'verify-tool-permissions', version: '1' })
+        await client.connect(new StreamableHTTPClientTransport(new URL(lease.path, base), {
+          requestInit: { headers: { authorization: 'Bearer ' + lease.token } },
+        }))
+        connections.push(client)
+      }
+      const [aliceClient, bobClient] = connections
+      const call = (client, name) => client.callTool({ name, arguments: {} })
+      assert.ok(!(await call(bobClient, 'expense_policy')).isError)
+      await adminTab('工具权限')
+      const configureTool = () => adminJs(`document.querySelector('button[aria-label="配置 expense_policy"]').click()`)
+      await configureTool()
+      await adminJs("const range=document.querySelector('select[aria-label=使用范围]');range.value='selected';range.dispatchEvent(new Event('change',{bubbles:true}))")
+      await adminJs("[...document.querySelectorAll('label')].find(el=>el.textContent.trim()==='demo-member-a').querySelector('input').click()")
+      await adminAction('保存范围')
+      await until(() => adminJs("document.body.innerText.includes('1 位员工')"), '工具授权保存')
+      assert.ok(!(await call(aliceClient, 'expense_policy')).isError)
+      const denied = await call(bobClient, 'expense_policy')
+      assert.equal(denied.isError, true)
+      assert.match(denied.content[0].text, /expense_policy.*请向企业管理员申请/)
+      assert.ok(!(await call(bobClient, 'expense_status')).isError)
+      const recorded = await adminJs(`fetch('/api/v1/admin/server-apps/audit',{headers:{authorization:'Bearer '+localStorage.getItem('moss_access_token')}}).then(r=>r.json()).then(r=>r.events.some(e=>e.instance_id===new URLSearchParams(location.search).get('id') && e.user_id===${JSON.stringify(bob.user.id)} && e.operation==='tools/call/expense_policy' && e.outcome==='denied'))`)
+      assert.equal(recorded, true)
+      await configureTool()
+      await saveAudience('all')
+      assert.ok(!(await call(bobClient, 'expense_policy')).isError)
+      console.log('PASS per-tool admin UI, two employee identities, denial with application guidance and audit, sibling tool and same-session regrant')
+    } finally {
+      await Promise.all(connections.map(client => client.close()))
+    }
     await adminTab('版本')
     console.log('PASS admin MCP connection, scoped Skill and prompt preview')
     console.log('PASS admin login, grouped catalog, narrow layout, search, named install, configure, publish, disable and upgrade')
@@ -364,7 +411,7 @@ async function run() {
       assert.equal(await js('fetch("/api/auth").then(r=>r.json()).then(r=>r.authenticated)'), false)
       console.log('PASS browser WebUI, authenticated employee session, live MCP conversation and logout')
     }
-    await rm(root, { recursive: true, force: true })
+    await rm(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
     app.exit(0)
   } catch (error) {
     console.error('DEMO FAILED', error.stack)
@@ -385,7 +432,7 @@ async function run() {
     } catch (cleanupError) {
       console.error('请检查测试实例', instanceName, cleanupError.message)
     }
-    await rm(root, { recursive: true, force: true })
+    await rm(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
     app.exit(1)
   }
 }

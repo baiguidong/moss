@@ -35,7 +35,7 @@ export function canUse(audience: Audience, employee: Awaited<ReturnType<typeof e
   )
 }
 
-export async function saveAudience(db: Database, org: string, instance: string, value: unknown) {
+async function validateAudience(db: Database, org: string, value: unknown) {
   const result = schema.safeParse(value)
   if (!result.success) throw new AuthServiceError(400, '授权范围无效')
   const policy = result.data
@@ -50,6 +50,20 @@ export async function saveAudience(db: Database, org: string, instance: string, 
       if (rows.length !== members.length) throw new AuthServiceError(400, '授权对象不属于当前企业或已删除')
     }
   }
+  return policy
+}
+
+export async function saveToolAudience(db: Database, org: string, instance: string, tool: string, value: unknown) {
+  const policy = await validateAudience(db, org, value)
+  await db.prepare('DELETE FROM server_app_tool_audiences WHERE instance_id=? AND tool_name=?').run(instance, tool)
+  if (policy.mode === 'selected') {
+    await db.prepare('INSERT INTO server_app_tool_audiences (instance_id,tool_name,policy) VALUES (?,?,?)')
+      .run(instance, tool, JSON.stringify(policy))
+  }
+}
+
+export async function saveAudience(db: Database, org: string, instance: string, value: unknown) {
+  const policy = await validateAudience(db, org, value)
   await db.prepare('DELETE FROM server_app_audiences WHERE instance_id=?').run(instance)
   await db.prepare('INSERT INTO server_app_audiences VALUES (?,?)').run(instance, JSON.stringify(policy))
 }

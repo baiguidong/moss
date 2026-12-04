@@ -104,3 +104,10 @@ export async function installNamedServerApps(db: Database) {
     source VARCHAR(64) NOT NULL, product VARCHAR(100) NOT NULL, version VARCHAR(32) NOT NULL,
     digest VARCHAR(64) NOT NULL, PRIMARY KEY(source, product, version))`)
 }
+
+export async function installServerAppToolAudiences(db: Database) {
+  const toolName = db.sql('TEXT', 'VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin')
+  await db.exec(`CREATE TABLE IF NOT EXISTS server_app_tool_audiences (
+    instance_id VARCHAR(64) NOT NULL, tool_name ${toolName} NOT NULL, policy TEXT NOT NULL,
+    PRIMARY KEY(instance_id,tool_name))`)
+}

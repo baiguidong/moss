@@ -22,6 +22,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { dcClient } from '@/lib/api/client'
 import { LiveCapabilities } from './live-capabilities'
+import { ToolPermissions } from './tool-permissions'
 import { AudienceEditor } from './audience-editor'
 import { DetailHeader, Section, selectStyle } from './presentation'
 import { api, hasUpdate, stateLabels, type Access, type Directory, type Instance, type Release } from './model'
@@ -182,7 +183,9 @@ export function InstanceDetail({
   directory: Directory | null
   act: Action
 }) {
-  const [tab, setTab] = useState((showVersions || app.pending) && (access.publish || access.install) ? 'versions' : 'overview')
+  const [tab, setTab] = useState(
+    (showVersions || app.pending) && (access.publish || access.install) ? 'versions' : 'overview',
+  )
   const [secret, setSecret] = useState('')
   const [removing, setRemoving] = useState(false)
   const live = app.state === 'published'
@@ -253,6 +256,7 @@ export function InstanceDetail({
         <TabsList aria-label="实例详情">
           <TabsTrigger value="overview">应用信息</TabsTrigger>
           <TabsTrigger value="settings">设置</TabsTrigger>
+          <TabsTrigger value="tools">工具权限</TabsTrigger>
           {(access.publish || access.install) && <TabsTrigger value="versions">版本</TabsTrigger>}
         </TabsList>
         <TabsContent value="overview" className="space-y-7">
@@ -269,6 +273,15 @@ export function InstanceDetail({
               <dd>{app.instanceId}</dd>
             </dl>
           </Section>
+        </TabsContent>
+        <TabsContent value="tools">
+          <ToolPermissions
+            app={app}
+            directory={directory}
+            canEdit={access.publish}
+            busy={busy}
+            save={(tool, audience) => act('tool-audience', { tool, audience })}
+          />
         </TabsContent>
         <TabsContent value="settings" className="space-y-7">
           <Section title="企业凭据">

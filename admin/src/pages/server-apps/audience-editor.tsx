@@ -5,10 +5,12 @@ import type { Audience, Directory } from './model'
 
 export function AudienceEditor({
   audience,
+  inherit = false,
   directory,
   disabled,
   save,
 }: {
+  inherit?: boolean
   audience: Audience
   directory: Directory
   disabled: boolean
@@ -31,7 +33,7 @@ export function AudienceEditor({
             )
           }
         >
-          <option value="all">全员可用</option>
+          <option value="all">{inherit ? '继承应用使用范围' : '全员可用'}</option>
           <option value="selected">匹配任一授权对象</option>
         </select>
         {value.mode === 'selected' &&
@@ -59,6 +61,13 @@ export function AudienceEditor({
               </div>
             </fieldset>
           ))}
+        {inherit &&
+          value.mode === 'selected' &&
+          !value.users.length &&
+          !value.departments.length &&
+          !value.roles.length && (
+            <p className="text-sm text-muted-foreground">未选择授权对象，保存后所有员工均无法调用此工具。</p>
+          )}
         <Button
           size="sm"
           variant="outline"

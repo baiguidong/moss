@@ -106,3 +106,31 @@ func TestReceiptRecoveryDoesNotRepeatTool(t *testing.T) {
 		t.Fatal("receipt still on disk")
 	}
 }
+
+func TestDeniedToolReturnsApplicationGuidanceBeforeForwarding(t *testing.T) {
+	control := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/internal/server-apps/authorize" {
+			t.Errorf("unexpected control path %s", r.URL.Path)
+		}
+		w.WriteHeader(http.StatusForbidden)
+		_, _ = w.Write([]byte(`{"code":"tool_access_denied"}`))
+	}))
+	defer control.Close()
+	upstream := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { t.Error("denied call reached adapter") }))
+	defer upstream.Close()
+	g := gateway{control: control.URL, client: control.Client(), upstreams: map[string]string{"": upstream.URL}}
+	req := httptest.NewRequest("POST", "/mcp", strings.NewReader(`{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"expense_policy","arguments":{}}}`))
+	req.Header.Set("Authorization", "Bearer test")
+	w := httptest.NewRecorder()
+	g.serve(w, req)
+	var response struct {
+		ID     int
+		Result struct {
+			IsError bool
+			Content []struct{ Text string }
+		}
+	}
+	if err := json.Unmarshal(w.Body.Bytes(), &response); err != nil || response.ID != 4 || !response.Result.IsError || len(response.Result.Content) != 1 || !strings.Contains(response.Result.Content[0].Text, "请向企业管理员申请") {
+		t.Fatalf("unexpected MCP denial: %s", w.Body)
+	}
+}

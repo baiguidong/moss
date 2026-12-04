@@ -2,7 +2,7 @@ import { once } from 'node:events'
 import { Readable } from 'node:stream'
 import { randomBytes, randomUUID, timingSafeEqual } from 'node:crypto'
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import { audienceOptions, canUse, employeeGroups, readAudience, saveAudience } from './audience.js'
+import { audienceOptions, canUse, employeeGroups, readAudience, saveAudience, saveToolAudience } from './audience.js'
 import { previewServerApp } from './preview.js'
 import { digest, market, parseSnapshot } from './market.js'
 import { AuthService, AuthServiceError } from '../auth/service.js'
@@ -62,6 +62,18 @@ export function serverAppRoutes(
     const rows = await db
       .prepare(instanceQuery + " WHERE a.org_id=? AND (a.state='published' OR ?=1) ORDER BY a.product")
       .all(actor.orgId, Number(admin))
+    const policies = new Map<string, Map<string, ReturnType<typeof readAudience>>>()
+    if (admin) {
+      const rules = await db.prepare(
+        'SELECT t.instance_id,t.tool_name,t.policy FROM server_app_tool_audiences t JOIN server_apps a ON a.id=t.instance_id WHERE a.org_id=?',
+      ).all(actor.orgId)
+      for (const rule of rules) {
+        const id = String(rule.instance_id)
+        const tools = policies.get(id) ?? new Map()
+        tools.set(String(rule.tool_name), readAudience(rule.policy))
+        policies.set(id, tools)
+      }
+    }
     const employee = admin ? null : await employeeGroups(db, actor.orgId, actor.userId)
     return rows
       .filter((row) => !employee || canUse(readAudience(row.policy), employee))
@@ -81,6 +93,7 @@ export function serverAppRoutes(
           ...(admin
             ? {
                 audience: readAudience(row.policy),
+                toolAudiences: Object.fromEntries(policies.get(String(row.id)) ?? []),
                 revision: Number(row.revision),
                 configured: !!row.secret_ref,
                 pending: row.pending_json ? parseSnapshot(row.pending_json) : null,
@@ -124,13 +137,14 @@ export function serverAppRoutes(
         const instance = String(binding.instance_id),
           session = String(binding.session_ref)
         const row = await lookup(auth.orgId, instance)
+        const employee = await employeeGroups(db, auth.orgId, auth.userId)
         try {
           await authService.requireServerAppEmployee(auth.orgId, auth.userId)
           if (
             Number(binding.revoked) ||
             row?.state !== 'published' ||
             Number(row.generation) !== Number(binding.generation) ||
-            !canUse(readAudience(row.policy), await employeeGroups(db, auth.orgId, auth.userId))
+            !canUse(readAudience(row.policy), employee)
           )
             fail(403, '企业应用授权已变化，请重新选择')
         } catch (error) {
@@ -157,6 +171,16 @@ export function serverAppRoutes(
           await audit(auth, instance, session, 'unsupported-method-or-capability', 'denied')
           return new AuthServiceError(403, '应用没有发布该能力')
         }
+        if (method === 'tools/call') {
+          const name = String(input.name)
+          const rule = await db.prepare(
+            'SELECT policy FROM server_app_tool_audiences WHERE instance_id=? AND tool_name=?',
+          ).get(instance, name)
+          if (!canUse(readAudience(rule?.policy), employee)) {
+            await audit(auth, instance, session, 'tools/call/' + name, 'denied')
+            return { code: 'tool_access_denied' } as const
+          }
+        }
         const key = (await credentials.get('server-app', String(row!.secret_ref))).key
         if (!key) return fail(503, '企业应用凭据不可用')
         const operation = method === 'tools/call' ? method + '/' + String(input.name) : method
@@ -173,6 +197,11 @@ export function serverAppRoutes(
         }
       })
       if (decision instanceof AuthServiceError) throw decision
+      if ('code' in decision) {
+        res.writeHead(403, { 'content-type': 'application/json', 'cache-control': 'no-store' })
+        res.end(JSON.stringify(decision))
+        return true
+      }
       return send(res, decision)
     }
     const admin = path.startsWith('/api/v1/admin/server-apps')
@@ -235,6 +264,7 @@ export function serverAppRoutes(
           scopes = ['audit']
           break
         case 'audience-options':
+        case 'tool-audience':
         case 'audience':
         case 'publish':
         case 'disable':
@@ -352,13 +382,13 @@ export function serverAppRoutes(
       )
     }
     const action =
-      /^\/api\/v1\/admin\/server-apps\/([\w-]+)\/(configure|publish|disable|uninstall|stage|rollback|discard|audience)$/.exec(
+      /^\/api\/v1\/admin\/server-apps\/([\w-]+)\/(configure|publish|disable|uninstall|stage|rollback|discard|audience|tool-audience)$/.exec(
         path,
       )
     if (!action || req.method !== 'POST') return fail(404, 'Not found')
     const id = action[1]!,
       verb = action[2]!
-    const body = await readBody(req, 8192)
+    const body = await readBody(req, verb === 'tool-audience' || verb === 'audience' ? 128 * 1024 : 8192)
     // A publisher may withdraw an update between staging and activation. Previously
     // activated snapshots remain eligible for the enterprise's explicit rollback.
     const before = verb === 'publish' ? await lookup(auth.orgId, id) : null
@@ -374,14 +404,20 @@ export function serverAppRoutes(
         const current = parseSnapshot(row.release_json)
         const pending = row.pending_json ? parseSnapshot(row.pending_json) : null
         const requiresRevision =
-          ['stage', 'rollback', 'discard', 'audience'].includes(verb) || (verb === 'publish' && !!pending)
+          ['stage', 'rollback', 'discard', 'audience', 'tool-audience'].includes(verb) || (verb === 'publish' && !!pending)
         if (
           (requiresRevision || body.expectedRevision !== undefined) &&
           body.expectedRevision !== Number(row.revision)
         )
           return fail(409, '实例已变化，请刷新后重试')
         let operation = verb
-        if (verb === 'audience') {
+        if (verb === 'tool-audience') {
+          const tool = body.tool
+          if (typeof tool !== 'string' || !(current.tools.includes(tool) || pending?.tools.includes(tool)))
+            return fail(400, '应用未声明此工具')
+          await saveToolAudience(db, auth.orgId, id, tool, body.audience)
+          operation += '/' + tool
+        } else if (verb === 'audience') {
           await saveAudience(db, auth.orgId, id, body.audience)
         } else if (verb === 'stage' || verb === 'rollback') {
           const target =
@@ -405,6 +441,7 @@ export function serverAppRoutes(
           await db.prepare('UPDATE server_apps SET secret_ref=? WHERE id=?').run(newRef, id)
         } else if (verb === 'uninstall') {
           oldRef = String(row.secret_ref || '')
+          await db.prepare('DELETE FROM server_app_tool_audiences WHERE instance_id=?').run(id)
           await db.prepare('DELETE FROM server_app_audiences WHERE instance_id=?').run(id)
           await db.prepare('DELETE FROM server_apps WHERE id=?').run(id)
         } else {
