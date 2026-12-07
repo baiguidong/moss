@@ -1740,7 +1740,7 @@ function HomeLanding({
   homeShortcuts?: HomeShortcutOptions;
 }) {
   return (
-    <div className="new-session-landing chat-content-gutters flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-y-auto py-6 sm:py-8">
+    <div className="new-session-landing flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-y-auto py-6 sm:py-8">
       <div className="new-session-content my-auto mx-auto flex w-full shrink-0 flex-col items-center">
       <div className={cn('mx-auto mb-8 text-center sm:mb-10 w-full max-w-[720px]', homeComposerMode === 'chat' && 'new-session-greeting')}>
         <h1 className="text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-3xl">

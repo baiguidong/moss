@@ -484,5 +484,6 @@
 }
 
 /* Size the conversation to its own pane as the workspace opens or resizes. */
-.chat-content-gutters { padding-inline: clamp(12px, 3%, 64px); }
+.chat-content-gutters { padding-inline: clamp(12px, 10% - 36px, 176px); }
+.new-session-landing { padding-inline: clamp(12px, 3%, 64px); }
 .new-session-content { max-width: clamp(720px, 70%, 1120px); }
