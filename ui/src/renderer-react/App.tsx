@@ -475,6 +475,8 @@ export default function App() {
     return () => { active = false; off(); };
   }, []);
   const [browserSessionId, setBrowserSessionId] = React.useState<string | null>(null);
+  const [globalBrowserOpen, setGlobalBrowserOpen] = React.useState(false);
+  const [workspaceOpenSignal, setWorkspaceOpenSignal] = React.useState(0);
   const [browserOpenSignal, setBrowserOpenSignal] = React.useState(0);
   const [summaries, setSummaries] = React.useState<SessionSummary[]>([]);
   const [sessionListState, setSessionListState] = React.useState<'loading' | 'ready' | 'error'>('loading');
@@ -643,10 +645,18 @@ export default function App() {
   const [planDecisionBusy, setPlanDecisionBusy] = React.useState(false);
   const workspaceRefreshRequestIdRef = React.useRef(0);
   const layoutRef = React.useRef(layout);
+  const presentation = usePresentation(activeSessionId, activeDetail?.workspace, activeView === 'chat', () => {
+    setLayout(previous => ({ ...previous, rightCollapsed: false, rightWidth: previous.rightCollapsed ? Math.max(previous.rightWidth, 440) : previous.rightWidth }));
+    sessionPanel.selectTab('presentation');
+  });
+  // The Host keeps presentation visibility per session. A new session starts closed,
+  // including when the previous session left the shared panel layout expanded.
+  const rightCollapsed = !presentation.snapshot?.state.visible;
   const updateSessionPanelLayout = React.useCallback((patch: Partial<SessionPanelLayout>) => {
+    if (patch.rightCollapsed) presentation.action({ type: 'close' });
     setLayout(previous => ({ ...previous, ...patch }));
-  }, []);
-  const sessionPanel = useSessionPanelLayout({ enabled: activeView === 'chat' && Boolean(activeSessionId), singlePane: mobile, layout, onChange: updateSessionPanelLayout });
+  }, [presentation.action]);
+  const sessionPanel = useSessionPanelLayout({ enabled: activeView === 'chat' && Boolean(activeSessionId), singlePane: mobile, layout: { ...layout, rightCollapsed }, onChange: updateSessionPanelLayout });
   const selectSessionTab = sessionPanel.selectTab;
   React.useLayoutEffect(() => {
     if (mobile) selectSessionTab('conversation');
@@ -655,10 +665,6 @@ export default function App() {
   const activeDetailRef = React.useRef<SessionDetail | null>(null);
   const expandedDirsRef = React.useRef<Set<string>>(new Set());
   const previewTabsRef = React.useRef<WorkspacePreviewData[]>([]);
-  const presentation = usePresentation(activeSessionId, activeDetail?.workspace, activeView === 'chat', () => {
-    setLayout(previous => ({ ...previous, rightCollapsed: false, rightWidth: previous.rightCollapsed ? Math.max(previous.rightWidth, 440) : previous.rightWidth }));
-    sessionPanel.selectTab('presentation');
-  });
   const workspaceDirectoryLoader = React.useMemo(() => createWorkspaceDirectoryLoader({
     getScope: () => {
       const detail = activeDetailRef.current;
@@ -1958,15 +1964,15 @@ export default function App() {
   }, [openRightBrowser, showPermissionNotice]);
 
   const toggleSidebar = React.useCallback((side: 'left' | 'right') => {
-    if (side === 'right') presentation.action(layoutRef.current.rightCollapsed
+    if (side === 'right') presentation.action(rightCollapsed
       ? { type: 'select', id: presentation.snapshot?.state.activeId || 'workspace' }
       : { type: 'close' });
     setLayout((prev) => (
       side === 'left'
         ? { ...prev, leftCollapsed: !prev.leftCollapsed }
-        : { ...prev, rightCollapsed: !prev.rightCollapsed }
+        : { ...prev, rightCollapsed: !rightCollapsed }
     ));
-  }, [presentation.action, presentation.snapshot?.state.activeId]);
+  }, [presentation.action, presentation.snapshot?.state.activeId, rightCollapsed]);
 
   const startResize = React.useCallback((clientX: number) => {
     const start = layoutRef.current;
@@ -3167,9 +3173,12 @@ export default function App() {
     if (confirmAppViewLeave()) setShowMobileSessions(true);
   };
 
+  const webToolbar = Boolean(window.mossWeb) && !window.mossDesktopShell?.getPresentation && !mobile;
+  const inSession = activeView === 'chat' && Boolean(activeSessionId);
+  React.useEffect(() => { if (inSession) setGlobalBrowserOpen(false); }, [inSession]);
+
   const notificationCenter = (
     <NotificationCenter
-      placement={window.mossWeb ? 'sidebar' : 'window'}
       notifications={appNotifications}
       onMarkRead={(id) => {
         void window.agentDesktop.notifications.markRead(id);
@@ -3251,7 +3260,7 @@ export default function App() {
     >
     <div
       ref={mobileShell}
-      className={`${themeMode === 'dark' ? 'dark' : ''} flex h-screen w-full flex-col overflow-hidden app-shell`}
+      className={`${themeMode === 'dark' ? 'dark' : ''} relative flex h-screen w-full flex-col overflow-hidden app-shell`}
       style={getChatAppearanceStyle(desktopSettings?.appearance)}
     >
       <HostConfirmations />
@@ -3279,24 +3288,43 @@ export default function App() {
         }} />}
       <WindowChrome
         desktop={!window.mossWeb || Boolean(window.mossDesktopShell?.getPresentation)}
+        web={Boolean(window.mossWeb) && !mobile}
         isMacOS={isMacOS}
         sidebarWidth={effectiveLeftCollapsed ? 68 : layout.leftWidth}
         rightWidth={sessionPanel.rightWidth}
         sessionTabs={sessionPanelTabs}
         sessionActive={activeView === 'chat' && Boolean(activeSessionId)}
         leftCollapsed={effectiveLeftCollapsed}
-        rightCollapsed={layout.rightCollapsed}
+        rightCollapsed={rightCollapsed}
         onToggleLeft={() => toggleSidebar('left')}
         canGoBack={navigationHistory.canGoBack}
         canGoForward={navigationHistory.canGoForward}
         onBack={() => { void navigationHistory.back(); }}
         onForward={() => { void navigationHistory.forward(); }}
-        onOpenBrowser={window.mossWeb ? undefined : () => {
+        onToggleWorkspace={() => {
+          presentation.action({ type: 'select', id: 'workspace' });
+          setWorkspaceOpenSignal(value => value + 1);
+          sessionPanel.selectTab('presentation');
+        }}
+        onOpenBrowser={() => {
+          if (window.mossWeb) {
+            if (inSession) {
+              if (rightCollapsed && layout.rightWidth === DEFAULT_LAYOUT.rightWidth) {
+                updateSessionPanelLayout({ rightWidth: 440 });
+              }
+              presentation.action({ type: 'select', id: 'browser' });
+              setBrowserOpenSignal(value => value + 1);
+              sessionPanel.selectTab('presentation');
+            } else {
+              setGlobalBrowserOpen(value => !value);
+            }
+            return;
+          }
           if (activeView === 'browser') return;
           setBrowserSessionId(activeView === 'chat' ? activeSessionId : null);
           setActiveView('browser');
         }}
-        browserActive={activeView === 'browser'}
+        browserActive={activeView === 'browser' || globalBrowserOpen || (inSession && !sessionPanel.presentationHidden && presentation.snapshot?.state.activeId === 'browser')}
         notifications={notificationCenter}
       >
 
@@ -3316,7 +3344,6 @@ export default function App() {
         >
           <ComputerUseControl />
           <AppSidebar
-            headerActions={window.mossWeb && !window.mossDesktopShell?.getPresentation ? notificationCenter : undefined}
             sessions={sidebarSessions}
             sessionListState={sessionListState}
             openingSessionId={openingSessionId}
@@ -3375,7 +3402,7 @@ export default function App() {
         </div>}
 
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-          {window.mossWeb && sessionPanelTabs && <div className="shrink-0 border-b border-border/70">{sessionPanelTabs}</div>}
+          {webToolbar && sessionPanelTabs && <div className="border-b border-border/70 pr-28">{sessionPanelTabs}</div>}
           {showMobileChat && sessionPanel.conversationHidden && <header className="moss-mobile-topbar border-b border-border">
             <Button type="button" variant="ghost" size="icon" className="moss-mobile-round" aria-label="返回会话" onClick={() => sessionPanel.selectTab('conversation')}><ArrowLeft aria-hidden="true" /></Button>
             <span className="min-w-0 flex-1 truncate text-sm font-semibold">{activePresentationResource?.title || '工作区与结果'}</span>
@@ -3494,7 +3521,7 @@ export default function App() {
                 pendingPlanApproval={activeDetail?.pendingPlanApproval || null}
                 planDecisionBusy={planDecisionBusy}
                 leftCollapsed={effectiveLeftCollapsed}
-                rightCollapsed={layout.rightCollapsed}
+                rightCollapsed={rightCollapsed}
                 composerIntent={composerIntent}
                 childSessions={activeChildSessions}
                 onReturnToParentSession={activeDetail?.isSubAgent && activeDetail.parentSessionId
@@ -3505,7 +3532,7 @@ export default function App() {
                 onToggleLeftSidebar={() => toggleSidebar('left')}
                 mobileBack={mobile ? backToMobileSessions : undefined}
                 onToggleRightSidebar={() => {
-                  if (!mobile || layout.rightCollapsed) toggleSidebar('right');
+                  if (!mobile || rightCollapsed) toggleSidebar('right');
                   if (mobile) sessionPanel.selectTab('presentation');
                 }}
                 onApprovePlan={handleApprovePlan}
@@ -3592,7 +3619,7 @@ export default function App() {
                 pendingPlanApproval={null}
                 planDecisionBusy={false}
                 leftCollapsed={effectiveLeftCollapsed}
-                rightCollapsed={layout.rightCollapsed}
+                rightCollapsed={rightCollapsed}
                 composerIntent={composerIntent}
                 permissionMode={newSessionPermissionMode ?? DEFAULT_NEW_SESSION_PERMISSION_MODE}
                 onPermissionModeChange={setNewSessionPermissionMode}
@@ -3685,20 +3712,23 @@ export default function App() {
           )}
         </div>
 
+        {window.mossWeb && globalBrowserOpen && !inSession && <aside aria-label="浏览器面板" className="flex w-[min(46vw,640px)] min-w-0 shrink-0 flex-col border-l bg-background">
+          <BrowserPanel />
+        </aside>}
         {activeView === 'chat' && activeSessionId && (
             <div
               className={`relative min-h-0 min-w-0 shrink-0 border-l border-border/70 ${sessionPanel.presentationHidden ? 'hidden' : ''}`}
               style={{ width: sessionPanel.rightWidth }}
             >
-              {!mobile && !layout.rightCollapsed && <PanelResizeHandle onBeginResize={sessionPanel.beginResize} onRestoreSplit={sessionPanel.restoreSplit} width={sessionPanel.rightWidth} />}
+              {!mobile && !rightCollapsed && <PanelResizeHandle onBeginResize={sessionPanel.beginResize} onRestoreSplit={sessionPanel.restoreSplit} width={sessionPanel.rightWidth} />}
               <div className="h-full min-h-0 overflow-hidden">
               <TaskPanel
-                presentationOpenSignal={presentation.openSignal}
+                presentationOpenSignal={presentation.openSignal + workspaceOpenSignal}
                 browserTabId={presentation.snapshot?.resources.find(resource => resource.id === presentation.snapshot.state.activeId)?.source.tabId}
                 onBrowserReady={() => { const request = presentation.snapshot?.request; if (request) void window.agentDesktop.presentation.acknowledge({ sessionId: activeSessionId, ...request, state: 'shown' }).catch(() => {}); }}
                 navigation={({ tasksActive, onSelectTasks, onSelectPresentation }) => (
                   <PresentationToolbar
-                    browserInTitleBar={!window.mossWeb}
+                    browserInTitleBar={!mobile}
                     snapshot={presentation.snapshot}
                     action={presentation.action}
                     sessionTasks={activeDetail?.tasks || []}
@@ -3713,7 +3743,7 @@ export default function App() {
                 showBrowser={presentation.snapshot?.state.activeId === 'browser' || presentation.snapshot?.resources.some(resource => resource.id === presentation.snapshot.state.activeId && resource.source.type === 'browser-tab' && resource.availability !== 'expired' && resource.availability !== 'unavailable')}
                 content={pluginsActive && activeDetail ? <SessionPluginsPanel session={activeDetail} apps={selectableApps} installedAssistants={installedAssistants} />
                   : presentation.snapshot && !['workspace', 'browser', 'plugins'].includes(presentation.snapshot.state.activeId) ? <PresentationContent snapshot={presentation.snapshot} action={presentation.action}/> : undefined}
-                collapsed={layout.rightCollapsed}
+                collapsed={rightCollapsed}
                 searchQuery={workspaceQuery}
                 onSearchChange={setWorkspaceQuery}
                 onRefresh={handleRefreshWorkspace}

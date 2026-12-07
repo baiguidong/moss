@@ -42,7 +42,7 @@ async function readJson(req) {
   return JSON.parse(body || '{}');
 }
 
-export async function startWebServer({ registry, home, rendererRoot, env = process.env, overrides = new Map(), snapshot = async () => ({}), oauth, apps, onDisconnect, onServerLogin, resources: providedResources, resolvePreviewResource, getBlockers = () => [], restoreState, onDrain, onResume }) {
+export async function startWebServer({ registry, home, rendererRoot, browser, env = process.env, overrides = new Map(), snapshot = async () => ({}), oauth, apps, onDisconnect, onServerLogin, resources: providedResources, resolvePreviewResource, getBlockers = () => [], restoreState, onDrain, onResume }) {
   restoreState ||= createRestoreState(env);
   const auth = createWebAuth({ home, env, onServerLogin });
   await fsp.mkdir(path.join(home, 'web'), { recursive: true, mode: 0o700 });
@@ -60,7 +60,8 @@ export async function startWebServer({ registry, home, rendererRoot, env = proce
   }
   const ports = createWebPortPreviews({ env: portEnv });
   for (const [method, handler] of ports.handlers) overrides.set(method, handler);
-  const capabilities = createHostCapabilities({ mode: 'web', confirmations: registry.has('host:confirmations-list'),
+  for (const [method, handler] of browser?.handlers || []) overrides.set(method, handler);
+  const capabilities = createHostCapabilities({ mode: 'web', nativeBrowser: Boolean(browser), confirmations: registry.has('host:confirmations-list'),
     remoteOAuth: Boolean(oauth?.enabled), previewWindows: true, embeddedApps: Boolean(apps), portPreview: ports.enabled, appInstallation: registry.has('host:confirmations-list') && registry.has('app:install-archive') });
   const resources = providedResources || createWebResources({ env });
   const previews = createWebPreviews({ registry, resources, resolveResource: resolvePreviewResource });
@@ -188,6 +189,16 @@ export async function startWebServer({ registry, home, rendererRoot, env = proce
       }
       if (url.pathname.startsWith('/api/')) {
         if (!principal) return json(res, 401, { error: '请先登录。' });
+        if (browser && req.method === 'POST' && url.pathname === '/api/browser/frame') {
+          const frame = await browser.frame(await readJson(req));
+          res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'no-store' });
+          res.end(frame);
+          return;
+        }
+        if (browser && req.method === 'POST' && url.pathname === '/api/browser/input') {
+          await browser.input(await readJson(req));
+          return json(res, 200, { ok: true });
+        }
         if (req.method === 'GET' && url.pathname === '/api/file-browser') {
           return json(res, 200, await fileBrowser.list({
             directory: url.searchParams.get('path') || undefined,

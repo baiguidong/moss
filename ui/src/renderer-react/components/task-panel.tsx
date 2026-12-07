@@ -258,6 +258,7 @@ export function TaskPanel({
     </WorkspaceToolbarButton>
   </>;
 
+  const browserVisible = !tasksActive && (showBrowser ?? activeView === 'browser');
   if (collapsed) return null;
 
   const navigationContent = typeof navigation === "function"
@@ -270,7 +271,7 @@ export function TaskPanel({
 
   return (
     <div className="flex h-full min-h-0 w-full min-w-0 flex-col bg-background">
-      {navigationContent || <div className="shrink-0 border-b border-border/80 px-3 py-2">
+      {!(browserVisible && window.mossWeb && !document.documentElement.classList.contains("moss-mobile")) && (navigationContent || <div className="shrink-0 border-b border-border/80 px-3 py-2">
         <div className="grid grid-cols-2 gap-1 rounded-md border border-border/70 bg-muted/35 p-1">
           {(Object.keys(viewMeta) as TaskPanelView[]).map((view) => {
             const Icon = viewMeta[view].icon;
@@ -292,7 +293,7 @@ export function TaskPanel({
             );
           })}
         </div>
-      </div>}
+      </div>)}
 
       {tasksActive ? <SessionTasks key={sessionId} tasks={sessionTasks} projectName={projectName} /> : (showBrowser ?? activeView === "browser") ? (
         <BrowserPanel sessionId={sessionId} tabId={browserTabId} onReady={onBrowserReady} />

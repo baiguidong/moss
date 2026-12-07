@@ -280,9 +280,10 @@ function WindowToolbarExample({ desktop = true, isMacOS = true, rightWidth = 440
   const action = (event: any) => setCurrent((value: any) => ({ ...value, state: { ...value.state,
     ...(event.type === 'select' ? { activeId: event.id } : {}), ...(event.type === 'follow' ? { autoFollow: event.value } : {}) } }));
   return <div className="flex h-screen flex-col bg-background">
-    <WindowChrome desktop={desktop} isMacOS={isMacOS} sidebarWidth={leftCollapsed ? 68 : 224} rightWidth={rightWidth}
+    <WindowChrome desktop={desktop} web={!desktop} isMacOS={isMacOS} sidebarWidth={leftCollapsed ? 68 : 224} rightWidth={rightWidth}
       sessionActive={sessionActive} leftCollapsed={leftCollapsed} rightCollapsed={rightCollapsed} onToggleLeft={() => setLeftCollapsed(value => !value)}
       canGoBack={history.canGoBack} canGoForward={history.canGoForward} onBack={() => void history.back()} onForward={() => void history.forward()}
+      onToggleWorkspace={() => setRightCollapsed(false)} onOpenBrowser={() => setEntry({ view: 'browser' })}
       notifications={<button aria-label="通知" className="h-7 w-7">铃</button>}>
       <div className="flex min-h-0 flex-1">
         <aside style={{ width: leftCollapsed ? 68 : 224 }} className="shrink-0 bg-sidebar p-2">
@@ -363,7 +364,7 @@ async function reviewWindowToolbars() {
     resume.click(); await delay();
     assert(terminalActions.join() === 'resume' && !document.querySelector('[role="menu"][data-state="open"]'), 'Terminal selection did not run and dismiss');
     await click('收起工作区'); assert(!document.querySelector('[aria-label="内容导航"]'), 'Collapsed workspace leaves its toolbar visible');
-    await click('展开工作区'); assert(document.querySelector('.moss-window-chrome [aria-label="内容导航"]'), 'Expanded workspace lost its top toolbar');
+    await click('工作区'); assert(document.querySelector('.moss-window-chrome [aria-label="内容导航"]'), 'Expanded workspace lost its top toolbar');
     await click('收起会话侧栏'); assert(button('展开会话侧栏')?.querySelector('.lucide-panel-left-open'), 'Left collapse icon did not change');
     await click('展开会话侧栏');
   }
@@ -380,8 +381,14 @@ async function reviewWindowToolbars() {
   api.historyDelay = 180; await click('后退'); await click('访问 settings'); await delay(200); api.historyDelay = 0;
   assert(document.querySelector('[data-test-page="settings:"]'), 'Late session response overwrote a newer navigation');
   render(<WindowToolbarExample key="web" desktop={false} />); await delay();
-  assert(!document.querySelector('.moss-window-chrome'), 'Web host gained a native title bar');
-  assert(document.querySelector('main [aria-label^="会话操作"]') && document.querySelector('[data-test-workspace] [aria-label="内容导航"]'), 'Web lost its inline toolbars');
+  assert(!document.querySelector('.moss-window-chrome'), 'WebUI added a separate title bar');
+  const actions = document.querySelector<HTMLElement>('.moss-window-actions')!;
+  const folder = actions.querySelector<HTMLButtonElement>('button[title=工作区]')!;
+  assert(folder.nextElementSibling === button('浏览器') && button('浏览器').nextElementSibling === button('通知'), 'Unexpected WebUI action order');
+  await click('收起工作区'); folder.click(); await delay();
+  assert(button('收起工作区'), 'Folder did not reopen the workspace independently of collapse');
+  await click('访问 settings');
+  assert(!actions.querySelector('button[title=工作区]') && button('浏览器') && button('通知'), 'Workspace action should be session-only');
 }
 api.showWindowToolbarExample = async (isMacOS = true, dark = false) => {
   document.documentElement.classList.toggle('dark', dark);
@@ -516,7 +523,7 @@ api.runPresentationReview = async () => {
   await reviewOpenFromTasks();
   passed.push('image eye button exits tasks, including reopening the same image with follow off; refreshes and background events preserve tasks');
   await reviewWindowToolbars();
-  passed.push('title bar toolbars at 320/440/560px on Mac/Windows; drag regions, menus, collapse, history branches, failed/aborted navigation and web fallback');
+  passed.push('title bar toolbars at 320/440/560px on Mac/Windows; drag regions, menus, collapse, history branches, failed/aborted navigation and shared WebUI actions');
   return passed;
 };
 api.showPresentationExample = async (mode: string) => { render(<Example key={mode} initialView={mode === 'workspace' ? 'workspace' : 'results'} mode={mode === 'expanded' ? 'expanded' : mode === 'diff' ? 'diff' : 'collapsed'} />); await delay(); await clickView(mode === 'workspace' ? '工作区' : '结果'); await until(() => document.querySelectorAll('[aria-label^="文件："]').length === 3, 'Example not ready'); await delay(200); };

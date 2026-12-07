@@ -244,7 +244,7 @@ export function SessionTabBar({
   appWorkbenchAction?: React.ReactNode;
   agentTeamsStatus?: React.ReactNode;
 }) {
-  const { session: toolbarTarget } = React.useContext(WindowToolbarContext);
+  const { session: toolbarTarget, webActions } = React.useContext(WindowToolbarContext);
   const [transcriptCopied, setTranscriptCopied] = React.useState(false);
   const handleCopyTranscript = React.useCallback(async () => {
     const text = buildTranscriptPlainText(messages);
@@ -263,14 +263,15 @@ export function SessionTabBar({
   };
   const toolbar = (
     <div
-      className={cn('@container/session-header relative z-40 shrink-0', mobileBack && 'moss-mobile-chat-header', toolbarTarget
-        ? 'h-9 py-0.5 [&_button.h-8.w-8]:h-7 [&_button.h-8.w-8]:w-7 [&_button.h-8.w-8]:rounded-md'
-        : 'border-b border-border/70 bg-background/88 py-2 backdrop-blur')}
+      className={cn('@container/session-header relative z-40 shrink-0', mobileBack && 'moss-mobile-chat-header', webActions && rightCollapsed && 'pr-28',
+        (toolbarTarget || webActions) && 'h-9 [&_button.h-8.w-8]:h-7 [&_button.h-8.w-8]:w-7 [&_button.h-8.w-8]:rounded-md',
+        toolbarTarget ? 'py-0.5' : 'border-b border-border/70 bg-background/88 backdrop-blur',
+        !toolbarTarget && !webActions && 'py-2')}
       aria-label={title ? `会话操作：${title}` : "会话操作"}
     >
       <div className={cn(
         "mx-auto flex w-full min-w-0 items-center justify-between gap-3",
-        toolbarTarget ? 'h-full gap-1 px-2' : "max-w-[1120px] px-4 @[640px]/session-header:px-6 @[1024px]/session-header:px-12",
+        toolbarTarget ? 'h-full gap-1 px-2' : webActions ? 'h-full px-2' : "max-w-[1120px] px-4 @[640px]/session-header:px-6 @[1024px]/session-header:px-12",
       )}>
         {mobileBack ? <Button type="button" variant="ghost" size="icon" className="moss-mobile-round" aria-label="返回会话列表" onClick={mobileBack}>
           <ArrowLeft aria-hidden="true" />
@@ -282,7 +283,7 @@ export function SessionTabBar({
           data-session-navigation-toggle
           aria-label={`${leftCollapsed ? "展开" : "收起"}${leftPanelName}`}
         >
-          {leftCollapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
+          {leftCollapsed ? <PanelLeftOpen className="size-3.5" /> : <PanelLeftClose className="size-3.5" />}
         </Button>}
 
         <div className="flex min-w-0 flex-1 items-center gap-2">
@@ -292,13 +293,13 @@ export function SessionTabBar({
               onClick={onReturnToProject} aria-label="返回项目"
               title={projectName ? `返回项目：${projectName}` : "返回项目"}
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="size-3.5" />
               返回项目
             </Button>
           ) : null}
           {onReturnToParentSession ? (
             <Button variant="ghost" size="sm" className="h-8 shrink-0 gap-1 rounded-full px-2 text-xs" onClick={onReturnToParentSession}>
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="size-3.5" />
               返回主会话
             </Button>
           ) : null}
@@ -322,7 +323,7 @@ export function SessionTabBar({
           <DropdownMenu modal={false} open={menuOpen} onOpenChange={setMenuOpen}>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" className={mobileBack ? 'moss-mobile-round' : 'h-8 w-8 rounded-full'} aria-label="打开会话操作" title="会话操作">
-                {transcriptCopied ? <Check className="size-4 text-primary" /> : <Ellipsis className="size-4" />}
+                {transcriptCopied ? <Check className="size-3.5 text-primary" /> : <Ellipsis className="size-3.5" />}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-48" onCloseAutoFocus={event => {
@@ -369,7 +370,7 @@ export function SessionTabBar({
                   onClick={onToggleRight}
                   aria-label={`${rightCollapsed ? "展开" : "收起"}${rightPanelName}`}
                 >
-                  {rightCollapsed ? <PanelRightOpen className="h-4 w-4" /> : <PanelRightClose className="h-4 w-4" />}
+                  {rightCollapsed ? <PanelRightOpen className="size-3.5" /> : <PanelRightClose className="size-3.5" />}
                 </Button>
               </span>
             </TooltipTrigger>

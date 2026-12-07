@@ -6,4 +6,4 @@ export type HostCapabilities = {
     desktopControl: boolean; desktopUpdates: boolean; terminal: boolean; portPreview: boolean;
   };
 };
-export function createHostCapabilities(options?: { mode?: 'desktop' | 'web'; confirmations?: boolean; appInstallation?: boolean; remoteOAuth?: boolean; previewWindows?: boolean; embeddedApps?: boolean; portPreview?: boolean }): HostCapabilities;
+export function createHostCapabilities(options?: { mode?: 'desktop' | 'web'; confirmations?: boolean; appInstallation?: boolean; remoteOAuth?: boolean; previewWindows?: boolean; embeddedApps?: boolean; nativeBrowser?: boolean; portPreview?: boolean }): HostCapabilities;

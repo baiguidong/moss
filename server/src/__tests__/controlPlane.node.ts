@@ -1,3 +1,4 @@
+import serverPackage from '../../package.json' with { type: 'json' }
 import { updateSystemSettings } from '../systemSettings.js'
 import assert from 'node:assert/strict'
 import { mkdtemp, rm } from 'node:fs/promises'
@@ -37,7 +38,9 @@ try {
     const response = await fetch(base + route, { method, headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined })
     return { status: response.status, body: await response.json() as any }
   }
-  assert.equal((await call('/healthz')).body.role, 'control-plane')
+  const health = (await call('/healthz')).body
+  assert.equal(health.role, 'control-plane')
+  assert.equal(health.version, serverPackage.version)
   for (const [route, method] of [['/api/v1/sessions', 'GET'], ['/api/v1/sessions', 'POST'], ['/api/v1/sessions/old/resume', 'POST'], ['/api/v1/cron/tasks', 'GET']]) {
     const result = await call(route!, admin.access_token, undefined, method)
     assert.equal(result.status, 410); assert.equal(result.body.code, 'SERVER_EXECUTION_RETIRED')

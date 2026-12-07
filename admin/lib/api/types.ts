@@ -371,6 +371,6 @@ export interface UserSessionsResponse {
 // Health Check
 export interface HealthResponse {
   ok: boolean
-  sessions: number
+  version?: string
   auth_mode: string
 }

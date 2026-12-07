@@ -94,6 +94,7 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createUsageLedger } from './usage-ledger.mjs';
+import { createWebBrowser } from './web/browser.mjs';
 import { resolveRemoteWorkspaceFileUrl } from './remote-browser-file.mjs';
 import { createMemoryCatalog } from './memory-catalog.mjs';
 import { createMemoryDreamService, registerMemoryDreamIpc } from './memory-dream-service.mjs';
@@ -8612,10 +8613,12 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     },
   });
   browserViewManager = createBrowserViewManager({
-    createView: (options) => new WebContentsView(options),
+    createView: options => isWebHost
+      ? new BrowserWindow({ ...options, show: false, useContentSize: true, webPreferences: { ...options.webPreferences, offscreen: true } })
+      : new WebContentsView(options),
     getWindow: () => mainWindow,
     emit: emitToRenderer,
-    openExternal: openExternalNavigationUrl,
+    openExternal: isWebHost ? undefined : openExternalNavigationUrl,
   });
   registerBrowserViewIpcHandlers({
     ipcMain,
@@ -8659,6 +8662,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     const overrides = new Map([...webTerminals.handlers, ...webApps.handlers, ...webInteractions.handlers]);
     overrides.set('computer-use:status', () => ({ supported: false, enabled: false, phase: 'unsupported', requests: [], apps: [], sessionApps: [] }));
     webServer = await startWebServer({
+      browser: createWebBrowser(browserViewManager, getSessionRecord),
       restoreState: webRestoreState,
       onServerLogin: () => { void hostControl.refresh(); },
       onDrain: async () => {

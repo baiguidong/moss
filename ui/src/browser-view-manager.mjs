@@ -1104,6 +1104,12 @@ export function createBrowserViewManager({
       return { ...getAutomationPageInfo(tab), matched: false, state };
     },
 
+    getActiveBrowserView(sessionId, tabId) {
+      const session = sessions.get(sessionId);
+      if (!tabId || session?.activeTabId !== tabId) throw new Error('浏览器标签页已切换');
+      return getTab(session, tabId).view;
+    },
+
     getState(sessionId) {
       return serializeSession(getSession(sessionId));
     },

@@ -1,3 +1,4 @@
+import serverPackage from '../package.json' with { type: 'json' }
 import { manageCloudWorkers } from './cloudWorkers.js'
 import { serverAppRoutes } from './serverApps/routes.js'
 import { createHash } from 'crypto'
@@ -586,6 +587,7 @@ export function startServer(
           auth_mode: config.authMode,
           oauth_enabled: true,
           role: 'control-plane',
+          version: serverPackage.version,
           server_execution: false,
         })
         return

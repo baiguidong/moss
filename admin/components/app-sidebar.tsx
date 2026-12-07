@@ -1,6 +1,6 @@
 'use client'
 
-import type { ComponentType } from 'react'
+import { useEffect, useState, type ComponentType } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard,
@@ -10,7 +10,7 @@ import {
   Puzzle,
   LogOut,
   ChevronsUpDown,
-  Monitor,
+  Info,
   Moon,
   Sun,
 } from 'lucide-react'
@@ -20,6 +20,8 @@ import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
   DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { getHealth } from '@/lib/api/sessions'
 import { useAppearance } from '@/lib/hooks/use-appearance'
 import { useAuth } from '@/lib/hooks/use-auth'
 import { hasAnyScope, hasScope } from '@/lib/api/client'
@@ -74,11 +76,31 @@ const systemItems: NavItem[] = [
   },
 ]
 
+function ServerAbout() {
+  const [version, setVersion] = useState('正在读取…')
+  useEffect(() => {
+    let active = true
+    getHealth().then(health => {
+      if (active) setVersion(health.version || '服务端未提供版本')
+    }).catch(() => {
+      if (active) setVersion('读取失败，请重新打开重试')
+    })
+    return () => { active = false }
+  }, [])
+  return (
+    <DialogHeader>
+      <DialogTitle>关于 Moss Server</DialogTitle>
+      <DialogDescription role="status">服务端版本　{version}</DialogDescription>
+    </DialogHeader>
+  )
+}
+
 export function AppSidebar() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const { user, scopes, logout } = useAuth()
 
+  const [aboutOpen, setAboutOpen] = useState(false)
   const { mode, setMode } = useAppearance()
 
   const visibleMenuItems = menuItems.filter((item) => {
@@ -201,16 +223,19 @@ export function AppSidebar() {
             <DropdownMenuSeparator />
             <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">外观</DropdownMenuLabel>
             <DropdownMenuRadioGroup aria-label="外观" value={mode} onValueChange={value => {
-              if (value === 'system' || value === 'light' || value === 'dark') setMode(value)
+              if (value === 'light' || value === 'dark') setMode(value)
             }}>
-              <DropdownMenuRadioItem value="system"><Monitor className="size-4" />跟随系统</DropdownMenuRadioItem>
               <DropdownMenuRadioItem value="light"><Sun className="size-4" />浅色</DropdownMenuRadioItem>
               <DropdownMenuRadioItem value="dark"><Moon className="size-4" />深色</DropdownMenuRadioItem>
             </DropdownMenuRadioGroup>
             <DropdownMenuSeparator />
+            <DropdownMenuItem onSelect={() => setAboutOpen(true)}><Info />关于</DropdownMenuItem>
             <DropdownMenuItem onSelect={() => void handleLogout()}><LogOut />退出登录</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
+        <Dialog open={aboutOpen} onOpenChange={setAboutOpen}>
+          <DialogContent className="sm:max-w-sm"><ServerAbout /></DialogContent>
+        </Dialog>
       </div>
     </aside>
   )

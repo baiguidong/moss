@@ -39,7 +39,7 @@ export function PresentationToolbar({
   onSelectPlugins,
   onSelectPresentation,
 }: PresentationToolbarProps) {
-  const { presentation: toolbarTarget } = React.useContext(WindowToolbarContext);
+  const { presentation: toolbarTarget, webActions, presentationTabbed } = React.useContext(WindowToolbarContext);
   const state = snapshot?.state;
   const activeResource = snapshot?.resources.find(item => item.id === state?.activeId);
   const activeView = tasksActive ? 'tasks' : pluginsActive ? 'plugins' : !state || state.activeId === 'workspace' ? 'workspace'
@@ -71,7 +71,7 @@ export function PresentationToolbar({
   };
   const iconButton = 'flex h-7 w-7 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40';
 
-  const toolbar = <div className={cn('presentation-navigation min-w-0 shrink-0', toolbarTarget ? 'presentation-navigation-chrome h-9' : 'border-b border-border/70')} aria-label="内容导航">
+  const toolbar = <div className={cn('presentation-navigation min-w-0 shrink-0', webActions && !presentationTabbed && 'pr-28', toolbarTarget ? 'presentation-navigation-chrome h-9' : 'border-b border-border/70')} aria-label="内容导航">
     <div className={cn('presentation-navigation-row flex min-w-0 items-center gap-1 px-2 text-xs', toolbarTarget ? 'h-full' : 'py-1.5', sessionTasks.length > 0 && 'has-tasks')}>
       <button type="button" className={iconButton} aria-label="返回上一个内容" disabled={!state?.back.length} onClick={() => { onSelectPresentation?.(); action({ type: 'back' }); }}><ArrowLeft size={14}/></button>
       <div className="presentation-navigation-tabs min-w-0 flex-1 items-center gap-0.5">

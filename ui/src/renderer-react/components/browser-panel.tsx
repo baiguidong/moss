@@ -1,4 +1,6 @@
 "use client";
+import { CloudBrowserViewport } from './cloud-browser-viewport';
+import { WindowToolbarContext } from './window-chrome';
 import { WebBrowserPanel } from './web-browser-panel';
 import { isWebUI } from '@/lib/host-environment';
 
@@ -85,7 +87,7 @@ export function openBrowserPanelUrl(
   connectorAuth?: BrowserConnectorAuthContext | null,
   mcpAuth?: BrowserMcpAuthContext | null,
 ) {
-  if (isWebUI()) { window.mossWeb!.pendingBrowserUrl = url; window.dispatchEvent(new CustomEvent('moss:browser-open', { detail: url })); return Promise.resolve(null); }
+  if (isWebUI() && !window.mossWeb?.capabilities?.features.nativeBrowser) { window.mossWeb!.pendingBrowserUrl = url; window.dispatchEvent(new CustomEvent('moss:browser-open', { detail: url })); return Promise.resolve(null); }
   return window.agentDesktop.browser.openTab({
     sessionId: sessionId || FALLBACK_SESSION_KEY,
     url,
@@ -95,11 +97,13 @@ export function openBrowserPanelUrl(
 }
 
 export function BrowserPanel({ sessionId, tabId, onReady }: { sessionId?: string | null; tabId?: string; onReady?: () => void }) {
-  if (isWebUI()) return <WebBrowserPanel onReady={onReady} />;
+  if (isWebUI() && !window.mossWeb?.capabilities?.features.nativeBrowser) return <WebBrowserPanel onReady={onReady} />;
   return <DesktopBrowserPanel sessionId={sessionId} tabId={tabId} onReady={onReady} />;
 }
 
 function DesktopBrowserPanel({ sessionId, tabId, onReady }: { sessionId?: string | null; tabId?: string; onReady?: () => void }) {
+  const cloud = isWebUI();
+  const { webActions, presentationTabbed } = React.useContext(WindowToolbarContext);
   const sessionKey = sessionId || FALLBACK_SESSION_KEY;
   const hostRef = React.useRef<HTMLDivElement | null>(null);
   const inputRef = React.useRef<HTMLInputElement | null>(null);
@@ -161,7 +165,7 @@ function DesktopBrowserPanel({ sessionId, tabId, onReady }: { sessionId?: string
 
   React.useLayoutEffect(() => {
     const host = hostRef.current;
-    if (!host) return;
+    if (cloud || !host) return;
     let frame = 0;
     const publishBounds = () => {
       frame = 0;
@@ -193,7 +197,7 @@ function DesktopBrowserPanel({ sessionId, tabId, onReady }: { sessionId?: string
       window.removeEventListener("scroll", scheduleBounds, true);
       window.agentDesktop.browser.setHost({ sessionId: sessionKey, visible: false });
     };
-  }, [isFullscreen, nativeOverlayOpen, sessionKey]);
+  }, [cloud, isFullscreen, nativeOverlayOpen, sessionKey]);
 
   React.useEffect(() => {
     setIsFullscreen(false);
@@ -333,7 +337,7 @@ function DesktopBrowserPanel({ sessionId, tabId, onReady }: { sessionId?: string
       "moss-no-drag flex min-h-0 flex-1 flex-col bg-background",
       isFullscreen && "fixed inset-x-0 bottom-0 top-9 z-[70]",
     )}>
-      <div className="flex h-9 shrink-0 items-end gap-1 border-b border-border/80 bg-muted/35 px-1.5 pt-1">
+      <div className={cn("flex h-9 shrink-0 items-end gap-1 border-b border-border/80 bg-muted/35 px-1.5 pt-1", webActions && !presentationTabbed && !isFullscreen && "pr-28")}>
         <div className="flex min-w-0 flex-1 items-end gap-0.5 overflow-x-auto" role="tablist" aria-label="浏览器标签页">
           {state?.tabs.map((tab) => {
             const isActive = tab.id === activeTab?.id;
@@ -431,6 +435,7 @@ function DesktopBrowserPanel({ sessionId, tabId, onReady }: { sessionId?: string
           )}
           <input
             ref={inputRef}
+            disabled={!activeTab}
             value={inputUrl}
             onFocus={(event) => {
               editingAddressRef.current = true;
@@ -449,7 +454,7 @@ function DesktopBrowserPanel({ sessionId, tabId, onReady }: { sessionId?: string
             )}
           />
         </form>
-        <button
+        {!cloud && <button
           type="button"
           disabled={!activeTab || (activeTab.url === DEFAULT_URL && !activeTab.isNativeBlank)}
           onClick={() => tabTarget && void applyState(window.agentDesktop.browser.toggleDevTools(tabTarget))}
@@ -462,7 +467,7 @@ function DesktopBrowserPanel({ sessionId, tabId, onReady }: { sessionId?: string
           title={activeTab?.devToolsOpen ? "关闭开发者工具" : "打开开发者工具"}
         >
           <Braces className="h-3.5 w-3.5" />
-        </button>
+        </button>}
         <button
           type="button"
           disabled={!activeTab || activeTab.url === DEFAULT_URL}
@@ -530,7 +535,7 @@ function DesktopBrowserPanel({ sessionId, tabId, onReady }: { sessionId?: string
             <Globe2 className="h-8 w-8 opacity-35" />
             <span className="text-xs">新标签页</span>
           </div>
-        ) : null}
+        ) : cloud && activeTab ? <CloudBrowserViewport key={sessionKey + activeTab.id} sessionId={sessionKey} tabId={activeTab.id} /> : null}
 
       </div>
     </div>
