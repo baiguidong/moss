@@ -1,0 +1,201 @@
+{
+  "advancedSettings": {
+    "defaults": {
+      "moss_auto_background_agents": false,
+      "moss_bash_ast_permissions": false,
+      "moss_hive_evidence": false,
+      "moss_scratchpad": false,
+      "moss_idle_session_cleanup": false,
+      "moss_streaming_tool_execution": false,
+      "moss_disable_nonstreaming_fallback": false,
+      "moss_plan_mode_interview": true,
+      "moss_fast_web_search": false,
+      "moss_memory_learn_from_corrections": false,
+      "moss_large_tool_result_protection": false,
+      "moss_tool_result_budget_chars": 200000,
+      "moss_mcp_output_token_limit": 25000,
+      "moss_file_read_max_size_bytes": 262144,
+      "moss_file_read_max_tokens": 25000,
+      "moss_request_attribution_enabled": true,
+      "moss_context_compaction_strategy": "proactive",
+      "moss_session_debug_logging": false,
+      "moss_tool_loading": {}
+    },
+    "properties": {
+      "moss_auto_background_agents": {
+        "type": "boolean"
+      },
+      "moss_bash_ast_permissions": {
+        "type": "boolean"
+      },
+      "moss_hive_evidence": {
+        "type": "boolean"
+      },
+      "moss_scratchpad": {
+        "type": "boolean"
+      },
+      "moss_idle_session_cleanup": {
+        "type": "boolean"
+      },
+      "moss_streaming_tool_execution": {
+        "type": "boolean"
+      },
+      "moss_disable_nonstreaming_fallback": {
+        "type": "boolean"
+      },
+      "moss_plan_mode_interview": {
+        "type": "boolean"
+      },
+      "moss_fast_web_search": {
+        "type": "boolean"
+      },
+      "moss_memory_learn_from_corrections": {
+        "type": "boolean"
+      },
+      "moss_large_tool_result_protection": {
+        "type": "boolean"
+      },
+      "moss_tool_result_budget_chars": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10000000
+      },
+      "moss_mcp_output_token_limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000000
+      },
+      "moss_file_read_max_size_bytes": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000000000
+      },
+      "moss_file_read_max_tokens": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000000
+      },
+      "moss_request_attribution_enabled": {
+        "type": "boolean"
+      },
+      "moss_context_compaction_strategy": {
+        "type": "string",
+        "enum": [
+          "proactive",
+          "reactive"
+        ]
+      },
+      "moss_session_debug_logging": {
+        "type": "boolean"
+      },
+      "moss_response_language": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "moss_tool_loading": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string"
+        },
+        "additionalProperties": {
+          "type": "string",
+          "enum": [
+            "always",
+            "deferred"
+          ]
+        }
+      }
+    }
+  },
+  "autoMemory": {
+    "defaults": {
+      "enabled": true,
+      "extractionEnabled": false,
+      "extractionIntervalTurns": 5,
+      "pastContextSearchEnabled": false,
+      "dreamEnabled": false,
+      "dreamMinHours": 24,
+      "dreamMinSessions": 5
+    },
+    "properties": {
+      "enabled": {
+        "type": "boolean"
+      },
+      "extractionEnabled": {
+        "type": "boolean"
+      },
+      "extractionIntervalTurns": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10000
+      },
+      "pastContextSearchEnabled": {
+        "type": "boolean"
+      },
+      "dreamEnabled": {
+        "type": "boolean"
+      },
+      "dreamMinHours": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 8760
+      },
+      "dreamMinSessions": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100000
+      }
+    }
+  },
+  "sessionMemory": {
+    "defaults": {
+      "enabled": false,
+      "compactEnabled": false,
+      "minimumMessageTokensToInit": 10000,
+      "minimumTokensBetweenUpdate": 5000,
+      "toolCallsBetweenUpdates": 3,
+      "compactMinTokens": 10000,
+      "compactMinTextBlockMessages": 5,
+      "compactMaxTokens": 40000
+    },
+    "properties": {
+      "enabled": {
+        "type": "boolean"
+      },
+      "compactEnabled": {
+        "type": "boolean"
+      },
+      "minimumMessageTokensToInit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000000
+      },
+      "minimumTokensBetweenUpdate": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000000
+      },
+      "toolCallsBetweenUpdates": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10000
+      },
+      "compactMinTokens": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000000
+      },
+      "compactMinTextBlockMessages": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10000
+      },
+      "compactMaxTokens": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000000
+      }
+    }
+  }
+}

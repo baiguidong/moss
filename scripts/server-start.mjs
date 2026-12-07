@@ -18,13 +18,13 @@ if (prepare.status !== 0) {
   process.exit(prepare.status ?? 1)
 }
 
-const serverEntry = join(serverHome, 'bin', 'moss-server.mjs')
+const serverEntry = join(serverHome, 'bin', 'moss-server')
 if (!existsSync(serverEntry)) {
   console.error(`Missing ${serverEntry}.`)
   process.exit(1)
 }
 
-const child = spawn('node', [serverEntry], {
+const child = spawn(serverEntry, [], {
   cwd: serverHome,
   env,
   stdio: 'inherit',

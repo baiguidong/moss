@@ -328,7 +328,7 @@ services:
     networks: [moss-server]
 
   server:
-    image: ${MOSS_SERVER_IMAGE}
+    image: ${MOSS_CONTROL_IMAGE:-${MOSS_SERVER_IMAGE}}
     depends_on:
       mysql: { condition: service_healthy }
     environment:
@@ -344,7 +344,6 @@ services:
       MOSS_HOME: ${MOSS_SERVER_HOME}
       MOSS_CONFIG_DIR: ${MOSS_SERVER_HOME}
       MOSS_SERVER_CONFIG: ${MOSS_SERVER_HOME}/server.json
-      MOSS_NODE_PATH: /opt/moss/node/bin/node
       MOSS_HIDE_BOOTSTRAP_SECRETS: "1"
       MOSS_NEW_API_ENABLED: ${MOSS_NEW_API_ENABLED:-1}
       MOSS_NEW_API_BASE_URL: ${MOSS_NEW_API_BASE_URL:-}

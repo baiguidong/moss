@@ -27,7 +27,9 @@ async function copyFileIntoServerHome(source, target) {
 }
 
 async function main() {
-  run('Building server runtime artifacts', 'bun', ['run', 'build:server'])
+  run('Building server runtime artifacts', 'bun', ['run', 'build:server:go'])
+
+  run('Building the admin console', 'bun', ['run', '--cwd', 'admin', 'build'])
 
   const binDir = join(serverHome, 'bin')
   const adminDir = join(serverHome, 'admin')
@@ -41,8 +43,8 @@ async function main() {
   ])
 
   await copyFileIntoServerHome(
-    join(repoRoot, 'bin', 'moss-server.mjs'),
-    join(binDir, 'moss-server.mjs'),
+    join(repoRoot, 'bin', 'moss-server-go'),
+    join(binDir, 'moss-server'),
   )
   await rm(join(binDir, 'moss-session-runner.mjs'), { force: true })
   await rm(join(serverHome, 'adapters'), { recursive: true, force: true })
@@ -64,7 +66,7 @@ async function main() {
   })
 
   console.log(`\nPrepared Moss server runtime at ${serverHome}`)
-  console.log(`  ${join(binDir, 'moss-server.mjs')}`)
+  console.log(`  ${join(binDir, 'moss-server')}`)
   console.log(`  ${adminDistDir}`)
 }
 

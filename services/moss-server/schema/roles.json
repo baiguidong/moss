@@ -1,0 +1,52 @@
+[
+  {
+    "key": "admin",
+    "name": "系统管理员",
+    "description": "管理整个组织、角色、用户、会话、系统设置和个人知识库凭据。",
+    "permissions": [
+      "*"
+    ]
+  },
+  {
+    "key": "dept_admin",
+    "name": "部门管理员",
+    "description": "管理所属部门及子部门的用户，并管理自己的个人知识库。",
+    "permissions": [
+      "cloud-storage:read",
+      "cloud-storage:write",
+      "cloud-storage:delete",
+      "cloud-storage:share",
+      "sessions:create",
+      "sessions:attach",
+      "sessions:list",
+      "im:use",
+      "directory:read",
+      "im:group:create",
+      "agent-mail:send",
+      "agent-mail:receive",
+      "admin:users",
+      "ragflow:read",
+      "ragflow:manage"
+    ]
+  },
+  {
+    "key": "user",
+    "name": "普通用户",
+    "description": "使用基础会话、Agent Mail，并读取自己的个人知识库。",
+    "permissions": [
+      "cloud-storage:read",
+      "cloud-storage:write",
+      "cloud-storage:delete",
+      "cloud-storage:share",
+      "sessions:create",
+      "sessions:attach",
+      "sessions:list",
+      "im:use",
+      "directory:read",
+      "im:group:create",
+      "agent-mail:send",
+      "agent-mail:receive",
+      "ragflow:read"
+    ]
+  }
+]

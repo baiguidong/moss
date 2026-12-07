@@ -5,7 +5,7 @@ source "$(dirname -- "${BASH_SOURCE[0]}")/common.sh"
 server_home="$(env_value MOSS_SERVER_HOME)"
 config="$server_home/server.json"
 jq -e '.cloudStorage.enabled == true' "$config" >/dev/null || exit 0
-cloud_cli() { compose exec -T server /opt/moss/node/bin/node /opt/moss/app/bin/moss-server.mjs cloud-storage "$@"; }
+cloud_cli() { compose exec -T server /opt/moss/app/bin/moss-server cloud-storage "$@"; }
 if [[ "$(jq -r '.cloudStorage.endpoint' "$config")" == http://silo:9000 ]]; then
   export CLOUD_BUCKET
   CLOUD_BUCKET="$(jq -r '.cloudStorage.bucket' "$config")"

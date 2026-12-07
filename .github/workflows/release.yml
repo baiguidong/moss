@@ -282,9 +282,7 @@ jobs:
             --tag "$SERVER_IMAGE" \
             --load \
             -f docker/server/Dockerfile .
-          docker run --rm --entrypoint /opt/moss/node/bin/node \
-            "$SERVER_IMAGE" --no-warnings -e \
-            "require('node:sqlite'); require('sharp')"
+          docker run --rm "$SERVER_IMAGE" db check
 
       - name: Publish Server Docker images
         shell: bash

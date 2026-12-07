@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+import { once } from 'node:events'
+import { setTimeout as delay } from 'node:timers/promises'
 import { createServer } from 'node:http'
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -26,8 +29,6 @@ async function user(name: string, departmentId: string) {
 const a = await user('member-a', parent.id)
 const b = await user('member-b', child.id)
 const { config } = await readServerConfig(join(root, 'server.json'))
-const app = startServer({ ...config, port: 0, host: '127.0.0.1' }, models, auth)
-const base = `http://127.0.0.1:${await app.ready}`
 const api = '/api/v1/managed-resources'
 const packageBytes = await new JSZip().file('SKILL.md', '# Local only download').generateAsync({ type: 'nodebuffer' })
 const hub = createServer((req, res) => {
@@ -53,6 +54,37 @@ const hub = createServer((req, res) => {
 await new Promise<void>(resolve => hub.listen(0, '127.0.0.1', resolve))
 const hubUrl = 'http://127.0.0.1:' + (hub.address() as { port: number }).port
 process.env.MOSS_SKILL_HUB_BASE_URL = process.env.MOSS_EXPERT_HUB_BASE_URL = hubUrl
+async function startFixture() {
+  const binary = process.env.MOSS_TEST_GO_SERVER
+  if (!binary) {
+    const app = startServer({ ...config, port: 0, host: '127.0.0.1' }, models, auth)
+    return { base: 'http://127.0.0.1:' + await app.ready, stop: async () => { await app.stop(); await models.close() } }
+  }
+  // Go takes sole ownership of the Node-seeded database.
+  await models.close()
+  const portServer = createServer()
+  portServer.listen(0, '127.0.0.1')
+  await once(portServer, 'listening')
+  const port = (portServer.address() as { port: number }).port
+  await new Promise<void>(resolve => portServer.close(() => resolve()))
+  await writeFile(join(root, 'server.json'), JSON.stringify({
+    server: { host: '127.0.0.1', port }, database: { driver: 'sqlite', filename: join(root, 'db.sqlite') },
+  }))
+  const child = spawn(binary, [], { stdio: ['ignore', 'ignore', 'inherit'] })
+  const closed = once(child, 'close')
+  const base = 'http://127.0.0.1:' + port
+  for (let i = 0; i < 100 && child.exitCode === null; i++) {
+    if (await fetch(base + '/readyz').then(r => r.ok, () => false)) {
+      return { base, stop: async () => { child.kill('SIGTERM'); await closed } }
+    }
+    await delay(50)
+  }
+  child.kill()
+  await closed
+  throw new Error('Go fixture failed to start')
+}
+const app = await startFixture()
+const base = app.base
 async function request(path: string, method = 'GET', body?: unknown, login = admin) {
   return fetch(base + api + path, { method, headers: { Authorization: 'Bearer ' + login.access_token, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
 }
@@ -177,6 +209,5 @@ try {
 } finally {
   hub.close()
   await app.stop()
-  await models.close()
   await rm(root, { recursive: true, force: true })
 }

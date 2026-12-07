@@ -1,0 +1,321 @@
+[
+  {
+    "through": 0,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS organizations (\n    id VARCHAR(128) PRIMARY KEY,\n    name VARCHAR(255) NOT NULL,\n    created_at BIGINT NOT NULL\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS departments (\n    id VARCHAR(128) PRIMARY KEY,\n    org_id VARCHAR(128) NOT NULL,\n    parent_id VARCHAR(128),\n    name VARCHAR(255) NOT NULL,\n    token_limit BIGINT,\n    created_at BIGINT NOT NULL,\n    updated_at BIGINT NOT NULL,\n    FOREIGN KEY (`org_id`) REFERENCES organizations(`id`),\n    FOREIGN KEY (`parent_id`) REFERENCES departments(`id`)\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS users (\n    id VARCHAR(128) PRIMARY KEY,\n    org_id VARCHAR(128) NOT NULL,\n    email VARCHAR(255) NOT NULL UNIQUE,\n    name VARCHAR(255) NOT NULL,\n    department_id VARCHAR(128),\n    role VARCHAR(191) NOT NULL DEFAULT 'user',\n    status VARCHAR(191) NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'disabled')),\n    password_hash VARCHAR(191),\n    password_updated_at BIGINT,\n    last_login_at BIGINT,\n    token_limit BIGINT,\n    created_at BIGINT NOT NULL,\n    FOREIGN KEY (`org_id`) REFERENCES organizations(`id`),\n    FOREIGN KEY (`department_id`) REFERENCES departments(`id`)\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS roles (\n    id VARCHAR(128) PRIMARY KEY,\n    org_id VARCHAR(128) NOT NULL,\n    system_key VARCHAR(191),\n    name VARCHAR(255) NOT NULL,\n    description LONGTEXT NOT NULL DEFAULT (''),\n    is_builtin BIGINT NOT NULL DEFAULT 0 CHECK (is_builtin IN (0, 1)),\n    created_at BIGINT NOT NULL,\n    updated_at BIGINT NOT NULL,\n    UNIQUE (org_id, name),\n    UNIQUE (org_id, system_key),\n    FOREIGN KEY (`org_id`) REFERENCES organizations(`id`) ON DELETE CASCADE\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS role_permissions (\n    role_id VARCHAR(128) NOT NULL,\n    permission VARCHAR(191) NOT NULL,\n    PRIMARY KEY (role_id, permission),\n    FOREIGN KEY (`role_id`) REFERENCES roles(`id`) ON DELETE CASCADE\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS user_roles (\n    user_id VARCHAR(128) NOT NULL,\n    role_id VARCHAR(128) NOT NULL,\n    created_at BIGINT NOT NULL,\n    PRIMARY KEY (user_id, role_id),\n    FOREIGN KEY (`user_id`) REFERENCES users(`id`) ON DELETE CASCADE,\n    FOREIGN KEY (`role_id`) REFERENCES roles(`id`) ON DELETE CASCADE\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS oauth_identities (\n    provider_id VARCHAR(128) NOT NULL,\n    subject VARCHAR(255) NOT NULL,\n    user_id VARCHAR(128) NOT NULL,\n    email VARCHAR(255) NOT NULL,\n    created_at BIGINT NOT NULL,\n    last_login_at BIGINT NOT NULL,\n    PRIMARY KEY (provider_id, subject),\n    UNIQUE (provider_id, user_id),\n    FOREIGN KEY (`user_id`) REFERENCES users(`id`)\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS oauth_authorization_requests (\n    id VARCHAR(128) PRIMARY KEY,\n    redirect_uri LONGTEXT NOT NULL,\n    state VARCHAR(191) NOT NULL,\n    code_challenge VARCHAR(191) NOT NULL,\n    expires_at BIGINT NOT NULL,\n    password_attempts BIGINT NOT NULL DEFAULT 0\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS oauth_authorization_codes (\n    code VARCHAR(191) PRIMARY KEY,\n    redirect_uri LONGTEXT NOT NULL,\n    state VARCHAR(191) NOT NULL,\n    code_challenge VARCHAR(191) NOT NULL,\n    user_id VARCHAR(128) NOT NULL,\n    org_id VARCHAR(128) NOT NULL,\n    expires_at BIGINT NOT NULL,\n    FOREIGN KEY (`user_id`) REFERENCES users(`id`),\n    FOREIGN KEY (`org_id`) REFERENCES organizations(`id`)\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS server_config (\n    `key` VARCHAR(191) PRIMARY KEY,\n    value LONGTEXT NOT NULL\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE INDEX departments_org_idx ON departments (org_id)"
+      },
+      {
+        "sql": "CREATE INDEX departments_parent_idx ON departments (parent_id)"
+      },
+      {
+        "sql": "CREATE INDEX users_org_idx ON users (org_id)"
+      },
+      {
+        "sql": "CREATE INDEX users_email_idx ON users (email)"
+      },
+      {
+        "sql": "CREATE INDEX roles_org_idx ON roles (org_id)"
+      },
+      {
+        "sql": "CREATE INDEX user_roles_role_idx ON user_roles (role_id)"
+      },
+      {
+        "sql": "CREATE INDEX oauth_identities_user_idx ON oauth_identities (user_id)"
+      },
+      {
+        "sql": "CREATE INDEX oauth_authorization_requests_expiry_idx\n  ON oauth_authorization_requests (expires_at)"
+      },
+      {
+        "sql": "CREATE INDEX oauth_authorization_codes_expiry_idx\n  ON oauth_authorization_codes (expires_at)"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS sessions (\n    session_id VARCHAR(128) PRIMARY KEY,\n    transcript_session_id VARCHAR(128) NOT NULL,\n    org_id VARCHAR(128) NOT NULL,\n    user_id VARCHAR(128) NOT NULL,\n    role VARCHAR(191) NOT NULL,\n    scopes_json LONGTEXT NOT NULL,\n    cwd LONGTEXT NOT NULL,\n    docker_image VARCHAR(191),\n    profile_dir LONGTEXT NOT NULL,\n    workspace_dir LONGTEXT,\n    transcript_dir LONGTEXT NOT NULL,\n    container_name VARCHAR(191),\n    status VARCHAR(191) NOT NULL,\n    desired_state VARCHAR(191) NOT NULL,\n    current_attempt_id VARCHAR(128),\n    transcript_path LONGTEXT NOT NULL,\n    title LONGTEXT,\n    summary LONGTEXT,\n    assistant_name LONGTEXT,\n    advanced_settings_json LONGTEXT NOT NULL DEFAULT ('{}'),\n    auto_memory_json LONGTEXT NOT NULL DEFAULT ('{}'),\n    session_memory_json LONGTEXT NOT NULL DEFAULT ('{}'),\n    runtime_options_json LONGTEXT NOT NULL DEFAULT ('{}'),\n    created_at BIGINT NOT NULL,\n    last_active_at BIGINT NOT NULL,\n    ended_at BIGINT,\n    deleted_at BIGINT\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS session_attempts (\n    attempt_id VARCHAR(128) PRIMARY KEY,\n    session_id VARCHAR(128) NOT NULL,\n    generation BIGINT NOT NULL,\n    runtime_state VARCHAR(191) NOT NULL,\n    server_instance_id VARCHAR(128),\n    runner_pid BIGINT,\n    container_name VARCHAR(191),\n    attempt_dir LONGTEXT NOT NULL,\n    manifest_path LONGTEXT NOT NULL,\n    attach_path LONGTEXT,\n    resume_transcript_session_id VARCHAR(128) NOT NULL,\n    started_at BIGINT NOT NULL,\n    last_heartbeat_at BIGINT,\n    stopped_at BIGINT,\n    exit_code BIGINT,\n    exit_signal VARCHAR(191),\n    stop_reason VARCHAR(191),\n    error_text LONGTEXT,\n    UNIQUE (session_id, generation),\n    FOREIGN KEY (`session_id`) REFERENCES sessions(`session_id`)\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS server_instances (\n    instance_id VARCHAR(128) PRIMARY KEY,\n    host VARCHAR(191) NOT NULL,\n    pid BIGINT,\n    started_at BIGINT NOT NULL,\n    heartbeat_at BIGINT NOT NULL,\n    stopped_at BIGINT,\n    status VARCHAR(191) NOT NULL\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS session_events (\n    event_id VARCHAR(128) PRIMARY KEY,\n    session_id VARCHAR(128) NOT NULL,\n    attempt_id VARCHAR(128),\n    event_type VARCHAR(191) NOT NULL,\n    payload_json LONGTEXT NOT NULL,\n    created_at BIGINT NOT NULL,\n    FOREIGN KEY (`session_id`) REFERENCES sessions(`session_id`)\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE INDEX sessions_user_idx\n  ON sessions (org_id, user_id, last_active_at DESC)"
+      },
+      {
+        "sql": "CREATE INDEX sessions_state_idx\n  ON sessions (org_id, status, last_active_at DESC)"
+      },
+      {
+        "sql": "CREATE INDEX attempts_session_idx\n  ON session_attempts (session_id, generation DESC)"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS agent_mail_messages (\n    id VARCHAR(128) PRIMARY KEY,\n    org_id VARCHAR(128) NOT NULL,\n    from_user_id VARCHAR(128) NOT NULL,\n    to_user_id VARCHAR(128) NOT NULL,\n    client_message_id VARCHAR(128) NOT NULL,\n    subject LONGTEXT NOT NULL DEFAULT (''),\n    content LONGTEXT NOT NULL,\n    thread_id VARCHAR(128) NOT NULL,\n    reply_to VARCHAR(191),\n    hop_count BIGINT NOT NULL DEFAULT 0,\n    status VARCHAR(191) NOT NULL CHECK (status IN ('queued','leased','accepted','running','completed','failed','expired')),\n    consumer_id VARCHAR(128),\n    lease_token_hash VARCHAR(191),\n    lease_until BIGINT,\n    attempts BIGINT NOT NULL DEFAULT 0,\n    error LONGTEXT,\n    created_at BIGINT NOT NULL,\n    expires_at BIGINT NOT NULL,\n    accepted_at BIGINT,\n    completed_at BIGINT,\n    UNIQUE(from_user_id, client_message_id),\n    FOREIGN KEY (`org_id`) REFERENCES organizations(`id`),\n    FOREIGN KEY (`from_user_id`) REFERENCES users(`id`),\n    FOREIGN KEY (`to_user_id`) REFERENCES users(`id`),\n    FOREIGN KEY (`reply_to`) REFERENCES agent_mail_messages(`id`)\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE INDEX agent_mail_messages_recipient_idx\n  ON agent_mail_messages (org_id, to_user_id, status, created_at)"
+      },
+      {
+        "sql": "CREATE INDEX agent_mail_messages_sender_idx\n  ON agent_mail_messages (org_id, from_user_id, created_at DESC)"
+      },
+      {
+        "sql": "CREATE INDEX agent_mail_messages_thread_idx\n  ON agent_mail_messages (org_id, thread_id, created_at)"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS agent_mail_deletions (\n    message_id VARCHAR(128) NOT NULL,\n    user_id VARCHAR(128) NOT NULL,\n    deleted_at BIGINT NOT NULL,\n    PRIMARY KEY (message_id, user_id),\n    FOREIGN KEY (`message_id`) REFERENCES agent_mail_messages(`id`) ON DELETE CASCADE,\n    FOREIGN KEY (`user_id`) REFERENCES users(`id`)\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE INDEX agent_mail_deletions_user_idx\n  ON agent_mail_deletions (user_id, deleted_at)"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS agent_mail_consumers (\n    org_id VARCHAR(128) NOT NULL,\n    user_id VARCHAR(128) NOT NULL,\n    consumer_id VARCHAR(128) NOT NULL,\n    lease_until BIGINT NOT NULL,\n    updated_at BIGINT NOT NULL,\n    PRIMARY KEY (org_id, user_id),\n    FOREIGN KEY (`org_id`) REFERENCES organizations(`id`),\n    FOREIGN KEY (`user_id`) REFERENCES users(`id`)\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS agent_mail_acl (\n    org_id VARCHAR(128) NOT NULL,\n    owner_user_id VARCHAR(128) NOT NULL,\n    sender_user_id VARCHAR(128) NOT NULL,\n    mode VARCHAR(191) NOT NULL CHECK (mode IN ('blocked','manual','auto')),\n    updated_at BIGINT NOT NULL,\n    PRIMARY KEY (org_id, owner_user_id, sender_user_id),\n    FOREIGN KEY (`org_id`) REFERENCES organizations(`id`),\n    FOREIGN KEY (`owner_user_id`) REFERENCES users(`id`),\n    FOREIGN KEY (`sender_user_id`) REFERENCES users(`id`)\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS openim_bindings (\n    id VARCHAR(128) PRIMARY KEY,\n    org_id VARCHAR(128) NOT NULL,\n    user_id VARCHAR(128) NOT NULL,\n    instance_id VARCHAR(128) NOT NULL,\n    openim_user_id VARCHAR(128) NOT NULL,\n    profile_hash VARCHAR(191) NOT NULL DEFAULT '',\n    provisioned_at BIGINT,\n    created_at BIGINT NOT NULL,\n    updated_at BIGINT NOT NULL,\n    UNIQUE (instance_id, user_id),\n    UNIQUE (instance_id, openim_user_id),\n    FOREIGN KEY (`org_id`) REFERENCES organizations(`id`) ON DELETE CASCADE,\n    FOREIGN KEY (`user_id`) REFERENCES users(`id`) ON DELETE CASCADE\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE INDEX openim_bindings_org_idx\n  ON openim_bindings (org_id, instance_id)"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS openim_group_bindings (\n    id VARCHAR(128) PRIMARY KEY,\n    org_id VARCHAR(128) NOT NULL,\n    instance_id VARCHAR(128) NOT NULL,\n    openim_group_id VARCHAR(128) NOT NULL,\n    created_by_user_id VARCHAR(128) NOT NULL,\n    created_at BIGINT NOT NULL,\n    updated_at BIGINT NOT NULL,\n    UNIQUE (instance_id, openim_group_id),\n    FOREIGN KEY (`org_id`) REFERENCES organizations(`id`) ON DELETE CASCADE,\n    FOREIGN KEY (`created_by_user_id`) REFERENCES users(`id`) ON DELETE CASCADE\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE INDEX openim_group_bindings_org_idx\n  ON openim_group_bindings (org_id, instance_id)"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS ragflow_bindings (\n    id VARCHAR(128) PRIMARY KEY,\n    org_id VARCHAR(128) NOT NULL,\n    user_id VARCHAR(128) NOT NULL,\n    instance_id VARCHAR(128) NOT NULL,\n    ragflow_username VARCHAR(255) NOT NULL,\n    ragflow_user_id VARCHAR(128),\n    created_at BIGINT NOT NULL,\n    updated_at BIGINT NOT NULL,\n    UNIQUE (instance_id, user_id),\n    UNIQUE (instance_id, ragflow_username),\n    FOREIGN KEY (`org_id`) REFERENCES organizations(`id`) ON DELETE CASCADE,\n    FOREIGN KEY (`user_id`) REFERENCES users(`id`) ON DELETE CASCADE\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS ragflow_audit_events (\n    id VARCHAR(128) PRIMARY KEY,\n    org_id VARCHAR(128) NOT NULL,\n    actor_user_id VARCHAR(128) NOT NULL,\n    target_user_id VARCHAR(128) NOT NULL,\n    action VARCHAR(191) NOT NULL,\n    created_at BIGINT NOT NULL\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE INDEX ragflow_bindings_org_idx\n  ON ragflow_bindings (org_id, instance_id)"
+      },
+      {
+        "sql": "CREATE INDEX ragflow_audit_org_idx\n  ON ragflow_audit_events (org_id, created_at)"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS cloud_settings (\n    `key` VARCHAR(191) PRIMARY KEY,\n    value LONGTEXT NOT NULL\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS cloud_files (\n    id VARCHAR(128) PRIMARY KEY,\n    orgId VARCHAR(128) NOT NULL,\n    ownerUserId VARCHAR(128) NOT NULL,\n    parentId VARCHAR(128) NOT NULL,\n    name VARCHAR(255) NOT NULL,\n    kind VARCHAR(191) NOT NULL,\n    size BIGINT NOT NULL,\n    revision VARCHAR(191) NOT NULL,\n    objectKey LONGTEXT NOT NULL,\n    state VARCHAR(191) NOT NULL,\n    createdAt BIGINT NOT NULL,\n    updatedAt BIGINT NOT NULL,\n    active_marker TINYINT GENERATED ALWAYS AS (CASE WHEN state IN ('ready','pending') THEN 1 ELSE NULL END) VIRTUAL\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE UNIQUE INDEX cloud_names ON cloud_files(orgId,ownerUserId,parentId,name,active_marker)"
+      },
+      {
+        "sql": "CREATE INDEX cloud_children ON cloud_files(orgId,ownerUserId,parentId,state,id)"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS cloud_uploads (\n    id VARCHAR(128) PRIMARY KEY,\n    orgId VARCHAR(128) NOT NULL,\n    ownerUserId VARCHAR(128) NOT NULL,\n    fileId VARCHAR(128) NOT NULL,\n    requestKey VARCHAR(128) NOT NULL,\n    signature LONGTEXT NOT NULL,\n    size BIGINT NOT NULL,\n    partSize BIGINT NOT NULL,\n    s3Id LONGTEXT,\n    state VARCHAR(191) NOT NULL,\n    expiresAt BIGINT NOT NULL,\n    UNIQUE(orgId,ownerUserId,requestKey)\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS cloud_parts (\n    uploadId VARCHAR(128) NOT NULL,\n    number BIGINT NOT NULL,\n    size BIGINT NOT NULL,\n    etag VARCHAR(191) NOT NULL,\n    PRIMARY KEY(uploadId,number)\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS cloud_multipart_cleanup (\n    uploadId VARCHAR(128) PRIMARY KEY,\n    dueAt BIGINT NOT NULL\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE INDEX users_department_idx ON users (department_id)"
+      },
+      {
+        "sql": "CREATE INDEX oauth_authorization_codes_state_idx ON oauth_authorization_codes (state)"
+      }
+    ]
+  },
+  {
+    "through": 1,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS cron_tasks (\n    id VARCHAR(128) PRIMARY KEY, org_id VARCHAR(128) NOT NULL, user_id VARCHAR(128) NOT NULL,\n    owner_session_id VARCHAR(128) NOT NULL, execution_session_id VARCHAR(128),\n    cron VARCHAR(255) NOT NULL, timezone VARCHAR(128) NOT NULL, prompt LONGTEXT NOT NULL,\n    recurring INTEGER NOT NULL, enabled INTEGER NOT NULL DEFAULT 1,\n    status VARCHAR(32) NOT NULL DEFAULT 'idle', created_at BIGINT NOT NULL,\n    next_run_at BIGINT, last_fired_at BIGINT, last_completed_at BIGINT,\n    last_error LONGTEXT, run_id VARCHAR(128), run_host VARCHAR(128), lease_until BIGINT,\n    agent_id VARCHAR(128)\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS cron_session_links (\n    session_id VARCHAR(128) PRIMARY KEY, task_id VARCHAR(128) NOT NULL, source_session_id VARCHAR(128) NOT NULL\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE INDEX cron_due_idx ON cron_tasks (enabled, next_run_at)"
+      },
+      {
+        "sql": "CREATE INDEX cron_user_idx ON cron_tasks (org_id, user_id)"
+      }
+    ]
+  },
+  {
+    "through": 7,
+    "steps": [
+      {
+        "sql": "ALTER TABLE users ADD COLUMN deleted_at BIGINT",
+        "missingColumn": "users.deleted_at"
+      }
+    ]
+  },
+  {
+    "through": 7,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS usage_events (\n    org_id VARCHAR(128) NOT NULL, event_key VARCHAR(128) NOT NULL,\n    user_id VARCHAR(128) NOT NULL, session_id VARCHAR(128) NOT NULL,\n    occurred_at BIGINT NOT NULL, day VARCHAR(10) NOT NULL,\n    input_tokens BIGINT NOT NULL, output_tokens BIGINT NOT NULL,\n    cache_read_tokens BIGINT NOT NULL, cache_write_tokens BIGINT NOT NULL,\n    PRIMARY KEY (org_id, event_key)\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE INDEX usage_user_day_idx\n      ON usage_events (org_id, user_id, day)"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS usage_metadata (\n    id INTEGER PRIMARY KEY, timezone VARCHAR(128) NOT NULL\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "INSERT INTO usage_metadata (id, timezone) VALUES (1, ?) ON DUPLICATE KEY UPDATE id=id",
+        "timezone": true
+      }
+    ]
+  },
+  {
+    "through": 7,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS cloud_shares (\n    id VARCHAR(128) PRIMARY KEY, orgId VARCHAR(128) NOT NULL, ownerUserId VARCHAR(128) NOT NULL,\n    fileId VARCHAR(128) NOT NULL, revision VARCHAR(128) NOT NULL, name LONGTEXT NOT NULL, size BIGINT NOT NULL,\n    tokenHash VARCHAR(64) NOT NULL UNIQUE, secret LONGTEXT NOT NULL, codeHash LONGTEXT,\n    requestKey VARCHAR(128) NOT NULL, signature VARCHAR(64) NOT NULL,\n    createdAt BIGINT NOT NULL, expiresAt BIGINT, revokedAt BIGINT,\n    UNIQUE (orgId, ownerUserId, requestKey)\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "INSERT IGNORE INTO role_permissions (role_id,permission) SELECT r.id,'cloud-storage:share' FROM roles r WHERE r.system_key IN ('user','dept_admin') AND EXISTS (SELECT 1 FROM role_permissions p WHERE p.role_id=r.id AND p.permission='cloud-storage:read')"
+      },
+      {
+        "sql": "CREATE INDEX cloud_shares_owner\n      ON cloud_shares (orgId, ownerUserId, createdAt, id)"
+      }
+    ]
+  },
+  {
+    "through": 7,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS hosts (\n    id VARCHAR(128) PRIMARY KEY, org_id VARCHAR(128) NOT NULL, user_id VARCHAR(128) NOT NULL,\n    name VARCHAR(255) NOT NULL, kind VARCHAR(16) NOT NULL, version VARCHAR(128) NOT NULL,\n    platform VARCHAR(32) NOT NULL, epoch VARCHAR(128) NOT NULL, status_json TEXT NOT NULL,\n    last_seen BIGINT NOT NULL, created_at BIGINT NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS host_commands (\n    id VARCHAR(128) PRIMARY KEY, host_id VARCHAR(128) NOT NULL, org_id VARCHAR(128) NOT NULL,\n    actor_id VARCHAR(128) NOT NULL, action VARCHAR(32) NOT NULL, input_json TEXT NOT NULL,\n    state VARCHAR(16) NOT NULL, epoch VARCHAR(128), result_json TEXT,\n    created_at BIGINT NOT NULL, expires_at BIGINT NOT NULL, updated_at BIGINT NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS host_policies (\n    org_id VARCHAR(128) PRIMARY KEY, revision BIGINT NOT NULL, settings_json TEXT NOT NULL,\n    actor_id VARCHAR(128) NOT NULL, updated_at BIGINT NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS host_credentials (\n    token_hash VARCHAR(64) PRIMARY KEY, host_id VARCHAR(128) NOT NULL,\n    created_at BIGINT NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS host_access (\n    host_id VARCHAR(128) PRIMARY KEY, revoked INTEGER NOT NULL, actor_id VARCHAR(128) NOT NULL, updated_at BIGINT NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS host_mailboxes (\n    org_id VARCHAR(128) NOT NULL, user_id VARCHAR(128) NOT NULL, host_id VARCHAR(128) NOT NULL,\n    PRIMARY KEY (org_id,user_id)\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS host_schedules (\n    id VARCHAR(128) PRIMARY KEY, host_id VARCHAR(128) NOT NULL, org_id VARCHAR(128) NOT NULL,\n    revision BIGINT NOT NULL, config_json TEXT NOT NULL, deleted INTEGER NOT NULL,\n    applied_revision BIGINT NOT NULL, error TEXT, updated_at BIGINT NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS host_archives (\n    host_id VARCHAR(128) PRIMARY KEY, actor_id VARCHAR(128) NOT NULL, archived_at BIGINT NOT NULL\n  )"
+      }
+    ]
+  },
+  {
+    "through": 8,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS oauth_refresh_tokens (\n    token_hash VARCHAR(64) PRIMARY KEY,\n    session_id VARCHAR(64) NOT NULL,\n    client_id VARCHAR(191) NOT NULL,\n    user_id VARCHAR(128) NOT NULL,\n    org_id VARCHAR(128) NOT NULL,\n    password_updated_at BIGINT,\n    idle_expires_at BIGINT NOT NULL,\n    absolute_expires_at BIGINT NOT NULL,\n    consumed_at BIGINT,\n    revoked INTEGER NOT NULL DEFAULT 0,\n      INDEX oauth_refresh_session_idx (session_id),\n      INDEX oauth_refresh_expiry_idx (absolute_expires_at)\n    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      }
+    ]
+  },
+  {
+    "through": 9,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS server_apps (\n    id VARCHAR(64) PRIMARY KEY,\n    org_id VARCHAR(128) NOT NULL,\n    product VARCHAR(100) NOT NULL,\n    release_json TEXT NOT NULL,\n    state VARCHAR(16) NOT NULL,\n    secret_ref VARCHAR(64),\n    UNIQUE(org_id, product)\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS server_app_audit (id VARCHAR(64) PRIMARY KEY,\n    org_id VARCHAR(128) NOT NULL,\n    user_id VARCHAR(128) NOT NULL,\n    instance_id VARCHAR(64) NOT NULL,\n    session_ref VARCHAR(128) NOT NULL,\n    operation VARCHAR(128) NOT NULL,\n    outcome VARCHAR(32) NOT NULL,\n    created_at BIGINT NOT NULL, INDEX server_app_audit_org_time (org_id, created_at))"
+      }
+    ]
+  },
+  {
+    "through": 10,
+    "steps": [
+      {
+        "sql": "ALTER TABLE server_apps ADD COLUMN revision INTEGER NOT NULL DEFAULT 1",
+        "missingColumn": "server_apps.revision"
+      },
+      {
+        "sql": "ALTER TABLE server_apps ADD COLUMN generation INTEGER NOT NULL DEFAULT 1",
+        "missingColumn": "server_apps.generation"
+      },
+      {
+        "sql": "ALTER TABLE server_apps ADD COLUMN pending_json TEXT",
+        "missingColumn": "server_apps.pending_json"
+      },
+      {
+        "sql": "ALTER TABLE server_apps ADD COLUMN previous_json TEXT",
+        "missingColumn": "server_apps.previous_json"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS server_app_market (\n    source VARCHAR(64) PRIMARY KEY, catalog MEDIUMTEXT NOT NULL,\n    signature VARCHAR(128) NOT NULL, verified_at BIGINT NOT NULL\n  )"
+      }
+    ]
+  },
+  {
+    "through": 11,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS server_app_bindings (token_hash VARCHAR(64) PRIMARY KEY, org_id VARCHAR(128) NOT NULL,\n    user_id VARCHAR(128) NOT NULL, instance_id VARCHAR(64) NOT NULL, session_ref VARCHAR(128) NOT NULL,\n    generation INTEGER NOT NULL, expires_at BIGINT NOT NULL, revoked INTEGER NOT NULL DEFAULT 0, INDEX app_binding_expiry(expires_at), INDEX app_binding_instance(instance_id))"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS server_app_audiences (\n    instance_id VARCHAR(64) PRIMARY KEY, policy TEXT NOT NULL\n  )"
+      }
+    ]
+  },
+  {
+    "through": 12,
+    "steps": [
+      {
+        "sql": "ALTER TABLE server_apps DROP INDEX org_id, ADD COLUMN instance_name VARCHAR(64) NOT NULL DEFAULT '', ADD UNIQUE KEY server_app_instance_name(org_id,product,instance_name)",
+        "missingColumn": "server_apps.instance_name"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS server_app_release_hashes (\n    source VARCHAR(64) NOT NULL, product VARCHAR(100) NOT NULL, version VARCHAR(32) NOT NULL,\n    digest VARCHAR(64) NOT NULL, PRIMARY KEY(source, product, version))"
+      }
+    ]
+  },
+  {
+    "through": 13,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS server_app_tool_audiences (\n    instance_id VARCHAR(64) NOT NULL, tool_name VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL, policy TEXT NOT NULL,\n    PRIMARY KEY(instance_id,tool_name))"
+      }
+    ]
+  }
+]
