@@ -1,20 +1,13 @@
-ARG BASE_IMAGE=debian:bookworm-slim
+ARG BASE_IMAGE=alpine:3.22
 FROM ${BASE_IMAGE}
 
-ARG DEBIAN_FRONTEND=noninteractive
 ARG MOSS_VERSION=dev
 
 LABEL org.opencontainers.image.title="Moss Server" \
       org.opencontainers.image.description="Moss Server container image" \
       org.opencontainers.image.version="$MOSS_VERSION"
 
-RUN apt-get update \
-  && apt-get install -y --no-install-recommends \
-    ca-certificates \
-    curl \
-    jq \
-    tini \
-  && rm -rf /var/lib/apt/lists/*
+RUN apk add --no-cache ca-certificates coreutils curl jq tini tzdata
 
 COPY dist/server-image/moss-server /opt/moss
 COPY docker/server/entrypoint.sh /usr/local/bin/moss-server-entrypoint
@@ -33,4 +26,4 @@ ENV MOSS_IMAGE_VERSION="$MOSS_VERSION" \
 WORKDIR /opt/moss/app
 EXPOSE 43127
 
-ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/moss-server-entrypoint"]
+ENTRYPOINT ["/sbin/tini", "--", "/usr/local/bin/moss-server-entrypoint"]

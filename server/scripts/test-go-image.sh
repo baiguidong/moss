@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rehearse the service switch against disposable MySQL and the original App Host/Gateway.
+# Rehearse the service switch against disposable MySQL and the shared Go image for App Host/Gateway.
 set -eu
 stage=$(cd "$1" && pwd)
 candidate=${2:?expected the candidate image}
@@ -51,8 +51,8 @@ switch_to() {
   echo "Control plane switch to $1 (stop to HTTPS readiness): $((end_time-start_time)) ms"
 }
 start "$legacy" -v "$stage/moss-server.mjs:/opt/moss/app/bin/moss-server.mjs:ro"
-docker run -d --name "$project-gateway" --network "$project" --network-alias app-gateway --network-alias new-api --network-alias web-gateway -e 'MOSS_SERVER_APP_UPSTREAMS={}'   -e MOSS_SERVER_APP_CONTROL_URL=http://server:43127 -e MOSS_SERVER_APP_GATEWAY_SECRET   --entrypoint /opt/moss/app/bin/server-app-gateway "$legacy" >/dev/null
-docker run -d --name "$project-host" --network "$project" --network-alias app-host   -v /var/run/docker.sock:/var/run/docker.sock -v "$work/apps:$work/apps" -e MOSS_APP_STATE="$work/apps"   -e MOSS_APP_PROJECT="$project" -e MOSS_APP_GATEWAY_CONTAINER="$project-gateway" -e MOSS_APP_NODE_IMAGE=node:22-bookworm-slim   -e MOSS_SERVER_APP_CONTROL_URL=http://server:43127 -e MOSS_SERVER_APP_GATEWAY_SECRET   --entrypoint /opt/moss/app/bin/server-app-host "$legacy" >/dev/null
+docker run -d --name "$project-gateway" --network "$project" --network-alias app-gateway --network-alias new-api --network-alias web-gateway -e 'MOSS_SERVER_APP_UPSTREAMS={}'   -e MOSS_SERVER_APP_CONTROL_URL=http://server:43127 -e MOSS_SERVER_APP_GATEWAY_SECRET   --entrypoint /opt/moss/app/bin/server-app-gateway "$candidate" >/dev/null
+docker run -d --name "$project-host" --network "$project" --network-alias app-host   -v /var/run/docker.sock:/var/run/docker.sock -v "$work/apps:$work/apps" -e MOSS_APP_STATE="$work/apps"   -e MOSS_APP_PROJECT="$project" -e MOSS_APP_GATEWAY_CONTAINER="$project-gateway" -e MOSS_APP_NODE_IMAGE=node:22-bookworm-slim   -e MOSS_SERVER_APP_CONTROL_URL=http://server:43127 -e MOSS_SERVER_APP_GATEWAY_SECRET   --entrypoint /opt/moss/app/bin/server-app-host "$candidate" >/dev/null
 openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=localhost -keyout "$work/tls/server.key" -out "$work/tls/server.crt" -days 1 >/dev/null 2>&1
 # Resolve the two unrelated proxy locations while exercising the shipped control-plane TLS routes.
 docker run -d --name "$project-nginx" --network "$project" -p 127.0.0.1::443 -v "$work/tls:/etc/nginx/tls:ro"   -v "$stage/nginx.conf:/etc/nginx/nginx.conf:ro" docker.m.daocloud.io/library/nginx:alpine >/dev/null

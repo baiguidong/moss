@@ -174,7 +174,7 @@ architecture and tag. Published release installation below still targets Linux x
 If Docker Hub is unavailable, select reachable base-image mirrors for the build:
 
 ```bash
-MOSS_SERVER_BASE_IMAGE=docker.m.daocloud.io/library/debian:bookworm-slim \
+MOSS_SERVER_BASE_IMAGE=docker.m.daocloud.io/library/alpine:3.22 \
 bash deploy/server/local.sh "$HOME/moss-server-local"
 ```
 

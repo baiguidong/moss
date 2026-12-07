@@ -19,6 +19,8 @@
 
 生产主机的 `/root/moss-control-20261207/` 保存了切换前的 Compose 配置、基于实际运行 bundle 和管理后台构建的 Node 回退镜像上下文，以及 `recovery/` 中的数据库和文件恢复点。正常回退可在 181 执行 `bash /root/moss-control-20261207/rollback.sh`，该脚本复用当前数据，仅重建控制面并刷新 Nginx。已用隔离数据验证带写入回切。生产镜像保存在 181 本机，尚未发布到镜像仓库。
 
+后续已在 181 隔离环境验证三个 Go 服务共用 Alpine 3.22 镜像，覆盖 MySQL、Nginx、ZIP 导入、App Host prepare/repair、发布、审计和带写入回退。源码构建默认使用该镜像。上述 12:52 生产切换使用 Debian 12 控制面镜像。
+
 ## 已验证的迁移范围
 
 参考产物来自 181 运行容器，SHA-256 为 `e86ab15695e610b88b44682a9b593a6bbcc5f8c2bc5bddaad55f0ca80a6b7519`。下表记录隔离环境中的实测范围。

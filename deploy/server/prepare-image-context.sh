@@ -56,6 +56,7 @@ for resource in skills assistants; do
 done
 
 printf '%s\n' "$VERSION" > "$PACKAGE_ROOT/VERSION"
+test ! -e "$APP_ROOT/apps"
 test -x "$APP_ROOT/bin/moss-server"
 test -f "$APP_ROOT/admin/dist/index.html"
 
