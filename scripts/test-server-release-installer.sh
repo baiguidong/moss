@@ -14,7 +14,7 @@ bash install-moss-server.sh --help | grep -q 'download'
 if bash install-moss-server.sh --invalid; then exit 1; fi
 
 cp "$root/deploy/server/compose.yaml" moss-server
-sed 's|/moss-server:latest|/moss-server:1.2.3|;s|/moss-webui:latest|/moss-webui:1.2.3|' \
+sed -E '/^MOSS_(SERVER|WEB|WORKER)_IMAGE=/s/:latest$/:1.2.3/' \
   "$root/deploy/server/.env.example" > moss-server/.env.example
 cat > moss-server/install.sh <<'INSTALL'
 set -eu
@@ -62,6 +62,7 @@ if [[ "${1:-}" == --offline-apt ]]; then export CHECK_OFFLINE_APT=1; fi
 bash install-moss-server.sh download --ubuntu-version 24.04 --bundle bundle
 cmp pulled bundle/images.tar
 for image in 'redis:latest' 'calciumion/new-api:latest' 'ghcr.io/baiguidong/moss-webui:1.2.3' \
+  'ghcr.io/baiguidong/moss-cloud-worker:1.2.3' \
   'ghcr.io/baiguidong/moss-server:1.2.3' 'mysql:8.4.8' 'docker.m.daocloud.io/library/nginx:alpine' \
   'docker.1ms.run/pgsty/silo:RELEASE.2026-08-06T00-00-00Z'; do
   grep -Fxq "$image" pulled
