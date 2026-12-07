@@ -20,6 +20,7 @@ cat > moss-server/install.sh <<'INSTALL'
 set -eu
 [[ "$PULL_IMAGES" == 0 && "$MOSS_SERVER_HOME" == /srv/moss && "$MOSS_PUBLIC_HOST" == moss.example ]]
 [[ "$(<"$MOSS_ADMIN_PASSWORD_FILE")" == 'test $# "password" with spaces' ]]
+[[ "$MOSS_BUNDLED_APP_NODE_IMAGE" == moss-offline/app-node:1.2.3 ]]
 jq -n 'true' >/dev/null
 curl --version >/dev/null
 openssl version >/dev/null
@@ -45,6 +46,9 @@ case "$1" in
     [[ "$2 $3" == '--platform linux/amd64' ]]
     echo "$4" >> "$FIXTURE/pulled"
     [[ "$4" != "${FAIL_IMAGE:-}" ]] ;;
+  tag)
+    [[ "$2" == node:*@sha256:* && "$3" == moss-offline/app-node:1.2.3 ]]
+    grep -Fxq "$2" "$FIXTURE/pulled" ;;
   image)
     [[ "$2 $3 $4 $5" == 'save --platform linux/amd64 -o' ]]
     output="$6"; shift 6
@@ -60,7 +64,9 @@ chmod +x bin/*
 export PATH="$work/bin:$PATH"
 if [[ "${1:-}" == --offline-apt ]]; then export CHECK_OFFLINE_APT=1; fi
 bash install-moss-server.sh download --ubuntu-version 24.04 --bundle bundle
-cmp pulled bundle/images.tar
+grep -Fxq 'node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb' pulled
+grep -Fxq moss-offline/app-node:1.2.3 bundle/images.tar
+diff <(grep -v '^node:' pulled) <(grep -v '^moss-offline/app-node:' bundle/images.tar)
 for image in 'redis:latest' 'calciumion/new-api:latest' 'ghcr.io/baiguidong/moss-webui:1.2.3' \
   'ghcr.io/baiguidong/moss-cloud-worker:1.2.3' \
   'ghcr.io/baiguidong/moss-server:1.2.3' 'mysql:8.4.8' 'docker.m.daocloud.io/library/nginx:alpine' \

@@ -63,6 +63,7 @@ cleanup() {
   [[ -z "$unfinished_bundle" ]] || rm -rf -- "$unfinished_bundle"
 }
 trap cleanup EXIT
+bundled_node_image="moss-offline/app-node:$VERSION"
 members=(moss-offline.version ubuntu-version "$archive" docker.tar.gz host-packages.tar images.tar install-moss-server.sh)
 
 fetch_asset() {
@@ -130,8 +131,16 @@ if [[ "$action" == download ]]; then
   if [[ "$role" == worker ]]; then
     printf '%s\n' "$MOSS_WEB_IMAGE" "$MOSS_WORKER_IMAGE" > "$stage_dir/images"
   else
-    env -u MYSQL_IMAGE -u NGINX_IMAGE -u MINIO_IMAGE docker compose --project-directory "$stage_dir/moss-server" --env-file "$stage_dir/moss-server/.env.example" \
-      -f "$stage_dir/moss-server/compose.yaml" --profile '*' config --images > "$stage_dir/images"
+    release_compose=(env -u MYSQL_IMAGE -u NGINX_IMAGE -u MINIO_IMAGE -u MOSS_CONTROL_IMAGE
+      -u MOSS_APP_NODE_IMAGE -u MOSS_BUNDLED_APP_NODE_IMAGE docker compose --project-directory "$stage_dir/moss-server"
+      --env-file "$stage_dir/moss-server/.env.example" -f "$stage_dir/moss-server/compose.yaml" --profile '*')
+    "${release_compose[@]}" config --images > "$stage_dir/images"
+    # App Host creates containers through Docker, so its runtime is absent from config --images.
+    node_source=$("${release_compose[@]}" config server-app-host | awk '$1 == "MOSS_APP_NODE_IMAGE:" {print $2}')
+    [[ "$node_source" =~ @sha256:[0-9a-f]{64}$ ]] || die 'missing pinned App Host Node image'
+    docker pull --platform linux/amd64 "$node_source"
+    # save/load of a single platform may discard the original multi-platform registry digest.
+    docker tag "$node_source" "$bundled_node_image"
     printf '%s\n' "$MOSS_WEB_IMAGE" >> "$stage_dir/images"
     sort -u -o "$stage_dir/images" "$stage_dir/images"
   fi
@@ -142,6 +151,7 @@ if [[ "$action" == download ]]; then
     images+=("$ref")
   done < "$stage_dir/images"
   (( ${#images[@]} )) || die 'no Compose images found'
+  if [[ "$role" == server ]]; then images+=("$bundled_node_image"); fi
   docker image save --platform linux/amd64 -o "$bundle/images.tar" "${images[@]}"
   download_host_packages > "$bundle/host-packages.tar"
   (cd "$bundle" && sha256sum "${members[@]}" > SHA256SUMS.tmp && mv SHA256SUMS.tmp SHA256SUMS)
@@ -170,7 +180,7 @@ if [[ -n "$bundle" ]]; then
   (cd "$bundle" && sha256sum "${members[@]}" | cmp - SHA256SUMS) || die 'offline bundle checksum failure'
   unpack_deployment "$bundle"
 else
-  export MOSS_OFFLINE_INSTALL=0
+  export MOSS_OFFLINE_INSTALL=0 MOSS_BUNDLED_APP_NODE_IMAGE=
   printf '在线安装 Moss Server %s\n' "$VERSION"
 fi
 
@@ -269,6 +279,7 @@ fi
 if [[ -n "$bundle" ]]; then
   docker image load -i "$bundle/images.tar"
   export PULL_IMAGES=0 MOSS_OFFLINE_INSTALL=1
+  if [[ "$role" == server ]]; then export MOSS_BUNDLED_APP_NODE_IMAGE="$bundled_node_image"; fi
 else
   fetch_asset "v$VERSION" "$archive" "$stage_dir"
   unpack_deployment "$stage_dir"

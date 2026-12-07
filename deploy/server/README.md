@@ -71,7 +71,7 @@ cd /opt/moss-offline
 sudo bash install-moss-server.sh
 ```
 
-整目录包含同版本安装脚本和部署包、Docker Engine 和 Compose、Ubuntu 工具及其依赖，以及该版 Compose 所有配置下的 linux/amd64 镜像，包括 Server、WebUI、MySQL、New API、Redis、Nginx 和 Silo。默认生成目录为 `moss-server-offline-<版本>-linux-amd64`。安装器优先检查当前目录和脚本旁的离线包，也可用 `--bundle DIR` 指定路径。校验失败会报错。离线安装从本地软件源补齐缺失工具，导入镜像后禁止 Compose 拉取。离线设置保存在安装目录的 `.env`，之后运行 `start.sh` 仍使用本机镜像。全新主机使用 Ubuntu Server x86_64（systemd、APT、Bash、tar、sha256sum）。
+整目录包含同版本安装脚本和部署包、Docker Engine 和 Compose、Ubuntu 工具及其依赖，以及该版 Compose 所有配置下的 linux/amd64 镜像，包括 Server、Worker、WebUI、业务 App 使用的 Node 运行镜像、MySQL、New API、Redis、Nginx 和 Silo。默认生成目录为 `moss-server-offline-<版本>-linux-amd64`。安装器优先检查当前目录和脚本旁的离线包，也可用 `--bundle DIR` 指定路径。校验失败会报错。离线安装从本地软件源补齐缺失工具，导入镜像后禁止 Compose 拉取。离线设置保存在安装目录的 `.env`，之后运行 `start.sh` 仍使用本机镜像。全新主机使用 Ubuntu Server x86_64（systemd、APT、Bash、tar、sha256sum）。
 
 Docker 离线包由所有 Moss 版本共用。[public Release](https://github.com/baiguidong/moss/releases/tag/public)
 

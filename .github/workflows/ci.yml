@@ -242,3 +242,4 @@ jobs:
             --load \
             -f docker/server/Dockerfile .
           docker run --rm "$SERVER_IMAGE" db check
+          docker run --rm -v "$PWD/deploy/server/scripts:/scripts:ro" --entrypoint /bin/bash "$SERVER_IMAGE" /scripts/new-api-oidc-init.sh

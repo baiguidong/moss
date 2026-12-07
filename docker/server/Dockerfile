@@ -7,7 +7,7 @@ LABEL org.opencontainers.image.title="Moss Server" \
       org.opencontainers.image.description="Moss Server container image" \
       org.opencontainers.image.version="$MOSS_VERSION"
 
-RUN apk add --no-cache ca-certificates coreutils curl jq tini tzdata
+RUN apk add --no-cache bash ca-certificates coreutils curl jq tini tzdata
 
 COPY dist/server-image/moss-server /opt/moss
 COPY docker/server/entrypoint.sh /usr/local/bin/moss-server-entrypoint

@@ -318,7 +318,7 @@ services:
       MOSS_SERVER_APP_GATEWAY_SECRET: ${MOSS_SERVER_APP_GATEWAY_SECRET}
       MOSS_APP_PROJECT: ${COMPOSE_PROJECT_NAME:-moss-server}
       MOSS_APP_GATEWAY_CONTAINER: ${COMPOSE_PROJECT_NAME:-moss-server}-app-gateway
-      MOSS_APP_NODE_IMAGE: ${MOSS_APP_NODE_IMAGE:-node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb}
+      MOSS_APP_NODE_IMAGE: ${MOSS_APP_NODE_IMAGE:-${MOSS_BUNDLED_APP_NODE_IMAGE:-node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb}}
       MOSS_APP_STATE: ${MOSS_SERVER_HOME}/var/lib/server-apps
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
