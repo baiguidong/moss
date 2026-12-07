@@ -70,7 +70,7 @@ export function HomeResourceShortcuts({ options, assistants, skills, selectedAss
 
   if (!shortcuts.projects.length && !shortcuts.assistants.length && !shortcuts.skills.length) return null;
 
-  return <nav aria-label="常用快捷入口" className="@container/shortcuts mt-6 w-full max-w-[820px] space-y-3 px-1">
+  return <nav aria-label="常用快捷入口" className="@container/shortcuts mt-6 w-full space-y-3 px-1">
     {shortcuts.projects.length > 0 && <ShortcutRow label="项目" icon={FolderKanban}>
       {shortcuts.projects.map(project => <Shortcut key={project.id} project title={project.name} description={project.instructions}
         icon={<ProjectIcon icon={project.icon} badge={false} className="h-4 w-4" />} onClick={() => options.onOpenProject(project)} />)}

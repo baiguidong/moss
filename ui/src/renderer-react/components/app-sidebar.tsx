@@ -124,6 +124,50 @@ const SIDEBAR_MORE_VIEW_CONFIG: Record<SidebarMoreView, { label: string; icon: t
   drafts: { label: "草稿箱", icon: FilePenLine },
 };
 
+export function MoreNavigationMenu({ children, mobile = false, apps, activeView, agentMailEnabled, onChangeView, onLaunchApp }: {
+  children: React.ReactElement;
+  mobile?: boolean;
+} & Pick<AppSidebarProps, "apps" | "activeView" | "agentMailEnabled" | "onChangeView" | "onLaunchApp">) {
+  const moreViews = getSidebarMoreViews({ agentMailEnabled: Boolean(agentMailEnabled) });
+  const moreAppGroups = groupApps(getSidebarMoreApps(apps));
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
+      <DropdownMenuContent side={mobile ? "bottom" : "right"} align="start" sideOffset={6} className="w-56 max-h-[min(70vh,var(--radix-dropdown-menu-content-available-height))] overflow-y-auto">
+        {moreViews.map((view) => {
+          const item = SIDEBAR_MORE_VIEW_CONFIG[view];
+          const ItemIcon = item.icon;
+          return (
+            <DropdownMenuItem
+              key={view}
+              className={cn(activeView === view && "bg-accent text-accent-foreground")}
+              onSelect={() => onChangeView(view)}
+            >
+              <ItemIcon className="h-4 w-4" />
+              {item.label}
+            </DropdownMenuItem>
+          );
+        })}
+        {moreAppGroups.length > 0 && <DropdownMenuSeparator />}
+        {moreAppGroups.map(group => <React.Fragment key={group.id}>
+          <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">{group.label} · {group.apps.length}</DropdownMenuLabel>
+          {group.apps.map((app) => (
+          <DropdownMenuItem
+            key={app.id}
+            data-app-id={app.id}
+            data-app-route={app.route}
+            onSelect={() => onLaunchApp(app.name, app.route)}
+          >
+            <AppIcon icon={app.icon} className="h-4 w-4 rounded-sm" />
+            <span className="truncate">{app.title}</span>
+          </DropdownMenuItem>
+        ))}
+        </React.Fragment>)}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 interface AppSidebarProps {
   sessions: SidebarSession[];
   sessionListState?: 'loading' | 'ready' | 'error';
@@ -395,8 +439,6 @@ export function AppSidebar({
   const moreViews = getSidebarMoreViews({
     agentMailEnabled,
   });
-  const moreApps = getSidebarMoreApps(apps);
-  const moreAppGroups = groupApps(moreApps);
   const isMoreViewActive = activeView === 'embedded-app' || moreViews.some((view) => view === activeView);
   const sessionGroupIcons = {
     apps: Bot,
@@ -537,8 +579,7 @@ export function AppSidebar({
             <Plug className="h-4 w-4" />
             {!collapsed && "插件"}
           </Button>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
+          <MoreNavigationMenu {...{ apps, activeView, agentMailEnabled, onChangeView, onLaunchApp }}>
               <Button
                 variant={isMoreViewActive ? "secondary" : "ghost"}
                 className={cn("h-8 rounded-lg", collapsed ? "w-8 justify-center px-0" : "justify-start !pl-2")}
@@ -548,39 +589,7 @@ export function AppSidebar({
                 <MoreHorizontal className="h-4 w-4" />
                 {!collapsed && "更多"}
               </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent side="right" align="start" sideOffset={6} className="w-56 max-h-[min(70vh,var(--radix-dropdown-menu-content-available-height))] overflow-y-auto">
-              {moreViews.map((view) => {
-                const item = SIDEBAR_MORE_VIEW_CONFIG[view];
-                const ItemIcon = item.icon;
-                return (
-                  <DropdownMenuItem
-                    key={view}
-                    className={cn(activeView === view && "bg-accent text-accent-foreground")}
-                    onSelect={() => onChangeView(view)}
-                  >
-                    <ItemIcon className="h-4 w-4" />
-                    {item.label}
-                  </DropdownMenuItem>
-                );
-              })}
-              {moreApps.length > 0 && <DropdownMenuSeparator />}
-              {moreAppGroups.map(group => <React.Fragment key={group.id}>
-                <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">{group.label} · {group.apps.length}</DropdownMenuLabel>
-                {group.apps.map((app) => (
-                <DropdownMenuItem
-                  key={app.id}
-                  data-app-id={app.id}
-                  data-app-route={app.route}
-                  onSelect={() => onLaunchApp(app.name, app.route)}
-                >
-                  <AppIcon icon={app.icon} className="h-4 w-4 rounded-sm" />
-                  <span className="truncate">{app.title}</span>
-                </DropdownMenuItem>
-              ))}
-              </React.Fragment>)}
-            </DropdownMenuContent>
-          </DropdownMenu>
+          </MoreNavigationMenu>
         </div>
       </div>
 

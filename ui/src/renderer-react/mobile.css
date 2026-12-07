@@ -37,7 +37,7 @@
   background: var(--mobile-surface);
 }
 .moss-mobile-topbar[hidden] { display: none; }
-.moss-mobile .moss-mobile-round, .moss-mobile #moss-web-account-slot .moss-web-account-trigger {
+.moss-mobile .moss-mobile-round {
   width: 42px;
   height: 42px;
   flex-shrink: 0;
@@ -56,25 +56,29 @@
 .moss-mobile-dashboard-scroll { min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain; }
 .moss-mobile-dashboard-content, .moss-mobile-new-footer { width: 100%; max-width: 640px; margin-inline: auto; }
 .moss-mobile-dashboard-content { padding: 6px 16px 28px; }
-.moss-mobile-host {
-  display: flex;
-  min-height: 62px;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border: 1px solid var(--mobile-line);
-  border-radius: 16px;
-  background: var(--card);
-}
-.moss-mobile-host-icon {
+.moss-mobile-shortcuts {
   display: grid;
-  width: 38px;
-  height: 38px;
-  place-items: center;
-  border-radius: 11px;
-  background: color-mix(in oklab, var(--primary) 12%, var(--background));
-  color: var(--primary);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
+.moss-mobile-shortcuts button, .moss-mobile [data-mobile-account] .moss-web-account-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--mobile-line);
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 14px;
+}
+.moss-mobile-shortcuts svg { width: 18px; height: 18px; color: var(--muted-foreground); }
+.moss-mobile-shortcuts button:active { background: var(--muted); }
+.moss-mobile [data-mobile-account] .moss-web-account-chevron { display: none; }
+.moss-mobile [data-mobile-account] .moss-web-dot { position: absolute; left: 27px; bottom: 9px; }
+.moss-mobile [data-mobile-account] .moss-web-account-trigger { position: relative; }
+.moss-mobile [role="menuitem"] { min-height: 44px; }
 .moss-mobile-search {
   display: flex;
   min-height: 44px;

@@ -1,9 +1,14 @@
 import { useState } from 'react';
-import { ArrowUp, CircleAlert, CircleEllipsis, MessageCircle, Monitor, Search } from 'lucide-react';
-import type { SidebarSession } from './app-sidebar';
+import { ArrowUp, CircleAlert, CircleEllipsis, FolderKanban, MessageCircle, MoreHorizontal, Plug, Search } from 'lucide-react';
+import { MoreNavigationMenu, type MainView, type SidebarSession } from './app-sidebar';
+import type { StoredApp } from '../types';
 import type { PendingWorkItem } from '@/lib/pending-work-items';
 
-export function MobileSessions({ sessions, pending, loading, onSelect, onOpenPending, onNewSession }: {
+export function MobileSessions({ sessions, pending, loading, apps, agentMailEnabled, onChangeView, onLaunchApp, onSelect, onOpenPending, onNewSession }: {
+  apps: StoredApp[];
+  agentMailEnabled: boolean;
+  onChangeView: (view: MainView) => void;
+  onLaunchApp: (name: string, route?: string) => void;
   sessions: SidebarSession[];
   pending: PendingWorkItem[];
   loading: boolean;
@@ -45,10 +50,13 @@ export function MobileSessions({ sessions, pending, loading, onSelect, onOpenPen
   return <main className="moss-mobile-dashboard">
     <div className="moss-mobile-dashboard-scroll">
     <div className="moss-mobile-dashboard-content">
-      <div className="moss-mobile-host">
-        <span className="moss-mobile-host-icon"><Monitor size={20} aria-hidden="true" /></span>
-        <h1 className="text-[15px] font-semibold">我的云电脑</h1>
-      </div>
+      <nav aria-label="主要功能" className="moss-mobile-shortcuts">
+        <button type="button" onClick={() => onChangeView('projects')}><FolderKanban aria-hidden="true" />项目</button>
+        <button type="button" onClick={() => onChangeView('common')}><Plug aria-hidden="true" />插件</button>
+        <MoreNavigationMenu mobile activeView="chat" {...{ apps, agentMailEnabled, onChangeView, onLaunchApp }}>
+          <button type="button" aria-label="更多功能"><MoreHorizontal aria-hidden="true" />更多</button>
+        </MoreNavigationMenu>
+      </nav>
       <label className="moss-mobile-search">
         <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         <input type="search" aria-label="搜索会话" placeholder="搜索会话" value={query} onChange={event => setQuery(event.target.value)}

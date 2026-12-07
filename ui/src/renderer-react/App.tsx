@@ -3168,6 +3168,13 @@ export default function App() {
     onRestoreSplit={sessionPanel.restoreSplit}
     onClosePresentation={() => toggleSidebar('right')}
   /> : undefined;
+  const mobileViewTitles: Record<MainView, string> = {
+    chat: '新会话', projects: '项目', common: '插件', settings: '设置', about: '关于',
+    skills: '技能', experts: '专家', connectors: '连接器', apps: 'App', 'enterprise-apps': '企业 App',
+    overview: '概览', drafts: '草稿箱', cron: '定时任务', mail: '协作邮箱', pending: '待处理',
+    'embedded-app': apps.find(app => app.name === embeddedAppName)?.displayName || 'App',
+    'app-info': 'App 详情', browser: '浏览器',
+  };
   const showMobileChat = mobile && !showMobileSessions && activeView === 'chat' && Boolean(activeSessionId);
   const backToMobileSessions = () => {
     if (confirmAppViewLeave()) setShowMobileSessions(true);
@@ -3332,10 +3339,11 @@ export default function App() {
         {!showMobileSessions && <Button type="button" variant="ghost" size="icon" className="moss-mobile-round" aria-label="返回会话列表"
           onClick={backToMobileSessions}><ArrowLeft aria-hidden="true" /></Button>}
         {showMobileSessions && <img src="/build/icon.png" className="size-8 rounded-xl" alt="" />}
-        <span className="min-w-0 flex-1 truncate text-lg font-semibold">{showMobileSessions ? 'Moss' : activeView === 'chat' ? '新会话' : activeView === 'settings' ? '设置' : '我的云电脑'}</span>
-        <div id="moss-web-account-slot" className="w-11 shrink-0" data-collapsed="true" />
+        <span className="min-w-0 flex-1 truncate text-lg font-semibold">{showMobileSessions ? 'Moss' : mobileViewTitles[activeView]}</span>
+        <div id="moss-web-account-slot" className="shrink-0" data-mobile-account="" />
       </header>}
       {mobile && showMobileSessions && <MobileSessions sessions={sidebarSessions} pending={pendingWorkItems} loading={sessionListState === 'loading'}
+        apps={apps} agentMailEnabled={agentMailEnabled} onChangeView={setActiveView} onLaunchApp={handleOpenEmbeddedApp}
         onSelect={handleSelectSession} onOpenPending={handleOpenPendingWork} onNewSession={handleNewSession} />}
       <div className={mobile && showMobileSessions ? 'hidden' : 'flex min-h-0 flex-1 overflow-hidden'}>
         {!mobile && <div

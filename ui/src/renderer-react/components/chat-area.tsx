@@ -164,7 +164,7 @@ const intentOptions: IntentOption[] = [
 ];
 
 const MAIN_CHAT_CONTENT_CLASS_NAME =
-  "max-w-[1120px] px-3 @[640px]/chat-pane:px-6 @[1024px]/chat-pane:px-12";
+  "chat-content-gutters";
 
 function buildTranscriptPlainText(messages: TranscriptRenderMessage[]): string {
   const parts: string[] = [];
@@ -271,7 +271,7 @@ export function SessionTabBar({
     >
       <div className={cn(
         "mx-auto flex w-full min-w-0 items-center justify-between gap-3",
-        toolbarTarget ? 'h-full gap-1 px-2' : webActions ? 'h-full px-2' : "max-w-[1120px] px-4 @[640px]/session-header:px-6 @[1024px]/session-header:px-12",
+        toolbarTarget ? 'h-full gap-1 px-2' : webActions ? 'h-full px-2' : "chat-content-gutters",
       )}>
         {mobileBack ? <Button type="button" variant="ghost" size="icon" className="moss-mobile-round" aria-label="返回会话列表" onClick={mobileBack}>
           <ArrowLeft aria-hidden="true" />
@@ -1740,8 +1740,8 @@ function HomeLanding({
   homeShortcuts?: HomeShortcutOptions;
 }) {
   return (
-    <div className="new-session-landing flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-6 sm:py-8">
-      <div className="new-session-content my-auto flex w-full shrink-0 flex-col items-center">
+    <div className="new-session-landing chat-content-gutters flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-y-auto py-6 sm:py-8">
+      <div className="new-session-content my-auto mx-auto flex w-full shrink-0 flex-col items-center">
       <div className={cn('mx-auto mb-8 text-center sm:mb-10 w-full max-w-[720px]', homeComposerMode === 'chat' && 'new-session-greeting')}>
         <h1 className="text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-3xl">
           {homeComposerMode === 'project-create' ? '创建一个项目' : 'Hi，今天有什么安排？'}
@@ -1786,7 +1786,7 @@ function HomeLanding({
         onOpenSkillHub={onOpenSkillHub}
         homeComposerMode={homeComposerMode}
         homeShortcuts={homeShortcuts}
-        className="w-full max-w-[820px]"
+        className="w-full"
       />
       </div>
     </div>

@@ -114,18 +114,19 @@ function WebSessionControls({ status, account, onLogout }: { status: string; acc
     }
   };
   const navigate = (view: 'settings' | 'about') => window.dispatchEvent(new CustomEvent('moss:account-navigate', { detail: view }));
+  const mobile = document.documentElement.classList.contains('moss-mobile');
   const accountName = account?.userName || account?.userEmail || '个人中心';
   return <>
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button ref={trigger} type="button" className="moss-web-account-trigger" aria-label="个人中心" title="个人中心">
           <span className="moss-web-account-avatar"><UserRound aria-hidden="true" /></span>
-          <span className="moss-web-account-title" title={accountName}>{accountName}</span>
+          <span className="moss-web-account-title" title={accountName}>{mobile ? '个人中心' : accountName}</span>
           <ChevronRight className="moss-web-account-chevron" aria-hidden="true" />
           <span className={`moss-web-dot ${status === 'connected' ? 'is-connected' : ''}`} aria-hidden="true" />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent side="top" align="start" sideOffset={8} className="w-(--radix-dropdown-menu-trigger-width) min-w-44">
+      <DropdownMenuContent side={mobile ? "bottom" : "top"} align={mobile ? "end" : "start"} sideOffset={8} className="w-(--radix-dropdown-menu-trigger-width) min-w-44">
         <DropdownMenuLabel className="space-y-1 text-xs">
           <span role="status" className="block truncate text-sm font-medium" title={accountName}>{accountName}<span className="font-normal text-muted-foreground"> {connectionLabels[status] || status}</span></span>
         </DropdownMenuLabel>
