@@ -99,7 +99,7 @@ jobs:
           cp "$RUNNER_TEMP/moss-server-reference.mjs" "$stage/moss-server.mjs"
           cp bin/moss-server-go "$stage/moss-server-linux-amd64"
           cp server/scripts/test-go-control-plane.mjs server/scripts/go-*-parity.mjs "$stage/"
-          go -C services/moss-server test -c -o "$stage/schema.test"
+          CGO_ENABLED=0 go -C services/moss-server test -c -o "$stage/schema.test"
           bun build ./node_modules/mysql2/promise.js --target=node --format=cjs --outfile="$stage/mysql2-fixture.cjs"
           sh server/scripts/test-go-mysql.sh "$stage"
 
