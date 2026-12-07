@@ -357,7 +357,7 @@ export function SessionTabBar({
               <SessionTerminalActions session={terminalSession} onOpened={() => setMenuOpen(false)} />
             </DropdownMenuContent>
           </DropdownMenu>
-          {statusOpen && <SessionDialog wide title="会话状态" onClose={() => setStatusOpen(false)}>
+          {statusOpen && <SessionDialog draggable wide title="会话状态" onClose={() => setStatusOpen(false)}>
             {sessionInfo}
           </SessionDialog>}
           {!mobileBack && <Tooltip>

@@ -50,7 +50,7 @@ export function SideQuestionPanel({ sessionId, items, open, onClose, onSend, rea
     finally { lock.current = false; setPending(false); }
   };
   if (!open) return null;
-  return <SessionDialog title="侧问" closeLabel="收起侧问" onClose={onClose} className="flex h-[min(480px,60dvh)] flex-col">
+  return <SessionDialog draggable placement="right" title="侧问" closeLabel="收起侧问" onClose={onClose} className="flex h-[min(480px,60dvh)] flex-col">
     <div ref={answerList} className="min-h-0 flex-1 overflow-y-auto p-4">
       {!answers.length && <p className="text-sm text-muted-foreground">随时问问当前进展，主任务会继续进行。</p>}
       {answers.map((item, index) => <details key={item.id} open={item.status === 'running' || index === answers.length - 1} className="mb-3 rounded-lg border border-border/60 p-3 text-sm">

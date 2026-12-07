@@ -147,7 +147,7 @@ export function OutlineDialog({ open, outline, onJump, onClose }: { open: boolea
   if (!open) return null;
   const normalized = query.trim().toLowerCase();
   const filtered = normalized ? outline.filter(entry => `${entry.question}\n${entry.answerPreview}`.toLowerCase().includes(normalized)) : outline;
-  return <SessionDialog title="会话大纲" wide onClose={onClose}>
+  return <SessionDialog draggable title="会话大纲" wide onClose={onClose}>
     <div className="space-y-3 p-5">
       <div className="flex items-center justify-between gap-3"><p className="text-xs text-muted-foreground">快速定位当前会话的对话轮次</p><span className="rounded-full bg-muted px-2 py-1 text-[11px] tabular-nums text-muted-foreground">{outline.length} 轮</span></div>
       <input data-initial-focus value={query} onChange={event => setQuery(event.target.value)} placeholder="搜索对话轮次…" className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring" />

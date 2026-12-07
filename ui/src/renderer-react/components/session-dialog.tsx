@@ -2,31 +2,28 @@ import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { Grip, X } from 'lucide-react';
 
-export function SessionDialog({ title, children, onClose, wide, draggable = false, closeLabel = '关闭', className = '' }: {
+export function SessionDialog({ title, children, onClose, wide, draggable = false, placement = 'center', closeLabel = '关闭', className = '' }: {
   title: string;
   children: React.ReactNode;
   onClose: () => void;
   wide?: boolean;
   draggable?: boolean;
+  placement?: 'center' | 'right';
   closeLabel?: string;
   className?: string;
 }) {
   const panel = React.useRef<HTMLDivElement>(null);
-  const [offset, setOffset] = React.useState({ x: 0, y: 0 });
-  const drag = React.useRef<{ x: number; y: number } | null>(null);
+  const [position, setPosition] = React.useState<{ x: number; y: number } | null>(null);
+  const drag = React.useRef<{ pointerId: number; x: number; y: number } | null>(null);
   const startDrag = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!draggable || event.button !== 0 || (event.target as HTMLElement).closest('button')) return;
+    if (!draggable || !panel.current || !event.isPrimary || event.button !== 0 || (event.target as Element).closest('button')) return;
+    const bounds = panel.current.getBoundingClientRect();
     event.currentTarget.setPointerCapture(event.pointerId);
-    drag.current = { x: event.clientX - offset.x, y: event.clientY - offset.y };
+    drag.current = { pointerId: event.pointerId, x: event.clientX - bounds.left, y: event.clientY - bounds.top };
   };
   const moveDrag = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!drag.current || !panel.current) return;
-    const maxX = Math.max(0, (window.innerWidth - panel.current.offsetWidth) / 2);
-    const maxY = Math.max(0, (window.innerHeight - panel.current.offsetHeight) / 2);
-    setOffset({
-      x: Math.min(maxX, Math.max(-maxX, event.clientX - drag.current.x)),
-      y: Math.min(maxY, Math.max(-maxY, event.clientY - drag.current.y)),
-    });
+    if (drag.current?.pointerId !== event.pointerId) return;
+    setPosition({ x: event.clientX - drag.current.x, y: event.clientY - drag.current.y });
   };
   const titleId = React.useId();
   const dismiss = React.useRef(onClose);
@@ -61,10 +58,13 @@ export function SessionDialog({ title, children, onClose, wide, draggable = fals
   }, [close]);
 
   return createPortal(
-    <div className="pointer-events-none fixed inset-0 z-[80] flex items-center justify-center p-4">
+    <div className={`pointer-events-none fixed inset-0 z-[80] flex items-center ${placement === 'right' ? 'justify-end pr-4' : 'justify-center'}`}>
       <div ref={panel} role="dialog" aria-labelledby={titleId} tabIndex={-1}
-        style={draggable ? { transform: `translate(${offset.x}px, ${offset.y}px)`, maxHeight: '74dvh' } : undefined}
-        className={`pointer-events-auto flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden rounded-2xl border border-border bg-card text-foreground shadow-2xl outline-none ${wide ? 'max-w-[680px]' : 'max-w-[440px]'}`}>
+        style={position ? {
+          position: 'fixed', top: 0, left: 0,
+          transform: `translate(clamp(0px, ${position.x}px, 100dvw - 100%), clamp(0px, ${position.y}px, 100dvh - 100%))`,
+        } : undefined}
+        className={`pointer-events-auto flex ${draggable ? 'max-h-[74dvh]' : 'max-h-[calc(100dvh-2rem)]'} w-[calc(100dvw-2rem)] flex-col overflow-hidden rounded-2xl border border-border bg-card text-foreground shadow-2xl outline-none ${wide ? 'max-w-[680px]' : 'max-w-[440px]'}`}>
         <div className={`flex shrink-0 items-center gap-2 border-b border-border/60 px-4 py-2.5 ${draggable ? 'cursor-grab touch-none select-none active:cursor-grabbing' : ''}`}
           onPointerDown={startDrag} onPointerMove={moveDrag} onLostPointerCapture={() => { drag.current = null; }}>
           <h2 id={titleId} className="flex-1 text-sm font-semibold">{title}</h2>
