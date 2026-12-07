@@ -123,7 +123,7 @@ sudo env MOSS_PUBLIC_HOST=10.0.1.181 bash install.sh
 默认生成自签名证书，客户端需信任证书或换成正式证书。
 
 `install.sh` 默认使用 `.env.example` 中的发布镜像；可用 `MOSS_SERVER_IMAGE`
-和 `MOSS_WEB_IMAGE` 指定版本。要部署尚未发布的源码改动，使用下面的源码构建入口。
+和 `MOSS_WEB_IMAGE` 指定版本。单独升级 Go 控制面时可设置 `MOSS_CONTROL_IMAGE`，它只覆盖 `server` 服务的镜像。要部署尚未发布的源码改动，使用下面的源码构建入口。
 
 ### 在 Linux 自动编译当前源码
 
@@ -174,7 +174,7 @@ architecture and tag. Published release installation below still targets Linux x
 If Docker Hub is unavailable, select reachable base-image mirrors for the build:
 
 ```bash
-MOSS_SERVER_BASE_IMAGE=docker.m.daocloud.io/library/debian:bookworm-slim \
+MOSS_SERVER_BASE_IMAGE=docker.m.daocloud.io/library/alpine:3.22 \
 bash deploy/server/local.sh "$HOME/moss-server-local"
 ```
 
@@ -359,7 +359,7 @@ Moss upgrades leave the independently pinned MySQL image version unchanged.
 Check the configured connection inside the Server container:
 
 ```bash
-docker compose exec server /opt/moss/node/bin/node /opt/moss/app/bin/moss-server.mjs db check
+docker compose exec server /opt/moss/app/bin/moss-server db check
 ```
 
 Direct program startup defaults to SQLite at `${MOSS_SERVER_HOME}/moss-server.db`

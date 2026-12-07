@@ -28,7 +28,7 @@ trap 'rm -rf "$STAGE_DIR"' EXIT
 "$SCRIPT_DIR/prepare-image-context.sh" "$VERSION" "$ARCH" "$REPO_DIR/dist/server-image"
 docker buildx build --platform "linux/$ARCH" \
   --build-arg "MOSS_VERSION=$VERSION-local" \
-  --build-arg "BASE_IMAGE=${MOSS_SERVER_BASE_IMAGE:-debian:bookworm-slim}" \
+  --build-arg "BASE_IMAGE=${MOSS_SERVER_BASE_IMAGE:-alpine:3.22}" \
   --build-arg "DOCKER_CLI_IMAGE=${MOSS_DOCKER_CLI_IMAGE:-docker:29.2.1-cli}" \
   --tag "$IMAGE" --load -f "$REPO_DIR/docker/server/Dockerfile" "$REPO_DIR"
 

@@ -27,4 +27,4 @@ for resource in skills assistants; do
   fi
 done
 
-exec /opt/moss/node/bin/node /opt/moss/app/bin/moss-server.mjs "$@"
+exec /opt/moss/app/bin/moss-server "$@"

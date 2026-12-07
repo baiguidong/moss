@@ -4,7 +4,7 @@
 
 - `src/` contains the agent runtime and CLI. Remote client code lives in `src/remote/`, and its wire protocol lives in `packages/direct-connect-protocol/`.
 - `ui/src/main.mjs` is the Electron entry point. `ui/src/renderer-react/` contains the React interface, and `ui/build/` holds desktop icons.
-- `server/src/` implements the control plane, `admin/` contains its management console, and `cloud/` manages cloud computers. Put code used by multiple runtimes in `shared/` or the relevant package under `packages/`.
+- `services/moss-server/` implements the Go control plane, `server/src/` contains its Node compatibility reference, `admin/` contains its management console, and `cloud/` manages cloud computers. Put code used by multiple runtimes in `shared/` or the relevant package under `packages/`.
 
 ## Build and run locally
 
@@ -26,9 +26,9 @@ Run `node bin/cli.js` to start the CLI or `bun run --cwd ui dev` to launch Elect
 例如，更新服务端入口时，在本地仓库根目录执行：
 
 ```sh
-bun run build:server &&
-  scp bin/moss-server.mjs root@10.0.1.181:/data/moss-server/ &&
-  ssh root@10.0.1.181 'cd /data/moss-server && docker compose cp moss-server.mjs server:/opt/moss/app/bin/moss-server.mjs && docker compose restart server && docker compose ps server'
+GOOS=linux GOARCH=amd64 bun run build:server:go bin/moss-server-linux-amd64 &&
+  scp bin/moss-server-linux-amd64 root@10.0.1.181:/data/moss-server/ &&
+  ssh root@10.0.1.181 'cd /data/moss-server && docker compose cp moss-server-linux-amd64 server:/opt/moss/app/bin/moss-server.next && docker compose exec -T server mv /opt/moss/app/bin/moss-server.next /opt/moss/app/bin/moss-server && docker compose restart server && docker compose ps server'
 ```
 
 更新 WebUI 页面时，先用 `ssh root@10.0.1.181 'docker ps'` 确认承载目标用户页面的 WebUI 容器。用 `scp` 上传 WebUI 构建产物后，在主机上用 `docker cp` 复制到该容器对应的运行路径，再用 `docker restart` 重启并打开页面验证。直接写入容器的文件会保留到容器重建为止。

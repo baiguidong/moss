@@ -1,0 +1,348 @@
+[
+  {
+    "through": 0,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS organizations (\n    id TEXT PRIMARY KEY,\n    name TEXT NOT NULL,\n    created_at INTEGER NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS departments (\n    id TEXT PRIMARY KEY,\n    org_id TEXT NOT NULL REFERENCES organizations(id),\n    parent_id TEXT REFERENCES departments(id),\n    name TEXT NOT NULL,\n    token_limit INTEGER,\n    created_at INTEGER NOT NULL,\n    updated_at INTEGER NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS users (\n    id TEXT PRIMARY KEY,\n    org_id TEXT NOT NULL REFERENCES organizations(id),\n    email TEXT NOT NULL UNIQUE,\n    name TEXT NOT NULL,\n    department_id TEXT REFERENCES departments(id),\n    role TEXT NOT NULL DEFAULT 'user',\n    status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'disabled')),\n    password_hash TEXT,\n    password_updated_at INTEGER,\n    last_login_at INTEGER,\n    token_limit INTEGER,\n    created_at INTEGER NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS roles (\n    id TEXT PRIMARY KEY,\n    org_id TEXT NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,\n    system_key TEXT,\n    name TEXT NOT NULL,\n    description TEXT NOT NULL DEFAULT '',\n    is_builtin INTEGER NOT NULL DEFAULT 0 CHECK (is_builtin IN (0, 1)),\n    created_at INTEGER NOT NULL,\n    updated_at INTEGER NOT NULL,\n    UNIQUE (org_id, name),\n    UNIQUE (org_id, system_key)\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS role_permissions (\n    role_id TEXT NOT NULL REFERENCES roles(id) ON DELETE CASCADE,\n    permission TEXT NOT NULL,\n    PRIMARY KEY (role_id, permission)\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS user_roles (\n    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n    role_id TEXT NOT NULL REFERENCES roles(id) ON DELETE CASCADE,\n    created_at INTEGER NOT NULL,\n    PRIMARY KEY (user_id, role_id)\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS oauth_identities (\n    provider_id TEXT NOT NULL,\n    subject TEXT NOT NULL,\n    user_id TEXT NOT NULL REFERENCES users(id),\n    email TEXT NOT NULL,\n    created_at INTEGER NOT NULL,\n    last_login_at INTEGER NOT NULL,\n    PRIMARY KEY (provider_id, subject),\n    UNIQUE (provider_id, user_id)\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS oauth_authorization_requests (\n    id TEXT PRIMARY KEY,\n    redirect_uri TEXT NOT NULL,\n    state TEXT NOT NULL,\n    code_challenge TEXT NOT NULL,\n    expires_at INTEGER NOT NULL,\n    password_attempts INTEGER NOT NULL DEFAULT 0\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS oauth_authorization_codes (\n    code TEXT PRIMARY KEY,\n    redirect_uri TEXT NOT NULL,\n    state TEXT NOT NULL,\n    code_challenge TEXT NOT NULL,\n    user_id TEXT NOT NULL REFERENCES users(id),\n    org_id TEXT NOT NULL REFERENCES organizations(id),\n    expires_at INTEGER NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS server_config (\n    `key` TEXT PRIMARY KEY,\n    value TEXT NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS departments_org_idx ON departments (org_id)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS departments_parent_idx ON departments (parent_id)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS users_org_idx ON users (org_id)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS users_email_idx ON users (email)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS roles_org_idx ON roles (org_id)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS user_roles_role_idx ON user_roles (role_id)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS oauth_identities_user_idx ON oauth_identities (user_id)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS oauth_authorization_requests_expiry_idx\n  ON oauth_authorization_requests (expires_at)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS oauth_authorization_codes_expiry_idx\n  ON oauth_authorization_codes (expires_at)"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS sessions (\n    session_id TEXT PRIMARY KEY,\n    transcript_session_id TEXT NOT NULL,\n    org_id TEXT NOT NULL,\n    user_id TEXT NOT NULL,\n    role TEXT NOT NULL,\n    scopes_json TEXT NOT NULL,\n    cwd TEXT NOT NULL,\n    docker_image TEXT,\n    profile_dir TEXT NOT NULL,\n    workspace_dir TEXT,\n    transcript_dir TEXT NOT NULL,\n    container_name TEXT,\n    status TEXT NOT NULL,\n    desired_state TEXT NOT NULL,\n    current_attempt_id TEXT,\n    transcript_path TEXT NOT NULL,\n    title TEXT,\n    summary TEXT,\n    assistant_name TEXT,\n    advanced_settings_json TEXT NOT NULL DEFAULT '{}',\n    auto_memory_json TEXT NOT NULL DEFAULT '{}',\n    session_memory_json TEXT NOT NULL DEFAULT '{}',\n    runtime_options_json TEXT NOT NULL DEFAULT '{}',\n    created_at INTEGER NOT NULL,\n    last_active_at INTEGER NOT NULL,\n    ended_at INTEGER,\n    deleted_at INTEGER\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS session_attempts (\n    attempt_id TEXT PRIMARY KEY,\n    session_id TEXT NOT NULL REFERENCES sessions(session_id),\n    generation INTEGER NOT NULL,\n    runtime_state TEXT NOT NULL,\n    server_instance_id TEXT,\n    runner_pid INTEGER,\n    container_name TEXT,\n    attempt_dir TEXT NOT NULL,\n    manifest_path TEXT NOT NULL,\n    attach_path TEXT,\n    resume_transcript_session_id TEXT NOT NULL,\n    started_at INTEGER NOT NULL,\n    last_heartbeat_at INTEGER,\n    stopped_at INTEGER,\n    exit_code INTEGER,\n    exit_signal TEXT,\n    stop_reason TEXT,\n    error_text TEXT,\n    UNIQUE (session_id, generation)\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS server_instances (\n    instance_id TEXT PRIMARY KEY,\n    host TEXT NOT NULL,\n    pid INTEGER,\n    started_at INTEGER NOT NULL,\n    heartbeat_at INTEGER NOT NULL,\n    stopped_at INTEGER,\n    status TEXT NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS session_events (\n    event_id TEXT PRIMARY KEY,\n    session_id TEXT NOT NULL REFERENCES sessions(session_id),\n    attempt_id TEXT,\n    event_type TEXT NOT NULL,\n    payload_json TEXT NOT NULL,\n    created_at INTEGER NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS sessions_user_idx\n  ON sessions (org_id, user_id, last_active_at DESC)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS sessions_state_idx\n  ON sessions (org_id, status, last_active_at DESC)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS attempts_session_idx\n  ON session_attempts (session_id, generation DESC)"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS agent_mail_messages (\n    id TEXT PRIMARY KEY,\n    org_id TEXT NOT NULL REFERENCES organizations(id),\n    from_user_id TEXT NOT NULL REFERENCES users(id),\n    to_user_id TEXT NOT NULL REFERENCES users(id),\n    client_message_id TEXT NOT NULL,\n    subject TEXT NOT NULL DEFAULT '',\n    content TEXT NOT NULL,\n    thread_id TEXT NOT NULL,\n    reply_to TEXT REFERENCES agent_mail_messages(id),\n    hop_count INTEGER NOT NULL DEFAULT 0,\n    status TEXT NOT NULL CHECK (status IN ('queued','leased','accepted','running','completed','failed','expired')),\n    consumer_id TEXT,\n    lease_token_hash TEXT,\n    lease_until INTEGER,\n    attempts INTEGER NOT NULL DEFAULT 0,\n    error TEXT,\n    created_at INTEGER NOT NULL,\n    expires_at INTEGER NOT NULL,\n    accepted_at INTEGER,\n    completed_at INTEGER,\n    UNIQUE(from_user_id, client_message_id)\n  )"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS agent_mail_messages_recipient_idx\n  ON agent_mail_messages (org_id, to_user_id, status, created_at)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS agent_mail_messages_sender_idx\n  ON agent_mail_messages (org_id, from_user_id, created_at DESC)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS agent_mail_messages_thread_idx\n  ON agent_mail_messages (org_id, thread_id, created_at)"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS agent_mail_deletions (\n    message_id TEXT NOT NULL REFERENCES agent_mail_messages(id) ON DELETE CASCADE,\n    user_id TEXT NOT NULL REFERENCES users(id),\n    deleted_at INTEGER NOT NULL,\n    PRIMARY KEY (message_id, user_id)\n  )"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS agent_mail_deletions_user_idx\n  ON agent_mail_deletions (user_id, deleted_at)"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS agent_mail_consumers (\n    org_id TEXT NOT NULL REFERENCES organizations(id),\n    user_id TEXT NOT NULL REFERENCES users(id),\n    consumer_id TEXT NOT NULL,\n    lease_until INTEGER NOT NULL,\n    updated_at INTEGER NOT NULL,\n    PRIMARY KEY (org_id, user_id)\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS agent_mail_acl (\n    org_id TEXT NOT NULL REFERENCES organizations(id),\n    owner_user_id TEXT NOT NULL REFERENCES users(id),\n    sender_user_id TEXT NOT NULL REFERENCES users(id),\n    mode TEXT NOT NULL CHECK (mode IN ('blocked','manual','auto')),\n    updated_at INTEGER NOT NULL,\n    PRIMARY KEY (org_id, owner_user_id, sender_user_id)\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS openim_bindings (\n    id TEXT PRIMARY KEY,\n    org_id TEXT NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,\n    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n    instance_id TEXT NOT NULL,\n    openim_user_id TEXT NOT NULL,\n    profile_hash TEXT NOT NULL DEFAULT '',\n    provisioned_at INTEGER,\n    created_at INTEGER NOT NULL,\n    updated_at INTEGER NOT NULL,\n    UNIQUE (instance_id, user_id),\n    UNIQUE (instance_id, openim_user_id)\n  )"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS openim_bindings_org_idx\n  ON openim_bindings (org_id, instance_id)"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS openim_group_bindings (\n    id TEXT PRIMARY KEY,\n    org_id TEXT NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,\n    instance_id TEXT NOT NULL,\n    openim_group_id TEXT NOT NULL,\n    created_by_user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n    created_at INTEGER NOT NULL,\n    updated_at INTEGER NOT NULL,\n    UNIQUE (instance_id, openim_group_id)\n  )"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS openim_group_bindings_org_idx\n  ON openim_group_bindings (org_id, instance_id)"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS ragflow_bindings (\n    id TEXT PRIMARY KEY,\n    org_id TEXT NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,\n    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n    instance_id TEXT NOT NULL,\n    ragflow_username TEXT NOT NULL,\n    ragflow_user_id TEXT,\n    created_at INTEGER NOT NULL,\n    updated_at INTEGER NOT NULL,\n    UNIQUE (instance_id, user_id),\n    UNIQUE (instance_id, ragflow_username)\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS ragflow_audit_events (\n    id TEXT PRIMARY KEY,\n    org_id TEXT NOT NULL,\n    actor_user_id TEXT NOT NULL,\n    target_user_id TEXT NOT NULL,\n    action TEXT NOT NULL,\n    created_at INTEGER NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS ragflow_bindings_org_idx\n  ON ragflow_bindings (org_id, instance_id)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS ragflow_audit_org_idx\n  ON ragflow_audit_events (org_id, created_at)"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS cloud_settings (`key` TEXT PRIMARY KEY, value TEXT NOT NULL)"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS cloud_files (\n    id TEXT PRIMARY KEY, orgId TEXT NOT NULL, ownerUserId TEXT NOT NULL, parentId TEXT NOT NULL,\n    name TEXT NOT NULL, kind TEXT NOT NULL, size INTEGER NOT NULL, revision TEXT NOT NULL,\n    objectKey TEXT NOT NULL, state TEXT NOT NULL, createdAt INTEGER NOT NULL, updatedAt INTEGER NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE UNIQUE INDEX IF NOT EXISTS cloud_names ON cloud_files(orgId,ownerUserId,parentId,name) WHERE state IN ('ready','pending')"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS cloud_children ON cloud_files(orgId,ownerUserId,parentId,state,id)"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS cloud_uploads (\n    id TEXT PRIMARY KEY, orgId TEXT NOT NULL, ownerUserId TEXT NOT NULL, fileId TEXT NOT NULL,\n    requestKey TEXT NOT NULL, signature TEXT NOT NULL, size INTEGER NOT NULL, partSize INTEGER NOT NULL,\n    s3Id TEXT, state TEXT NOT NULL, expiresAt INTEGER NOT NULL,\n    UNIQUE(orgId,ownerUserId,requestKey)\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS cloud_parts (\n    uploadId TEXT NOT NULL, number INTEGER NOT NULL, size INTEGER NOT NULL, etag TEXT NOT NULL,\n    PRIMARY KEY(uploadId,number)\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS cloud_multipart_cleanup (uploadId TEXT PRIMARY KEY, dueAt INTEGER NOT NULL)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS users_department_idx ON users (department_id)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS oauth_authorization_codes_state_idx ON oauth_authorization_codes (state)"
+      }
+    ]
+  },
+  {
+    "through": 1,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS cron_tasks (\n    id TEXT PRIMARY KEY, org_id TEXT NOT NULL, user_id TEXT NOT NULL,\n    owner_session_id TEXT NOT NULL, execution_session_id TEXT,\n    cron VARCHAR(255) NOT NULL, timezone VARCHAR(128) NOT NULL, prompt TEXT NOT NULL,\n    recurring INTEGER NOT NULL, enabled INTEGER NOT NULL DEFAULT 1,\n    status VARCHAR(32) NOT NULL DEFAULT 'idle', created_at BIGINT NOT NULL,\n    next_run_at BIGINT, last_fired_at BIGINT, last_completed_at BIGINT,\n    last_error TEXT, run_id TEXT, run_host TEXT, lease_until BIGINT,\n    agent_id TEXT\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS cron_session_links (\n    session_id TEXT PRIMARY KEY, task_id TEXT NOT NULL, source_session_id TEXT NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS cron_due_idx ON cron_tasks (enabled, next_run_at)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS cron_user_idx ON cron_tasks (org_id, user_id)"
+      }
+    ]
+  },
+  {
+    "through": 7,
+    "steps": [
+      {
+        "sql": "ALTER TABLE users ADD COLUMN deleted_at BIGINT",
+        "missingColumn": "users.deleted_at"
+      }
+    ]
+  },
+  {
+    "through": 7,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS usage_events (\n    org_id TEXT NOT NULL, event_key TEXT NOT NULL,\n    user_id TEXT NOT NULL, session_id TEXT NOT NULL,\n    occurred_at BIGINT NOT NULL, day VARCHAR(10) NOT NULL,\n    input_tokens BIGINT NOT NULL, output_tokens BIGINT NOT NULL,\n    cache_read_tokens BIGINT NOT NULL, cache_write_tokens BIGINT NOT NULL,\n    PRIMARY KEY (org_id, event_key)\n  )"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS usage_user_day_idx\n      ON usage_events (org_id, user_id, day)"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS usage_metadata (\n    id INTEGER PRIMARY KEY, timezone VARCHAR(128) NOT NULL\n  )"
+      },
+      {
+        "sql": "INSERT OR IGNORE INTO usage_metadata (id, timezone) VALUES (1, ?)",
+        "timezone": true
+      }
+    ]
+  },
+  {
+    "through": 7,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS cloud_shares (\n    id TEXT PRIMARY KEY, orgId TEXT NOT NULL, ownerUserId TEXT NOT NULL,\n    fileId TEXT NOT NULL, revision TEXT NOT NULL, name TEXT NOT NULL, size BIGINT NOT NULL,\n    tokenHash VARCHAR(64) NOT NULL UNIQUE, secret TEXT NOT NULL, codeHash TEXT,\n    requestKey TEXT NOT NULL, signature VARCHAR(64) NOT NULL,\n    createdAt BIGINT NOT NULL, expiresAt BIGINT, revokedAt BIGINT,\n    UNIQUE (orgId, ownerUserId, requestKey)\n  )"
+      },
+      {
+        "sql": "INSERT OR IGNORE INTO role_permissions (role_id,permission) SELECT r.id,'cloud-storage:share' FROM roles r WHERE r.system_key IN ('user','dept_admin') AND EXISTS (SELECT 1 FROM role_permissions p WHERE p.role_id=r.id AND p.permission='cloud-storage:read')"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS cloud_shares_owner\n      ON cloud_shares (orgId, ownerUserId, createdAt, id)"
+      }
+    ]
+  },
+  {
+    "through": 7,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS hosts (\n    id VARCHAR(128) PRIMARY KEY, org_id VARCHAR(128) NOT NULL, user_id VARCHAR(128) NOT NULL,\n    name VARCHAR(255) NOT NULL, kind VARCHAR(16) NOT NULL, version VARCHAR(128) NOT NULL,\n    platform VARCHAR(32) NOT NULL, epoch VARCHAR(128) NOT NULL, status_json TEXT NOT NULL,\n    last_seen BIGINT NOT NULL, created_at BIGINT NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS host_commands (\n    id VARCHAR(128) PRIMARY KEY, host_id VARCHAR(128) NOT NULL, org_id VARCHAR(128) NOT NULL,\n    actor_id VARCHAR(128) NOT NULL, action VARCHAR(32) NOT NULL, input_json TEXT NOT NULL,\n    state VARCHAR(16) NOT NULL, epoch VARCHAR(128), result_json TEXT,\n    created_at BIGINT NOT NULL, expires_at BIGINT NOT NULL, updated_at BIGINT NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS host_policies (\n    org_id VARCHAR(128) PRIMARY KEY, revision BIGINT NOT NULL, settings_json TEXT NOT NULL,\n    actor_id VARCHAR(128) NOT NULL, updated_at BIGINT NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS host_credentials (\n    token_hash VARCHAR(64) PRIMARY KEY, host_id VARCHAR(128) NOT NULL,\n    created_at BIGINT NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS host_access (\n    host_id VARCHAR(128) PRIMARY KEY, revoked INTEGER NOT NULL, actor_id VARCHAR(128) NOT NULL, updated_at BIGINT NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS host_mailboxes (\n    org_id VARCHAR(128) NOT NULL, user_id VARCHAR(128) NOT NULL, host_id VARCHAR(128) NOT NULL,\n    PRIMARY KEY (org_id,user_id)\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS host_schedules (\n    id VARCHAR(128) PRIMARY KEY, host_id VARCHAR(128) NOT NULL, org_id VARCHAR(128) NOT NULL,\n    revision BIGINT NOT NULL, config_json TEXT NOT NULL, deleted INTEGER NOT NULL,\n    applied_revision BIGINT NOT NULL, error TEXT, updated_at BIGINT NOT NULL\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS host_archives (\n    host_id VARCHAR(128) PRIMARY KEY, actor_id VARCHAR(128) NOT NULL, archived_at BIGINT NOT NULL\n  )"
+      }
+    ]
+  },
+  {
+    "through": 8,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS oauth_refresh_tokens (\n    token_hash VARCHAR(64) PRIMARY KEY,\n    session_id VARCHAR(64) NOT NULL,\n    client_id VARCHAR(191) NOT NULL,\n    user_id VARCHAR(128) NOT NULL,\n    org_id VARCHAR(128) NOT NULL,\n    password_updated_at BIGINT,\n    idle_expires_at BIGINT NOT NULL,\n    absolute_expires_at BIGINT NOT NULL,\n    consumed_at BIGINT,\n    revoked INTEGER NOT NULL DEFAULT 0)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS oauth_refresh_session_idx ON oauth_refresh_tokens (session_id)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS oauth_refresh_expiry_idx ON oauth_refresh_tokens (absolute_expires_at)"
+      }
+    ]
+  },
+  {
+    "through": 9,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS server_apps (\n    id VARCHAR(64) PRIMARY KEY,\n    org_id VARCHAR(128) NOT NULL,\n    product VARCHAR(100) NOT NULL,\n    release_json TEXT NOT NULL,\n    state VARCHAR(16) NOT NULL,\n    secret_ref VARCHAR(64),\n    UNIQUE(org_id, product)\n  )"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS server_app_audit (id VARCHAR(64) PRIMARY KEY,\n    org_id VARCHAR(128) NOT NULL,\n    user_id VARCHAR(128) NOT NULL,\n    instance_id VARCHAR(64) NOT NULL,\n    session_ref VARCHAR(128) NOT NULL,\n    operation VARCHAR(128) NOT NULL,\n    outcome VARCHAR(32) NOT NULL,\n    created_at BIGINT NOT NULL)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS server_app_audit_org_time ON server_app_audit(org_id, created_at)"
+      }
+    ]
+  },
+  {
+    "through": 10,
+    "steps": [
+      {
+        "sql": "ALTER TABLE server_apps ADD COLUMN revision INTEGER NOT NULL DEFAULT 1",
+        "missingColumn": "server_apps.revision"
+      },
+      {
+        "sql": "ALTER TABLE server_apps ADD COLUMN generation INTEGER NOT NULL DEFAULT 1",
+        "missingColumn": "server_apps.generation"
+      },
+      {
+        "sql": "ALTER TABLE server_apps ADD COLUMN pending_json TEXT",
+        "missingColumn": "server_apps.pending_json"
+      },
+      {
+        "sql": "ALTER TABLE server_apps ADD COLUMN previous_json TEXT",
+        "missingColumn": "server_apps.previous_json"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS server_app_market (\n    source VARCHAR(64) PRIMARY KEY, catalog MEDIUMTEXT NOT NULL,\n    signature VARCHAR(128) NOT NULL, verified_at BIGINT NOT NULL\n  )"
+      }
+    ]
+  },
+  {
+    "through": 11,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS server_app_bindings (token_hash VARCHAR(64) PRIMARY KEY, org_id VARCHAR(128) NOT NULL,\n    user_id VARCHAR(128) NOT NULL, instance_id VARCHAR(64) NOT NULL, session_ref VARCHAR(128) NOT NULL,\n    generation INTEGER NOT NULL, expires_at BIGINT NOT NULL, revoked INTEGER NOT NULL DEFAULT 0)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS app_binding_expiry ON server_app_bindings(expires_at)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS app_binding_instance ON server_app_bindings(instance_id)"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS server_app_audiences (\n    instance_id VARCHAR(64) PRIMARY KEY, policy TEXT NOT NULL\n  )"
+      }
+    ]
+  },
+  {
+    "through": 12,
+    "steps": [
+      {
+        "sql": "CREATE TABLE server_apps_named (\n        id VARCHAR(64) PRIMARY KEY, org_id VARCHAR(128) NOT NULL, product VARCHAR(100) NOT NULL,\n        release_json TEXT NOT NULL, state VARCHAR(16) NOT NULL, secret_ref VARCHAR(64),\n        revision INTEGER NOT NULL DEFAULT 1, generation INTEGER NOT NULL DEFAULT 1,\n        pending_json TEXT, previous_json TEXT, instance_name VARCHAR(64) NOT NULL DEFAULT '',\n        UNIQUE(org_id, product, instance_name))",
+        "missingColumn": "server_apps.instance_name"
+      },
+      {
+        "sql": "INSERT INTO server_apps_named (id,org_id,product,release_json,state,secret_ref,revision,generation,pending_json,previous_json) SELECT id,org_id,product,release_json,state,secret_ref,revision,generation,pending_json,previous_json FROM server_apps",
+        "missingColumn": "server_apps.instance_name"
+      },
+      {
+        "sql": "DROP TABLE server_apps",
+        "missingColumn": "server_apps.instance_name"
+      },
+      {
+        "sql": "ALTER TABLE server_apps_named RENAME TO server_apps",
+        "missingColumn": "server_apps.instance_name"
+      },
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS server_app_release_hashes (\n    source VARCHAR(64) NOT NULL, product VARCHAR(100) NOT NULL, version VARCHAR(32) NOT NULL,\n    digest VARCHAR(64) NOT NULL, PRIMARY KEY(source, product, version))"
+      }
+    ]
+  },
+  {
+    "through": 13,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS server_app_tool_audiences (\n    instance_id VARCHAR(64) NOT NULL, tool_name TEXT NOT NULL, policy TEXT NOT NULL,\n    PRIMARY KEY(instance_id,tool_name))"
+      }
+    ]
+  }
+]

@@ -206,7 +206,7 @@ try {
     const originalHashes = await Promise.all(preservedFiles.map(path => hashFile(join(home, path))))
     // Probe reencrypts the credential document with fresh nonces. Compare the
     // actual Silo credential fingerprint without logging either credential.
-    const credentialFingerprint = () => createHash('sha256').update(compose('exec', '-T', 'server', '/opt/moss/node/bin/node', '/opt/moss/app/bin/moss-server.mjs', 'cloud-storage', 'init-credentials')).digest('hex')
+    const credentialFingerprint = () => createHash('sha256').update(compose('exec', '-T', 'server', '/opt/moss/app/bin/moss-server', 'cloud-storage', 'init-credentials')).digest('hex')
     const originalCredentials = credentialFingerprint()
     execFileSync('bash', [fileURLToPath(new URL('../../deploy/server/local.sh', import.meta.url)), home], { stdio: 'inherit', timeout: 15 * 60000 })
     await waitReady()

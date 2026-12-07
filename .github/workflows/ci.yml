@@ -80,6 +80,20 @@ jobs:
       - name: Build all Node targets
         run: bun run build:node
 
+      - name: Verify Go control plane against the Node reference
+        env:
+          MOSS_PARITY_FRESH_GO: '1'
+        run: |
+          go -C services/moss-server generate ./...
+          git diff --exit-code -- services/moss-server/schema
+          go -C services/moss-server test -race ./...
+          go -C services/moss-server vet ./...
+          bun run build:server:go
+          go -C services/server-app-gateway build -o "$RUNNER_TEMP/moss-app-gateway" .
+          go -C services/server-app-gateway build -o "$RUNNER_TEMP/finance-demo" ./cmd/finance-demo
+          go -C services/cloud-worker build -o "$RUNNER_TEMP/web-gateway" ./cmd/web-gateway
+          node server/scripts/test-go-control-plane.mjs bin/moss-server.mjs bin/moss-server-go "$RUNNER_TEMP/moss-app-gateway" "$RUNNER_TEMP/finance-demo" "$RUNNER_TEMP/web-gateway"
+
   package-macos-arm64:
     runs-on: macos-latest
     needs: quality
@@ -227,6 +241,4 @@ jobs:
             --tag "$SERVER_IMAGE" \
             --load \
             -f docker/server/Dockerfile .
-          docker run --rm --entrypoint /opt/moss/node/bin/node \
-            "$SERVER_IMAGE" --no-warnings -e \
-            "require('node:sqlite'); require('sharp')"
+          docker run --rm "$SERVER_IMAGE" db check
