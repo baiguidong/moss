@@ -135,13 +135,13 @@ def exercise(image, web_image):
     run("bash", "-ec", 'source "$1"; prepare_gateway_renderer "$2" "$3"',
         "extract", root / "deploy/server/scripts/common.sh", image_id, directory / "assets")
     renderer = directory / "assets" / image_id.split(":")[1]
-    docker("run", "-d", "--name", gw, *common, "--entrypoint", "/usr/local/bin/moss-web-gateway",
+    docker("run", "-d", "--name", gw, *common,
            "-p", "127.0.0.1::43128", "-e", "MOSS_WEB_ORIGIN=" + origin, "-e", "MOSS_WEB_AUTH_SERVER=" + origin,
            "-e", "MOSS_LOCAL_WORKER_ENABLED=0", "-e", "MOSS_WEB_IMAGE_ID=" + image_id,
            "-e", "SSL_CERT_FILE=/run/moss-control.crt", "-e", "MOSS_WORKER_ADMIN_SOCKET=/run/admin/admin.sock",
            "-v", str(directory / "control.crt") + ":/run/moss-control.crt:ro",
            "-v", str(directory / "admin") + ":/run/admin", "-v", str(directory / "state") + ":/state",
-           "-v", str(renderer) + ":/renderer:ro", image)
+           "-v", str(renderer) + ":/renderer:ro", image, "web-gateway")
     wait_gateway()
     assert ok("/")[1] == (renderer / "index.html").read_bytes()
     assert ok("/m")[1] == (renderer / "m/index.html").read_bytes()
@@ -153,7 +153,7 @@ def exercise(image, web_image):
            "--sysctl", "net.ipv4.ip_forward=0", "-v", str(private) + ":/worker",
            "-v", name + "-ws:/state", "-v", name + "-snap:/snapshots",
            "-v", "/var/run/docker.sock:/var/run/docker.sock", image, "-ec",
-           "until test -f /worker/start; do sleep 0.1; done; exec /usr/local/bin/moss-cloud-worker")
+           "until test -f /worker/start; do sleep 0.1; done; exec /usr/local/bin/moss-server-entrypoint worker")
     # Sign for the address actually allocated to the node on this Docker Engine.
     address = docker("inspect", "-f", "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}", worker)
     cert(private, "server", "test-worker", "IP:" + address)
@@ -174,7 +174,7 @@ def exercise(image, web_image):
     assert admin("/workers")[0]["online"]
     print("Shared Alpine image, gateway assets, ticket join and mTLS passed.", flush=True)
     for container, exe in [(gw, "moss-web-gateway"), (worker, "moss-cloud-worker")]:
-        assert docker("exec", container, "readlink", "/proc/1/exe") == "/usr/local/bin/" + exe
+        assert docker("exec", container, "readlink", "/proc/1/exe") == "/opt/moss/app/bin/" + exe
         docker("exec", container, "sh", "-ec", "test -s /etc/alpine-release && ! command -v node")
     fields, _ = ok("/api/desktop/login", "{}", {"Origin": origin, "Authorization": "Bearer test-token"})
     cookie = fields["Set-Cookie"].split(";")[0]

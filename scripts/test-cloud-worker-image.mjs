@@ -79,7 +79,7 @@ try {
     '--sysctl', 'net.ipv4.ip_forward=0', '-p', '127.0.0.1::9443', '-v', '/var/run/docker.sock:/var/run/docker.sock',
     '-v', volumes[0] + ':/state', '-v', volumes[1] + ':/snapshots',
     ...['server.crt', 'server.key', 'binding.json'].flatMap(file => ['-v', path.join(dir, file) + ':/worker/' + file + ':ro']),
-    '-e', 'MOSS_WEB_IMAGE=' + webImage, '-e', 'MOSS_CLOUD_STARTUP_TIMEOUT_SECONDS=120', workerImage);
+    '-e', 'MOSS_WEB_IMAGE=' + webImage, '-e', 'MOSS_CLOUD_STARTUP_TIMEOUT_SECONDS=120', workerImage, 'worker');
   await ready();
   assert.deepEqual(await request('/v1/environments'), []);
   await request('/api/desktop/login', {}, true);
@@ -98,7 +98,7 @@ try {
   await request('/api/desktop/login', {}, true);
   const [after] = await request('/v1/environments');
   assert.equal(after.containerId, row.containerId); assert.equal(after.state, 'ready');
-  await docker('exec', name, 'sh', '-ec', 'test -s /etc/alpine-release && ! command -v node && test "$(readlink /proc/1/exe)" = /usr/local/bin/moss-cloud-worker');
+  await docker('exec', name, 'sh', '-ec', 'test -s /etc/alpine-release && ! command -v node && test "$(readlink /proc/1/exe)" = /opt/moss/app/bin/moss-cloud-worker');
   console.log('Alpine Worker passed mTLS, login, Host readiness, stop and same-container restart.');
 } finally {
   control?.closeAllConnections(); control?.close();

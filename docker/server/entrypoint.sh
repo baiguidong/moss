@@ -1,5 +1,27 @@
 #!/bin/sh
 set -eu
+bin=/opt/moss/app/bin
+case "${1:-}" in
+  server)
+    shift
+    case "${1:-}" in
+      app-host|app-gateway)
+        service="server-$1"
+        shift
+        exec "$bin/$service" "$@"
+        ;;
+    esac
+    ;;
+  worker)
+    shift
+    exec "$bin/moss-cloud-worker" "$@"
+    ;;
+  web-gateway)
+    shift
+    exec "$bin/moss-web-gateway" "$@"
+    ;;
+esac
+
 umask 077
 
 server_home="${MOSS_SERVER_HOME:-/var/lib/moss-server}"
@@ -27,4 +49,4 @@ for resource in skills assistants; do
   fi
 done
 
-exec /opt/moss/app/bin/moss-server "$@"
+exec /sbin/tini -- "$bin/moss-server" "$@"

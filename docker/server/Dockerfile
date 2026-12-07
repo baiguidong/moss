@@ -15,7 +15,8 @@ COPY docker/server/entrypoint.sh /usr/local/bin/moss-server-entrypoint
 RUN chmod +x /usr/local/bin/moss-server-entrypoint \
   && test -x /opt/moss/app/bin/moss-server
 
-ENV MOSS_IMAGE_VERSION="$MOSS_VERSION" \
+ENV PATH="/opt/moss/app/bin:${PATH}" \
+    MOSS_IMAGE_VERSION="$MOSS_VERSION" \
     MOSS_SERVER_HOME=/var/lib/moss-server \
     MOSS_SERVER_ASSET_ROOT=/var/lib/moss-server/container-app \
     MOSS_HOME=/var/lib/moss-server \
@@ -24,6 +25,7 @@ ENV MOSS_IMAGE_VERSION="$MOSS_VERSION" \
     MOSS_HIDE_BOOTSTRAP_SECRETS=1
 
 WORKDIR /opt/moss/app
-EXPOSE 43127
+EXPOSE 43127 43128 9443
 
-ENTRYPOINT ["/sbin/tini", "--", "/usr/local/bin/moss-server-entrypoint"]
+ENTRYPOINT ["/usr/local/bin/moss-server-entrypoint"]
+CMD ["server"]

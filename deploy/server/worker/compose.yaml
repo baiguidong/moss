@@ -1,7 +1,8 @@
 services:
   worker:
     container_name: moss-cloud-worker
-    image: ${MOSS_WORKER_IMAGE:?}
+    image: ${MOSS_SERVER_IMAGE:?}
+    command: [worker]
     user: '0:0'
     ports: ["${MOSS_WORKER_ADDRESS}:9443:9443"]
     environment:

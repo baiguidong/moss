@@ -14,7 +14,7 @@ bash install-moss-server.sh --help | grep -q 'download'
 if bash install-moss-server.sh --invalid; then exit 1; fi
 
 cp "$root/deploy/server/compose.yaml" moss-server
-sed -E '/^MOSS_(SERVER|WEB|WORKER)_IMAGE=/s/:latest$/:1.2.3/' \
+sed -E '/^MOSS_(SERVER|WEB)_IMAGE=/s/:latest$/:1.2.3/' \
   "$root/deploy/server/.env.example" > moss-server/.env.example
 cat > moss-server/install.sh <<'INSTALL'
 set -eu
@@ -68,12 +68,13 @@ grep -Fxq 'node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47e
 grep -Fxq moss-offline/app-node:1.2.3 bundle/images.tar
 diff <(grep -v '^node:' pulled) <(grep -v '^moss-offline/app-node:' bundle/images.tar)
 for image in 'redis:latest' 'calciumion/new-api:latest' 'ghcr.io/baiguidong/moss-webui:1.2.3' \
-  'ghcr.io/baiguidong/moss-cloud-worker:1.2.3' \
   'ghcr.io/baiguidong/moss-server:1.2.3' 'mysql:8.4.8' 'docker.m.daocloud.io/library/nginx:alpine' \
   'docker.1ms.run/pgsty/silo:RELEASE.2026-08-06T00-00-00Z'; do
   grep -Fxq "$image" pulled
 done
 (cd bundle && sha256sum -c SHA256SUMS)
+CHECK_OFFLINE_APT=0 bash install-moss-server.sh download --role worker --bundle worker-bundle
+diff <(printf '%s\n' ghcr.io/baiguidong/moss-webui:1.2.3 ghcr.io/baiguidong/moss-server:1.2.3) worker-bundle/images.tar
 
 if FAIL_IMAGE=redis:latest bash install-moss-server.sh download --bundle partial; then exit 1; fi
 [[ ! -e partial ]]

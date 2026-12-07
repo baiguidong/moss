@@ -80,9 +80,9 @@ unpack_deployment() {
     { print "Unexpected deployment path: " $0 > "/dev/stderr"; exit 1 }'
   tar -xzf "$dir/$archive" -C "$stage_dir"
   local image_prefix="ghcr.io/${REPOSITORY%%/*}"
-  export MOSS_SERVER_IMAGE="$image_prefix/moss-server:$VERSION" MOSS_WEB_IMAGE="$image_prefix/moss-webui:$VERSION" MOSS_WORKER_IMAGE="$image_prefix/moss-cloud-worker:$VERSION"
+  export MOSS_SERVER_IMAGE="$image_prefix/moss-server:$VERSION" MOSS_WEB_IMAGE="$image_prefix/moss-webui:$VERSION"
   local key
-  for key in MOSS_SERVER_IMAGE MOSS_WEB_IMAGE MOSS_WORKER_IMAGE; do
+  for key in MOSS_SERVER_IMAGE MOSS_WEB_IMAGE; do
     grep -Fxq "$key=${!key}" "$stage_dir/moss-server/.env.example" || die "release does not pin $key to $VERSION"
   done
 }
@@ -129,9 +129,9 @@ if [[ "$action" == download ]]; then
   unpack_deployment "$bundle"
   # A bundle uses the release defaults, independently of the preparing machine.
   if [[ "$role" == worker ]]; then
-    printf '%s\n' "$MOSS_WEB_IMAGE" "$MOSS_WORKER_IMAGE" > "$stage_dir/images"
+    printf '%s\n' "$MOSS_WEB_IMAGE" "$MOSS_SERVER_IMAGE" > "$stage_dir/images"
   else
-    release_compose=(env -u MYSQL_IMAGE -u NGINX_IMAGE -u MINIO_IMAGE -u MOSS_CONTROL_IMAGE
+    release_compose=(env -u MYSQL_IMAGE -u NGINX_IMAGE -u MINIO_IMAGE
       -u MOSS_APP_NODE_IMAGE -u MOSS_BUNDLED_APP_NODE_IMAGE docker compose --project-directory "$stage_dir/moss-server"
       --env-file "$stage_dir/moss-server/.env.example" -f "$stage_dir/moss-server/compose.yaml" --profile '*')
     "${release_compose[@]}" config --images > "$stage_dir/images"

@@ -34,12 +34,17 @@ if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; 
     and (.services | keys | sort) == ["cloud-worker", "mysql", "new-api", "new-api-database-init", "new-api-oidc-init", "new-api-user-sync", "nginx", "redis", "server", "server-app-gateway", "server-app-host", "silo", "web-gateway"]
     and (.services["server-app-host"].volumes | any(.target == "/var/run/docker.sock"))
     and (.services["server-app-gateway"].ports // [] | length) == 0
-    and .services["server-app-host"].entrypoint == ["/opt/moss/app/bin/server-app-host"]
+    and .services["server-app-host"].command == ["server", "app-host"]
+    and .services["server-app-gateway"].command == ["server", "app-gateway"]
+    and .services.server.command == ["server"]
     and .services["server-app-host"].image == .services.server.image
     and .services.silo.image == "docker.1ms.run/pgsty/silo:RELEASE.2026-08-06T00-00-00Z"
     and (.services.server.networks["moss-integration"].aliases | index("moss-server")) != null
     and .services["web-gateway"].image == .services["cloud-worker"].image
-    and .services["web-gateway"].entrypoint == ["/usr/local/bin/moss-web-gateway"]
+    and .services["web-gateway"].command == ["web-gateway"]
+    and .services["cloud-worker"].command == ["worker"]
+    and .services["cloud-worker"].image == .services.server.image
+    and .services["server-app-gateway"].image == .services.server.image
     and (.services["web-gateway"].volumes | any(.target == "/renderer" and .read_only))
     and (.services["web-gateway"].volumes | any(.target == "/state"))
     and .services["web-gateway"].sysctls["net.ipv4.ip_forward"] == "0"

@@ -20,7 +20,6 @@ case "$ARCH" in
 esac
 VERSION="$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).version' "$REPO_DIR/package.json")"
 IMAGE="${MOSS_LOCAL_SERVER_IMAGE:-moss-server:local-$ARCH}"
-WORKER_IMAGE="${MOSS_LOCAL_WORKER_IMAGE:-moss-cloud-worker:local-$ARCH}"
 STAGE_DIR="$(mktemp -d)"
 trap 'rm -rf "$STAGE_DIR"' EXIT
 
@@ -31,8 +30,6 @@ docker buildx build --platform "linux/$ARCH" \
   --build-arg "BASE_IMAGE=${MOSS_SERVER_BASE_IMAGE:-alpine:3.22}" \
   --build-arg "DOCKER_CLI_IMAGE=${MOSS_DOCKER_CLI_IMAGE:-docker:29.2.1-cli}" \
   --tag "$IMAGE" --load -f "$REPO_DIR/docker/server/Dockerfile" "$REPO_DIR"
-
-docker buildx build --platform "linux/$ARCH" --tag "$WORKER_IMAGE" --load "$REPO_DIR/services/cloud-worker"
 
 install -d -m 0700 "$DEPLOY_DIR"
 DEPLOY_DIR="$(cd "$DEPLOY_DIR" && pwd -P)"
@@ -46,7 +43,7 @@ if [[ ! -f "$DEPLOY_DIR/.env" ]]; then
   export COMPOSE_PROJECT_NAME="${COMPOSE_PROJECT_NAME:-moss-local}"
   export MOSS_INTEGRATION_NETWORK="${MOSS_INTEGRATION_NETWORK:-$COMPOSE_PROJECT_NAME-integrations}"
 fi
-export MOSS_SERVER_HOME="$DEPLOY_DIR" MOSS_SERVER_IMAGE="$IMAGE" MOSS_WORKER_IMAGE="$WORKER_IMAGE"
+export MOSS_SERVER_HOME="$DEPLOY_DIR" MOSS_SERVER_IMAGE="$IMAGE"
 "$DEPLOY_DIR/configure.sh" >/dev/null
 
 # Pull missing dependencies only. The Server image always comes from this build.

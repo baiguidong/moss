@@ -71,7 +71,7 @@ cd /opt/moss-offline
 sudo bash install-moss-server.sh
 ```
 
-整目录包含同版本安装脚本和部署包、Docker Engine 和 Compose、Ubuntu 工具及其依赖，以及该版 Compose 所有配置下的 linux/amd64 镜像，包括 Server、Worker、WebUI、业务 App 使用的 Node 运行镜像、MySQL、New API、Redis、Nginx 和 Silo。默认生成目录为 `moss-server-offline-<版本>-linux-amd64`。安装器优先检查当前目录和脚本旁的离线包，也可用 `--bundle DIR` 指定路径。校验失败会报错。离线安装从本地软件源补齐缺失工具，导入镜像后禁止 Compose 拉取。离线设置保存在安装目录的 `.env`，之后运行 `start.sh` 仍使用本机镜像。全新主机使用 Ubuntu Server x86_64（systemd、APT、Bash、tar、sha256sum）。
+整目录包含同版本安装脚本和部署包、Docker Engine 和 Compose、Ubuntu 工具及其依赖，以及该版 Compose 所有配置下的 linux/amd64 镜像，包括 Server（含 Worker 和两个 Gateway）、WebUI、业务 App 使用的 Node 运行镜像、MySQL、New API、Redis、Nginx 和 Silo。默认生成目录为 `moss-server-offline-<版本>-linux-amd64`。安装器优先检查当前目录和脚本旁的离线包，也可用 `--bundle DIR` 指定路径。校验失败会报错。离线安装从本地软件源补齐缺失工具，导入镜像后禁止 Compose 拉取。离线设置保存在安装目录的 `.env`，之后运行 `start.sh` 仍使用本机镜像。全新主机使用 Ubuntu Server x86_64（systemd、APT、Bash、tar、sha256sum）。
 
 Docker 离线包由所有 Moss 版本共用。[public Release](https://github.com/baiguidong/moss/releases/tag/public)
 
@@ -123,7 +123,7 @@ sudo env MOSS_PUBLIC_HOST=10.0.1.181 bash install.sh
 默认生成自签名证书，客户端需信任证书或换成正式证书。
 
 `install.sh` 默认使用 `.env.example` 中的发布镜像；可用 `MOSS_SERVER_IMAGE`
-和 `MOSS_WEB_IMAGE` 指定版本。单独升级 Go 控制面时可设置 `MOSS_CONTROL_IMAGE`，它只覆盖 `server` 服务的镜像。要部署尚未发布的源码改动，使用下面的源码构建入口。
+和 `MOSS_WEB_IMAGE` 指定版本。五个 Go 服务共用 `MOSS_SERVER_IMAGE`，各自运行在独立容器中。镜像默认运行 `server`，也支持 `server app-host`、`server app-gateway`、`worker` 和 `web-gateway`。旧版部署升级时需同时更新 Compose 文件和镜像。要部署尚未发布的源码改动，使用下面的源码构建入口。
 
 ### 在 Linux 自动编译当前源码
 
@@ -398,6 +398,6 @@ docker exec moss-cloud-worker moss-cloud-worker join --ticket '<一次性加入�
 
 凭据包含控制端 HTTPS 地址和公开证书，15 分钟内可用于一台节点。Worker 使用安装时配置的内网地址，通过控制端的 443 登记，控制端回连 Worker 的 9443 验证身份。初始调度容量为 20，管理员可在节点列表随时调整容量和「接收新用户」。全新部署使用空的节点状态卷和快照卷。Go Worker 将本节点的环境、发行目标和快照操作日志保存到 `/state/worker.sqlite`。
 
-控制主机默认启动独立的 cloud-worker 服务，自动登记为 local。将控制主机 .env 中的 MOSS_LOCAL_WORKER_ENABLED 设为 0 后执行 start.sh，可以只使用远程 Worker。节点归属保存在 Gateway 的持久 SQLite 卷；Gateway 和 Worker 共用 Alpine 镜像 `MOSS_WORKER_IMAGE`，入口分别为 `moss-web-gateway` 和 `moss-cloud-worker`。启动脚本从 `MOSS_WEB_IMAGE` 提取 renderer 到安装目录的 `gateway-renderer/<镜像哈希>/`，以只读方式挂入 Gateway。Gateway、Worker 的状态目录及证书应与部署一起备份。Worker 离线时，已分配用户保留原归属。控制端主动探活。每个节点的本机资源上限由安装环境变量 `MOSS_CLOUD_MAX_USERS` 配置，默认 20。
+控制主机默认启动独立的 cloud-worker 服务，自动登记为 local。将控制主机 .env 中的 MOSS_LOCAL_WORKER_ENABLED 设为 0 后执行 start.sh，可以只使用远程 Worker。节点归属保存在 Gateway 的持久 SQLite 卷；Gateway 和 Worker 使用 `MOSS_SERVER_IMAGE`，启动参数分别为 `web-gateway` 和 `worker`。启动脚本从 `MOSS_WEB_IMAGE` 提取 renderer 到安装目录的 `gateway-renderer/<镜像哈希>/`，以只读方式挂入 Gateway。Gateway、Worker 的状态目录及证书应与部署一起备份。Worker 离线时，已分配用户保留原归属。控制端主动探活。每个节点的本机资源上限由安装环境变量 `MOSS_CLOUD_MAX_USERS` 配置，默认 20。
 
-离线准备使用 `bash install-moss-server.sh download --role worker --bundle ./moss-worker-offline`。在目标机的离线包目录中执行 `sudo bash install-moss-server.sh --role worker`。离线包包含同版本的两个镜像：Alpine Worker 用于节点服务，WebUI 用于创建个人云电脑。
+离线准备使用 `bash install-moss-server.sh download --role worker --bundle ./moss-worker-offline`。在目标机的离线包目录中执行 `sudo bash install-moss-server.sh --role worker`。离线包包含同版本的两个镜像：共享的 Moss Server Alpine 镜像以 `worker` 参数运行节点服务，WebUI 用于创建个人云电脑。

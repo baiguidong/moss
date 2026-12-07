@@ -47,6 +47,12 @@ install -d "$APP_ROOT/bin" "$APP_ROOT/admin" "$APP_ROOT/resources"
 for service in server-app-gateway server-app-host; do
   (cd "$ROOT_DIR/services/$service" && CGO_ENABLED=0 GOOS=linux GOARCH="$ARCH" go build -trimpath -o "$APP_ROOT/bin/$service" .)
 done
+(
+  cd "$ROOT_DIR/services/cloud-worker"
+  export CGO_ENABLED=0 GOOS=linux GOARCH="$ARCH"
+  go build -trimpath -ldflags="-s -w" -o "$APP_ROOT/bin/moss-cloud-worker" .
+  go build -trimpath -ldflags="-s -w" -o "$APP_ROOT/bin/moss-web-gateway" ./cmd/web-gateway
+)
 cp -a "$ROOT_DIR/admin/dist" "$APP_ROOT/admin/dist"
 
 for resource in skills assistants; do
