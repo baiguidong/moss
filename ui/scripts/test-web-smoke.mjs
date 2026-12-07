@@ -75,6 +75,8 @@ try {
     return { sessionId, content: read.content, downloaded };
   });
   assert.equal(basic.content, 'hello cloud\n'); assert.equal(basic.downloaded, 'browser-upload');
+  const plugins = await page.evaluate(sessionId => window.agentDesktop.getSessionPluginCatalog({ sessionId }), basic.sessionId);
+  assert.ok(plugins.tools.some(tool => tool.source === 'built-in'), 'Web sessions expose their built-in tools in the plugin catalog');
   // A write accepted before network loss must run once while the browser reconnects.
   await page.evaluate(sessionId => { window.__sendResult = window.agentDesktop.send({ sessionId, prompt: '!sleep 2; printf "once\\n" >> reconnect.txt' }); }, basic.sessionId);
   await context.setOffline(true); await new Promise(resolve => setTimeout(resolve, 3000)); await context.setOffline(false);
