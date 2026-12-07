@@ -43,25 +43,7 @@
 | Trace | 两种数据库通过旧 JSONL、事件、调用详情和预览、SQLite 索引游标复用、消息签名、追加转录、访问权限、删除及回切 |
 | 存储运维 | 真实 Silo 隔离容器验证四个存储 CLI，覆盖分段上传回读、文件大小与 revision、未完成上传、目标 metadata 及服务运行时的所有者锁 |
 
-候选构建使用 `bun run build:server:go`。从仓库根目录可以复跑本地协议测试。以下命令沿用本次封存产物所在目录。
-
-```sh
-stage=tmp/go-migration-baseline
-mkdir -p "$stage"
-sh server/scripts/extract-node-reference.sh "$stage/moss-server.mjs"
-go -C services/moss-server test -race ./...
-go -C services/moss-server vet ./...
-bun run build:server:go
-go -C services/cloud-worker build -o "$PWD/$stage/web-gateway" ./cmd/web-gateway
-go -C services/server-app-gateway build -o "$PWD/$stage/app-gateway" .
-go -C services/server-app-gateway build -o "$PWD/$stage/finance-demo" ./cmd/finance-demo
-MOSS_PARITY_FRESH_GO=1 node server/scripts/test-go-control-plane.mjs \
-  "$stage/moss-server.mjs" bin/moss-server-go "$stage/app-gateway" "$stage/finance-demo" "$stage/web-gateway"
-```
-
-在 Docker 测试主机使用 `sh server/scripts/test-go-mysql.sh <stage>` 和 `sh server/scripts/test-go-silo.sh <stage>` 可复跑存储测试。stage 需含线上参考 `moss-server.mjs`、对应架构的 `moss-server-linux-amd64` 和 `schema.test`（在 Go 模块中用 `go test -c` 编译）、`server/scripts/*parity.mjs`、`test-go-control-plane.mjs` 与部署脚本 `silo-init.sh`。真实 New API 另用 `sh server/scripts/test-go-new-api.sh <stage>`，stage 还需包含 `deploy/server/scripts/new-api-user-sync.sh`。三个脚本均使用独立内部网络及一次性容器。
-
-镜像级演练入口为 `sh server/scripts/test-go-image.sh <stage> <candidate-image>`，stage 另需包含 `deploy/server/nginx.conf`。OpenIM、RAGFlow 的外部联调使用测试上游，181 此次部署未启用这两项集成。
+上表记录迁移期间的 Node/Go 对照结果。旧版回切脚本可在提交 `f6ca3224` 查看。当前 CI 直接用 Go 验证 SQLite 和 MySQL 的历史版本升级。
 
 ## 起点和估算
 

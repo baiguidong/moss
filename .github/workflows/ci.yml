@@ -80,28 +80,12 @@ jobs:
       - name: Build CLI, desktop and Go server
         run: bun run build:node
 
-      - name: Verify Go control plane against the Node reference
-        env:
-          MOSS_PARITY_FRESH_GO: '1'
+      - name: Verify shared assets and MySQL schema migrations
         run: |
           go -C services/moss-server generate ./...
           git diff --exit-code -- services/moss-server/schema
-          sh server/scripts/extract-node-reference.sh "$RUNNER_TEMP/moss-server-reference.mjs"
-          go -C services/server-app-gateway build -o "$RUNNER_TEMP/moss-app-gateway" .
-          go -C services/server-app-gateway build -o "$RUNNER_TEMP/finance-demo" ./cmd/finance-demo
-          go -C services/cloud-worker build -o "$RUNNER_TEMP/web-gateway" ./cmd/web-gateway
-          node server/scripts/test-go-control-plane.mjs "$RUNNER_TEMP/moss-server-reference.mjs" bin/moss-server-go "$RUNNER_TEMP/moss-app-gateway" "$RUNNER_TEMP/finance-demo" "$RUNNER_TEMP/web-gateway"
-
-      - name: Verify MySQL upgrades and rollback
-        run: |
-          stage="$RUNNER_TEMP/mysql-parity"
-          mkdir "$stage"
-          cp "$RUNNER_TEMP/moss-server-reference.mjs" "$stage/moss-server.mjs"
-          cp bin/moss-server-go "$stage/moss-server-linux-amd64"
-          cp server/scripts/test-go-control-plane.mjs server/scripts/go-*-parity.mjs "$stage/"
-          CGO_ENABLED=0 go -C services/moss-server test -c -o "$stage/schema.test"
-          bun build ./node_modules/mysql2/promise.js --target=node --format=cjs --outfile="$stage/mysql2-fixture.cjs"
-          sh server/scripts/test-go-mysql.sh "$stage"
+          CGO_ENABLED=0 go -C services/moss-server test -c -o "$RUNNER_TEMP/schema.test"
+          sh server/scripts/test-go-mysql.sh "$RUNNER_TEMP/schema.test"
 
   package-macos-arm64:
     runs-on: macos-latest

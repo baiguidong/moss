@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
-import { Blocks, BookOpen, Boxes, Clock3, ChevronRight, ReceiptText } from 'lucide-react'
+import { Blocks, BookOpen, Boxes, Clock3, ChevronRight } from 'lucide-react'
 import type { Release } from './model'
 
 export const selectStyle = 'h-9 max-w-full rounded-md border border-input bg-background px-3 text-sm'
 export function AppIcon({ id, large = false }: { id: string; large?: boolean }) {
-  const Icon = id === 'moss.clock' ? Clock3 : id === 'moss.finance-demo' ? ReceiptText : id === 'moss.knowledge' ? BookOpen : Blocks
+  const Icon = id === 'moss.clock' ? Clock3 : id === 'moss.knowledge' ? BookOpen : Blocks
   return (
     <span
       className={`inline-flex shrink-0 items-center justify-center bg-primary/10 text-primary ${large ? 'size-14 rounded-2xl' : 'size-10 rounded-lg'}`}

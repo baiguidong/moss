@@ -4,7 +4,7 @@
 
 - `src/` contains the agent runtime and CLI. Remote client code lives in `src/remote/`, and its wire protocol lives in `packages/direct-connect-protocol/`.
 - `ui/src/main.mjs` is the Electron entry point. `ui/src/renderer-react/` contains the React interface, and `ui/build/` holds desktop icons.
-- `services/moss-server/` implements the Go control plane, `server/scripts/` tests upgrades from the pinned Node release, `admin/` contains its management console, and `cloud/` manages cloud computers. Put code used by multiple runtimes in `shared/` or the relevant package under `packages/`.
+- `services/moss-server/` implements the Go control plane, `server/scripts/` contains deployment and MySQL migration checks, `admin/` contains its management console, and `cloud/` manages cloud computers. Put code used by multiple runtimes in `shared/` or the relevant package under `packages/`.
 
 ## Build and run locally
 
