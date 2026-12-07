@@ -23,7 +23,7 @@ done
 for version in $(seq 1 13); do
   echo "CREATE DATABASE moss_upgrade_v$version; GRANT ALL ON moss_upgrade_v$version.* TO 'parity'@'%';"
 done | docker exec -i "$db" sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot'
-image=${MOSS_PARITY_RUNNER_IMAGE:-ghcr.io/baiguidong/moss-server:0.1.60}
+image=${MOSS_PARITY_RUNNER_IMAGE:-ghcr.io/baiguidong/moss-server@sha256:24a01ed684836d87c04df7ade09c9788442ded9025f70d2969483898899d0851}
 run() {
   docker run --rm --network "$prefix" --memory=512m -v "$stage:/test:ro" \
     -e MOSS_PARITY_FRESH_GO=1 -e MOSS_PARITY_MYSQL_HOST=parity-db -e MOSS_PARITY_MYSQL_USER=parity \

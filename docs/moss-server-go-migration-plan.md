@@ -47,6 +47,8 @@
 
 ```sh
 stage=tmp/go-migration-baseline
+mkdir -p "$stage"
+sh server/scripts/extract-node-reference.sh "$stage/moss-server.mjs"
 go -C services/moss-server test -race ./...
 go -C services/moss-server vet ./...
 bun run build:server:go

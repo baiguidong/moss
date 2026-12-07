@@ -22,15 +22,13 @@ describe('release version sync', () => {
     const root = mkdtempSync(join(tmpdir(), 'moss-version-sync-'));
     temporaryDirectories.push(root);
     mkdirSync(join(root, 'ui'));
-    mkdirSync(join(root, 'server'));
     mkdirSync(join(root, 'admin'));
     writeFileSync(join(root, 'package.json'), '{"name":"moss","version":"1.0.0"}\n');
     writeFileSync(join(root, 'ui', 'package.json'), '{"name":"desktop","version":"0.0.1"}\n');
-    writeFileSync(join(root, 'server', 'package.json'), '{"name":"server","version":"0.1.0"}\n');
     writeFileSync(join(root, 'admin', 'package.json'), '{"name":"admin","version":"0.1.0"}\n');
 
     expect(syncReleaseVersion('v2.3.4', root)).toBe('2.3.4');
-    for (const component of ['', 'ui', 'server', 'admin']) {
+    for (const component of ['', 'ui', 'admin']) {
       expect(JSON.parse(readFileSync(join(root, component, 'package.json'), 'utf8')).version).toBe('2.3.4');
     }
   });

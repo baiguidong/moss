@@ -82,10 +82,18 @@ async function request(path, method = 'GET', body, token) {
     body: text ? JSON.parse(text) : null,
   }
 }
-async function observe(token) {
+async function observe(token, goRuntime = false) {
   const results = []
   for (const path of ['/', '/healthz', '/readyz']) {
-    for (const method of ['GET','HEAD']) results.push(await request(path,method))
+    for (const method of ['GET','HEAD']) {
+      const response = await request(path,method)
+      // Go exposes its build version in addition to the v0.1.60 health fields.
+      if (path === '/healthz' && method === 'GET') {
+        if (goRuntime) assert.match(response.body.version, /^(?:dev|[0-9]+\.[0-9]+\.[0-9]+(?:[-+].*)?)$/)
+        delete response.body.version
+      }
+      results.push(response)
+    }
   }
   for (const body of [JSON.stringify({token}), '{"token":"invalid"}', '{}', '[]', 'null', '{']) {
     results.push(await request('/api/v1/auth/introspect','POST',body))
@@ -149,7 +157,7 @@ try {
   console.log("PASS organization write parity ("+expectedChanges.length+" requests on each runtime)")
   await worker?.verify(request,token)
   if(worker) console.log("PASS Web Gateway Unix socket: list, update rejection and ticket issuance on Node and Go")
-  const actual = await observe(token)
+  const actual = await observe(token, true)
   assert.deepEqual(actual,expected)
   await host.verify()
   const refresh = token => request('/api/v1/auth/token','POST',JSON.stringify({grant_type:'refresh_token',refresh_token:token}))

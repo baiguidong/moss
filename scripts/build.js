@@ -135,14 +135,4 @@ build('admin/dist', [
   'build',
 ])
 
-// bin/moss-server.mjs（统一服务端入口）
-build('bin/moss-server.mjs', [
-  'build', 'server/src/serverCli.ts',
-  '--outfile=bin/moss-server.mjs',
-  '--target=node',
-  '--format=esm',
-  ...aliases,
-  ...featureArgs,
-  ...defines,
-])
-sanitizePaths('bin/moss-server.mjs')
+build('bin/moss-server-go', ['run', 'build:server:go'])

@@ -15,9 +15,13 @@ import (
 	"github.com/go-sql-driver/mysql"
 )
 
-//go:generate bun schema/generate.ts
+//go:generate bun ../../scripts/generate-server-shared-assets.ts
 //go:embed schema/*.json
 var schemas embed.FS
+
+// The two dialect files own the ordered migrations. Through is the last
+// source schema version that needs to execute the group.
+const currentSchemaVersion = 14
 
 type migrationStep struct {
 	SQL           string
@@ -96,10 +100,10 @@ func applySchema(ctx context.Context, conn *sql.Conn, driver string) error {
 	if err != nil {
 		return err
 	}
-	if previous == 14 {
+	if previous == currentSchemaVersion {
 		return nil
 	}
-	if previous < 0 || previous > 14 {
+	if previous < 0 || previous > currentSchemaVersion {
 		return fmt.Errorf("unsupported database schema version %d", previous)
 	}
 	if previous == 0 {
@@ -154,7 +158,7 @@ func applySchema(ctx context.Context, conn *sql.Conn, driver string) error {
 			}
 		}
 	}
-	_, err = conn.ExecContext(ctx, "UPDATE model_schema SET version=14 WHERE id=1")
+	_, err = conn.ExecContext(ctx, "UPDATE model_schema SET version=? WHERE id=1", currentSchemaVersion)
 	return err
 }
 func initializeSchema(ctx context.Context, db *sql.DB, driver string) error {

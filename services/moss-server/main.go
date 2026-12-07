@@ -19,7 +19,7 @@ import (
 	"time"
 )
 
-// Set from server/package.json when building a release.
+// Set from the root package.json when building a release.
 var version = "dev"
 
 func writeJSON(w http.ResponseWriter, status int, data any) {

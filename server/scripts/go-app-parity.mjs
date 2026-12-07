@@ -27,7 +27,7 @@ export async function appFixture(dir, env, gatewayBinary, adapterBinary) {
   const key = randomBytes(24).toString('hex')
   const gatewayOrigin = 'http://127.0.0.1:'+gatewayPort
   const children = []
-  const catalog = JSON.parse(await readFile(new URL('../../examples/server-app-finance/market.json',import.meta.url),'utf8'))
+  const catalog = JSON.parse(await readFile(new URL('./fixtures/finance/market.json',import.meta.url),'utf8'))
   const release = catalog.apps[0]
   env.MOSS_SERVER_APP_GATEWAY_SECRET = randomBytes(32).toString('hex')
   env.MOSS_SERVER_APP_GATEWAY_URL = gatewayOrigin
@@ -58,7 +58,7 @@ export async function appFixture(dir, env, gatewayBinary, adapterBinary) {
       assert.deepEqual(actual.slice(0,2),snapshot.slice(0,2))
       assert.deepEqual(actual[3],snapshot[3])
       assert.ok(actual[2].users.some(u=>u.id===login.user.id))
-      service(process.execPath,[fileURLToPath(new URL('../../examples/server-app-finance/upstream.mjs',import.meta.url))],{
+      service(process.execPath,[fileURLToPath(new URL('./fixtures/finance/upstream.mjs',import.meta.url))],{
         FINANCE_DEMO_KEY:key,PORT:String(upstreamPort),
       })
       service(adapterBinary,[],{FINANCE_DEMO_KEY:key,MOSS_FINANCE_DEMO_UPSTREAM:'http://127.0.0.1:'+upstreamPort,

@@ -4,7 +4,7 @@
 
 - `src/` contains the agent runtime and CLI. Remote client code lives in `src/remote/`, and its wire protocol lives in `packages/direct-connect-protocol/`.
 - `ui/src/main.mjs` is the Electron entry point. `ui/src/renderer-react/` contains the React interface, and `ui/build/` holds desktop icons.
-- `services/moss-server/` implements the Go control plane, `server/src/` contains its Node compatibility reference, `admin/` contains its management console, and `cloud/` manages cloud computers. Put code used by multiple runtimes in `shared/` or the relevant package under `packages/`.
+- `services/moss-server/` implements the Go control plane, `server/scripts/` tests upgrades from the pinned Node release, `admin/` contains its management console, and `cloud/` manages cloud computers. Put code used by multiple runtimes in `shared/` or the relevant package under `packages/`.
 
 ## Build and run locally
 
@@ -46,7 +46,7 @@ Use two-space indentation and ES modules. Use camelCase for functions and Pascal
 ## Testing
 
 - Run `bun run test` for core, build-script, and protocol tests. To iterate on one module, run `bun test ./src/remote/createDirectConnectSession.test.ts`.
-- Run `bun run --cwd server test` for server tests under `server/src/`. Place `*.test.ts` files beside the module or in its existing `__tests__/` directory.
+- Run `go -C services/moss-server test -race ./...` for Go control-plane tests. The SQLite and MySQL migrations, built-in roles and permission definitions are maintained under `services/moss-server/schema/`.
 - Run `bun run --cwd ui test` for UI tests. The runner discovers `*.test.ts`, `*.test.tsx`, and `*.test.mjs` under `ui/tests/` and `ui/src/` and selects Bun or Node’s test runner. CI checks suite results without a coverage threshold.
 
 ## Commits and pull requests
