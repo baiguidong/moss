@@ -67,8 +67,8 @@ export function WorkModeEditor({ initial, onClose }: { initial: WorkModeDraft; o
       <div className="grid min-w-0 gap-4 overflow-y-auto px-5 py-4 sm:px-6 [&_[data-project-resource-kind]]:pt-3 [&_[data-project-resource-kind]>div:first-child]:items-center">
         <label className="grid gap-1.5 text-xs font-medium text-muted-foreground">名称<Input className="text-foreground" placeholder="工作模式名称" data-initial-focus value={draft.name} onChange={event => patch({ name: event.target.value })} /></label>
         <ProjectInstructionsField label="指令" value={draft.instructions} onChange={instructions => patch({ instructions })} />
-        <ProjectResourcePicker kind="skill" title="技能" selectedIds={draft.skillIds} onChange={skillIds => patch({ skillIds })} />
-        <ProjectResourcePicker kind="expert" title="专家" selectedIds={draft.expertIds} onChange={expertIds =>
+        <ProjectResourcePicker compactTrigger kind="skill" title="技能" selectedIds={draft.skillIds} onChange={skillIds => patch({ skillIds })} />
+        <ProjectResourcePicker compactTrigger kind="expert" title="专家" selectedIds={draft.expertIds} onChange={expertIds =>
           patch({ expertIds, assistantName: draft.assistantName && expertIds.includes(draft.assistantName) ? draft.assistantName : null })} />
         {draft.expertIds.length > 0 && <label className="flex items-center gap-3 text-sm">默认专家
           <select className="min-w-0 rounded-md border border-border bg-background p-1.5" value={draft.assistantName ?? '__auto'}

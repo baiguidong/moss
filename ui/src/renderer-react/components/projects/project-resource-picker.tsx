@@ -8,6 +8,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import { ResourcePickerButton } from '@/components/resource-picker-button';
 import { Button } from '@/components/ui/button';
 import { SelectionPickerDialog } from '@/components/selection-picker-dialog';
 import { cn } from '@/lib/utils';
@@ -40,6 +41,7 @@ type ProjectResourcePickerProps = {
   onResourceSelect?: (resource: Resource) => void;
   selectedIds: string[];
   multiple?: boolean;
+  compactTrigger?: boolean;
   onChange: (ids: string[]) => void;
 };
 
@@ -108,6 +110,7 @@ export function ProjectResourcePicker({
   onResourceSelect,
   selectedIds,
   multiple = true,
+  compactTrigger = false,
   onChange,
 }: ProjectResourcePickerProps) {
   const [open, setOpen] = React.useState(false);
@@ -216,10 +219,11 @@ export function ProjectResourcePicker({
           <div className="text-sm font-medium text-foreground">{title}</div>
           {description && <div className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">{description}</div>}
         </div>
-        <Button type="button" variant="outline" size="sm" disabled={disabled} onClick={() => setOpen(true)}>
+        {compactTrigger ? <ResourcePickerButton label={copy.pickerTitle} selectedCount={selected.size}
+          disabled={disabled} onClick={() => setOpen(true)} /> : <Button type="button" variant="outline" size="sm" disabled={disabled} onClick={() => setOpen(true)}>
           <Plus className="h-4 w-4" />
           {copy.action}
-        </Button>
+        </Button>}
       </div>
 
       {selectedIds.length > 0 ? (

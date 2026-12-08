@@ -1,4 +1,4 @@
-import { ResourceTooltip } from '@/components/resource-tooltip';
+import { ResourcePickerButton } from '@/components/resource-picker-button';
 import { AppToolSelectionContext, describeAppSelections, getToolPickerItems, getAppToolServices, toolAppId, toolAppTitle } from '@/lib/app-tool-selection';
 import { getAppKind } from '@/lib/app-discovery';
 import { AppIcon } from '@/components/app-icon';
@@ -16,7 +16,6 @@ import {
   SkillIcon,
   type InstalledSkillOption,
 } from '@/components/skill-selection-area';
-import { Button } from '@/components/ui/button';
 import {
   getComposerResourceTabs,
   type ComposerResourceTab,
@@ -270,27 +269,10 @@ export function ComposerResourceSelectionArea({
   return (
     <>
       {triggerVisible ? (
-        <ResourceTooltip title="选择资源" details={[
+        <ResourcePickerButton selectedCount={selectedCount} onClick={() => setOpen(true)} details={[
           selectedCount ? `已选 · ${selectedNames.join('、')}` : `可选 · ${tabs.map(tab => RESOURCE_TAB_META[tab].label).join('、')}`,
           onDemandApps.length ? `按需加载 · ${onDemandApps.join('、')}` : undefined,
-        ]}>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="composer-picker-trigger composer-control h-7 shrink-0 rounded-full border-border/70 bg-muted/35 px-2.5 text-xs text-muted-foreground hover:bg-muted/60 hover:text-foreground"
-          onClick={() => setOpen(true)}
-          aria-label={selectedCount > 0 ? `选择资源，已选 ${selectedCount} 项` : '选择资源'}
-        >
-          <ListFilter className="h-3.5 w-3.5" />
-          <span className="composer-control-label">选择资源</span>
-          {selectedCount > 0 ? (
-            <span className="composer-control-count flex h-4 min-w-4 items-center justify-center rounded-full bg-primary/15 px-1 text-[10px] font-medium text-primary">
-              {selectedCount}
-            </span>
-          ) : null}
-        </Button>
-        </ResourceTooltip>
+        ]} />
       ) : null}
 
       <SelectionPickerDialog
