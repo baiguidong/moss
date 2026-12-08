@@ -1,0 +1,21 @@
+.client-downloads { position: fixed; inset: 0; margin: auto; box-sizing: border-box; width: min(450px, calc(100vw - 28px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 24px; border: 1px solid var(--border); border-radius: 17px; color: var(--foreground); background: var(--card); box-shadow: 0 18px 70px #0003; }
+.client-downloads::backdrop { background: #14221b73; }
+.client-downloads header, .client-download-row { display: flex; align-items: center; gap: 12px; }
+.client-downloads header { padding-bottom: 16px; cursor: grab; touch-action: none; user-select: none; }
+.client-downloads header:active { cursor: grabbing; }
+.client-downloads header > div { flex: 1; }
+.client-downloads header > svg { color: var(--muted-foreground); }
+.client-downloads h2 { font-size: 20px; font-weight: 650; }
+.client-downloads h3 { font-size: 15px; font-weight: 600; }
+.client-downloads p, .client-downloads small { font-size: 13px; color: var(--muted-foreground); }
+.client-downloads header button { display: grid; place-items: center; min-width: 40px; min-height: 40px; border-radius: 8px; }
+.client-downloads section { border-top: 1px solid var(--border); padding-block: 14px; }
+.client-download-row > div { flex: 1; }
+.client-download-row > svg { flex-shrink: 0; color: var(--muted-foreground); }
+.client-download-row a { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding-inline: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; font-weight: 550; }
+.client-downloads :is(button,a):hover { background: var(--muted); }
+.client-downloads :is(button,a):focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.client-download-qr { display: flex; align-items: center; gap: 14px; padding: 12px; margin-top: 10px; background: var(--muted); border-radius: 10px; }
+.client-download-qr img { width: 132px; max-width: 55%; height: auto; image-rendering: pixelated; }
+.client-download-error { padding-block: 12px; font-size: 14px; }
+.client-download-error button { text-decoration: underline; }

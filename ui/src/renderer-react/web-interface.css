@@ -135,3 +135,4 @@
   .moss-login-error { color: #f0aba3; background: #55332d; }
 }
 @media (prefers-reduced-motion: reduce) { .moss-web-spinner { animation: none; } }
+.moss-desktop-downloads button { min-height: 40px; color: var(--login-accent); font-size: 14px; font-weight: 550; }

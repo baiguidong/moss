@@ -1,23 +1,17 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowRight, Check, ChevronRight, Cloud, Eye, EyeOff, Info, KeyRound, LoaderCircle, LockKeyhole, LogOut, Monitor, Settings, UserRound } from 'lucide-react';
-import appPackage from '../../package.json';
+import { ClientDownloads } from './components/client-downloads';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from './components/ui/dropdown-menu';
 import './globals.css';
 import './web-interface.css';
-
-const desktopVersion = appPackage.version;
-const releaseAssets = `https://github.com/baiguidong/moss/releases/download/v${desktopVersion}`;
-const desktopDownloads = [
-  { label: 'macOS（Apple 芯片）', href: `${releaseAssets}/Moss-${desktopVersion}-arm64.dmg` },
-  { label: 'Windows 64 位', href: `${releaseAssets}/Moss-Setup-${desktopVersion}-x64.exe` },
-];
 
 function LoginScreen({ mode, mobile, onLogin }: { mode: string; mobile: boolean; onLogin: (values: Record<string, FormDataEntryValue>) => Promise<void> }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const [showSecret, setShowSecret] = useState(false);
   const server = mode === 'server';
+  const [downloads, setDownloads] = useState(false);
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (pending) return;
@@ -64,10 +58,10 @@ function LoginScreen({ mode, mobile, onLogin }: { mode: string; mobile: boolean;
             <p className="moss-login-hint" role="status">{pending ? '正在准备你的工作空间，请保持页面打开。' : <><Check aria-hidden="true" />下次登录，继续上次的工作</>}</p>
           </form>}
           {mobile && navigator.userAgent.includes('MossAndroid/') && <a href="/m/android-settings" className="mt-4 block text-center text-sm text-primary">修改服务器地址</a>}
-          <div className="moss-desktop-downloads" aria-label="下载 Moss 桌面客户端">
-            <span>桌面客户端 · v{desktopVersion}</span>
-            <div>{desktopDownloads.map(item => <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>)}</div>
-          </div>
+          {!navigator.userAgent.includes('MossAndroid/') && <div className="moss-desktop-downloads">
+            <button type="button" aria-haspopup="dialog" onClick={() => setDownloads(true)}>{mobile ? '下载 Android 客户端' : '下载客户端'}</button>
+          </div>}
+          {downloads && <ClientDownloads androidOnly={mobile} onClose={() => setDownloads(false)} />}
         </section>
       </div>
       <footer className="moss-login-footer">一个属于你的空间，随时回来。</footer>
@@ -95,6 +89,7 @@ type Account = { userName: string; userEmail: string } | null;
 
 function WebSessionControls({ status, account, onLogout }: { status: string; account: Account; onLogout: () => Promise<void> }) {
   const [open, setOpen] = useState(false);
+  const [downloads, setDownloads] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const dialog = useRef<HTMLDialogElement>(null);
@@ -136,11 +131,12 @@ function WebSessionControls({ status, account, onLogout }: { status: string; acc
         <DropdownMenuSeparator />
         {(status === 'unauthenticated' || status === 'incompatible' || status === 'environment-changed') && <DropdownMenuItem onSelect={() => location.reload()}>刷新连接</DropdownMenuItem>}
         {window.mossWeb?.managed && <DropdownMenuItem asChild><a href="/?window=cloud-environment">环境快照</a></DropdownMenuItem>}
-        <DropdownMenuItem asChild><a href={`https://github.com/baiguidong/moss/releases/tag/v${desktopVersion}`} target="_blank" rel="noopener noreferrer">下载桌面版 v{desktopVersion}</a></DropdownMenuItem>
+        {!navigator.userAgent.includes('MossAndroid/') && <DropdownMenuItem onSelect={() => setDownloads(true)}>{mobile ? '下载 Android 客户端' : '下载客户端'}</DropdownMenuItem>}
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={() => { setError(''); setOpen(true); }}><LogOut aria-hidden="true" />退出登录</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+    {downloads && <ClientDownloads androidOnly={mobile} onClose={() => { setDownloads(false); trigger.current?.focus(); }} />}
     <dialog ref={dialog} className="moss-web-confirm" aria-labelledby="moss-logout-title" aria-describedby="moss-logout-description" aria-busy={pending}
       onCancel={event => { if (pending) event.preventDefault(); else setOpen(false); }}
       onClose={() => { setOpen(false); trigger.current?.focus({ preventScroll: true }); }}>

@@ -1,6 +1,7 @@
 "use client";
 
 import { mossIconUrl } from '@/lib/moss-icon';
+import { ClientDownloads } from './client-downloads';
 import { WorkComputerSelector } from './work-computer-selector';
 import * as React from "react";
 import {
@@ -19,6 +20,7 @@ import {
   Search,
   Settings,
   SunMedium,
+  Smartphone,
   Trash2,
   UserRound,
   X,
@@ -396,6 +398,8 @@ export function AppSidebar({
   onCloudLoginRequired,
   onLogoutServer,
 }: AppSidebarProps) {
+  const [downloadsOpen, setDownloadsOpen] = React.useState(false);
+  const accountTrigger = React.useRef<HTMLButtonElement>(null);
   const [isSearchOpen, setIsSearchOpen] = React.useState(Boolean(searchQuery));
   const [expandedSessionGroups, setExpandedSessionGroups] = React.useState<Partial<Record<SessionGroupId, boolean>>>({});
   const [collapsedSessionGroups, setCollapsedSessionGroups] = React.useState<Partial<Record<SessionGroupId, boolean>>>({});
@@ -768,7 +772,7 @@ export function AppSidebar({
         ) : (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button type="button" className={cn("flex h-10 w-full items-center gap-2 rounded-xl px-1.5 text-left text-xs hover:bg-sidebar-accent", collapsed && "h-8 w-8 justify-center p-0 mx-auto")} aria-label="个人中心" title="个人中心">
+              <button ref={accountTrigger} type="button" className={cn("flex h-10 w-full items-center gap-2 rounded-xl px-1.5 text-left text-xs hover:bg-sidebar-accent", collapsed && "h-8 w-8 justify-center p-0 mx-auto")} aria-label="个人中心" title="个人中心">
                 <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sidebar-accent"><UserRound className="h-4 w-4" /><span className={cn('absolute bottom-0 right-0 h-2 w-2 rounded-full border-2 border-sidebar', serverAccount ? 'bg-emerald-500' : 'bg-muted-foreground/45')} aria-hidden="true" /></span>
                 {!collapsed && <><span className="min-w-0 flex-1 truncate" title={serverAccount?.userName || serverAccount?.userEmail || '个人中心'}>{serverAccount?.userName || serverAccount?.userEmail || '个人中心'}</span><ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-60" /></>}
               </button>
@@ -783,6 +787,7 @@ export function AppSidebar({
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={() => onChangeView('settings')}><Settings className="h-4 w-4" />设置</DropdownMenuItem>
               <DropdownMenuItem onSelect={() => onChangeView('about')}><Info className="h-4 w-4" />关于</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => setDownloadsOpen(true)}><Smartphone className="h-4 w-4" />下载 Android 客户端</DropdownMenuItem>
               {serverAccount ? <DropdownMenuItem disabled={serverAuthState === 'loading'} onSelect={() => void onLogoutServer?.()}>
                 <LogOut className="h-4 w-4" />{serverAuthState === 'loading' ? '正在退出 Moss Server…' : '退出登录'}
               </DropdownMenuItem> : <DropdownMenuItem disabled={serverAuthState === 'loading'} onSelect={() => void onLoginServer?.()}>
@@ -791,6 +796,10 @@ export function AppSidebar({
             </DropdownMenuContent>
           </DropdownMenu>
         )}
+        {downloadsOpen && <ClientDownloads androidOnly openDownload={window.agentDesktop.shell.openExternal} onClose={() => {
+          setDownloadsOpen(false);
+          accountTrigger.current?.focus();
+        }} />}
       </div>
     </div>
   );
