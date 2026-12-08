@@ -97,19 +97,19 @@ export function StallRecords() {
       setTimeout(() => URL.revokeObjectURL(url), 60000);
     } catch (reason) { setExportError(String(reason)); } finally { setBusy(false); }
   }
-  const inputClass = 'h-8 rounded-md border border-border bg-background px-2 text-sm text-foreground';
+  const inputClass = 'h-8 rounded-md border border-border bg-background px-2 text-sm text-foreground mobile:h-10 mobile:min-w-0 mobile:w-full';
   return <section className="space-y-3 pt-4">
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-      <label className="flex items-center gap-2 text-xs text-muted-foreground">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mobile:grid mobile:grid-cols-2 mobile:gap-2">
+      <label className="flex items-center gap-2 text-xs text-muted-foreground mobile:col-span-2 mobile:grid mobile:grid-cols-[auto_minmax(0,1fr)]">
         开始时间
         <input type="datetime-local" value={from} max={to || undefined} onChange={e => setFrom(e.target.value)} className={inputClass} />
       </label>
-      <label className="flex items-center gap-2 text-xs text-muted-foreground">
+      <label className="flex items-center gap-2 text-xs text-muted-foreground mobile:col-span-2 mobile:grid mobile:grid-cols-[auto_minmax(0,1fr)]">
         结束时间
         <input type="datetime-local" value={to} min={from || undefined} onChange={e => setTo(e.target.value)} className={inputClass} />
       </label>
       {(from || to) && <Button variant="ghost" size="sm" onClick={() => { setFrom(''); setTo(''); }}>清除筛选</Button>}
-      <Button size="sm" className="ml-auto" onClick={save} disabled={busy || !visible.length}>
+      <Button size="sm" className="ml-auto mobile:col-end-3" onClick={save} disabled={busy || !visible.length}>
         {busy ? '正在导出…' : `导出诊断包（${visible.length}）`}
       </Button>
     </div>

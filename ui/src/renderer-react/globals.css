@@ -2,6 +2,7 @@
 @import 'tw-animate-css';
 
 @custom-variant dark (&:is([data-theme='dark'] *));
+@custom-variant mobile (&:is(.moss-mobile *));
 
 :root {
   --background: oklch(0.978 0.012 126);

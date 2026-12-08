@@ -119,10 +119,10 @@ function stripFrontmatter(content: string): string {
 
 function Metric({ label, value, detail }: { label: string; value: string; detail: string }) {
   return (
-    <section className="min-w-0 rounded-md border border-border/75 bg-card px-4 py-3 shadow-sm">
+    <section className="min-w-0 rounded-md border border-border/75 bg-card px-4 py-3 shadow-sm mobile:px-3 mobile:py-2 mobile:shadow-none">
       <p className="text-xs font-medium text-muted-foreground">{label}</p>
-      <p className="mt-2 truncate text-2xl font-semibold tabular-nums text-foreground">{value}</p>
-      <p className="mt-1 truncate text-xs text-muted-foreground" title={detail}>{detail}</p>
+      <p className="mt-2 truncate text-2xl mobile:mt-1 mobile:text-lg font-semibold tabular-nums text-foreground">{value}</p>
+      <p className="mt-1 truncate text-xs text-muted-foreground mobile:whitespace-normal mobile:break-words" title={detail}>{detail}</p>
     </section>
   );
 }
@@ -174,7 +174,7 @@ function MemoryListButton({
 
 function CatalogEmpty({ icon, title }: { icon: React.ReactNode; title: string }) {
   return (
-    <div className="flex min-h-52 flex-col items-center justify-center gap-3 px-6 text-center text-muted-foreground">
+    <div className="flex min-h-52 mobile:min-h-24 flex-col items-center justify-center gap-3 px-6 text-center text-muted-foreground">
       <span className="flex h-10 w-10 items-center justify-center rounded-md border border-border/80 bg-muted/45">{icon}</span>
       <p className="text-sm">{title}</p>
     </div>
@@ -479,13 +479,13 @@ export function MemoryOverview({ scope }: { scope: MemoryScope }) {
 
   return (
     <div className="pb-8">
-      <div className="mt-6 grid gap-3 sm:grid-cols-3">
+      <div className="mt-6 grid gap-3 sm:grid-cols-3 mobile:mt-3 mobile:gap-2 mobile:max-sm:grid-cols-2 mobile:max-sm:[&>:last-child]:col-span-2">
         {loading && !catalog
-          ? Array.from({ length: 3 }, (_, index) => <div key={index} className="h-[104px] animate-pulse rounded-md border border-border/70 bg-muted/50" />)
+          ? Array.from({ length: 3 }, (_, index) => <div key={index} className="h-[104px] mobile:h-20 animate-pulse rounded-md border border-border/70 bg-muted/50" />)
           : metrics.map((metric) => <Metric key={metric.label} {...metric} />)}
       </div>
 
-      <section className="mt-6 overflow-hidden rounded-md border border-border/80 bg-card shadow-sm">
+      <section className="mt-6 mobile:mt-3 overflow-hidden rounded-md border border-border/80 bg-card shadow-sm">
         <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] lg:min-h-[560px] lg:grid-cols-[330px_minmax(0,1fr)]">
           <aside className="flex min-h-0 flex-col border-b border-border/80 bg-muted/20 lg:border-b-0 lg:border-r">
             <div className="border-b border-border/70 p-3">

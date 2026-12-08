@@ -32,7 +32,7 @@ describe('overview memory navigation', () => {
     const html = renderToStaticMarkup(
       <OverviewTabs activeTab="stalls" diagnosticsEnabled onChange={() => {}} />,
     );
-    const tabs = [...html.matchAll(/role="tab" aria-selected="(true|false)".*?<\/svg>([^<]+)/gs)];
+    const tabs = [...html.matchAll(/role="tab" aria-selected="(true|false)" aria-label="([^"]+)"[^>]*>.*?<\/button>/gs)];
     expect(tabs.map(tab => tab[2])).toEqual(['使用概览', '资源监控', '卡顿记录', '全局记忆', '项目记忆']);
     expect(tabs.filter(tab => tab[1] === 'true').map(tab => tab[2])).toEqual(['卡顿记录']);
   });

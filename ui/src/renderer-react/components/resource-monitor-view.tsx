@@ -20,10 +20,10 @@ type ProcessAction = 'logs' | 'restart' | 'release';
 function MetricCard({ icon: Icon, label, value, detail, warning = false }: {
   icon: React.ComponentType<{ className?: string }>; label: string; value: string; detail: string; warning?: boolean;
 }) {
-  return <section className={cn('min-w-0 rounded-xl border border-border/70 bg-card px-5 py-4', warning && 'border-amber-500/30 bg-amber-500/[.04]')}>
+  return <section className={cn('min-w-0 rounded-xl border border-border/70 bg-card px-5 py-4 mobile:px-3 mobile:py-2', warning && 'border-amber-500/30 bg-amber-500/[.04]')}>
     <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground"><span>{label}</span><Icon className={cn('h-4 w-4', warning && 'text-amber-500')} /></div>
-    <p className={cn('mt-3 truncate text-2xl font-semibold tracking-tight tabular-nums', warning && 'text-amber-600 dark:text-amber-400')}>{value}</p>
-    <p className="mt-2 break-words text-[11px] sm:truncate text-muted-foreground" title={detail}>{detail}</p>
+    <p className={cn('mt-3 truncate text-2xl mobile:mt-1 mobile:whitespace-normal mobile:text-xl font-semibold tracking-tight tabular-nums', warning && 'text-amber-600 dark:text-amber-400')}>{value}</p>
+    <p className="mt-2 break-words mobile:mt-1 text-[11px] sm:truncate text-muted-foreground" title={detail}>{detail}</p>
   </section>;
 }
 
@@ -134,7 +134,7 @@ export function ResourceMonitorContent({ snapshot, error = '', now, metric = 'cp
   const format = metric === 'cpuPercent' ? formatCpu : formatMemory;
   const notice = error || snapshot?.error || (stale ? '采样已过期，正在等待采集恢复。' : '');
 
-  return <div className="pb-8 pt-6">
+  return <div className="pb-8 pt-6 mobile:pt-3">
     <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
       <p className="text-xs text-muted-foreground">本机 Moss 及其进程 · CPU 100% 表示占满一个逻辑核</p>
       <span className="inline-flex items-center gap-2 text-[11px] text-muted-foreground">
@@ -144,7 +144,7 @@ export function ResourceMonitorContent({ snapshot, error = '', now, metric = 'cp
       </span>
     </div>
     {notice && <div role="status" className="mb-4 flex items-center gap-2 rounded-lg border border-amber-500/25 bg-amber-500/5 p-3 text-sm text-amber-700 dark:text-amber-400"><AlertTriangle className="h-4 w-4 shrink-0" />{notice}</div>}
-    <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 xl:grid-cols-4 mobile:gap-2">
       <MetricCard icon={Cpu} label="Moss CPU" value={formatCpu(unavailable ? null : snapshot?.cpuPercent)} detail={`${snapshot?.cpuCount || '—'} 个逻辑核 · 可超过 100%`} />
       <MetricCard icon={MemoryStick} label="进程内存合计" value={formatMemory(unavailable ? null : snapshot?.memoryBytes)} detail="RSS / 工作集估算，含共享内存" />
       <MetricCard icon={Activity} label="运行进程" value={!unavailable ? `${snapshot.processCount}` : '—'} detail="主进程、App、界面及子进程" />
@@ -152,7 +152,7 @@ export function ResourceMonitorContent({ snapshot, error = '', now, metric = 'cp
         detail={unavailable ? '等待有效采样' : lagging ? `主线程出现 ${Math.round(snapshot!.loopDelayMs!)} ms 卡顿` : alertIds.size ? '下方可查看原因与持续时间' : '未检测到持续高负载或运行异常'} />
     </div>
 
-    <section className="mt-5 overflow-hidden rounded-xl border border-border/70 bg-card p-4 sm:p-6">
+    <section className="mt-5 overflow-hidden rounded-xl border border-border/70 bg-card p-4 sm:p-6 mobile:p-3">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-3">

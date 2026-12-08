@@ -74,21 +74,23 @@ export function OverviewTabs({
   onChange: (tab: OverviewTab) => void;
 }) {
   return (
-    <div className="mt-5 flex min-w-0 flex-wrap items-center gap-1 border-b border-border/70 sm:flex-nowrap sm:overflow-x-auto" role="tablist" aria-label="概览内容">
+    <div className="mt-5 flex min-w-0 flex-wrap items-center gap-1 border-b border-border/70 sm:flex-nowrap sm:overflow-x-auto mobile:mt-1 mobile:flex-nowrap" role="tablist" aria-label="概览内容">
       {OVERVIEW_TABS.filter(tab => tab.id !== "stalls" || diagnosticsEnabled).map(({ id, label, icon: Icon }) => (
         <button
           key={id}
           type="button"
           role="tab"
           aria-selected={activeTab === id}
+          aria-label={label}
+          title={label}
           onClick={() => onChange(id)}
           className={cn(
-            "relative flex h-10 shrink-0 items-center gap-2 px-3 text-sm font-medium text-muted-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/60",
+            "relative flex h-10 shrink-0 mobile:h-11 mobile:flex-1 mobile:justify-center mobile:px-0 items-center gap-2 px-3 text-sm font-medium text-muted-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/60",
             activeTab === id ? "text-foreground" : "hover:text-foreground",
           )}
         >
-          <Icon className={cn("h-4 w-4", activeTab === id && "text-primary")} aria-hidden="true" />
-          {label}
+          <Icon className={cn("h-4 w-4 mobile:size-5", activeTab === id && "text-primary")} aria-hidden="true" />
+          <span className="mobile:hidden">{label}</span>
           {activeTab === id ? <span className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-primary" /> : null}
         </button>
       ))}
@@ -183,15 +185,15 @@ function StatCard({
   icon: React.ComponentType<{ className?: string }>;
 }) {
   return (
-    <section className="min-w-0 rounded-md border border-border/80 bg-card p-4 shadow-sm">
+    <section className="min-w-0 rounded-md border border-border/80 bg-card p-4 shadow-sm mobile:px-3 mobile:py-2 mobile:shadow-none">
       <div className="flex items-start justify-between gap-3">
         <p className="text-xs font-medium text-muted-foreground">{label}</p>
         <Icon className="h-4 w-4 shrink-0 text-muted-foreground/75" aria-hidden="true" />
       </div>
-      <p className="mt-4 min-h-9 truncate text-3xl font-semibold tabular-nums text-foreground" title={value}>
+      <p className="mt-4 min-h-9 truncate text-3xl mobile:mt-1 mobile:min-h-0 mobile:text-xl font-semibold tabular-nums text-foreground" title={value}>
         {value}
       </p>
-      <p className="mt-2 break-words text-xs text-muted-foreground sm:truncate" title={detail}>{detail}</p>
+      <p className="mt-2 break-words text-xs text-muted-foreground sm:truncate mobile:mt-0.5 mobile:whitespace-normal" title={detail}>{detail}</p>
     </section>
   );
 }
@@ -210,7 +212,7 @@ function ActivityChart({ data, now, description }: { data: UsageDailySummary[]; 
   const chartMax = Math.max(...values, 0);
 
   return (
-    <section className="mt-8 border-t border-border/70 pt-6">
+    <section className="mt-8 border-t border-border/70 pt-6 mobile:mt-4 mobile:pt-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-base font-semibold text-foreground">Token 活动</h2>
@@ -235,8 +237,8 @@ function ActivityChart({ data, now, description }: { data: UsageDailySummary[]; 
         </div>
       </div>
 
-      <div className="mt-5 overflow-x-auto pb-2">
-        <div className="min-w-[774px]">
+      <div className="mt-5 overflow-x-auto pb-2 mobile:mt-3 mobile:[direction:rtl]">
+        <div className="min-w-[774px] mobile:min-w-[790px] mobile:pr-4 mobile:[direction:ltr]">
           <div
             className="ml-8 grid h-5 gap-[3px] text-[10px] text-muted-foreground"
             style={{ gridTemplateColumns: "repeat(53, 11px)" }}
@@ -249,7 +251,7 @@ function ActivityChart({ data, now, description }: { data: UsageDailySummary[]; 
 
           {mode === "daily" ? (
             <div className="flex gap-2">
-              <div className="grid h-[95px] w-6 shrink-0 grid-rows-7 gap-[3px] text-[10px] leading-[11px] text-muted-foreground" aria-hidden="true">
+              <div className="grid h-[95px] w-6 shrink-0 mobile:sticky mobile:left-0 mobile:bg-background grid-rows-7 gap-[3px] text-[10px] leading-[11px] text-muted-foreground" aria-hidden="true">
                 <span />
                 <span>一</span>
                 <span />
@@ -355,9 +357,11 @@ function UsageStatsRow({
     },
   ];
 
+  const gridClass = "grid gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 mobile:grid-cols-2 mobile:gap-2 mobile:[&>:first-child]:col-span-2";
+
   return (
-    <section className="mt-6" aria-label={`${title}用量`}>
-      <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+    <section className="mt-6 mobile:mt-3" aria-label={`${title}用量`}>
+      <div className="mb-3 flex mobile:mb-2 flex-wrap items-center gap-x-3 gap-y-1">
         <h2 className="text-sm font-semibold text-foreground">{title}</h2>
         {source.error ? (
           <div className="flex items-center gap-2 text-xs text-muted-foreground" role="alert">
@@ -367,13 +371,13 @@ function UsageStatsRow({
         ) : null}
       </div>
       {source.loading && !source.data ? (
-        <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5" aria-label={`正在加载${title}用量`}>
+        <div className={gridClass} aria-label={`正在加载${title}用量`}>
           {Array.from({ length: 5 }, (_, index) => (
-            <div key={index} className="h-[142px] animate-pulse rounded-md border border-border/70 bg-muted/50" />
+            <div key={index} className="h-[142px] mobile:h-20 animate-pulse rounded-md border border-border/70 bg-muted/50" />
           ))}
         </div>
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
+        <div className={gridClass}>
           {cards.map((card) => <StatCard key={card.label} {...card} />)}
         </div>
       )}
@@ -429,18 +433,21 @@ export function OverviewView() {
 
   return (
     <main className="h-full min-h-0 min-w-0 overflow-y-auto bg-background">
-      <div className="mx-auto w-full max-w-[1440px] px-5 py-6 sm:px-7 lg:px-10">
-        <header className="flex items-center justify-between gap-4">
+      <div className="mx-auto w-full max-w-[1440px] px-5 py-6 sm:px-7 lg:px-10 mobile:px-3 mobile:py-2">
+        <header className="flex items-center justify-between gap-4 mobile:min-h-8">
           <div className={activeTab === "usage" ? "flex min-w-0 items-baseline gap-3" : undefined}>
-            <h1 className="text-xl font-semibold text-foreground">概览</h1>
+            <h1 className="text-xl font-semibold text-foreground mobile:text-base">
+              <span className="mobile:hidden">概览</span>
+              <span className="hidden mobile:inline">{OVERVIEW_TABS.find(tab => tab.id === activeTab)?.label}</span>
+            </h1>
             {activeTab === "usage" && generatedAt > 0 ? (
               <p className="truncate text-xs text-muted-foreground">
                 更新于 {new Date(generatedAt).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })}
               </p>
             ) : activeTab === "resources" ? (
-              <p className="mt-1 text-xs text-muted-foreground">进程、CPU 与内存</p>
+              <p className="mt-1 text-xs text-muted-foreground mobile:hidden">进程、CPU 与内存</p>
             ) : activeTab === "global" || activeTab === "project" ? (
-              <p className="mt-1 text-xs text-muted-foreground">本机 Moss 记忆</p>
+              <p className="mt-1 text-xs text-muted-foreground mobile:hidden">本机 Moss 记忆</p>
             ) : null}
           </div>
           {activeTab === "usage" ? (
