@@ -50,7 +50,7 @@ export function NotificationCenter({
   onRemove: (id: string) => void;
   onClear: () => void;
   onResolveDecision: (decisionId: string, allowed: boolean, choice?: string) => Promise<void>;
-  placement?: 'window' | 'sidebar';
+  placement?: 'window' | 'sidebar' | 'mobile';
 }) {
   const [open, setOpen] = React.useState(false);
   const [confirmClear, setConfirmClear] = React.useState(false);
@@ -125,6 +125,7 @@ export function NotificationCenter({
         onClick={() => setOpen((current) => !current)}
         className={cn(
           "relative inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+          placement === 'mobile' && "moss-mobile-round",
           open && "bg-muted text-foreground",
         )}
         title="消息中心"
@@ -132,7 +133,7 @@ export function NotificationCenter({
         aria-expanded={open}
         aria-haspopup="dialog"
       >
-        <Bell className="h-3.5 w-3.5" />
+        <Bell className={placement === 'mobile' ? 'size-4' : 'size-3.5'} aria-hidden="true" />
         {unreadCount > 0 ? (
           <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[9px] font-semibold leading-none text-white">
             {unreadCount > 99 ? "99+" : unreadCount}
@@ -151,7 +152,7 @@ export function NotificationCenter({
           <section
             role="dialog"
             aria-label="消息中心"
-            className={cn("fixed z-[80] flex max-h-[min(660px,calc(100dvh-64px))] w-[min(420px,calc(100vw-16px))] flex-col overflow-hidden rounded-xl border border-border bg-background shadow-2xl", placement === 'sidebar' ? 'left-2 top-14' : 'right-2 top-10')}
+            className={cn("fixed z-[80] flex max-h-[min(660px,calc(100dvh-64px))] w-[min(420px,calc(100vw-16px))] flex-col overflow-hidden rounded-xl border border-border bg-background shadow-2xl", placement === 'mobile' ? 'right-2 top-14' : placement === 'sidebar' ? 'left-2 top-14' : 'right-2 top-10')}
           >
             <header className="flex h-11 shrink-0 items-center gap-2 border-b border-border px-3">
               <div className="min-w-0 flex-1">

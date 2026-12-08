@@ -265,7 +265,7 @@ function RemoteSkillCard({
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-start gap-2">
             <div className="min-w-0 flex-1">
-              <div className="truncate text-sm font-semibold text-foreground" title={name}>
+              <div className="text-sm font-semibold text-foreground [overflow-wrap:anywhere] md:truncate" title={name}>
                 {name}
               </div>
               <div className="mt-0.5 truncate text-xs text-muted-foreground">
@@ -289,22 +289,22 @@ function RemoteSkillCard({
               )}
             </Button>
           </div>
-          <p className="mt-2 h-9 overflow-hidden text-xs leading-[18px] text-muted-foreground">
+          <p className="mt-2 line-clamp-2 text-xs leading-[18px] [overflow-wrap:anywhere] text-muted-foreground">
             {description}
           </p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {categories.slice(0, 3).map((category) => (
-              <Badge key={category} variant="outline" className="rounded-md text-[11px]">
+              <Badge key={category} variant="outline" className="max-w-full whitespace-normal rounded-md text-[11px] [overflow-wrap:anywhere]">
                 {category}
               </Badge>
             ))}
             {skill.verified ? (
-              <Badge variant="secondary" className="rounded-md text-[11px]">
+              <Badge variant="secondary" className="max-w-full whitespace-normal rounded-md text-[11px] [overflow-wrap:anywhere]">
                 已认证
               </Badge>
             ) : null}
           </div>
-          <div className="mt-2 flex items-center gap-3 text-[11px] text-muted-foreground">
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
             <span className="inline-flex items-center gap-1">
               <Star className="h-3.5 w-3.5" />
               {formatCount(skill.stars)}
@@ -339,7 +339,7 @@ function InstalledSkillCard({
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-start gap-2">
             <div className="min-w-0 flex-1">
-              <div className="truncate text-sm font-semibold text-foreground" title={name}>
+              <div className="text-sm font-semibold text-foreground [overflow-wrap:anywhere] md:truncate" title={name}>
                 {name}
               </div>
               <div className="mt-0.5 truncate text-xs text-muted-foreground">
@@ -347,12 +347,12 @@ function InstalledSkillCard({
               </div>
             </div>
           </div>
-          <p className="mt-2 h-9 overflow-hidden text-xs leading-[18px] text-muted-foreground">
+          <p className="mt-2 line-clamp-2 text-xs leading-[18px] [overflow-wrap:anywhere] text-muted-foreground">
             {description}
           </p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {categories.slice(0, 3).map((category) => (
-              <Badge key={category} variant="outline" className="rounded-md text-[11px]">
+              <Badge key={category} variant="outline" className="max-w-full whitespace-normal rounded-md text-[11px] [overflow-wrap:anywhere]">
                 {category}
               </Badge>
             ))}
@@ -563,7 +563,7 @@ export function SkillHubView() {
 
   return (
     <>
-    <div className={cn("relative h-full min-h-0 flex-col bg-background", detail ? "hidden" : "flex")}>
+    <div className={cn("relative h-full min-h-0 min-w-0 flex-col bg-background", detail ? "hidden" : "flex")}>
       {notice ? (
         <div className="pointer-events-none fixed bottom-4 right-4 z-50 max-w-sm rounded-md border border-border/70 bg-card/95 px-3 py-2 text-xs text-foreground shadow-lg backdrop-blur" role="status">
           {notice}
@@ -593,9 +593,9 @@ export function SkillHubView() {
           </div>
           {tab === "hub" ? (
             <>
-              <span className="mx-0.5 h-5 w-px shrink-0 bg-border/70" aria-hidden="true" />
+              <span className="mx-0.5 hidden h-5 w-px shrink-0 bg-border/70 md:block" aria-hidden="true" />
               <div
-                className="flex h-8 shrink-0 items-center gap-0.5 rounded-lg bg-muted/70 p-0.5"
+                className="hidden h-8 shrink-0 items-center gap-0.5 rounded-lg bg-muted/70 p-0.5 md:flex"
                 role="group"
                 aria-label="排序方式"
               >
@@ -624,7 +624,7 @@ export function SkillHubView() {
               </div>
             </>
           ) : null}
-          {!managed && <Button variant="outline" size="sm" className="ml-auto h-8 rounded-lg px-3 text-xs" onClick={importLocal}>
+          {!managed && <Button variant="outline" size="sm" className="ml-auto h-8 shrink-0 rounded-lg px-3 text-xs" onClick={importLocal}>
             <Upload className="h-4 w-4" />
             添加技能
           </Button>}
@@ -657,9 +657,15 @@ export function SkillHubView() {
         </div>
       </div>
 
-      <ScrollArea className="min-h-0 flex-1">
+      <ScrollArea constrainContentWidth className="min-h-0 min-w-0 flex-1">
         <div className="mx-auto w-full max-w-[1180px] px-4 py-2.5 sm:px-5">
-          <div className="flex gap-2 overflow-x-auto pb-1">
+          <div className="flex min-w-0 items-center gap-2">
+            {tab === "hub" && <select aria-label="排序方式" value={sortMode}
+              onChange={event => { setSortMode(event.target.value as SkillSortMode); setPage(1); }}
+              className="h-8 shrink-0 rounded-md border border-border bg-background px-1.5 text-xs md:hidden">
+              {sortOptions.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+            </select>}
+            <div aria-label="技能分类" role="group" className="flex min-w-0 flex-1 gap-2 overflow-x-auto py-1">
             <CategoryChip active={!category} onClick={() => setCategory("")}>
               全部分类
             </CategoryChip>
@@ -668,6 +674,7 @@ export function SkillHubView() {
                 {displayText(item.name) || displayText(item.key)}
               </CategoryChip>
             ))}
+            </div>
           </div>
 
           {error ? (

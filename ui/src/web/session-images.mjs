@@ -33,7 +33,9 @@ export function projectSessionImages(value, sessionId, onImage) {
 
 export function projectSessionPayload(payload, fallbackId) {
   if (!payload || typeof payload !== 'object') return payload;
-  const sessionId = payload.sessionId || payload.id || payload.summary?.id || fallbackId;
+  // On a detail, sessionId belongs to the model runtime. Image reads use the
+  // Moss record ID, also exposed as summary.id in history event envelopes.
+  const sessionId = payload.id || payload.summary?.id || fallbackId || payload.sessionId;
   let out = payload;
   if (sessionId && Array.isArray(payload.history)) {
     out = { ...payload, history: projectSessionImages(payload.history, sessionId) };

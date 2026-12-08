@@ -5,7 +5,7 @@
   background: var(--background);
 }
 .moss-mobile .moss-login-content { padding-top: 12px; }
-.moss-mobile .moss-desktop-downloads, .moss-mobile .moss-login-footer { display: none; }
+.moss-mobile .moss-login-footer { display: none; }
 .moss-mobile [data-session-navigation-toggle] { display: none; }
 .moss-mobile .composer-surface textarea { font-size: 16px; }
 .moss-mobile .composer-toolbar .composer-send { width: 44px; height: 44px; flex-basis: 44px; }
@@ -55,11 +55,11 @@
 }
 .moss-mobile-dashboard-scroll { min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain; }
 .moss-mobile-dashboard-content, .moss-mobile-new-footer { width: 100%; max-width: 640px; margin-inline: auto; }
-.moss-mobile-dashboard-content { padding: 6px 16px 28px; }
+.moss-mobile-dashboard-content { padding: 2px 16px 28px; }
 .moss-mobile-shortcuts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 6px;
 }
 .moss-mobile-shortcuts button, .moss-mobile [data-mobile-account] .moss-web-account-trigger {
   display: flex;
@@ -73,35 +73,31 @@
   background: var(--card);
   font-size: 14px;
 }
-.moss-mobile-shortcuts svg { width: 18px; height: 18px; color: var(--muted-foreground); }
+.moss-mobile-shortcuts button {
+  min-height: 34px;
+  padding: 3px 8px;
+  gap: 5px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.moss-mobile-shortcuts svg { width: 15px; height: 15px; color: var(--muted-foreground); }
 .moss-mobile-shortcuts button:active { background: var(--muted); }
 .moss-mobile [data-mobile-account] .moss-web-account-chevron { display: none; }
 .moss-mobile [data-mobile-account] .moss-web-dot { position: absolute; left: 27px; bottom: 9px; }
 .moss-mobile [data-mobile-account] .moss-web-account-trigger { position: relative; }
 .moss-mobile [role="menuitem"] { min-height: 44px; }
 .moss-mobile-search {
-  display: flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
+  height: 44px;
   padding-inline: 12px;
   border: 1px solid var(--mobile-line);
   border-radius: 12px;
   background: var(--card);
 }
-.moss-mobile-search:focus-within { border-color: var(--primary); }
-.moss-mobile-filters { display: flex; align-items: center; gap: 3px; margin-top: 9px; }
-.moss-mobile-filters button {
-  min-height: 42px;
-  padding: 0 11px;
-  border-radius: 22px;
-  color: var(--muted-foreground);
-  font-size: 13px;
-}
-.moss-mobile-filters button[aria-pressed="true"] { background: var(--muted); color: var(--foreground); font-weight: 600; }
+.moss-mobile-search:focus-visible { outline: 2px solid var(--primary); }
 .moss-mobile-row { min-height: 57px; padding: 8px 3px; border-bottom: 1px solid var(--mobile-line); border-radius: 0; }
-.moss-mobile-row:last-child { border-bottom-color: transparent; }
+.moss-mobile-session-row { display: flex; align-items: center; border-bottom: 1px solid var(--mobile-line); }
+.moss-mobile-session-row > .moss-mobile-row { min-width: 0; flex: 1; border: 0; }
+.moss-mobile-session-row:last-child, .moss-mobile-row:last-child { border-bottom-color: transparent; }
 .moss-mobile-row-icon { display: grid; width: 25px; height: 28px; flex-shrink: 0; place-items: center; }
 .moss-mobile-new-footer { flex-shrink: 0; padding: 8px 16px 12px; }
 .moss-mobile-new {

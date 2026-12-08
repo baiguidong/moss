@@ -222,7 +222,23 @@ func (g *gateway) handle(w http.ResponseWriter, r *http.Request) error {
 			return g.oidc(w, r)
 		}
 	default:
-		if id, s := g.session(r); s != nil {
+		id, s := g.session(r)
+		logout := p == "/api/logout" && r.Method == "POST" && r.Header.Get("Origin") == g.origin
+		if logout {
+			if err := g.revokeMobile(id); err != nil {
+				return err
+			}
+		} else if s == nil && id != "" {
+			var err error
+			s, err = g.recoverMobile(r.Context(), id, nil)
+			if err != nil {
+				return err
+			}
+		}
+		if s != nil {
+			if s.mobile && p == "/api/auth" && r.Method == "GET" {
+				return g.mobileAuth(w, r, id, s)
+			}
 			if r.Method == "GET" || r.Method == "HEAD" {
 				if p == "/" && r.URL.Query().Get("window") == "cloud-environment" || p == "/m" || p == "/m/" || p == "/m/index.html" || p == "/m/Moss-Android.apk" {
 					g.asset(w, r, false)
@@ -232,7 +248,7 @@ func (g *gateway) handle(w http.ResponseWriter, r *http.Request) error {
 					return nil
 				}
 			}
-			if p == "/api/logout" && r.Method == "POST" && r.Header.Get("Origin") == g.origin {
+			if logout {
 				g.mu.Lock()
 				g.forgetLocked(id)
 				g.mu.Unlock()

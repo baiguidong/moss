@@ -30,6 +30,7 @@ type gateway struct {
 	publicCert                       string
 	ctx                              context.Context
 	mu                               sync.Mutex
+	mobileLocks                      [64]sync.Mutex
 	sessions                         map[string]*session
 	pending                          map[string]oidcLogin
 	attempts                         map[string]limit
@@ -136,6 +137,7 @@ func openGateway(ctx context.Context) (*gateway, error) {
 		return nil, errors.New("expected MOSS_WEB_ORIGIN, MOSS_WEB_AUTH_SERVER and MOSS_WEB_IMAGE")
 	}
 	_, err = db.Exec(`PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL;
+ CREATE TABLE IF NOT EXISTS mobile_sessions(id TEXT PRIMARY KEY, env TEXT NOT NULL, refresh BLOB NOT NULL, expires INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS controller(id INTEGER PRIMARY KEY, owner TEXT, until INTEGER);
  CREATE TABLE IF NOT EXISTS workers(id TEXT PRIMARY KEY,endpoint TEXT UNIQUE NOT NULL,ca TEXT NOT NULL,capacity INTEGER NOT NULL,accepting INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS worker_join_tickets(hash TEXT PRIMARY KEY,expires INTEGER NOT NULL,claimant TEXT,completed INTEGER NOT NULL DEFAULT 0);

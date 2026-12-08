@@ -4,7 +4,7 @@ import { appendSessionRuntimeEvent } from '../shared/assistant-usage-reconcile.m
 import { AppToolSelectionContext, canSelectToolApp, toolAppId, getAppToolServices, parseAppServiceKey } from '@/lib/app-tool-selection';
 import { useWorkModes, WorkModePicker } from './components/work-modes';
 import * as React from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Search, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MobileSessions } from '@/components/mobile-sessions';
 import { subscribeNotificationState } from '../client/notification-sync.mjs';
@@ -17,7 +17,7 @@ import { composerIsEmpty, messageFromDraft, reconcileQueuedMessages, recoverQueu
   type ComposerAttachment, type ComposerChoices, type ComposerDraft, type QueuedMessage } from '@/lib/composer-queue';
 import { HostConfirmations } from '@/components/host-confirmations';
 import { ComputerUseControl } from '@/components/computer-use';
-import { AppSidebar, type MainView } from '@/components/app-sidebar';
+import { AppSidebar, PendingWorkButton, type MainView } from '@/components/app-sidebar';
 import { AppsPanel } from '@/components/apps-panel';
 import { authorizeAppConnector } from '@/lib/connector-auth-flow';
 import { appPageUnavailableReason, getAppPrimaryEntry, getAppSettingsEntries, isAppSharedSettingsRoute } from '@/lib/app-navigation';
@@ -362,6 +362,11 @@ export default function App() {
   const [selectedOperationDraftId, setSelectedOperationDraftId] = React.useState<string | null>(null);
   const mobile = document.documentElement.classList.contains('moss-mobile');
   const [showMobileSessions, setShowMobileSessions] = React.useState(mobile);
+  const [mobileSearch, setMobileSearch] = React.useState<string | null>(null);
+  const searchToggle = React.useRef<HTMLButtonElement>(null);
+  React.useEffect(() => {
+    if (!showMobileSessions) setMobileSearch(null);
+  }, [showMobileSessions]);
   const mobileShell = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
     const viewport = window.visualViewport;
@@ -387,20 +392,6 @@ export default function App() {
     }
     setShowMobileSessions(false);
   }, [mobile]);
-  React.useEffect(() => {
-    if (!mobile) return;
-    const onPopState = (event: PopStateEvent) => {
-      if (event.state?.mossMobileDetail || !confirmAppViewLeave()) {
-        showMobileDetail();
-        return;
-      }
-      openSessionRequestIdRef.current++;
-      setOpeningSessionId(null);
-      setShowMobileSessions(true);
-    };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, [mobile, showMobileDetail]);
   const setActiveView = React.useCallback((view: MainView) => {
     if (!confirmAppViewLeave()) return;
     openSessionRequestIdRef.current++;
@@ -2194,6 +2185,11 @@ export default function App() {
     await refreshSummaries().catch(() => undefined);
   }, [navigateToHome, refreshSummaries, sessionAgentModes, persistSessionAgentModes, showPermissionNotice]);
 
+  const handleArchiveSession = async (sessionId: string) => {
+    try { await window.agentDesktop.storage.setArchived({ sessionId, archived: true }); }
+    catch (error) { showPermissionNotice(error instanceof Error ? error.message : String(error), 'error', 6000); }
+  };
+
   const handleRenameSession = React.useCallback(async (sessionId: string, newTitle: string) => {
     if (!newTitle.trim()) return;
     try {
@@ -2209,6 +2205,8 @@ export default function App() {
           error: e instanceof Error ? e.message : String(e),
         },
       });
+      showPermissionNotice('重命名失败，请重试。', 'error', 5000);
+      return;
     }
     setSummaries((prev) => prev.map((entry) =>
       entry.id === sessionId ? { ...entry, title: newTitle } : entry
@@ -2216,7 +2214,7 @@ export default function App() {
     if (activeSessionId === sessionId) {
       setActiveDetail((prev) => (prev ? { ...prev, title: newTitle } : prev));
     }
-  }, [activeSessionId]);
+  }, [activeSessionId, showPermissionNotice]);
 
   const handleTogglePin = React.useCallback((sessionId: string) => {
     const next = new Set(pinnedIds);
@@ -3202,6 +3200,65 @@ export default function App() {
     'app-info': 'App 详情', browser: '浏览器',
   };
   const showMobileChat = mobile && !showMobileSessions && activeView === 'chat' && Boolean(activeSessionId);
+  React.useEffect(() => {
+    if (!mobile) return;
+    const onPopState = (event: PopStateEvent) => {
+      if (event.state?.mossMobileDetail) {
+        selectSessionTab(event.state.mossMobileWorkspace === activeSessionId && activeSessionId ? 'presentation' : 'conversation');
+        showMobileDetail();
+        return;
+      }
+      if (!confirmAppViewLeave()) {
+        showMobileDetail();
+        return;
+      }
+      openSessionRequestIdRef.current++;
+      setOpeningSessionId(null);
+      setShowMobileSessions(true);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [activeSessionId, mobile, selectSessionTab, showMobileDetail]);
+  React.useLayoutEffect(() => {
+    if (showMobileChat && sessionPanel.conversationHidden && history.state?.mossMobileDetail && !history.state.mossMobileWorkspace) {
+      history.pushState({ ...history.state, mossMobileWorkspace: activeSessionId }, '', location.href);
+    }
+  }, [activeSessionId, showMobileChat, sessionPanel.conversationHidden]);
+  const returnToMobileChat = () => {
+    if (history.state?.mossMobileWorkspace) history.back();
+    else selectSessionTab('conversation');
+  };
+  const openMobileWorkspace = () => {
+    presentation.action({ type: 'select', id: 'workspace' });
+    setWorkspaceOpenSignal(value => value + 1);
+    selectSessionTab('presentation');
+  };
+  const swipeStart = React.useRef<{ x: number; y: number } | null>(null);
+  const startMobileSwipe = (event: React.TouchEvent<HTMLDivElement>) => {
+    swipeStart.current = null;
+    if (event.touches.length !== 1 || !(event.target instanceof Element) ||
+      event.target.closest('input, textarea, select, [contenteditable="true"], [role="dialog"], [role="menu"], iframe')) return;
+    for (let el: Element | null = event.target; el && el !== event.currentTarget; el = el.parentElement) {
+      if (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return;
+    }
+    const touch = event.touches[0];
+    swipeStart.current = { x: touch.clientX, y: touch.clientY };
+  };
+  const endMobileSwipe = (event: React.TouchEvent) => {
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    if (!start || event.touches.length || window.getSelection()?.toString()) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    if (Math.abs(dx) < 65 || Math.abs(dx) < 2 * Math.abs(touch.clientY - start.y)) return;
+    if (sessionPanel.conversationHidden) {
+      if (dx > 0) returnToMobileChat();
+    } else if (dx < 0) {
+      openMobileWorkspace();
+    } else {
+      backToMobileSessions();
+    }
+  };
   const backToMobileSessions = () => {
     if (history.state?.mossMobileDetail) history.back();
     else if (confirmAppViewLeave()) setShowMobileSessions(true);
@@ -3213,6 +3270,7 @@ export default function App() {
 
   const notificationCenter = (
     <NotificationCenter
+      placement={mobile ? 'mobile' : 'window'}
       notifications={appNotifications}
       onMarkRead={(id) => {
         void window.agentDesktop.notifications.markRead(id);
@@ -3359,7 +3417,7 @@ export default function App() {
           setActiveView('browser');
         }}
         browserActive={activeView === 'browser' || globalBrowserOpen || (inSession && !sessionPanel.presentationHidden && presentation.snapshot?.state.activeId === 'browser')}
-        notifications={notificationCenter}
+        notifications={mobile ? undefined : notificationCenter}
       >
 
       {mobile && <header className="moss-mobile-topbar" hidden={showMobileChat}>
@@ -3367,11 +3425,19 @@ export default function App() {
           onClick={backToMobileSessions}><ArrowLeft aria-hidden="true" /></Button>}
         {showMobileSessions && <img src="/build/icon.png" className="size-8 rounded-xl" alt="" />}
         <span className="min-w-0 flex-1 truncate text-lg font-semibold">{showMobileSessions ? 'Moss' : mobileViewTitles[activeView]}</span>
+        {showMobileSessions && <PendingWorkButton mobile count={pendingWorkCount} onClick={() => setActiveView('pending')} />}
+        {showMobileSessions && <Button ref={searchToggle} type="button" variant="ghost" size="icon" className="moss-mobile-round"
+          aria-label={mobileSearch === null ? '搜索会话' : '收起搜索'} aria-expanded={mobileSearch !== null} aria-controls={mobileSearch !== null ? "mobile-session-search" : undefined}
+          onClick={() => setMobileSearch(current => current === null ? '' : null)}>
+          {mobileSearch === null ? <Search aria-hidden="true" /> : <X aria-hidden="true" />}
+        </Button>}
+        <div hidden={!showMobileSessions}>{notificationCenter}</div>
         <div id="moss-web-account-slot" className="shrink-0" data-mobile-account="" />
       </header>}
-      {mobile && showMobileSessions && <MobileSessions sessions={sidebarSessions} pending={pendingWorkItems} loading={sessionListState === 'loading'}
+      {mobile && showMobileSessions && <MobileSessions search={mobileSearch} onSearch={setMobileSearch} onCloseSearch={() => { setMobileSearch(null); searchToggle.current?.focus(); }} sessions={sidebarSessions} loading={sessionListState === 'loading'}
         apps={apps} agentMailEnabled={agentMailEnabled} onChangeView={setActiveView} onLaunchApp={handleOpenEmbeddedApp}
-        onSelect={handleSelectSession} onOpenPending={handleOpenPendingWork} onNewSession={handleNewSession} />}
+        onDelete={handleDeleteSession} onArchive={handleArchiveSession} onRename={handleRenameSession} onTogglePin={handleTogglePin}
+        onSelect={handleSelectSession} onNewSession={handleNewSession} />}
       <div className={mobile && showMobileSessions ? 'hidden' : 'flex min-h-0 flex-1 overflow-hidden'}>
         {!mobile && <div
           className="relative min-h-0 shrink-0 border-r border-border/70"
@@ -3411,10 +3477,7 @@ export default function App() {
             onSelectSession={handleSelectSession}
             onLaunchApp={handleOpenEmbeddedApp}
             onNewSession={handleNewSession}
-            onArchiveSession={async sessionId => {
-              try { await window.agentDesktop.storage.setArchived({ sessionId, archived: true }); }
-              catch (error) { showPermissionNotice(error instanceof Error ? error.message : String(error), 'error', 6000); }
-            }}
+            onArchiveSession={handleArchiveSession}
             onDeleteSession={handleDeleteSession}
             onRenameSession={handleRenameSession}
             onTogglePin={handleTogglePin}
@@ -3439,10 +3502,13 @@ export default function App() {
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           {webToolbar && sessionPanelTabs && <div className="border-b border-border/70 pr-28">{sessionPanelTabs}</div>}
           {showMobileChat && sessionPanel.conversationHidden && <header className="moss-mobile-topbar border-b border-border">
-            <Button type="button" variant="ghost" size="icon" className="moss-mobile-round" aria-label="返回会话" onClick={() => sessionPanel.selectTab('conversation')}><ArrowLeft aria-hidden="true" /></Button>
+            <Button type="button" variant="ghost" size="icon" className="moss-mobile-round" aria-label="返回会话" onClick={returnToMobileChat}><ArrowLeft aria-hidden="true" /></Button>
             <span className="min-w-0 flex-1 truncate text-sm font-semibold">{activePresentationResource?.title || '工作区与结果'}</span>
           </header>}
-          <div ref={sessionPanel.containerRef} className="flex min-h-0 min-w-0 flex-1">
+          <div ref={sessionPanel.containerRef} className="flex min-h-0 min-w-0 flex-1"
+            onTouchStart={showMobileChat ? startMobileSwipe : undefined}
+            onTouchEnd={showMobileChat ? endMobileSwipe : undefined}
+            onTouchCancel={() => { swipeStart.current = null; }}>
         <div className={`relative min-h-0 min-w-0 flex-1 overflow-hidden ${sessionPanel.conversationHidden ? 'hidden' : ''}`}>
           {(bootError || permissionNotice) && (
             <div className="pointer-events-none absolute right-4 top-4 z-20 flex max-w-md flex-col items-end gap-2">
@@ -3568,8 +3634,8 @@ export default function App() {
                 onToggleLeftSidebar={() => toggleSidebar('left')}
                 mobileBack={mobile ? backToMobileSessions : undefined}
                 onToggleRightSidebar={() => {
-                  if (!mobile || rightCollapsed) toggleSidebar('right');
-                  if (mobile) sessionPanel.selectTab('presentation');
+                  if (mobile) openMobileWorkspace();
+                  else toggleSidebar('right');
                 }}
                 onApprovePlan={handleApprovePlan}
                 onRejectPlan={handleRejectPlan}

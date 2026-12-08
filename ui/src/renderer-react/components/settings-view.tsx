@@ -1363,7 +1363,7 @@ export function SettingsView({
           <div className="min-w-0 flex-1 overflow-hidden bg-background">
             <div className="flex h-full flex-col">
               {mobile ? (mobileSettingsList ? <div className="moss-mobile-settings-index min-h-0 flex-1 overflow-y-auto px-4 py-3" data-mobile-settings-index>
-                <label className="moss-mobile-search relative">
+                <label className="moss-mobile-search flex w-full items-center gap-2 focus-within:ring-2 focus-within:ring-ring">
                   <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                   <input type="search" value={searchQuery} aria-label="搜索设置" placeholder="搜索设置" className="min-w-0 flex-1 bg-transparent outline-none"
                     onChange={event => setSearchQuery(event.target.value)} />

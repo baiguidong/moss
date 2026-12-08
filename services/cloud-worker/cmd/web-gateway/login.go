@@ -21,6 +21,7 @@ import (
 type session struct {
 	node             node
 	envID, cookie    string
+	mobile           bool
 	created, expires time.Time
 	ctx              context.Context
 	cancel           context.CancelFunc
@@ -34,8 +35,11 @@ type limit struct {
 	until time.Time
 }
 type tokenResponse struct {
-	Access  string `json:"access_token"`
-	Seconds int    `json:"expires_in"`
+	Refresh        string `json:"refresh_token"`
+	RefreshSeconds int    `json:"refresh_token_expires_in"`
+	SessionSeconds int    `json:"session_expires_in"`
+	Access         string `json:"access_token"`
+	Seconds        int    `json:"expires_in"`
 }
 
 func (g *gateway) forgetLocked(id string) {
@@ -48,6 +52,7 @@ func (g *gateway) expire() {
 	g.mu.Lock()
 	defer g.mu.Unlock()
 	now := time.Now()
+	_, _ = g.db.Exec("DELETE FROM mobile_sessions WHERE expires<=?", now.Unix())
 	for id, s := range g.sessions {
 		if !s.expires.After(now) {
 			g.forgetLocked(id)
@@ -74,7 +79,7 @@ func (g *gateway) session(r *http.Request) (string, *session) {
 	s := g.sessions[c.Value]
 	if s != nil && !s.expires.After(time.Now()) {
 		g.forgetLocked(c.Value)
-		return "", nil
+		return c.Value, nil
 	}
 	return c.Value, s
 }
@@ -100,6 +105,12 @@ func (g *gateway) authCall(ctx context.Context, path, bearer, contentType string
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode >= 300 {
+		if path == "/oidc/token" && resp.StatusCode == 400 {
+			var detail struct{ Error string }
+			if json.NewDecoder(io.LimitReader(resp.Body, 4096)).Decode(&detail) == nil && detail.Error == "invalid_grant" {
+				return errInvalidRefresh
+			}
+		}
 		status := 401
 		if resp.StatusCode >= 500 {
 			status = 503
@@ -111,20 +122,23 @@ func (g *gateway) authCall(ctx context.Context, path, bearer, contentType string
 	}
 	return json.NewDecoder(io.LimitReader(resp.Body, 16<<20)).Decode(out)
 }
-func (g *gateway) establish(ctx context.Context, t tokenResponse, management bool) (string, time.Time, error) {
-	var zero time.Time
+func (g *gateway) establishSession(ctx context.Context, t tokenResponse, management bool, id, expectedEnv string) (*session, error) {
+
 	if t.Access == "" {
-		return "", zero, httpError{401, "认证中心未返回凭据"}
+		return nil, httpError{401, "认证中心未返回凭据"}
 	}
 	var me struct{ User, Organization struct{ ID string } }
 	if e := g.authCall(ctx, "/api/v1/auth/me", t.Access, "", nil, &me); e != nil {
-		return "", zero, e
+		return nil, e
 	}
 	if me.User.ID == "" {
-		return "", zero, errors.New("invalid user identity")
+		return nil, errors.New("invalid user identity")
 	}
 	owner := cloudid.Key(me.Organization.ID, me.User.ID)
 	envID := cloudid.Environment(owner)
+	if expectedEnv != "" && envID != expectedEnv {
+		return nil, httpError{403, "登录账号已变更"}
+	}
 	var permissions struct {
 		Hosts []struct {
 			ID     string
@@ -135,7 +149,7 @@ func (g *gateway) establish(ctx context.Context, t tokenResponse, management boo
 		}
 	}
 	if e := g.authCall(ctx, "/api/v1/hosts", t.Access, "", nil, &permissions); e != nil {
-		return "", zero, e
+		return nil, e
 	}
 	for _, host := range permissions.Hosts {
 		if host.ID == envID && host.Access.Allowed != nil && !*host.Access.Allowed {
@@ -143,22 +157,22 @@ func (g *gateway) establish(ctx context.Context, t tokenResponse, management boo
 			if msg == "" {
 				msg = "云电脑已停用"
 			}
-			return "", zero, httpError{403, msg}
+			return nil, httpError{403, msg}
 		}
 	}
 	n, e := g.place(ctx, owner)
 	if e != nil {
-		return "", zero, e
+		return nil, e
 	}
 	if e = g.syncTarget(ctx, n); e != nil {
 		var upstream httpError
 		if !errors.As(e, &upstream) || upstream.status != 404 {
-			return "", zero, e
+			return nil, e
 		}
 	}
 	h, e := g.call(ctx, n, "/api/desktop/login", object{"management": management}, nil, http.Header{"Origin": {g.origin}, "Authorization": {"Bearer " + t.Access}}, 6*time.Minute)
 	if e != nil {
-		return "", zero, e
+		return nil, e
 	}
 	var cookie string
 	for _, c := range (&http.Response{Header: h}).Cookies() {
@@ -168,16 +182,30 @@ func (g *gateway) establish(ctx context.Context, t tokenResponse, management boo
 		}
 	}
 	if cookie == "" {
-		return "", zero, errors.New("Worker did not establish a cloud session")
+		return nil, errors.New("Worker did not establish a cloud session")
 	}
 	if t.Seconds == 0 {
 		t.Seconds = 3600
 	}
 	now := time.Now()
-	expires := now.Add(time.Duration(min(t.Seconds, 43200)) * time.Second)
-	id := randomID(32)
+	persistent := t.Refresh != "" && t.SessionSeconds > 0 && t.RefreshSeconds > 0 && !management
+	lifetime := min(t.Seconds, 43200)
+	if persistent {
+		lifetime = min(lifetime, 3600)
+	}
+	expires := now.Add(time.Duration(lifetime) * time.Second)
+
 	g.mu.Lock()
 	defer g.mu.Unlock()
+	if expectedEnv != "" {
+		var remembered bool
+		if err := g.db.QueryRow("SELECT EXISTS(SELECT 1 FROM mobile_sessions WHERE id=? AND env=? AND expires>?)", cloudid.Digest(id), envID, time.Now().Unix()).Scan(&remembered); err != nil {
+			return nil, err
+		}
+		if !remembered {
+			return nil, nil
+		}
+	}
 	if len(g.sessions) >= 1000 {
 		var oldest string
 		for k, s := range g.sessions {
@@ -187,9 +215,16 @@ func (g *gateway) establish(ctx context.Context, t tokenResponse, management boo
 		}
 		g.forgetLocked(oldest)
 	}
+	if persistent && expectedEnv == "" {
+		if err := g.rememberMobile(id, envID, t); err != nil {
+			return nil, err
+		}
+	}
 	sc, cancel := context.WithCancel(g.ctx)
-	g.sessions[id] = &session{n, envID, cookie, now, expires, sc, cancel}
-	return id, expires, nil
+	g.forgetLocked(id)
+	s := &session{node: n, envID: envID, cookie: cookie, created: now, expires: expires, ctx: sc, cancel: cancel, mobile: persistent}
+	g.sessions[id] = s
+	return s, nil
 }
 func (g *gateway) setCookie(w http.ResponseWriter, id string, maxAge int) {
 	http.SetCookie(w, &http.Cookie{Name: "moss_cloud", Value: id, Path: "/", HttpOnly: true, Secure: strings.HasPrefix(g.origin, "https:"), SameSite: http.SameSiteStrictMode, MaxAge: maxAge})
@@ -239,13 +274,20 @@ func (g *gateway) oidc(w http.ResponseWriter, r *http.Request) error {
 	if e := g.authCall(r.Context(), "/oidc/token", "", "application/x-www-form-urlencoded", strings.NewReader(form.Encode()), &tok); e != nil {
 		return e
 	}
-	id, expires, e := g.establish(r.Context(), tok, false)
+	id := randomID(32)
+	if tx.returnTo != "/m" {
+		tok.Refresh = ""
+	}
+	s, e := g.establishSession(r.Context(), tok, false, id, "")
 	if e != nil {
 		return e
 	}
 	age := 0
 	if tx.returnTo == "/m" {
-		age = max(1, int(time.Until(expires).Seconds()))
+		age = max(1, int(time.Until(s.expires).Seconds()))
+		if s.mobile {
+			age = tok.SessionSeconds
+		}
 	}
 	g.setCookie(w, id, age)
 	redirect(w, tx.returnTo)
@@ -287,7 +329,9 @@ func (g *gateway) login(w http.ResponseWriter, r *http.Request) error {
 			return e
 		}
 	}
-	id, _, e := g.establish(r.Context(), t, in.Management)
+	id := randomID(32)
+	t.Refresh = ""
+	_, e := g.establishSession(r.Context(), t, in.Management, id, "")
 	if e != nil {
 		return e
 	}

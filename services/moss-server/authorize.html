@@ -12,14 +12,32 @@
     @media(max-height:620px) and (min-width:801px){.page{padding-top:14px;padding-bottom:10px}.content{padding:10px 0}.intro{padding-bottom:0}.intro h1{margin:12px 0;line-height:1.25}.benefits{margin-top:16px}.auth-card{padding:20px 24px}.card-icon{display:none}.subtitle{margin:4px 0 12px}.actions{margin-top:16px}}
     @media(max-height:520px){.page{padding-top:10px;padding-bottom:8px}.footer{display:none}.auth-card{padding:18px 20px}.subtitle{display:none}}
     @media(prefers-color-scheme:dark){:root{color-scheme:dark;background:#14221b;color:#e1e9e0}body{background:radial-gradient(ellipse at 16% 50%,#29412c66,transparent 54%),#14221b;color:#e1e9e0}.brand-label,.intro>p,.benefits,.subtitle,.muted,.hint,.footer{color:#a0b3a6}.brand-label{border-color:#354a3b}.auth-card{background:#1d2d24;border-color:#354a3b;box-shadow:0 16px 56px #0003}.auth-card h1{color:#e1e9e0}.card-icon{background:#293f30;color:#7cb98a}input{background:#14221b;border-color:#354a3b;color:#e1e9e0}input::placeholder{color:#a0b3a6}.actions button.secondary{background:#1d2d24;border-color:#354a3b;color:#e1e9e0}.error{background:#55332d;color:#f0aba3}}
-  </style></head><body><div class="page"><header class="brand"><span class="brand-mark" aria-hidden="true">m</span><span>moss</span><span class="brand-label">统一登录</span></header><div class="content"><section class="intro" aria-label="Moss 工作空间介绍"><div class="eyebrow"><i></i>你的专属工作空间</div><h1>登录 Moss，<br><em>继续你的工作。</em></h1><p>使用 Moss 账号安全登录，继续访问云电脑、控制平面和桌面客户端。</p><div class="benefits"><span><b aria-hidden="true">✓</b>云端保存</span><span><b aria-hidden="true">✓</b>统一账号</span><span><b aria-hidden="true">✓</b>安全授权</span></div></section><main class="auth-card"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2M6 10h12v10H6z" /></svg></div><h1>{{.Title}}</h1><p class="subtitle">{{.Subtitle}}</p>{{if .Error}}<div class="error" role="alert">{{.Error}}</div>{{end}}{{if .Transaction}}<form method="post" action="/api/v1/auth/oauth/authorize">
+  </style></head><body><div class="page"><header class="brand"><span class="brand-mark" aria-hidden="true">m</span><span>moss</span><span class="brand-label">统一登录</span></header><div class="content"><section class="intro" aria-label="Moss 工作空间介绍"><div class="eyebrow"><i></i>你的专属工作空间</div><h1>登录 Moss，<br><em>继续你的工作。</em></h1><p>使用 Moss 账号安全登录，继续访问云电脑、控制平面和桌面客户端。</p><div class="benefits"><span><b aria-hidden="true">✓</b>云端保存</span><span><b aria-hidden="true">✓</b>统一账号</span><span><b aria-hidden="true">✓</b>安全授权</span></div></section><main class="auth-card"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2M6 10h12v10H6z" /></svg></div><h1>{{.Title}}</h1>{{if .Transaction}}<p class="subtitle">使用 Moss 账号登录，完成本次授权。</p>{{end}}{{if .Error}}<div class="error" role="alert">{{.Error}}</div>{{end}}{{if .Transaction}}<form method="post" action="/api/v1/auth/oauth/authorize">
         <input type="hidden" name="transaction_id" value="{{.Transaction}}">
         <label for="login_identifier">用户名或邮箱</label>
         <input id="login_identifier" name="login_identifier" value="{{.Login}}" autocomplete="username" required autofocus placeholder="输入你的账号">
         <label for="password">密码</label>
         <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="输入登录密码">
         <div class="actions">
-          <button type="submit" name="action" value="authorize">登录并继续<span aria-hidden="true">→</span></button>
+          <button type="submit" name="action" value="authorize"><strong data-login-label style="font-weight:inherit">登录并继续</strong><span aria-hidden="true">→</span></button>
           <button class="secondary" type="submit" name="action" value="cancel" formnovalidate>取消</button>
         </div>
-      </form>{{else}}<p class="muted">请返回 Moss 客户端重新发起认证。</p>{{end}}{{if .Transaction}}<p class="hint">登录后将返回原应用，继续你的工作。</p>{{end}}</main></div><footer class="footer">Moss 企业工作空间 · 安全登录</footer></div></body></html>
+      </form>
+      <script nonce="{{.Nonce}}">
+        const form = document.querySelector('form');
+        const buttons = form.querySelectorAll('button');
+        const label = form.querySelector('[data-login-label]');
+        let pending = false;
+        form.addEventListener('submit', event => {
+          if (pending) { event.preventDefault(); return; }
+          pending = true;
+          for (const button of buttons) button.setAttribute('aria-disabled', 'true');
+          if (event.submitter?.value !== 'cancel') label.textContent = '正在登录…';
+        });
+        window.addEventListener('pageshow', event => {
+          if (!event.persisted) return;
+          pending = false;
+          for (const button of buttons) button.removeAttribute('aria-disabled');
+          label.textContent = '登录并继续';
+        });
+      </script>{{else if .Mobile}}<a href="/m">返回手机端</a>{{else}}<p class="muted">请返回 Moss 客户端重新发起登录。</p>{{end}}{{if .Transaction}}<p class="hint">登录后将返回原应用，继续你的工作。</p>{{end}}</main></div><footer class="footer">Moss 企业工作空间 · 安全登录</footer></div></body></html>

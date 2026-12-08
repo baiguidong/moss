@@ -160,12 +160,15 @@ func (g *gateway) manage(w http.ResponseWriter, r *http.Request, limited bool) (
 			}
 			if p == "/stop" {
 				g.mu.Lock()
+				defer g.mu.Unlock()
+				if _, e := g.db.Exec("DELETE FROM mobile_sessions WHERE env=?", v.ID); e != nil {
+					return nil, 500, e
+				}
 				for id, s := range g.sessions {
 					if s.envID == v.ID {
 						g.forgetLocked(id)
 					}
 				}
-				g.mu.Unlock()
 			}
 			return result, 200, nil
 		}

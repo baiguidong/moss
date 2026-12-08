@@ -242,7 +242,7 @@ function FilterChip({
 
 function ExpertTypeBadge({ type, membersCount }: { type: "agent" | "team"; membersCount?: number }) {
   return (
-    <Badge variant={type === "team" ? "secondary" : "outline"} className="rounded-md text-[11px]">
+    <Badge variant={type === "team" ? "secondary" : "outline"} className="max-w-full whitespace-normal rounded-md text-[11px] [overflow-wrap:anywhere]">
       {type === "team" ? `专家团${membersCount ? ` ${membersCount}` : ""}` : "专家"}
     </Badge>
   );
@@ -335,7 +335,7 @@ function RemoteExpertCard({
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-start gap-2">
             <div className="min-w-0 flex-1">
-              <div className="truncate text-sm font-semibold text-foreground" title={expert.displayName}>
+              <div className="text-sm font-semibold text-foreground [overflow-wrap:anywhere] md:truncate" title={expert.displayName}>
                 {expert.displayName}
               </div>
               <div className="mt-0.5 truncate text-xs text-muted-foreground">
@@ -345,7 +345,7 @@ function RemoteExpertCard({
             <Button
               size="icon-sm"
               variant={installed ? "secondary" : "outline"}
-              className="pointer-events-auto h-8 w-8 rounded-lg"
+              className="pointer-events-auto h-8 w-8 shrink-0 rounded-lg"
               disabled={Boolean(installed) || installing || !expert.promptFile}
               onClick={onInstall}
               title={installTitle}
@@ -359,18 +359,18 @@ function RemoteExpertCard({
               )}
             </Button>
           </div>
-          <p className="mt-2 h-9 overflow-hidden text-xs leading-[18px] text-muted-foreground">
+          <p className="mt-2 line-clamp-2 text-xs leading-[18px] text-muted-foreground [overflow-wrap:anywhere]">
             {expert.description || "暂无描述"}
           </p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             <ExpertTypeBadge type={expert.type} membersCount={expert.members?.length} />
             {expert.categoryName ? (
-              <Badge variant="outline" className="rounded-md text-[11px]">
+              <Badge variant="outline" className="max-w-full whitespace-normal rounded-md text-[11px] [overflow-wrap:anywhere]">
                 {expert.categoryName}
               </Badge>
             ) : null}
             {tags.slice(0, 2).map((tag) => (
-              <Badge key={tag} variant="outline" className="rounded-md text-[11px]">
+              <Badge key={tag} variant="outline" className="max-w-full whitespace-normal rounded-md text-[11px] [overflow-wrap:anywhere]">
                 {tag}
               </Badge>
             ))}
@@ -396,7 +396,7 @@ function InstalledExpertCard({
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-start gap-2">
             <div className="min-w-0 flex-1">
-              <div className="truncate text-sm font-semibold text-foreground" title={expert.displayName}>
+              <div className="text-sm font-semibold text-foreground [overflow-wrap:anywhere] md:truncate" title={expert.displayName}>
                 {expert.displayName || expert.name}
               </div>
               <div className="mt-0.5 truncate text-xs text-muted-foreground">
@@ -404,18 +404,18 @@ function InstalledExpertCard({
               </div>
             </div>
           </div>
-          <p className="mt-2 h-9 overflow-hidden text-xs leading-[18px] text-muted-foreground">
+          <p className="mt-2 line-clamp-2 text-xs leading-[18px] text-muted-foreground [overflow-wrap:anywhere]">
             {expert.description || "暂无描述"}
           </p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             <ExpertTypeBadge type={expert.type} membersCount={expert.members?.length} />
             {expert.categoryName ? (
-              <Badge variant="outline" className="rounded-md text-[11px]">
+              <Badge variant="outline" className="max-w-full whitespace-normal rounded-md text-[11px] [overflow-wrap:anywhere]">
                 {expert.categoryName}
               </Badge>
             ) : null}
             {(expert.tags || []).slice(0, 2).map((tag) => (
-              <Badge key={tag} variant="outline" className="rounded-md text-[11px]">
+              <Badge key={tag} variant="outline" className="max-w-full whitespace-normal rounded-md text-[11px] [overflow-wrap:anywhere]">
                 {tag}
               </Badge>
             ))}
@@ -726,7 +726,7 @@ export function ExpertHubView() {
 
   return (
     <>
-    <div className={cn("h-full min-h-0 flex-col bg-background", detail ? "hidden" : "flex")}>
+    <div className={cn("h-full min-h-0 min-w-0 flex-col bg-background", detail ? "hidden" : "flex")}>
       <div className="shrink-0 bg-background/92 px-4 py-2 backdrop-blur sm:px-5">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <div className="flex h-8 shrink-0 items-center gap-1 rounded-lg bg-muted/70 p-0.5">
@@ -792,7 +792,7 @@ export function ExpertHubView() {
         </div>
       </div>
 
-      <ScrollArea className="min-h-0 flex-1">
+      <ScrollArea constrainContentWidth className="min-h-0 min-w-0 flex-1">
         <div className="mx-auto w-full max-w-[1180px] px-4 py-2.5 sm:px-5">
           {tab === "recommend" ? (
             <section className="mb-2.5">

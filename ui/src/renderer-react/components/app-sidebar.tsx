@@ -208,6 +208,55 @@ interface AppSidebarProps {
   onLogoutServer?: () => void | Promise<void>;
 }
 
+export function SessionActions({ session, onDelete, onArchive, onRename, onTogglePin, mobile = false }: {
+  session: SidebarSession;
+  onDelete: () => void;
+  onArchive?: () => void;
+  onRename: () => void;
+  onTogglePin: () => void;
+  mobile?: boolean;
+}) {
+  if (session.isSubAgent) return null;
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          className={cn("shrink-0 rounded-md text-sidebar-foreground/60 hover:text-sidebar-foreground", mobile ? "size-11" : "size-6")}
+          onClick={(event) => event.stopPropagation()}
+          title="会话设置"
+          aria-label={`打开“${session.title}”的会话设置`}
+        >
+          <MoreHorizontal className="h-3.5 w-3.5" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        align="end"
+        className="w-40"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <DropdownMenuItem onClick={onTogglePin}>
+          <Pin className="mr-2 h-4 w-4" />
+          {session.isPinned ? "取消置顶" : "置顶会话"}
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={onRename}>
+          <PenSquare className="mr-2 h-4 w-4" />
+          重命名
+        </DropdownMenuItem>
+        {onArchive && session.agentMode !== 'remote-direct' && !session.projectId && <DropdownMenuItem onClick={onArchive}>
+          <Archive className="mr-2 h-4 w-4" />归档会话
+        </DropdownMenuItem>}
+        <DropdownMenuSeparator />
+        <DropdownMenuItem className="text-destructive" onClick={onDelete}>
+          <Trash2 className="mr-2 h-4 w-4" />
+          删除
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 function SessionItem({
   session,
   isActive,
@@ -294,42 +343,7 @@ function SessionItem({
             {session.title}
           </span>
         )}
-        {!session.isSubAgent ? <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              className="h-6 w-6 shrink-0 rounded-md text-sidebar-foreground/60 hover:text-sidebar-foreground"
-              onClick={(event) => event.stopPropagation()}
-              title="会话设置"
-              aria-label={`打开“${session.title}”的会话设置`}
-            >
-              <MoreHorizontal className="h-3.5 w-3.5" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent
-            align="end"
-            className="w-40"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <DropdownMenuItem onClick={onTogglePin}>
-              <Pin className="mr-2 h-4 w-4" />
-              {session.isPinned ? "取消置顶" : "置顶会话"}
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={handleRename}>
-              <PenSquare className="mr-2 h-4 w-4" />
-              重命名
-            </DropdownMenuItem>
-            {onArchive && session.agentMode !== 'remote-direct' && !session.projectId && <DropdownMenuItem onClick={onArchive}>
-              <Archive className="mr-2 h-4 w-4" />归档会话
-            </DropdownMenuItem>}
-            <DropdownMenuSeparator />
-            <DropdownMenuItem className="text-destructive" onClick={onDelete}>
-              <Trash2 className="mr-2 h-4 w-4" />
-              删除
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu> : null}
+        <SessionActions session={session} onRename={handleRename} {...{ onDelete, onArchive, onTogglePin }} />
       </div>
     </div>
   );
@@ -360,6 +374,25 @@ function ThemeButton({
       {icon}
       <span>{label}</span>
     </button>
+  );
+}
+
+export function PendingWorkButton({ count, active = false, mobile = false, onClick }: {
+  count: number; active?: boolean; mobile?: boolean; onClick: () => void;
+}) {
+  return (
+    <Button
+      type="button"
+      variant={active ? "secondary" : "ghost"}
+      size="icon-sm"
+      className={mobile ? "moss-mobile-round relative" : "relative h-8 w-8 rounded-xl"}
+      onClick={onClick}
+      title="待处理"
+      aria-label={`待处理${count > 0 ? `，${count} 项` : ''}`}
+    >
+      <Inbox className="h-4 w-4" />
+      {count > 0 && <span className="pointer-events-none absolute -right-1 -top-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-primary px-0.5 text-[9px] font-semibold leading-none text-primary-foreground">{count > 99 ? '99+' : count}</span>}
+    </Button>
   );
 }
 
@@ -513,17 +546,7 @@ export function AppSidebar({
             </div>
           <div className={cn("flex shrink-0 items-center gap-1", collapsed && "flex-col")}>
             <WorkComputerSelector onLoginRequired={onCloudLoginRequired} />
-            <Button
-              variant={activeView === "pending" ? "secondary" : "ghost"}
-              size="icon-sm"
-              className="relative h-8 w-8 rounded-xl"
-              onClick={() => onChangeView("pending")}
-              title="待处理"
-              aria-label={`待处理${pendingCount > 0 ? `，${pendingCount} 项` : ''}`}
-            >
-              <Inbox className="h-4 w-4" />
-              {pendingCount > 0 && <span className="pointer-events-none absolute -right-1 -top-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-primary px-0.5 text-[9px] font-semibold leading-none text-primary-foreground">{pendingCount > 99 ? '99+' : pendingCount}</span>}
-            </Button>
+            <PendingWorkButton count={pendingCount} active={activeView === 'pending'} onClick={() => onChangeView('pending')} />
             {headerActions}
             <Button
               variant="ghost"

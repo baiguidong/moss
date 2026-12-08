@@ -28,7 +28,7 @@ export function ResourceHubTabs({
   onChangeTab: (tab: ResourceHubTab) => void;
 }) {
   return (
-    <div className="min-w-0 shrink-0 py-1">
+    <div className="min-w-0 max-w-full shrink-0 py-1">
       <div className="flex min-w-0 items-center gap-0.5 overflow-x-auto" role="tablist" aria-label="资源分类">
         {RESOURCE_HUB_TABS.map(({ view, label }) => (
           <button
@@ -66,9 +66,9 @@ export function ResourceHubView({ activeTab, onChangeTab, apps, appsContent, ent
   return <ResourceHubSearchTarget.Provider value={searchTarget}>
     <div className="flex h-full min-h-0 min-w-0 flex-col bg-background">
       <div className="shrink-0 border-b border-border/50">
-        <div className="mx-auto flex w-full max-w-[1180px] items-center gap-3 px-4 py-1.5 sm:gap-6 sm:px-5">
+        <div className="mx-auto flex w-full max-w-[1180px] flex-col items-stretch gap-1 px-3 py-1.5 md:flex-row md:items-center md:gap-6 md:px-5">
           <ResourceHubTabs activeTab={activeTab} onChangeTab={onChangeTab} />
-          <div ref={setSearchTarget} className="flex min-w-0 flex-1 items-center justify-end" />
+          <div ref={setSearchTarget} className="flex min-w-0 items-center justify-end empty:hidden max-md:[&>div]:max-w-none md:flex-1" />
         </div>
       </div>
       <div className="min-h-0 min-w-0 flex-1" role="tabpanel" aria-label={RESOURCE_HUB_TABS.find(({ view }) => view === activeTab)?.label}>

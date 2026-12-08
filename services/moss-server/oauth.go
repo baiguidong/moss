@@ -33,7 +33,10 @@ var verifierPattern = regexp.MustCompile("^[a-zA-Z0-9._~-]{43,128}$")
 var loginHTML string
 var loginPage = template.Must(template.New("authorize").Parse(loginHTML))
 
-type loginView struct{ Transaction, Login, Error, Title, Subtitle, Redirect string }
+type loginView struct {
+	Transaction, Login, Error, Title, Redirect, Nonce string
+	Mobile                                            bool
+}
 type oauthService struct {
 	db *sql.DB
 	c  config
@@ -70,14 +73,14 @@ func oauthRedirect(w http.ResponseWriter, loc string) {
 	w.Header().Set("Referrer-Policy", "no-referrer")
 	w.WriteHeader(303)
 }
-func sendLogin(w http.ResponseWriter, v loginView, status int) {
+func sendLogin(w http.ResponseWriter, r *http.Request, v loginView, status int) {
 	action := "'none'"
-	v.Title = "认证请求已失效"
-	v.Subtitle = "请返回 Moss 客户端重新发起认证。"
+	v.Title = "重新登录"
+	v.Mobile = strings.Contains(r.UserAgent(), " MossAndroid/")
+	v.Nonce = randomURL(18)
 	if v.Transaction != "" {
 		action = "'self' " + v.Redirect
 		v.Title = "登录到 Moss Server"
-		v.Subtitle = "使用 Moss 账号登录，完成本次授权。"
 	}
 	var b bytes.Buffer
 	if err := loginPage.Execute(&b, v); err != nil {
@@ -85,7 +88,7 @@ func sendLogin(w http.ResponseWriter, v loginView, status int) {
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
-	w.Header().Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; form-action "+action+"; base-uri 'none'; frame-ancestors 'none'")
+	w.Header().Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-"+v.Nonce+"'; form-action "+action+"; base-uri 'none'; frame-ancestors 'none'")
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Referrer-Policy", "no-referrer")
 	w.Header().Set("X-Content-Type-Options", "nosniff")
@@ -152,14 +155,14 @@ func (o oauthService) show(w http.ResponseWriter, r *http.Request) {
 	var redirect string
 	err := o.db.QueryRowContext(r.Context(), "SELECT redirect_uri FROM oauth_authorization_requests WHERE id=? AND expires_at>?", id, time.Now().UnixMilli()).Scan(&redirect)
 	if errors.Is(err, sql.ErrNoRows) {
-		sendLogin(w, loginView{Error: oauthGone}, 404)
+		sendLogin(w, r, loginView{Error: "这个登录页面已使用或已过期，请重新打开登录页。"}, 404)
 		return
 	}
 	if err != nil {
 		sendError(w, err)
 		return
 	}
-	sendLogin(w, loginView{Transaction: id, Redirect: redirect}, 200)
+	sendLogin(w, r, loginView{Transaction: id, Redirect: redirect}, 200)
 }
 func (o oauthService) authorize(w http.ResponseWriter, r *http.Request) {
 	f, err := readForm(w, r, 8192)
@@ -184,7 +187,7 @@ func (o oauthService) authorize(w http.ResponseWriter, r *http.Request) {
 		if cancel {
 			sendError(w, oauthErr(404, oauthGone))
 		} else {
-			sendLogin(w, loginView{Error: oauthGone}, 404)
+			sendLogin(w, r, loginView{Error: "这个登录页面已使用或已过期，请重新打开登录页。"}, 404)
 		}
 		return
 	}
@@ -209,7 +212,7 @@ func (o oauthService) authorize(w http.ResponseWriter, r *http.Request) {
 				sendError(w, err)
 				return
 			}
-			sendLogin(w, loginView{Error: "登录尝试次数过多，请返回 Moss 客户端重新认证。"}, 429)
+			sendLogin(w, r, loginView{Error: "登录尝试次数过多，请重新打开登录页。"}, 429)
 			return
 		}
 		login := strings.TrimSpace(f.Get("login_identifier"))
@@ -222,7 +225,7 @@ func (o oauthService) authorize(w http.ResponseWriter, r *http.Request) {
 		user, org, err := passwordIdentity(ctx, tx, map[string]json.RawMessage{field: identifier, "password": password}, now)
 		if err != nil {
 			var ae *apiError
-			if !errors.As(err, &ae) || (ae.status != 400 && ae.status != 401) {
+			if !errors.As(err, &ae) || (ae.status != 400 && ae.status != 401 && ae.status != 409) {
 				sendError(w, err)
 				return
 			}
@@ -234,7 +237,14 @@ func (o oauthService) authorize(w http.ResponseWriter, r *http.Request) {
 				sendError(w, err)
 				return
 			}
-			sendLogin(w, loginView{Transaction: id, Redirect: redirect, Login: login, Error: "用户名、邮箱或密码不正确。"}, 401)
+			message := "用户名、邮箱或密码不正确。"
+			switch ae.status {
+			case 400:
+				message = "请输入用户名或邮箱，并填写密码。"
+			case 409:
+				message = "账号有重名，请联系管理员处理。"
+			}
+			sendLogin(w, r, loginView{Transaction: id, Redirect: redirect, Login: login, Error: message}, ae.status)
 			return
 		}
 		code := randomURL(32)

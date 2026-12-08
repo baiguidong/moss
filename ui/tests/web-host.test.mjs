@@ -184,7 +184,7 @@ test('session text and raster images validate independently, including live even
     type: 'user', toolUseResult: { file: { base64: data, type: 'image/jpeg' } },
     message: { content: [{ type: 'tool_result', content: [{ type: 'image', source: { type: 'base64', data, media_type: 'image/jpeg' } }] }] },
   };
-  const detail = { id: 'one', history: [event] };
+  const detail = { id: 'one', sessionId: 'model-transcript-id', history: [event] };
   registry.handle('agent:get-session', (_context, { sessionId }) => sessionId === 'one' ? detail : { id: sessionId, history: [] });
   const server = await startWebServer({ registry, home, rendererRoot: home, env: { MOSS_WEB_TOKEN: token, MOSS_WEB_PORT: '0' } });
   const origin = 'http://127.0.0.1:' + server.address.port;
@@ -198,6 +198,7 @@ test('session text and raster images validate independently, including live even
   assert.ok(!text.includes(data));
   const projected = parseWire(text).history[0];
   const image = origin + projected.toolUseResult.file.url;
+  assert.equal(new URL(image).searchParams.get('session'), detail.id);
   assert.equal(image, origin + projected.message.content[0].content[0].source.url);
   assert.equal((await fetch(image)).status, 401);
   assert.equal((await fetch(image.replace('session=one', 'session=other'), { headers })).status, 404);

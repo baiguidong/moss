@@ -150,6 +150,8 @@ function ResolvedImage({ src, alt, className }: ImageProps) {
   const [resolvedSrc, setResolvedSrc] = React.useState<string | null>(
     localPath ? imageDataUrlCache.get(localPath) || null : originalSrc || null,
   );
+  const [loadedSrc, setLoadedSrc] = React.useState<string | null>(null);
+  const [retry, setRetry] = React.useState(0);
   const [failed, setFailed] = React.useState(false);
   const [previewOpen, setPreviewOpen] = React.useState(false);
   const [previewZoom, setPreviewZoom] = React.useState(1);
@@ -223,7 +225,7 @@ function ResolvedImage({ src, alt, className }: ImageProps) {
     return () => {
       cancelled = true;
     };
-  }, [homeDir, originalSrc, localPath, usesHomePath]);
+  }, [homeDir, originalSrc, localPath, usesHomePath, retry]);
 
   React.useEffect(() => {
     if (!previewOpen) {
@@ -250,18 +252,25 @@ function ResolvedImage({ src, alt, className }: ImageProps) {
           className,
         )}
       >
-        {failed ? (alt || "图片加载失败") : "正在加载图片..."}
+        {failed ? <span role="status">图片加载失败 <button type="button" className="ml-1 underline" onClick={() => {
+          if (localPath) imageDataUrlCache.delete(localPath);
+          setLoadedSrc(null);
+          setFailed(false);
+          setRetry(value => value + 1);
+        }}>重试</button></span> : <span role="status">正在加载图片…</span>}
       </div>
     );
   }
 
   return (
     <>
+      {loadedSrc !== resolvedSrc && <span role="status" className="inline-flex min-h-24 w-full items-center justify-center text-xs text-muted-foreground">正在加载图片…</span>}
       <img
         src={resolvedSrc}
+        onLoad={() => setLoadedSrc(resolvedSrc)}
         decoding="async"
         alt={alt || ""}
-        className={cn("cursor-zoom-in", className)}
+        className={cn("cursor-zoom-in", className, loadedSrc !== resolvedSrc && "hidden")}
         tabIndex={0}
         role="button"
         onClick={() => setPreviewOpen(true)}
