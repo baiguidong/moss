@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { X, FileText, FileSpreadsheet, FileArchive, FileCode2, Image as ImageIcon, Presentation, Film, Music, MoreHorizontal, Eye, Copy, FolderOpen, ExternalLink } from 'lucide-react';
+import { useVisibleImage } from '@/lib/use-visible-image';
 import { PdfFileIcon } from '@/components/pdf-file-icon';
 import { isAppResourceUri } from '../../shared/app-resource-uri.mjs';
 import { fileActionCapabilities, performFileAction } from '@/lib/file-actions';
@@ -27,6 +28,8 @@ export function FilePreview({ path, name, onRemove, readonly = false, sessionId 
     : /^(JS|JSX|TS|TSX|PY|GO|RS|JAVA|HTML|CSS|SCSS|JSON|XML|YAML|YML|SQL|SH)$/.test(extension)
       ? { Icon: FileCode2, color: 'bg-sky-500/10 text-sky-500' }
       : { Icon: FileText, color: 'bg-muted text-muted-foreground' };
+  const webThumbnail = typeof window !== 'undefined' && !!window.mossWeb && isImage;
+  const { ref: cardRef, visible } = useVisibleImage<HTMLDivElement>(webThumbnail);
   const [imageUrl, setImageUrl] = React.useState('');
   const [size, setSize] = React.useState<number>();
   const [error, setError] = React.useState('');
@@ -36,7 +39,7 @@ export function FilePreview({ path, name, onRemove, readonly = false, sessionId 
     let cancelled = false;
     // Restoring a mobile draft can mount this card before the first tap.
     // Keep the original image on the host until the user opens the preview.
-    const loadThumbnail = isImage && !document.documentElement.classList.contains('moss-mobile');
+    const loadThumbnail = isImage && (!webThumbnail || visible) && !document.documentElement.classList.contains('moss-mobile');
     setImageUrl(remote && loadThumbnail ? path : ''); setSize(undefined); setError('');
     if (!remote && !resource) {
       void window.agentDesktop.fs.getFileMetadata(path).then(metadata => {
@@ -47,7 +50,7 @@ export function FilePreview({ path, name, onRemove, readonly = false, sessionId 
       }).catch(() => {});
     }
     return () => { cancelled = true; };
-  }, [path, remote, resource, isImage]);
+  }, [path, remote, resource, isImage, webThumbnail, visible]);
   async function act(action: Parameters<typeof performFileAction>[1]) {
     setBusy(true); setError('');
     try { await performFileAction(path, action, window.agentDesktop, sessionId); }
@@ -56,7 +59,7 @@ export function FilePreview({ path, name, onRemove, readonly = false, sessionId 
   }
   const sizeLabel = size === undefined ? '' : size < 1024 ? `${size} B` : size < 1024 * 1024 ? `${Math.round(size / 1024)} KB` : `${(size / (1024 * 1024)).toFixed(1)} MB`;
   return (
-    <div className="w-[230px] max-w-full" data-file-attachment={path}>
+    <div ref={cardRef} className="w-[230px] max-w-full" data-file-attachment={path}>
       <div className="flex min-w-0 items-center overflow-hidden rounded-xl border border-border/70 bg-card shadow-sm transition-colors hover:border-primary/30 hover:bg-muted/20">
         <button type="button" disabled={busy} onClick={() => void act('preview')} title={path} aria-label={`预览 ${fileName}`}
           className="flex min-w-0 flex-1 items-center gap-2 px-2 py-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:opacity-60">

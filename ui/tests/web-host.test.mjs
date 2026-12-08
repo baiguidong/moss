@@ -175,3 +175,43 @@ test('maintenance requires control token and blocks active uploads and new RPCs'
   const allowed = request('agent:get-status'); ws.send(stringifyWire(allowed)); assert.equal((await next(m => m.id === allowed.id)).ok, true);
   ws.terminate();
 });
+
+test('session text and raster images validate independently, including live events and older history', async t => {
+  const home = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-web-images-'));
+  const registry = createRequestRegistry();
+  const data = Buffer.from('image fixture').toString('base64');
+  const event = {
+    type: 'user', toolUseResult: { file: { base64: data, type: 'image/jpeg' } },
+    message: { content: [{ type: 'tool_result', content: [{ type: 'image', source: { type: 'base64', data, media_type: 'image/jpeg' } }] }] },
+  };
+  const detail = { id: 'one', history: [event] };
+  registry.handle('agent:get-session', (_context, { sessionId }) => sessionId === 'one' ? detail : { id: sessionId, history: [] });
+  const server = await startWebServer({ registry, home, rendererRoot: home, env: { MOSS_WEB_TOKEN: token, MOSS_WEB_PORT: '0' } });
+  const origin = 'http://127.0.0.1:' + server.address.port;
+  t.after(async () => { await server.close(); await fs.rm(home, { recursive: true, force: true }); });
+  const login = await fetch(origin + '/api/login', { method: 'POST', headers: { Origin: origin }, body: JSON.stringify({ token }) });
+  const headers = { Cookie: login.headers.get('set-cookie').split(';')[0] };
+  const url = origin + '/api/session-detail?session=one';
+  const response = await fetch(url, { headers });
+  const conditional = { ...headers, 'If-None-Match': response.headers.get('etag') };
+  const text = await response.text();
+  assert.ok(!text.includes(data));
+  const projected = parseWire(text).history[0];
+  const image = origin + projected.toolUseResult.file.url;
+  assert.equal(image, origin + projected.message.content[0].content[0].source.url);
+  assert.equal((await fetch(image)).status, 401);
+  assert.equal((await fetch(image.replace('session=one', 'session=other'), { headers })).status, 404);
+  assert.equal(await (await fetch(image, { headers })).text(), 'image fixture');
+  assert.equal((await fetch(url, { headers: conditional })).status, 304);
+  detail.history.push({ type: 'assistant', message: { content: 'new text' } });
+  assert.match(await (await fetch(url, { headers: conditional })).text(), /new text/);
+  const ws = new WebSocket(origin.replace('http:', 'ws:') + '/api/ws', { headers: { ...headers, Origin: origin } });
+  const next = mailbox(ws);
+  await new Promise((resolve, reject) => { ws.once('open', resolve); ws.once('error', reject); });
+  ws.send(stringifyWire({ type: 'hello', version: 1, sessionImages: true }));
+  await next(m => m.type === 'ready');
+  registry.publish('agent:event', { sessionId: 'one', payload: event });
+  assert.deepEqual((await next(m => m.type === 'event')).payload.payload, projected);
+  assert.equal(event.toolUseResult.file.base64, data);
+  ws.terminate();
+});

@@ -1,38 +1,34 @@
 import * as React from 'react';
 import { ArrowLeft, GitBranch } from 'lucide-react';
 import { AppComposerContext, InstalledAppsContext } from '@/lib/app-composer';
-import { conversationView, conversationWorkbenchEntries, conversationWorkbenchRoute, type ConversationWorkbenchEntry } from '@/lib/app-conversation-workbench';
+import { conversationView, conversationWorkbenchEntries, conversationWorkbenchRoute, type ConversationWorkbenchEntry, type ConversationAppView } from '@/lib/app-conversation-workbench';
 import { EmbeddedAppView } from './embedded-app-view';
-import type { BackgroundTaskInfo } from '@/types';
+import type { AgentEvent, BackgroundTaskInfo } from '@/types';
 
 const labels: Record<string, string> = { running: '进行中', completed: '已完成', failed: '失败', cancelled: '已停止', interrupted: '已中断' };
-export function useAppConversationWorkbench(sessionId: string | undefined, tasks: BackgroundTaskInfo[]) {
+export function useAppConversationWorkbench(sessionId: string | undefined, tasks: BackgroundTaskInfo[], history?: AgentEvent[]) {
   const { selection } = React.useContext(AppComposerContext);
   const apps = React.useContext(InstalledAppsContext);
-  const [ledger, setLedger] = React.useState<{ sessionId?: string; events: any[] }>({ events: [] });
   const [choice, setChoice] = React.useState<{ sessionId?: string; key: string }>({ key: '' });
   const [visibility, setVisibility] = React.useState<{ sessionId?: string; open: boolean; mounted: boolean }>({ open: false, mounted: false });
   React.useEffect(() => {
-    let active = true; const arrived: any[] = [];
-    setLedger({ sessionId, events: [] });
     setVisibility({ sessionId, open: false, mounted: false });
     setChoice({ sessionId, key: sessionStorage.getItem(`app-workbench:${sessionId}`) || '' });
-    const relevant = (event: any) => ['app_view', 'app_task'].includes(event.subtype);
-    const merge = (events: any[]) => [...new Map(events.filter(relevant).map(event => [event.uuid || `${event.appId}:${event.route}:${event.appTaskId}`, event])).values()];
-    if (sessionId) void window.agentDesktop.getSession({ sessionId }).then(detail => {
-      if (active) setLedger({ sessionId, events: merge([...(detail.history || []), ...arrived]) });
-    }).catch(() => {});
-    const off = window.agentDesktop.onEvent(({ sessionId: id, payload }) => {
-      if (id !== sessionId || !relevant(payload)) return;
-      arrived.push(payload); setLedger(previous => ({ sessionId, events: merge([...(previous.sessionId === sessionId ? previous.events : []), payload]) }));
-    });
-    return () => { active = false; off() };
   }, [sessionId]);
-  const events = ledger.sessionId === sessionId ? ledger.events : [];
-  // Match task IDs against this session's ledger, including events that arrive
-  // during the initial read, so changing sessions cannot expose a stale task list.
-  const taskIds = new Set(events.filter(event => event.subtype === 'app_task').map(event => event.appTaskId));
-  const entries = conversationWorkbenchEntries(apps, events.filter(event => event.subtype === 'app_view'), tasks.filter(task => taskIds.has(task.id)), selection);
+  const { views, taskIds, workflowView } = React.useMemo(() => {
+    const views: ConversationAppView[] = [];
+    const taskIds = new Set<string>();
+    let workflowView: ConversationAppView | undefined;
+    for (const event of history || []) {
+      if (event.subtype === 'app_task') taskIds.add(event.appTaskId);
+      if (event.subtype !== 'app_view') continue;
+      const view = event as ConversationAppView;
+      views.push(view);
+      if (view.appId === 'moss.workflow') workflowView = view;
+    }
+    return { views, taskIds, workflowView };
+  }, [history]);
+  const entries = conversationWorkbenchEntries(apps, views, tasks.filter(task => taskIds.has(task.id)), selection);
   const entry = entries.find(item => choice.sessionId === sessionId && item.key === choice.key) || entries.find(item => item.status === 'running') || entries[0];
   const open = visibility.sessionId === sessionId && visibility.open && Boolean(entry);
   const mounted = visibility.sessionId === sessionId && visibility.mounted && Boolean(entry);
@@ -51,7 +47,7 @@ export function useAppConversationWorkbench(sessionId: string | undefined, tasks
     return () => window.removeEventListener('moss:open-app-workbench', openResource);
   }, [sessionId, entries]);
   React.useEffect(() => window.agentDesktop.onAppPrepareComposer(payload => { if (payload.sessionId === sessionId) close() }), [sessionId, close]);
-  return { entries, entry, open, mounted, show, close, select, appIds: new Set(apps.filter(conversationView).map(app => app.id || app.name)) };
+  return { entries, entry, open, mounted, show, close, select, workflowView, appIds: new Set(apps.filter(conversationView).map(app => app.id || app.name)) };
 }
 
 export function AppWorkbenchButton({ entries, entry, open, onClick }: { entries: ConversationWorkbenchEntry[]; entry?: ConversationWorkbenchEntry; open: boolean; onClick: () => void }) {

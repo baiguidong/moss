@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useVisibleImage } from '@/lib/use-visible-image';
 import { createPortal } from "react-dom";
 import { X, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -108,17 +109,24 @@ function resolveImagePath(src: string, workspace: string, homeDir: string): stri
   return null;
 }
 
-export function LocalImage({
-  src,
-  alt,
-  className,
-}: {
-  src?: string | null;
-  alt?: string;
-  className?: string;
-}) {
+type ImageProps = { src?: string | null; alt?: string; className?: string };
+
+export function LocalImage(props: ImageProps) {
+  return typeof window !== 'undefined' && window.mossWeb
+    ? <VisibleImage key={props.src} {...props} /> : <ResolvedImage {...props} />;
+}
+
+function VisibleImage(props: ImageProps) {
+  const { ref, visible } = useVisibleImage<HTMLSpanElement>(true);
+  return visible ? <ResolvedImage {...props} /> : (
+    <span ref={ref} role="img" aria-label={props.alt || '图片'} className={cn('inline-block h-24 w-full rounded-lg bg-muted/20', props.className)} />
+  );
+}
+
+function ResolvedImage({ src, alt, className }: ImageProps) {
   const workspace = useWorkspacePath();
-  const originalSrc = String(src || "").trim();
+  const originalSrc = src?.startsWith('/api/session-image?') && typeof window !== 'undefined' && window.mossWeb
+    ? new URL(src, location.origin).href : String(src || "").trim();
   const [homeDir, setHomeDir] = React.useState("");
   const usesHomePath = /^[~～]($|[\\/])/.test(originalSrc);
 
@@ -251,6 +259,7 @@ export function LocalImage({
     <>
       <img
         src={resolvedSrc}
+        decoding="async"
         alt={alt || ""}
         className={cn("cursor-zoom-in", className)}
         tabIndex={0}

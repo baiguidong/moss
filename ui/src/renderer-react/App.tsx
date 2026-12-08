@@ -3508,6 +3508,7 @@ export default function App() {
             activeSessionId ? (
               <ChatArea
                 messages={chatMessages}
+                history={activeDetail?.id === activeSessionId ? activeDetail.history : undefined}
                 projectCreationReview={projectCreationDraft?.sessionId === activeSessionId && activeDetail?.projectCreationMode ? (
                   <ProjectCreationDraftCard
                     draft={projectCreationDraft}

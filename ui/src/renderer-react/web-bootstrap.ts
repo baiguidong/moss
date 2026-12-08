@@ -1,3 +1,4 @@
+import { parseWire } from '../client/wire.mjs';
 import { createMossClient } from '../client/moss-client.mjs';
 import { createWebTransport } from '../client/web-transport.mjs';
 import { attachDesktopShellPresentation } from '../client/desktop-shell-presentation.mjs';
@@ -65,6 +66,17 @@ export async function initializeHostClient({ mobile = false } = {}) {
     },
   });
   const client = createMossClient(transport) as Window['agentDesktop'];
+  const getSession = client.getSession;
+  client.getSession = async payload => {
+    if (!window.mossWeb?.snapshot?.sessionImages) return getSession(payload);
+    const response = await fetch('/api/session-detail?session=' + encodeURIComponent(payload.sessionId), {
+      credentials: 'same-origin',
+      headers: environmentGeneration === undefined ? {} : { 'X-Moss-Generation': String(environmentGeneration) },
+    });
+    const detail = parseWire(await response.text());
+    if (!response.ok) throw new Error(detail?.error || '无法读取会话');
+    return detail;
+  };
   if (window.mossDesktopShell?.getPresentation) await attachDesktopShellPresentation(client, window.mossDesktopShell);
   const browseFiles: typeof import('./components/web-file-browser').showWebFileBrowser = async options => {
     const { showWebFileBrowser } = await import('./components/web-file-browser');

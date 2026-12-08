@@ -3,7 +3,7 @@ import { ResourceTooltip } from '@/components/resource-tooltip';
 import { AppToolSelectionContext, describeAppSelections, describeModeApps, getToolPickerItems, getAppToolServices, type ToolPickerItem, toolAppId, toolAppTitle } from '@/lib/app-tool-selection';
 import { getAppCategoryForApp } from '@/lib/app-categories';
 import { AppIcon } from '@/components/app-icon';
-import type { StoredApp } from '@/types';
+import type { AgentEvent, StoredApp } from '@/types';
 "use client";
 
 import * as React from "react";
@@ -2413,6 +2413,7 @@ function BackgroundTaskPanel({
 export function ChatArea({
   waitingForServerModel = false,
   messages,
+  history,
   projectCreationReview,
   value,
   loading,
@@ -2507,6 +2508,7 @@ export function ChatArea({
   homeShortcuts,
 }: {
   messages: TranscriptRenderMessage[];
+  history?: AgentEvent[];
   projectCreationReview?: React.ReactNode;
   waitingForServerModel?: boolean;
   value: string;
@@ -2616,7 +2618,7 @@ export function ChatArea({
   const virtualListRef = React.useRef<VirtualMessageListHandle | null>(null);
   const stoppedShellTools = React.useMemo(() => new Set((backgroundTasks || [])
     .flatMap(task => task.stopReason === 'client-quit' && task.toolUseId ? [task.toolUseId] : [])), [backgroundTasks]);
-  const appWorkbench = useAppConversationWorkbench(sessionId, backgroundTasks || []);
+  const appWorkbench = useAppConversationWorkbench(sessionId, backgroundTasks || [], history);
   const visibleBackgroundTasks = (backgroundTasks || []).filter(task =>
     (task.kind === 'app' || task.status === 'running') && task.appId !== "moss.workflow" && !appWorkbench.appIds.has(task.appId || ""));
   const [agentTeamsOpen, setAgentTeamsOpen] = React.useState(false);
@@ -2887,7 +2889,7 @@ export function ChatArea({
         }}
       />
 
-      <AppConversationFlow sessionId={sessionId} tasks={backgroundTasks || []} suspended={appWorkbench.open}>
+      <AppConversationFlow savedView={appWorkbench.workflowView} sessionId={sessionId} tasks={backgroundTasks || []} suspended={appWorkbench.open}>
       {showAgentTeamsWorkbench && agentTeams ? (
         <AgentTeamsWorkbench state={agentTeams} onClose={() => setAgentTeamsOpen(false)} />
       ) : showCoordinatorWorkers ? (

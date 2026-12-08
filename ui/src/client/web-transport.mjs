@@ -11,7 +11,7 @@ export function createWebTransport({ url, generation, viewId = crypto.randomUUID
     if (stopped) return;
     onStatus('connecting');
     socket = new WebSocketImpl(url);
-    socket.addEventListener('open', () => socket.send(stringifyWire({ type: 'hello', version: MOSS_PROTOCOL_VERSION, epoch, sequence, viewId })));
+    socket.addEventListener('open', () => socket.send(stringifyWire({ type: 'hello', sessionImages: true, version: MOSS_PROTOCOL_VERSION, epoch, sequence, viewId })));
     socket.addEventListener('message', event => {
       const message = parseWire(String(event.data));
       if (message.type === 'hello') {

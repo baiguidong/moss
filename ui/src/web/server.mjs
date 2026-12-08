@@ -3,7 +3,8 @@ import { runWithHostRequestContext } from '../host/request-registry.mjs';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
-import { randomUUID } from 'node:crypto';
+import { projectSessionImages, projectSessionPayload } from './session-images.mjs';
+import { createHash, randomUUID } from 'node:crypto';
 import { pipeline } from 'node:stream/promises';
 import { Transform } from 'node:stream';
 import { WebSocketServer } from 'ws';
@@ -82,6 +83,14 @@ export async function startWebServer({ registry, home, rendererRoot, browser, en
   const send = (ws, value) => {
     if (ws.readyState !== 1) return;
     if (ws.bufferedAmount > 16 * 1024 * 1024) { ws.close(1013, 'Client too slow'); return; }
+    if (ws.sessionImages && value.type === 'event' && value.method.startsWith('agent:')) {
+      const payload = value.payload;
+      if (value.method === 'agent:event' && payload?.sessionId) {
+        value = { ...value, payload: { ...payload, payload: projectSessionImages(payload.payload, payload.sessionId) } };
+      } else {
+        value = { ...value, payload: projectSessionPayload(payload) };
+      }
+    }
     ws.send(stringifyWire(value));
   };
   const unsubscribe = registry.subscribe((method, payload) => {
@@ -189,6 +198,39 @@ export async function startWebServer({ registry, home, rendererRoot, browser, en
       }
       if (url.pathname.startsWith('/api/')) {
         if (!principal) return json(res, 401, { error: '请先登录。' });
+        if (req.method === 'GET' && ['/api/session-detail', '/api/session-image'].includes(url.pathname)) {
+          const sessionId = url.searchParams.get('session');
+          if (!sessionId || sessionId.length > 256) return json(res, 400, { error: '会话 ID 无效。' });
+          const imageId = url.pathname === '/api/session-image' ? url.searchParams.get('image') : null;
+          if (url.pathname === '/api/session-image' && !/^[a-f0-9]{64}$/.test(imageId || '')) return json(res, 400, { error: '图片地址无效。' });
+          lifecycle.assertWorkAllowed();
+          activeRequests++; counted = true;
+          const context = { transport: 'web', principal, requestId: randomUUID() };
+          const detail = await registry.invoke('agent:get-session', context, { sessionId });
+          let body, type, digest;
+          if (imageId) {
+            let match;
+            projectSessionImages(detail.history, sessionId, (id, mediaType, data) => {
+              if (id === imageId) match = { mediaType, data };
+            });
+            if (!match) return json(res, 404, { error: '会话中找不到这张图片。' });
+            digest = imageId;
+            type = match.mediaType;
+            if (req.headers['if-none-match'] !== '"' + digest + '"') body = Buffer.from(match.data, 'base64');
+          } else {
+            body = stringifyWire(projectSessionPayload(detail, sessionId));
+            type = 'application/json';
+            digest = createHash('sha256').update(body).digest('hex');
+          }
+          const tag = '"' + digest + '"';
+          res.setHeader('Cache-Control', 'private, no-cache, must-revalidate');
+          res.setHeader('Vary', 'Cookie');
+          res.setHeader('ETag', tag);
+          if (req.headers['if-none-match'] === tag) { res.writeHead(304); res.end(); return; }
+          res.writeHead(200, { 'Content-Type': type, 'Content-Length': Buffer.byteLength(body) });
+          res.end(body);
+          return;
+        }
         if (browser && req.method === 'POST' && url.pathname === '/api/browser/frame') {
           const frame = await browser.frame(await readJson(req));
           res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'no-store' });
@@ -266,11 +308,12 @@ export async function startWebServer({ registry, home, rendererRoot, browser, en
               const replay = request.epoch === epoch && Number.isInteger(request.sequence) && request.sequence <= sequence && request.sequence >= (history[0]?.event.sequence || sequence) - 1;
               // Enable live events before yielding for the snapshot. The browser
               // buffers them until it has applied the snapshot/replay boundary.
+              ws.sessionImages = request.sessionImages === true;
               ws.initialized = true;
               ws.viewId = typeof request.viewId === 'string' && /^[\w-]{1,100}$/.test(request.viewId) ? request.viewId : ws.connectionId;
               send(ws, { type: 'hello', version: MOSS_PROTOCOL_VERSION, epoch, sequence, replay });
               if (replay) for (const entry of history) if (entry.event.sequence > request.sequence) send(ws, entry.event);
-              send(ws, { type: 'ready', snapshot: { ...await snapshot(), capabilities, identity: identity(principal), viewId: ws.viewId } });
+              send(ws, { type: 'ready', snapshot: { ...await snapshot(), sessionImages: true, capabilities, identity: identity(principal), viewId: ws.viewId } });
               return;
             }
             if (!ws.initialized || request.type !== 'request' || typeof request.method !== 'string' || !Array.isArray(request.args) || request.args.length > 4) throw new Error('请求格式无效。');
@@ -294,6 +337,9 @@ export async function startWebServer({ registry, home, rendererRoot, browser, en
               } finally { if (key) activeOperations.delete(key); }
             });
             } finally { activeRequests--; }
+            if (ws.sessionImages && method.startsWith('agent:') && result.ok && result.value) {
+              result = { ...result, value: projectSessionPayload(result.value, args[0]?.sessionId) };
+            }
             send(ws, { type: 'result', id: request.id, ...result });
           } catch (error) { send(ws, { type: 'result', id: request?.id, ok: false, error: error.message }); }
         });

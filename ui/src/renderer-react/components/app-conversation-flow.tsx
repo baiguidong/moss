@@ -2,19 +2,14 @@ import * as React from 'react';
 import { GitFork, PanelLeftClose, Square } from 'lucide-react';
 import { AppComposerContext, InstalledAppsContext } from '@/lib/app-composer';
 import { EmbeddedAppView } from './embedded-app-view';
+import type { ConversationAppView } from '@/lib/app-conversation-workbench';
 import type { BackgroundTaskInfo } from '@/types';
 
 const labels: Record<string,string> = { running:'运行中', completed:'已完成', failed:'失败', cancelled:'已停止', killed:'已停止', interrupted:'已中断' };
-export function AppConversationFlow({ sessionId, tasks, children, suspended = false }: { sessionId?:string; tasks:BackgroundTaskInfo[]; children:React.ReactNode; suspended?: boolean }) {
+
+export function AppConversationFlow({ sessionId, tasks, children, savedView, suspended = false }: { savedView?: ConversationAppView; sessionId?:string; tasks:BackgroundTaskInfo[]; children:React.ReactNode; suspended?: boolean }) {
   const { selection } = React.useContext(AppComposerContext);
   const entries = tasks.filter(task => task.kind === 'app' && task.appId === 'moss.workflow' && task.route);
-  const [savedView, setSavedView] = React.useState<{appId:string;title:string;route:string} | null>(null);
-  React.useEffect(() => {
-    let active = true; setSavedView(null);
-    if (sessionId) void window.agentDesktop.getSession({sessionId}).then(detail => { if (active) setSavedView((detail.history || []).filter((event:any)=>event.subtype === 'app_view' && event.appId === 'moss.workflow').at(-1) as any || null) }).catch(() => {});
-    const off = window.agentDesktop.onEvent(({sessionId:id,payload}) => { if (id === sessionId && payload.subtype === 'app_view' && payload.appId === 'moss.workflow') setSavedView(payload as any) });
-    return () => { active=false; off() };
-  }, [sessionId]);
   const [selected, setSelected] = React.useState('');
   const [collapsed, setCollapsed] = React.useState(() => sessionStorage.getItem(`app-flow:${sessionId}`) === 'collapsed');
   const apps = React.useContext(InstalledAppsContext);

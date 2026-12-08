@@ -15,11 +15,12 @@ export function imageGenerationResult(result?: ToolResultRenderMessage) {
   const metadata = record(result?.structuredResult) || record(raw)
     || blocks.map(block => block?.type === 'text' ? record(block.text) : null).find(Boolean)
     || record(result?.content);
-  const block = blocks.find(block => block?.type === 'image' && block.source?.type === 'base64');
+  const block = blocks.find(block => block?.type === 'image' && ['base64', 'url'].includes(block.source?.type));
   const image = metadata?.image;
   const mediaType = image?.mediaType || block?.source?.media_type;
   const base64 = image?.base64 || block?.source?.data;
-  const src = typeof base64 === 'string' && /^image\/(png|jpeg|webp)$/.test(mediaType)
+  const url = image?.url || block?.source?.url;
+  const src = typeof url === 'string' && url.startsWith('/api/session-image?') ? url : typeof base64 === 'string' && /^image\/(png|jpeg|webp)$/.test(mediaType)
     ? `data:${mediaType};base64,${base64}` : undefined;
   return { src, path: typeof metadata?.filePath === 'string' ? metadata.filePath : result?.attachments?.find(item => item.kind === 'image')?.path,
     failed: result?.isError || metadata?.ok === false,

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { AlertCircle, CheckCircle2, ChevronDown } from "lucide-react";
+import { LocalImage } from '@/components/local-image';
 import { FilePreview } from "@/components/file-preview";
 import { CodeViewer } from "@/components/chat/code-viewer";
 import { MessageActionBar } from "@/components/chat/message-action-bar";
@@ -26,12 +27,12 @@ function ResultBody({
 }) {
   const shell = extractShellResult(result.rawContent);
   const text = extractTextContent(result.rawContent ?? result.content).trim() || result.content;
-  if (Array.isArray(result.rawContent) && result.rawContent.some((item: any) => item?.type === 'image' && item.source?.type === 'base64')) {
+  if (Array.isArray(result.rawContent) && result.rawContent.some((item: any) => item?.type === 'image' && (item.source?.type === 'base64' || (item.source?.type === 'url' && item.source.url?.startsWith('/api/session-image?'))))) {
     const blocks = Array.isArray(result.rawContent) ? result.rawContent : [];
-    const images = blocks.filter((item: any) => item?.type === 'image' && item.source?.type === 'base64'
+    const images = blocks.filter((item: any) => item?.type === 'image' && (item.source?.type === 'base64' || (item.source?.type === 'url' && item.source.url?.startsWith('/api/session-image?')))
       && /^image\/(png|jpeg|webp|gif)$/.test(item.source.media_type));
     return <div className="space-y-3">
-      {images.map((item: any, index: number) => <img key={index} src={`data:${item.source.media_type};base64,${item.source.data}`} alt="应用窗口截图" className="max-h-96 max-w-full rounded-lg border object-contain" />)}
+      {images.map((item: any, index: number) => <LocalImage key={index} src={item.source.type === 'url' ? item.source.url : `data:${item.source.media_type};base64,${item.source.data}`} alt="应用窗口截图" className="max-h-96 max-w-full rounded-lg border object-contain" />)}
       <details><summary className="cursor-pointer text-xs text-muted-foreground">查看详情</summary><CodeViewer code={text} language="json" maxLines={8} /></details>
     </div>;
   }

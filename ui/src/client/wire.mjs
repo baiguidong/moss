@@ -10,8 +10,11 @@ export function stringifyWire(value) {
 
 export function parseWire(value) {
   return JSON.parse(value, (_key, item) => {
-    if (item && Object.keys(item).length === 1 && item.$mossUndefined === true) return undefined;
-    if (item && Object.keys(item).length === 1 && Array.isArray(item.$mossBinary)) {
+    // A history frame can contain megabytes of base64. Enumerating a string
+    // allocates one key per character. Only tagged objects need a key check.
+    if (!item || typeof item !== 'object' || Array.isArray(item)) return item;
+    if (item.$mossUndefined === true && Object.keys(item).length === 1) return undefined;
+    if (Array.isArray(item.$mossBinary) && Object.keys(item).length === 1) {
       return Uint8Array.from(item.$mossBinary).buffer;
     }
     return item;
