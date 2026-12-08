@@ -150,25 +150,18 @@
 }
 .moss-mobile .composer-home-surface textarea { min-height: 62px; }
 .moss-mobile .composer-home-footer { padding: 6px 8px 8px; }
-.moss-mobile .composer-home-toolbar {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+.moss-mobile .composer-home-toolbar,
+.moss-mobile .composer-home-options,
+.moss-mobile .composer-home-actions {
+  flex-wrap: nowrap;
   gap: 4px;
 }
-.moss-mobile .composer-home-toolbar:has(.composer-selected-resources) {
-  grid-template-columns: auto auto auto minmax(0, 1fr) auto;
-}
-.moss-mobile .composer-home-toolbar:has(.composer-selected-resources) .composer-home-model { grid-column: 3 / 6; }
-.moss-mobile .composer-home-toolbar:has(.composer-selected-resources) .composer-home-send { grid-column: 5; }
-.moss-mobile .composer-home-options, .moss-mobile .composer-home-actions { display: contents; }
-.moss-mobile .composer-home-workspace { grid-area: 1 / 1 / auto / 3; }
-.moss-mobile .composer-home-model { grid-area: 1 / 3 / auto / 5; }
-.moss-mobile .composer-home-model > * { width: 100%; max-width: 100%; min-height: 38px; }
 .moss-mobile .composer-home-workspace > :first-child { width: 38px; height: 38px; }
-.moss-mobile .composer-home-model .session-model { justify-content: space-between; padding-inline: 10px; border: 1px solid var(--border); border-radius: 99px; background: var(--muted); }
-.moss-mobile .composer-home-toolbar .composer-home-options > button { max-width: 100%; }
+.moss-mobile .composer-home-model .session-model {
+  max-width: clamp(60px, 20vw, 112px);
+  min-height: 38px;
+}
 .moss-mobile .composer-home-send {
-  grid-area: 2 / 4;
   width: 42px;
   height: 42px;
   padding: 0;
@@ -181,8 +174,11 @@
 .moss-mobile .composer-toolbar .session-permission > span { display: none; }
 .moss-mobile [data-radix-popper-content-wrapper] [role="menu"] { max-width: var(--radix-popper-available-width); }
 @media (max-width: 350px) {
+  .moss-mobile .composer-home-toolbar,
+  .moss-mobile .composer-home-options,
+  .moss-mobile .composer-home-actions { gap: 2px; }
+  .moss-mobile .composer-home-model .session-model { max-width: 56px; }
   .moss-mobile .composer-toolbar .session-model { max-width: 48px; }
-  .moss-mobile .composer-home-toolbar .composer-control-label { max-width: 58px; overflow: hidden; text-overflow: ellipsis; }
   .moss-mobile [role="tablist"][aria-label="资源类型"] { overflow-x: auto; }
   .moss-mobile [role="tablist"][aria-label="资源类型"] [role="tab"] { min-width: max-content; }
 }
