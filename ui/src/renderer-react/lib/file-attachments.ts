@@ -1,4 +1,4 @@
-export type FileAttachment = { name: string; path: string };
+export type FileAttachment = { name: string; path: string; pendingWorkspaceCopy?: true };
 type AttachmentHost = Pick<Window['agentDesktop']['fs'], 'uploadFile' | 'getPathForFile' | 'getFileMetadata' | 'createTempFile' | 'writeFile'>;
 
 export function mergeFileAttachments(current: FileAttachment[], incoming: FileAttachment[]): FileAttachment[] {
@@ -12,7 +12,7 @@ export function mergeFileAttachments(current: FileAttachment[], incoming: FileAt
 
 // Native files remain references. Clipboard/browser files have no disk path,
 // so materialize them once before using the same attachment pipeline.
-export async function collectFileAttachments(files: readonly File[], host: AttachmentHost = window.agentDesktop.fs) {
+export async function collectFileAttachments(files: readonly File[], host: AttachmentHost = window.agentDesktop.fs, sessionId?: string) {
   const attachments: FileAttachment[] = [];
   const errors: string[] = [];
   for (const file of files) {
@@ -21,9 +21,13 @@ export async function collectFileAttachments(files: readonly File[], host: Attac
       if (!path && host.uploadFile) {
         // The upload only resolves once the host has saved the file. A second
         // metadata request would leave the composer waiting during a reconnect.
-        const uploaded = await host.uploadFile(file);
+        const uploaded = await host.uploadFile(file, sessionId);
         if (!uploaded.path) throw new Error('无法保存文件');
-        attachments.push({ name: file.name || uploaded.name, path: uploaded.path });
+        attachments.push({
+          name: file.name || uploaded.name,
+          path: uploaded.path,
+          ...(uploaded.pendingWorkspaceCopy && { pendingWorkspaceCopy: true }),
+        });
         continue;
       }
       if (!path) {

@@ -909,7 +909,7 @@ export function ComposerPanel({
     const generation = importGeneration.current;
     pendingImports.current += 1; setImportingFiles(true); setAttachmentError('');
     try {
-      const result = await collectFileAttachments(files);
+      const result = await collectFileAttachments(files, window.agentDesktop.fs, sessionId);
       if (generation !== importGeneration.current) return;
       setAttachments(prev => mergeFileAttachments(prev, result.attachments));
       setAttachmentError(result.errors.join('；'));
@@ -919,7 +919,7 @@ export function ComposerPanel({
         setImportingFiles(pendingImports.current > 0);
       }
     }
-  }, [readOnlyReason, setAttachments]);
+  }, [readOnlyReason, sessionId, setAttachments]);
 
   const handlePaste = React.useCallback((event: ClipboardEvent | React.ClipboardEvent) => {
     const files = Array.from(event.clipboardData?.files || []);

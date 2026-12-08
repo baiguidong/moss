@@ -3,7 +3,7 @@ import type { InstalledSkillOption } from '../components/skill-selection-area';
 import type { AppComposerResource } from './app-composer';
 import type { ComposerIntent } from './composer-intent';
 
-export type ComposerAttachment = { name: string; path: string; resource?: ComposerResourceRef };
+export type ComposerAttachment = import('./file-attachments').FileAttachment & { resource?: ComposerResourceRef };
 export type ComposerChoices = { skills: InstalledSkillOption[]; agent: DesktopAgentDefinition | null };
 export type QueuedMessage = {
   visualizationAnnotation?: import('../../shared/visualization-annotation.mjs').VisualizationAnnotation;

@@ -70,7 +70,13 @@ export async function initializeHostClient({ mobile = false } = {}) {
     const { showWebFileBrowser } = await import('./components/web-file-browser');
     return showWebFileBrowser(options);
   };
-  client.fs.uploadFile = mobile ? async file => uploadFile(await compressMobilePhoto(file)) : uploadFile;
+  client.fs.uploadFile = mobile ? async (file, sessionId) => {
+    const uploaded = await uploadFile(await compressMobilePhoto(file));
+    if (!sessionId) return { name: uploaded.name, path: uploaded.path, pendingWorkspaceCopy: true };
+    const copy = await client.copyFileToWorkspace({ sessionId, sourcePath: uploaded.path, fileName: uploaded.name });
+    if ('error' in copy) throw new Error(copy.error);
+    return { name: uploaded.name, path: copy.path };
+  } : uploadFile;
   client.authenticateRemoteServer = async payload => {
     const tab = window.open('about:blank', '_blank');
     if (tab) { tab.opener = null; tab.document.title = '正在准备 Moss 授权…'; window.mossWeb!.authorizationWindow = tab; }

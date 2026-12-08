@@ -310,6 +310,25 @@ test('the first local project message dispatches the original attachment path', 
   expect(sent).toEqual([files]);
 });
 
+test('a new local project copies mobile uploads into its workspace and sends the resulting paths', async () => {
+  const { state } = submitHarness();
+  state.activeSessionId = null;
+  state.activeDetail = null;
+  state.draftProject = { id: 'project' };
+  state.createAndOpenSession = async () => 'created';
+  const copied: unknown[] = [];
+  state.window = { agentDesktop: { copyFileToWorkspace: async (request: unknown) => {
+    copied.push(request);
+    return { path: '/project/report-1.txt' };
+  } } };
+  const sent: unknown[] = [];
+  state.dispatchToSession = async (_id: string, _prompt: string, _intent: string, files: unknown) => sent.push(files);
+  const selected = { name: 'existing.txt', path: '/external/existing.txt' };
+  await state.submit('chat', [selected, { name: 'report.txt', path: '/uploads/report.txt', pendingWorkspaceCopy: true }]);
+  expect(copied).toEqual([{ sessionId: 'created', sourcePath: '/uploads/report.txt', fileName: 'report.txt' }]);
+  expect(sent).toEqual([[selected, { name: 'report.txt', path: '/project/report-1.txt' }]]);
+});
+
 test('session creation and attachment copying failures preserve the complete original draft', async () => {
   for (const stage of ['create', 'copy']) {
     const { state } = submitHarness();

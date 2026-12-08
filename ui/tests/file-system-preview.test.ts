@@ -37,6 +37,31 @@ describe('file-system image preview', () => {
   });
 });
 
+it('preserves both uploads and every workspace copy when concurrent attachments share a name', async () => {
+  const tempDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'moss-workspace-copy-'));
+  cleanupPaths.push(tempDir);
+  const workspace = path.join(tempDir, 'work');
+  await fsp.mkdir(workspace);
+  await fsp.writeFile(path.join(workspace, 'report.txt'), 'original');
+  const handlers = new Map();
+  registerFileSystemIpcHandlers({
+    ipcMain: { handle: (name: string, handler: Function) => handlers.set(name, handler) },
+    getSessionRecord: () => ({ workspace }),
+  });
+  const copies = await Promise.all(['first', 'second'].map(async content => {
+    const sourcePath = path.join(tempDir, content);
+    await fsp.writeFile(sourcePath, content);
+    const result = await handlers.get('workspace:copyFileToWorkspace')(null, {
+      sessionId: 'session', fileName: 'report.txt', sourcePath,
+    });
+    expect(await fsp.readFile(sourcePath, 'utf8')).toBe(content);
+    expect(await fsp.readFile(result.path, 'utf8')).toBe(content);
+    return path.basename(result.path);
+  }));
+  expect(copies.sort()).toEqual(['report-1.txt', 'report-2.txt']);
+  expect(await fsp.readFile(path.join(workspace, 'report.txt'), 'utf8')).toBe('original');
+});
+
 describe('explicit file-card preview', () => {
   async function setup() {
     const tempDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'moss-file-preview-test-'));

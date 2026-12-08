@@ -2509,27 +2509,25 @@ export default function App() {
       }
       if (!sessionId) return;
 
-      // Local project attachments keep the path selected in the composer.
-      if (sessionJustCreated && hasFiles && (!draftProject || newSessionAgentMode === 'remote-direct')) {
-        const newFiles: ComposerAttachment[] = [];
-        for (const file of files!) {
-          if (file.resource) {
-            newFiles.push(file);
-            continue;
-          }
+      const copyFirstAttachments = sessionJustCreated && (!draftProject || newSessionAgentMode === 'remote-direct');
+      if (hasFiles && (copyFirstAttachments || files.some(file => file.pendingWorkspaceCopy))) {
+        // Keep completed copies in the draft if a later attachment fails.
+        filesToSend = [...files];
+        for (const [index, file] of files.entries()) {
+          if (file.resource || (!copyFirstAttachments && !file.pendingWorkspaceCopy)) continue;
           const result = await window.agentDesktop.copyFileToWorkspace({
             sessionId,
             sourcePath: file.path,
             fileName: file.name,
           }) as { path: string } | { error: string };
           if ('path' in result) {
-            newFiles.push({ ...file, path: result.path });
+            filesToSend[index] = { name: file.name, path: result.path };
           } else {
             throw new Error(`附件复制失败：${file.name}。${result.error}`);
           }
         }
-        filesToSend = newFiles;
         if (pendingFirstMessageId) {
+          const newFiles = filesToSend;
           setPendingFirstMessage(current => current?.id === pendingFirstMessageId
             ? { ...current, files: newFiles } : current);
         }

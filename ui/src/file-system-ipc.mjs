@@ -237,19 +237,18 @@ export function registerFileSystemIpcHandlers({
     }
   });
 
-  function createAvailableWorkspaceFilePath(targetDir, fileName) {
-    const normalizedName = String(fileName || '').trim() || 'attachment';
-    const parsed = path.parse(normalizedName);
-    let candidate = path.join(targetDir, normalizedName);
-    let suffix = 1;
-    while (fs.existsSync(candidate)) {
-      candidate = path.join(
-        targetDir,
-        `${parsed.name || 'attachment'}-${suffix}${parsed.ext || ''}`,
-      );
-      suffix += 1;
+  async function writeWorkspaceFile(targetDir, fileName, write) {
+    const { name, ext } = path.parse(fileName);
+    await fsp.mkdir(targetDir, { recursive: true });
+    for (let suffix = 0; ; suffix++) {
+      const candidate = path.join(targetDir, suffix ? `${name}-${suffix}${ext}` : fileName);
+      try {
+        await write(candidate);
+        return { path: candidate };
+      } catch (error) {
+        if (error.code !== 'EEXIST') throw error;
+      }
     }
-    return candidate;
   }
 
   ipcMain.handle('workspace:saveImage', async (event, { sessionId, fileName, data }) => {
@@ -265,11 +264,9 @@ export function registerFileSystemIpcHandlers({
         });
       }
       const safeName = String(fileName || 'image').replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').trim() || 'image';
-      const targetDir = sessionRecord.workspace;
-      await fsp.mkdir(targetDir, { recursive: true });
-      const filePath = createAvailableWorkspaceFilePath(targetDir, safeName);
-      await fsp.writeFile(filePath, Buffer.from(data));
-      return { path: filePath };
+      const bytes = Buffer.from(data);
+      return await writeWorkspaceFile(sessionRecord.workspace, safeName, filePath =>
+        fsp.writeFile(filePath, bytes, { flag: 'wx' }));
     } catch (err) {
       return { error: String(err) };
     }
@@ -288,12 +285,8 @@ export function registerFileSystemIpcHandlers({
         });
       }
       const safeName = String(fileName || path.basename(sourcePath)).replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').trim() || 'attachment';
-      const targetDir = sessionRecord.workspace;
-      await fsp.mkdir(targetDir, { recursive: true });
-      const destPath = createAvailableWorkspaceFilePath(targetDir, safeName);
-      // 用 copyFile 而非 readFile+writeFile, 避免把整个文件读进内存(大文件会撑爆主进程)。
-      await fsp.copyFile(sourcePath, destPath);
-      return { path: destPath };
+      return await writeWorkspaceFile(sessionRecord.workspace, safeName, destPath =>
+        fsp.copyFile(sourcePath, destPath, fs.constants.COPYFILE_EXCL));
     } catch (err) {
       return { error: String(err) };
     }

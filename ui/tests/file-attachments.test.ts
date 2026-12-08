@@ -34,12 +34,17 @@ test('browser and clipboard files of any type are materialized, including zero-b
 test('a completed browser upload is ready without a metadata round trip', async () => {
   const fs = {
     ...host(),
-    uploadFile: async () => ({ name: 'photo.jpg', path: '/uploads/photo.jpg' }),
+    uploadFile: async (_file: File, sessionId?: string) => sessionId
+      ? { name: 'photo.jpg', path: `/work/${sessionId}/photo.jpg` }
+      : { name: 'photo.jpg', path: '/uploads/photo.jpg', pendingWorkspaceCopy: true as const },
     getFileMetadata: async () => { throw new Error('disconnected'); },
   };
   const file = new File(['image'], 'photo.jpg');
   expect(await collectFileAttachments([file], fs)).toEqual({
-    attachments: [{ name: file.name, path: '/uploads/photo.jpg' }], errors: [],
+    attachments: [{ name: file.name, path: '/uploads/photo.jpg', pendingWorkspaceCopy: true }], errors: [],
+  });
+  expect(await collectFileAttachments([file], fs, 'existing')).toEqual({
+    attachments: [{ name: file.name, path: '/work/existing/photo.jpg' }], errors: [],
   });
   expect(fs.writes).toEqual([]);
 });

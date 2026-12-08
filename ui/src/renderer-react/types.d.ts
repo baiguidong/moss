@@ -1868,7 +1868,7 @@ declare global {
       };
       fs: {
         getImageBase64: (path: string) => Promise<string | null>;
-        uploadFile?: (file: File) => Promise<{ path: string; name: string }>;
+        uploadFile?: (file: File, sessionId?: string) => Promise<{ path: string; name: string; pendingWorkspaceCopy?: true }>;
         getPathForFile: (file: File) => string;
         getFileMetadata: (path: string) => Promise<{ size: number; isFile?: boolean } | null>;
         getHomeDir: () => Promise<string>;
