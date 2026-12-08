@@ -3,7 +3,7 @@ import { X } from 'lucide-react';
 import { ProjectResourcePicker } from './project-resource-picker';
 import { Button } from '@/components/ui/button';
 import { ComposerResourceSelectionArea } from '@/components/composer-resource-selection-area';
-import { AppToolSelectionContext, getAppToolServices, parseAppServiceKey, toolAppId, toolAppTitle } from '@/lib/app-tool-selection';
+import { AppToolSelectionContext, describeAppSelections, parseAppServiceKey, toolAppId } from '@/lib/app-tool-selection';
 import type { Project, StoredApp } from '@/types';
 
 type Selection = Pick<Project, 'appIds' | 'appServiceIds'>;
@@ -19,14 +19,7 @@ export function ProjectAppDefaultsPicker({ apps, value, onChange, loading = fals
 }) {
   const parent = React.useContext(AppToolSelectionContext);
   const appIds = value.appIds || [], appServiceIds = value.appServiceIds || [];
-  const selections = [
-    ...appIds.map(id => ({ id, title: apps.find(app => toolAppId(app) === id) ? toolAppTitle(apps.find(app => toolAppId(app) === id)!) : id, service: false })),
-    ...appServiceIds.map(id => {
-      const app = apps.find(app => toolAppId(app) === parseAppServiceKey(id)?.appId);
-      const service = app && getAppToolServices(app).find(item => item.id === id);
-      return { id, title: app ? `${toolAppTitle(app)} / ${service?.title || parseAppServiceKey(id)?.serviceId}` : id, service: true };
-    }),
-  ];
+  const selections = describeAppSelections(apps, appIds, appServiceIds);
   return <div className="space-y-2.5 border-t border-border pt-5">
     <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-sm font-medium">App</span>
       <AppToolSelectionContext.Provider value={{ apps, selectedIds: appIds, selectedServiceIds: appServiceIds,
@@ -43,7 +36,9 @@ export function ProjectAppDefaultsPicker({ apps, value, onChange, loading = fals
   </div>;
 }
 
-export function ProjectAppDefaults({ value, onChange }: { value: Partial<Project>; onChange: (patch: Partial<Project>) => void }) {
+export function ProjectAppDefaults({ value, onChange, showConfigureApp = true }: {
+  value: Partial<Project>; onChange: (patch: Partial<Project>) => void; showConfigureApp?: boolean;
+}) {
   const manager = React.useContext(AppToolSelectionContext);
   const [apps, setApps] = React.useState<StoredApp[]>([]);
   const [loading, setLoading] = React.useState(true);
@@ -68,7 +63,7 @@ export function ProjectAppDefaults({ value, onChange }: { value: Partial<Project
       appServiceIds: (value.appServiceIds || []).filter(service => ids.includes(parseAppServiceKey(service)?.appId || '')),
     })} />
     {!!serviceApps.length && <ProjectAppDefaultsPicker apps={serviceApps} value={value} onChange={onChange} loading={loading} />}
-    {!!selectedIds.length && <Button type="button" variant="ghost" size="sm" className="justify-self-start text-xs" onClick={() => manager.openManager?.()}>配置 App</Button>}
+    {showConfigureApp && !!selectedIds.length && <Button type="button" variant="ghost" size="sm" className="justify-self-start text-xs" onClick={() => manager.openManager?.()}>配置 App</Button>}
     {error && <p className="text-xs text-destructive">{error}</p>}
   </>;
 }

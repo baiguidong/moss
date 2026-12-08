@@ -3,14 +3,14 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { MarkdownRenderer } from '@/components/markdown/markdown-renderer';
 
-export function ProjectInstructionsField({ value, onChange, disabled = false }: {
-  value: string; onChange: (value: string) => void; disabled?: boolean;
+export function ProjectInstructionsField({ value, onChange, disabled = false, label = '项目指令' }: {
+  value: string; onChange: (value: string) => void; disabled?: boolean; label?: string;
 }) {
   const [preview, setPreview] = React.useState(false);
   const id = React.useId();
   return <div className="grid min-w-0 gap-2">
     <div className="flex items-center justify-between gap-2">
-      <label htmlFor={id} className="text-xs font-medium text-muted-foreground">项目指令</label>
+      <label htmlFor={id} className="text-xs font-medium text-muted-foreground">{label}</label>
       <div className="flex gap-1">
         <Button type="button" variant={preview ? 'ghost' : 'secondary'} size="sm" className="h-6 px-2 text-xs" onClick={() => setPreview(false)}>编辑</Button>
         <Button type="button" variant={preview ? 'secondary' : 'ghost'} size="sm" className="h-6 px-2 text-xs" onClick={() => setPreview(true)}>预览</Button>

@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {
   ArrowLeft,
+  BookmarkPlus,
   RefreshCw,
   FileText,
   FolderKanban,
@@ -27,6 +28,8 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { WorkModeEditor } from '../work-modes';
+import type { WorkModeDraft } from '@/types';
 import { ProjectCreationComposer } from '@/components/projects/project-creation-composer';
 import { ProjectIcon, ProjectIconPicker } from '@/components/projects/project-icon';
 import { ResourceHubSearch } from '@/components/resource-hub-search';
@@ -778,6 +781,7 @@ function ProjectDetail({
     try { width = Number(localStorage.getItem('ui.projectSettingsWidth')) || width; } catch {}
     return { rightWidth: Math.max(320, width), rightCollapsed: true, rightExpanded: false };
   });
+  const [modeDraft, setModeDraft] = React.useState<WorkModeDraft | null>(null);
   const configOpen = !layout.rightCollapsed;
   const setConfigOpen = (open: boolean) => setLayout(current => ({ ...current, rightCollapsed: !open, rightExpanded: false }));
   const updateLayout = React.useCallback((patch: Partial<SessionPanelLayout>) => setLayout(current => ({ ...current, ...patch })), []);
@@ -905,6 +909,10 @@ function ProjectDetail({
             </Button>
             <Button variant="ghost" size="sm" className="shrink-0 px-2" onClick={() => void updateMemory()} disabled={memoryPending || memory?.maintenance?.phase === 'running'} aria-label="整理项目" title="整理项目">
               {memoryPending || memory?.maintenance?.phase === 'running' ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}<span className="hidden md:inline">{memoryPending || memory?.maintenance?.phase === 'running' ? '正在整理…' : '整理项目'}</span>
+            </Button>
+            <Button variant="ghost" size="icon-sm" className="shrink-0" aria-label="存为模式" title="存为模式"
+              onClick={() => void window.agentDesktop.workModeFromProject(detail.id).then(setModeDraft).catch(error => setLoadError(String(error)))}>
+              <BookmarkPlus className="size-4" />
             </Button>
             <Button variant={configOpen ? 'secondary' : 'ghost'} size="icon-sm" className="shrink-0" onClick={() => setConfigOpen(!configOpen)} aria-label="项目设置" title="项目设置" aria-expanded={configOpen}>
               <Settings className="h-4 w-4" />
@@ -1037,6 +1045,7 @@ function ProjectDetail({
           </div>
         </ScrollArea>
       </div>
+      {modeDraft && <WorkModeEditor initial={modeDraft} onClose={() => setModeDraft(null)} />}
       <ProjectConfigPanel
         key={detail.id}
         project={detail}

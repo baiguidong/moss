@@ -1,5 +1,6 @@
 import { getAppKind } from '@/lib/app-discovery';
-import { AppToolSelectionContext, canSelectToolApp, getToolPickerItems, getAppToolServices, parseAppServiceKey, type ToolPickerItem, toolAppId, toolAppTitle } from '@/lib/app-tool-selection';
+import { ResourceTooltip } from '@/components/resource-tooltip';
+import { AppToolSelectionContext, describeAppSelections, describeModeApps, getToolPickerItems, getAppToolServices, type ToolPickerItem, toolAppId, toolAppTitle } from '@/lib/app-tool-selection';
 import { getAppCategoryForApp } from '@/lib/app-categories';
 import { AppIcon } from '@/components/app-icon';
 import type { StoredApp } from '@/types';
@@ -1008,29 +1009,24 @@ export function ComposerPanel({
     setSelectedAgent(null);
   };
 
-  const hasSelectedResources = (toolApps.enabled && (toolApps.selectedIds.length > 0 || (toolApps.selectedServiceIds?.length || 0) > 0 || toolApps.nextTurn)) || Boolean(appSelection) || Boolean(selectedAssistant)
+  const mode = isHomeComposer && homeComposerMode === 'chat' ? homeShortcuts?.workMode : undefined;
+  const selectedApps = toolApps.enabled ? describeAppSelections(toolApps.apps, toolApps.selectedIds, toolApps.selectedServiceIds || []) : [];
+  const selectedIds = new Set(selectedApps.map(item => item.id));
+  const modeResources = mode ? describeModeApps(toolApps.apps, mode).filter(item => !selectedIds.has(item.id)) : [];
+  const hasSelectedResources = (toolApps.enabled && (modeResources.length > 0 || toolApps.selectedIds.length > 0 || (toolApps.selectedServiceIds?.length || 0) > 0 || toolApps.nextTurn)) || Boolean(appSelection) || Boolean(selectedAssistant)
     || Boolean(canSelectAgents && selectedAgent)
     || (allowSkillSelection && selectedSkills.length > 0);
   const selectedResourceIcons = hasSelectedResources ? (
     <div role="group" className="composer-selected-resources flex min-w-7 items-center gap-1 overflow-x-auto whitespace-nowrap" aria-label="已选资源">
-      {toolApps.enabled && toolApps.selectedIds.map(id => {
-        const app = toolApps.apps.find(item => toolAppId(item) === id);
-        const name = app ? toolAppTitle(app) : id;
-        const unavailable = !app || !canSelectToolApp(app);
-        return <button type="button" key={id} className="composer-app-icon"
-          aria-label={`移除 App：${name}`} title={`${name}${unavailable ? '（不可用）' : ''} · 点击移除`} onClick={() => toolApps.toggle(id)}>
-          <AppIcon icon={app?.icon} className="size-5" />
-        </button>;
-      })}
-      {toolApps.enabled && (toolApps.selectedServiceIds || []).map(id => {
-        const ref = parseAppServiceKey(id);
-        const app = toolApps.apps.find(item => toolAppId(item) === ref?.appId);
-        const service = app && getAppToolServices(app).find(item => item.id === id);
-        const title = `${app ? toolAppTitle(app) : ref?.appId || 'App'} · ${service?.title || '已移除的服务'}`;
-        return <button type="button" key={id} className="composer-app-icon"
-          aria-label={`移除服务：${title}`} title={`${title}${!service?.available ? '（不可用）' : ''} · 点击移除`} onClick={() => toolApps.toggleService?.(id)}>
-          <AppIcon icon={app?.icon} className="size-5" />
-        </button>;
+      {[...selectedApps, ...modeResources].map(({ id, app, title, service }) => {
+        const manual = selectedIds.has(id);
+        const icon = <AppIcon icon={app?.icon} className="size-5" />;
+        return <ResourceTooltip key={id} title={title}>
+          {manual ? <button type="button" className="composer-app-icon" title={title}
+            aria-label={`移除${service ? '服务' : ' App'}：${title}`}
+            onClick={() => service ? toolApps.toggleService?.(id) : toolApps.toggle(id)}>{icon}</button>
+            : <span role="img" tabIndex={0} className="composer-app-icon" aria-label={title}>{icon}</span>}
+        </ResourceTooltip>;
       })}
       {toolApps.enabled && toolApps.nextTurn && <span className="self-center text-xs text-muted-foreground">资源变更等待应用</span>}
       {appSelection && <button type="button" className="composer-resource-chip inline-flex h-7 max-w-full items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 text-xs text-primary" aria-label={`移除工作流：${appSelection.title}`} title={`${appSelection.title} · 点击移除`} onClick={() => selectAppResource(null)}><GitFork className="h-3.5 w-3.5 shrink-0"/><span className="composer-resource-label truncate">{appSelection.title}</span><X className="composer-resource-remove h-3 w-3 shrink-0"/></button>}
@@ -1100,16 +1096,17 @@ export function ComposerPanel({
 
   const newSessionAddMenu = (
     <DropdownMenu open={addMenuOpen} onOpenChange={setAddMenuOpen}>
-      <DropdownMenuTrigger asChild>
-        <button
-          type="button"
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted/60 text-foreground transition-colors hover:bg-muted"
-          title="添加内容"
-          aria-label="添加内容"
-        >
-          {addMenuOpen ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-        </button>
-      </DropdownMenuTrigger>
+      <ResourceTooltip title="添加内容" details={[toolApps.enabled ? '文件、模式、专家、技能、连接器和 App' : '文件、模式、专家和技能']}>
+        <DropdownMenuTrigger asChild>
+          <button
+            type="button"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted/60 text-foreground transition-colors hover:bg-muted"
+            aria-label="添加内容"
+          >
+            {addMenuOpen ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+          </button>
+        </DropdownMenuTrigger>
+      </ResourceTooltip>
       <DropdownMenuContent
         side="top"
         align="start"
@@ -1585,6 +1582,7 @@ export function ComposerPanel({
               </div>
 
               <ComposerResourceSelectionArea
+                modeAppNames={modeResources.map(item => item.title)}
                 appResources={appResources.items}
                 appResourcesAvailable={workflowsAvailable}
                 selectedAppResource={appSelection}
@@ -1631,16 +1629,17 @@ export function ComposerPanel({
               />
               </div>
 
-              <Button
-                className="composer-home-send h-9 rounded-full px-3.5 sm:px-4"
-                disabled={submitDisabled}
-                onClick={handleSendClick}
-                aria-label={loading ? '补充' : '发送'}
-                title={loading ? "在当前轮下一次工具调用前加入补充" : "发送消息"}
-              >
-                <Send className="h-4 w-4" />
-                {loading ? "补充" : "发送"}
-              </Button>
+              <ResourceTooltip title={loading ? '补充' : '发送消息'} details={loading ? ['在当前轮下一次工具调用前加入补充'] : []}>
+                <Button
+                  className="composer-home-send h-9 rounded-full px-3.5 sm:px-4"
+                  disabled={submitDisabled}
+                  onClick={handleSendClick}
+                  aria-label={loading ? '补充' : '发送'}
+                >
+                  <Send className="h-4 w-4" />
+                  {loading ? "补充" : "发送"}
+                </Button>
+              </ResourceTooltip>
             </div>
           </div>
 
@@ -1754,6 +1753,7 @@ function HomeLanding({
         </p>}
       </div>
 
+      {homeComposerMode === 'chat' && homeShortcuts?.workModePicker}
       <ComposerPanel
         value={value}
         loading={loading}
@@ -1846,6 +1846,7 @@ function MentionResourceRow({
   icon,
   title,
   description,
+  hoverText = `${title}\n${description}`,
   selectionStyle,
   onSelect,
 }: {
@@ -1854,6 +1855,7 @@ function MentionResourceRow({
   icon: React.ReactNode;
   title: string;
   description: string;
+  hoverText?: string;
   selectionStyle: 'check' | 'checkbox' | 'expand';
   onSelect: () => void;
 }) {
@@ -1863,6 +1865,7 @@ function MentionResourceRow({
       aria-pressed={selectionStyle === 'expand' ? undefined : selected}
       aria-haspopup={selectionStyle === 'expand' ? 'true' : undefined}
       data-active={active}
+      title={hoverText}
       className={cn(
         'flex h-12 w-full items-center gap-3 rounded-md px-3 text-left transition-colors',
         active || selected ? 'bg-primary/10' : 'hover:bg-muted',
@@ -2126,7 +2129,7 @@ function MentionMenu({
             <React.Fragment key={item.id}>
             {!toolAppParent && (i === 0 || toolAppItems[i - 1].discoveryGroup !== item.discoveryGroup) &&
               <div className="px-3 pb-1 pt-2 text-[11px] font-medium text-muted-foreground">{item.discoveryGroup || getAppCategoryForApp(item.app).label}</div>}
-            <MentionResourceRow active={i === selectedIndex} selected={item.selected}
+            <MentionResourceRow hoverText={item.title} active={i === selectedIndex} selected={item.selected}
               icon={<AppIcon icon={item.app.icon} className="h-4 w-4" />} title={item.title} description={item.description}
               selectionStyle={item.expandable ? 'expand' : 'checkbox'} onSelect={() => onSelectToolApp(item)} />
             </React.Fragment>

@@ -512,6 +512,19 @@ export type ProjectTemplate = {
   skillIds?: string[];
 };
 
+export type WorkModeDraft = {
+  id?: string;
+  name: string;
+  instructions: string;
+  skillIds: string[];
+  expertIds: string[];
+  assistantName: string | null;
+  appIds: string[];
+  appServiceIds: string[];
+  connectorIds: string[];
+};
+export type WorkMode = WorkModeDraft & { id: string };
+
 export type Project = {
   creationDraftId?: string | null;
   resourceBindings?: ProjectCreationDraft['resources'] | null;
@@ -1495,6 +1508,11 @@ declare global {
       authenticateMcpServer: (payload: { name: string; sessionId?: string | null }) => Promise<McpSettingsPayload>;
       submitMcpAuthCallback: (payload: { name: string; callbackUrl: string }) => Promise<{ ok: boolean }>;
       clearMcpServerAuth: (payload: { name: string }) => Promise<McpSettingsPayload>;
+      onWorkModesChanged: (callback: () => void) => () => void;
+      listWorkModes: () => Promise<WorkMode[]>;
+      saveWorkMode: (mode: WorkModeDraft) => Promise<WorkMode>;
+      deleteWorkMode: (id: string) => Promise<void>;
+      workModeFromProject: (projectId: string) => Promise<WorkModeDraft>;
       listProjectTemplates: () => Promise<ProjectTemplate[]>;
       listProjects: (payload?: { includeArchived?: boolean }) => Promise<Project[]>;
       getProject: (payload: { projectId: string }) => Promise<Project>;
@@ -1536,7 +1554,7 @@ declare global {
       listSessions: () => Promise<SessionSummary[]>;
       searchSessions: (payload: { query: string; limit?: number }) => Promise<SessionSearchResult[]>;
       syncRemoteSessions: () => Promise<{ ok: boolean }>;
-      createSession: (payload?: { projectId?: string; mode?: 'chat' | 'boss'; skillIds?: string[]; agentTeamsEnabled?: boolean; projectCreationMode?: boolean; workspace?: string; title?: string; assistant_name?: string; connectorIds?: string[]; appIds?: string[]; appServiceIds?: string[]; permissionMode?: PermissionMode; agentMode?: 'local' | 'remote-direct'; model?: string }) => Promise<{ summary: SessionSummary; detail: SessionDetail }>;
+      createSession: (payload?: { workModeId?: string; projectId?: string; mode?: 'chat' | 'boss'; skillIds?: string[]; agentTeamsEnabled?: boolean; projectCreationMode?: boolean; workspace?: string; title?: string; assistant_name?: string; connectorIds?: string[]; appIds?: string[]; appServiceIds?: string[]; permissionMode?: PermissionMode; agentMode?: 'local' | 'remote-direct'; model?: string }) => Promise<{ summary: SessionSummary; detail: SessionDetail }>;
       forkSession: (payload: { sessionId: string }) => Promise<{ summary: SessionSummary; detail: SessionDetail }>;
       openTerminal: (payload: { sessionId: string; action: 'terminal' | 'new' | 'resume' | 'claude' | 'codex' | 'opencode' }) => Promise<{ ok: boolean }>;
       getSession: (payload: { sessionId: string }) => Promise<SessionDetail>;

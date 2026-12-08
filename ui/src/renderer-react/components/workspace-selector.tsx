@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Check, FolderOpen, LoaderCircle, Plus, Search, X } from "lucide-react";
+import { ResourceTooltip } from "./resource-tooltip";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -117,13 +118,15 @@ export function WorkspaceSelector({
       : "border-border/70 bg-muted/35 text-muted-foreground hover:bg-muted/60 hover:text-foreground",
   );
   if (options?.length) return (
-    <label className={cn(triggerClass, "relative focus-within:ring-2 focus-within:ring-ring")}>
-      <FolderOpen aria-hidden="true" className="size-3.5" />
-      <select aria-label="项目工作目录" title={currentPath} disabled={disabled} value={currentPath}
-        onChange={event => onChange(event.target.value)} className="absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed">
-        {options.map(directory => <option key={directory} value={directory}>{directory}</option>)}
-      </select>
-    </label>
+    <ResourceTooltip title="项目工作目录" details={[currentPath]}>
+      <label className={cn(triggerClass, "relative focus-within:ring-2 focus-within:ring-ring")}>
+        <FolderOpen aria-hidden="true" className="size-3.5" />
+        <select aria-label="项目工作目录" disabled={disabled} value={currentPath}
+          onChange={event => onChange(event.target.value)} className="absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed">
+          {options.map(directory => <option key={directory} value={directory}>{directory}</option>)}
+        </select>
+      </label>
+    </ResourceTooltip>
   );
   return (
     <>
@@ -134,17 +137,18 @@ export function WorkspaceSelector({
           if (nextOpen) setQuery("");
         }}
       >
-        <DropdownMenuTrigger asChild>
-          <button
-            type="button"
-            disabled={disabled}
-            className={triggerClass}
-            title={value || "选择工作空间"}
-            aria-label={value ? `工作空间：${workspaceLabel(value)}` : "选择工作空间"}
-          >
-            <FolderOpen aria-hidden="true" className="size-3.5" />
-          </button>
-        </DropdownMenuTrigger>
+        <ResourceTooltip title="工作空间" details={[currentPath || "使用默认会话空间，发送时自动创建独立目录。"]}>
+          <DropdownMenuTrigger asChild>
+            <button
+              type="button"
+              disabled={disabled}
+              className={triggerClass}
+              aria-label={value ? `工作空间：${workspaceLabel(value)}` : "选择工作空间"}
+            >
+              <FolderOpen aria-hidden="true" className="size-3.5" />
+            </button>
+          </DropdownMenuTrigger>
+        </ResourceTooltip>
         <DropdownMenuContent
           side="top"
           align="start"

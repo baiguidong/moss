@@ -2,6 +2,7 @@ import { confirmAppViewLeave } from '@/lib/app-view-guard';
 import { connectorIdFromApp } from '../../../packages/app-sdk/src/discovery.mjs';
 import { appendSessionRuntimeEvent } from '../shared/assistant-usage-reconcile.mjs';
 import { AppToolSelectionContext, canSelectToolApp, toolAppId, getAppToolServices, parseAppServiceKey } from '@/lib/app-tool-selection';
+import { useWorkModes, WorkModePicker } from './components/work-modes';
 import * as React from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -558,6 +559,9 @@ export default function App() {
   const [creatingProjectSession, setCreatingProjectSession] = React.useState(false);
   const projectCreationEntryLock = React.useRef(false);
   const projectCreationReturnSessionRef = React.useRef<string | null>(null);
+  const { modes: workModes, error: workModesError } = useWorkModes(activeView === 'chat' && !activeSessionId && !draftProject);
+  const [preferredModeId, setPreferredModeId] = React.useState<string>();
+  const workMode = workModes.find(mode => mode.id === preferredModeId);
   const [homeComposerMode, setHomeComposerMode] = React.useState<'chat' | 'project-create'>('chat');
   const [newSessionPermissionMode, setNewSessionPermissionMode] = React.useState<PermissionMode>();
   const [permissionModeSettingSessionId, setPermissionModeSettingSessionId] = React.useState<string | null>(null);
@@ -1021,6 +1025,7 @@ export default function App() {
       setComposerIntent('chat');
     }
     if (options?.resetInput) {
+      setPreferredModeId(undefined);
       setInput('');
       setHomeWorkspaceChoice(null);
       composerDraftsRef.current['home'] = { text: '', files: [] };
@@ -1095,7 +1100,7 @@ export default function App() {
     appIds: string[] = [],
     appServiceIds: string[] = [],
     onCreated?: (sessionId: string) => void,
-    projectOptions?: { projectId?: string; mode?: 'chat' | 'boss'; skillIds?: string[]; projectCreationMode?: boolean },
+    projectOptions?: { workModeId?: string; projectId?: string; mode?: 'chat' | 'boss'; skillIds?: string[]; projectCreationMode?: boolean },
     model?: string | null,
   ) => {
     const payload: { title?: string; workspace?: string; assistant_name?: string; appIds?: string[]; appServiceIds?: string[]; permissionMode?: PermissionMode; agentMode: 'local' | 'remote-direct'; model?: string } = { agentMode };
@@ -2496,7 +2501,7 @@ export default function App() {
               ? { projectId: draftProject.id, mode: intent, skillIds: (skills || []).map(skill => skill.name) }
               : homeComposerMode === 'project-create'
                 ? { projectCreationMode: true, mode: 'chat', skillIds: [] }
-                : undefined,
+                : workMode ? { workModeId: workMode.id } : undefined,
             draftModel,
           ).finally(() => {
             creatingSessionRef.current = null;
@@ -2556,7 +2561,7 @@ export default function App() {
         setPendingFirstMessage(current => current?.id === pendingFirstMessageId ? null : current);
       }
     }
-  }, [draftProject, homeComposerMode, appSelection, appDraftWorkspace, activeDetail?.busy, activeDetail?.workspace, activeDetail?.agentMode, activeSessionId, createAndOpenSession, dispatchToSession, draftAppIds, draftAppServiceIds, input, newSessionAgentMode, draftModel, newSessionPermissionMode, pendingSendRequests, planDecisionBusy, selectedAssistant, updateQueue, handleComposerIntentChange]);
+  }, [workMode, draftProject, homeComposerMode, appSelection, appDraftWorkspace, activeDetail?.busy, activeDetail?.workspace, activeDetail?.agentMode, activeSessionId, createAndOpenSession, dispatchToSession, draftAppIds, draftAppServiceIds, input, newSessionAgentMode, draftModel, newSessionPermissionMode, pendingSendRequests, planDecisionBusy, selectedAssistant, updateQueue, handleComposerIntentChange]);
 
   const handleSend = React.useCallback(async (
     files?: ComposerAttachment[],
@@ -3630,6 +3635,9 @@ export default function App() {
                 onComposerChoicesChange={setComposerChoices}
                 homeComposerMode={homeComposerMode}
                 homeShortcuts={!draftProject ? {
+                  workMode,
+                  workModePicker: workModesError ? <p role="alert" className="text-xs text-destructive">{workModesError}</p>
+                    : <WorkModePicker modes={workModes} selected={workMode?.id} onSelect={setPreferredModeId} />,
                   projects,
                   onOpenProject: handleNewProjectSession,
                 } : undefined}

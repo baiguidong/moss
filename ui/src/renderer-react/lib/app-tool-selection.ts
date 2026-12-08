@@ -1,6 +1,7 @@
+import { connectorIdFromApp } from '../../../../packages/app-sdk/src/discovery.mjs';
 import { connectorAppCanSelect } from '../../apps/connector-app-selection.mjs';
 import * as React from 'react';
-import type { StoredApp } from '@/types';
+import type { StoredApp, WorkMode } from '@/types';
 import { filterApps, groupApps } from '@/lib/app-categories';
 import { hasMcpCatalog } from '@/lib/app-capabilities';
 import { getAppToolServices, parseAppServiceKey, type AppToolService } from '../../../../packages/app-sdk/src/tool-services.mjs';
@@ -23,6 +24,31 @@ export const AppToolSelectionContext = React.createContext<{
 
 export const toolAppId = (app: StoredApp) => app.id || app.name;
 export const toolAppTitle = (app: StoredApp) => app.displayName || app.title || app.name;
+export function describeAppSelections(apps: StoredApp[], appIds: string[], appServiceIds: string[]) {
+  return [
+    ...appIds.map(id => {
+      const app = apps.find(item => toolAppId(item) === id);
+      return { id, app, title: app ? toolAppTitle(app) : id, service: false };
+    }),
+    ...appServiceIds.map(id => {
+      const ref = parseAppServiceKey(id);
+      const app = apps.find(item => toolAppId(item) === ref?.appId);
+      const service = app && getAppToolServices(app).find(item => item.id === id);
+      const title = app && ref ? `${toolAppTitle(app)} / ${service?.title || ref.serviceId}` : id;
+      return { id, app, title, service: true };
+    }),
+  ];
+}
+
+export function describeModeApps(apps: StoredApp[], mode: WorkMode) {
+  const ids = new Set(mode.appIds);
+  for (const id of mode.connectorIds) {
+    const app = apps.find(item => connectorIdFromApp(item) === id);
+    ids.add(app ? toolAppId(app) : id);
+  }
+  return describeAppSelections(apps, [...ids], mode.appServiceIds);
+}
+
 export function hasAppTools(app: StoredApp) {
   return Boolean(app.connectorApp || app.contributes?.skills?.length || app.agentTools?.length || app.mcpServices?.length);
 }

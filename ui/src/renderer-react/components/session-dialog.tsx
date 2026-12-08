@@ -2,12 +2,14 @@ import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { Grip, X } from 'lucide-react';
 
-export function SessionDialog({ title, children, onClose, wide, draggable = false, placement = 'center', closeLabel = '关闭', className = '' }: {
+export function SessionDialog({ title, children, onClose, wide, draggable = false, dismissOnOutside = true, closeDisabled = false, placement = 'center', closeLabel = '关闭', className = '' }: {
   title: string;
   children: React.ReactNode;
   onClose: () => void;
   wide?: boolean;
   draggable?: boolean;
+  dismissOnOutside?: boolean;
+  closeDisabled?: boolean;
   placement?: 'center' | 'right';
   closeLabel?: string;
   className?: string;
@@ -31,9 +33,9 @@ export function SessionDialog({ title, children, onClose, wide, draggable = fals
   const previous = React.useRef<HTMLElement | null>(null);
   const close = React.useCallback(() => {
     dismiss.current();
-    const target = document.querySelector<HTMLElement>('textarea[data-session-composer-input]:not(:disabled)');
+    const target = dismissOnOutside && document.querySelector<HTMLElement>('textarea[data-session-composer-input]:not(:disabled)');
     (target || previous.current)?.focus({ preventScroll: true });
-  }, []);
+  }, [dismissOnOutside]);
 
   React.useLayoutEffect(() => {
     previous.current = document.activeElement as HTMLElement;
@@ -43,22 +45,23 @@ export function SessionDialog({ title, children, onClose, wide, draggable = fals
       if (!event.composedPath().includes(panel.current!)) dismiss.current();
     };
     const escape = (event: KeyboardEvent) => {
+      if (!dismissOnOutside && !event.composedPath().includes(panel.current!)) return;
       if (event.key === 'Escape' && !event.isComposing && !document.querySelector('dialog:modal')) {
         event.preventDefault();
         event.stopPropagation();
         close();
       }
     };
-    document.addEventListener('pointerdown', outside, true);
+    if (dismissOnOutside) document.addEventListener('pointerdown', outside, true);
     document.addEventListener('keydown', escape, true);
     return () => {
       document.removeEventListener('pointerdown', outside, true);
       document.removeEventListener('keydown', escape, true);
     };
-  }, [close]);
+  }, [close, dismissOnOutside]);
 
   return createPortal(
-    <div className={`pointer-events-none fixed inset-0 z-[80] flex items-center ${placement === 'right' ? 'justify-end pr-4' : 'justify-center'}`}>
+    <div className={`pointer-events-none fixed inset-0 ${dismissOnOutside ? 'z-[80]' : 'z-40'} flex items-center ${placement === 'right' ? 'justify-end pr-4' : 'justify-center'}`}>
       <div ref={panel} role="dialog" aria-labelledby={titleId} tabIndex={-1}
         style={position ? {
           position: 'fixed', top: 0, left: 0,
@@ -69,7 +72,7 @@ export function SessionDialog({ title, children, onClose, wide, draggable = fals
           onPointerDown={startDrag} onPointerMove={moveDrag} onLostPointerCapture={() => { drag.current = null; }}>
           <h2 id={titleId} className="flex-1 text-sm font-semibold">{title}</h2>
           {draggable && <Grip className="size-4 text-muted-foreground" aria-label="拖动移动窗口" />}
-          <button type="button" aria-label={closeLabel} onClick={close} className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"><X className="size-4" /></button>
+          <button type="button" aria-label={closeLabel} disabled={closeDisabled} onClick={close} className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"><X className="size-4" /></button>
         </div>
         <div className={`min-h-0 overflow-y-auto ${className}`}>{children}</div>
       </div>

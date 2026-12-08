@@ -22,6 +22,7 @@ import { AppExecutionHost } from './apps/app-execution-host.mjs';
 import { createExecutionProtocolDefinitions } from '../../packages/app-sdk/src/execution/index.mjs';
 import { createProjectCreationService, projectCreationDraftView } from './project-creation-service.mjs';
 import { createProjectCreationResources } from './project-creation-resources.mjs';
+import { createWorkModeStore, workModeFromProject } from './work-modes.mjs';
 import { ensureProjectAgentsFile, hasProjectAgentsFile, writeProjectAgentsFile } from './project-agents.mjs';
 import { validateProjectWorkspace, prepareProjectWorkspaces } from './project-workspaces.mjs';
 import { DEFAULT_PROJECT_PERMISSION_MODE } from './shared/project-instructions.mjs';
@@ -908,6 +909,7 @@ let agentMailStatus = {
   serverUrl: '',
   pendingManual: 0,
 };
+const workModes = createWorkModeStore(sessionDb);
 const sessionStatements = prepareSessionStatements(sessionDb);
 const sessionArchives = createSessionArchives({
   db: sessionDb,
@@ -2288,6 +2290,7 @@ async function getSessionPluginCatalog(sessionRecord) {
   const expertIds = normalizeStringList([
     sessionRecord?.assistantName,
     ...(sessionRecord?.projectDefaults?.expertIds || []),
+    ...(sessionRecord?.workMode?.expertIds || []),
   ]);
   const expertById = new Map(assistants.flatMap(assistant => [[assistant.name, assistant], [assistant.id, assistant]]));
   const experts = expertIds.filter(id => !managed || expertById.has(id)).map(id => {
@@ -3126,6 +3129,8 @@ async function buildClaudeSessionConfig(cwd, sessionRecord, runtimeSystemPrompt,
   const appendSystemPrompt = [
     appScoped ? undefined : desktopSettings.appendSystemPrompt,
     !appScoped && sessionRecord?.projectId && !sessionRecord.isSubAgent ? PROJECT_SESSION_DEFAULTS : undefined,
+    sessionRecord?.workMode?.instructions,
+    sessionRecord?.workModeResourcePrompt,
     connectorSystemPrompt,
     runtimeSystemPrompt,
     appSessionResponseStylePrompt(sessionRecord),
@@ -3195,7 +3200,7 @@ async function buildClaudeSessionConfig(cwd, sessionRecord, runtimeSystemPrompt,
     appToolPolicy,
     serverAppFetch: name => enterpriseApps.transports.get(name),
     addDirs: [...new Set([...getSessionAddDirs(sessionRecord), ...appSkills.directories])],
-    resourceReadDirs: appSkills.readDirectories || [],
+    resourceReadDirs: [...new Set([...(appSkills.readDirectories || []), ...(sessionRecord?.workModeReadDirs || [])])],
     disabledAgentTypes: desktopSettings.agentSettings?.disabled || ['verification'],
     allowedTools: sessionRecord?.projectCreationMode ? PROJECT_CREATION_TOOLS : sessionRecord?.appTestRunId ? (sessionRecord.appTestEvidenceReview ? TEST_REVIEW_ALLOWED_TOOLS : TEST_ALLOWED_TOOLS) : sessionRecord?.channelRuntimePolicy
       ? resolveAgentChannelToolSelectors(sessionRecord.channelRuntimePolicy, Object.keys(mcpServers))
@@ -5059,6 +5064,19 @@ async function prepareAssistantContextForSessionStart(sessionRecord) {
       console.error('[project] Failed to prepare project resource manifest:', err);
     }
   }
+  if (sessionRecord.workMode) {
+    const mode = sessionRecord.workMode;
+    const [skills, experts] = await Promise.all([
+      mode.skillIds.length ? getInstalledSkills().then(items => resolveInstalledSkillInfos(mode.skillIds, items)) : [],
+      resolveProjectExpertInfos(null, mode.expertIds),
+    ]);
+    sessionRecord.workModeReadDirs = [...skills.map(skill => skill.path), ...experts.map(expert => expert.path)];
+    sessionRecord.workModeResourcePrompt = [
+      ...skills.map(skill => `任务适合使用 ${skill.name} 时，读取技能指令：${path.join(skill.path, 'SKILL.md')}`),
+      ...experts.filter(expert => expert.instructionsPath && expert.name !== normalizedAssistantName)
+        .map(expert => `需要${expert.displayName}的专长时，读取专家指令：${expert.instructionsPath}`),
+    ].filter(Boolean).join('\n');
+  }
   if (normalizedAssistantName) {
     try {
       const assistantDir = await findAssistantDirByName(normalizedAssistantName, getAssistantSearchDirectories());
@@ -5549,6 +5567,7 @@ function createSessionRecord({
   title,
   assistantName,
   skillIds,
+  workMode = null,
   projectId,
   connectorIds,
   appIds,
@@ -5614,6 +5633,7 @@ function createSessionRecord({
     persistTimer: null,
     isSubAgent,
     assistantName: assistantName || null,
+    workMode,
     skillIds: normalizeStringList(skillIds ?? projectDefaults?.skillIds),
     assistantSystemPrompt: '',
     projectCreationMode: Boolean(projectCreationMode),
@@ -9700,6 +9720,24 @@ ipcMain.handle('decision:respond', (_event, { decisionId, allowed, choice } = {}
   });
 });
 
+ipcMain.handle('work-mode:list', () => workModes.list());
+ipcMain.handle('work-mode:save', async (_event, mode) => {
+  const previous = mode.id ? workModes.get(mode.id) : null;
+  const resources = await projectCreationResources.prepare(mode, previous);
+  const saved = workModes.save({ ...mode, ...resources });
+  emitToRenderer('work-mode:changed', { id: saved.id });
+  return saved;
+});
+ipcMain.handle('work-mode:delete', (_event, { id }) => {
+  workModes.remove(id);
+  emitToRenderer('work-mode:changed', { id });
+});
+ipcMain.handle('work-mode:from-project', async (_event, { projectId }) => {
+  const project = await readProject(projectId);
+  if (!project) throw new Error('找不到项目');
+  return workModeFromProject(project, listAllStoredApps());
+});
+
 ipcMain.handle('project:list-templates', async () => PROJECT_TEMPLATES);
 
 ipcMain.handle('project:list', async (_event, payload = {}) => {
@@ -9929,6 +9967,18 @@ async function createDesktopSession(payload = {}, internal = {}) {
     payload = resolveProjectSessionDefaults(project, payload, desktopSettings, getProjectWorkspaceDir(project.id));
     if (!fs.existsSync(payload.workspace) || !fs.statSync(payload.workspace).isDirectory()) throw new Error('项目工作目录不存在，请在项目设置中选择有效目录。');
   }
+  const workMode = payload.workModeId && !payload.projectId && !payload.projectCreationMode
+    ? workModes.get(payload.workModeId) : null;
+  if (workMode) {
+    payload = {
+      ...payload,
+      skillIds: normalizeStringList([...workMode.skillIds, ...(payload.skillIds || [])]),
+      appIds: normalizeStringList([...workMode.appIds, ...(payload.appIds || [])]),
+      appServiceIds: normalizeStringList([...workMode.appServiceIds, ...(payload.appServiceIds || [])]),
+      connectorIds: normalizeStringList([...workMode.connectorIds, ...(payload.connectorIds || [])]),
+      assistant_name: payload.assistant_name || (workMode.assistantName ?? (workMode.expertIds.length === 1 ? workMode.expertIds[0] : null)),
+    };
+  }
   const { appIds, appServiceIds } = await sessionApps.validateSelection(payload);
   if (payload.agentMode === 'remote-direct' && ((await Promise.all(appIds.map(sessionApps.isConnectorApp))).some(available => !available) || appServiceIds.length)) throw new Error('App 工具需要本地会话');
   const requestedAssistantName = typeof payload.assistant_name === 'string'
@@ -9942,6 +9992,7 @@ async function createDesktopSession(payload = {}, internal = {}) {
     workspace: payload.workspace,
     title: payload.title,
     assistantName: requestedAssistantName || null,
+    workMode,
     skillIds: payload.skillIds,
     projectId: payload.projectId,
     projectDefaults: payload.projectDefaults,
@@ -10083,6 +10134,7 @@ ipcMain.handle('agent:fork-session', async (_event, { sessionId } = {}) => {
     const forked = createSessionRecord({
       workspace: usesManagedWorkspace ? undefined : sourceSession.workspace,
       projectId: sourceSession.projectId,
+      workMode: sourceSession.workMode ? structuredClone(sourceSession.workMode) : null,
       projectDefaults: sourceSession.projectDefaults ? structuredClone(sourceSession.projectDefaults) : null,
       mode: sourceSession.isCoordinatorMode ? 'boss' : 'chat',
       title,

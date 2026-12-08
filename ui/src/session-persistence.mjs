@@ -57,6 +57,7 @@ export function createSessionPersistence({
 
   function projectionFor(record, history) {
     return {
+      ...(record.workMode ? { workMode: record.workMode, skillIds: record.skillIds || record.workMode.skillIds } : {}),
       pendingPlanApproval: record.pendingPlanApproval || null,
       sourceTranscriptSignature: record.sourceTranscriptSignature || null,
       sourceResourceManifestSignature: record.sourceResourceManifestSignature || null,
@@ -203,6 +204,7 @@ export function createSessionPersistence({
       assistantName: sessionRecord.assistantName || null,
       projectId: sessionRecord.projectId || null,
       projectDefaults: sessionRecord.projectDefaults || null,
+      ...(sessionRecord.workMode ? { workMode: sessionRecord.workMode } : {}),
       projectCreationMode: Boolean(sessionRecord.projectCreationMode),
       connectorIds: normalizeStringList(sessionRecord.connectorIds),
       appIds: normalizeStringList(sessionRecord.appIds),

@@ -139,6 +139,14 @@ export function createMossClient(transport, platform = {}) {
   authenticateMcpServer: (payload) => transport.invoke('agent:mcp-authenticate', payload),
   submitMcpAuthCallback: (payload) => transport.invoke('agent:mcp-submit-auth-callback', payload),
   clearMcpServerAuth: (payload) => transport.invoke('agent:mcp-clear-auth', payload),
+  onWorkModesChanged: (callback) => {
+    transport.on('work-mode:changed', callback);
+    return () => transport.off('work-mode:changed', callback);
+  },
+  listWorkModes: () => transport.invoke('work-mode:list'),
+  saveWorkMode: (mode) => transport.invoke('work-mode:save', mode),
+  deleteWorkMode: (id) => transport.invoke('work-mode:delete', { id }),
+  workModeFromProject: (projectId) => transport.invoke('work-mode:from-project', { projectId }),
   listProjectTemplates: () => transport.invoke('project:list-templates'),
   listProjects: (payload) => transport.invoke('project:list', payload),
   getProject: (payload) => transport.invoke('project:get', payload),

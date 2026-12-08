@@ -222,7 +222,7 @@ function submitHarness() {
     pendingSendRequests: new Map(),
     cleanIpcErrorMessage: (error: Error) => error.message,
     setPreparingNewSession: () => {}, setDraftAppIds: () => {}, setDraftAppServiceIds: () => {},
-    input: 'original', appSelection: null, appDraftWorkspace: undefined, draftProject: null, homeComposerMode: 'chat', planDecisionBusy: false,
+    input: 'original', appSelection: null, appDraftWorkspace: undefined, draftProject: null, workMode: { id: 'office' }, homeComposerMode: 'chat', planDecisionBusy: false,
     activeSessionId: 'session', activeDetail: { workspace: '/work', agentMode: 'local', busy: false },
     draftModel: null,
     activeSessionIdRef: { current: 'session' }, activeDetailRef: { current: { workspace: '/work' } },
@@ -302,12 +302,14 @@ test('the first local project message dispatches the original attachment path', 
   state.activeSessionIdRef.current = null;
   state.activeDetail = null;
   state.draftProject = { id: 'project' };
-  state.createAndOpenSession = async () => 'created';
+  const createdOptions: unknown[] = [];
+  state.createAndOpenSession = async (...args: unknown[]) => { createdOptions.push(args[8]); return 'created'; };
   const sent: unknown[] = [];
   state.dispatchToSession = async (_id: string, _prompt: string, _intent: string, files: unknown) => sent.push(files);
   const files = [{ name: 'report.txt', path: '/external/report.txt' }];
   await state.submit('chat', files);
   expect(sent).toEqual([files]);
+  expect(createdOptions).toEqual([{ projectId: 'project', mode: 'chat', skillIds: [] }]);
 });
 
 test('a new local project copies mobile uploads into its workspace and sends the resulting paths', async () => {

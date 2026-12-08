@@ -1,4 +1,5 @@
-import { AppToolSelectionContext, getToolPickerItems, getAppToolServices, toolAppId, toolAppTitle } from '@/lib/app-tool-selection';
+import { ResourceTooltip } from '@/components/resource-tooltip';
+import { AppToolSelectionContext, describeAppSelections, getToolPickerItems, getAppToolServices, toolAppId, toolAppTitle } from '@/lib/app-tool-selection';
 import { getAppKind } from '@/lib/app-discovery';
 import { AppIcon } from '@/components/app-icon';
 import * as React from 'react';
@@ -24,6 +25,7 @@ import { cn } from '@/lib/utils';
 import type { DesktopAgentDefinition } from '@/types';
 
 type ComposerResourceSelectionAreaProps = {
+  modeAppNames?: string[];
   appResources?: AppComposerResource[];
   appResourcesAvailable?: boolean;
   selectedAppResource?: AppComposerResource | null;
@@ -92,6 +94,7 @@ function ResourceRow({
   icon,
   title,
   description,
+  hoverText = `${title}\n${description}`,
   singleSelect = false,
   expandable = false,
   disabled = false,
@@ -101,6 +104,7 @@ function ResourceRow({
   icon: React.ReactNode;
   title: string;
   description: string;
+  hoverText?: string;
   singleSelect?: boolean;
   expandable?: boolean;
   disabled?: boolean;
@@ -109,6 +113,7 @@ function ResourceRow({
   return (
     <button
       type="button"
+      title={hoverText}
       aria-pressed={expandable ? undefined : selected}
       aria-haspopup={expandable ? 'true' : undefined}
       disabled={disabled}
@@ -140,7 +145,7 @@ function ResourceRow({
 }
 
 export function ComposerResourceSelectionArea({
-  appResources = [], selectedAppResource, onSelectAppResource, onAppResourceQuery, onMoreAppResources,
+  modeAppNames = [], appResources = [], selectedAppResource, onSelectAppResource, onAppResourceQuery, onMoreAppResources,
   assistants = [],
   selectedAssistant = null,
   onSelectAssistant,
@@ -221,11 +226,17 @@ export function ComposerResourceSelectionArea({
   if (tabs.length === 0) return null;
 
   const selectedSkillNames = new Set(selectedSkills.map((skill) => skill.name));
-  const selectedCount = (toolApps.enabled ? (toolApps.selectedIds.length + selectedServiceIds.length) : 0) + (selectedAppResource ? 1 : 0) + (tabs.includes('assistants') && selectedAssistant ? 1 : 0)
-    + (tabs.includes('agents') && selectedAgent ? 1 : 0)
-    + (tabs.includes('skills')
-      ? installedSkills.filter((skill) => selectedSkillNames.has(skill.name)).length
-      : 0);
+  const selectedNames = [
+    ...(toolApps.enabled ? describeAppSelections(toolApps.apps, toolApps.selectedIds, selectedServiceIds).map(item => item.title) : []),
+    ...modeAppNames,
+    selectedAppResource?.title,
+    tabs.includes('assistants') && selectedAssistant && (selectedAssistant.displayName || selectedAssistant.name),
+    tabs.includes('agents') && selectedAgent?.agentType,
+    ...(tabs.includes('skills') ? installedSkills.filter(skill => selectedSkillNames.has(skill.name)).map(skill => skill.displayName || skill.name) : []),
+  ].filter(Boolean);
+  const selectedCount = selectedNames.length;
+  const onDemandApps = toolApps.enabled ? toolApps.apps.filter(app => app.enabled && app.toolScope === 'global' && app.toolLoading !== 'always'
+    && !selectedNames.includes(toolAppTitle(app))).map(toolAppTitle) : [];
   const activeItems = isToolTab ? filteredToolItems : displayedTab === 'workflows' ? appResources : displayedTab === 'assistants'
     ? filteredAssistants
     : displayedTab === 'agents'
@@ -259,13 +270,16 @@ export function ComposerResourceSelectionArea({
   return (
     <>
       {triggerVisible ? (
+        <ResourceTooltip title="选择资源" details={[
+          selectedCount ? `已选 · ${selectedNames.join('、')}` : `可选 · ${tabs.map(tab => RESOURCE_TAB_META[tab].label).join('、')}`,
+          onDemandApps.length ? `按需加载 · ${onDemandApps.join('、')}` : undefined,
+        ]}>
         <Button
           type="button"
           variant="outline"
           size="sm"
           className="composer-picker-trigger composer-control h-7 shrink-0 rounded-full border-border/70 bg-muted/35 px-2.5 text-xs text-muted-foreground hover:bg-muted/60 hover:text-foreground"
           onClick={() => setOpen(true)}
-          title={selectedCount > 0 ? `选择资源，已选 ${selectedCount} 项` : '选择资源'}
           aria-label={selectedCount > 0 ? `选择资源，已选 ${selectedCount} 项` : '选择资源'}
         >
           <ListFilter className="h-3.5 w-3.5" />
@@ -276,6 +290,7 @@ export function ComposerResourceSelectionArea({
             </span>
           ) : null}
         </Button>
+        </ResourceTooltip>
       ) : null}
 
       <SelectionPickerDialog
@@ -334,7 +349,7 @@ export function ComposerResourceSelectionArea({
         <div className="space-y-1">
           {isToolTab && filteredToolItems.some(item => item.app.toolScope === 'global') && <p className="px-3 pb-2 text-xs leading-5 text-muted-foreground">全局按需会在需要时加载，勾选可在本会话常驻。全局常驻已直接可用，可在详情中调整。</p>}
           {isToolTab ? filteredToolItems.map((item) => <React.Fragment key={item.id}>
-            <ResourceRow selected={item.selected} expandable={item.expandable} disabled={toolApps.pending || (item.resident && !item.expandable) || (!item.available && !item.selected && !item.expandable)}
+            <ResourceRow hoverText={item.title} selected={item.selected} expandable={item.expandable} disabled={toolApps.pending || (item.resident && !item.expandable) || (!item.available && !item.selected && !item.expandable)}
               icon={<AppIcon icon={item.app.icon} className="h-5 w-5" />} title={item.title} description={item.description}
               onSelect={() => item.expandable ? (setServiceAppId(toolAppId(item.app)), setQuery('')) : item.service ? toolApps.toggleService?.(item.id) : toolApps.toggle(item.id)} />
           </React.Fragment>) : displayedTab === 'workflows' ? <>

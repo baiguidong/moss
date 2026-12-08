@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Check, ChevronDown, ShieldCheck } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 
+import { ResourceTooltip } from './resource-tooltip';
 import { SessionDialog } from './session-dialog';
 import { cn } from '@/lib/utils';
 import {
@@ -80,14 +81,18 @@ export function PermissionModeSelector({
     void onChange(mode);
   };
 
+  const currentOption = PERMISSION_MODE_OPTIONS.find(option => option.id === value);
+  const hoverTitle = `权限模式 · ${getPermissionModeLabel(value)}`;
   return (
     <>
     {centered ? <>
-      <button type="button" disabled={disabled} onClick={() => setOpen(true)} aria-haspopup="dialog"
-        aria-label={`权限模式：${getPermissionModeLabel(value)}`} title={getPermissionModeLabel(value)}
-        className="composer-picker-trigger session-permission">
-        <ShieldCheck className="size-3.5 shrink-0" /><span className="composer-control-label truncate">{getPermissionModeLabel(value)}</span>
-      </button>
+      <ResourceTooltip title={hoverTitle} details={[currentOption?.description]}>
+        <button type="button" disabled={disabled} onClick={() => setOpen(true)} aria-haspopup="dialog"
+          aria-label={`权限模式：${getPermissionModeLabel(value)}`}
+          className="composer-picker-trigger session-permission">
+          <ShieldCheck className="size-3.5 shrink-0" /><span className="composer-control-label truncate">{getPermissionModeLabel(value)}</span>
+        </button>
+      </ResourceTooltip>
       {open && <SessionDialog title="权限模式" onClose={() => setOpen(false)}>
         <div className="p-2">{PERMISSION_MODE_OPTIONS.map(option =>
           <button key={option.id} type="button" disabled={disabled} aria-pressed={value === option.id}
@@ -98,21 +103,22 @@ export function PermissionModeSelector({
           </button>)}</div>
       </SessionDialog>}
     </> : <DropdownMenu>
-      <DropdownMenuTrigger asChild disabled={disabled}>
-        <button
-          type="button"
-          className={cn(
-            'composer-picker-trigger composer-control inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border/70 bg-muted/35 text-xs text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50',
-            compact ? 'px-2.5 py-1.5' : 'h-9 px-3',
-          )}
-          aria-label={`权限模式：${getPermissionModeLabel(value)}`}
-          title={`${getPermissionModeLabel(value)} · ${disabled ? '会话执行期间不能切换权限模式' : '选择权限模式'}`}
-        >
-          <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
-          <span className="composer-control-label">{getPermissionModeLabel(value)}</span>
-          <ChevronDown className="composer-control-detail h-3 w-3 shrink-0 opacity-60" />
-        </button>
-      </DropdownMenuTrigger>
+      <ResourceTooltip title={hoverTitle} details={[currentOption?.description]}>
+        <DropdownMenuTrigger asChild disabled={disabled}>
+          <button
+            type="button"
+            className={cn(
+              'composer-picker-trigger composer-control inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border/70 bg-muted/35 text-xs text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50',
+              compact ? 'px-2.5 py-1.5' : 'h-9 px-3',
+            )}
+            aria-label={`权限模式：${getPermissionModeLabel(value)}`}
+          >
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+            <span className="composer-control-label">{getPermissionModeLabel(value)}</span>
+            <ChevronDown className="composer-control-detail h-3 w-3 shrink-0 opacity-60" />
+          </button>
+        </DropdownMenuTrigger>
+      </ResourceTooltip>
       <DropdownMenuContent align="start" className="w-72">
         <DropdownMenuLabel>权限模式</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={value} onValueChange={selectMode}>

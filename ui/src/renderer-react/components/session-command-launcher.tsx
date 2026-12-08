@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { ChevronUp, Cpu } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from './ui/dropdown-menu';
+import { ResourceTooltip } from './resource-tooltip';
 import { SessionDialog } from './session-dialog';
 import { contextUsagePresentation, formatTokenCount, type ContextUsageInfo } from '@/lib/context-usage';
 import type { SessionModelSettings } from '../types';
@@ -44,6 +45,9 @@ export function ModelSelector({ currentModel, onModelChange, modelSettings, disa
     try { await onModelChange(event.target.value); }
     finally { setChanging(false); }
   };
+  const modelDetail = !currentModel || currentModel === 'default'
+    ? defaultModel ? `默认模型 · ${defaultModel}` : '默认模型'
+    : currentModel;
   if (compact) {
     const selected = currentModel || 'default';
     const label = selected === 'default' ? '默认' : selected;
@@ -51,12 +55,14 @@ export function ModelSelector({ currentModel, onModelChange, modelSettings, disa
       if (next) { refreshCatalog(); setError(''); }
       setOpen(next);
     }}>
-      <DropdownMenuTrigger asChild>
-        <button type="button" className="session-model" aria-label={`选择模型：${label}`}
-          title={`选择模型 · ${selected === 'default' ? defaultModel || label : label}`} disabled={disabled || !onModelChange || changing}>
-          <span className="truncate">{label}</span><ChevronUp className="size-3 shrink-0" />
-        </button>
-      </DropdownMenuTrigger>
+      <ResourceTooltip title="模型" details={[modelDetail]}>
+        <DropdownMenuTrigger asChild>
+          <button type="button" className="session-model" aria-label={`选择模型：${label}`}
+            disabled={disabled || !onModelChange || changing}>
+            <span className="truncate">{label}</span><ChevronUp className="size-3 shrink-0" />
+          </button>
+        </DropdownMenuTrigger>
+      </ResourceTooltip>
       <DropdownMenuContent side="top" align="end" sideOffset={6} collisionPadding={8} aria-label="选择模型"
         className="w-max max-w-[min(22rem,calc(100vw-1rem))]">
         <DropdownMenuRadioGroup value={selected} onValueChange={async model => {
@@ -75,22 +81,23 @@ export function ModelSelector({ currentModel, onModelChange, modelSettings, disa
     </DropdownMenu>;
   }
   return (
-    <label className="composer-control inline-flex h-9 max-w-56 shrink-0 items-center gap-1.5 rounded-full border border-border/70 bg-muted/35 px-2.5 text-xs text-foreground transition-colors hover:bg-muted/60 has-[:disabled]:opacity-50">
-      <Cpu className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
-      <select
-        value={currentModel && options.includes(currentModel) ? currentModel : 'default'}
-        onChange={(event) => { void handleChange(event); }}
-        onFocus={refreshCatalog}
-        onPointerDown={refreshCatalog}
-        disabled={disabled || !onModelChange || changing}
-        title="选择模型"
-        aria-label="选择模型"
-        className="min-w-0 max-w-48 cursor-pointer appearance-none bg-transparent pr-1 text-xs outline-none"
-      >
-        <option value="default">默认模型{defaultModel ? `（${defaultModel}）` : ''}</option>
-        {options.map(model => <option key={model} value={model}>{model}</option>)}
-      </select>
-    </label>
+    <ResourceTooltip title="模型" details={[modelDetail]}>
+      <label className="composer-control inline-flex h-9 max-w-56 shrink-0 items-center gap-1.5 rounded-full border border-border/70 bg-muted/35 px-2.5 text-xs text-foreground transition-colors hover:bg-muted/60 has-[:disabled]:opacity-50">
+        <Cpu className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+        <select
+          value={currentModel && options.includes(currentModel) ? currentModel : 'default'}
+          onChange={(event) => { void handleChange(event); }}
+          onFocus={refreshCatalog}
+          onPointerDown={refreshCatalog}
+          disabled={disabled || !onModelChange || changing}
+          aria-label="选择模型"
+          className="min-w-0 max-w-48 cursor-pointer appearance-none bg-transparent pr-1 text-xs outline-none"
+        >
+          <option value="default">默认模型{defaultModel ? `（${defaultModel}）` : ''}</option>
+          {options.map(model => <option key={model} value={model}>{model}</option>)}
+        </select>
+      </label>
+    </ResourceTooltip>
   );
 }
 

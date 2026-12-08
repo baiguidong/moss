@@ -5,9 +5,11 @@ import { getSelectableInstalledSkills, SkillIcon, type InstalledSkillOption } fr
 import { ProjectIcon } from '@/components/projects/project-icon';
 import { cn } from '@/lib/utils';
 import { rankHomeResources, useHomeResourceUsage } from '@/lib/home-resource-usage';
-import type { Project } from '@/types';
+import type { Project, WorkMode } from '@/types';
 
 export type HomeShortcutOptions = {
+  workMode?: WorkMode;
+  workModePicker?: React.ReactNode;
   projects: Project[];
   onOpenProject: (project: Project) => void;
 };

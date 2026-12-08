@@ -63,9 +63,11 @@ import { getChatAppearanceStyle } from '@/components/chat/chat-appearance';
 
 import { StallSetting } from './stall-diagnostics';
 
+import { WorkModeManager } from './work-modes';
+
 type ThemeMode = 'dark' | 'light' | 'system';
-type NavigationGroupId = 'basic' | 'appearance' | 'ai' | 'agents' | 'tools' | 'memory' | 'storage' | 'advanced' | 'apps';
-type SectionId = 'basic-info' | 'model' | 'conversation' | 'web-search' | 'agents' | 'tools' | 'appearance' | 'permission' | 'memory' | 'storage' | 'agent-execution' | 'tool-performance' | 'prompt' | 'diagnostics' | 'service-address';
+type NavigationGroupId = 'work-modes' | 'basic' | 'appearance' | 'ai' | 'agents' | 'tools' | 'memory' | 'storage' | 'advanced' | 'apps';
+type SectionId = 'work-modes' | 'basic-info' | 'model' | 'conversation' | 'web-search' | 'agents' | 'tools' | 'appearance' | 'permission' | 'memory' | 'storage' | 'agent-execution' | 'tool-performance' | 'prompt' | 'diagnostics' | 'service-address';
 
 type SettingsViewProps = {
   serverAuthentication?: ServerAuthentication;
@@ -204,6 +206,10 @@ const SETTINGS_NAVIGATION_GROUPS: SettingsNavigationGroup[] = [
     sections: [
       { id: 'basic-info', title: '基本信息', keywords: ['更新', '自动下载', '用户', '头像', 'avatar', '回复语言', '中文', 'language', '连接', 'connection', 'remote', 'server', 'workspace', '认证', '运行环境', 'runtime', 'node', 'python', 'git', 'bash', '新会话默认权限', '权限模式', 'permission', 'bypass', '草稿箱', '草稿确认', 'draft', '上下文压缩策略', '主动压缩', '响应式压缩', '超限后压缩', 'compact'] },
     ],
+  },
+  {
+    id: 'work-modes', title: '工作模式', icon: SlidersHorizontal,
+    keywords: ['模式', 'work mode'], sections: [{ id: 'work-modes', title: '工作模式', keywords: ['开发', '办公', '指令', '专家', '技能', 'App'] }],
   },
   {
     id: 'appearance', title: '外观', icon: Palette,
@@ -1433,11 +1439,11 @@ export function SettingsView({
                 <div className="min-h-0 flex-1"><EmbeddedAppView key={`${selectedAppSetting.id}:${selectedAppSetting.version}:${selectedAppSetting.route}:${appRefreshKey}`} appName={selectedAppSetting.appName} app={selectedApp} route={selectedAppSetting.route} compact /></div>
               </section> : <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
                 <div className={cn("settings-detail mx-auto max-w-3xl space-y-6 px-5 py-7 pb-16 sm:px-8 lg:px-10", visibleSections.length === 1 && "[&_.settings-section-heading]:hidden")}>
-                  <div>
+                  {(deferredSearchQuery || activeGroup.id !== 'work-modes') && <div>
                     <h1 className="text-xl font-semibold tracking-tight text-foreground">
                       {deferredSearchQuery ? '搜索设置' : activeGroup.title}
                     </h1>
-                  </div>
+                  </div>}
 
                   {isWebUI() && activeGroup.id === 'basic' && (window.mossWeb?.managed ? <CloudSnapshots /> : <Surface className="p-4 text-sm">当前 Web Host 未接入 Docker 环境控制器，无法创建环境快照。其他功能可正常使用。</Surface>)}
 
@@ -1483,6 +1489,9 @@ export function SettingsView({
                   ) : null}
 
 
+                {visibleSections.some(section => section.id === 'work-modes') && <section id="work-modes" ref={element => { sectionRefs.current['work-modes'] = element; }}>
+                  <WorkModeManager searchResult={Boolean(deferredSearchQuery)} />
+                </section>}
                 {visibleSections.some((section) => section.id === 'basic-info') ? (
                   <SettingsSection
                     id="basic-info"
