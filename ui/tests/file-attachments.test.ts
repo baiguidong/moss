@@ -31,6 +31,19 @@ test('browser and clipboard files of any type are materialized, including zero-b
   expect(fs.writes).toEqual([['/tmp/table.csv', [97, 44, 98]], ['/tmp/empty.txt', []]]);
 });
 
+test('a completed browser upload is ready without a metadata round trip', async () => {
+  const fs = {
+    ...host(),
+    uploadFile: async () => ({ name: 'photo.jpg', path: '/uploads/photo.jpg' }),
+    getFileMetadata: async () => { throw new Error('disconnected'); },
+  };
+  const file = new File(['image'], 'photo.jpg');
+  expect(await collectFileAttachments([file], fs)).toEqual({
+    attachments: [{ name: file.name, path: '/uploads/photo.jpg' }], errors: [],
+  });
+  expect(fs.writes).toEqual([]);
+});
+
 test('reports failed saves, unavailable files and directories instead of silently adding them', async () => {
   const file = new File([''], 'missing.txt');
   const fs = host();

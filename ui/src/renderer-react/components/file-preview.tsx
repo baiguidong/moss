@@ -34,12 +34,15 @@ export function FilePreview({ path, name, onRemove, readonly = false, sessionId 
   const capabilities = fileActionCapabilities(path);
   React.useEffect(() => {
     let cancelled = false;
-    setImageUrl(remote && isImage ? path : ''); setSize(undefined); setError('');
+    // Restoring a mobile draft can mount this card before the first tap.
+    // Keep the original image on the host until the user opens the preview.
+    const loadThumbnail = isImage && !document.documentElement.classList.contains('moss-mobile');
+    setImageUrl(remote && loadThumbnail ? path : ''); setSize(undefined); setError('');
     if (!remote && !resource) {
       void window.agentDesktop.fs.getFileMetadata(path).then(metadata => {
         if (!cancelled) setSize(metadata?.size);
       }).catch(() => {});
-      if (isImage) void window.agentDesktop.fs.getImageBase64(path).then(url => {
+      if (loadThumbnail) void window.agentDesktop.fs.getImageBase64(path).then(url => {
         if (!cancelled) setImageUrl(url || '');
       }).catch(() => {});
     }

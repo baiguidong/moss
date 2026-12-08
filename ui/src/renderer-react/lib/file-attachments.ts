@@ -18,7 +18,14 @@ export async function collectFileAttachments(files: readonly File[], host: Attac
   for (const file of files) {
     try {
       let path = host.getPathForFile(file);
-      if (!path && host.uploadFile) path = (await host.uploadFile(file)).path;
+      if (!path && host.uploadFile) {
+        // The upload only resolves once the host has saved the file. A second
+        // metadata request would leave the composer waiting during a reconnect.
+        const uploaded = await host.uploadFile(file);
+        if (!uploaded.path) throw new Error('无法保存文件');
+        attachments.push({ name: file.name || uploaded.name, path: uploaded.path });
+        continue;
+      }
       if (!path) {
         path = await host.createTempFile(file.name || 'attachment');
         if (!path || !await host.writeFile(path, Array.from(new Uint8Array(await file.arrayBuffer())))) {

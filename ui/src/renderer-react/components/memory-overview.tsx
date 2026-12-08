@@ -486,7 +486,7 @@ export function MemoryOverview({ scope }: { scope: MemoryScope }) {
       </div>
 
       <section className="mt-6 overflow-hidden rounded-md border border-border/80 bg-card shadow-sm">
-        <div className="grid min-h-[560px] lg:grid-cols-[330px_minmax(0,1fr)]">
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] lg:min-h-[560px] lg:grid-cols-[330px_minmax(0,1fr)]">
           <aside className="flex min-h-0 flex-col border-b border-border/80 bg-muted/20 lg:border-b-0 lg:border-r">
             <div className="border-b border-border/70 p-3">
               <div className="relative">
@@ -500,7 +500,7 @@ export function MemoryOverview({ scope }: { scope: MemoryScope }) {
                 />
               </div>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto p-2.5 lg:max-h-[650px]">
+            <div className="min-h-0 max-h-[42dvh] overflow-y-auto p-2.5 lg:max-h-[650px] lg:flex-1">
               {scope === "global" ? (
                 <GlobalList
                   entries={globalEntries}
@@ -547,7 +547,7 @@ export function MemoryOverview({ scope }: { scope: MemoryScope }) {
               </div>
             </header>
 
-            <div className="min-h-[480px] flex-1 overflow-y-auto px-6 py-5 lg:max-h-[650px] lg:px-8">
+            <div className="min-w-0 flex-1 overflow-auto px-4 py-5 lg:min-h-[480px] lg:max-h-[650px] lg:px-8">
               {detailLoading ? (
                 <div className="flex min-h-72 items-center justify-center text-muted-foreground">
                   <Loader2 className="h-5 w-5 animate-spin" aria-label="正在加载记忆" />
@@ -557,7 +557,7 @@ export function MemoryOverview({ scope }: { scope: MemoryScope }) {
               ) : detail?.content.trim() ? (
                 <MarkdownRenderer content={detail.content} variant="document" sourceId={`memory:${selectedKey}`} />
               ) : (
-                <CatalogEmpty icon={<BookOpenText className="h-4 w-4" />} title="请选择左侧记忆" />
+                <CatalogEmpty icon={<BookOpenText className="h-4 w-4" />} title="请选择记忆" />
               )}
             </div>
           </article>

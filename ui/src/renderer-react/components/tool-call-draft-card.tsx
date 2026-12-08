@@ -1,3 +1,4 @@
+import { mossIconUrl } from '@/lib/moss-icon';
 import * as React from 'react';
 import { Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -95,7 +96,7 @@ export function SessionToolCallDrafts({ drafts }: { drafts: OperationDraft[] }) 
           style={{ marginBottom: 'var(--chat-message-spacing, 10px)' }}
         >
           <img
-            src="./build/icon.png"
+            src={mossIconUrl}
             alt="Moss"
             className="assistant-message-avatar h-7 w-7 shrink-0 self-start rounded-sm object-contain"
             draggable={false}

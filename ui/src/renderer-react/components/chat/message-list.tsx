@@ -1,5 +1,6 @@
 "use client";
 
+import { mossIconUrl } from '@/lib/moss-icon';
 import * as React from "react";
 import { CompactionDetails, CompactionMarker } from "./compaction-details";
 import { CompactionNavigator } from "./compaction-navigator";
@@ -418,7 +419,7 @@ function LoadingIndicator({ startTime, tokens = 0, label = "正在处理" }: { s
   return (
     <div className="assistant-message flex items-start justify-start gap-2">
       <img
-        src="./build/icon.png"
+        src={mossIconUrl}
         alt="Moss"
         className="assistant-message-avatar h-7 w-7 shrink-0 self-start rounded-sm object-contain animate-spin"
         style={{ animationDuration: "2s" }}

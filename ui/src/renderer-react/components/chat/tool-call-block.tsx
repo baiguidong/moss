@@ -1,3 +1,4 @@
+import { mossIconUrl } from '@/lib/moss-icon';
 import { toolSourceLabel } from '../../../../../shared/tool-source.mjs';
 import { ImageGenerationCard } from './image-generation-card';
 import { handleMarkdownLinkClick } from '@/lib/markdown-links';
@@ -614,7 +615,7 @@ function StandardToolCallBlock({
           {toolCall.toolName === 'moss_present' && <PresentationToolStatus raw={result?.rawContent} text={resultText}/>}
           <div className="ml-3.5 flex min-w-0 items-start gap-2">
             <img
-              src="./build/icon.png"
+              src={mossIconUrl}
               alt="Moss"
               className="assistant-message-avatar h-7 w-7 shrink-0 self-start rounded-sm object-contain"
               draggable={false}

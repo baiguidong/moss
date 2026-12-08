@@ -1606,7 +1606,7 @@ declare global {
       saveConnectorCredentials: (payload: { connectorId: string; values: Record<string, string> }) => Promise<{ success?: boolean; data?: { ok: boolean; connectorId: string; configuredFields: string[]; requiresAuthentication?: boolean }; error?: string }>;
       provisionConnectorCredentials: (payload: { connectorId: string }) => Promise<{ success?: boolean; data?: { ok: boolean; connectorId: string; configuredFields: string[]; provisioned: boolean }; error?: string }>;
       pickDirectory: () => Promise<string | null>;
-      pickFiles: () => Promise<Array<{ name: string; path: string }>>;
+      pickFiles: (onLocalFiles?: (files: File[]) => void) => Promise<Array<{ name: string; path: string }>>;
       setSessionWorkspace: (payload: { sessionId: string; workspace: string }) => Promise<SessionDetail>;
       openWorkspace: (payload: { sessionId: string }) => Promise<{ ok: boolean }>;
       copyFileToWorkspace: (payload: { sessionId: string; sourcePath: string; fileName: string }) => Promise<{ path: string } | { error: string }>;

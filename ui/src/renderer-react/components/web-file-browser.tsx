@@ -16,6 +16,7 @@ type Options = {
   extensions?: string[];
   uploadFile?: (file: File) => Promise<{ path: string; name: string }>;
   onSelect?: (entries: Entry[]) => Promise<void>;
+  onLocalFiles?: (files: File[]) => void;
 };
 
 async function request(url: string, init?: RequestInit) {
@@ -101,6 +102,11 @@ function WebFileBrowser({ options, finish }: { options: Options; finish: (entrie
   };
   const upload = async (files: File[]) => {
     if (pending || !files.length || !options.uploadFile) return;
+    if (options.onLocalFiles) {
+      options.onLocalFiles(files);
+      finish(null);
+      return;
+    }
     setPending(true); setError('');
     try {
       const entries: Entry[] = [];

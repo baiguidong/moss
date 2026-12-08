@@ -1,5 +1,6 @@
 "use client";
 
+import { mossIconUrl } from '@/lib/moss-icon';
 import { WorkComputerSelector } from './work-computer-selector';
 import * as React from "react";
 import {
@@ -495,7 +496,7 @@ export function AppSidebar({
         <div className={cn("flex items-center", collapsed ? "flex-col gap-2" : "justify-between gap-1")}>
             <div className={cn("min-w-0", !collapsed && "ml-1.5")}>
               <div className="flex items-center gap-1">
-                <img src="./build/icon.png" alt="Moss" className="h-5 w-5 rounded-sm object-contain" />
+                <img src={mossIconUrl} alt="Moss" className="h-5 w-5 rounded-sm object-contain" />
                 {!collapsed && <>
                 <div className="text-sm font-semibold lowercase tracking-[0.14em] text-sidebar-foreground">
                   moss

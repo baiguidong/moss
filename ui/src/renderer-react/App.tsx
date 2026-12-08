@@ -377,13 +377,36 @@ export default function App() {
   const [activeView, setActiveViewRaw] = React.useState<MainView>('chat');
   const openSessionRequestIdRef = React.useRef(0);
   const [openingSessionId, setOpeningSessionId] = React.useState<string | null>(null);
+  const showMobileDetail = React.useCallback(() => {
+    if (!mobile) return;
+    // The Android shell treats the exact /m path as its server-settings shortcut.
+    // Both paths serve the same document; give the open view one Back entry.
+    if (!history.state?.mossMobileDetail) {
+      history.pushState({ ...history.state, mossMobileDetail: true }, '', '/m/' + location.search + location.hash);
+    }
+    setShowMobileSessions(false);
+  }, [mobile]);
+  React.useEffect(() => {
+    if (!mobile) return;
+    const onPopState = (event: PopStateEvent) => {
+      if (event.state?.mossMobileDetail || !confirmAppViewLeave()) {
+        showMobileDetail();
+        return;
+      }
+      openSessionRequestIdRef.current++;
+      setOpeningSessionId(null);
+      setShowMobileSessions(true);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [mobile, showMobileDetail]);
   const setActiveView = React.useCallback((view: MainView) => {
     if (!confirmAppViewLeave()) return;
     openSessionRequestIdRef.current++;
     setOpeningSessionId(null);
     setActiveViewRaw(view);
-    setShowMobileSessions(false);
-  }, []);
+    showMobileDetail();
+  }, [showMobileDetail]);
   React.useEffect(() => {
     if (!mobile) return;
     const navigate = (event: Event) => {
@@ -1023,7 +1046,7 @@ export default function App() {
       const workspaceChanged = activeDetailRef.current?.id !== sessionId
         || activeDetailRef.current?.workspace !== detail.workspace;
       setActiveViewRaw('chat');
-      setShowMobileSessions(false);
+      showMobileDetail();
       activeSessionIdRef.current = sessionId;
       activeDetailRef.current = detail;
       setActiveSessionId(sessionId);
@@ -1037,7 +1060,7 @@ export default function App() {
     } finally {
       if (requestId === openSessionRequestIdRef.current) setOpeningSessionId(null);
     }
-  }, [clearSessionWorkspaceState, showPermissionNotice]);
+  }, [clearSessionWorkspaceState, showMobileDetail, showPermissionNotice]);
 
   const handleOpenSearchResult = React.useCallback(async (result: SessionSearchResult) => {
     setGlobalSearchOpen(false);
@@ -3177,7 +3200,8 @@ export default function App() {
   };
   const showMobileChat = mobile && !showMobileSessions && activeView === 'chat' && Boolean(activeSessionId);
   const backToMobileSessions = () => {
-    if (confirmAppViewLeave()) setShowMobileSessions(true);
+    if (history.state?.mossMobileDetail) history.back();
+    else if (confirmAppViewLeave()) setShowMobileSessions(true);
   };
 
   const webToolbar = Boolean(window.mossWeb) && !window.mossDesktopShell?.getPresentation && !mobile;

@@ -12,12 +12,13 @@ const compile = (code: string) => ts.transpileModule(code, { compilerOptions: { 
 function sessionNavigation(getSession: (payload: { sessionId: string }) => Promise<unknown>,
   getAppAuthoringContext?: (sessionId: string) => Promise<unknown>) {
   const callbacks = statements.filter((node) => ts.isVariableStatement(node)
-    && node.declarationList.declarations.some(declaration => ['openSession', 'setActiveView'].includes(declaration.name.getText(ast))));
+    && node.declarationList.declarations.some(declaration => ['showMobileDetail', 'openSession', 'setActiveView'].includes(declaration.name.getText(ast))));
   const active = { current: { id: 'same', workspace: '/workspace', history: [] } };
   const sessionId = { current: 'same' };
   const state = { clears: 0, pending: null as string | null, view: 'chat', errors: [] as string[] };
   const { openSession: open, setActiveView: navigate } = runInNewContext(compile(callbacks.map(node => node.getText(ast)).join('\n') + '\n({ openSession, setActiveView });'), {
     React: { useCallback: (callback: unknown) => callback },
+    mobile: false,
     confirmAppViewLeave: () => true,
     openSessionRequestIdRef: { current: 0 },
     window: { agentDesktop: { getSession, getAppAuthoringContext } },

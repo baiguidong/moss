@@ -1,3 +1,4 @@
+import { mossIconUrl } from '@/lib/moss-icon';
 import { ExternalLink, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import appPackage from '../../../package.json';
@@ -7,7 +8,7 @@ export function AboutView() {
     <section aria-labelledby="about-title" className="flex h-full flex-col overflow-y-auto bg-background px-5 pt-6 pb-[clamp(3rem,14vh,8rem)] text-foreground">
       <div className="m-auto w-full max-w-md">
         <header className="flex items-center justify-center gap-3">
-          <img src="./build/icon.png" alt="" className="size-14 rounded-xl" />
+          <img src={mossIconUrl} alt="" className="size-14 rounded-xl" />
           <h1 id="about-title" className="text-2xl font-semibold">关于 Moss</h1>
         </header>
         <dl className="mt-6 grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-8 gap-y-4 border-y border-border py-6 text-base">

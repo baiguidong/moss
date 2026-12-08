@@ -954,8 +954,11 @@ export function ComposerPanel({
     if (readOnlyReason) return;
     const generation = importGeneration.current;
     try {
-      const files = await window.agentDesktop.pickFiles();
-      if (generation === importGeneration.current) setAttachments(prev => mergeFileAttachments(prev, files));
+      const onLocalFiles = mobileComposer && window.mossWeb ? (files: File[]) => {
+        if (generation === importGeneration.current) void importFiles(files);
+      } : undefined;
+      const files = await window.agentDesktop.pickFiles(onLocalFiles);
+      if (files.length && generation === importGeneration.current) setAttachments(prev => mergeFileAttachments(prev, files));
     } catch (error) {
       if (generation === importGeneration.current) setAttachmentError(String(error));
     }

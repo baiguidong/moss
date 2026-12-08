@@ -1,5 +1,6 @@
 "use client";
 
+import { mossIconUrl } from '@/lib/moss-icon';
 import * as React from "react";
 import { FilePreview } from "@/components/file-preview";
 import { MessageActionBar } from "@/components/chat/message-action-bar";
@@ -73,7 +74,7 @@ export const AssistantMessage = React.memo(function AssistantMessage({
     >
       {!filesOnly && (
         <img
-          src="./build/icon.png"
+          src={mossIconUrl}
           alt="Moss"
           className="assistant-message-avatar h-7 w-7 shrink-0 self-start rounded-sm object-contain"
           draggable={false}

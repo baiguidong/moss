@@ -23,7 +23,7 @@ function MetricCard({ icon: Icon, label, value, detail, warning = false }: {
   return <section className={cn('min-w-0 rounded-xl border border-border/70 bg-card px-5 py-4', warning && 'border-amber-500/30 bg-amber-500/[.04]')}>
     <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground"><span>{label}</span><Icon className={cn('h-4 w-4', warning && 'text-amber-500')} /></div>
     <p className={cn('mt-3 truncate text-2xl font-semibold tracking-tight tabular-nums', warning && 'text-amber-600 dark:text-amber-400')}>{value}</p>
-    <p className="mt-2 truncate text-[11px] text-muted-foreground" title={detail}>{detail}</p>
+    <p className="mt-2 break-words text-[11px] sm:truncate text-muted-foreground" title={detail}>{detail}</p>
   </section>;
 }
 
@@ -154,8 +154,8 @@ export function ResourceMonitorContent({ snapshot, error = '', now, metric = 'cp
 
     <section className="mt-5 overflow-hidden rounded-xl border border-border/70 bg-card p-4 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-3">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-3">
             <h2 className="text-sm font-semibold">{metric === 'cpuPercent' ? 'CPU 实时趋势' : '内存变化'}</h2>
             {selection && <button type="button" onClick={() => onSelect(null)} className="inline-flex max-w-[230px] items-center gap-1 rounded-md bg-amber-500/10 px-2 py-1 text-[11px] text-amber-700 dark:text-amber-400" title="取消进程选择">
               <span className="truncate">{selection.name}</span><X className="h-3 w-3 shrink-0" />

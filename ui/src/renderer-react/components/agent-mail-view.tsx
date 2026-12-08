@@ -417,7 +417,7 @@ export function AgentMailView({ enabled, onOpenSettings }: AgentMailViewProps) {
             发信记录
           </button>
         </div>
-        <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
+        <div className="flex min-w-0 flex-[1_1_17rem] items-center justify-end gap-2">
           <Button
             variant="outline"
             size="sm"
@@ -428,7 +428,7 @@ export function AgentMailView({ enabled, onOpenSettings }: AgentMailViewProps) {
             {deleting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
             删除{selectedIds.size > 0 ? ' ' + String(selectedIds.size) : ''}
           </Button>
-          <div className="relative min-w-[140px] max-w-xs flex-1">
+          <div className="relative min-w-0 max-w-xs flex-1">
             <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={query}

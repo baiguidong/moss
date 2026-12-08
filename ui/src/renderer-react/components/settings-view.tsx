@@ -579,13 +579,13 @@ function SettingsRow({
   return (
     <div className={cn('py-3.5', className)}>
       <div className={cn('flex gap-3 sm:gap-6', inline ? 'items-center justify-between' : 'flex-col sm:flex-row sm:items-center sm:justify-between')}>
-        <div className="min-w-0 flex-1">
+        <div className={cn('min-w-0 [overflow-wrap:anywhere]', inline ? 'flex-1' : 'sm:flex-1')}>
           <div className="text-[13px] font-medium text-foreground">{title}</div>
           {description ? (
             <div className="mt-1 text-xs leading-5 text-muted-foreground">{description}</div>
           ) : null}
         </div>
-        <div className={cn(inline ? 'flex shrink-0' : 'w-full sm:w-[220px] sm:max-w-[50%] sm:shrink-0', controlClassName)}>{children}</div>
+        <div className={cn(inline ? 'flex shrink-0' : 'min-w-0 w-full sm:w-[220px] sm:max-w-[50%] sm:shrink-0', controlClassName)}>{children}</div>
       </div>
     </div>
   );
@@ -1614,8 +1614,8 @@ export function SettingsView({
                               controlClassName="sm:w-[320px]"
                             >
                               <div className="space-y-2">
-                                <div className="flex items-center justify-end gap-3">
-                                  <span className="text-xs text-muted-foreground">
+                                <div className="flex flex-wrap items-center justify-end gap-3">
+                                  <span className="min-w-0 [overflow-wrap:anywhere] text-xs text-muted-foreground">
                                     {remoteAuthState === 'success' || settingsDraft.enterpriseAccountAccessToken
                                       ? (remoteIdentity?.userName || settingsDraft.enterpriseAccountUserName
                                           || remoteIdentity?.userEmail || settingsDraft.enterpriseAccountUserEmail

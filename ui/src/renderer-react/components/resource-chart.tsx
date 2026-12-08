@@ -2,10 +2,8 @@ import * as React from 'react';
 import { chartSegments, formatCpu, formatMemory, linePath, type ChartPoint, type ResourceMetric } from '@/lib/resource-monitor';
 import type { ResourceAlert } from '@/lib/resource-monitor-types';
 
-const WIDTH = 960;
 const HEIGHT = 240;
 const LEFT = 60;
-const RIGHT = WIDTH - 12;
 const TOP = 12;
 const BOTTOM = HEIGHT - 30;
 const timeLabel = (time: number) => new Date(time).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
@@ -25,6 +23,18 @@ export function ResourceChart({ points, selectedPoints, selectedName, metric, en
   minutes: number;
   events?: ResourceAlert[];
 }) {
+  const chart = React.useRef<SVGSVGElement>(null);
+  const [width, setWidth] = React.useState(960);
+  React.useEffect(() => {
+    const node = chart.current;
+    if (!node) return;
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width > 0) setWidth(entry.contentRect.width);
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  const right = width - 12;
   const gradient = `resource-${React.useId().replace(/:/g, '')}`;
   const [hover, setHover] = React.useState<number | null>(null);
   const start = end - minutes * 60_000;
@@ -36,7 +46,7 @@ export function ResourceChart({ points, selectedPoints, selectedName, metric, en
   const step = metric === 'cpuPercent' && target <= 100 ? 25 : niceStep(target / 4);
   const max = Math.ceil(target / step) * step * unit;
   const ticks = Array.from({ length: Math.round(max / unit / step) + 1 }, (_, index) => index * step * unit);
-  const x = (time: number) => LEFT + (time - start) / (end - start) * (RIGHT - LEFT);
+  const x = (time: number) => LEFT + (time - start) / (end - start) * (right - LEFT);
   const y = (value: number) => BOTTOM - Math.min(value / max, 1) * (BOTTOM - TOP);
   const totalSegments = chartSegments(visible, x, y);
   const selectedSegments = chartSegments(selected || [], x, y);
@@ -53,19 +63,19 @@ export function ResourceChart({ points, selectedPoints, selectedName, metric, en
         {selectedName && <span className="inline-flex items-center gap-2"><span className="h-1.5 w-5 rounded-full bg-amber-500" />{selectedName}</span>}
         {hovered && <span className="ml-auto tabular-nums">{timeLabel(hovered.timestamp)} · 总计 {format(hovered.value)}{selectedName ? ` · 所选 ${format(hoveredSelected?.value)}` : ''}</span>}
       </div>
-      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="h-[230px] w-full overflow-visible sm:h-[260px]"
+      <svg ref={chart} viewBox={`0 0 ${width} ${HEIGHT}`} className="h-[230px] w-full overflow-visible sm:h-[260px]"
         preserveAspectRatio="none" role="img" aria-label={`${metric === 'cpuPercent' ? 'CPU' : '内存'}趋势，最近 ${minutes} 分钟；缺失采样显示断点`}
         onPointerMove={event => {
           const rect = event.currentTarget.getBoundingClientRect();
-          const position = (event.clientX - rect.left) / rect.width * WIDTH;
-          setHover(start + Math.max(0, Math.min(1, (position - LEFT) / (RIGHT - LEFT))) * (end - start));
+          const position = (event.clientX - rect.left) / rect.width * width;
+          setHover(start + Math.max(0, Math.min(1, (position - LEFT) / (right - LEFT))) * (end - start));
         }} onPointerLeave={() => setHover(null)}>
         <defs><linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="var(--primary)" stopOpacity=".28" />
           <stop offset="100%" stopColor="var(--primary)" stopOpacity=".015" />
         </linearGradient></defs>
         {ticks.map(value => <g key={value}>
-          <line x1={LEFT} x2={RIGHT} y1={y(value)} y2={y(value)} stroke="currentColor" className="text-border" strokeDasharray="3 5" vectorEffect="non-scaling-stroke" />
+          <line x1={LEFT} x2={right} y1={y(value)} y2={y(value)} stroke="currentColor" className="text-border" strokeDasharray="3 5" vectorEffect="non-scaling-stroke" />
           <text x={LEFT - 10} y={y(value) + 4} textAnchor="end" fill="currentColor" className="text-[10px] text-muted-foreground">{metric === 'cpuPercent' ? `${Math.round(value)}%` : `${Number((value / unit).toFixed(2))} ${unit === 1024 ** 3 ? 'GiB' : 'MiB'}`}</text>
         </g>)}
         {metric === 'cpuPercent' && events.filter(event => event.kind === 'cpu' && (event.endedAt || end) > start && event.startedAt <= end).map(event => <rect
@@ -81,7 +91,7 @@ export function ResourceChart({ points, selectedPoints, selectedName, metric, en
           <path d={linePath(segment)} fill="none" stroke="currentColor" className="text-amber-500" strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
           {segment.length === 1 && <circle cx={segment[0][0]} cy={segment[0][1]} r="2" fill="currentColor" className="text-amber-500" />}
         </g>)}
-        {[0, .25, .5, .75, 1].map(ratio => <text key={ratio} x={x(start + ratio * (end - start))} y={HEIGHT - 5}
+        {(width < 400 ? [0, .5, 1] : [0, .25, .5, .75, 1]).map(ratio => <text key={ratio} x={x(start + ratio * (end - start))} y={HEIGHT - 5}
           textAnchor={ratio === 0 ? 'start' : ratio === 1 ? 'end' : 'middle'} fill="currentColor" className="text-[10px] text-muted-foreground">
           {timeLabel(start + ratio * (end - start)).slice(0, 5)}
         </text>)}

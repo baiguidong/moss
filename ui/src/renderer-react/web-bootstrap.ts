@@ -2,6 +2,8 @@ import { createMossClient } from '../client/moss-client.mjs';
 import { createWebTransport } from '../client/web-transport.mjs';
 import { attachDesktopShellPresentation } from '../client/desktop-shell-presentation.mjs';
 
+import { compressMobilePhoto } from './lib/mobile-photo';
+
 let environmentGeneration: number | undefined;
 async function jsonFetch(url: string, init?: RequestInit) {
   const response = await fetch(url, { credentials: 'same-origin', ...init, headers: { ...init?.headers, ...(environmentGeneration !== undefined ? { 'X-Moss-Generation': String(environmentGeneration) } : {}) } });
@@ -68,7 +70,7 @@ export async function initializeHostClient({ mobile = false } = {}) {
     const { showWebFileBrowser } = await import('./components/web-file-browser');
     return showWebFileBrowser(options);
   };
-  client.fs.uploadFile = uploadFile;
+  client.fs.uploadFile = mobile ? async file => uploadFile(await compressMobilePhoto(file)) : uploadFile;
   client.authenticateRemoteServer = async payload => {
     const tab = window.open('about:blank', '_blank');
     if (tab) { tab.opener = null; tab.document.title = '正在准备 Moss 授权…'; window.mossWeb!.authorizationWindow = tab; }
@@ -81,7 +83,7 @@ export async function initializeHostClient({ mobile = false } = {}) {
     if (!chosen?.[0]) return { ok: false, canceled: true };
     return transport.invoke('app:install-archive', { filePath: chosen[0].path });
   };
-  client.pickFiles = async () => await browseFiles({ kind: 'file', multiple: true, uploadFile }) || [];
+  client.pickFiles = async onLocalFiles => await browseFiles({ kind: 'file', multiple: true, uploadFile, onLocalFiles }) || [];
   client.pickDirectory = async () => {
     const chosen = await browseFiles({ kind: 'directory', onSelect: async entries => {
       await client.touchWorkspace({ path: entries[0].path });

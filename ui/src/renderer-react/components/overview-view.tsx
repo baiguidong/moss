@@ -74,7 +74,7 @@ export function OverviewTabs({
   onChange: (tab: OverviewTab) => void;
 }) {
   return (
-    <div className="mt-5 flex min-w-0 items-center gap-1 overflow-x-auto border-b border-border/70" role="tablist" aria-label="概览内容">
+    <div className="mt-5 flex min-w-0 flex-wrap items-center gap-1 border-b border-border/70 sm:flex-nowrap sm:overflow-x-auto" role="tablist" aria-label="概览内容">
       {OVERVIEW_TABS.filter(tab => tab.id !== "stalls" || diagnosticsEnabled).map(({ id, label, icon: Icon }) => (
         <button
           key={id}
@@ -191,7 +191,7 @@ function StatCard({
       <p className="mt-4 min-h-9 truncate text-3xl font-semibold tabular-nums text-foreground" title={value}>
         {value}
       </p>
-      <p className="mt-2 truncate text-xs text-muted-foreground" title={detail}>{detail}</p>
+      <p className="mt-2 break-words text-xs text-muted-foreground sm:truncate" title={detail}>{detail}</p>
     </section>
   );
 }
@@ -428,7 +428,7 @@ export function OverviewView() {
   const generatedAt = local.data?.generatedAt ?? 0;
 
   return (
-    <main className="h-full min-h-0 overflow-y-auto bg-background">
+    <main className="h-full min-h-0 min-w-0 overflow-y-auto bg-background">
       <div className="mx-auto w-full max-w-[1440px] px-5 py-6 sm:px-7 lg:px-10">
         <header className="flex items-center justify-between gap-4">
           <div className={activeTab === "usage" ? "flex min-w-0 items-baseline gap-3" : undefined}>
