@@ -4,10 +4,11 @@ import { Pencil, Plus, SlidersHorizontal, Trash2, X } from 'lucide-react';
 import type { WorkMode, WorkModeDraft } from '@/types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { ProjectAppDefaults } from '@/components/projects/project-app-defaults';
+import { ProjectAppDefaultsPicker } from '@/components/projects/project-app-defaults';
 import { ProjectInstructionsField } from '@/components/projects/project-instructions-field';
 import { ProjectResourcePicker } from '@/components/projects/project-resource-picker';
 import { AppToolSelectionContext, describeModeApps } from '@/lib/app-tool-selection';
+import { InstalledAppsContext } from '@/lib/app-composer';
 import { cn } from '@/lib/utils';
 
 export function useWorkModes(enabled = true) {
@@ -48,6 +49,7 @@ export function WorkModePicker({ modes, selected, onSelect }: {
 }
 
 export function WorkModeEditor({ initial, onClose }: { initial: WorkModeDraft; onClose: () => void }) {
+  const apps = React.useContext(InstalledAppsContext);
   const [draft, setDraft] = React.useState(initial);
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState('');
@@ -74,7 +76,7 @@ export function WorkModeEditor({ initial, onClose }: { initial: WorkModeDraft; o
             <option value="__auto">自动选择</option><option value="">无</option>
             {draft.expertIds.map(id => <option key={id} value={id}>{id}</option>)}
           </select></label>}
-        <ProjectAppDefaults value={draft} onChange={values => patch(values)} showConfigureApp={false} />
+        <ProjectAppDefaultsPicker apps={apps} value={draft} onChange={patch} />
         {draft.connectorIds.map(id => <button type="button" key={id} className="flex w-fit items-center gap-1 text-xs" aria-label={`移除 ${id}`}
           onClick={() => patch({ connectorIds: draft.connectorIds.filter(value => value !== id) })}>{id}<X className="size-3" /></button>)}
       </div>
