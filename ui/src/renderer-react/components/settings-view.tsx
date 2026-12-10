@@ -71,6 +71,7 @@ type SectionId = 'work-modes' | 'basic-info' | 'model' | 'conversation' | 'web-s
 
 type SettingsViewProps = {
   serverAuthentication?: ServerAuthentication;
+  tunnelAccount?: { userName: string; userEmail: string } | null;
   settingsDraft: DesktopSettings | null;
   setSettingsDraft: React.Dispatch<React.SetStateAction<DesktopSettings | null>>;
   settingsNotice: string;
@@ -855,6 +856,7 @@ function RuntimeSettings({
 
 export function SettingsView({
   serverAuthentication,
+  tunnelAccount,
   settingsDraft,
   setSettingsDraft,
   settingsNotice,
@@ -881,6 +883,8 @@ export function SettingsView({
   const authentication = serverAuthentication || ownAuthentication;
   const remoteAuthState = authentication.state;
   const remoteAuthError = authentication.error;
+  const tunnelMode = typeof window !== 'undefined' && window.mossWeb?.tunnelMode === true;
+  const accountAuthenticated = tunnelMode ? Boolean(tunnelAccount) : remoteAuthState === 'success' || Boolean(settingsDraft?.enterpriseAccountAccessToken);
   const [remoteIdentity, setRemoteIdentity] = React.useState<{ userName: string; userEmail: string } | null>(null);
   const [tavilyApiKeyDraft, setTavilyApiKeyDraft] = React.useState('');
   const [braveApiKeyDraft, setBraveApiKeyDraft] = React.useState('');
@@ -957,7 +961,7 @@ export function SettingsView({
   const localModelApiKey = settingsDraft?.apiKey?.trim() || '';
   const runtimeModel = settingsDraft?.runtimeModel;
   const useLocalModel = settingsDraft?.localModelEnabled === true;
-  const managedModel = !useLocalModel && runtimeModel?.managed && (isWebUI() || settingsDraft?.enterpriseAccountAccessToken)
+  const managedModel = !useLocalModel && runtimeModel?.managed && (tunnelMode ? tunnelAccount : isWebUI() || settingsDraft?.enterpriseAccountAccessToken)
     ? runtimeModel : undefined;
   const followsApiCatalog = settingsDraft?.modelListMode !== 'manual';
   const runtimeCatalogModels = runtimeModel?.managed === false && followsApiCatalog &&
@@ -1619,14 +1623,14 @@ export function SettingsView({
 
                         <SettingsRow
                               title="OAuth 认证"
-                              description={isWebUI() ? (supportsHostFeature('remoteOAuth') ? '在当前浏览器完成授权，凭据保存在云电脑。' : '此 Host 尚未配置公开 HTTPS 登录回调。') : undefined}
+                              description={tunnelMode ? '请在运行 FRP 的电脑上完成登录。' : isWebUI() ? (supportsHostFeature('remoteOAuth') ? '在当前浏览器完成授权，凭据保存在云电脑。' : '此 Host 尚未配置公开 HTTPS 登录回调。') : undefined}
                               controlClassName="sm:w-[320px]"
                             >
                               <div className="space-y-2">
                                 <div className="flex flex-wrap items-center justify-end gap-3">
                                   <span className="min-w-0 [overflow-wrap:anywhere] text-xs text-muted-foreground">
-                                    {remoteAuthState === 'success' || settingsDraft.enterpriseAccountAccessToken
-                                      ? (remoteIdentity?.userName || settingsDraft.enterpriseAccountUserName
+                                    {accountAuthenticated
+                                      ? (tunnelAccount?.userName || tunnelAccount?.userEmail || remoteIdentity?.userName || settingsDraft.enterpriseAccountUserName
                                           || remoteIdentity?.userEmail || settingsDraft.enterpriseAccountUserEmail
                                           || '已认证')
                                       : '未认证'}
@@ -1635,7 +1639,7 @@ export function SettingsView({
                                     type="button"
                                     variant="outline"
                                     className="h-9 shrink-0 gap-2 rounded-lg px-3"
-                                    disabled={!supportsHostFeature('remoteOAuth')}
+                                    disabled={!tunnelMode && !supportsHostFeature('remoteOAuth')}
                                     onClick={() => {
                                       if (remoteAuthState === 'loading') {
                                         void cancelRemoteServerAuthentication();
@@ -1653,7 +1657,7 @@ export function SettingsView({
                                     )}
                                     {remoteAuthState === 'loading'
                                       ? '取消'
-                                      : remoteAuthState === 'success' || settingsDraft.enterpriseAccountAccessToken
+                                      : accountAuthenticated
                                         ? '重新认证'
                                         : '开始认证'}
                                   </Button>

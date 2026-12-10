@@ -45,6 +45,7 @@ async function readJson(req) {
 
 export async function startWebServer({ registry, home, rendererRoot, browser, env = process.env, overrides = new Map(), snapshot = async () => ({}), oauth, apps, onDisconnect, onServerLogin, resources: providedResources, resolvePreviewResource, getBlockers = () => [], restoreState, onDrain, onResume }) {
   restoreState ||= createRestoreState(env);
+  const tunnelMode = env.MOSS_WEB_TUNNEL_MODE === '1';
   const auth = createWebAuth({ home, env, onServerLogin });
   await fsp.mkdir(path.join(home, 'web'), { recursive: true, mode: 0o700 });
   const identityPath = path.join(home, 'web', 'host-id');
@@ -189,7 +190,7 @@ export async function startWebServer({ registry, home, rendererRoot, browser, en
         } catch (error) { return json(res, 401, { error: error.message }); }
       }
       const principal = await auth.authenticate(req);
-      if (req.method === 'GET' && url.pathname === '/api/auth') return json(res, 200, { authenticated: Boolean(principal), mode: auth.mode, protocol: MOSS_PROTOCOL_VERSION, identity: identity(principal), account: principal?.account || null });
+      if (req.method === 'GET' && url.pathname === '/api/auth') return json(res, 200, { authenticated: Boolean(principal), mode: auth.mode, tunnelMode, protocol: MOSS_PROTOCOL_VERSION, identity: identity(principal), account: principal?.account || null });
       if (req.method === 'POST' && url.pathname === '/api/logout') {
         auth.logout(req); if (principal) { resources.revokeOwner(principal.userId); ports.revokeOwner(principal.userId); }
         for (const ws of connections) if (ws.principal?.loginId === principal?.loginId) ws.close(4401, 'Signed out');
@@ -319,7 +320,7 @@ export async function startWebServer({ registry, home, rendererRoot, browser, en
             if (!ws.initialized || request.type !== 'request' || typeof request.method !== 'string' || !Array.isArray(request.args) || request.args.length > 4) throw new Error('请求格式无效。');
             const { method, args } = request;
             if (!allowed.has(method) && !overrides.has(method)) throw new Error('这项功能需要桌面客户端，当前 Web Host 尚未提供。');
-            if (method === 'agent:remote-authenticate' && !capabilities.features.remoteOAuth) throw new Error('此 Host 尚未配置公开 HTTPS 登录回调。');
+            if (method === 'agent:remote-authenticate' && !tunnelMode && !capabilities.features.remoteOAuth) throw new Error('此 Host 尚未配置公开 HTTPS 登录回调。');
             if (['app:install-archive', 'app-market:install'].includes(method) && !capabilities.features.appInstallation) throw new Error('此 Host 尚未提供 Web 安装确认。');
             const context = Object.freeze({ transport: 'web', principal, requestId: request.id, connectionId: ws.connectionId, viewId: ws.viewId });
             lifecycle.assertWorkAllowed();

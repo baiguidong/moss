@@ -24,7 +24,7 @@ try {
   window = new BrowserWindow({ show: false, width: 1320, height: 900, webPreferences: { backgroundThrottling: false } });
   const evaluate = code => window.webContents.executeJavaScript(code);
   const until = async code => { for (let i = 0; i < 150; i++) { if (await evaluate(code)) return; await new Promise(resolve => setTimeout(resolve, 30)); } throw new Error(`Missing UI: ${code}`); };
-  const click = text => evaluate(`[...document.querySelectorAll('button,[role="menuitem"]')].find(b => b.textContent.trim() === ${JSON.stringify(text)}).click()`);
+  const click = text => evaluate(`[...document.querySelectorAll('button,[role="menuitem"]')].find(b => b.getClientRects().length && b.textContent.trim() === ${JSON.stringify(text)}).click()`);
   await window.loadURL(`http://127.0.0.1:${server.httpServer.address().port}/tests/fixtures/server-login.html`);
   await until("!!document.querySelector('[aria-label=\"个人中心\"]')");
   await evaluate("document.querySelector('[aria-label=\"个人中心\"]').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, ctrlKey: false }))");
@@ -106,6 +106,14 @@ try {
   await until("[...document.querySelectorAll('[role=alert]')].some(item => item.textContent.includes('无法连接 Moss Server'))");
   assert.equal(await evaluate('loginEvidence.calls'), 7);
   assert.equal(await evaluate("document.body.textContent.includes('Error invoking remote method')"), false);
+  // A configured FRP instance keeps the waiting dialog on the initiating browser.
+  await evaluate("window.mossWeb = { tunnelMode: true }; loginEvidence.configure('https://lan.example.test')");
+  await until("[...document.querySelectorAll('button')].some(b => b.textContent.trim() === '开始认证')");
+  await click('开始认证');
+  await until("document.querySelector('dialog[open] [role=status]')?.textContent.includes('运行 FRP 的电脑')");
+  assert.equal(await evaluate('loginEvidence.address'), 'https://lan.example.test');
+  await click('取消登录');
+  await until("!document.querySelector('dialog[open]') && document.querySelector('[data-auth-state]').textContent === 'idle'");
   console.log('PASS: missing/expired login opens the shared flow, configured addresses skip configuration, login resumes cloud switching, cancellation clears the action, and network errors stay readable');
 } catch (error) { console.error(error); process.exitCode = 1; }
 finally {

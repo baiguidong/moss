@@ -10,6 +10,7 @@ function fixture(extra: Record<string, any> = {}) {
     hostControl: { stop: async () => { calls.push('control-stop'); } },
     Promise, Error, appShutdownComplete: false, desktopShutdownPromise: null,
     appRuntimeRestoreController: null, appRuntimeRestorePromise: null,
+    enterpriseAccountOAuthInFlight: null,
     sessionRuntimePool: { stop: () => calls.push('runtime-pool-stop') },
     pendingRuntimeDisposals: new Set(),
     stopMossCronScheduler: () => calls.push('cron-stop'),
@@ -60,6 +61,20 @@ test('desktop shutdown waits for asynchronous services and persists every sessio
   expect(calls.indexOf('trace-close')).toBeLessThan(calls.indexOf('apps-close'));
   await shutdown(); expect(calls.filter(call => call === 'apps-close').length).toBe(1);
 });
+
+test('desktop shutdown cancels a pending Moss Server login and persists sessions', async () => {
+  const controller = new AbortController();
+  const { shutdown, context, calls } = fixture({ enterpriseAccountOAuthInFlight: { controller } });
+
+  await shutdown();
+
+  expect(controller.signal.aborted).toBe(true);
+  expect(controller.signal.reason.message).toBe('认证已取消。');
+  expect(calls).toContain('persist-chat');
+  expect(calls).toContain('persist-child');
+  expect(context.appShutdownComplete).toBe(true);
+});
+
 test('a failing component does not skip other cleanup or authorize installation', async () => {
   let failed = true;
   const { shutdown, context, calls } = fixture({ appSessionSourceHost: { close: () => { if (failed) throw new Error('session source close failed'); } } });

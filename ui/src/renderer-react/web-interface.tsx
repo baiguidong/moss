@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowRight, Check, ChevronRight, Cloud, Eye, EyeOff, Info, KeyRound, LoaderCircle, LockKeyhole, LogOut, Monitor, Settings, UserRound } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Cloud, Eye, EyeOff, Info, KeyRound, LoaderCircle, LockKeyhole, LogIn, LogOut, Monitor, Settings, UserRound } from 'lucide-react';
 import { ClientDownloads } from './components/client-downloads';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from './components/ui/dropdown-menu';
 import './globals.css';
@@ -87,7 +87,19 @@ const connectionLabels: Record<string, string> = {
 
 type Account = { userName: string; userEmail: string } | null;
 
-function WebSessionControls({ status, account, onLogout }: { status: string; account: Account; onLogout: () => Promise<void> }) {
+function subscribeConnection(update: () => void) {
+  window.addEventListener('moss:connection', update);
+  return () => window.removeEventListener('moss:connection', update);
+}
+
+export function WebSessionControls({ serverAccount, busy, onLoginServer, onLogoutServer }: {
+  serverAccount: Account; busy: boolean; onLoginServer: () => void; onLogoutServer: () => void;
+}) {
+  const web = window.mossWeb!;
+  const status = useSyncExternalStore(subscribeConnection, () => web.connectionStatus || 'connecting');
+  const account = web.tunnelMode ? serverAccount : web.account;
+  const connectionIssue = status === 'connecting' || status === 'disconnected' ? '正在连接网页工作区…' : connectionLabels[status];
+  const accountStatus = web.tunnelMode ? (account ? '已登录 Moss Server' : '未登录 Moss Server') : connectionLabels[status] || status;
   const [open, setOpen] = useState(false);
   const [downloads, setDownloads] = useState(false);
   const [pending, setPending] = useState(false);
@@ -102,7 +114,7 @@ function WebSessionControls({ status, account, onLogout }: { status: string; acc
   const logout = async () => {
     if (pending) return;
     setPending(true); setError('');
-    try { await onLogout(); }
+    try { await web.logout!(); }
     catch (reason) {
       setError(reason instanceof Error ? reason.message : '退出失败，请重试。');
       setPending(false);
@@ -118,13 +130,17 @@ function WebSessionControls({ status, account, onLogout }: { status: string; acc
           <span className="moss-web-account-avatar"><UserRound aria-hidden="true" /></span>
           {!mobile && <span className="moss-web-account-title" title={accountName}>{accountName}</span>}
           <ChevronRight className="moss-web-account-chevron" aria-hidden="true" />
-          <span className={`moss-web-dot ${status === 'connected' ? 'is-connected' : ''}`} aria-hidden="true" />
+          <span className={`moss-web-dot ${status === 'connected' && (!web.tunnelMode || account) ? 'is-connected' : ''}`} aria-hidden="true" />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent side={mobile ? "bottom" : "top"} align={mobile ? "end" : "start"} sideOffset={8} className="w-(--radix-dropdown-menu-trigger-width) min-w-44">
         <DropdownMenuLabel className="space-y-1 text-xs">
-          <span role="status" className="block truncate text-sm font-medium" title={accountName}>{accountName}<span className="font-normal text-muted-foreground"> {connectionLabels[status] || status}</span></span>
+          <span role="status" className="block truncate text-sm font-medium" title={accountName}>{accountName}<span className="font-normal text-muted-foreground"> {accountStatus}</span></span>
+          {web.tunnelMode && status !== 'connected' && <span className="block font-normal text-muted-foreground">{connectionIssue}</span>}
         </DropdownMenuLabel>
+        {web.tunnelMode && <DropdownMenuItem disabled={busy || status !== 'connected'} onSelect={account ? onLogoutServer : onLoginServer}>
+          {account ? <LogOut aria-hidden="true" /> : <LogIn aria-hidden="true" />}{account ? '退出 Moss Server' : '登录 Moss Server'}
+        </DropdownMenuItem>}
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={() => navigate('settings')}><Settings aria-hidden="true" />设置</DropdownMenuItem>
         <DropdownMenuItem onSelect={() => navigate('about')}><Info aria-hidden="true" />关于</DropdownMenuItem>
@@ -133,7 +149,7 @@ function WebSessionControls({ status, account, onLogout }: { status: string; acc
         {window.mossWeb?.managed && <DropdownMenuItem asChild><a href="/?window=cloud-environment">环境快照</a></DropdownMenuItem>}
         {!navigator.userAgent.includes('MossAndroid/') && <DropdownMenuItem onSelect={() => setDownloads(true)}>{mobile ? '下载 Android 客户端' : '下载客户端'}</DropdownMenuItem>}
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => { setError(''); setOpen(true); }}><LogOut aria-hidden="true" />退出登录</DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => { setError(''); setOpen(true); }}><LogOut aria-hidden="true" />{web.tunnelMode ? '退出网页访问' : '退出登录'}</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
     {downloads && <ClientDownloads androidOnly={mobile} onClose={() => { setDownloads(false); trigger.current?.focus(); }} />}
@@ -141,7 +157,7 @@ function WebSessionControls({ status, account, onLogout }: { status: string; acc
       onCancel={event => { if (pending) event.preventDefault(); else setOpen(false); }}
       onClose={() => { setOpen(false); trigger.current?.focus({ preventScroll: true }); }}>
       <div className="moss-web-confirm-icon"><LogOut aria-hidden="true" /></div>
-      <h2 id="moss-logout-title">退出当前登录？</h2>
+      <h2 id="moss-logout-title">{web.tunnelMode ? '退出当前网页访问？' : '退出当前登录？'}</h2>
       <p id="moss-logout-description">云电脑和正在运行的任务会继续保留。下次登录，即可回到你的工作空间。</p>
       {error && <p className="moss-web-confirm-error" role="alert">{error}</p>}
       <div className="moss-web-confirm-actions">
@@ -150,22 +166,4 @@ function WebSessionControls({ status, account, onLogout }: { status: string; acc
       </div>
     </dialog>
   </>;
-}
-
-export function mountWebSessionControls(onLogout: () => Promise<void>, account: Account = null) {
-  const container = document.createElement('div');
-  container.hidden = true;
-  document.body.append(container);
-  const root = createRoot(container);
-  const mountInSidebar = () => {
-    const slot = document.getElementById('moss-web-account-slot');
-    if (slot && container.parentElement !== slot) slot.append(container);
-    if (slot) container.hidden = false;
-  };
-  const observer = new MutationObserver(mountInSidebar);
-  observer.observe(document.getElementById('root')!, { childList: true, subtree: true });
-  mountInSidebar();
-  const updateStatus = (status: string) => root.render(<WebSessionControls status={status} account={account} onLogout={onLogout} />);
-  updateStatus('connecting');
-  return updateStatus;
 }

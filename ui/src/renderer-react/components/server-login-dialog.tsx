@@ -24,7 +24,7 @@ export function ServerLoginDialog({ authentication }: { authentication: ServerAu
     <p className="mt-2 text-xs text-muted-foreground">IP 或域名默认使用 HTTPS，也可填写完整地址和端口。</p>
     {busy && <div role="status" className="mt-4 flex items-start gap-2 text-sm">
       <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin" />
-      <p>正在连接服务器并打开登录窗口，请在登录窗口中完成认证。</p>
+      <p>{window.mossWeb?.tunnelMode ? '请在运行 FRP 的电脑上完成 Moss Server 登录。' : '正在连接服务器并打开登录窗口，请在登录窗口中完成认证。'}</p>
     </div>}
     {authentication.error && <p role="alert" className="mt-4 whitespace-pre-wrap break-words text-sm text-destructive">{authentication.error}</p>}
     <div className="mt-5 flex justify-end gap-2">

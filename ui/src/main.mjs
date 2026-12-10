@@ -414,6 +414,10 @@ import { createAgentMailStore } from './agent-mail-store.mjs';
 import { createAgentMailPoller } from './agent-mail-poller.mjs';
 
 const isWebHost = process.env.MOSS_WEB_MODE === '1';
+const isTunnelHost = isWebHost && process.env.MOSS_WEB_TUNNEL_MODE === '1';
+const isStandardWebHost = isWebHost && !isTunnelHost;
+const headlessWebHost = isWebHost && process.platform === 'linux' &&
+  (!isTunnelHost || !(process.env.DISPLAY || process.env.WAYLAND_DISPLAY));
 const prepareInstall = !isWebHost && process.argv.includes('--prepare-install');
 // A managed Host obtains the canonical public origin from its authenticated
 // controller, so moving the gateway does not require replacing its container.
@@ -440,7 +444,7 @@ let webApps = null;
 let webInteractions = null;
 if (isWebHost) {
   if (!process.env.MOSS_HOME) throw new Error('Web Host requires a dedicated MOSS_HOME.');
-  if (process.platform === 'linux') {
+  if (headlessWebHost) {
     app.commandLine.appendSwitch('ozone-platform', 'headless');
     app.disableHardwareAcceleration();
   }
@@ -542,7 +546,7 @@ let remoteTrustReady;
 const ensureRemoteTrust = () => remoteTrustReady ??= initializeRemoteDirectTlsTrust().catch(error => { remoteTrustReady = null; throw error; });
 const enterpriseAccountTransport = createRemoteDirectTransport({ session,
   ensureTrustLoaded: ensureRemoteTrust, certificateVerifyProc: enterpriseAccountCertificateVerifyProc,
-  ...(isWebHost ? { fallbackFetch: (input, init) => net.fetch(input, init) } : {}),
+  ...(isStandardWebHost ? { fallbackFetch: (input, init) => net.fetch(input, init) } : {}),
 });
 const enterpriseAccountNetFetch = createOfflineAwareFetch({
   fetchImpl: (input, init) => enterpriseAccountTransport.fetch(input, init),
@@ -974,7 +978,7 @@ app.once('will-quit', () => {
 });
 
 function isServerSignedIn() {
-  return Boolean(isWebHost && process.env.MOSS_WEB_OWNER_ID ||
+  return Boolean(isStandardWebHost && process.env.MOSS_WEB_OWNER_ID ||
     desktopSettings.enterpriseAccountServerUrl && desktopSettings.enterpriseAccountAccessToken);
 }
 // WebUI requests are handled concurrently. A late get-settings response must
@@ -1215,8 +1219,15 @@ function getDesktopSettingsPayload(extra = {}) {
     webSearchProbePromise && webSearchProbeFingerprint === fingerprint,
   );
   const runtimeModel = getRuntimeModelSettings();
+  const settings = desktopSettingsStore.getPayload(extra);
+  if (isTunnelHost) {
+    delete settings.enterpriseAccountAccessToken;
+    delete settings.enterpriseAccountUserPassword;
+    delete settings.enterpriseAccount.accessToken;
+    delete settings.enterpriseAccount.userPassword;
+  }
   return {
-    ...desktopSettingsStore.getPayload(extra),
+    ...settings,
     settingsRevision: desktopSettingsRevision,
     serverSignedIn: isServerSignedIn(),
     // The renderer uses this effective configuration for model selection. Keep
@@ -1759,10 +1770,10 @@ function assertProjectCreationSession(sessionId) {
 }
 
 const serverAppClient = createServerAppClient({
-  resolveConnection: loginId => isWebHost
+  resolveConnection: loginId => isStandardWebHost
     ? webServer.auth.serverAppConnection(loginId ?? getHostRequestContext()?.principal?.loginId)
     : resolveEnterpriseAccountConnection(undefined, { fetchImpl: enterpriseAccountTransport.fetch }),
-  fetchImpl: (...args) => isWebHost ? fetch(...args) : enterpriseAccountTransport.fetch(...args),
+  fetchImpl: (...args) => isStandardWebHost ? fetch(...args) : enterpriseAccountTransport.fetch(...args),
 });
 
 const managedResourceClient = createManagedResourceClient({
@@ -1779,7 +1790,7 @@ const managedResourceClient = createManagedResourceClient({
     };
     return resolveEnterpriseAccountConnection(undefined, { fetchImpl: enterpriseAccountTransport.fetch });
   },
-  fetchImpl: (...args) => isWebHost ? fetch(...args) : enterpriseAccountTransport.fetch(...args),
+  fetchImpl: (...args) => isStandardWebHost ? fetch(...args) : enterpriseAccountTransport.fetch(...args),
 });
 
 const projectCreationResources = createProjectCreationResources({
@@ -8931,6 +8942,7 @@ function shutdownDesktop() {
     await attempt(() => webTerminals?.close());
     await attempt(() => webInteractions?.close());
     await attempt(() => webApps?.close());
+    enterpriseAccountOAuthInFlight?.controller.abort(new Error('认证已取消。'));
     await attempt(() => webOAuth?.close());
     await attempt(() => hostConfirmations?.close());
     await attempt(() => appTestingHost.close());
@@ -9210,11 +9222,12 @@ async function confirmRemoteDirectCertificateChange({
     cancelId: 0,
     noLink: true,
   };
-  const result = await hostConfirmations.dialog.showMessageBox(options);
+  const result = isTunnelHost ? await dialog.showMessageBox(options) : await hostConfirmations.dialog.showMessageBox(options);
   return result.response === 1;
 }
 
 ipcMain.handle('agent:remote-authenticate', async (_event, payload = {}) => {
+  if (isTunnelHost && headlessWebHost) throw new Error('请在运行 FRP 的电脑上登录图形桌面，再启动穿透以打开 Moss 登录窗口。');
   if (enterpriseAccountOAuthInFlight) {
     throw new Error('远端 Server 认证正在进行中。');
   }
@@ -9242,7 +9255,7 @@ ipcMain.handle('agent:remote-authenticate', async (_event, payload = {}) => {
       ? 'Moss Server self-signed certificate accepted from the local trust store'
       : 'Moss Server certificate accepted by the system trust store');
     return performRemoteDirectOAuth({
-      ...(isWebHost ? { callbackListener: async state => {
+      ...(isStandardWebHost ? { callbackListener: async state => {
         const listener = await webOAuth.listen(state, { label: 'Moss Server 登录', signal: controller.signal });
         return { ...listener, callback: listener.callback.then(url => new URL(url).searchParams.get('code')) };
       } } : {}),
@@ -9250,7 +9263,7 @@ ipcMain.handle('agent:remote-authenticate', async (_event, payload = {}) => {
       // An explicit login must not inherit a background poller's retry delay.
       fetchImpl: enterpriseAccountTransport.fetch,
       openAuthorization: (authorizationUrl, { redirectUri, state, signal }) => (
-        isWebHost ? webOAuth.show(authorizationUrl, { state }) : openRemoteDirectAuthorizationWindow({
+        isStandardWebHost ? webOAuth.show(authorizationUrl, { state }) : openRemoteDirectAuthorizationWindow({
           createWindow: (options) => new BrowserWindow(options),
           parentWindow: mainWindow,
           authorizationUrl,
@@ -9691,7 +9704,7 @@ const appTestingHost = createAppTestingHost({
   get hostBuildId() { return createHash('sha256').update(fs.readFileSync(__filename)).update(fs.existsSync(sdkPath) ? fs.readFileSync(sdkPath) : '').digest('hex'); },
   getSettings: () => desktopSettings, getRuntime: () => appRuntime, getRuntimeHome: getManagedRuntimeHome,
   executable: process.execPath,
-  args: [...(isWebHost && process.platform === 'linux' ? ['--no-sandbox', '--ozone-platform=headless', '--disable-gpu'] : []),
+  args: [...(headlessWebHost ? ['--no-sandbox', '--ozone-platform=headless', '--disable-gpu'] : []),
     ...(app.isPackaged ? [] : [uiRoot])], cwd: uiRoot,
   appVersion: app.getVersion(), isTarget: Boolean(selfTestTarget), web: isWebHost, assertWorkAllowed: assertUpdateWorkAllowed,
   getNodeExecutable: async () => {

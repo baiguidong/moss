@@ -241,3 +241,33 @@ test('session text and raster images validate independently, including live even
   assert.equal(event.toolUseResult.file.base64, data);
   ws.terminate();
 });
+
+
+test('FRP access codes open the workspace while Moss login uses the Host window', async t => {
+  for (const tunnelMode of [false, true]) {
+    const home = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-web-account-'));
+    const registry = createRequestRegistry();
+    let opens = 0;
+    registry.handle('agent:remote-authenticate', () => { opens++; return { serverSignedIn: true }; });
+    const server = await startWebServer({ registry, home, rendererRoot: home,
+      env: { MOSS_WEB_TOKEN: token, MOSS_WEB_PORT: '0', MOSS_WEB_TUNNEL_MODE: tunnelMode ? '1' : '0' } });
+    const origin = 'http://127.0.0.1:' + server.address.port;
+    const login = await fetch(origin + '/api/login', { method: 'POST', headers: { Origin: origin }, body: JSON.stringify({ token }) });
+    const cookie = login.headers.get('set-cookie').split(';')[0];
+    const status = await (await fetch(origin + '/api/auth', { headers: { Cookie: cookie } })).json();
+    assert.equal(status.authenticated, true);
+    assert.equal(status.account, null);
+    assert.equal(status.tunnelMode, tunnelMode);
+    const ws = new WebSocket(origin.replace('http:', 'ws:') + '/api/ws', { headers: { Cookie: cookie, Origin: origin } });
+    t.after(async () => { ws.terminate(); await server.close(); await fs.rm(home, { recursive: true, force: true }); });
+    const next = mailbox(ws);
+    await new Promise((resolve, reject) => { ws.once('open', resolve); ws.once('error', reject); });
+    ws.send(stringifyWire({ type: 'hello', version: 1 }));
+    await next(message => message.type === 'ready');
+    const auth = request('agent:remote-authenticate', { serverUrl: 'https://intranet.example' });
+    ws.send(stringifyWire(auth));
+    const result = await next(message => message.id === auth.id);
+    assert.equal(result.ok, tunnelMode);
+    assert.equal(opens, tunnelMode ? 1 : 0);
+  }
+});

@@ -63,6 +63,7 @@ import { SessionPluginsPanel, hasSessionPlugins } from '@/components/session-plu
 import { startSessionTaskPolling } from '../session-tasks.mjs';
 import { AppWidgetHost } from '@/components/app-widget-host';
 import { SettingsView } from '@/components/settings-view';
+import { WebSessionControls } from './web-interface';
 import { ServerLoginDialog } from '@/components/server-login-dialog';
 import { useServerAuthentication } from '@/lib/server-authentication';
 import { UserAvatarContext } from '@/components/user-avatar';
@@ -626,7 +627,9 @@ export default function App() {
   // A server-issued model key is usable only while this desktop has a live
   // Moss login. This prevents a stale runtimeModel snapshot from surviving a
   // logout or an expired account token in the renderer.
-  const hasManagedModelAuth = Boolean(window.mossWeb || desktopSettings?.enterpriseAccountAccessToken);
+  const tunnelMode = window.mossWeb?.tunnelMode === true;
+  const instanceSignedIn = tunnelMode ? desktopSettings?.serverSignedIn : Boolean(desktopSettings?.enterpriseAccountAccessToken);
+  const hasManagedModelAuth = tunnelMode ? instanceSignedIn : Boolean(window.mossWeb || instanceSignedIn);
   const isLocalRuntimeModel = desktopSettings?.runtimeModel?.managed === false;
   const runtimeModel = hasManagedModelAuth || isLocalRuntimeModel
     ? (desktopSettings?.runtimeModel || desktopSettings)
@@ -644,18 +647,28 @@ export default function App() {
   const [serverLogoutState, setServerLogoutState] = React.useState<'idle' | 'loading'>('idle');
   const [serverLogoutError, setServerLogoutError] = React.useState('');
   React.useEffect(() => {
-    if (window.mossWeb || !desktopSettings?.enterpriseAccountServerUrl || !desktopSettings.enterpriseAccountAccessToken) {
+    if ((window.mossWeb && !tunnelMode) || !desktopSettings?.enterpriseAccountServerUrl || !instanceSignedIn) {
       setServerAccount(null);
       return;
     }
     let cancelled = false;
-    void window.agentDesktop.getRemoteServerIdentity().then(identity => {
-      if (!cancelled) setServerAccount(identity.userName || identity.userEmail ? identity : null);
-    }).catch(() => {
-      if (!cancelled) setServerAccount(null);
-    });
-    return () => { cancelled = true; };
-  }, [desktopSettings?.enterpriseAccountServerUrl, desktopSettings?.enterpriseAccountAccessToken, desktopSettings?.enterpriseAccountUserEmail, desktopSettings?.enterpriseAccountUserPassword]);
+    let generation = 0;
+    const refresh = async () => {
+      const current = ++generation;
+      const identity = await window.agentDesktop.getRemoteServerIdentity().catch(() => null);
+      if (!cancelled && current === generation) setServerAccount(identity?.userName || identity?.userEmail ? identity : null);
+    };
+    void refresh();
+    if (tunnelMode) {
+      window.addEventListener('focus', refresh);
+      window.addEventListener('moss:reconnected', refresh);
+    }
+    return () => {
+      cancelled = true;
+      window.removeEventListener('focus', refresh);
+      window.removeEventListener('moss:reconnected', refresh);
+    };
+  }, [tunnelMode, instanceSignedIn, desktopSettings?.enterpriseAccountServerUrl, desktopSettings?.enterpriseAccountAccessToken, desktopSettings?.enterpriseAccountUserName, desktopSettings?.enterpriseAccountUserEmail, desktopSettings?.enterpriseAccountUserPassword]);
   const desktopSettingsRef = React.useRef<DesktopSettings | null>(null);
   const [settingsDraft, setSettingsDraft] = React.useState<DesktopSettings | null>(null);
   const [settingsNotice, setSettingsNotice] = React.useState('');
@@ -748,7 +761,7 @@ export default function App() {
   const selectableApps = React.useMemo(() => [...apps, ...serverApps], [apps, serverApps]);
   const [serverAppsLoading, setServerAppsLoading] = React.useState(false);
   const [serverAppsError, setServerAppsError] = React.useState('');
-  const enterpriseSignedIn = Boolean(window.mossWeb || desktopSettings?.serverSignedIn);
+  const enterpriseSignedIn = tunnelMode ? Boolean(serverAccount && instanceSignedIn) : Boolean(window.mossWeb || desktopSettings?.serverSignedIn);
   const directoryRead = React.useRef(0);
   const refreshServerApps = React.useCallback(async () => {
     const generation = ++directoryRead.current;
@@ -3159,9 +3172,12 @@ export default function App() {
     await refreshAssistants(mode);
   }, [refreshAssistants]);
 
+  const webAccountMenu = window.mossWeb && <WebSessionControls serverAccount={instanceSignedIn ? serverAccount : null}
+    busy={serverAuthState === 'loading'} onLoginServer={handleServerLogin} onLogoutServer={handleServerLogout} />;
   const renderSettingsView = () => (
     <SettingsView
       serverAuthentication={serverAuthentication}
+      tunnelAccount={tunnelMode && instanceSignedIn ? serverAccount : null}
       apps={apps}
       settingsDraft={settingsDraft}
       setSettingsDraft={setSettingsDraft}
@@ -3364,6 +3380,7 @@ export default function App() {
       style={getChatAppearanceStyle(desktopSettings?.appearance)}
     >
       <HostConfirmations />
+      <ServerLoginDialog authentication={serverAuthentication} />
       <WebAuthorizations />
       <WebAppPreviews />
       <WebInteractions />
@@ -3440,7 +3457,7 @@ export default function App() {
           {mobileSearch === null ? <Search aria-hidden="true" /> : <X aria-hidden="true" />}
         </Button>}
         <div hidden={!showMobileSessions}>{notificationCenter}</div>
-        <div id="moss-web-account-slot" className="shrink-0" data-mobile-account="" />
+        <div id="moss-web-account-slot" className="shrink-0" data-mobile-account="">{webAccountMenu}</div>
       </header>}
       {mobile && showMobileSessions && <MobileSessions search={mobileSearch} onSearch={setMobileSearch} onCloseSearch={() => { setMobileSearch(null); searchToggle.current?.focus(); }} sessions={sidebarSessions} loading={sessionListState === 'loading'}
         apps={apps} agentMailEnabled={agentMailEnabled} onChangeView={setActiveView} onLaunchApp={handleOpenEmbeddedApp}
@@ -3462,6 +3479,7 @@ export default function App() {
             activeSessionId={activeSessionId}
             activeView={activeView}
             pendingCount={pendingWorkCount}
+            webAccountMenu={webAccountMenu}
             serverAccount={serverAccount}
             projectsCount={projects.length}
             themeMode={themeMode}
@@ -3898,7 +3916,6 @@ export default function App() {
           onClose={() => setGlobalSearchOpen(false)}
           onSelect={handleOpenSearchResult}
         />
-        <ServerLoginDialog authentication={serverAuthentication} />
         <UpdateModal onPendingVersionChange={onPendingVersionChange} />
       </div>
       </WindowChrome>

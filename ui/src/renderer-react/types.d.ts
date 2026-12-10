@@ -1421,6 +1421,7 @@ declare global {
       onPresentation: (callback: (value: { appearance?: DesktopSettings['appearance']; panelLayout?: string | null }) => void) => () => void;
     };
     mossWeb?: { fileUrl: (path: string) => string; uploadFile: (file: File) => Promise<{ path: string; name: string }>; snapshot: any;
+      tunnelMode?: boolean; account?: { userName: string; userEmail: string } | null; connectionStatus?: string; logout?: () => Promise<void>;
       managed?: boolean; generation?: number; pendingBrowserUrl?: string; authorizationWindow?: Window; identity?: { hostId: string; userId: string; generation?: number }; capabilities?: import('../shared/host-capabilities.mjs').HostCapabilities;
     };
     mossTerminal: {

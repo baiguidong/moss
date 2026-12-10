@@ -25,8 +25,9 @@ export function useServerAuthentication(onAuthenticated: (settings: DesktopSetti
     if (busy.current) return;
     setServerUrl(url.trim()); setError(''); setState('idle');
     if (url.trim()) {
-      setVisible(false);
-      void authenticate(url, { showProgress: false });
+      const showProgress = window.mossWeb?.tunnelMode === true;
+      setVisible(showProgress);
+      void authenticate(url, { showProgress });
     } else setVisible(true);
   };
   const authenticate = async (url: string, { showProgress = true } = {}) => {

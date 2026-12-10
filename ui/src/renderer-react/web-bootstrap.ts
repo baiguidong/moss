@@ -21,7 +21,7 @@ export async function initializeHostClient({ mobile = false } = {}) {
   if (location.protocol !== 'http:' && location.protocol !== 'https:') {
     throw new Error('桌面连接未初始化，请关闭此窗口后重新打开 Moss。');
   }
-  const { showWebLogin, mountWebSessionControls } = await import('./web-interface');
+  const { showWebLogin } = await import('./web-interface');
   let auth = await jsonFetch('/api/auth');
   if (!auth.authenticated) {
     await showWebLogin(auth.mode, values => jsonFetch('/api/login', {
@@ -31,15 +31,15 @@ export async function initializeHostClient({ mobile = false } = {}) {
   }
   environmentGeneration = auth.managed ? auth.environment?.generation || 0 : undefined;
   if (auth.managed && (auth.environment?.operation || auth.hostUnavailable || auth.environment?.state !== 'ready')) { location.replace(mobile ? '/?window=cloud-environment&mobile=1' : '/?window=cloud-environment'); await new Promise(() => {}); }
-  const updateStatus = mountWebSessionControls(async () => {
+  const logout = async () => {
     await jsonFetch('/api/logout', { method: 'POST' });
     const { clearUserDrafts } = await import('./lib/web-drafts');
     await clearUserDrafts().catch(() => {});
     localStorage.clear(); sessionStorage.clear(); location.reload();
-  }, auth.account);
+  };
   const fileUrl = (filePath: string) => `/api/files?path=${encodeURIComponent(filePath)}`;
   const uploadFile = (file: File) => jsonFetch(`/api/upload?name=${encodeURIComponent(file.name)}`, { method: 'POST', body: file });
-  window.mossWeb = { fileUrl, uploadFile, snapshot: null, managed: !!auth.managed, generation: environmentGeneration };
+  window.mossWeb = { fileUrl, uploadFile, snapshot: null, tunnelMode: auth.tunnelMode === true, account: auth.account, connectionStatus: 'connecting', logout, managed: !!auth.managed, generation: environmentGeneration };
   let viewId: string;
   try { viewId = sessionStorage.getItem('moss-web-view') || crypto.randomUUID(); sessionStorage.setItem('moss-web-view', viewId); } catch { viewId = crypto.randomUUID(); }
   const transport = createWebTransport({
@@ -47,7 +47,7 @@ export async function initializeHostClient({ mobile = false } = {}) {
     url: `${location.protocol === 'https:' ? 'wss:' : 'ws:'}//${location.host}/api/ws${environmentGeneration === undefined ? '' : `?generation=${environmentGeneration}`}`,
     isAuthenticated: async () => { const current = await jsonFetch('/api/auth'); return current.authenticated && auth.managed && current.environment?.generation !== environmentGeneration ? 'changed' : current.authenticated; },
     onStatus(status: string) {
-      updateStatus(status);
+      window.mossWeb!.connectionStatus = status;
       window.dispatchEvent(new CustomEvent('moss:connection', { detail: status }));
       if (['unauthenticated', 'incompatible', 'environment-changed'].includes(status)) {
         // A terminal transport cannot recover in place. Reload into the login
@@ -89,7 +89,7 @@ export async function initializeHostClient({ mobile = false } = {}) {
     if ('error' in copy) throw new Error(copy.error);
     return { name: uploaded.name, path: copy.path };
   } : uploadFile;
-  client.authenticateRemoteServer = async payload => {
+  if (!window.mossWeb.tunnelMode) client.authenticateRemoteServer = async payload => {
     const tab = window.open('about:blank', '_blank');
     if (tab) { tab.opener = null; tab.document.title = '正在准备 Moss 授权…'; window.mossWeb!.authorizationWindow = tab; }
     const watch = tab ? setInterval(() => { if (tab.closed) { clearInterval(watch); void client.cancelRemoteServerAuthentication().catch(() => {}); } }, 500) : undefined;

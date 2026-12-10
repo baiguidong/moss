@@ -199,6 +199,7 @@ interface AppSidebarProps {
   onSearchChange: (query: string) => void;
   onOpenGlobalSearch?: () => void;
   headerActions?: React.ReactNode;
+  webAccountMenu?: React.ReactNode;
   serverAccount?: { userName: string; userEmail: string } | null;
   serverConfigured?: boolean;
   serverAuthState?: 'idle' | 'loading' | 'success';
@@ -423,6 +424,7 @@ export function AppSidebar({
   onSearchChange,
   onOpenGlobalSearch,
   headerActions,
+  webAccountMenu,
   serverAccount,
   serverConfigured = false,
   serverAuthState = 'idle',
@@ -791,7 +793,7 @@ export function AppSidebar({
 
       <div className={cn("border-t border-sidebar-border py-2.5", collapsed ? "px-2.5" : "px-3")}>
         {typeof window !== 'undefined' && window.mossWeb ? (
-          <div id="moss-web-account-slot" data-collapsed={collapsed} />
+          <div id="moss-web-account-slot" data-collapsed={collapsed}>{webAccountMenu}</div>
         ) : (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
