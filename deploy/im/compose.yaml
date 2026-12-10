@@ -10,18 +10,26 @@ networks:
 services:
   mongo:
     image: ${MONGO_IMAGE}
-    command: >
-      bash -c '
-      docker-entrypoint.sh mongod --wiredTigerCacheSizeGB 1 --auth &
-      until mongosh -u "$${MONGO_INITDB_ROOT_USERNAME}" -p "$${MONGO_INITDB_ROOT_PASSWORD}" --authenticationDatabase admin --eval "db.runCommand({ ping: 1 })" >/dev/null 2>&1; do sleep 1; done;
-      mongosh -u "$${MONGO_INITDB_ROOT_USERNAME}" -p "$${MONGO_INITDB_ROOT_PASSWORD}" --authenticationDatabase admin --eval "
-      db = db.getSiblingDB(\"$${MONGO_INITDB_DATABASE}\");
-      if (!db.getUser(\"$${MONGO_OPENIM_USERNAME}\")) {
-        db.createUser({user: \"$${MONGO_OPENIM_USERNAME}\", pwd: \"$${MONGO_OPENIM_PASSWORD}\", roles: [{role: \"readWrite\", db: \"$${MONGO_INITDB_DATABASE}\"}]});
-      }
-      ";
-      wait
-      '
+    command:
+      - bash
+      - -c
+      - |
+        # The image's temporary initialization server only listens on loopback.
+        (
+          until mongosh --host mongo --quiet --eval '
+            const env = process.env;
+            db.getSiblingDB("admin").auth(env.MONGO_INITDB_ROOT_USERNAME, env.MONGO_INITDB_ROOT_PASSWORD);
+            const app = db.getSiblingDB(env.MONGO_INITDB_DATABASE);
+            if (!app.getUser(env.MONGO_OPENIM_USERNAME)) {
+              app.createUser({
+                user: env.MONGO_OPENIM_USERNAME,
+                pwd: env.MONGO_OPENIM_PASSWORD,
+                roles: [{role: "readWrite", db: app.getName()}]
+              });
+            }
+          '; do sleep 2; done
+        ) &
+        exec docker-entrypoint.sh mongod --wiredTigerCacheSizeGB 1 --auth
     environment:
       TZ: Asia/Shanghai
       MONGO_INITDB_ROOT_USERNAME: root
@@ -34,7 +42,7 @@ services:
       - ${DATA_DIR}/components/mongodb/data/logs:/data/logs
       - ${DATA_DIR}/components/mongodb/data/conf:/etc/mongo
     healthcheck:
-      test: [CMD-SHELL, 'mongosh -u "$${MONGO_INITDB_ROOT_USERNAME}" -p "$${MONGO_INITDB_ROOT_PASSWORD}" --authenticationDatabase admin --quiet --eval "quit(db.runCommand({ ping: 1 }).ok ? 0 : 2)"']
+      test: [CMD-SHELL, 'mongosh --host mongo -u "$${MONGO_OPENIM_USERNAME}" -p "$${MONGO_OPENIM_PASSWORD}" --authenticationDatabase "$${MONGO_INITDB_DATABASE}" --quiet --eval "quit(db.runCommand({ ping: 1 }).ok ? 0 : 2)"']
       interval: 10s
       timeout: 5s
       retries: 30

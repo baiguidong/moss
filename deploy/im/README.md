@@ -74,6 +74,17 @@ sudo env \
 
 `MOSS_SERVER_URL` 是宿主机执行安装检查和在线配置时使用的地址；`MOSS_CALLBACK_URL` 是 OpenIM 容器发送 webhook 时使用的地址。默认同机部署无需设置后者。Moss Server 位于其他机器时，两者可以都设为远端可访问地址。
 
+### 修复已有安装缺少 MongoDB 业务账号
+
+如果 OpenIM 启动失败，且 MongoDB 日志出现 `Could not find user "openIM" for db "openim_v3"`，请在新版部署包的解压目录更新配置，再启动服务。
+
+```bash
+sudo install -m 0644 compose.yaml /data/moss-openim/compose.yaml
+sudo /data/moss-openim/start.sh
+```
+
+新版配置会在正式 MongoDB 实例上补建缺少的账号，沿用现有的 `.env` 和数据目录。业务账号认证通过后，Compose 才会启动依赖 MongoDB 的 OpenIM 服务。
+
 ## 安装判定
 
 安装器只有在以下检查全部通过后才报告成功：
