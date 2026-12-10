@@ -1,0 +1,30 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+  android:layout_height="wrap_content" android:background="@drawable/server_panel" android:fillViewport="false">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+    android:focusableInTouchMode="true" android:padding="20dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+      <TextView android:id="@+id/editor_title" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium" android:textColor="@color/foreground" android:textSize="21sp" android:accessibilityHeading="true" />
+      <Button android:id="@+id/editor_close" style="?android:attr/borderlessButtonStyle" android:layout_width="48dp" android:layout_height="48dp"
+        android:contentDescription="关闭" android:text="×" android:textSize="22sp" android:textColor="@color/secondary" android:padding="0dp" />
+    </LinearLayout>
+    <TextView android:labelFor="@+id/server_address" android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="12dp" android:text="服务器地址" android:textColor="@color/foreground" android:textSize="14sp" />
+    <EditText android:id="@id/server_address" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
+      android:background="@drawable/server_input" android:layout_marginTop="6dp" android:paddingHorizontal="12dp" android:singleLine="true"
+      android:hint="https://moss.example.com" android:inputType="textUri" android:imeOptions="actionNext" android:textSize="16sp"
+      android:textColor="@color/foreground" android:textColorHint="@color/secondary" />
+    <TextView android:labelFor="@+id/server_nickname" android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="14dp" android:text="名称（选填）" android:textColor="@color/foreground" android:textSize="14sp" />
+    <EditText android:id="@id/server_nickname" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
+      android:background="@drawable/server_input" android:layout_marginTop="6dp" android:paddingHorizontal="12dp" android:singleLine="true"
+      android:hint="例如：公司工作区" android:inputType="text" android:imeOptions="actionDone" android:maxLength="48" android:textSize="16sp"
+      android:textColor="@color/foreground" android:textColorHint="@color/secondary" />
+    <TextView android:id="@+id/editor_error" android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="8dp" android:textColor="@color/error_text" android:accessibilityLiveRegion="polite" android:visibility="gone" />
+    <Button android:id="@+id/server_save" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
+      android:layout_marginTop="18dp" android:background="@drawable/server_connect" android:text="保存" android:textColor="@color/on_accent" />
+    <Button android:id="@+id/server_remove" style="?android:attr/borderlessButtonStyle" android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:minHeight="48dp" android:text="移除服务器" android:textColor="@color/error_text" />
+  </LinearLayout>
+</ScrollView>

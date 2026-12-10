@@ -24,7 +24,7 @@ XML
 "$ANDROID_BUILD_TOOLS/aapt2" compile --dir "$work/res" -o "$work/resources.zip"
 "$ANDROID_BUILD_TOOLS/aapt2" link -I "$ANDROID_PLATFORM_JAR" --manifest "$root/mobile/android/AndroidManifest.xml" --java "$work/generated" -o "$work/base.apk" "$work/resources.zip"
 "${JAVA_HOME:+$JAVA_HOME/bin/}javac" --release 8 -cp "$ANDROID_PLATFORM_JAR" -d "$work/classes" \
-  "$root/mobile/android/MainActivity.java" "$work/generated/ai/moss/cloudmobile/R.java"
+  "$root/mobile/android/"*.java "$work/generated/ai/moss/cloudmobile/R.java"
 jar cf "$work/classes.jar" -C "$work/classes" .
 "$ANDROID_BUILD_TOOLS/d8" --min-api 26 --lib "$ANDROID_PLATFORM_JAR" --output "$work/dex" "$work/classes.jar"
 (cd "$work/dex" && zip -q "$work/base.apk" classes.dex)

@@ -3,6 +3,7 @@
   <color name="white_surface">#1F2B24</color>
   <color name="foreground">#EEF5EF</color>
   <color name="secondary">#B0C2B5</color>
+  <color name="tint">#293D32</color>
   <color name="line">#43544A</color>
   <color name="accent">#91C7A2</color>
   <color name="on_accent">#102819</color>
