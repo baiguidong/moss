@@ -335,6 +335,9 @@ func (s control) register(mux *http.ServeMux) {
 	}
 	mux.HandleFunc("/api/v1/agent-mail/", s.authorized("", s.mailRoute))
 	mux.HandleFunc("/s/", s.publicShare)
+	for _, route := range []string{"POST /api/v1/session-shares", "DELETE /api/v1/session-shares/{id}"} {
+		mux.HandleFunc(route, s.authorized("sessions:list", s.sessionShareManagement))
+	}
 	for _, route := range []string{"GET /api/v1/cloud-storage/shares", "POST /api/v1/cloud-storage/shares", "DELETE /api/v1/cloud-storage/shares/{id}"} {
 		mux.HandleFunc(route, s.authorized("", s.shareManagement))
 	}

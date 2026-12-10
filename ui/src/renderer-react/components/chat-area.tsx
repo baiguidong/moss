@@ -66,6 +66,7 @@ import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover
 import { Textarea } from "@/components/ui/textarea";
 import { MessageListPane, type VirtualMessageListHandle } from "@/components/chat/message-list";
 import { ForkSessionButton } from "@/components/chat/fork-session-button";
+import { ShareSessionButton } from "@/components/chat/share-session-button";
 import { SessionInteractions, SideQuestionPanel } from '@/components/chat/session-interactions';
 import { composerDelivery, type SendInteraction, type SessionInteraction } from '@/lib/session-interactions';
 import {
@@ -2486,6 +2487,7 @@ export function ChatArea({
   contextUsage,
   turnTokens = 0,
   onForkSession,
+  onShareSession,
   forkingSession = false,
   forkDisabledReason,
   terminalSession,
@@ -2582,6 +2584,7 @@ export function ChatArea({
   contextUsage?: ContextUsageInfo | null;
   turnTokens?: number;
   onForkSession?: () => void;
+  onShareSession?: () => Promise<string>;
   forkingSession?: boolean;
   forkDisabledReason?: string | null;
   terminalSession?: SessionSummary | null;
@@ -2921,8 +2924,11 @@ export function ChatArea({
             loadingLabel={waitingForServerModel ? "正在获取服务端模型…" : conversationActivity?.label}
             focusedToolUseId={focusedToolUseId}
             contentClassName={MAIN_CHAT_CONTENT_CLASS_NAME}
-            latestMessageActions={onForkSession ? (
-              <ForkSessionButton onFork={onForkSession} forking={forkingSession} disabledReason={forkDisabledReason} />
+            latestMessageActions={(onForkSession || onShareSession) ? (
+              <>
+                {onForkSession ? <ForkSessionButton onFork={onForkSession} forking={forkingSession} disabledReason={forkDisabledReason} /> : null}
+                {onShareSession ? <ShareSessionButton onShare={onShareSession} disabled={loading} /> : null}
+              </>
             ) : undefined}
             footer={appWorkbench.open ? undefined : <>{conversationRequest}{projectCreationReview}<SessionToolCallDrafts drafts={toolCallDrafts} /></>}
           />

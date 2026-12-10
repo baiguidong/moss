@@ -1,3 +1,4 @@
+import { extractGeneratedFileAttachments } from '../../shared/session-history-display.mjs';
 import { buildCompactionRecords, type CompactionRecord } from './compaction';
 import { normalizeToolSource, type ToolSource } from '../../../../shared/tool-source.mjs';
 import { formatApiRetry } from './api-retry';
@@ -1019,22 +1020,6 @@ function extractRawUserText(event: AgentEvent): string {
   }
 
   return '';
-}
-
-// Local transcripts keep the model-facing prompt, while the live Host event
-// keeps the original text and file references. Recover the exact footer added
-// by buildFileAttachmentPrompt when the live event has been replaced on reload.
-function extractGeneratedFileAttachments(text: string): { content: string; files: string[] } | null {
-  const marker = '\n\n[Attached files]\n';
-  const instruction = 'Use the Read tool to view the attached files.';
-  const normalized = text.replace(/\r\n/g, '\n').trimEnd();
-  const markerIndex = normalized.lastIndexOf(marker);
-  if (markerIndex < 0 || !normalized.endsWith(instruction)) return null;
-  const lines = normalized.slice(markerIndex + marker.length, -instruction.length).trimEnd().split('\n');
-  if (lines.length === 0) return null;
-  const files = lines.map((line) => line.startsWith('- ') ? line.slice(2) : '');
-  if (files.some((file) => !file || !/^(?:\/|[a-zA-Z]:[\\/]|\\\\|moss-remote-workspace:\/\/)/.test(file))) return null;
-  return { content: normalized.slice(0, markerIndex).trim(), files };
 }
 
 function getEventOriginKind(event: AgentEvent): string | undefined {

@@ -1,6 +1,6 @@
 import { isTaskNotificationText } from '../../../shared/message-context.mjs';
 
-function extractDisplayTextFromTranscriptEntry(entry) {
+export function extractDisplayTextFromTranscriptEntry(entry) {
   const content = entry?.message?.content;
   if (typeof content === 'string') {
     return content;
@@ -18,6 +18,23 @@ function extractDisplayTextFromTranscriptEntry(entry) {
     return entry.prompt;
   }
   return '';
+}
+
+// Local transcripts keep the model-facing prompt, while the live Host event
+// keeps the original text and file references. Recover the exact footer added
+// by buildFileAttachmentPrompt when the live event has been replaced on reload.
+export function extractGeneratedFileAttachments(text) {
+  const marker = '\n\n[Attached files]\n';
+  const instruction = 'Use the Read tool to view the attached files.';
+  const raw = text.replace(/\r\n/g, '\n').trimEnd();
+  const normalized = raw.startsWith('[Attached files]\n') ? '\n\n' + raw : raw;
+  const markerIndex = normalized.lastIndexOf(marker);
+  if (markerIndex < 0 || !normalized.endsWith(instruction)) return null;
+  const lines = normalized.slice(markerIndex + marker.length, -instruction.length).trimEnd().split('\n');
+  if (lines.length === 0) return null;
+  const files = lines.map((line) => line.startsWith('- ') ? line.slice(2) : '');
+  if (files.some((file) => !file || !/^(?:\/|[a-zA-Z]:[\\/]|\\\\|moss-remote-workspace:\/\/)/.test(file))) return null;
+  return { content: normalized.slice(0, markerIndex).trim(), files };
 }
 
 export function isDisplayTranscriptEntry(entry) {

@@ -344,5 +344,19 @@
         "sql": "CREATE TABLE IF NOT EXISTS server_app_tool_audiences (\n    instance_id VARCHAR(64) NOT NULL, tool_name TEXT NOT NULL, policy TEXT NOT NULL,\n    PRIMARY KEY(instance_id,tool_name))"
       }
     ]
+  },
+  {
+    "through": 14,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS session_shares (\n    id TEXT PRIMARY KEY, orgId TEXT NOT NULL, ownerUserId TEXT NOT NULL,\n    tokenHash TEXT NOT NULL UNIQUE, name TEXT NOT NULL, dataJson TEXT NOT NULL,\n    createdAt INTEGER NOT NULL, expiresAt INTEGER, revokedAt INTEGER\n  )"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS session_shares_owner_idx ON session_shares(orgId,ownerUserId,createdAt DESC)"
+      },
+      {
+        "sql": "CREATE INDEX IF NOT EXISTS session_shares_expiry_idx ON session_shares(expiresAt)"
+      }
+    ]
   }
 ]

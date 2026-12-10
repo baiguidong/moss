@@ -117,7 +117,7 @@ func (s control) reconcileCloud(ctx context.Context) error {
 			}
 		}
 	}
-	return nil
+	return s.cleanRevokedSessionShares(ctx, o)
 }
 func (s control) cloudMaintenance(ctx context.Context) {
 	ticker := time.NewTicker(time.Minute)

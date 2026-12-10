@@ -78,7 +78,7 @@ func verifyHistoricalSchemas(t *testing.T, driver string, fixture func(*testing.
 				}
 			}
 			var version int
-			if err := db.QueryRow("SELECT version FROM model_schema WHERE id=1").Scan(&version); err != nil || version != 14 {
+			if err := db.QueryRow("SELECT version FROM model_schema WHERE id=1").Scan(&version); err != nil || version != currentSchemaVersion {
 				t.Fatalf("schema %d: %v", version, err)
 			}
 			check := func(sql, want string) {

@@ -2076,6 +2076,14 @@ export default function App() {
     }
   }, [openSession, persistSessionAgentModes, sessionAgentModes, showPermissionNotice]);
 
+  const handleShareSession = React.useCallback(async () => {
+    const sourceSessionId = activeSessionIdRef.current;
+    if (!sourceSessionId) throw new Error('当前没有活动会话。');
+    const result = await window.agentDesktop.createSessionShare({ sessionId: sourceSessionId });
+    if (!result?.url) throw new Error('分享服务未返回链接。');
+    return result.url;
+  }, []);
+
   const handleSessionToolDisplayModeChange = React.useCallback(async (mode: ToolDisplayMode | null) => {
     const sessionId = activeSessionIdRef.current;
     const detail = activeDetailRef.current;
@@ -3640,6 +3648,7 @@ export default function App() {
                 onApprovePlan={handleApprovePlan}
                 onRejectPlan={handleRejectPlan}
                 onForkSession={handleForkSession}
+                onShareSession={handleShareSession}
                 forkingSession={forkingSessionId === activeSessionId}
                 forkDisabledReason={forkDisabledReason}
                 terminalSession={activeDetail?.id === activeSessionId ? activeDetail : null}

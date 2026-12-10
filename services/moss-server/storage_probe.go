@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -135,7 +136,7 @@ func verifyStorage(ctx context.Context, c config, s *objectStore) (int, error) {
 	if err := db.QueryRowContext(ctx, "SELECT version FROM model_schema WHERE id=1").Scan(&version); err != nil {
 		return 0, err
 	}
-	if version != 14 {
+	if version != currentSchemaVersion {
 		return 0, errors.New("Database is not initialized by Moss Server")
 	}
 	var n int
@@ -173,6 +174,46 @@ func verifyStorage(ctx context.Context, c config, s *objectStore) (int, error) {
 		return 0, err
 	}
 	if err := rows.Close(); err != nil {
+		return 0, err
+	}
+	// Session attachments share the drive's storage target but live outside cloud_files.
+	shares, err := db.QueryContext(ctx, "SELECT id,dataJson,revokedAt FROM session_shares WHERE dataJson<>'{}'")
+	if err != nil {
+		return 0, err
+	}
+	defer shares.Close()
+	for shares.Next() {
+		var row sessionShareRow
+		if err := shares.Scan(&row.ID, &row.Data, &row.Revoked); err != nil {
+			return 0, err
+		}
+		var document sessionShareDocument
+		if err := json.Unmarshal([]byte(row.Data), &document); err != nil {
+			return 0, err
+		}
+		for _, message := range document.Messages {
+			for _, a := range message.Attachments {
+				if !a.belongsTo(row.ID) {
+					continue
+				}
+				if row.Revoked != nil {
+					return 0, errors.New("Finish pending session share cleanup before changing storage")
+				}
+				head, err := s.client.HeadObject(ctx, &s3.HeadObjectInput{Bucket: s.bucket, Key: &a.ObjectKey})
+				if err != nil {
+					return 0, err
+				}
+				if head.ContentLength == nil || a.Size == nil || *head.ContentLength != *a.Size {
+					return 0, errors.New("Migration verification failed: mismatched session share attachment")
+				}
+				n++
+			}
+		}
+	}
+	if err := shares.Err(); err != nil {
+		return 0, err
+	}
+	if err := shares.Close(); err != nil {
 		return 0, err
 	}
 	tx, err := beginWrite(ctx, db, c.Database.Driver)

@@ -1,3 +1,4 @@
+import { buildSessionShareMessages } from './session-share-messages.mjs';
 import { getHostRequestContext } from './host/request-registry.mjs';
 import { createServerAppClient, serverAppName, isServerApp } from './apps/server-app-client.mjs';
 import { getRemoteDirectCredentials, getWebSearchCredentials, saveRemoteDirectCredentials, saveWebSearchCredentials } from './core-credentials.mjs';
@@ -43,7 +44,7 @@ import { createModelCatalogStore } from './model-catalog-store.mjs';
 import { runInKeyedQueue } from './shared/keyed-queue.mjs';
 import { readJsonFile, readJsonFileAsync, writeTextFileAtomicAsync, writeJsonFileAtomicAsync } from './shared/json-files.mjs';
 import { normalizeSessionKind, normalizeOriginChannel, normalizeToolDisplayMode } from './shared/session-normalization.mjs';
-import { deriveSessionPreview, derivePendingPlanApproval, extractTextFromAssistantMessage, isDisplayTranscriptEntry, normalizePreviewText } from './shared/session-history-display.mjs';
+import { deriveSessionPreview, derivePendingPlanApproval, extractTextFromAssistantMessage, normalizePreviewText } from './shared/session-history-display.mjs';
 import { prepareSessionStatements } from './session-database.mjs';
 import { createWorkspaceWatcherService } from './workspace-watcher.mjs';
 import { createWorkspaceFileService } from './workspace-files.mjs';
@@ -2579,6 +2580,23 @@ async function requestAppAccount(pathname) {
   });
   if (!response.ok) throw new Error(await parseRemoteDirectError('Moss Account request failed', response));
   return response.json();
+}
+
+async function requestSessionShare(payload) {
+  const remote = getEnterpriseAccountSettings();
+  if (!remote.serverUrl) throw new Error('请先连接 Moss Server。');
+  const response = await fetchWithEnterpriseAccount('/api/v1/session-shares', {
+    method: 'POST',
+    signal: AbortSignal.timeout(35_000),
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!response.ok) throw new Error(await parseRemoteDirectError('创建会话分享失败', response));
+  const result = await response.json();
+  if (typeof result?.url === 'string' && result.url.startsWith('/')) {
+    result.url = new URL(result.url, remote.serverUrl).toString();
+  }
+  return result;
 }
 
 async function requestAppOpenIM(pathname, { method = 'GET', body } = {}) {
@@ -10249,6 +10267,25 @@ ipcMain.handle('agent:get-session', async (_event, { sessionId }) => {
     workerSummariesJson: sessionRecord.workerSummariesJson || null,
     tasks: snapshotSessionTasks(sessionRecord),
   };
+});
+
+ipcMain.handle('agent:create-session-share', async (_event, { sessionId, name } = {}) => {
+  await interruptedSessionRecoveryPromise;
+  const sessionRecord = getSessionRecord(sessionId);
+  const history = await loadSessionHistoryFromSource(sessionRecord);
+  const ownedWorkspace = createDefaultWorkspacePath(sessionRecord.storageRootSessionId || sessionRecord.id);
+  const workspace = sessionRecord.agentMode === 'remote-direct' ? null : sessionRecord.workspace;
+  const resources = workspace && path.resolve(workspace) !== path.resolve(ownedWorkspace)
+    ? (await presentationService.snapshot(sessionId)).resources : [];
+  const messages = await buildSessionShareMessages(history, {
+    workspace, ownedWorkspace,
+    presentedFiles: resources.filter(item => item.kind === 'file' && item.source?.type === 'file' && !item.source.remote).map(item => item.source.path),
+  });
+  if (messages.length === 0) throw new Error('当前会话没有可分享的消息。');
+  return requestSessionShare({
+    name: typeof name === 'string' && name.trim() ? name.trim() : sessionRecord.title || 'Moss 会话分享',
+    data: { version: 1, messages },
+  });
 });
 
 ipcMain.handle('agent:get-session-plugin-catalog', async (_event, { sessionId }) => {

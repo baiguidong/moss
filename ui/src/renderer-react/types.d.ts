@@ -1556,6 +1556,7 @@ declare global {
       syncRemoteSessions: () => Promise<{ ok: boolean }>;
       createSession: (payload?: { workModeId?: string; projectId?: string; mode?: 'chat' | 'boss'; skillIds?: string[]; agentTeamsEnabled?: boolean; projectCreationMode?: boolean; workspace?: string; title?: string; assistant_name?: string; connectorIds?: string[]; appIds?: string[]; appServiceIds?: string[]; permissionMode?: PermissionMode; agentMode?: 'local' | 'remote-direct'; model?: string }) => Promise<{ summary: SessionSummary; detail: SessionDetail }>;
       forkSession: (payload: { sessionId: string }) => Promise<{ summary: SessionSummary; detail: SessionDetail }>;
+      createSessionShare: (payload: { sessionId: string; name?: string }) => Promise<{ id: string; name: string; url: string; createdAt: number; expiresAt: number | null }>;
       openTerminal: (payload: { sessionId: string; action: 'terminal' | 'new' | 'resume' | 'claude' | 'codex' | 'opencode' }) => Promise<{ ok: boolean }>;
       getSession: (payload: { sessionId: string }) => Promise<SessionDetail>;
       getCompactionRequest: (payload: { sessionId: string; boundaryId: string }) => Promise<{

@@ -317,5 +317,19 @@
         "sql": "CREATE TABLE IF NOT EXISTS server_app_tool_audiences (\n    instance_id VARCHAR(64) NOT NULL, tool_name VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL, policy TEXT NOT NULL,\n    PRIMARY KEY(instance_id,tool_name))"
       }
     ]
+  },
+  {
+    "through": 14,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS session_shares (\n    id VARCHAR(128) PRIMARY KEY, orgId VARCHAR(128) NOT NULL, ownerUserId VARCHAR(128) NOT NULL,\n    tokenHash VARCHAR(64) NOT NULL UNIQUE, name VARCHAR(255) NOT NULL, dataJson LONGTEXT NOT NULL,\n    createdAt BIGINT NOT NULL, expiresAt BIGINT, revokedAt BIGINT\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      },
+      {
+        "sql": "CREATE INDEX session_shares_owner_idx ON session_shares(orgId,ownerUserId,createdAt DESC)"
+      },
+      {
+        "sql": "CREATE INDEX session_shares_expiry_idx ON session_shares(expiresAt)"
+      }
+    ]
   }
 ]

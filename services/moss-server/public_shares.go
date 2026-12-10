@@ -219,8 +219,16 @@ func (s control) publicShare(w http.ResponseWriter, r *http.Request) {
 	parts := strings.Split(strings.TrimPrefix(r.URL.Path, "/s/"), "/")
 	token := parts[0]
 	w.Header().Set("Referrer-Policy", "no-referrer")
-	if !shareToken.MatchString(token) || len(parts) > 2 || len(parts) == 2 && parts[1] != "verify" && parts[1] != "download" {
+	attachmentPath := len(parts) == 3 && parts[1] == "attachments" && shareID.MatchString(parts[2])
+	if !shareToken.MatchString(token) || !attachmentPath && (len(parts) > 2 || len(parts) == 2 && parts[1] != "verify" && parts[1] != "download") {
 		shareFailure(w, cloudErr(404, "SHARE_NOT_FOUND", "分享不存在"), true)
+		return
+	}
+	if attachmentPath {
+		s.publicSessionShareAttachment(w, r, token, parts[2])
+		return
+	}
+	if len(parts) == 1 && s.publicSessionShareIfPresent(w, r, token) {
 		return
 	}
 	verify := len(parts) == 2 && parts[1] == "verify"
