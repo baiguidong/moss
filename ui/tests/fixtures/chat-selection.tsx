@@ -100,6 +100,26 @@ api.runSelectionChecks = async () => {
     }
   });
 
+  await check("stopping after Task Create keeps share beside copy on the tool row", async () => {
+    const messages = buildMainChatRenderMessagesFromHistory([
+      { type: "user", uuid: "u", prompt: "分析任务" },
+      { type: "assistant", message: { content: [
+        { type: "text", text: "在分析。" },
+        { type: "tool_use", id: "t1", name: "TaskCreate", input: { subject: "一" } },
+        { type: "tool_use", id: "t2", name: "TaskCreate", input: { subject: "二" } },
+      ] } },
+      { type: "user", message: { content: [{ type: "text", text: "[Request interrupted by user]" }] } },
+    ]);
+    render(<div style={{ height: 420 }}><VirtualMessageList messages={messages}
+      sessionShareAction={<ShareSessionButton onShare={async () => "https://example.com/share"} />} /></div>);
+    await waitFor(() => Boolean(document.querySelector('button[aria-label="复制回复"]')), "missing reply toolbar");
+    const toolbar = document.querySelector('button[aria-label="复制回复"]')!.closest(".assistant-message-actions")!;
+    assert(toolbar.contains(document.querySelector('button[aria-label="分享会话"]')), "share was separated from copy");
+    const rows = document.querySelectorAll("[data-chat-message-list]");
+    assert(rows[rows.length - 2].contains(toolbar) && rows[rows.length - 1].textContent === "已手动停止", "stop marker displaced the toolbar");
+    assert(document.querySelectorAll('button[aria-label="分享会话"]').length === 1, "duplicate share action");
+  });
+
   await check("share popover dismisses while pending, after success and after failure", async () => {
     let requests = 0;
     let finish: (url: string) => void;

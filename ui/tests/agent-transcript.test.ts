@@ -37,6 +37,20 @@ function toolResult(id: string, content: string, rawContent?: unknown) {
 }
 
 describe("agent transcript tool rendering", () => {
+  it("keeps runtime interruption markers in the current turn and preserves explicit user input", () => {
+    for (const text of ["[Request interrupted by user]", "[Request interrupted by user for tool use]"]) {
+      const marker = { type: "user", uuid: "stop", message: { content: [{ type: "text", text }] } };
+      const messages = buildMainChatRenderMessagesFromHistory([
+        { type: "user", uuid: "question", prompt: "检查文件" },
+        assistantTool("read", "Read"),
+        marker,
+        { ...marker, uuid: "next", prompt: text },
+      ]);
+      expect(messages[2]).toMatchObject({ type: "system", variant: "interrupted", turnId: "question", sourceMessageIds: ["stop"] });
+      expect(messages[3]).toMatchObject({ type: "user_text", content: text, turnId: "next" });
+    }
+  });
+
   it("displays the local enterprise tool name while retaining each installation's call identity", () => {
     const calls = ["2f76d25066e311a0241ff6ff", "1234567890abcdef12345678"].map((hash, i) =>
       assistantTool(`clock-${i}`, `${i === 0 ? "enterprise" : "ent"}${hash}_compare_zones`));

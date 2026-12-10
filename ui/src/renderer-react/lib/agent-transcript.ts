@@ -112,7 +112,7 @@ export type SystemRenderMessage = TranscriptRenderMessageBase & {
   role: 'system';
   content: string;
   compaction?: CompactionRecord;
-  variant?: 'local_command' | 'plan' | 'connector_auth' | 'compact' | 'app_task' | 'app_flow_result' | 'api_retry';
+  variant?: 'local_command' | 'interrupted' | 'plan' | 'connector_auth' | 'compact' | 'app_task' | 'app_flow_result' | 'api_retry';
   status?: 'pending' | 'success' | 'failed';
 };
 
@@ -232,6 +232,14 @@ function extractLocalCommandOutput(value: unknown): string {
 
 function isLocalCommandText(value: string): boolean {
   return /^<local-command-(stdout|stderr)>[\s\S]*<\/local-command-\1>$/.test(value.trim());
+}
+
+function isUserInterruptionRecord(event: AgentEvent): boolean {
+  // createUserInterruptionMessage writes a single SDK text block into the transcript.
+  if (typeof event.prompt === 'string' || event.origin?.kind === 'human' || event.isReplay) return false;
+  const content = event.message?.content;
+  if (!Array.isArray(content) || content.length !== 1 || content[0]?.type !== 'text') return false;
+  return content[0].text === '[Request interrupted by user]' || content[0].text === '[Request interrupted by user for tool use]';
 }
 
 function localCommandOutput(event: AgentEvent, userText: string): string | undefined {
@@ -1269,6 +1277,13 @@ export function buildTranscriptRenderMessages(
       (userText.trim().length > 0 || (userAttachments?.length ?? 0) > 0)
     ) {
       finalizeAssistantTurn(state, { complete: true });
+      if (!userAttachments?.length && isUserInterruptionRecord(event)) {
+        state.items.push({
+          id: nextRenderId(state, 'system'), type: 'system', role: 'system', variant: 'interrupted',
+          content: '已手动停止', timestamp, turnId: state.activeTurnId, sourceMessageIds: [sourceMessageId],
+        });
+        continue;
+      }
       const turnId = inputOwners.get(event.uuid) || (typeof event.uuid === 'string' && event.uuid.trim()
         ? event.uuid.trim()
         : undefined);

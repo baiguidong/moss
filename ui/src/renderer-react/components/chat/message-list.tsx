@@ -674,7 +674,10 @@ export const VirtualMessageList = React.forwardRef<
     const byItem = new Map<string, string>();
     let currentTurn: string | undefined;
     let lastReplyActionIndex = -1;
+    let lastShareActionIndex = -1;
     for (const [index, item] of renderItems.entries()) {
+      if (item.kind === "message" && item.message.type === "system" && item.message.variant === "interrupted") continue;
+      lastShareActionIndex = index;
       if (item.kind === "message" && item.message.type === "system" && item.message.variant === "local_command") continue;
       lastReplyActionIndex = index;
       if (item.kind === "message" && item.message.type === "user_text") currentTurn = item.message.turnId || item.message.id;
@@ -685,7 +688,7 @@ export const VirtualMessageList = React.forwardRef<
       const reply = item.kind === "message" && item.message.type === "assistant_text" ? item.message : turns.get(turnId)?.reply;
       turns.set(turnId, { lastId: id, reply });
     }
-    return { turns, byItem, lastReplyActionIndex };
+    return { turns, byItem, lastReplyActionIndex, lastShareActionIndex };
   }, [renderItems]);
 
   const conversationNavigationItems = React.useMemo(() => buildConversationNavigationItems(
@@ -856,7 +859,7 @@ export const VirtualMessageList = React.forwardRef<
           const detachedReply = turn?.lastId === id && turn.reply?.id !== id ? turn.reply : undefined;
           const reply = detachedReply || (item.kind === "message" && item.message.type === "assistant_text" ? item.message : undefined);
           const replyActions = index === turnLayout.lastReplyActionIndex && reply?.content.trim() ? latestMessageActions : undefined;
-          const shareAction = index === renderItems.length - 1 ? sessionShareAction : undefined;
+          const shareAction = index === turnLayout.lastShareActionIndex ? sessionShareAction : undefined;
           const actions = (replyActions || shareAction) && <>{replyActions}{shareAction}</>;
           const renderedMessage = renderTranscriptItem(
             item,
