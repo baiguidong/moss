@@ -37,7 +37,7 @@ async function copyPackage(name, from, optional = false) {
   for (const dependency of Object.keys(manifest.optionalDependencies || {})) await copyPackage(dependency, source, true);
   for (const dependency of Object.keys(manifest.peerDependencies || {})) await copyPackage(dependency, source, true);
 }
-const dependencies = ['@xmldom/xmldom', 'ajv', 'diff', 'electron', 'electron-log', 'electron-updater', 'js-yaml', 'jszip', 'mammoth', 'node-pty', 'proper-lockfile', 'semver', 'sharp', 'turndown', 'typescript', 'ws', 'xlsx-republish', 'yauzl'];
+const dependencies = ['@xmldom/xmldom', 'ajv', 'diff', 'electron', 'electron-log', 'electron-updater', 'js-yaml', 'jszip', 'mammoth', 'mdast-util-from-markdown', 'node-pty', 'proper-lockfile', 'semver', 'sharp', 'turndown', 'typescript', 'ws', 'xlsx-republish', 'yauzl'];
 for (const name of dependencies) await copyPackage(name, path.join(repo, 'ui'));
 // Shared packages resolve above ui/; preserve their root-level dependencies too.
 for (const name of ['ajv', 'proper-lockfile', 'sharp', 'typescript']) await copyPackage(name, repo);
