@@ -63,7 +63,7 @@ sudo bash install-moss-server.sh --role worker
 在控制端「工作电脑 → 云电脑 Worker 节点」点击「生成加入凭据」，将凭据复制到 Worker 主机执行：
 
 ```bash
-docker exec moss-cloud-worker moss-cloud-worker join --ticket '<控制端生成的一次性凭据>'
+sudo docker compose -f "${MOSS_WORKER_HOME:-/data/moss-cloud-worker}/compose.yaml" exec worker moss-cloud-worker join --ticket '<控制端生成的一次性凭据>'
 ```
 
 凭据包含控制端地址和公开证书，有效期 15 分钟，可供一台节点加入。Worker 访问控制端 HTTPS 入口，控制端通过内网 `9443` 回连 Worker。成功后终端显示 `已接入 https://控制端地址`。刷新节点列表即可查看在线状态、调整容量或暂停接收新用户。

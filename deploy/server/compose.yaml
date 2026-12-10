@@ -132,7 +132,6 @@ services:
   # provisions their New API accounts/tokens.
   new-api:
     image: calciumion/new-api:latest
-    container_name: new-api
     restart: always
     command: --log-dir /app/logs
     ports:
@@ -234,7 +233,6 @@ services:
 
   redis:
     image: redis:latest
-    container_name: redis
     restart: always
     command: ["redis-server", "--requirepass", "${NEW_API_REDIS_PASSWORD:-123456}"]
     networks: [moss-server]
@@ -243,7 +241,6 @@ services:
   # shared MySQL service above, so PostgreSQL remains intentionally disabled.
   # postgres:
   #   image: postgres:15
-  #   container_name: postgres
   #   restart: always
   #   environment:
   #     POSTGRES_USER: root
@@ -260,7 +257,6 @@ services:
   # disabled unless LOG_SQL_DSN and the service are explicitly enabled.
   # clickhouse:
   #   image: clickhouse/clickhouse-server:24.8
-  #   container_name: clickhouse
   #   restart: always
   #   environment:
   #     CLICKHOUSE_DB: new_api_logs

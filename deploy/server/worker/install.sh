@@ -40,4 +40,8 @@ else
   docker pull "$MOSS_WEB_IMAGE"
   docker compose up -d --wait
 fi
-if [[ -f pair.json ]]; then echo "Worker 已就绪。请从控制端取得一次性凭据，执行 docker exec moss-cloud-worker moss-cloud-worker join --ticket <凭据>。"; else echo 'Paired Worker ready.'; fi
+if [[ -f pair.json ]]; then
+  printf "Worker 已就绪。请从控制端取得一次性凭据后执行：\n  docker compose -f %q exec worker moss-cloud-worker join --ticket '<凭据>'\n" "$dir/compose.yaml"
+else
+  echo 'Paired Worker ready.'
+fi

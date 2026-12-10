@@ -58,13 +58,18 @@ show_failure_logs() {
 
 wait_for_services() {
   local names=(mongo redis etcd kafka minio openim-server openim-chat)
-  local all_healthy name status
+  local all_healthy name container_id status
 
   log "Waiting for OpenIM and all dependencies"
   for _ in $(seq 1 120); do
     all_healthy=1
     for name in "${names[@]}"; do
-      status="$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$name" 2>/dev/null || true)"
+      container_id="$(compose ps --all --quiet "$name")"
+      if [[ -z "$container_id" ]]; then
+        all_healthy=0
+        continue
+      fi
+      status="$(docker inspect -f '{{if and .State.Running .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$container_id" 2>/dev/null || true)"
       case "$status" in
         healthy) ;;
         exited|dead)
@@ -110,11 +115,11 @@ verify_moss_callback() {
 
   callback_base="$(env_value MOSS_CALLBACK_URL)"
   webhook_secret="$(env_value MOSS_WEBHOOK_SECRET)"
-  health="$(docker exec openim-server wget -q -T 5 -O - "${callback_base}/healthz" 2>/dev/null || true)"
+  health="$(compose exec -T openim-server wget -q -T 5 -O - "${callback_base}/healthz" 2>/dev/null || true)"
   jq -e '.ok == true and .ready == true' >/dev/null <<<"$health" \
     || die "OpenIM cannot reach a ready Moss Server at ${callback_base}"
 
-  response="$(docker exec openim-server wget -q -T 5 -O - \
+  response="$(compose exec -T openim-server wget -q -T 5 -O - \
     --header='Content-Type: application/json' \
     --header='operationID: install-webhook-check' \
     --post-data='{"callbackCommand":"installProbe"}' \

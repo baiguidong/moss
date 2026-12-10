@@ -1,6 +1,5 @@
 services:
   worker:
-    container_name: moss-cloud-worker
     image: ${MOSS_SERVER_IMAGE:?}
     command: [worker]
     user: '0:0'

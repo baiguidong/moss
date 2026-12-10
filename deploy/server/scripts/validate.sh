@@ -21,6 +21,8 @@ if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; 
     -f "$ROOT/compose.yaml" --profile cloud config --format json)"
   jq -e '
     .networks["moss-integration"].name == "moss-integrations"
+    and (.name as $project | all(.services[] | .container_name // empty; startswith($project + "-")))
+    and .services["server-app-host"].environment.MOSS_APP_GATEWAY_CONTAINER == .services["server-app-gateway"].container_name
     and .networks["moss-db"].internal == true
     and (.services.mysql.ports // [] | length) == 0
     and (.services.mysql.networks | keys) == ["moss-db"]
@@ -65,6 +67,8 @@ if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; 
     and .services.redis.command[1] == "--requirepass"
     and (.services.nginx.ports | map(.published) | sort) == ["443", "8444"]
   ' <<<"$rendered_config" >/dev/null
+  MOSS_WORKER_ADDRESS=127.0.0.1 docker compose --env-file "$ROOT/.env.example" \
+    -f "$ROOT/worker/compose.yaml" config --format json | jq -e '(.services.worker | has("container_name") | not)' >/dev/null
 fi
 
 grep -Fq 'proxy_set_header Upgrade $http_upgrade;' "$ROOT/nginx.conf"

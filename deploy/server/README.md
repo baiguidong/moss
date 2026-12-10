@@ -393,7 +393,7 @@ sudo bash install-moss-server.sh --role worker
 在控制机管理后台的「工作电脑 → 云电脑 Worker 节点」点击「生成加入凭据」并复制。在已安装或离线部署好的 Worker 主机执行：
 
 ```bash
-docker exec moss-cloud-worker moss-cloud-worker join --ticket '<一次性加入凭据>'
+sudo docker compose -f "${MOSS_WORKER_HOME:-/data/moss-cloud-worker}/compose.yaml" exec worker moss-cloud-worker join --ticket '<一次性加入凭据>'
 ```
 
 凭据包含控制端 HTTPS 地址和公开证书，15 分钟内可用于一台节点。Worker 使用安装时配置的内网地址，通过控制端的 443 登记，控制端回连 Worker 的 9443 验证身份。初始调度容量为 20，管理员可在节点列表随时调整容量和「接收新用户」。全新部署使用空的节点状态卷和快照卷。Go Worker 将本节点的环境、发行目标和快照操作日志保存到 `/state/worker.sqlite`。
