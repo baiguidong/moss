@@ -119,6 +119,31 @@ test('Moss Server authentication only accepts the configured owner', async () =>
   assert.deepEqual(routes, ['https://auth.example/api/v1/auth/login', 'https://auth.example/api/v1/auth/me']);
 });
 
+test('a persistent App uses a live portal login for owner requests without a browser request context', async () => {
+  const auth = createWebAuth({ home: '/unused', env: { MOSS_WEB_AUTH_SERVER: 'https://cloud.example/_moss-auth', MOSS_WEB_OWNER_ID: 'owner',
+    MOSS_WEB_OWNER_ORG_ID: 'org', MOSS_ENVIRONMENT_ID: 'personal', MOSS_WEB_CONTROL_TOKEN: 'host-token' }, fetchImpl: async (url, init) => {
+    if (url.endsWith('/api/v1/auth/me')) return Response.json({ user: { id: 'owner' }, organization: { id: 'org' } });
+    assert.equal(url, 'https://cloud.example/_moss-auth/api/v1/im/session');
+    assert.equal(init.headers['X-Moss-Environment'], 'personal');
+    assert.equal(init.headers['X-Moss-Host-Token'], 'host-token');
+    assert.equal(init.method, 'POST');
+    assert.equal(init.redirect, 'error');
+    assert.deepEqual(JSON.parse(init.body), { platform_id: 7 });
+    return Response.json({ bearer: init.headers.Authorization });
+  } });
+  const issue = async () => (await auth.fetchAsOwner('/api/v1/im/session', { method: 'POST', body: JSON.stringify({ platform_id: 7 }) })).json();
+  await assert.rejects(issue(), /请登录/);
+  const login = accessToken => auth.login({ accessToken }, { trustedToken: true });
+  const first = await login('first'), second = await login('second');
+  await auth.login({ accessToken: 'expired', expiresIn: -1 }, { trustedToken: true });
+  assert.deepEqual(await issue(), { bearer: 'Bearer second' });
+  const logout = id => auth.logout({ headers: { cookie: 'moss_web=' + id } });
+  logout(second);
+  assert.deepEqual(await issue(), { bearer: 'Bearer first' });
+  logout(first);
+  await assert.rejects(issue(), /请登录/);
+});
+
 test('Moss Server account name comes from the authenticated user profile', async () => {
   const auth = createWebAuth({ home: '/unused', env: { MOSS_WEB_AUTH_SERVER: 'https://auth.example', MOSS_WEB_OWNER_ID: 'owner' }, fetchImpl: async url =>
     Response.json(url.endsWith('/login') ? { access_token: 'token', expires_in: 100 } : { user: { id: 'owner', name: 'Server Owner', email: 'owner@example.test' } }),

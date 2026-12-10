@@ -2619,16 +2619,20 @@ async function requestSessionShare(payload) {
 }
 
 async function requestAppOpenIM(pathname, { method = 'GET', body } = {}) {
-  const remote = getEnterpriseAccountSettings();
-  if (!remote.serverUrl) throw new Error('请先连接 Moss Server。');
-  const response = await fetchWithEnterpriseAccount(pathname, {
+  const init = {
     method,
     signal: AbortSignal.timeout(35_000),
-    headers: {
-      ...(body === undefined ? {} : { 'content-type': 'application/json' }),
-    },
+    headers: body === undefined ? {} : { 'content-type': 'application/json' },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  });
+  };
+  let response;
+  if (isWebHost && process.env.MOSS_WEB_AUTH_SERVER) {
+    if (!webServer) throw new Error('请登录当前企业工作环境。');
+    response = await webServer.auth.fetchAsOwner(pathname, init);
+  } else {
+    if (!getEnterpriseAccountSettings().serverUrl) throw new Error('请先连接 Moss Server。');
+    response = await fetchWithEnterpriseAccount(pathname, init);
+  }
   if (!response.ok) throw new Error(await parseRemoteDirectError('OpenIM 服务请求失败', response));
   return response.json();
 }

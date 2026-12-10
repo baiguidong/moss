@@ -237,7 +237,9 @@ export async function startWorkerRuntime({ env = process.env, docker = new Docke
           return json(res, response.status, payload);
         }
         const appMcp = req.method === 'POST' && /^\/api\/v1\/server-apps\/[a-zA-Z0-9_-]+\/mcp$/.test(endpoint);
-        if (authBase && (appMcp || (req.method === 'GET' && endpoint === '/api/v1/server-apps') ||
+        const imRequest = (req.method === 'GET' && endpoint === '/api/v1/im/directory') ||
+          (req.method === 'POST' && ['/api/v1/im/session', '/api/v1/im/direct-session', '/api/v1/im/group-session'].includes(endpoint));
+        if (authBase && (imRequest || appMcp || (req.method === 'GET' && endpoint === '/api/v1/server-apps') ||
           (['POST', 'DELETE'].includes(req.method) && endpoint === '/api/v1/server-app-bindings'))) {
           const authorization = req.headers.authorization || '';
           if (!appMcp) {
@@ -246,7 +248,7 @@ export async function startWorkerRuntime({ env = process.env, docker = new Docke
           }
           const controller = new AbortController();
           res.once('close', () => controller.abort());
-          const response = await fetch(authBase + endpoint, { method: req.method, redirect: 'error',
+          const response = await fetch(authBase + endpoint + (imRequest ? url.search : ''), { method: req.method, redirect: 'error',
             headers: { Authorization: authorization, 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream',
               ...(req.headers['mcp-protocol-version'] ? { 'MCP-Protocol-Version': req.headers['mcp-protocol-version'] } : {}) },
             ...(req.method === 'GET' ? {} : { body: JSON.stringify(await readJson(req)) }),

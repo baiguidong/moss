@@ -28,8 +28,16 @@ export function createWebAuth({ home, env = process.env, fetchImpl = fetch, onSe
       throw new Error('此账号不属于这个工作环境。');
     }
   };
+  function request(endpoint, init) {
+    const headers = { ...init.headers };
+    if (env.MOSS_WEB_CONTROL_TOKEN) {
+      headers['X-Moss-Host-Token'] = env.MOSS_WEB_CONTROL_TOKEN;
+      headers['X-Moss-Environment'] = env.MOSS_ENVIRONMENT_ID || '';
+    }
+    return fetchImpl(`${serverUrl}${endpoint}`, { ...init, headers, redirect: 'error', signal: init.signal ?? AbortSignal.timeout(10_000) });
+  }
   async function upstream(endpoint, init) {
-    const response = await fetchImpl(`${serverUrl}${endpoint}`, { ...init, headers: { ...init?.headers, ...(env.MOSS_WEB_CONTROL_TOKEN ? { 'X-Moss-Host-Token': env.MOSS_WEB_CONTROL_TOKEN, 'X-Moss-Environment': env.MOSS_ENVIRONMENT_ID || '' } : {}) }, redirect: 'error', signal: AbortSignal.timeout(10_000) });
+    const response = await request(endpoint, init);
     if (!response.ok) throw new Error('认证失败，请检查账号或登录状态。');
     return response.json();
   }
@@ -62,6 +70,13 @@ export function createWebAuth({ home, env = process.env, fetchImpl = fetch, onSe
   return {
     mode: serverUrl ? 'server' : 'token', tokenPath,
     getHostAccessToken: () => hostAccessToken,
+    async fetchAsOwner(endpoint, init = {}) {
+      // Persistent App backends can request a session before a browser tab opens.
+      // Every server login in this single-user Host has passed checkOwner().
+      const owner = [...sessions.values()].findLast(entry => entry.accessToken && entry.expiresAt > Date.now());
+      if (!owner) throw new Error('请登录当前企业工作环境。');
+      return request(endpoint, { ...init, headers: { ...init.headers, Authorization: `Bearer ${owner.accessToken}` } });
+    },
     serverAppConnection(loginId) {
       const entry = sessions.get(loginId);
       if (!serverUrl || !entry?.accessToken || entry.expiresAt <= Date.now()) throw new Error('请登录当前企业工作环境。');

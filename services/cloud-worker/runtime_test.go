@@ -202,6 +202,54 @@ func testTransport(address string) *http.Transport {
 	}}
 }
 
+func TestOpenIMHostCallback(t *testing.T) {
+	store, err := openRuntimeStore(t.TempDir(), 1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.close()
+	row, err := store.ensure("org", "owner")
+	if err != nil {
+		t.Fatal(err)
+	}
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		user := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")
+		if r.URL.Path == "/api/v1/auth/me" {
+			_ = json.NewEncoder(w).Encode(record{"user": record{"id": user}, "organization": record{"id": "org"}})
+			return
+		}
+		if user != "owner" || r.Header.Get("X-Moss-Host-Token") != "" {
+			t.Error("wrong IM proxy credentials")
+		}
+		_, _ = io.WriteString(w, r.URL.RequestURI())
+		_, _ = io.Copy(w, r.Body)
+	}))
+	defer server.Close()
+	u := &workerRuntime{computers: &computers{store: store, binding: binding{Control: server.URL}}, control: server.Client()}
+	for _, tc := range []struct {
+		method, path, user, body string
+		status                   int
+	}{
+		{"POST", "session", "owner", `{"platform_id":7}`, 200},
+		{"GET", "directory?limit=2&cursor=next", "owner", "", 200},
+		{"POST", "direct-session", "owner", `{"user_id":"other"}`, 200},
+		{"POST", "group-session", "owner", `{"user_ids":["a","b"]}`, 200},
+		{"POST", "session", "other", "{}", 403},
+		{"GET", "session", "owner", "", 404},
+		{"POST", "openim-callback", "owner", "{}", 404},
+	} {
+		r := httptest.NewRequest(tc.method, "/_moss-auth/api/v1/im/"+tc.path, strings.NewReader(tc.body))
+		r.Header.Set("Authorization", "Bearer "+tc.user)
+		r.Header.Set("X-Moss-Environment", row.str("id"))
+		r.Header.Set("X-Moss-Host-Token", row.str("controlToken"))
+		w := httptest.NewRecorder()
+		u.ServeHTTP(w, r)
+		if w.Code != tc.status || (w.Code == 200 && w.Body.String() != "/api/v1/im/"+tc.path+tc.body) {
+			t.Errorf("%s %s = %d %s", tc.method, tc.path, w.Code, w.Body.String())
+		}
+	}
+}
+
 func TestWorkerCloudLifecycle(t *testing.T) {
 	root := t.TempDir()
 	t.Setenv("MOSS_CLOUD_SNAPSHOTS", filepath.Join(root, "snapshots"))

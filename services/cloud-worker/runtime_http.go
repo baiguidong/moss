@@ -729,7 +729,9 @@ func (u *workerRuntime) hostCallback(w http.ResponseWriter, r *http.Request) err
 			model["url"] = u.modelURL
 		}
 		return jsonReply(w, 200, result)
-	case method == "GET" && path == "/api/v1/server-apps", (method == "DELETE" || method == "POST") && path == "/api/v1/server-app-bindings":
+	case method == "GET" && (path == "/api/v1/server-apps" || path == "/api/v1/im/directory"),
+		method == "POST" && (path == "/api/v1/im/session" || path == "/api/v1/im/direct-session" || path == "/api/v1/im/group-session"),
+		(method == "DELETE" || method == "POST") && path == "/api/v1/server-app-bindings":
 		if err = identityCheck(); err != nil {
 			return err
 		}
