@@ -3021,12 +3021,8 @@ export function ChatArea({
             loadingLabel={waitingForServerModel ? "正在获取服务端模型…" : conversationActivity?.label}
             focusedToolUseId={focusedToolUseId}
             contentClassName={MAIN_CHAT_CONTENT_CLASS_NAME}
-            latestMessageActions={(onForkSession || onShareSession) ? (
-              <>
-                {onForkSession ? <ForkSessionButton onFork={onForkSession} forking={forkingSession} disabledReason={forkDisabledReason} /> : null}
-                {onShareSession ? <ShareSessionButton onShare={onShareSession} disabled={loading} /> : null}
-              </>
-            ) : undefined}
+            latestMessageActions={onForkSession && <ForkSessionButton onFork={onForkSession} forking={forkingSession} disabledReason={forkDisabledReason} />}
+            sessionShareAction={onShareSession && <ShareSessionButton onShare={onShareSession} disabled={loading} />}
             footer={appWorkbench.open ? undefined : <>{conversationRequest}{projectCreationReview}<SessionToolCallDrafts drafts={toolCallDrafts} /></>}
           />
         </ToolDisplaySettingsProvider>

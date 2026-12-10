@@ -597,6 +597,7 @@ export const VirtualMessageList = React.forwardRef<
     sessionId?: string;
     agentMode?: 'local' | 'remote-direct';
     latestMessageActions?: React.ReactNode;
+    sessionShareAction?: React.ReactNode;
     onInspectCompaction?: (record: CompactionRecord) => void;
   }
 >(function VirtualMessageList(
@@ -616,6 +617,7 @@ export const VirtualMessageList = React.forwardRef<
     sessionId,
     agentMode,
     latestMessageActions,
+    sessionShareAction,
     onInspectCompaction,
   },
   ref,
@@ -853,7 +855,9 @@ export const VirtualMessageList = React.forwardRef<
             ? { change, rewindSupported: rewindSupport.supported, rewindDisabledReason: rewindSupport.reason } : undefined;
           const detachedReply = turn?.lastId === id && turn.reply?.id !== id ? turn.reply : undefined;
           const reply = detachedReply || (item.kind === "message" && item.message.type === "assistant_text" ? item.message : undefined);
-          const actions = index === turnLayout.lastReplyActionIndex && reply?.content.trim() ? latestMessageActions : undefined;
+          const replyActions = index === turnLayout.lastReplyActionIndex && reply?.content.trim() ? latestMessageActions : undefined;
+          const shareAction = index === renderItems.length - 1 ? sessionShareAction : undefined;
+          const actions = (replyActions || shareAction) && <>{replyActions}{shareAction}</>;
           const renderedMessage = renderTranscriptItem(
             item,
             resultMap,
@@ -896,6 +900,9 @@ export const VirtualMessageList = React.forwardRef<
               </div>
             )}
             {!reply && turnChange && <TurnChangeCard sessionId={sessionId!} {...turnChange} />}
+            {!reply && shareAction && (
+              <div className="assistant-message-actions flex pl-[var(--assistant-content-inset,36px)]">{shareAction}</div>
+            )}
           </div>
           );
         }}
@@ -929,6 +936,7 @@ export const MessageListPane = React.forwardRef<
     sessionId?: string;
     agentMode?: 'local' | 'remote-direct';
     latestMessageActions?: React.ReactNode;
+    sessionShareAction?: React.ReactNode;
   }
 >(function MessageListPane({ className, ...listProps }, ref) {
   const innerRef = React.useRef<VirtualMessageListHandle>(null);

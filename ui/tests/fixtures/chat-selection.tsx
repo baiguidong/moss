@@ -8,17 +8,19 @@ import { VirtualMessageList, type VirtualMessageListHandle } from "@/components/
 import { getChatAppearanceStyle } from "@/components/chat/chat-appearance";
 import { ToolCallBlock } from "@/components/chat/tool-call-block";
 import { ForkSessionButton } from "@/components/chat/fork-session-button";
+import { ShareSessionButton } from "@/components/chat/share-session-button";
 import { ThinkingBlock } from "@/components/chat/thinking-block";
 import { ActivityGroup } from "@/components/chat/activity-group";
 import { ToolDisplaySettingsProvider } from "@/components/chat/tool-display-settings";
 import { DEFAULT_APPEARANCE, normalizeAppearance } from "../../src/appearance-settings.mjs";
 import type { DesktopSettings } from "@/types";
-import type { TranscriptRenderMessage, ToolUseRenderMessage } from "@/lib/agent-transcript";
+import { buildMainChatRenderMessagesFromHistory, type TranscriptRenderMessage, type ToolUseRenderMessage } from "@/lib/agent-transcript";
 import "@/globals.css";
 
 const root = createRoot(document.getElementById("root")!);
 const listRef = React.createRef<VirtualMessageListHandle>();
 const api = window as any;
+api.agentDesktop ??= {};
 const prompt = "选择这段用户消息，检查鼠标拖选和原生复制是否正常。";
 const reply = "这段历史回复保持不变，后面的消息更新不应清除已经选中的文字。";
 const user = { id: "user", role: "user", type: "user_text", content: prompt } as const;
@@ -80,6 +82,53 @@ api.runSelectionChecks = async () => {
     await run();
     passed.push(name);
   }
+
+  await check("tool-only and failed turns keep one share action at the end", async () => {
+    const prompt = { type: "user", uuid: "u", prompt: "检查文件" };
+    const tool = { type: "assistant", message: { content: [{ type: "tool_use", id: "read", name: "Read", input: { file_path: "a.txt" } }] } };
+    const text = { type: "assistant", message: { content: [{ type: "text", text: "已检查。" }] } };
+    for (const tail of [[text], [tool, { type: "result", subtype: "success" }], [{ type: "result", subtype: "error_during_execution" }]]) {
+      render(null);
+      const messages = buildMainChatRenderMessagesFromHistory([{ ...prompt, uuid: "previous" }, text, prompt, ...tail]);
+      render(<div style={{ height: 420 }}><VirtualMessageList messages={messages}
+        sessionShareAction={<ShareSessionButton onShare={async () => "https://example.com/share"} />} /></div>);
+      await waitFor(() => {
+        const buttons = document.querySelectorAll('button[aria-label="分享会话"]');
+        const rows = document.querySelectorAll("[data-chat-message-list]");
+        return buttons.length === 1 && Boolean(rows[rows.length - 1]?.contains(buttons[0]));
+      }, "expected a single share action on the last row");
+    }
+  });
+
+  await check("share popover dismisses while pending, after success and after failure", async () => {
+    let requests = 0;
+    let finish: (url: string) => void;
+    const share = async () => {
+      if (++requests === 3) throw new Error("创建分享失败");
+      return new Promise<string>(resolve => { finish = resolve; });
+    };
+    render(<ShareSessionButton onShare={share} />);
+    const trigger = document.querySelector<HTMLButtonElement>('button[aria-label="分享会话"]')!;
+    const dialog = () => document.querySelector('[role="dialog"][aria-label="分享会话"]');
+    trigger.click();
+    await waitFor(() => Boolean(dialog()), "pending dialog did not open");
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    await waitFor(() => !dialog(), "Escape did not dismiss pending share");
+    finish!("https://example.com/first");
+    await waitFor(() => trigger.getAttribute("aria-busy") === "false", "share still pending");
+    assert(!dialog() && requests === 1, "pending share reopened after dismissal");
+    trigger.click();
+    await waitFor(() => requests === 2, "second share did not start");
+    finish!("https://example.com/second");
+    await waitFor(() => Boolean(dialog()?.querySelector('input[value="https://example.com/second"]')), "missing share link");
+    dialog()!.querySelector<HTMLButtonElement>('button[aria-label="关闭分享弹框"]')!.click();
+    await waitFor(() => !dialog(), "close button did not dismiss the link");
+    trigger.click();
+    await waitFor(() => Boolean(dialog()?.querySelector('[role="alert"]')), "missing share error");
+    await delay();
+    document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerType: "mouse" }));
+    await waitFor(() => !dialog(), "outside click did not dismiss the error");
+  });
 
   await check("historical Markdown survives parent updates and appended paragraphs", async () => {
     const view = (tick: number, content = reply) => (
