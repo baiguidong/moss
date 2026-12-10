@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test';
+import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -13,6 +14,13 @@ afterEach(() => {
 });
 
 describe('release version sync', () => {
+  test('the CLI version command reports the root package version', () => {
+    const root = join(import.meta.dir, '..');
+    const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+    const output = execFileSync(process.execPath, ['src/entrypoints/cli.tsx', '--version'], { cwd: root, encoding: 'utf8' });
+    expect(output.trim()).toBe(`${version} (Moss)`);
+  });
+
   test('normalizes v-prefixed tag refs', () => {
     expect(normalizeVersion('refs/tags/v2.3.4')).toBe('2.3.4');
     expect(normalizeVersion('v2.3.4-beta.1')).toBe('2.3.4-beta.1');

@@ -1,10 +1,5 @@
-// Build-time macro definitions (normally injected by bundler)
-const MACRO = {
-  VERSION: '0.0.1',
-  BUILD_TIME: new Date().toISOString()
-};
-
 import { feature } from 'bun:bundle';
+import { version } from '../../package.json';
 
 // Bugfix for corepack auto-pinning, which adds yarnpkg to peoples' package.jsons
 // eslint-disable-next-line custom-rules/no-top-level-side-effects
@@ -13,16 +8,15 @@ process.env.COREPACK_ENABLE_AUTO_PIN = '0';
 /**
  * Bootstrap entrypoint - checks for special flags before loading the full CLI.
  * All imports are dynamic to minimize module evaluation for fast paths.
- * Fast-path for --version has zero imports beyond this file.
+ * The version check does not load the CLI runtime.
  */
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
 
   // Fast-path for --version/-v: zero module loading needed
   if (args.length === 1 && (args[0] === '--version' || args[0] === '-v' || args[0] === '-V')) {
-    // MACRO.VERSION is inlined at build time
     // biome-ignore lint/suspicious/noConsole:: intentional console output
-    console.log(`${MACRO.VERSION} (Moss)`);
+    console.log(`${version} (Moss)`);
     return;
   }
 
