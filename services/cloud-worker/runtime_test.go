@@ -13,6 +13,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -203,6 +204,10 @@ func testTransport(address string) *http.Transport {
 }
 
 func TestOpenIMHostCallback(t *testing.T) {
+	requestTarget := func(u url.URL) string {
+		u.RawQuery = u.Query().Encode()
+		return u.RequestURI()
+	}
 	store, err := openRuntimeStore(t.TempDir(), 1)
 	if err != nil {
 		t.Fatal(err)
@@ -221,7 +226,7 @@ func TestOpenIMHostCallback(t *testing.T) {
 		if user != "owner" || r.Header.Get("X-Moss-Host-Token") != "" {
 			t.Error("wrong IM proxy credentials")
 		}
-		_, _ = io.WriteString(w, r.URL.RequestURI())
+		_, _ = io.WriteString(w, requestTarget(*r.URL))
 		_, _ = io.Copy(w, r.Body)
 	}))
 	defer server.Close()
@@ -243,8 +248,9 @@ func TestOpenIMHostCallback(t *testing.T) {
 		r.Header.Set("X-Moss-Environment", row.str("id"))
 		r.Header.Set("X-Moss-Host-Token", row.str("controlToken"))
 		w := httptest.NewRecorder()
+		wantBody := strings.TrimPrefix(requestTarget(*r.URL), "/_moss-auth") + tc.body
 		u.ServeHTTP(w, r)
-		if w.Code != tc.status || (w.Code == 200 && w.Body.String() != "/api/v1/im/"+tc.path+tc.body) {
+		if w.Code != tc.status || (w.Code == 200 && w.Body.String() != wantBody) {
 			t.Errorf("%s %s = %d %s", tc.method, tc.path, w.Code, w.Body.String())
 		}
 	}
