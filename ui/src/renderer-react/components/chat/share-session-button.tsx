@@ -7,10 +7,8 @@ import { copyToClipboard } from "@/components/chat/clipboard";
 
 export function ShareSessionButton({
   onShare,
-  disabled = false,
 }: {
   onShare: () => Promise<string>;
-  disabled?: boolean;
 }) {
   const [open, setOpen] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
@@ -50,7 +48,6 @@ export function ShareSessionButton({
               variant="ghost"
               size="icon-sm"
               className="size-7 text-muted-foreground"
-              disabled={disabled}
               aria-label="分享会话"
               aria-busy={busy}
             >

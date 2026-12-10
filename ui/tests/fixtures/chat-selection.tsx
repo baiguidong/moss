@@ -83,19 +83,38 @@ api.runSelectionChecks = async () => {
     passed.push(name);
   }
 
-  await check("tool-only and failed turns keep one share action at the end", async () => {
-    const prompt = { type: "user", uuid: "u", prompt: "检查文件" };
-    const tool = { type: "assistant", message: { content: [{ type: "tool_use", id: "read", name: "Read", input: { file_path: "a.txt" } }] } };
+  await check("share stays hidden during a request and appears once after a reply, tool-only finish or failure", async () => {
+    const { ChatArea } = await import("@/components/chat-area");
+    api.agentDesktop.onAppPrepareComposer = () => () => {};
+    const prompt = { type: "user", uuid: "u", prompt: "检查主机名字" };
+    const tool = { type: "assistant", message: { content: [{ type: "tool_use", id: "hostname", name: "Bash", input: { command: "hostname" } }] } };
+    const toolResult = { type: "user", message: { content: [{ type: "tool_result", tool_use_id: "hostname", content: "test-host" }] } };
     const text = { type: "assistant", message: { content: [{ type: "text", text: "已检查。" }] } };
-    for (const tail of [[text], [tool, { type: "result", subtype: "success" }], [{ type: "result", subtype: "error_during_execution" }]]) {
-      render(null);
-      const messages = buildMainChatRenderMessagesFromHistory([{ ...prompt, uuid: "previous" }, text, prompt, ...tail]);
-      render(<div style={{ height: 420 }}><VirtualMessageList messages={messages}
-        sessionShareAction={<ShareSessionButton onShare={async () => "https://example.com/share"} />} /></div>);
+    const noop = () => {};
+    const showChat = (messages: TranscriptRenderMessage[], loading: boolean) => render(
+      <div style={{ height: 600 }}><ChatArea messages={messages} loading={loading} value="" hasActiveSession
+        sessionTitle="分享测试" pendingPlanApproval={null} planDecisionBusy={false} leftCollapsed rightCollapsed
+        composerIntent="chat" permissionMode="default" onChange={noop} onComposerIntentChange={noop}
+        onPermissionModeChange={noop} onToggleLeftSidebar={noop} onToggleRightSidebar={noop}
+        onApprovePlan={noop} onRejectPlan={noop} onSend={noop} onStop={noop}
+        onShareSession={async () => "https://example.com/share"} /></div>,
+    );
+    for (const { tail, subtype } of [
+      { tail: [text], subtype: "success" },
+      { tail: [tool, toolResult], subtype: "success" },
+      { tail: [], subtype: "success" },
+      { tail: [], subtype: "error_during_execution" },
+    ]) {
+      const history = [{ ...prompt, uuid: "previous" }, text, prompt, ...tail];
+      showChat(buildMainChatRenderMessagesFromHistory(history), true);
+      await waitFor(() => Boolean(document.querySelector("[data-chat-message-list]")), "chat rows did not mount");
+      assert(!document.querySelector('button[aria-label="分享会话"]'), "share appeared during an active request");
+      const result = { type: "result", subtype };
+      showChat(buildMainChatRenderMessagesFromHistory([...history, result]), false);
       await waitFor(() => {
-        const buttons = document.querySelectorAll('button[aria-label="分享会话"]');
+        const buttons = document.querySelectorAll<HTMLButtonElement>('button[aria-label="分享会话"]');
         const rows = document.querySelectorAll("[data-chat-message-list]");
-        return buttons.length === 1 && Boolean(rows[rows.length - 1]?.contains(buttons[0]));
+        return buttons.length === 1 && !buttons[0].disabled && Boolean(rows[rows.length - 1]?.contains(buttons[0]));
       }, "expected a single share action on the last row");
     }
   });

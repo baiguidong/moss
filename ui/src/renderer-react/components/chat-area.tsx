@@ -3022,7 +3022,7 @@ export function ChatArea({
             focusedToolUseId={focusedToolUseId}
             contentClassName={MAIN_CHAT_CONTENT_CLASS_NAME}
             latestMessageActions={onForkSession && <ForkSessionButton onFork={onForkSession} forking={forkingSession} disabledReason={forkDisabledReason} />}
-            sessionShareAction={onShareSession && <ShareSessionButton onShare={onShareSession} disabled={loading} />}
+            sessionShareAction={!loading && onShareSession && <ShareSessionButton onShare={onShareSession} />}
             footer={appWorkbench.open ? undefined : <>{conversationRequest}{projectCreationReview}<SessionToolCallDrafts drafts={toolCallDrafts} /></>}
           />
         </ToolDisplaySettingsProvider>
