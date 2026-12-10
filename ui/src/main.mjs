@@ -86,7 +86,8 @@ import { createWebTerminals } from './web/terminal.mjs';
 import { createOfflineAwareFetch } from './remote-network-fetch.mjs';
 import { registerProcessOutputErrorHandlers } from './process-output.mjs';
 import { closeWindowBeforeQuit } from './desktop-quit.mjs';
-const { app, BrowserWindow, WebContentsView, desktopCapturer, dialog, nativeImage, nativeTheme, net, screen, session, shell, systemPreferences, Menu, protocol, webContents, powerMonitor } = electron;
+import { createScreenCaptureController } from './screen-capture.mjs';
+const { app, BrowserWindow, WebContentsView, clipboard, desktopCapturer, dialog, nativeImage, nativeTheme, net, screen, session, shell, systemPreferences, Menu, protocol, webContents, powerMonitor, globalShortcut } = electron;
 registerProcessOutputErrorHandlers();
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
@@ -629,6 +630,19 @@ if (process.env.MOSS_WEB_MODE === '1' || !fs.existsSync(bundledRipgrepPath)) {
 }
 
 let mainWindow = null;
+const screenCapture = createScreenCaptureController({
+  app,
+  BrowserWindow,
+  desktopCapturer,
+  clipboard,
+  nativeImage,
+  screen,
+  systemPreferences,
+  shell,
+  getMainWindow: () => mainWindow,
+  preloadPath: path.join(__dirname, 'screen-capture-preload.mjs'),
+  isWebHost,
+});
 let previewWindow = null;
 let previewWindowReady = false;
 let revealPreviewWindowWhenReady = false;
@@ -953,6 +967,11 @@ app.whenReady().then(() => {
   powerMonitor.on('resume', stallDiagnostics.resume);
 });
 app.once('will-quit', () => { void stallDiagnostics.stop(); });
+app.once('will-quit', () => {
+  if (isWebHost || !globalShortcut) return;
+  globalShortcut.unregister('CommandOrControl+Alt+A');
+  globalShortcut.unregister('CommandOrControl+Alt+Shift+A');
+});
 
 function isServerSignedIn() {
   return Boolean(isWebHost && process.env.MOSS_WEB_OWNER_ID ||
@@ -8767,6 +8786,16 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     }, 0);
   } else {
     createWindow();
+    if (!selfTestTarget && globalShortcut) {
+      globalShortcut.register('CommandOrControl+Alt+A', () => {
+        if (!mainWindow || mainWindow.isDestroyed()) return;
+        mainWindow.webContents.send('screen-capture:shortcut', { hideMoss: false });
+      });
+      globalShortcut.register('CommandOrControl+Alt+Shift+A', () => {
+        if (!mainWindow || mainWindow.isDestroyed()) return;
+        mainWindow.webContents.send('screen-capture:shortcut', { hideMoss: true });
+      });
+    }
     if (!selfTestTarget) {
       initializeAutoUpdater();
       startUpdateChecks(hostdClient);
@@ -8995,6 +9024,13 @@ app.on('before-quit', (event) => {
 });
 
 ipcMain.handle('agent:get-status', () => getBootStatus());
+ipcMain.handle('screen-capture:start', async (event, payload = {}) => {
+  if (event.sender !== mainWindow?.webContents) throw new Error('截图请求来源无效');
+  return screenCapture.capture(payload);
+});
+ipcMain.handle('screen-capture:complete', (event, payload = {}) => screenCapture.complete(payload, event.sender));
+ipcMain.handle('screen-capture:save', event => screenCapture.save(event.sender));
+ipcMain.handle('screen-capture:cancel', event => screenCapture.cancel(event.sender));
 ipcMain.handle('agent:get-managed-runtime-status', () => ({
   ...getManagedRuntimeStatus(),
   installing: Boolean(managedRuntimeInstallPromise),

@@ -393,6 +393,7 @@ async function main() {
     '/dist/runtime/electron-direct.mjs',
     '/src/main.mjs',
     '/src/preload.mjs',
+    '/src/screen-capture-preload.mjs',
     '/src/terminal-preload.mjs',
     '/src/terminal-service.mjs',
     '/dist/renderer/index.html',

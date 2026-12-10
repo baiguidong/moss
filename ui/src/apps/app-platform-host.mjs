@@ -159,12 +159,13 @@ export function createAppPlatformHandlers({
       const sources = await desktopCapturer.getSources({
         types: ['screen'],
         thumbnailSize: {
-          width: Math.min(platformLimits.imageDimension, Math.max(1, Math.round(display.size.width * display.scaleFactor))),
-          height: Math.min(platformLimits.imageDimension, Math.max(1, Math.round(display.size.height * display.scaleFactor))),
+          width: Math.min(1920, Math.max(1, Math.round(display.size.width))),
+          height: Math.min(1080, Math.max(1, Math.round(display.size.height))),
         },
         fetchWindowIcons: false,
       })
-      const source = sources.find((item) => String(item.display_id) === String(display.id)) || sources[0]
+      const source = sources.find((item) => String(item.display_id) === String(display.id) && !item.thumbnail.isEmpty())
+        || sources.find((item) => !item.thumbnail.isEmpty())
       context?.assertCurrent?.()
       context?.signal?.throwIfAborted()
       if (!source || source.thumbnail.isEmpty()) throw new AppServiceError(APP_ERROR_CODES.hostUnavailable, '未找到可截图的显示器')

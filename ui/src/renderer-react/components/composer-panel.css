@@ -116,6 +116,13 @@
   width: 32px;
 }
 
+.session-composer-icon.screen-capture-icon {
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--muted) 60%, transparent);
+  color: var(--foreground);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
 .session-model,
 .session-permission {
   gap: 4px;
@@ -137,6 +144,10 @@
   color: var(--foreground);
 }
 
+.session-composer-icon.screen-capture-icon:hover {
+  background: var(--muted);
+}
+
 .session-composer-icon:disabled,
 .session-model:disabled,
 .session-permission:disabled {
@@ -149,6 +160,7 @@
   .composer-toolbar-options,
   .composer-toolbar-actions { gap: 2px; }
   .session-composer-icon { width: 26px; }
+  .session-composer-icon.screen-capture-icon { width: 26px; height: 26px; }
   .session-model { max-width: 48px; }
   .session-permission { max-width: 72px; }
   .composer-toolbar .composer-send { flex-basis: 30px; width: 30px; height: 30px; }

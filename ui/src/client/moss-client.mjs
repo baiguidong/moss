@@ -79,6 +79,14 @@ export function createMossClient(transport, platform = {}) {
   },
   getStatus: () => transport.invoke('agent:get-status'),
   getCapabilities: () => transport.invoke('host:capabilities'),
+  screenCapture: {
+    start: (payload = {}) => transport.invoke('screen-capture:start', payload),
+    onShortcut: (callback) => {
+      const handler = payload => callback(payload);
+      transport.on('screen-capture:shortcut', handler);
+      return () => transport.off('screen-capture:shortcut', handler);
+    },
+  },
   confirmations: {
     list: () => transport.invoke('host:confirmations-list'),
     respond: payload => transport.invoke('host:confirmations-respond', payload),

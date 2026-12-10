@@ -32,6 +32,7 @@ import {
   Paperclip,
   Plus,
   Send,
+  Scissors,
   Shrink,
   Square,
   Hammer,
@@ -546,6 +547,7 @@ export function ComposerPanel({
   const [importingFiles, setImportingFiles] = React.useState(false);
   const [attachmentError, setAttachmentError] = React.useState('');
   const [draggingFiles, setDraggingFiles] = React.useState(false);
+  const [screenCaptureBusy, setScreenCaptureBusy] = React.useState(false);
   React.useEffect(() => {
     importGeneration.current += 1;
     pendingImports.current = 0;
@@ -923,8 +925,85 @@ export function ComposerPanel({
     }
   }, [readOnlyReason, sessionId, setAttachments]);
 
+  const captureWebScreen = React.useCallback(async () => {
+    if (!window.mossWeb || !navigator.mediaDevices?.getDisplayMedia) {
+      throw new Error('当前浏览器不支持屏幕截图');
+    }
+    const stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+    const video = document.createElement('video');
+    try {
+      video.muted = true;
+      video.srcObject = stream;
+      await video.play();
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      if (!video.videoWidth || !video.videoHeight) throw new Error('无法读取屏幕画面');
+      const ratio = Math.min(1, 4096 / Math.max(video.videoWidth, video.videoHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(video.videoWidth * ratio));
+      canvas.height = Math.max(1, Math.round(video.videoHeight * ratio));
+      canvas.getContext('2d')?.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob(value => value ? resolve(value) : reject(new Error('无法生成截图')), 'image/png');
+      });
+      return window.mossWeb.uploadFile(new File([blob], `screenshot-${Date.now()}.png`, { type: 'image/png' }));
+    } finally {
+      video.srcObject = null;
+      stream.getTracks().forEach(track => track.stop());
+    }
+  }, []);
+
+  const captureScreen = React.useCallback(async (hideMoss: boolean) => {
+    if (readOnlyReason || screenCaptureBusy) return;
+    setScreenCaptureBusy(true);
+    setAttachmentError('');
+    try {
+      const screenshot = window.mossWeb
+        ? await captureWebScreen()
+        : await window.agentDesktop.screenCapture.start({ hideMoss });
+      if (screenshot) {
+        setAttachments(prev => mergeFileAttachments(prev, [{ name: screenshot.name, path: screenshot.path }]));
+        textareaRef.current?.focus();
+      }
+    } catch (error) {
+      const canceled = error instanceof DOMException && ['AbortError', 'NotAllowedError'].includes(error.name)
+        || error instanceof Error && error.message === '截图已取消';
+      if (!canceled) {
+        setAttachmentError(error instanceof Error ? error.message : String(error));
+      }
+    } finally {
+      setScreenCaptureBusy(false);
+    }
+  }, [captureWebScreen, readOnlyReason, screenCaptureBusy]);
+
+  React.useEffect(() => {
+    const onShortcut = (payload: { hideMoss: boolean }) => {
+      void captureScreen(payload.hideMoss === true);
+    };
+    const unsubscribe = window.agentDesktop.screenCapture?.onShortcut?.(onShortcut);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.repeat || !event.altKey || !(event.metaKey || event.ctrlKey)) return;
+      if (event.key.toLowerCase() !== 'a' || readOnlyReason) return;
+      event.preventDefault();
+      void captureScreen(event.shiftKey);
+    };
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => {
+      unsubscribe?.();
+      window.removeEventListener('keydown', onKeyDown, true);
+    };
+  }, [captureScreen, readOnlyReason]);
+
   const handlePaste = React.useCallback((event: ClipboardEvent | React.ClipboardEvent) => {
-    const files = Array.from(event.clipboardData?.files || []);
+    const clipboard = event.clipboardData;
+    const files = Array.from(clipboard?.files || []);
+    if (!files.length && clipboard?.items) {
+      const imageItems = Array.from(clipboard.items).filter(item => item.kind === 'file' && item.type.startsWith('image/'));
+      for (const [index, item] of imageItems.entries()) {
+        const file = item.getAsFile();
+        if (!file) continue;
+        files.push(new File([file], file.name || `screenshot-${Date.now()}-${index}.png`, { type: file.type || 'image/png' }));
+      }
+    }
     if (!files.length) return false;
     event.preventDefault(); event.stopPropagation();
     void importFiles(files);
@@ -1094,6 +1173,22 @@ export function ComposerPanel({
     setAddMenuOpen(false);
     setResourcePickerTab(tab);
   };
+
+  const isMacPlatform = typeof navigator !== 'undefined' && /Mac/.test(navigator.platform);
+  const hideScreenShortcut = isMacPlatform ? '⌘⌥⇧A' : 'Ctrl+Alt+Shift+A';
+  const screenCaptureButton = (
+    <ResourceTooltip title="截图" details={window.mossWeb ? ['由浏览器选择要截取的屏幕'] : [`${hideScreenShortcut} 隐藏 Moss`]}>
+      <button
+        type="button"
+        className="session-composer-icon screen-capture-icon"
+        aria-label="截图"
+        disabled={screenCaptureBusy || Boolean(readOnlyReason)}
+        onClick={event => { void captureScreen(event.shiftKey); }}
+      >
+        <Scissors className={cn("size-4", screenCaptureBusy && "animate-pulse")} />
+      </button>
+    </ResourceTooltip>
+  );
 
   const newSessionAddMenu = (
     <DropdownMenu open={addMenuOpen} onOpenChange={setAddMenuOpen}>
@@ -1497,6 +1592,7 @@ export function ComposerPanel({
               <button type="button" onClick={handleSelectFile} className="session-composer-icon" title="添加文件" aria-label="添加文件">
                 <Plus className="size-4" />
               </button>
+              {screenCaptureButton}
               <ComposerResourceSelectionArea
                 appResources={appResources.items}
                 appResourcesAvailable={workflowsAvailable}
@@ -1571,6 +1667,7 @@ export function ComposerPanel({
           <div className="composer-home-toolbar flex items-center justify-between gap-2">
             <div className="flex min-w-0 flex-1 flex-nowrap items-center gap-2 overflow-x-auto composer-home-options [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {newSessionAddMenu}
+              {screenCaptureButton}
 
 
               <div className="composer-home-workspace min-w-0 shrink-0">
