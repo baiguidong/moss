@@ -722,7 +722,12 @@ export type AskUserQuestion = {
   multiSelect?: boolean;
 };
 
+export type McpFormPayload = {
+  serverName: string; message: string;
+  requestedSchema: import('@modelcontextprotocol/sdk/types.js').ElicitRequestFormParams['requestedSchema'];
+};
 export type AskUserQuestionRequest = {
+  mcpForm?: McpFormPayload;
   requestId: string;
   sessionId: string;
   input: {

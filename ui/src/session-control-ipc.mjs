@@ -1,5 +1,9 @@
 // Session controls only. Runtime ownership, persistence and decision routing stay
 // with Main; these handlers preserve the existing IPC responses and ordering.
+export function publicPendingQuestion({ requestId, sessionId, requestedAt, input, mcpForm }) {
+  return { requestId, sessionId, requestedAt, input, ...(mcpForm ? { mcpForm } : {}) };
+}
+
 export function registerSessionControlIpc({
   ipcMain,
   abortPendingSends = () => {},
@@ -63,9 +67,9 @@ export function registerSessionControlIpc({
   });
 
   ipcMain.handle('agent:list-pending-questions', () => Array.from(pendingQuestionRequests.values(),
-    ({ requestId, sessionId, requestedAt, input }) => ({ requestId, sessionId, requestedAt, input })));
+    publicPendingQuestion));
 
-  ipcMain.handle('agent:answer-question', async (_event, { requestId, sessionId, answers, annotations }) => {
+  ipcMain.handle('agent:answer-question', async (_event, { requestId, sessionId, answers, annotations, formContent }) => {
     const pending = pendingQuestionRequests.get(requestId);
     if (!pending) {
       throw new Error('Question request is no longer pending.');
@@ -74,10 +78,12 @@ export function registerSessionControlIpc({
       throw new Error('Question request does not belong to this session.');
     }
 
+    if (pending.mcpForm) pending.validateForm(formContent);
+    else if (formContent !== undefined) throw new Error('该请求不接受 MCP 表单。');
     const result = await respondToPendingQuestionRequest(pending, {
       permissionDecision: {
         behavior: 'allow',
-        updatedInput: buildAskUserQuestionUpdatedInput(pending.input, answers, annotations),
+        updatedInput: pending.mcpForm ? { formContent } : buildAskUserQuestionUpdatedInput(pending.input, answers, annotations),
       },
     });
     if (result?.behavior !== 'allow') {
@@ -97,6 +103,7 @@ export function registerSessionControlIpc({
     }
 
     await respondToPendingQuestionRequest(pending, {
+      formDeclined: Boolean(pending.mcpForm),
       permissionDecision: {
         behavior: 'deny',
         message: typeof message === 'string' && message.trim()

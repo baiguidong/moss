@@ -30,10 +30,10 @@ export type SendResult =
   | { ok: false; error: string; sessionId: string };
 export type PlanDecisionResult = ControlResult & { sessionId: string; summary: SessionSummary };
 export type QuestionRequestRef = SessionRequest & { requestId: string };
-export type AnswerQuestionRequest = QuestionRequestRef & {
+export type AnswerQuestionRequest = QuestionRequestRef & ({ formContent: Record<string, string | number | boolean | string[]> } | {
   answers: Record<string, string>;
   annotations?: AskUserQuestionAnnotations;
-};
+});
 export type RejectQuestionRequest = QuestionRequestRef & { message?: string };
 
 // The outer envelope belongs to Desktop; inner SDK/history events stay extensible.

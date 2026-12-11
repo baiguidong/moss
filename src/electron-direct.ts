@@ -473,6 +473,7 @@ async function defaultDesktopPermissionRequest(
 }
 
 export interface ClaudeSessionOptions {
+  onMcpForm?: import('./services/mcp/desktopForm.js').DesktopMcpFormHandler
   onTranscriptSave?: SessionRuntime['onTranscriptSave']
   plainConversation?: boolean
   /** 工作目录 */
@@ -903,6 +904,10 @@ export class ClaudeSession {
       plainConversation: opts.plainConversation === true,
       runtime: {
         onTranscriptSave: opts.onTranscriptSave,
+        getMcpFormContext: !opts.unattended && opts.onMcpForm ? () => {
+          const signal = this.#abortController?.signal
+          return signal && !signal.aborted ? { signal, respond: opts.onMcpForm! } : undefined
+        } : undefined,
         executionEnvironment: opts.executionEnvironment ?? 'desktop',
         presentationEnabled: opts.presentationEnabled === true && Boolean(opts.onAppEvent),
         mcpLifetime: { id: this.#mcpLifetime.id, signal: this.#mcpLifetime.controller.signal, revokedServers: this.#mcpLifetime.revokedServers },

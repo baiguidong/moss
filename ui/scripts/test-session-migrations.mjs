@@ -8,6 +8,7 @@ import { createServer } from 'node:http';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createDesktopDataPaths } from '../src/desktop-data-layout.mjs';
+import { resizeDesktopWindow } from './helpers/desktop-viewport.mjs';
 import { launchTestInstance } from '../src/app-testing/instance.mjs';
 
 const ui = fileURLToPath(new URL('..', import.meta.url));
@@ -20,6 +21,11 @@ const recapMode = process.argv.includes('--recap');
 const queueMode = process.argv.includes('--queue-now');
 const selectionMode = process.argv.includes('--reply-selection');
 const findMode = process.argv.includes('--session-find');
+const formMode = process.argv.includes('--mcp-form');
+const formLog = path.join(root, 'mcp-receipts.jsonl');
+const disconnectForm = path.join(root, 'disconnect');
+const formTool = 'mcp__localform__choose';
+const formSteps = new Map();
 let modelAnswer;
 let pendingTool;
 let nextInputTokens = 1;
@@ -32,14 +38,30 @@ const model = createServer(async (req, res) => {
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw || '{}');
-  if ((recapMode || queueMode || selectionMode || findMode) && body.stream) requests.push(body);
+  if ((recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
   const held = holdRequest(body);
   if (held === true) return;
   if (held) await held;
   if (body.stream) lastPromptMessages = body.messages;
   const write = body.stream && body.tools?.some(tool => tool.name === 'Write') && pendingWrite;
   if (write) pendingWrite = null;
-  const tool = write ? { name: 'Write', input: write } : body.stream && pendingTool && body.tools?.some(t => t.name === pendingTool.name) ? pendingTool : undefined;
+  let formToolCall;
+  if (formMode && body.stream) {
+    const userText = (body.messages ?? []).filter(m => m.role === 'user').flatMap(m =>
+      typeof m.content === 'string' ? [m.content] : m.content.filter(c => c.type === 'text').map(c => c.text)).join('\n');
+    const tag = [...userText.matchAll(/FORM-CASE=([a-z]+)/g)].at(-1)?.[1];
+    const step = formSteps.get(tag);
+    if (step === 'start' || step === 'discovered') {
+      if (step === 'start' && !body.tools?.some(t => t.name === formTool)) {
+        formSteps.set(tag, 'discovered');
+        formToolCall = { name: 'ToolSearch', input: { query: 'select:' + formTool } };
+      } else {
+        formSteps.set(tag, 'requested');
+        formToolCall = { name: formTool, input: { tag } };
+      }
+    }
+  }
+  const tool = formToolCall ?? (write ? { name: 'Write', input: write } : body.stream && pendingTool && body.tools?.some(t => t.name === pendingTool.name) ? pendingTool : undefined);
   if (tool === pendingTool) pendingTool = null;
   const block = tool ? { type: 'tool_use', id: randomUUID(), name: tool.name, input: {} } : { type: 'text', text: '' };
   const message = { id: randomUUID(), type: 'message', role: 'assistant', model: body.model, content: [], usage: { input_tokens: nextInputTokens, output_tokens: 1 } };
@@ -61,7 +83,11 @@ let target, browser, page;
 async function launch() {
   const id = randomUUID();
   target = await launchTestInstance({ run: { id, directory: root, home }, executable: process.env.MOSS_TEST_ELECTRON || path.join(ui, 'node_modules/electron/dist/Electron.app/Contents/MacOS/Electron'),
-    args: [ui], cwd: ui, settings: { localModelEnabled: true, agentMode: 'local', language: 'chinese', model: 'test-model', apiKey: 'fixture', url: 'http://127.0.0.1:' + model.address().port + '/v1' },
+    args: [ui], cwd: ui,
+    env: formMode ? { ...process.env, ENABLE_TOOL_SEARCH: 'true', MCP_ELICITATION_TIMEOUT: '12000' } : process.env,
+    settings: { ...(formMode ? { mcp: { servers: { localform: { enabled: true, config: {
+      type: 'stdio', command: process.execPath, args: [path.join(ui, 'tests/fixtures/mcp-form-server.mjs'), formLog, disconnectForm],
+    } } } } } : {}), localModelEnabled: true, agentMode: 'local', language: 'chinese', model: 'test-model', apiKey: 'fixture', url: 'http://127.0.0.1:' + model.address().port + '/v1' },
     runtimeHome: process.env.MOSS_TEST_RUNTIME_HOME, prepareEnvironment: false, signal: new AbortController().signal, timeoutMs: 60000 });
   let chromium;
   try { ({ chromium } = await import('playwright')); }
@@ -263,6 +289,106 @@ async function testSessionFind() {
   await input.fill('开头正文');
   await mark.filter({ hasText: '开头正文' }).waitFor();
   console.log('PASS Electron session find: unmounted history, cross-inline and repeated hits, wrap both directions, hidden code, live update, user and assistant bodies, no model requests, focus restoration');
+}
+
+async function testMcpForm() {
+  const fixture = path.join(ui, 'tests/fixtures/mcp-form-server.mjs');
+  const quoteArg = value => "'" + value.replaceAll("'", "'\\''") + "'";
+  const config = path.join(workspace, '.moss');
+  await fs.mkdir(config, { recursive: true });
+  await fs.writeFile(path.join(config, 'settings.json'), JSON.stringify({ hooks: { Elicitation: [
+    { matcher: 'localform', hooks: [{ type: 'command', command: [process.execPath, fixture, '--hook'].map(quoteArg).join(' ') }] },
+  ] } }));
+  const create = async title => (await page.evaluate(p => window.agentDesktop.createSession(p), { workspace, title, permissionMode: 'bypassPermissions' })).summary;
+  const records = async () => (await fs.readFile(formLog, 'utf8').catch(() => '')).trim().split('\n').filter(Boolean).map(s => JSON.parse(s));
+  const until = async (test, label) => {
+    const end = Date.now() + 40000;
+    while (!await test()) {
+      if (Date.now() > end) throw new Error(label);
+      await new Promise(r => setTimeout(r, 50));
+    }
+  };
+  const pending = () => page.evaluate(() => window.agentDesktop.ipcInvoke('agent:list-pending-questions'));
+  const sendCase = async (session, tag) => {
+    formSteps.set(tag, 'start');
+    await page.evaluate(({ id, tag }) => { void window.agentDesktop.send({ sessionId: id, prompt: 'FORM-CASE=' + tag }).catch(() => {}); }, { id: session.id, tag });
+  };
+  const start = async (session, tag) => {
+    await sendCase(session, tag);
+    await until(async () => (await pending()).some(q => q.sessionId === session.id && q.mcpForm?.message.endsWith(' ' + tag)), 'No form for ' + tag);
+    return (await pending()).find(q => q.sessionId === session.id && q.mcpForm);
+  };
+  const receipt = async (tag, action) => {
+    await until(async () => (await records()).some(r => r.event === 'reply' && r.tag === tag && r.result?.action === action), tag + ' ' + action);
+    const replies = (await records()).filter(r => r.event === 'reply' && r.tag === tag);
+    assert.equal(replies.length, 1);
+    return replies[0];
+  };
+  const a = await create('表单验收甲'), b = await create('表单验收乙');
+  await openSession(a.title);
+  await resizeDesktopWindow(target, page, { width: 860, height: 620 });
+  const qa = await start(a, 'accept'), qb = await start(b, 'decline');
+  assert.notEqual(qa.requestId, qb.requestId);
+  const submit = p => page.evaluate(p => window.agentDesktop.answerQuestion(p), p);
+  const address = { sessionId: a.id, requestId: qa.requestId };
+  await assert.rejects(submit({ sessionId: b.id, requestId: qa.requestId, formContent: {} }), /does not belong/);
+  await assert.rejects(submit({ ...address, formContent: {} }), /必填/);
+  const card = page.getByRole('form', { name: 'MCP 工具表单' });
+  await card.getByLabel('颜色', { exact: false }).selectOption('blue');
+  await card.getByLabel('数量', { exact: false }).fill('3');
+  await card.getByLabel('通知').uncheck();
+  await card.getByRole('checkbox', { name: 'x', exact: true }).uncheck();
+  await page.getByText(b.title, { exact: true }).first().click();
+  await card.getByText('填写本地工具参数 decline').waitFor();
+  await page.getByText(a.title, { exact: true }).first().click();
+  assert.equal(await card.getByLabel('数量', { exact: false }).inputValue(), '3');
+  assert.equal(await card.getByLabel('颜色', { exact: false }).inputValue(), 'blue');
+  await card.getByRole('checkbox', { name: 'a', exact: true }).check();
+  await card.getByRole('button', { name: '提交表单' }).click();
+  await card.getByRole('alert').filter({ hasText: '至少选择 2 项' }).waitFor();
+  await card.getByRole('checkbox', { name: 'c', exact: true }).check();
+  assert.equal(await card.getByRole('alert').count(), 0);
+  const submitButton = card.getByRole('button', { name: '提交表单' });
+  await submitButton.scrollIntoViewIfNeeded();
+  for (const button of [submitButton, card.getByRole('button', { name: '拒绝填写' })]) {
+    assert.ok(await button.evaluate(el => {
+      const r = el.getBoundingClientRect();
+      return r.top >= 0 && r.bottom <= innerHeight && el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+    }));
+  }
+  await capture('本地MCP表单');
+  await card.getByRole('button', { name: '提交表单' }).click();
+  const accepted = await receipt('accept', 'accept');
+  assert.deepEqual(accepted.result.content, { color: 'blue', count: 3, confirmed: false, tags: ['a', 'c'], notify: false, later: [], when: '2026-12-11T09:12:31.000Z' });
+  await assert.rejects(submit({ ...address, formContent: accepted.result.content }), /no longer pending/);
+  await openSession(b.title);
+  await card.getByRole('button', { name: '拒绝填写' }).click();
+  const declined = await receipt('decline', 'decline');
+  assert.notEqual(declined.pid, accepted.pid);
+  await until(() => requests.some(body => JSON.stringify(body.messages.at(-1)).includes('local form receipt accept')), 'original tool returned to model');
+  await start(b, 'stop');
+  await page.getByRole('button', { name: '停止', exact: true }).click();
+  await receipt('stop', 'cancel');
+  await card.waitFor({ state: 'hidden' });
+  await start(a, 'timeout');
+  await receipt('timeout', 'cancel');
+  assert.ok(!(await pending()).some(q => q.sessionId === a.id));
+  await start(b, 'disconnect');
+  await fs.writeFile(disconnectForm, '');
+  await until(async () => !(await pending()).some(q => q.sessionId === b.id), 'disconnected request withdrawn');
+  await start(b, 'reconnect');
+  await card.getByRole('button', { name: '拒绝填写' }).click();
+  assert.notEqual((await receipt('reconnect', 'decline')).pid, declined.pid);
+  const observed = await page.evaluateHandle(() => {
+    const requests = [];
+    window.agentDesktop.onQuestionRequest(q => requests.push(q.mcpForm?.message));
+    return requests;
+  });
+  await sendCase(a, 'hook');
+  const handled = await receipt('hook', 'decline');
+  assert.ok(handled && !(await observed.jsonValue()).includes('填写本地工具参数 hook'));
+  await observed.dispose();
+  console.log('PASS Electron MCP forms: real stdio tool completion, typed accept, required fields, multi-select validation, decline, duplicate and foreign responses, same RPC ID in two sessions, Stop, timeout, reconnect and hook short circuit');
 }
 
 async function testQueueNow() {
@@ -571,6 +697,7 @@ async function runPreviousMigrations() {
 try {
   await launch();
   if (recapMode) await testRecap();
+  else if (formMode) await testMcpForm();
   else if (findMode) await testSessionFind();
   else if (selectionMode) await testReplySelection();
   else if (queueMode) await testQueueNow();

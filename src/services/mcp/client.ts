@@ -1,3 +1,4 @@
+import { validateFormContent } from './desktopForm.js'
 import { AsyncResource } from 'node:async_hooks'
 import { LiveToolCatalog, catalogRevision } from './liveToolCatalog.js'
 import { McpConnectionPool, type ConnectionControls } from './connectionPool.js'
@@ -1136,16 +1137,31 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         `[MCP] Server "${name}" connected with subscribe=${!!capabilities?.resources?.subscribe}`,
       )
 
-      // Register default elicitation handler that returns cancel during the
-      // window before registerElicitationHandler overwrites it in
-      // onConnectionAttempt (useManageMCPConnections).
-      client.setRequestHandler(ElicitRequestSchema, async request => {
-        logMCPDebug(
-          name,
-          `Elicitation request received during initialization: ${jsonStringify(request)}`,
-        )
-        return { action: 'cancel' as const }
-      })
+      const getFormContext = getSessionRuntimeContext()?.getMcpFormContext
+      const localFormServer = !serverRef.type || serverRef.type === 'stdio' ||
+        ((serverRef.type === 'http' || serverRef.type === 'sse') && ['localhost', '127.0.0.1', '[::1]'].includes(new URL(serverRef.url).hostname))
+      client.setRequestHandler(ElicitRequestSchema, AsyncResource.bind(async ({ params }, extra) => {
+        const turn = getFormContext?.()
+        if (!turn || !localFormServer || params.mode === 'url') return { action: 'cancel' as const }
+        const signal = AbortSignal.any([turn.signal, extra.signal, controls.signal, AbortSignal.timeout(getMcpElicitationTimeoutMs())])
+        try {
+          const hook = await runElicitationHooks(name, params, signal)
+          if (signal.aborted) return { action: 'cancel' as const }
+          const validate = (content: unknown) => validateFormContent(params.requestedSchema, content)
+          let result = hook
+          if (!result) {
+            const answer = await turn.respond({ serverName: name, requestId: extra.requestId, params, signal, validate })
+            if (signal.aborted) return { action: 'cancel' as const }
+            result = await runElicitationResultHooks(name, answer, signal, 'form')
+          }
+          if (signal.aborted) return { action: 'cancel' as const }
+          if (result.action === 'accept') validate(result.content)
+          return result
+        } catch (error) {
+          logMCPError(name, 'Desktop MCP form failed: ' + String(error))
+          return { action: 'cancel' as const }
+        }
+      }))
 
       if (serverRef.type === 'sse-ide' || serverRef.type === 'ws-ide') {
         const ideConnectionDurationMs = Date.now() - connectStartTime

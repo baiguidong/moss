@@ -52,6 +52,7 @@ function sessionContext(session: SessionSummary | undefined): string | undefined
 }
 
 function questionSummary(request: AskUserQuestionRequest): string {
+  if (request.mcpForm) return compactText(request.mcpForm.message, request.mcpForm.serverName + ' 等待填写表单');
   const question = request.input?.questions?.[0];
   if (question?.question) return compactText(question.question, '等待你的回答');
   if (question?.header) return compactText(question.header, '等待你的回答');

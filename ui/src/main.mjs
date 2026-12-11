@@ -58,7 +58,7 @@ import { normalizeRuntimeLifecycle } from './runtime-lifecycle-settings.mjs';
 import { buildFileAttachmentPrompt, createSessionPromptPreparation, resolveLocalAttachmentPath } from './session-prompt-preparation.mjs';
 import { ensureInsideRoot, getSessionWorkspaceRoot, applyRemoteSessionWorkspace } from './workspace-paths.mjs';
 import { isPathInsideDirectory, hasFile } from './shared/file-path-utils.mjs';
-import { registerSessionControlIpc } from './session-control-ipc.mjs';
+import { publicPendingQuestion, registerSessionControlIpc } from './session-control-ipc.mjs';
 import { createSessionTaskInbox } from './session-task-inbox.mjs';
 import { createSessionSendCancellation } from './session-send-cancellation.mjs';
 import { registerSessionEffortIpc } from './session-effort.mjs';
@@ -4739,7 +4739,7 @@ function validateSessionToolUse(sessionRecord, toolName, input) {
   return null;
 }
 
-async function respondToPendingQuestionRequest(pending, { permissionDecision }) {
+async function respondToPendingQuestionRequest(pending, { permissionDecision, formDeclined = false }) {
   if (pendingQuestionRequests.get(pending.requestId) !== pending) {
     return { behavior: 'deny', message: 'Question request is no longer pending.' };
   }
@@ -4759,7 +4759,10 @@ async function respondToPendingQuestionRequest(pending, { permissionDecision }) 
     emitSessionMeta(sessions.get(pending.sessionId));
     emitToRenderer('project:changed', { projectId: pending.projectId, reason: 'questions' });
   }
-  pending.resolve(decision);
+  if (pending.mcpForm) {
+    if (decision.behavior === 'allow') pending.resolve({ action: 'accept', content: decision.updatedInput.formContent });
+    else pending.resolve({ action: formDeclined ? 'decline' : 'cancel' });
+  } else pending.resolve(decision);
   return decision;
 }
 
@@ -4788,8 +4791,10 @@ async function rejectPendingQuestionRequestsForProject(projectId, message) {
   )));
 }
 
-async function requestAskUserQuestion(sessionRecord, input) {
+async function requestAskUserQuestion(sessionRecord, input, form) {
+  if (form?.signal.aborted) return { action: 'cancel' };
   if (!isWebHost && (!mainWindow || mainWindow.isDestroyed())) {
+    if (form) return { action: 'cancel' };
     return {
       behavior: 'deny',
       message: 'No desktop window is available to answer the question.',
@@ -4798,6 +4803,7 @@ async function requestAskUserQuestion(sessionRecord, input) {
   if (sessionRecord.projectId) {
     const project = readProjectSync(sessionRecord.projectId);
     if (!project || project.archivedAt) {
+      if (form) return { action: 'cancel' };
       return { behavior: 'deny', message: '项目已删除，不能继续等待或执行该请求。' };
     }
   }
@@ -4806,14 +4812,19 @@ async function requestAskUserQuestion(sessionRecord, input) {
     requestId: randomUUID(),
     sessionId: sessionRecord.id,
     input: isPlainObject(input) ? input : {},
+    ...(form ? { mcpForm: { serverName: form.serverName, message: form.params.message, requestedSchema: form.params.requestedSchema } } : {}),
     requestedAt: Date.now(),
   };
   return new Promise((resolve) => {
-    pendingQuestionRequests.set(payload.requestId, {
+    const cancel = () => { void respondToPendingQuestionRequest(pending, { permissionDecision: { behavior: 'deny' } }); };
+    const pending = {
       ...payload,
+      validateForm: form?.validate,
       projectId: sessionRecord.projectId || null,
-      resolve,
-    });
+      resolve: result => { form?.signal.removeEventListener('abort', cancel); resolve(result); },
+    };
+    pendingQuestionRequests.set(payload.requestId, pending);
+    form?.signal.addEventListener('abort', cancel, { once: true });
     emitToRenderer('agent:question-request', payload);
     if (sessionRecord.projectId) {
       emitSessionMeta(sessionRecord);
@@ -7152,6 +7163,7 @@ async function createOrReuseRuntime(sessionRecord, runtimeSystemPrompt = '', exe
   sessionRecord.runtime = new ClaudeSession({
     ...(executionSessionId ? { sessionId: executionSessionId } : {}),
     ...sessionConfig,
+    onMcpForm: form => requestAskUserQuestion(sessionRecord, {}, form),
     onTranscriptSave: sessionSaveNotices.transcriptListener(sessionRecord),
     coordinatorMode: sessionRecord.isCoordinatorMode ?? false,
     onPermissionRequest,
@@ -7214,6 +7226,7 @@ async function restoreSessionRuntime(sessionRecord, runtimeSystemPrompt = '') {
     const transcriptPath = getLocalSessionTranscriptPath(sessionRecord);
     const resumed = await resumeClaudeSession(targetSessionId, {
       ...(await buildClaudeSessionConfig(sessionRecord.workspace, sessionRecord, runtimeSystemPrompt, modelSettings)),
+      onMcpForm: form => requestAskUserQuestion(sessionRecord, {}, form),
       onTranscriptSave: sessionSaveNotices.transcriptListener(sessionRecord),
       coordinatorMode: desiredCoordinatorMode,
       sourceJsonlFile: hasFile(transcriptPath) ? transcriptPath : undefined,
@@ -8852,7 +8865,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
         return { root: workspace && relative !== '..' && !relative.startsWith('..' + path.sep) && !path.isAbsolute(relative) ? workspace : path.dirname(target), entryPath: target };
       },
       getBlockers: () => [...getInstallBlockers(), ...(webOAuth?.list().some(entry => ['preparing', 'waiting', 'received'].includes(entry.status)) ? ['账号授权'] : []), ...(pendingQuestionRequests.size || hostConfirmations.snapshot().requests.length ? ['待确认请求'] : []), ...(webTerminals?.activeCount() ? ['运行中的终端'] : [])],
-      snapshot: async () => ({ confirmations: hostConfirmations.snapshot(), questions: [...pendingQuestionRequests.values()].map(({ requestId, sessionId, requestedAt, input }) => ({ requestId, sessionId, requestedAt, input })) }),
+      snapshot: async () => ({ confirmations: hostConfirmations.snapshot(), questions: [...pendingQuestionRequests.values()].map(publicPendingQuestion) }),
     });
     console.log(`[moss-web] Ready on ${webServer.address.address}:${webServer.address.port}`);
     if (webServer.auth.mode === 'token') console.log(`[moss-web] Access token file: ${webServer.auth.tokenPath}`);

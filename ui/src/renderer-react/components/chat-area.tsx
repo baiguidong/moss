@@ -66,6 +66,7 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { Textarea } from "@/components/ui/textarea";
+import { McpFormCard } from './chat/mcp-form-card';
 import { appendReplyQuote } from './chat/reply-selection';
 import { MessageListPane, type VirtualMessageListHandle } from "@/components/chat/message-list";
 import { ForkSessionButton } from "@/components/chat/fork-session-button";
@@ -2883,6 +2884,8 @@ export function ChatArea({
                 onSubmit={onSubmitToolPermission}
                 onReject={onRejectToolPermission}
               />
+            ) : questionRequest?.mcpForm ? (
+              <McpFormCard key={questionRequest.requestId} request={questionRequest} />
             ) : questionRequest && onSubmitQuestion && onDiscussQuestion ? (
               <AskUserQuestionCard
                 key={questionRequest.requestId}
