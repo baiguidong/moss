@@ -45,6 +45,7 @@ import { AppearanceSettings } from './appearance-settings';
 import { PermissionModeSelector } from '@/components/permission-mode-selector';
 import { DEFAULT_NEW_SESSION_PERMISSION_MODE } from '../../permission-modes.mjs';
 import { isWebUI, supportsHostFeature } from '@/lib/host-environment';
+import { getServerAccountMode, isServerAccountSignedIn } from '../../shared/server-account-mode.mjs';
 import {
   DEFAULT_MOSS_TOOL_LOADING,
   MOSS_TOOL_GROUPS,
@@ -71,7 +72,7 @@ type SectionId = 'work-modes' | 'basic-info' | 'model' | 'conversation' | 'web-s
 
 type SettingsViewProps = {
   serverAuthentication?: ServerAuthentication;
-  tunnelAccount?: { userName: string; userEmail: string } | null;
+  hostAccount?: { userName: string; userEmail: string } | null;
   settingsDraft: DesktopSettings | null;
   setSettingsDraft: React.Dispatch<React.SetStateAction<DesktopSettings | null>>;
   settingsNotice: string;
@@ -856,7 +857,7 @@ function RuntimeSettings({
 
 export function SettingsView({
   serverAuthentication,
-  tunnelAccount,
+  hostAccount,
   settingsDraft,
   setSettingsDraft,
   settingsNotice,
@@ -883,9 +884,10 @@ export function SettingsView({
   const authentication = serverAuthentication || ownAuthentication;
   const remoteAuthState = authentication.state;
   const remoteAuthError = authentication.error;
-  const tunnelMode = typeof window !== 'undefined' && window.mossWeb?.tunnelMode === true;
-  const accountAuthenticated = tunnelMode ? Boolean(tunnelAccount) : remoteAuthState === 'success' || Boolean(settingsDraft?.enterpriseAccountAccessToken);
-  const [remoteIdentity, setRemoteIdentity] = React.useState<{ userName: string; userEmail: string } | null>(null);
+  const web = typeof window !== 'undefined' ? window.mossWeb : undefined;
+  const accountMode = getServerAccountMode(web);
+  const tunnelMode = accountMode === 'tunnel';
+  const accountAuthenticated = isServerAccountSignedIn(accountMode, settingsDraft, hostAccount);
   const [tavilyApiKeyDraft, setTavilyApiKeyDraft] = React.useState('');
   const [braveApiKeyDraft, setBraveApiKeyDraft] = React.useState('');
   const [webSearchAction, setWebSearchAction] = React.useState<'idle' | 'tavily' | 'brave' | 'probe'>('idle');
@@ -961,7 +963,7 @@ export function SettingsView({
   const localModelApiKey = settingsDraft?.apiKey?.trim() || '';
   const runtimeModel = settingsDraft?.runtimeModel;
   const useLocalModel = settingsDraft?.localModelEnabled === true;
-  const managedModel = !useLocalModel && runtimeModel?.managed && (tunnelMode ? tunnelAccount : isWebUI() || settingsDraft?.enterpriseAccountAccessToken)
+  const managedModel = !useLocalModel && runtimeModel?.managed && accountAuthenticated
     ? runtimeModel : undefined;
   const followsApiCatalog = settingsDraft?.modelListMode !== 'manual';
   const runtimeCatalogModels = runtimeModel?.managed === false && followsApiCatalog &&
@@ -1086,22 +1088,6 @@ export function SettingsView({
     observer.observe(container);
     return () => observer.disconnect();
   }, [selectedAppSetting?.id, activeGroupId]);
-
-  React.useEffect(() => {
-    if (!settingsDraft?.enterpriseAccountServerUrl || !settingsDraft.enterpriseAccountAccessToken) {
-      setRemoteIdentity(null);
-      return;
-    }
-    let cancelled = false;
-    void window.agentDesktop.getRemoteServerIdentity().then((identity) => {
-      if (!cancelled) setRemoteIdentity(identity);
-    }).catch(() => {
-      if (!cancelled) setRemoteIdentity(null);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [settingsDraft?.enterpriseAccountAccessToken, settingsDraft?.enterpriseAccountServerUrl]);
 
   React.useEffect(() => {
     const container = scrollRef.current;
@@ -1605,7 +1591,15 @@ export function SettingsView({
                           </select>
                         </SettingsRow>
 
-                        <SettingsRow
+                        {accountMode === 'web-session' ? (
+                          <SettingsRow title="Moss Server 账号">
+                            <span className="text-sm [overflow-wrap:anywhere]">
+                              {web.account?.userName || web.account?.userEmail} 已登录
+                            </span>
+                          </SettingsRow>
+                        ) : (
+                          <>
+                            <SettingsRow
                               title="服务器地址"
                               controlClassName="sm:w-[420px]"
                             >
@@ -1619,9 +1613,9 @@ export function SettingsView({
                                 }}
                                 placeholder="https://moss.example.com 或 http://127.0.0.1:43127"
                               />
-                        </SettingsRow>
+                            </SettingsRow>
 
-                        <SettingsRow
+                            <SettingsRow
                               title="OAuth 认证"
                               description={tunnelMode ? '请在运行 FRP 的电脑上完成登录。' : isWebUI() ? (supportsHostFeature('remoteOAuth') ? '在当前浏览器完成授权，凭据保存在云电脑。' : '此 Host 尚未配置公开 HTTPS 登录回调。') : undefined}
                               controlClassName="sm:w-[320px]"
@@ -1630,8 +1624,7 @@ export function SettingsView({
                                 <div className="flex flex-wrap items-center justify-end gap-3">
                                   <span className="min-w-0 [overflow-wrap:anywhere] text-xs text-muted-foreground">
                                     {accountAuthenticated
-                                      ? (tunnelAccount?.userName || tunnelAccount?.userEmail || remoteIdentity?.userName || settingsDraft.enterpriseAccountUserName
-                                          || remoteIdentity?.userEmail || settingsDraft.enterpriseAccountUserEmail
+                                      ? (hostAccount?.userName || hostAccount?.userEmail || settingsDraft.enterpriseAccountUserName || settingsDraft.enterpriseAccountUserEmail
                                           || '已认证')
                                       : '未认证'}
                                   </span>
@@ -1666,7 +1659,9 @@ export function SettingsView({
                                   <p className="text-right text-xs text-destructive">{remoteAuthError}</p>
                                 ) : null}
                               </div>
-                        </SettingsRow>
+                            </SettingsRow>
+                          </>
+                        )}
                       </SettingsGroup>
                     </div>
 

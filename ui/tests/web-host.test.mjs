@@ -3,12 +3,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
+import http from 'node:http';
 import { randomUUID } from 'node:crypto';
 import { WebSocket } from 'ws';
 import { startWebServer } from '../src/web/server.mjs';
 import { createRequestRegistry } from '../src/host/request-registry.mjs';
 import { createOperationStore } from '../src/web/operation-store.mjs';
 import { createWebAuth } from '../src/web/auth.mjs';
+import { getServerAccountMode, isServerAccountSignedIn } from '../src/shared/server-account-mode.mjs';
 import { createMossClient } from '../src/client/moss-client.mjs';
 import { createElectronTransport } from '../src/client/electron-transport.mjs';
 import { stringifyWire, parseWire } from '../src/client/wire.mjs';
@@ -243,23 +245,50 @@ test('session text and raster images validate independently, including live even
 });
 
 
-test('FRP access codes open the workspace while Moss login uses the Host window', async t => {
-  for (const tunnelMode of [false, true]) {
+test('workspace access and Moss account credentials have distinct lifetimes', () => {
+  const account = { userName: 'Host user', userEmail: '' };
+  assert.equal(isServerAccountSignedIn(getServerAccountMode(null), { enterpriseAccountAccessToken: 'desktop-token' }, null), true);
+  assert.equal(isServerAccountSignedIn(getServerAccountMode({ mode: 'server' }), {}, null), true);
+  assert.equal(isServerAccountSignedIn(getServerAccountMode({ mode: 'token', account }), {}, null), false);
+
+  const tunnel = getServerAccountMode({ tunnelMode: true, mode: 'server', account });
+  assert.equal(tunnel, 'tunnel');
+  assert.equal(isServerAccountSignedIn(tunnel, { serverSignedIn: false }, account), false);
+  assert.equal(isServerAccountSignedIn(tunnel, { serverSignedIn: true }, null), false);
+  assert.equal(isServerAccountSignedIn(tunnel, { serverSignedIn: true }, account), true);
+});
+
+test('Web Host routes Moss login according to the workspace authentication mode', async t => {
+  const issuer = http.createServer((req, res) => {
+    res.setHeader('Content-Type', 'application/json');
+    res.end(JSON.stringify(req.url === '/api/v1/auth/login' ? { access_token: 'fixture-token' } : { user: { id: 'owner', name: 'Web User' } }));
+  });
+  await new Promise(resolve => issuer.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise(resolve => issuer.close(resolve)));
+  for (const { serverLogin, tunnelMode, remoteOAuth, canOpen } of [
+    { serverLogin: true, tunnelMode: false, remoteOAuth: true, canOpen: false },
+    { serverLogin: false, tunnelMode: true, remoteOAuth: false, canOpen: true },
+    { serverLogin: false, tunnelMode: false, remoteOAuth: false, canOpen: false },
+    { serverLogin: false, tunnelMode: false, remoteOAuth: true, canOpen: true },
+  ]) {
     const home = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-web-account-'));
     const registry = createRequestRegistry();
     let opens = 0;
     registry.handle('agent:remote-authenticate', () => { opens++; return { serverSignedIn: true }; });
-    const server = await startWebServer({ registry, home, rendererRoot: home,
-      env: { MOSS_WEB_TOKEN: token, MOSS_WEB_PORT: '0', MOSS_WEB_TUNNEL_MODE: tunnelMode ? '1' : '0' } });
+    const server = await startWebServer({ registry, home, rendererRoot: home, oauth: { enabled: remoteOAuth },
+      env: { MOSS_WEB_TOKEN: token, MOSS_WEB_PORT: '0', MOSS_WEB_TUNNEL_MODE: tunnelMode ? '1' : '0',
+        ...(serverLogin ? { MOSS_WEB_AUTH_SERVER: 'http://127.0.0.1:' + issuer.address().port, MOSS_WEB_OWNER_ID: 'owner' } : {}) } });
+    t.after(async () => { await server.close(); await fs.rm(home, { recursive: true, force: true }); });
     const origin = 'http://127.0.0.1:' + server.address.port;
-    const login = await fetch(origin + '/api/login', { method: 'POST', headers: { Origin: origin }, body: JSON.stringify({ token }) });
+    const login = await fetch(origin + '/api/login', { method: 'POST', headers: { Origin: origin }, body: JSON.stringify(serverLogin ? { username: 'owner', password: 'fixture' } : { token }) });
     const cookie = login.headers.get('set-cookie').split(';')[0];
     const status = await (await fetch(origin + '/api/auth', { headers: { Cookie: cookie } })).json();
     assert.equal(status.authenticated, true);
-    assert.equal(status.account, null);
+    assert.equal(status.mode, serverLogin ? 'server' : 'token');
+    assert.deepEqual(status.account, serverLogin ? { userName: 'Web User', userEmail: '' } : null);
     assert.equal(status.tunnelMode, tunnelMode);
     const ws = new WebSocket(origin.replace('http:', 'ws:') + '/api/ws', { headers: { Cookie: cookie, Origin: origin } });
-    t.after(async () => { ws.terminate(); await server.close(); await fs.rm(home, { recursive: true, force: true }); });
+    t.after(() => ws.terminate());
     const next = mailbox(ws);
     await new Promise((resolve, reject) => { ws.once('open', resolve); ws.once('error', reject); });
     ws.send(stringifyWire({ type: 'hello', version: 1 }));
@@ -267,7 +296,8 @@ test('FRP access codes open the workspace while Moss login uses the Host window'
     const auth = request('agent:remote-authenticate', { serverUrl: 'https://intranet.example' });
     ws.send(stringifyWire(auth));
     const result = await next(message => message.id === auth.id);
-    assert.equal(result.ok, tunnelMode);
-    assert.equal(opens, tunnelMode ? 1 : 0);
+    assert.equal(result.ok, canOpen);
+    assert.equal(opens, canOpen ? 1 : 0);
+    ws.terminate();
   }
 });

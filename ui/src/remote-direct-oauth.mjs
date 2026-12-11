@@ -335,6 +335,11 @@ async function performOidcRemoteOAuth({
 }
 
 export async function performRemoteDirectOAuth(options) {
+  // Moss registers public HTTPS callbacks with its /auth/oauth endpoints.
+  // The desktop OIDC client accepts only a native loopback callback.
+  if (options.webCallbackListener) {
+    return performLegacyRemoteDirectOAuth({ ...options, callbackListener: options.webCallbackListener });
+  }
   const normalizedServerUrl = normalizeServerUrl(options.serverUrl);
   let oidcDiscovery;
   try {

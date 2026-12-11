@@ -4,6 +4,7 @@ import { createServerAppClient, serverAppName, isServerApp } from './apps/server
 import { getRemoteDirectCredentials, getWebSearchCredentials, saveRemoteDirectCredentials, saveWebSearchCredentials } from './core-credentials.mjs';
 import { createManagedSchedules } from './host/managed-schedules.mjs';
 import { createHostControlClient } from './host/control-plane-client.mjs';
+import { getServerAccountMode } from './shared/server-account-mode.mjs';
 import { createCloudComputerWindow } from './cloud-computer-window.mjs';
 import { createRemoteDirectTransport } from './remote-direct-transport.mjs';
 import { resolveAppSettingsView, validateAppViewState } from './apps/app-view-binding.mjs';
@@ -414,14 +415,19 @@ import { createAgentMailStore } from './agent-mail-store.mjs';
 import { createAgentMailPoller } from './agent-mail-poller.mjs';
 
 const isWebHost = process.env.MOSS_WEB_MODE === '1';
-const isTunnelHost = isWebHost && process.env.MOSS_WEB_TUNNEL_MODE === '1';
+const serverAccountMode = getServerAccountMode(isWebHost ? {
+  mode: process.env.MOSS_WEB_AUTH_SERVER ? 'server' : 'token',
+  tunnelMode: process.env.MOSS_WEB_TUNNEL_MODE === '1',
+} : null);
+const isTunnelHost = serverAccountMode === 'tunnel';
+const usesWebServerAccount = serverAccountMode === 'web-session';
 const isStandardWebHost = isWebHost && !isTunnelHost;
 const headlessWebHost = isWebHost && process.platform === 'linux' &&
   (!isTunnelHost || !(process.env.DISPLAY || process.env.WAYLAND_DISPLAY));
 const prepareInstall = !isWebHost && process.argv.includes('--prepare-install');
 // A managed Host obtains the canonical public origin from its authenticated
 // controller, so moving the gateway does not require replacing its container.
-if (isWebHost && process.env.MOSS_ENVIRONMENT_ID && process.env.MOSS_WEB_AUTH_SERVER) {
+if (usesWebServerAccount && process.env.MOSS_ENVIRONMENT_ID) {
   try {
     const response = await fetch(`${process.env.MOSS_WEB_AUTH_SERVER}/web-config`, {
       headers: { 'X-Moss-Environment': process.env.MOSS_ENVIRONMENT_ID, 'X-Moss-Host-Token': process.env.MOSS_WEB_CONTROL_TOKEN },
@@ -978,7 +984,7 @@ app.once('will-quit', () => {
 });
 
 function isServerSignedIn() {
-  return Boolean(isStandardWebHost && process.env.MOSS_WEB_OWNER_ID ||
+  return Boolean(usesWebServerAccount && process.env.MOSS_WEB_OWNER_ID ||
     desktopSettings.enterpriseAccountServerUrl && desktopSettings.enterpriseAccountAccessToken);
 }
 // WebUI requests are handled concurrently. A late get-settings response must
@@ -1770,27 +1776,27 @@ function assertProjectCreationSession(sessionId) {
 }
 
 const serverAppClient = createServerAppClient({
-  resolveConnection: loginId => isStandardWebHost
+  resolveConnection: loginId => usesWebServerAccount
     ? webServer.auth.serverAppConnection(loginId ?? getHostRequestContext()?.principal?.loginId)
     : resolveEnterpriseAccountConnection(undefined, { fetchImpl: enterpriseAccountTransport.fetch }),
-  fetchImpl: (...args) => isStandardWebHost ? fetch(...args) : enterpriseAccountTransport.fetch(...args),
+  fetchImpl: (...args) => usesWebServerAccount ? fetch(...args) : enterpriseAccountTransport.fetch(...args),
 });
 
 const managedResourceClient = createManagedResourceClient({
   accountKey() {
-    if (isWebHost && process.env.MOSS_WEB_AUTH_SERVER) return JSON.stringify([process.env.MOSS_WEB_AUTH_SERVER, process.env.MOSS_WEB_OWNER_ID]);
+    if (usesWebServerAccount) return JSON.stringify([process.env.MOSS_WEB_AUTH_SERVER, process.env.MOSS_WEB_OWNER_ID]);
     const account = getEnterpriseAccountSettings();
     if (!account.serverUrl || !(account.accessToken || account.refreshToken || account.userPassword)) return '';
     return JSON.stringify([account.serverUrl, account.userEmail, decodeAccessTokenIdentity(account.accessToken)]);
   },
   resolveConnection() {
-    if (isWebHost && process.env.MOSS_WEB_AUTH_SERVER) return {
+    if (usesWebServerAccount) return {
       serverUrl: process.env.MOSS_WEB_AUTH_SERVER, authToken: webServer?.auth.getHostAccessToken(),
       headers: process.env.MOSS_WEB_CONTROL_TOKEN ? { 'X-Moss-Environment': process.env.MOSS_ENVIRONMENT_ID, 'X-Moss-Host-Token': process.env.MOSS_WEB_CONTROL_TOKEN } : {},
     };
     return resolveEnterpriseAccountConnection(undefined, { fetchImpl: enterpriseAccountTransport.fetch });
   },
-  fetchImpl: (...args) => isStandardWebHost ? fetch(...args) : enterpriseAccountTransport.fetch(...args),
+  fetchImpl: (...args) => usesWebServerAccount ? fetch(...args) : enterpriseAccountTransport.fetch(...args),
 });
 
 const projectCreationResources = createProjectCreationResources({
@@ -2637,7 +2643,7 @@ async function requestAppOpenIM(pathname, { method = 'GET', body } = {}) {
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   };
   let response;
-  if (isWebHost && process.env.MOSS_WEB_AUTH_SERVER) {
+  if (usesWebServerAccount) {
     if (!webServer) throw new Error('请登录当前企业工作环境。');
     response = await webServer.auth.fetchAsOwner(pathname, init);
   } else {
@@ -6483,7 +6489,7 @@ async function resolveAgentMailConnection() {
   }
   return {
     ...connection,
-    fetchImpl: isWebHost ? fetch : enterpriseAccountNetFetch,
+    fetchImpl: usesWebServerAccount ? fetch : enterpriseAccountNetFetch,
     mailboxKey,
     deviceToken: hostControl.getDeviceCredential(),
     mailboxLabel: buildAgentMailMailboxLabel(connection),
@@ -7373,8 +7379,8 @@ const applyManagedSchedules = createManagedSchedules({ home: MOSS_HOME,
   createOwner: name => createSessionRecord({ title: `企业定时任务 · ${name}`, agentMode: 'local' }).id,
   ownerExists: id => sessions.has(id) && !sessions.get(id).deleted,
 });
-hostControl = createHostControlClient({ home: MOSS_HOME, db: sessionDb, kind: isWebHost ? 'cloud' : 'desktop',
-  environmentId: process.env.MOSS_ENVIRONMENT_ID,
+hostControl = createHostControlClient({ home: MOSS_HOME, db: sessionDb, kind: usesWebServerAccount ? 'cloud' : 'desktop',
+  environmentId: usesWebServerAccount ? process.env.MOSS_ENVIRONMENT_ID : undefined,
   // Electron launched with a script can report its engine version instead of the Moss package version.
   version: app.getVersion() === process.versions.electron
     ? JSON.parse(fs.readFileSync(path.join(uiRoot, 'package.json'), 'utf8')).version
@@ -7391,7 +7397,7 @@ hostControl = createHostControlClient({ home: MOSS_HOME, db: sessionDb, kind: is
     saveHostControlState();
   },
   getConnection: async () => {
-    if (isWebHost) return process.env.MOSS_ENVIRONMENT_ID && process.env.MOSS_WEB_AUTH_SERVER ? {
+    if (usesWebServerAccount) return process.env.MOSS_ENVIRONMENT_ID ? {
       serverUrl: process.env.MOSS_WEB_AUTH_SERVER, authToken: webServer?.auth.getHostAccessToken?.(),
       accountId: `${process.env.MOSS_WEB_OWNER_ORG_ID}:${process.env.MOSS_WEB_OWNER_ID}`,
       userId: process.env.MOSS_WEB_OWNER_ID, orgId: process.env.MOSS_WEB_OWNER_ORG_ID,
@@ -7402,7 +7408,7 @@ hostControl = createHostControlClient({ home: MOSS_HOME, db: sessionDb, kind: is
     const identity = JSON.parse(Buffer.from(connection.authToken.split('.')[1], 'base64url').toString('utf8'));
     return { ...connection, accountId: `${identity.org_id}:${identity.sub}` };
   },
-  fetchImpl: (...args) => isWebHost ? fetch(...args) : enterpriseAccountNetFetch(...args),
+  fetchImpl: (...args) => usesWebServerAccount ? fetch(...args) : enterpriseAccountNetFetch(...args),
   getStatus: () => ({ paused: hostControlPaused, policyRevision: hostPolicyRevision,
     activeSessions: [...sessions.values()].filter(record => hostControl.ownsSession(record.id) && (record.busy || record.preparingPrompt)).length,
     tasks: [...sessions.values()].filter(record => hostControl.ownsSession(record.id) && !record.deleted && record.agentMode !== 'remote-direct')
@@ -7410,13 +7416,13 @@ hostControl = createHostControlClient({ home: MOSS_HOME, db: sessionDb, kind: is
       .map(record => ({ id: record.id, title: record.title, state: record.busy || record.preparingPrompt ? 'running' : 'idle', updatedAt: record.updatedAt })),
   }),
   applyAutomation: applyManagedSchedules,
-  applyAccess: async access => {
+  applyAccess: async (access, shouldStopSession) => {
     const wasDenied = Boolean(hostAccessDenied);
     hostAccessDenied = access.allowed ? null : access.reason || '企业访问已停用';
     saveHostControlState();
     if (wasDenied && !hostAccessDenied && !hostControlPaused) { sessionTaskInbox.recover(); startMossCronScheduler(); initializeAgentMail(); agentMailPoller?.refresh(); }
     if (hostAccessDenied) {
-      for (const record of sessions.values()) if ((isWebHost || hostControl.ownsSession(record.id)) && (record.busy || record.preparingPrompt)) {
+      for (const record of sessions.values()) if ((record.busy || record.preparingPrompt) && shouldStopSession(record.id)) {
         await ipcMain.invoke('agent:abort', { transport: 'control-plane' }, { sessionId: record.id }).catch(() => {});
       }
     }
@@ -7433,7 +7439,7 @@ hostControl = createHostControlClient({ home: MOSS_HOME, db: sessionDb, kind: is
     throw new Error('不支持此控制命令');
   },
   applyPolicy: async (policy, modelConfig) => {
-    if (!isWebHost && modelConfig?.url) {
+    if (!usesWebServerAccount && modelConfig?.url) {
       const endpoint = new URL(modelConfig.url);
       if (endpoint.protocol !== 'https:' && !(endpoint.protocol === 'http:' && ['127.0.0.1', 'localhost', '[::1]'].includes(endpoint.hostname))) {
         hostManagedModel = null;
@@ -9267,7 +9273,7 @@ ipcMain.handle('agent:remote-authenticate', async (_event, payload = {}) => {
       ? 'Moss Server self-signed certificate accepted from the local trust store'
       : 'Moss Server certificate accepted by the system trust store');
     return performRemoteDirectOAuth({
-      ...(isStandardWebHost ? { callbackListener: async state => {
+      ...(serverAccountMode === 'web-token' ? { webCallbackListener: async state => {
         const listener = await webOAuth.listen(state, { label: 'Moss Server 登录', signal: controller.signal });
         return { ...listener, callback: listener.callback.then(url => new URL(url).searchParams.get('code')) };
       } } : {}),
@@ -9275,7 +9281,7 @@ ipcMain.handle('agent:remote-authenticate', async (_event, payload = {}) => {
       // An explicit login must not inherit a background poller's retry delay.
       fetchImpl: enterpriseAccountTransport.fetch,
       openAuthorization: (authorizationUrl, { redirectUri, state, signal }) => (
-        isStandardWebHost ? webOAuth.show(authorizationUrl, { state }) : openRemoteDirectAuthorizationWindow({
+        serverAccountMode === 'web-token' ? webOAuth.show(authorizationUrl, { state }) : openRemoteDirectAuthorizationWindow({
           createWindow: (options) => new BrowserWindow(options),
           parentWindow: mainWindow,
           authorizationUrl,
@@ -9306,7 +9312,7 @@ ipcMain.handle('agent:remote-authenticate', async (_event, payload = {}) => {
       enterpriseAccountRefreshToken: authenticated.refreshToken || '',
       enterpriseAccountUserPassword: '',
     });
-    if (!isWebHost) await hostControl.refresh();
+    if (!usesWebServerAccount) await hostControl.refresh();
     mossLog('info', 'remote-auth', 'Moss Server authentication completed');
     return getDesktopSettingsPayload();
   } catch (error) {

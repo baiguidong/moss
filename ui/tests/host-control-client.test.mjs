@@ -94,11 +94,14 @@ test('an account switch discards an in-flight heartbeat policy and commands', as
 test('a revoked Host suspends work without enrolling again or applying queued commands', async t => {
   const home = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-host-revoke-'));
   const db = new DatabaseSync(path.join(home, 'host.sqlite')); createUsageLedger(db);
-  let revoked = false, enrollments = 0, denied = false, commands = 0, automation = 0;
+  let revoked = false, enrollments = 0, denied = false, commands = 0, automation = 0, stopUnattributed = false;
   const client = createHostControlClient({ home, db, kind: 'cloud', environmentId: 'cloud-alice', version: 'test',
     getConnection: () => ({ serverUrl: 'https://server.test', accountId: 'alice', authToken: 'user-token' }),
     getStatus: () => ({}), execute: () => { commands++; }, applyPolicy: () => {},
-    applyAccess: access => { denied = !access.allowed; }, applyAutomation: async () => { automation++; return []; },
+    applyAccess: (access, shouldStopSession) => {
+      denied = !access.allowed;
+      if (denied) stopUnattributed = shouldStopSession('unattributed-cloud-session');
+    }, applyAutomation: async () => { automation++; return []; },
     fetchImpl: async url => { if (url.endsWith('/enroll')) enrollments++;
       return Response.json({ token: 'device-token', access: { allowed: !revoked }, commands: revoked ? [{ id: 'bad', action: 'resume' }] : [] }); },
   });
@@ -106,6 +109,33 @@ test('a revoked Host suspends work without enrolling again or applying queued co
   await client.refresh(); client.attributeSession('alice-session');
   assert.equal(client.ownsSession('alice-session'), true);
   revoked = true; await client.refresh(); await client.refresh();
+  assert.equal(stopUnattributed, true);
   assert.equal(denied, true); assert.equal(enrollments, 1); assert.equal(commands, 0); assert.equal(automation, 1);
   revoked = false; await client.refresh(); assert.equal(denied, false);
+});
+
+test('a rejected desktop or FRP credential stops only work owned by that account', async t => {
+  const home = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-host-denied-'));
+  const db = new DatabaseSync(path.join(home, 'host.sqlite'));
+  createUsageLedger(db);
+  let user = 'alice', status = 200;
+  let stopped;
+  const client = createHostControlClient({ home, db, kind: 'desktop', version: 'test',
+    getConnection: () => ({ serverUrl: 'https://server.test', accountId: user, authToken: user }),
+    getStatus: () => ({}), applyPolicy: () => {},
+    fetchImpl: async () => Response.json({ token: 'device' }, { status }),
+    applyAccess: (access, shouldStopSession) => {
+      if (!access.allowed) stopped = ['alice-session', 'bob-session', 'personal-session'].filter(shouldStopSession);
+    },
+  });
+  t.after(async () => { await client.stop(); db.close(); await fs.rm(home, { recursive: true, force: true }); });
+  await client.refresh({ throwOnError: true });
+  client.attributeSession('alice-session');
+  user = 'bob'; client.invalidate();
+  await client.refresh({ throwOnError: true });
+  client.attributeSession('bob-session');
+  status = 401;
+  await assert.rejects(client.refresh({ throwOnError: true }), /401/);
+  assert.equal(client.getServiceConnection(), null);
+  assert.deepEqual(stopped, ['bob-session']);
 });

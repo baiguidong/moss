@@ -43,6 +43,7 @@ function Fixture() {
       onChangeView={setView} onChangeTheme={() => {}} onSelectSession={() => {}} onLaunchApp={() => {}}
       onNewSession={() => {}} onDeleteSession={() => {}} onRenameSession={() => {}} onTogglePin={() => {}} onSearchChange={() => {}} /></aside>
     <div className="flex-1"><SettingsView settingsDraft={settings} setSettingsDraft={setSettings} settingsNotice=""
+      hostAccount={settings.serverSignedIn ? { userName: settings.enterpriseAccountUserName, userEmail: '' } : null}
       serverAuthentication={authentication} autoSaveSettings={async () => {}} autoSaveImageSettings={async () => {}}
       themeMode="light" setThemeMode={() => {}} cssThemeId="default" setCssThemeId={() => {}}
       onToolDisplayModeChange={() => {}} onAppearancePreview={() => {}} onAppearanceCommit={() => {}} /></div>

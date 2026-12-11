@@ -34,6 +34,19 @@ export function createHostControlClient({ home, db, kind, environmentId, version
     fs.renameSync(filename + '.tmp', filename);
   };
   if (!stateError) save();
+  function ownsSession(account, sessionId) {
+    return Boolean(account && db.prepare('SELECT 1 FROM control_session_owners WHERE session_id=? AND account_key=?').get(sessionId, account));
+  }
+  function applyAccountAccess(access, account) {
+    return applyAccess(access, sessionId => kind === 'cloud' || ownsSession(account, sessionId));
+  }
+  function denyActiveAccount(reason) {
+    const account = activeAccount;
+    activeAccount = null;
+    activeConnection = null;
+    onAccountChange(null);
+    return applyAccountAccess({ allowed: false, reason }, account);
+  }
   async function tick() {
     if (stateError) throw stateError;
     const current = generation;
@@ -43,10 +56,7 @@ export function createHostControlClient({ home, db, kind, environmentId, version
       if (current === generation && !stopped && [401, 403].includes(error.status)) {
         // A stale Moss token must not leave the previous account's model key
         // active while the UI already reports that the user is logged out.
-        activeAccount = null;
-        activeConnection = null;
-        onAccountChange(null);
-        await applyAccess({ allowed: false, reason: '企业账号已停用或凭据失效。' });
+        await denyActiveAccount('企业账号已停用或凭据失效。');
       }
       throw error;
     }
@@ -64,10 +74,7 @@ export function createHostControlClient({ home, db, kind, environmentId, version
         body: JSON.stringify(body), signal: AbortSignal.timeout(15000) });
       if (!response.ok) {
         if (current === generation && !stopped && [401, 403].includes(response.status)) {
-          activeAccount = null;
-          activeConnection = null;
-          onAccountChange(null);
-          await applyAccess({ allowed: false, reason: '企业身份验证失败，请重新登录或联系管理员。' });
+          await denyActiveAccount('企业身份验证失败，请重新登录或联系管理员。');
           if (response.status === 401) { delete account.token; save(); }
         }
         const details = await response.json().catch(() => null);
@@ -83,7 +90,7 @@ export function createHostControlClient({ home, db, kind, environmentId, version
     const response = await request(account.token ? '/api/v1/hosts/heartbeat' : '/api/v1/hosts/enroll', heartbeat, account.token || connection.authToken);
     if (response.token) { account.token = response.token; save(); }
     if (current !== generation || stopped) return;
-    await applyAccess(response.access || { allowed: true });
+    await applyAccountAccess(response.access || { allowed: true }, accountKey);
     if (response.access?.allowed === false || current !== generation || stopped) return;
     await applyPolicy(response.policy, response.modelConfig || null);
     if (current !== generation || stopped) return;
@@ -130,9 +137,7 @@ export function createHostControlClient({ home, db, kind, environmentId, version
     attributeSession(sessionId) {
       if (activeAccount) db.prepare('INSERT OR IGNORE INTO control_session_owners(session_id,account_key) VALUES(?,?)').run(sessionId, activeAccount);
     },
-    ownsSession(sessionId) {
-      return Boolean(activeAccount && db.prepare('SELECT 1 FROM control_session_owners WHERE session_id=? AND account_key=?').get(sessionId, activeAccount));
-    },
+    ownsSession: sessionId => ownsSession(activeAccount, sessionId),
     getServiceConnection() {
       const token = activeAccount && state.accounts[activeAccount]?.token;
       return token && activeConnection ? { ...activeConnection, authToken: token, deviceToken: token } : null;

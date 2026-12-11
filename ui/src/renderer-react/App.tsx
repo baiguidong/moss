@@ -64,6 +64,7 @@ import { startSessionTaskPolling } from '../session-tasks.mjs';
 import { AppWidgetHost } from '@/components/app-widget-host';
 import { SettingsView } from '@/components/settings-view';
 import { WebSessionControls } from './web-interface';
+import { getServerAccountMode, isServerAccountSignedIn } from '../shared/server-account-mode.mjs';
 import { ServerLoginDialog } from '@/components/server-login-dialog';
 import { useServerAuthentication } from '@/lib/server-authentication';
 import { UserAvatarContext } from '@/components/user-avatar';
@@ -627,13 +628,16 @@ export default function App() {
   // A server-issued model key is usable only while this desktop has a live
   // Moss login. This prevents a stale runtimeModel snapshot from surviving a
   // logout or an expired account token in the renderer.
-  const tunnelMode = window.mossWeb?.tunnelMode === true;
-  const instanceSignedIn = tunnelMode ? desktopSettings?.serverSignedIn : Boolean(desktopSettings?.enterpriseAccountAccessToken);
-  const hasManagedModelAuth = tunnelMode ? instanceSignedIn : Boolean(window.mossWeb || instanceSignedIn);
+  const accountMode = getServerAccountMode(window.mossWeb);
+  const tunnelMode = accountMode === 'tunnel';
+  const hostSignedIn = desktopSettings?.serverSignedIn ?? Boolean(desktopSettings?.enterpriseAccountAccessToken);
+  const [serverAccount, setServerAccount] = React.useState<{ userName: string; userEmail: string } | null>(null);
+  const enterpriseSignedIn = isServerAccountSignedIn(accountMode, desktopSettings, serverAccount);
   const isLocalRuntimeModel = desktopSettings?.runtimeModel?.managed === false;
-  const runtimeModel = hasManagedModelAuth || isLocalRuntimeModel
+  const runtimeModel = enterpriseSignedIn || isLocalRuntimeModel
     ? (desktopSettings?.runtimeModel || desktopSettings)
     : desktopSettings?.localModelEnabled === true ? desktopSettings : undefined;
+  const waitingForServerModel = Boolean(enterpriseSignedIn && desktopSettings && !desktopSettings.localModelEnabled && !runtimeModel?.model);
   const modelSettings = runtimeModel ? {
     model: runtimeModel.model,
     availableModels: runtimeModel.availableModels,
@@ -643,11 +647,10 @@ export default function App() {
     desktopSettings?.localModelEnabled === undefined || runtimeModel?.availableModels?.includes(model || '') ? model : null;
   const draftModel = modelForCurrentSource(newSessionModel) || null;
   const draftProjectModel = modelForCurrentSource(projectCreationModel) || null;
-  const [serverAccount, setServerAccount] = React.useState<{ userName: string; userEmail: string } | null>(null);
   const [serverLogoutState, setServerLogoutState] = React.useState<'idle' | 'loading'>('idle');
   const [serverLogoutError, setServerLogoutError] = React.useState('');
   React.useEffect(() => {
-    if ((window.mossWeb && !tunnelMode) || !desktopSettings?.enterpriseAccountServerUrl || !instanceSignedIn) {
+    if (accountMode === 'web-session' || !desktopSettings?.enterpriseAccountServerUrl || !hostSignedIn) {
       setServerAccount(null);
       return;
     }
@@ -668,11 +671,11 @@ export default function App() {
       window.removeEventListener('focus', refresh);
       window.removeEventListener('moss:reconnected', refresh);
     };
-  }, [tunnelMode, instanceSignedIn, desktopSettings?.enterpriseAccountServerUrl, desktopSettings?.enterpriseAccountAccessToken, desktopSettings?.enterpriseAccountUserName, desktopSettings?.enterpriseAccountUserEmail, desktopSettings?.enterpriseAccountUserPassword]);
+  }, [accountMode, tunnelMode, hostSignedIn, desktopSettings?.enterpriseAccountServerUrl, desktopSettings?.enterpriseAccountAccessToken, desktopSettings?.enterpriseAccountUserName, desktopSettings?.enterpriseAccountUserEmail, desktopSettings?.enterpriseAccountUserPassword]);
   const desktopSettingsRef = React.useRef<DesktopSettings | null>(null);
   const [settingsDraft, setSettingsDraft] = React.useState<DesktopSettings | null>(null);
   const [settingsNotice, setSettingsNotice] = React.useState('');
-  const agentMailEnabled = desktopSettings?.serverSignedIn === true;
+  const agentMailEnabled = enterpriseSignedIn;
   const [planDecisionBusy, setPlanDecisionBusy] = React.useState(false);
   const workspaceRefreshRequestIdRef = React.useRef(0);
   const layoutRef = React.useRef(layout);
@@ -761,7 +764,6 @@ export default function App() {
   const selectableApps = React.useMemo(() => [...apps, ...serverApps], [apps, serverApps]);
   const [serverAppsLoading, setServerAppsLoading] = React.useState(false);
   const [serverAppsError, setServerAppsError] = React.useState('');
-  const enterpriseSignedIn = tunnelMode ? Boolean(serverAccount && instanceSignedIn) : Boolean(window.mossWeb || desktopSettings?.serverSignedIn);
   const directoryRead = React.useRef(0);
   const refreshServerApps = React.useCallback(async () => {
     const generation = ++directoryRead.current;
@@ -3176,12 +3178,12 @@ export default function App() {
     await refreshAssistants(mode);
   }, [refreshAssistants]);
 
-  const webAccountMenu = window.mossWeb && <WebSessionControls serverAccount={instanceSignedIn ? serverAccount : null}
+  const webAccountMenu = window.mossWeb && <WebSessionControls serverAccount={enterpriseSignedIn ? serverAccount : null}
     busy={serverAuthState === 'loading'} onLoginServer={handleServerLogin} onLogoutServer={handleServerLogout} />;
   const renderSettingsView = () => (
     <SettingsView
       serverAuthentication={serverAuthentication}
-      tunnelAccount={tunnelMode && instanceSignedIn ? serverAccount : null}
+      hostAccount={hostSignedIn ? serverAccount : null}
       apps={apps}
       settingsDraft={settingsDraft}
       setSettingsDraft={setSettingsDraft}
@@ -3630,7 +3632,7 @@ export default function App() {
                 currentModel={modelForCurrentSource(activeDetail?.modelOverride) || undefined}
                 onModelChange={activeDetail?.agentMode !== 'remote-direct' && !activeDetail?.isSubAgent ? handleSessionModelChange : undefined}
                 modelSettings={modelSettings}
-                waitingForServerModel={Boolean(desktopSettings?.serverSignedIn && !desktopSettings.localModelEnabled && !runtimeModel?.model)}
+                waitingForServerModel={waitingForServerModel}
                 sessionUsage={sessionUsage}
                 value={input}
                 loading={Boolean(activeDetail?.busy || pendingSendRequests.has(activeSessionId) || pendingFirstMessage?.sessionId === activeSessionId)}
@@ -3743,7 +3745,7 @@ export default function App() {
                 currentModel={draftModel || modelSettings?.model}
                 onModelChange={draftProject ? undefined : handleSessionModelChange}
                 modelSettings={modelSettings}
-                waitingForServerModel={Boolean(desktopSettings?.serverSignedIn && !desktopSettings.localModelEnabled && !runtimeModel?.model)}
+                waitingForServerModel={waitingForServerModel}
                 sessionWorkspace={undefined}
                 homeWorkspace={appDraftWorkspace}
                 workspaceOptions={draftProject?.workspaces}

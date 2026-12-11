@@ -19,6 +19,7 @@ import { createWebPortPreviews } from './ports.mjs';
 import { createWebPreviews } from './previews.mjs';
 import { createFileBrowser } from './file-browser.mjs';
 import { createHostCapabilities } from '../shared/host-capabilities.mjs';
+import { getServerAccountMode } from '../shared/server-account-mode.mjs';
 
 // These operations require an Electron window or an app's restricted sender.
 // Browser equivalents are installed explicitly, never by spoofing that sender.
@@ -47,6 +48,7 @@ export async function startWebServer({ registry, home, rendererRoot, browser, en
   restoreState ||= createRestoreState(env);
   const tunnelMode = env.MOSS_WEB_TUNNEL_MODE === '1';
   const auth = createWebAuth({ home, env, onServerLogin });
+  const accountMode = getServerAccountMode({ mode: auth.mode, tunnelMode });
   await fsp.mkdir(path.join(home, 'web'), { recursive: true, mode: 0o700 });
   const identityPath = path.join(home, 'web', 'host-id');
   try { await fsp.writeFile(identityPath, randomUUID(), { flag: 'wx', mode: 0o600 }); }
@@ -320,7 +322,10 @@ export async function startWebServer({ registry, home, rendererRoot, browser, en
             if (!ws.initialized || request.type !== 'request' || typeof request.method !== 'string' || !Array.isArray(request.args) || request.args.length > 4) throw new Error('请求格式无效。');
             const { method, args } = request;
             if (!allowed.has(method) && !overrides.has(method)) throw new Error('这项功能需要桌面客户端，当前 Web Host 尚未提供。');
-            if (method === 'agent:remote-authenticate' && !tunnelMode && !capabilities.features.remoteOAuth) throw new Error('此 Host 尚未配置公开 HTTPS 登录回调。');
+            if (method === 'agent:remote-authenticate') {
+              if (accountMode === 'web-session') throw new Error('当前 WebUI 已使用 Moss 账号登录。');
+              if (accountMode === 'web-token' && !capabilities.features.remoteOAuth) throw new Error('此 Host 尚未配置公开 HTTPS 登录回调。');
+            }
             if (['app:install-archive', 'app-market:install'].includes(method) && !capabilities.features.appInstallation) throw new Error('此 Host 尚未提供 Web 安装确认。');
             const context = Object.freeze({ transport: 'web', principal, requestId: request.id, connectionId: ws.connectionId, viewId: ws.viewId });
             lifecycle.assertWorkAllowed();

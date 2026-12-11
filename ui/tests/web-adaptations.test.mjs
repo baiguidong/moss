@@ -63,7 +63,8 @@ test('Web terminal stops after its browser connection closes and survives a prom
 test('Web OAuth exchanges with exact HTTPS callback/PKCE; invalid, duplicate and canceled states cannot exchange', async () => {
   const hub = createWebOAuth({ env: { MOSS_WEB_ORIGIN: 'https://portal.example' } });
   let state, exchanges = 0, verifier;
-  const result = await performRemoteDirectOAuth({ serverUrl: 'https://server.example', callbackListener: async expected => {
+  const routes = [];
+  const result = await performRemoteDirectOAuth({ serverUrl: 'https://server.example', webCallbackListener: async expected => {
     state = expected; const listener = await hub.listen(state); return { ...listener, callback: listener.callback.then(url => new URL(url).searchParams.get('code')) };
   }, openAuthorization: (url, context) => {
     hub.show(url, context);
@@ -71,11 +72,13 @@ test('Web OAuth exchanges with exact HTTPS callback/PKCE; invalid, duplicate and
     const callback = new URL(`https://portal.example/api/oauth/callback?state=${state}&code=${'c'.repeat(43)}`);
     hub.accept(callback); assert.throws(() => hub.accept(callback), /已处理/); return () => {};
   }, fetchImpl: async (url, options) => {
+    routes.push(new URL(url).pathname);
     const input = JSON.parse(options.body);
     assert.equal(input.redirect_uri, 'https://portal.example/api/oauth/callback');
     if (url.endsWith('/start')) { verifier = input.code_challenge; return Response.json({ authorization_url: '/api/v1/auth/oauth/authorize/' + 'a'.repeat(43) }); }
     exchanges++; assert.ok(input.code_verifier); return Response.json({ access_token: 'jwt-test-token', user: { id: 'user' } });
   } });
+  assert.deepEqual(routes, ['/api/v1/auth/oauth/start', '/api/v1/auth/oauth/exchange']);
   assert.equal(result.authToken, 'jwt-test-token'); assert.equal(exchanges, 1); assert.equal(verifier.length, 43); assert.deepEqual(hub.list(), []);
   const pending = await hub.listen('s'.repeat(43)); hub.cancel(hub.list()[0].id);
   await assert.rejects(pending.callback, /取消/); assert.throws(() => hub.accept(new URL('https://portal.example/api/oauth/callback?state=' + 's'.repeat(43) + '&code=ok')), /已处理/);

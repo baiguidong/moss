@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowRight, Check, ChevronRight, Cloud, Eye, EyeOff, Info, KeyRound, LoaderCircle, LockKeyhole, LogIn, LogOut, Monitor, Settings, UserRound } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Cloud, Eye, EyeOff, Info, KeyRound, LoaderCircle, LogIn, LogOut, Monitor, Settings, UserRound } from 'lucide-react';
 import { ClientDownloads } from './components/client-downloads';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from './components/ui/dropdown-menu';
 import './globals.css';
 import './web-interface.css';
 
-function LoginScreen({ mode, mobile, onLogin }: { mode: string; mobile: boolean; onLogin: (values: Record<string, FormDataEntryValue>) => Promise<void> }) {
+function LoginScreen({ mode, mobile, tunnelMode, onLogin }: { mode: string; mobile: boolean; tunnelMode: boolean; onLogin: (values: Record<string, FormDataEntryValue>) => Promise<void> }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const [showSecret, setShowSecret] = useState(false);
   const server = mode === 'server';
+  const keyLabel = tunnelMode ? '网关访问码' : '访问密钥';
   const [downloads, setDownloads] = useState(false);
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -26,34 +27,31 @@ function LoginScreen({ mode, mobile, onLogin }: { mode: string; mobile: boolean;
 
   return <main className="moss-login">
     <div className="moss-login-layout">
-      <header className="moss-login-brand"><img src={mobile ? '/build/icon.png' : './build/icon.png'} alt="" /><span>moss</span><span className="moss-login-brand-label">云电脑</span></header>
+      <header className="moss-login-brand"><img src={mobile ? '/build/icon.png' : './build/icon.png'} alt="" /><span>moss</span><span className="moss-login-brand-label">{tunnelMode ? 'FRP 远程访问' : '云电脑'}</span></header>
       <div className="moss-login-content">
         <section className="moss-login-intro">
           <div className="moss-login-eyebrow"><span />你的专属工作空间</div>
           <h1>你的工作，<br /><span>随时继续。</span></h1>
           <p>让 Moss 帮你处理任务。会话、文件和已安装的工具，都留在这里。</p>
-          <div className="moss-login-benefits"><span><Cloud />云端保存</span><span><Monitor />浏览器直达</span></div>
+          <div className="moss-login-benefits"><span><Cloud />{tunnelMode ? '本机保存' : '云端保存'}</span><span><Monitor />浏览器直达</span></div>
         </section>
         <section className="moss-login-card" aria-labelledby="moss-login-title">
           <div className="moss-login-card-icon"><Monitor aria-hidden="true" /></div>
-          <h2 id="moss-login-title">登录你的云电脑</h2>
-          <p className="moss-login-subtitle">{server ? '欢迎回来，使用 Moss 账号继续。' : '输入此云电脑的访问密钥以继续。'}</p>
+          <h2 id="moss-login-title">{tunnelMode ? '访问运行 FRP 的电脑' : '登录你的云电脑'}</h2>
+          <p className="moss-login-subtitle">{server ? '欢迎回来，使用 Moss 账号继续。' : tunnelMode ? '输入网关访问码以打开工作区。' : '输入此云电脑的访问密钥以继续。'}</p>
           {server ? <div className="moss-login-oidc">
             <button className="moss-login-submit" type="button" onClick={() => { if (!pending) { setPending(true); location.assign(mobile ? '/api/login/oidc?returnTo=/m' : '/api/login/oidc'); } }} disabled={pending}>{pending ? <><LoaderCircle className="moss-web-spinner" />正在跳转 Moss 登录…</> : <>使用 Moss 账号登录<ArrowRight aria-hidden="true" /></>}</button>
             {error && <p id="moss-login-error" className="moss-login-error" role="alert">{error}</p>}
           </div> : <form onSubmit={submit} aria-busy={pending}>
             <fieldset disabled={pending}>
-              {server && <label className="moss-login-field" htmlFor="moss-username">账号
-                <span className="moss-login-input"><UserRound aria-hidden="true" /><input id="moss-username" name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="输入你的账号" required /></span>
-              </label>}
-              <label className="moss-login-field" htmlFor="moss-secret">{server ? '密码' : '访问密钥'}</label>
+              <label className="moss-login-field" htmlFor="moss-secret">{keyLabel}</label>
               <div className="moss-login-input">
-                {server ? <LockKeyhole aria-hidden="true" /> : <KeyRound aria-hidden="true" />}
-                <input id="moss-secret" name={server ? 'password' : 'token'} type={showSecret ? 'text' : 'password'} autoComplete="current-password" placeholder={server ? '输入你的密码' : '输入访问密钥'} required aria-describedby={error ? 'moss-login-error' : undefined} />
-                <button className="moss-login-reveal" type="button" aria-label={`${showSecret ? '隐藏' : '显示'}${server ? '密码' : '访问密钥'}`} aria-pressed={showSecret} onClick={() => setShowSecret(value => !value)}>{showSecret ? <EyeOff /> : <Eye />}</button>
+                <KeyRound aria-hidden="true" />
+                <input id="moss-secret" name="token" type={showSecret ? 'text' : 'password'} autoComplete="current-password" placeholder={`输入${keyLabel}`} required aria-describedby={error ? 'moss-login-error' : undefined} />
+                <button className="moss-login-reveal" type="button" aria-label={`${showSecret ? '隐藏' : '显示'}${keyLabel}`} aria-pressed={showSecret} onClick={() => setShowSecret(value => !value)}>{showSecret ? <EyeOff /> : <Eye />}</button>
               </div>
               {error && <p id="moss-login-error" className="moss-login-error" role="alert">{error}</p>}
-              <button className="moss-login-submit" type="submit">{pending ? <><LoaderCircle className="moss-web-spinner" />正在进入云电脑…</> : <>登录<ArrowRight aria-hidden="true" /></>}</button>
+              <button className="moss-login-submit" type="submit">{pending ? <><LoaderCircle className="moss-web-spinner" />正在打开工作区…</> : <>登录<ArrowRight aria-hidden="true" /></>}</button>
             </fieldset>
             <p className="moss-login-hint" role="status">{pending ? '正在准备你的工作空间，请保持页面打开。' : <><Check aria-hidden="true" />下次登录，继续上次的工作</>}</p>
           </form>}
@@ -69,10 +67,10 @@ function LoginScreen({ mode, mobile, onLogin }: { mode: string; mobile: boolean;
   </main>;
 }
 
-export function showWebLogin(mode: string, onLogin: (values: Record<string, FormDataEntryValue>) => Promise<{ reload?: boolean }>, { mobile = false } = {}) {
+export function showWebLogin(mode: string, onLogin: (values: Record<string, FormDataEntryValue>) => Promise<{ reload?: boolean }>, { mobile = false, tunnelMode = false } = {}) {
   const root = createRoot(document.getElementById('root')!);
   return new Promise<void>(resolve => {
-    root.render(<LoginScreen mode={mode} mobile={mobile} onLogin={async values => {
+    root.render(<LoginScreen mode={mode} mobile={mobile} tunnelMode={tunnelMode} onLogin={async values => {
       const result = await onLogin(values);
       if (result.reload) { location.reload(); return; }
       root.unmount(); resolve();
@@ -158,7 +156,7 @@ export function WebSessionControls({ serverAccount, busy, onLoginServer, onLogou
       onClose={() => { setOpen(false); trigger.current?.focus({ preventScroll: true }); }}>
       <div className="moss-web-confirm-icon"><LogOut aria-hidden="true" /></div>
       <h2 id="moss-logout-title">{web.tunnelMode ? '退出当前网页访问？' : '退出当前登录？'}</h2>
-      <p id="moss-logout-description">云电脑和正在运行的任务会继续保留。下次登录，即可回到你的工作空间。</p>
+      <p id="moss-logout-description">{web.tunnelMode ? '退出后，本机的 Moss 账号和正在运行的任务会保留。' : '云电脑和正在运行的任务会继续保留。下次登录，即可回到你的工作空间。'}</p>
       {error && <p className="moss-web-confirm-error" role="alert">{error}</p>}
       <div className="moss-web-confirm-actions">
         <button type="button" autoFocus disabled={pending} onClick={() => setOpen(false)}>取消</button>

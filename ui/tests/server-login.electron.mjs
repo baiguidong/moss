@@ -27,6 +27,17 @@ try {
   const click = text => evaluate(`[...document.querySelectorAll('button,[role="menuitem"]')].find(b => b.getClientRects().length && b.textContent.trim() === ${JSON.stringify(text)}).click()`);
   await window.loadURL(`http://127.0.0.1:${server.httpServer.address().port}/tests/fixtures/server-login.html`);
   await until("!!document.querySelector('[aria-label=\"个人中心\"]')");
+  // A Moss web session already owns the account, including when no desktop token exists.
+  await evaluate("window.mossWeb = { mode: 'server', managed: true, account: { userName: 'Cloud User' } }; loginEvidence.configure('')");
+  await until("document.body.textContent.includes('Cloud User 已登录')");
+  assert.equal(await evaluate("!!document.querySelector('input[placeholder*=\"43127\"]')"), false);
+  assert.equal(await evaluate("[...document.querySelectorAll('button')].some(b => /开始认证|重新认证/.test(b.textContent))"), false);
+  // A web access key alone does not authenticate a Moss account.
+  await evaluate("window.mossWeb = { mode: 'token', account: null }; loginEvidence.configure('')");
+  await until("[...document.querySelectorAll('button')].some(b => b.textContent.trim() === '开始认证' && b.disabled)");
+  assert.equal(await evaluate('loginEvidence.calls'), 0);
+  await evaluate("delete window.mossWeb; loginEvidence.configure('')");
+  await until("[...document.querySelectorAll('button')].some(b => b.textContent.trim() === '开始认证' && !b.disabled)");
   await evaluate("document.querySelector('[aria-label=\"个人中心\"]').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, ctrlKey: false }))");
   await until("!!document.querySelector('[role=menuitem]')");
   await click('登录 Moss Server');
@@ -107,14 +118,18 @@ try {
   assert.equal(await evaluate('loginEvidence.calls'), 7);
   assert.equal(await evaluate("document.body.textContent.includes('Error invoking remote method')"), false);
   // A configured FRP instance keeps the waiting dialog on the initiating browser.
-  await evaluate("window.mossWeb = { tunnelMode: true }; loginEvidence.configure('https://lan.example.test')");
+  await evaluate("window.mossWeb = { mode: 'token', tunnelMode: true }; loginEvidence.configure('https://lan.example.test')");
   await until("[...document.querySelectorAll('button')].some(b => b.textContent.trim() === '开始认证')");
   await click('开始认证');
   await until("document.querySelector('dialog[open] [role=status]')?.textContent.includes('运行 FRP 的电脑')");
   assert.equal(await evaluate('loginEvidence.address'), 'https://lan.example.test');
   await click('取消登录');
   await until("!document.querySelector('dialog[open]') && document.querySelector('[data-auth-state]').textContent === 'idle'");
-  console.log('PASS: missing/expired login opens the shared flow, configured addresses skip configuration, login resumes cloud switching, cancellation clears the action, and network errors stay readable');
+  await click('开始认证');
+  await until("document.querySelector('dialog[open] [role=status]')?.textContent.includes('运行 FRP 的电脑')");
+  await evaluate("loginEvidence.resolve({ serverSignedIn: true, enterpriseAccountAccessToken: '', enterpriseAccountUserName: 'FRP Host User' })");
+  await until("!document.querySelector('dialog[open]') && document.body.textContent.includes('FRP Host User') && [...document.querySelectorAll('button')].some(b => b.textContent.trim() === '重新认证')");
+  console.log('PASS: cloud session identity, access-key gating, FRP Host login and cancellation, desktop login and cloud switching');
 } catch (error) { console.error(error); process.exitCode = 1; }
 finally {
   clearTimeout(timeout);

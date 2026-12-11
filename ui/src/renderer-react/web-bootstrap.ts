@@ -1,6 +1,7 @@
 import { parseWire } from '../client/wire.mjs';
 import { createMossClient } from '../client/moss-client.mjs';
 import { createWebTransport } from '../client/web-transport.mjs';
+import { getServerAccountMode } from '../shared/server-account-mode.mjs';
 import { attachDesktopShellPresentation } from '../client/desktop-shell-presentation.mjs';
 
 import { compressMobilePhoto } from './lib/mobile-photo';
@@ -23,10 +24,10 @@ export async function initializeHostClient({ mobile = false } = {}) {
   }
   const { showWebLogin } = await import('./web-interface');
   let auth = await jsonFetch('/api/auth');
-  if (!auth.authenticated) {
+  while (!auth.authenticated) {
     await showWebLogin(auth.mode, values => jsonFetch('/api/login', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(mobile ? { ...values, mobile: true } : values),
-    }), { mobile });
+    }), { mobile, tunnelMode: auth.tunnelMode === true });
     auth = await jsonFetch('/api/auth');
   }
   environmentGeneration = auth.managed ? auth.environment?.generation || 0 : undefined;
@@ -39,7 +40,7 @@ export async function initializeHostClient({ mobile = false } = {}) {
   };
   const fileUrl = (filePath: string) => `/api/files?path=${encodeURIComponent(filePath)}`;
   const uploadFile = (file: File) => jsonFetch(`/api/upload?name=${encodeURIComponent(file.name)}`, { method: 'POST', body: file });
-  window.mossWeb = { fileUrl, uploadFile, snapshot: null, tunnelMode: auth.tunnelMode === true, account: auth.account, connectionStatus: 'connecting', logout, managed: !!auth.managed, generation: environmentGeneration };
+  window.mossWeb = { fileUrl, uploadFile, snapshot: null, mode: auth.mode, tunnelMode: auth.tunnelMode === true, account: auth.account, connectionStatus: 'connecting', logout, managed: !!auth.managed, generation: environmentGeneration };
   let viewId: string;
   try { viewId = sessionStorage.getItem('moss-web-view') || crypto.randomUUID(); sessionStorage.setItem('moss-web-view', viewId); } catch { viewId = crypto.randomUUID(); }
   const transport = createWebTransport({
@@ -89,7 +90,7 @@ export async function initializeHostClient({ mobile = false } = {}) {
     if ('error' in copy) throw new Error(copy.error);
     return { name: uploaded.name, path: copy.path };
   } : uploadFile;
-  if (!window.mossWeb.tunnelMode) client.authenticateRemoteServer = async payload => {
+  if (getServerAccountMode(auth) === 'web-token') client.authenticateRemoteServer = async payload => {
     const tab = window.open('about:blank', '_blank');
     if (tab) { tab.opener = null; tab.document.title = '正在准备 Moss 授权…'; window.mossWeb!.authorizationWindow = tab; }
     const watch = tab ? setInterval(() => { if (tab.closed) { clearInterval(watch); void client.cancelRemoteServerAuthentication().catch(() => {}); } }, 500) : undefined;

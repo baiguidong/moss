@@ -28,8 +28,20 @@ Go 网关和 Worker 共用 Alpine 镜像，分别运行 `moss-web-gateway` 和 `
 
 ## 登录与环境身份
 
-1. 浏览器提交 Server 账号密码到同源门户。
-2. 网关调用现有 `/api/v1/auth/login` 和 `/api/v1/auth/me`，获取经验证的用户/组织身份。
+| 入口 | 工作区访问 | Moss Server 账号来源 |
+| --- | --- | --- |
+| Desktop | 本机 Electron | 本机 Host 完成桌面授权，使用 HTTP 回环 `/callback`。 |
+| 云电脑 WebUI | 网关通过 `moss-web` 完成登录 | 设置与个人中心显示 `/api/auth` 返回的账号，企业应用使用当前网页会话。 |
+| Desktop + FRP | 验证网关访问码，建立 Web Host 会话 | 使用运行 FRP 的电脑上已登录的账号，或在该电脑打开桌面授权窗口。退出网页访问后，本机账号继续有效。 |
+
+`/api/auth` 的 `mode` 描述网页入口的验证方式，`tunnelMode` 标识 FRP。独立 Web Host 也可以使用访问密钥。`ui/src/shared/server-account-mode.mjs` 统一判断账号来源，穿透优先使用本机账号。WebSocket 已连接和网关验证通过仅表示工作区可访问。
+
+独立 Web Host 使用访问密钥时，可以在设置中另外登录 Moss Server。此时 Host 通过 `/api/v1/auth/oauth/start` 发起授权，部署时需在 Moss Server 的 `MOSS_OAUTH_WEB_CALLBACKS` 登记该 Host 的完整 HTTPS 回调地址 `<MOSS_WEB_ORIGIN>/api/oauth/callback`。
+
+云电脑的登录流程如下。
+
+1. 浏览器从同源门户的 `/api/login/oidc` 发起登录，Moss Server 回调 `/api/oidc/callback`。
+2. 网关兑换授权码并校验用户与组织身份。
 3. SQLite 中 `(orgId, userId)` 唯一对应环境，环境级串行锁防止多个标签同时创建。控制器租约限制同一状态库只能有一个控制器执行操作。
 4. 首次创建专属桥接网络、HOME 卷、受限容器；记录真实 container ID 和所有权标签。再次登录核对并复用原容器，已停止则启动。
 5. Host 自己再次验证认证中心返回的身份和固定归属，签发内部 Host 会话。浏览器只获得不透明的 HttpOnly 网关 Cookie，不能选择容器地址或冒充别的环境。
