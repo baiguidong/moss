@@ -45,9 +45,10 @@ try {
   await page.getByRole('button', { name: '登录', exact: true }).click();
   await page.waitForFunction(() => window.agentDesktop && document.querySelector('[contenteditable=true], textarea'));
   assert.equal(await page.locator('.moss-window-chrome').count(), 0);
-  await page.locator('.moss-window-actions').getByRole('button', { name: '浏览器' }).waitFor();
-  assert.equal(await page.locator('.moss-window-actions button[aria-label=工作区]').count(), 0);
-  await page.getByRole('button', { name: /^消息中心/ }).click();
+  const sidebar = page.locator('[data-sidebar-shell]');
+  await sidebar.getByRole('button', { name: '浏览器', exact: true }).waitFor();
+  assert.equal(await sidebar.getByRole('button', { name: '工作区', exact: true }).count(), 0);
+  await sidebar.getByRole('button', { name: /^消息中心/ }).click();
   await page.getByRole('dialog', { name: '消息中心', exact: true }).waitFor();
   await page.keyboard.press('Escape');
   const openLogout = async () => {
