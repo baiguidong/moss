@@ -1,5 +1,7 @@
 import { getAppKind } from '@/lib/app-discovery';
 import { ResourceTooltip } from '@/components/resource-tooltip';
+import { ScreenCaptureButton } from '@/components/chat/screen-capture-button';
+import { screenCaptureShortcuts } from '../../shared/screen-capture-shortcuts.mjs';
 import { AppToolSelectionContext, describeAppSelections, describeModeApps, getToolPickerItems, getAppToolServices, type ToolPickerItem, toolAppId, toolAppTitle } from '@/lib/app-tool-selection';
 import { getAppCategoryForApp } from '@/lib/app-categories';
 import { AppIcon } from '@/components/app-icon';
@@ -32,7 +34,6 @@ import {
   Paperclip,
   Plus,
   Send,
-  Scissors,
   Shrink,
   Square,
   Hammer,
@@ -960,14 +961,14 @@ export function ComposerPanel({
     }
   }, []);
 
-  const captureScreen = React.useCallback(async (hideMoss: boolean) => {
+  const captureScreen = React.useCallback(async (hideMoss: boolean, fullScreen = false) => {
     if (readOnlyReason || screenCaptureBusy) return;
     setScreenCaptureBusy(true);
     setAttachmentError('');
     try {
       const screenshot = window.mossWeb
         ? await captureWebScreen()
-        : await window.agentDesktop.screenCapture.start({ hideMoss });
+        : await window.agentDesktop.screenCapture.start({ hideMoss, fullScreen });
       if (screenshot) {
         setAttachments(prev => mergeFileAttachments(prev, [{ name: screenshot.name, path: screenshot.path }]));
         textareaRef.current?.focus();
@@ -981,7 +982,7 @@ export function ComposerPanel({
     } finally {
       setScreenCaptureBusy(false);
     }
-  }, [captureWebScreen, readOnlyReason, screenCaptureBusy]);
+  }, [captureWebScreen, readOnlyReason, screenCaptureBusy, setAttachments]);
 
   React.useEffect(() => {
     const onShortcut = (payload: { hideMoss: boolean }) => {
@@ -989,10 +990,12 @@ export function ComposerPanel({
     };
     const unsubscribe = window.agentDesktop.screenCapture?.onShortcut?.(onShortcut);
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || event.repeat || !event.altKey || !(event.metaKey || event.ctrlKey)) return;
-      if (event.key.toLowerCase() !== 'a' || readOnlyReason) return;
+      if (event.defaultPrevented || event.repeat || event.shiftKey || !event.altKey || readOnlyReason) return;
+      if (/Mac/.test(navigator.platform) ? !event.metaKey || event.ctrlKey : !event.ctrlKey || event.metaKey) return;
+      const shortcut = screenCaptureShortcuts.find(({ key }) => event.code === `Key${key}` || event.key.toUpperCase() === key);
+      if (!shortcut) return;
       event.preventDefault();
-      void captureScreen(event.shiftKey);
+      void captureScreen(shortcut.hideMoss);
     };
     window.addEventListener('keydown', onKeyDown, true);
     return () => {
@@ -1187,20 +1190,8 @@ export function ComposerPanel({
     setResourcePickerTab(tab);
   };
 
-  const isMacPlatform = typeof navigator !== 'undefined' && /Mac/.test(navigator.platform);
-  const hideScreenShortcut = isMacPlatform ? '⌘⌥⇧A' : 'Ctrl+Alt+Shift+A';
   const screenCaptureButton = (
-    <ResourceTooltip title="截图" details={window.mossWeb ? ['由浏览器选择要截取的屏幕'] : [`${hideScreenShortcut} 隐藏 Moss`]}>
-      <button
-        type="button"
-        className="session-composer-icon screen-capture-icon"
-        aria-label="截图"
-        disabled={screenCaptureBusy || Boolean(readOnlyReason)}
-        onClick={event => { void captureScreen(event.shiftKey); }}
-      >
-        <Scissors className={cn("size-4", screenCaptureBusy && "animate-pulse")} />
-      </button>
-    </ResourceTooltip>
+    <ScreenCaptureButton busy={screenCaptureBusy} disabled={Boolean(readOnlyReason)} onCapture={captureScreen} />
   );
 
   const newSessionAddMenu = (

@@ -121,19 +121,20 @@ function confirmationHtml() {
   return `<!doctype html>
 <html><head><meta charset="utf-8"><style>
   * { box-sizing: border-box; }
-  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #202124; }
-  body { color: #f5f5f5; font: 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-  main { display: flex; height: 100%; flex-direction: column; padding: 14px; gap: 12px; }
-  #preview { min-height: 0; flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden;
-    border: 1px solid rgba(255,255,255,.16); border-radius: 8px; background: #111; }
-  #preview img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
-  footer { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
-  button { border: 0; border-radius: 6px; padding: 7px 13px; color: #f5f5f5; background: #3b3d42; font: inherit; cursor: pointer; }
+  html, body, main { width: 100%; height: 100%; margin: 0; overflow: hidden; background: transparent; }
+  body { font: 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  main { position: relative; display: flex; align-items: center; justify-content: center; }
+  img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+  footer { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 6px; white-space: nowrap; opacity: 0; pointer-events: none; }
+  main:hover footer, main:focus-within footer { opacity: 1; pointer-events: auto; }
+  button { border: 0; border-radius: 6px; padding: 7px 13px; color: #f5f5f5; background: #3b3d42; font: inherit; cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0,0,0,.25); }
   button:hover { background: #51545b; }
   #save { color: #fff; background: #1677ff; }
   #save:hover { background: #3388ff; }
 </style></head><body>
-<main><div id="preview"><img id="image" alt="截图预览"></div>
+<main><img id="image" alt="截图预览" draggable="false">
 <footer><button id="cancel" type="button">取消</button><button id="save" type="button">保存到剪贴板</button></footer></main>
 <script>
 (() => {
@@ -211,15 +212,20 @@ export function createScreenCaptureController({
       previousOverlay.removeAllListeners('closed');
       previousOverlay.close();
     }
-    const bounds = state.display.bounds;
-    const width = 520;
-    const height = 390;
+    const bounds = state.display.workArea;
+    const size = image.getSize();
+    const scale = Math.min(1, Math.min(520, bounds.width) / size.width, Math.min(390, bounds.height) / size.height);
+    // Leave room for the hover controls even when the selection is very narrow.
+    const width = Math.min(bounds.width, Math.max(200, Math.round(size.width * scale)));
+    const height = Math.min(bounds.height, Math.max(48, Math.round(size.height * scale)));
     const overlay = new BrowserWindow({
       x: Math.round(bounds.x + Math.max(0, (bounds.width - width) / 2)),
       y: Math.round(bounds.y + Math.max(0, (bounds.height - height) / 2)),
       width,
       height,
       frame: false,
+      transparent: true,
+      roundedCorners: false,
       resizable: false,
       movable: false,
       minimizable: false,
@@ -227,9 +233,9 @@ export function createScreenCaptureController({
       fullscreenable: false,
       alwaysOnTop: true,
       skipTaskbar: true,
-      hasShadow: true,
+      hasShadow: false,
       show: false,
-      backgroundColor: '#202124',
+      backgroundColor: '#00000000',
       webPreferences: {
         preload: preloadPath,
         contextIsolation: true,
@@ -254,6 +260,17 @@ export function createScreenCaptureController({
       if (active === state) settle(state, null, null, true);
     });
     void overlay.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(confirmationHtml())}`);
+  }
+
+  function previewCapture(state, image) {
+    const dir = path.join(app.getPath('temp'), 'moss-screenshots');
+    fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+    const name = `screenshot-${Date.now()}.png`;
+    const filePath = path.join(dir, `${randomUUID()}-${name}`);
+    const bytes = image.toPNG();
+    fs.writeFileSync(filePath, bytes, { mode: 0o600 });
+    state.capture = { name, path: filePath, size: bytes.length };
+    showConfirmation(state, image);
   }
 
   function startNativeCapture(state) {
@@ -303,12 +320,13 @@ export function createScreenCaptureController({
     }
   }
 
-  async function capture({ hideMoss = false } = {}) {
+  async function capture({ hideMoss = false, fullScreen = false } = {}) {
     if (isWebHost) throw new Error('网页模式请使用浏览器的屏幕共享入口截图');
     if (active) return active.promise;
     const mainWindow = getMainWindow();
     if (!mainWindow || mainWindow.isDestroyed()) throw new Error('Moss 窗口不可用');
     await checkPermission();
+    if (active) return active.promise;
 
     const display = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
     const state = {
@@ -333,15 +351,20 @@ export function createScreenCaptureController({
         mainWindow.hide();
         await sleep(100);
       }
-      if (process.platform === 'darwin') {
+      if (process.platform === 'darwin' && !fullScreen) {
         startNativeCapture(state);
         return state.promise;
       }
-      const width = Math.min(1920, Math.max(1, Math.round(display.size.width)));
-      const height = Math.min(1080, Math.max(1, Math.round(display.size.height)));
+      const thumbnailSize = fullScreen ? {
+        width: Math.round(display.size.width * display.scaleFactor),
+        height: Math.round(display.size.height * display.scaleFactor),
+      } : {
+        width: Math.min(1920, Math.max(1, Math.round(display.size.width))),
+        height: Math.min(1080, Math.max(1, Math.round(display.size.height))),
+      };
       const sources = await desktopCapturer.getSources({
         types: ['screen'],
-        thumbnailSize: { width, height },
+        thumbnailSize,
         fetchWindowIcons: false,
       });
       const source = sources.find(item => String(item.display_id) === String(display.id) && !item.thumbnail.isEmpty())
@@ -349,6 +372,10 @@ export function createScreenCaptureController({
       if (!source || source.thumbnail.isEmpty()) throw new Error('未找到可截图的显示器');
       const captureDisplay = screen.getAllDisplays().find(item => String(item.id) === String(source.display_id)) || display;
       state.display = captureDisplay;
+      if (fullScreen) {
+        previewCapture(state, source.thumbnail);
+        return state.promise;
+      }
       state.source = source.thumbnail;
 
       const overlay = new BrowserWindow({
@@ -411,15 +438,12 @@ export function createScreenCaptureController({
     const width = clamp(Math.floor(Number(payload?.width) || 0), 1, size.width - x);
     const height = clamp(Math.floor(Number(payload?.height) || 0), 1, size.height - y);
     if (width < 4 || height < 4) return null;
-    const image = source.crop({ x, y, width, height });
-    const dir = path.join(app.getPath('temp'), 'moss-screenshots');
-    fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
-    const name = `screenshot-${Date.now()}.png`;
-    const filePath = path.join(dir, `${randomUUID()}-${name}`);
-    const bytes = image.toPNG();
-    fs.writeFileSync(filePath, bytes, { mode: 0o600 });
-    active.capture = { name, path: filePath, size: bytes.length };
-    showConfirmation(active, image);
+    try {
+      previewCapture(active, source.crop({ x, y, width, height }));
+    } catch (error) {
+      settle(active, null, error);
+      return null;
+    }
     return { ok: true };
   }
 

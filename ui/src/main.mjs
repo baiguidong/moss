@@ -89,6 +89,7 @@ import { createOfflineAwareFetch } from './remote-network-fetch.mjs';
 import { registerProcessOutputErrorHandlers } from './process-output.mjs';
 import { closeWindowBeforeQuit } from './desktop-quit.mjs';
 import { createScreenCaptureController } from './screen-capture.mjs';
+import { screenCaptureShortcuts } from './shared/screen-capture-shortcuts.mjs';
 const { app, BrowserWindow, WebContentsView, clipboard, desktopCapturer, dialog, nativeImage, nativeTheme, net, screen, session, shell, systemPreferences, Menu, protocol, webContents, powerMonitor, globalShortcut } = electron;
 registerProcessOutputErrorHandlers();
 import fs from 'node:fs';
@@ -981,8 +982,7 @@ app.whenReady().then(() => {
 app.once('will-quit', () => { void stallDiagnostics.stop(); });
 app.once('will-quit', () => {
   if (isWebHost || !globalShortcut) return;
-  globalShortcut.unregister('CommandOrControl+Alt+A');
-  globalShortcut.unregister('CommandOrControl+Alt+Shift+A');
+  for (const { accelerator } of screenCaptureShortcuts) globalShortcut.unregister(accelerator);
 });
 
 function isServerSignedIn() {
@@ -8845,14 +8845,12 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
   } else {
     createWindow();
     if (!selfTestTarget && globalShortcut) {
-      globalShortcut.register('CommandOrControl+Alt+A', () => {
-        if (!mainWindow || mainWindow.isDestroyed()) return;
-        mainWindow.webContents.send('screen-capture:shortcut', { hideMoss: false });
-      });
-      globalShortcut.register('CommandOrControl+Alt+Shift+A', () => {
-        if (!mainWindow || mainWindow.isDestroyed()) return;
-        mainWindow.webContents.send('screen-capture:shortcut', { hideMoss: true });
-      });
+      for (const { accelerator, hideMoss } of screenCaptureShortcuts) {
+        globalShortcut.register(accelerator, () => {
+          if (!mainWindow || mainWindow.isDestroyed()) return;
+          mainWindow.webContents.send('screen-capture:shortcut', { hideMoss });
+        });
+      }
     }
     if (!selfTestTarget) {
       initializeAutoUpdater();
