@@ -58,6 +58,7 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
+  DropdownMenuShortcut,
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
@@ -194,6 +195,8 @@ function buildTranscriptPlainText(messages: TranscriptRenderMessage[]): string {
   return parts.join("\n\n");
 }
 
+type SessionNavigation = { previous?: () => void; next?: () => void };
+
 export function SessionTabBar({
   title,
   projectName,
@@ -215,6 +218,8 @@ export function SessionTabBar({
   sessionInfo,
   onSideQuestion,
   onOutline,
+  onStepPrompt,
+  sessionNavigation,
   onRecap,
   onExport,
   isPinned = false,
@@ -247,6 +252,8 @@ export function SessionTabBar({
   sessionInfo?: React.ReactNode;
   onSideQuestion?: () => void;
   onOutline?: () => void;
+  onStepPrompt?: (direction: -1 | 1) => void;
+  sessionNavigation?: SessionNavigation;
   onRecap?: () => void;
   onExport?: () => Promise<void>;
   isPinned?: boolean;
@@ -350,6 +357,21 @@ export function SessionTabBar({
               {mobileBack && childSessions.length > 0 && <DropdownMenuItem onSelect={() => openPanel(onOpenWorkers)}><Activity />协作状态</DropdownMenuItem>}
               <DropdownMenuItem disabled={!onSideQuestion} onSelect={() => onSideQuestion && openPanel(onSideQuestion)}><MessageSquareText />侧问</DropdownMenuItem>
               <DropdownMenuItem disabled={!onOutline} onSelect={() => onOutline && openPanel(onOutline)}><ListTree />会话大纲</DropdownMenuItem>
+              {sessionNavigation && <DropdownMenuSub>
+                <DropdownMenuSubTrigger><ListTree />会话导航</DropdownMenuSubTrigger>
+                <DropdownMenuPortal>
+                  <DropdownMenuSubContent aria-label="会话导航" collisionPadding={8}>
+                    {([-1, 1] as const).map(direction =>
+                      <DropdownMenuItem key={direction} disabled={!onStepPrompt} onSelect={() => onStepPrompt?.(direction)}>
+                        {direction < 0 ? '上一个提问' : '下一个提问'}
+                        <DropdownMenuShortcut>{/Mac/.test(navigator.platform) ? '⌘⌥' : 'Ctrl+Alt+'}{direction < 0 ? '↑' : '↓'}</DropdownMenuShortcut>
+                      </DropdownMenuItem>)}
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem disabled={!sessionNavigation.previous} onSelect={sessionNavigation.previous}>上一个会话</DropdownMenuItem>
+                    <DropdownMenuItem disabled={!sessionNavigation.next} onSelect={sessionNavigation.next}>下一个会话</DropdownMenuItem>
+                  </DropdownMenuSubContent>
+                </DropdownMenuPortal>
+              </DropdownMenuSub>}
               {onRecap && <DropdownMenuItem onSelect={() => openPanel(onRecap)}><MessageSquareText />回顾会话</DropdownMenuItem>}
               <DropdownMenuItem disabled={!sessionInfo} onSelect={() => openPanel(() => setStatusOpen(true))}><Activity />会话状态</DropdownMenuItem>
               <DropdownMenuSeparator />
@@ -2537,6 +2559,7 @@ export function ChatArea({
   onSend,
   onStop,
   onOpenChildSession,
+  sessionNavigation,
   onInteraction,
   onRunCommand,
   onExport,
@@ -2648,6 +2671,7 @@ export function ChatArea({
   onRestoreInteraction?: (item: SessionInteraction) => void;
   interactions?: SessionInteraction[];
   onOpenChildSession?: (sessionId: string) => void;
+  sessionNavigation?: SessionNavigation;
   installedAssistants?: InstalledAssistant[];
   selectedAssistant?: InstalledAssistant | null;
   onSelectAssistant?: (assistant: InstalledAssistant) => void;
@@ -2934,6 +2958,8 @@ export function ChatArea({
     );
   }
 
+  const canStepPrompt = Boolean(sessionNavigation) && !appWorkbench.open && !showAgentTeamsWorkbench && !showCoordinatorWorkers
+    && messages.some(message => message.type === 'user_text');
   return (
     <AnswerBookmarksProvider sessionId={sessionAgentMode === "local" && !onReturnToParentSession ? sessionId : undefined} messages={messages}>
     <div className="@container/chat-pane relative flex h-full w-full min-h-0 min-w-0 flex-col overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(58,191,129,0.08),transparent_22%),var(--background)]">
@@ -2959,6 +2985,9 @@ export function ChatArea({
         sessionInfo={sessionInfo}
         onSideQuestion={onInteraction && !readOnlyReason ? () => setSideOpen(true) : undefined}
         onRecap={openRecap}
+        sessionNavigation={sessionNavigation}
+        onStepPrompt={canStepPrompt
+          ? direction => virtualListRef.current?.stepPrompt(direction) : undefined}
         onOutline={() => {
           appWorkbench.close();
           setAgentTeamsOpen(false);
@@ -3022,6 +3051,7 @@ export function ChatArea({
             key={sessionId || "default"}
             ref={virtualListRef}
             searchable={Boolean(sessionId && sessionAgentMode === 'local' && !appWorkbench.open)}
+            canStepPrompt={canStepPrompt}
             replyActions={sessionId && sessionAgentMode === 'local' && !onReturnToParentSession && !readOnlyReason && !conversationRequest ? {
               quote: quote => {
                 onChange(appendReplyQuote(value, quote));

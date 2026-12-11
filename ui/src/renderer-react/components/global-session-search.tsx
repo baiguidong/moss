@@ -84,6 +84,9 @@ export function GlobalSessionSearch({
 
   return createPortal(
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="搜索所有会话"
       className="fixed inset-0 z-[90] flex items-start justify-center bg-background/70 px-4 pt-[12vh] backdrop-blur-sm"
       onMouseDown={(event) => {
         if (event.currentTarget === event.target) onClose();

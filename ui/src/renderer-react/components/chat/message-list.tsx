@@ -1,6 +1,7 @@
 "use client";
 
 import { mossIconUrl } from '@/lib/moss-icon';
+import { nextPromptRow, promptShortcut } from "@/lib/conversation-step";
 import * as React from "react";
 import { SessionFind, SessionFindContext } from './session-find';
 import type { FindHit } from '@/lib/session-find';
@@ -553,6 +554,7 @@ function VirtuosoFooter({ context }: { context?: VirtualListContext }) {
 }
 
 export type VirtualMessageListHandle = {
+  stepPrompt: (direction: -1 | 1) => void;
   scrollToTop: (behavior?: "auto" | "smooth") => void;
   scrollToBottom: (behavior?: "auto" | "smooth", options?: { preserveSelection?: boolean }) => void;
   scrollToMessage: (messageId: string) => void;
@@ -637,7 +639,7 @@ export const VirtualMessageList = React.forwardRef<
     () => renderItems.reduce((sum, item) => sum + extractItemCopyText(item).length, 0),
     [renderItems],
   );
-  const { scrollerRef, isSelecting, selectionActive, increaseViewportBy, totalListHeightChanged } = useChatTextSelection(
+  const { scroller, scrollerRef, isSelecting, selectionActive, increaseViewportBy, totalListHeightChanged } = useChatTextSelection(
     renderItems.length, contentCharacters,
   );
   const followOutput = React.useCallback(
@@ -725,12 +727,15 @@ export const VirtualMessageList = React.forwardRef<
     if (highlightTimerRef.current !== null) window.clearTimeout(highlightTimerRef.current);
   }, []);
 
+  const steppedPrompt = React.useRef<string | null>(null);
   const scrollToTop = React.useCallback((behavior: "auto" | "smooth" = "smooth") => {
+    steppedPrompt.current = null;
     virtuosoRef.current?.scrollToIndex({ index: 0, align: "start", behavior });
   }, []);
 
   const scrollToBottom = React.useCallback((behavior: "auto" | "smooth" = "smooth", options?: { preserveSelection?: boolean }) => {
     if (options?.preserveSelection && isSelecting()) return;
+    steppedPrompt.current = null;
     virtuosoRef.current?.scrollToIndex({
       index: "LAST",
       align: "end",
@@ -739,6 +744,7 @@ export const VirtualMessageList = React.forwardRef<
   }, [isSelecting]);
 
   const scrollToMessage = React.useCallback((messageId: string) => {
+    steppedPrompt.current = null;
     let resolvedMessageId: string | null = null;
     const matches = (message: TranscriptRenderMessage) => {
       const matched = message.id === messageId || message.sourceMessageIds?.includes(messageId);
@@ -764,19 +770,21 @@ export const VirtualMessageList = React.forwardRef<
   }, []);
 
   const scrollToTool = React.useCallback((toolUseId: string) => {
+    steppedPrompt.current = null;
     const index = findToolRenderItemIndex(renderItemsRef.current, childToolCallsByParent, toolUseId);
     if (index >= 0) {
       virtuosoRef.current?.scrollToIndex({ index, align: "center", behavior: "smooth" });
     }
   }, [childToolCallsByParent]);
 
-  const navigateToConversationItem = React.useCallback((item: ConversationNavigationItem) => {
+  const navigateToConversationItem = React.useCallback((item: ConversationNavigationItem, immediate = false) => {
+    steppedPrompt.current = item.id;
     atBottomRef.current = false;
     setHighlightedMessageId(item.id);
     virtuosoRef.current?.scrollToIndex({
       index: item.renderIndex,
       align: "start",
-      behavior: Math.abs(item.renderIndex - visibleStartIndex) <= 8 ? "smooth" : "auto",
+      behavior: !immediate && Math.abs(item.renderIndex - visibleStartIndex) <= 8 ? "smooth" : "auto",
     });
     if (highlightTimerRef.current !== null) window.clearTimeout(highlightTimerRef.current);
     highlightTimerRef.current = window.setTimeout(() => {
@@ -785,12 +793,46 @@ export const VirtualMessageList = React.forwardRef<
     }, 1400);
   }, [visibleStartIndex]);
 
+  React.useEffect(() => {
+    const reset = () => { steppedPrompt.current = null; };
+    reset();
+    scroller?.addEventListener("wheel", reset, { passive: true });
+    scroller?.addEventListener("pointerdown", reset);
+    const resetAfterScrollKey = (event: KeyboardEvent) => {
+      if (!event.altKey && ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) reset();
+    };
+    window.addEventListener("keydown", resetAfterScrollKey);
+    return () => {
+      scroller?.removeEventListener("wheel", reset);
+      scroller?.removeEventListener("pointerdown", reset);
+      window.removeEventListener("keydown", resetAfterScrollKey);
+    };
+  }, [sessionId, scroller]);
+
+  const stepPrompt = React.useCallback((direction: -1 | 1) => {
+    if (!scroller) return;
+    const rows = scroller.querySelectorAll<HTMLElement>("[data-transcript-index]");
+    if (!rows.length) return;
+    const top = scroller.getBoundingClientRect().top;
+    const offsets = new Map<number, number>();
+    for (const row of rows) offsets.set(Number(row.dataset.transcriptIndex), row.getBoundingClientRect().top - top);
+    const target = nextPromptRow(conversationNavigationItems, direction, steppedPrompt.current, offsets,
+      Number(rows[0].dataset.transcriptIndex), Number(rows[rows.length - 1].dataset.transcriptIndex));
+    if (target) navigateToConversationItem(target, true);
+    else {
+      steppedPrompt.current = null;
+      setHighlightedMessageId(null);
+      scroller.scrollTop = direction < 0 ? 0 : scroller.scrollHeight;
+    }
+  }, [conversationNavigationItems, navigateToConversationItem, scroller]);
+
   React.useImperativeHandle(ref, () => ({
+    stepPrompt,
     scrollToTop,
     scrollToBottom,
     scrollToMessage,
     scrollToTool,
-  }), [scrollToBottom, scrollToMessage, scrollToTool, scrollToTop]);
+  }), [stepPrompt, scrollToBottom, scrollToMessage, scrollToTool, scrollToTop]);
 
   // followOutput only reacts to item-count changes; streaming grows the last
   // item's content without adding items, so keep following manually while the
@@ -888,6 +930,8 @@ export const VirtualMessageList = React.forwardRef<
           return (
           <div
             data-find-message={id}
+            data-transcript-index={index}
+            data-highlighted={highlightedMessageId === id || undefined}
             data-reply-selectable={item.kind === "message" && item.message.type === "assistant_text" || undefined}
             data-chat-message-list
             className={cn(
@@ -937,6 +981,7 @@ export const MessageListPane = React.forwardRef<
   {
     messages: TranscriptRenderMessage[];
     searchable?: boolean;
+    canStepPrompt?: boolean;
     workspace?: string;
     loading?: boolean;
     loadingStartTime?: number;
@@ -953,12 +998,13 @@ export const MessageListPane = React.forwardRef<
     latestMessageActions?: React.ReactNode;
     sessionShareAction?: React.ReactNode;
   }
->(function MessageListPane({ className, searchable, ...listProps }, ref) {
+>(function MessageListPane({ className, searchable, canStepPrompt, ...listProps }, ref) {
   const pane = React.useRef<HTMLDivElement>(null);
   const innerRef = React.useRef<VirtualMessageListHandle>(null);
   React.useImperativeHandle(
     ref,
     () => ({
+      stepPrompt: direction => innerRef.current?.stepPrompt(direction),
       scrollToTop: (behavior) => innerRef.current?.scrollToTop(behavior),
       scrollToBottom: (behavior, options) => innerRef.current?.scrollToBottom(behavior, options),
       scrollToMessage: (messageId) => innerRef.current?.scrollToMessage(messageId),
@@ -966,6 +1012,20 @@ export const MessageListPane = React.forwardRef<
     }),
     [],
   );
+  React.useEffect(() => {
+    if (!canStepPrompt) return;
+    const onKey = (event: KeyboardEvent) => {
+      const direction = promptShortcut(event, /Mac/.test(navigator.platform));
+      if (!direction || !pane.current?.getClientRects().length || pane.current.closest('[inert]')) return;
+      if (document.querySelector('[aria-modal="true"],[role="menu"][data-state="open"]')) return;
+      event.preventDefault();
+      event.stopPropagation();
+      innerRef.current?.stepPrompt(direction);
+    };
+    // A focused Radix trigger handles ArrowDown even with modifiers.
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [canStepPrompt]);
   const [findHit, setFindHit] = React.useState<FindHit>();
   const locateFind = React.useCallback((id: string) => innerRef.current?.scrollToMessage(id), []);
   const compactions = React.useMemo(() => listProps.messages.flatMap(message =>

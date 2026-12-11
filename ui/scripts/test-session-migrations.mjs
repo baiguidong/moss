@@ -18,6 +18,7 @@ const workspace = path.join(root, 'workspace');
 await fs.mkdir(workspace);
 const report = process.env.MOSS_ACCEPTANCE_OUTPUT;
 const recapMode = process.argv.includes('--recap');
+const stepMode = process.argv.includes('--conversation-step');
 const filterMode = process.argv.includes('--session-filter');
 const planReviewMode = process.argv.includes('--plan-review');
 const reviewText = '检查本地文件\n核对范围\n检查本地文件';
@@ -45,7 +46,7 @@ const model = createServer(async (req, res) => {
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw || '{}');
-  if ((filterMode || planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
+  if ((stepMode || filterMode || planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
   const held = holdRequest(body);
   if (held === true) return;
   if (held) await held;
@@ -448,6 +449,102 @@ async function testReplySelection() {
   await page.keyboard.press('Escape');
   await button('引用').waitFor({ state: 'hidden' });
   console.log('PASS Electron reply selection: real drag, first click, context menu, existing drafts, explicit side submission, session isolation and conversation mode');
+}
+
+async function testConversationStep() {
+  const create = async title => (await page.evaluate(title =>
+    window.agentDesktop.createSession({ title, workModeId: 'conversation' }), title)).summary;
+  const neighbor = await create('相邻草稿会话');
+  const session = await create('提问导航验收');
+  await openSession(session.title);
+  const questions = ['当前的迁移范围有哪些？', '哪些地方会影响历史会话？', '先看客户端的改动。', '需要覆盖哪些边界？', '怎么验证草稿保留？', '整理一下验收记录。'];
+  const longHistory = Array.from({ length: 90 }, (_, n) => '第' + n + '段 ' + '供导航验收的长回复。'.repeat(30));
+  modelAnswer = [...longHistory, '### 桌面验收记录', '1. 从末尾逐个回到较早的提问。\n2. 打开会话查找，检查方向键焦点。\n3. 切到相邻会话，再返回检查草稿。',
+    '### 复核范围', '本次使用本地会话，检查编辑中的草稿、已加载的历史和会话顺序。', '### 下一步', '逐项核对实际窗口中的操作结果。'].join('\n\n');
+  for (const prompt of questions) await page.evaluate(p => window.agentDesktop.send(p), { sessionId: session.id, prompt });
+  modelAnswer = undefined;
+  const before = requests.length;
+  const scroller = page.locator('[data-virtuoso-scroller]').first();
+  const composer = page.locator('[data-session-composer-input]');
+  const toolbar = page.getByRole('button', { name: '打开会话操作' });
+  const modifier = process.platform === 'darwin' ? 'Meta' : 'Control';
+  const key = dir => modifier + '+Alt+Arrow' + (dir === 1 ? 'Down' : 'Up');
+  const atPrompt = text => page.waitForFunction(text => {
+    const row = document.querySelector('[data-highlighted=true]');
+    if (!row || !row.innerText.includes(text)) return false;
+    const bounds = row.getBoundingClientRect();
+    const view = row.closest('[data-virtuoso-scroller]').getBoundingClientRect();
+    return bounds.top < view.bottom && bounds.bottom > view.top;
+  }, text);
+  const focusItem = async name => {
+    const item = page.getByRole('menuitem', { name, exact: true });
+    for (let i = 0; i < 20 && !await item.evaluate(el => el === document.activeElement); i++) await page.keyboard.press('ArrowDown');
+    assert.ok(await item.evaluate(el => el === document.activeElement), 'keyboard reaches ' + name);
+    return item;
+  };
+  const menu = async () => {
+    await toolbar.press('Enter');
+    const parent = await focusItem('会话导航');
+    await parent.press('ArrowRight');
+    await page.getByRole('menu', { name: '会话导航' }).waitFor();
+  };
+  await page.getByText(questions[0], { exact: true }).waitFor({ state: 'detached' });
+  await menu();
+  assert.equal(await page.getByRole('menuitem', { name: '上一个会话' }).getAttribute('aria-disabled'), 'true');
+  await capture('05-提问和会话导航');
+  await page.getByRole('menuitem', { name: '上一个提问' }).press('Enter');
+  await atPrompt(questions.at(-1));
+  await page.getByRole('menu').first().waitFor({ state: 'detached' });
+  for (const prompt of questions.slice(0, -1).reverse()) {
+    await page.keyboard.press(key(-1));
+    await atPrompt(prompt);
+  }
+  await page.keyboard.press(key(-1));
+  await page.waitForFunction(() => document.querySelector('[data-virtuoso-scroller]').scrollTop === 0);
+  for (const prompt of questions.slice(1)) {
+    await page.keyboard.press(key(1));
+    await atPrompt(prompt);
+  }
+  await page.keyboard.press(key(1));
+  await page.waitForFunction(() => {
+    const el = document.querySelector('[data-virtuoso-scroller]');
+    return el.scrollHeight - el.clientHeight - el.scrollTop < 2;
+  });
+  await page.keyboard.press(key(-1));
+  await atPrompt(questions.at(-1));
+
+  await composer.fill('切换后保留的草稿');
+  const beforeEditKey = await scroller.evaluate(el => el.scrollTop);
+  await composer.press(key(1));
+  assert.equal(await scroller.evaluate(el => el.scrollTop), beforeEditKey);
+  await composer.press(modifier + '+f');
+  const find = page.getByRole('textbox', { name: '查找会话正文' });
+  await find.press(key(-1));
+  assert.equal(await scroller.evaluate(el => el.scrollTop), beforeEditKey);
+  await find.press('Escape');
+  await composer.press(modifier + '+k');
+  const search = page.getByRole('dialog', { name: '搜索所有会话' });
+  await search.getByRole('button', { name: '关闭搜索' }).press(key(-1));
+  assert.equal(await scroller.evaluate(el => el.scrollTop), beforeEditKey);
+  await search.getByRole('button', { name: '关闭搜索' }).click();
+  const ignoredComposition = await toolbar.evaluate((el, mac) => el.dispatchEvent(new KeyboardEvent('keydown', {
+    key: 'ArrowUp', altKey: true, metaKey: mac, ctrlKey: !mac, isComposing: true, bubbles: true, cancelable: true,
+  })), modifier === 'Meta');
+  assert.ok(ignoredComposition);
+  assert.equal(await scroller.evaluate(el => el.scrollTop), beforeEditKey);
+
+  await menu();
+  await (await focusItem('下一个会话')).press('Enter');
+  await page.locator('span[title="' + neighbor.title + '"]').first().waitFor();
+  assert.equal(await composer.inputValue(), '');
+  await composer.fill('相邻会话自己的草稿');
+  await menu();
+  assert.equal(await page.getByRole('menuitem', { name: '下一个会话' }).getAttribute('aria-disabled'), 'true');
+  await (await focusItem('上一个会话')).press('Enter');
+  await page.locator('span[title="' + session.title + '"]').first().waitFor();
+  await page.waitForFunction(() => document.querySelector('[data-session-composer-input]').value === '切换后保留的草稿');
+  assert.equal(requests.length, before);
+  console.log('PASS Electron conversation navigation: keyboard menu, six virtualized prompts, both scroll boundaries, composer and search focus, modal and IME handling, session boundaries, draft restoration, no model requests');
 }
 
 async function testSessionFind() {
@@ -899,6 +996,7 @@ async function runPreviousMigrations() {
 try {
   await launch();
   if (process.argv.includes('--failure-preview')) await testFailurePreview();
+  else if (stepMode) await testConversationStep();
   else if (filterMode) await testSessionFilter();
   else if (planReviewMode) await testPlanReview();
   else if (suggestionMode) await testSuggestedSession();

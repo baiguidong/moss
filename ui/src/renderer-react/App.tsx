@@ -13,6 +13,7 @@ import { WebInteractions } from '@/components/web-interactions';
 import { WebAppPreviews } from '@/components/web-app-previews';
 import { WebAuthorizations } from '@/components/web-authorizations';
 import { WebComposerDraft } from '@/components/web-composer-draft';
+import { adjacentLocalSessions } from '@/lib/conversation-step';
 import { latestSessionInteractions, type InteractionKind, type InteractionDetails, type SessionInteraction } from '@/lib/session-interactions';
 import { composerIsEmpty, messageFromDraft, reconcileQueuedMessages, recoverQueuedMessages, stopQueuedMessages, withdrawMessage,
   type ComposerAttachment, type ComposerChoices, type ComposerDraft, type QueuedMessage } from '@/lib/composer-queue';
@@ -1811,6 +1812,15 @@ export default function App() {
     () => toSidebarSessions(summaries, pinnedIds),
     [summaries, pinnedIds, sessionAgentModes]
   );
+  const sessionNavigation = React.useMemo(() => {
+    const neighbors = adjacentLocalSessions(summaries, activeSessionId);
+    if (!neighbors) return;
+    const { previous, next } = neighbors;
+    return {
+      previous: previous ? () => { void openSession(previous); } : undefined,
+      next: next ? () => { void openSession(next); } : undefined,
+    };
+  }, [summaries, activeSessionId, openSession]);
   const activeChildSessions = React.useMemo(
     () => activeSessionId
       ? summaries.filter((session) => session.parentSessionId === activeSessionId && session.isSubAgent)
@@ -3702,6 +3712,7 @@ export default function App() {
             activeSessionId ? (
               <ChatArea
                 plainConversation={plainConversation}
+                sessionNavigation={sessionNavigation}
                 messages={chatMessages}
                 history={activeDetail?.id === activeSessionId ? activeDetail.history : undefined}
                 projectCreationReview={projectCreationDraft?.sessionId === activeSessionId && activeDetail?.projectCreationMode ? (
