@@ -2666,11 +2666,11 @@ export default function App() {
   }, [activeSessionId, composerIntent, activeDetail?.workspace, updateQueue]);
 
 
-  const handleApprovePlan = React.useCallback(async () => {
+  const handleApprovePlan = React.useCallback(async (requestedAt: number) => {
     if (!activeSessionId) return;
     setPlanDecisionBusy(true);
     try {
-      await window.agentDesktop.approvePlan({ sessionId: activeSessionId });
+      await window.agentDesktop.approvePlan({ sessionId: activeSessionId, requestedAt });
       const detail = await window.agentDesktop.getSession({ sessionId: activeSessionId });
       setActiveDetail(detail);
       setSummaries((prev) => upsertSummary(prev, detail));
@@ -2679,13 +2679,13 @@ export default function App() {
     }
   }, [activeSessionId]);
 
-  const handleRejectPlan = React.useCallback(async () => {
+  const handleRejectPlan = React.useCallback(async (requestedAt: number, feedback?: string) => {
     if (!activeSessionId) return;
     setPlanDecisionBusy(true);
     try {
-      const detail = await window.agentDesktop.rejectPlan({ sessionId: activeSessionId });
+      const detail = await window.agentDesktop.rejectPlan({ sessionId: activeSessionId, requestedAt, feedback });
       const nextDetail = await window.agentDesktop.getSession({ sessionId: activeSessionId });
-      setActiveDetail(nextDetail);
+      if (activeSessionIdRef.current === activeSessionId) setActiveDetail(nextDetail);
       setSummaries((prev) => upsertSummary(prev, detail?.summary || nextDetail));
     } finally {
       setPlanDecisionBusy(false);

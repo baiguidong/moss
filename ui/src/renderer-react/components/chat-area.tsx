@@ -66,6 +66,7 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { Textarea } from "@/components/ui/textarea";
+import { PlanReviewCard } from './chat/plan-review-card';
 import { McpFormCard } from './chat/mcp-form-card';
 import { appendReplyQuote } from './chat/reply-selection';
 import { MessageListPane, type VirtualMessageListHandle } from "@/components/chat/message-list";
@@ -397,60 +398,6 @@ export function SessionTabBar({
     </div>
   );
   return toolbarTarget ? createPortal(toolbar, toolbarTarget) : toolbar;
-}
-
-function PlanApprovalCard({
-  pendingPlanApproval,
-  busy,
-  onApprove,
-  onReject,
-}: {
-  pendingPlanApproval: PendingPlanApproval;
-  busy: boolean;
-  onApprove: () => void;
-  onReject: () => void;
-}) {
-  return (
-    <div className="rounded-[24px] border border-primary/25 bg-card/92 p-4 shadow-[0_18px_55px_-40px_rgba(0,0,0,0.75)]">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-[10px] uppercase tracking-[0.18em] text-primary">
-          执行计划待确认
-        </span>
-        <span className="text-xs text-muted-foreground">
-          批准后将启动独立子 Agent 执行
-        </span>
-      </div>
-      <p className="mt-3 text-sm leading-7 text-foreground">
-        <span className="font-medium">需求：</span>
-        {pendingPlanApproval.originalPrompt}
-      </p>
-      <div className="mt-3 overflow-hidden rounded-2xl border border-border/70 bg-background/75">
-        <div className="border-b border-border/70 px-3 py-2 text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-          已生成的计划
-        </div>
-        <pre className="max-h-[18rem] overflow-auto whitespace-pre-wrap break-words px-3 py-3 text-[12px] leading-6 text-foreground">
-          {pendingPlanApproval.plan}
-        </pre>
-      </div>
-      <div className="mt-4 flex flex-wrap gap-2">
-        <Button
-          className="rounded-full px-4"
-          onClick={onApprove}
-          disabled={busy}
-        >
-          {busy ? "正在执行..." : "批准并执行"}
-        </Button>
-        <Button
-          variant="outline"
-          className="rounded-full px-4"
-          onClick={onReject}
-          disabled={busy}
-        >
-          退回计划
-        </Button>
-      </div>
-    </div>
-  );
 }
 
 export function ComposerPanel({
@@ -2687,8 +2634,8 @@ export function ChatArea({
   onToggleLeftSidebar: () => void;
   mobileBack?: () => void;
   onToggleRightSidebar: () => void;
-  onApprovePlan: () => void;
-  onRejectPlan: () => void;
+  onApprovePlan: (requestedAt: number) => Promise<void>;
+  onRejectPlan: (requestedAt: number, feedback?: string) => Promise<void>;
   onSend: (files?: Array<{ name: string; path: string }>, workspace?: string, skills?: SkillMentionItem[], agent?: DesktopAgentDefinition) => void;
   onStop: () => void;
   onInteraction?: SendInteraction;
@@ -2744,7 +2691,7 @@ export function ChatArea({
     answers: Record<string, string>,
     annotations?: AskUserQuestionAnnotations,
   ) => Promise<void>;
-  onRejectToolPermission?: (request: AskUserQuestionRequest) => Promise<void>;
+  onRejectToolPermission?: (request: AskUserQuestionRequest, message?: string) => Promise<void>;
   questionRequest?: AskUserQuestionRequest | null;
   onSubmitQuestion?: AskUserQuestionCardProps["onSubmit"];
   onDiscussQuestion?: AskUserQuestionCardProps["onDiscuss"];
@@ -2894,11 +2841,12 @@ export function ChatArea({
                 onDiscuss={onDiscussQuestion}
               />
             ) : pendingPlanApproval ? (
-              <PlanApprovalCard
-                pendingPlanApproval={pendingPlanApproval}
+              <PlanReviewCard key={sessionId + "/" + pendingPlanApproval.requestedAt} reviewId={sessionId + "/" + pendingPlanApproval.requestedAt}
+                originalPrompt={pendingPlanApproval.originalPrompt} plan={pendingPlanApproval.plan}
                 busy={planDecisionBusy || loading}
-                onApprove={onApprovePlan}
-                onReject={onRejectPlan}
+                onApprove={() => onApprovePlan(pendingPlanApproval.requestedAt)}
+                onReject={() => onRejectPlan(pendingPlanApproval.requestedAt)}
+                onRevise={feedback => onRejectPlan(pendingPlanApproval.requestedAt, feedback)}
               />
             ) : undefined;
   const showAgentTeamsWorkbench = Boolean(

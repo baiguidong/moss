@@ -35,6 +35,7 @@ import { QueryEngine } from './QueryEngine.js'
 import { assembleToolPool, getAllBaseTools } from './tools.js'
 import { TEAMMATE_MESSAGE_TAG } from './constants/xml.js'
 import { MossMailTool } from './tools/MossMailTool/MossMailTool.js'
+import { getPlan } from './utils/plans.js'
 import { SuggestSessionTool } from './tools/MossTool/SuggestSessionTool.js'
 import { createProjectMemoryTool, createProjectResultTool, type ProjectMemoryProvider, type ProjectResultProvider } from './tools/ProjectMemoryTool/ProjectMemoryTool.js'
 import { createProjectCreationTool, type ProjectCreationProvider } from './tools/ProjectCreationTool/ProjectCreationTool.js'
@@ -1173,7 +1174,9 @@ export class ClaudeSession {
       )
       if (hookDecision) return hookDecision
 
-      const decision = await onPermissionRequest(tool.name, requestInput, {
+      const reviewedPlan = tool.name === 'ExitPlanMode' ? getPlan(ctx.agentId) : null
+      const displayedInput = reviewedPlan === null ? requestInput : { ...requestInput, plan: reviewedPlan }
+      const decision = await onPermissionRequest(tool.name, displayedInput, {
         suggestions: permissionDecision.suggestions,
         blockedPath: permissionDecision.blockedPath,
         toolUseId: id,
@@ -1198,6 +1201,11 @@ export class ClaudeSession {
         }))
       }
 
+      if (reviewedPlan !== null && decision && typeof decision !== 'boolean' && decision.behavior === 'allow') {
+        if (getPlan(ctx.agentId) !== reviewedPlan) return { behavior: 'deny', message: '计划正文已更新，请重新提交评审。' }
+        // The desktop displays a snapshot. Approving it does not edit the plan file.
+        return normalizeDesktopPermissionDecision({ ...decision, updatedInput: requestInput }, requestInput)
+      }
       return normalizeDesktopPermissionDecision(decision, requestInput)
     }
 

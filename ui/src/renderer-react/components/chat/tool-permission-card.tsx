@@ -12,6 +12,7 @@ import {
   TerminalSquare,
   X,
 } from "lucide-react";
+import { PlanReviewCard } from "./plan-review-card";
 import { DiffViewer } from "@/components/chat/diff-viewer";
 import { copyToClipboard } from "@/components/chat/clipboard";
 import type {
@@ -26,7 +27,7 @@ type Props = {
     answers: Record<string, string>,
     annotations?: AskUserQuestionAnnotations,
   ) => Promise<void>;
-  onReject: (request: AskUserQuestionRequest) => Promise<void>;
+  onReject: (request: AskUserQuestionRequest, message?: string) => Promise<void>;
 };
 
 type ToolKind = "edit" | "write" | "read" | "bash" | "web" | "other";
@@ -145,6 +146,9 @@ export function ToolPermissionCard({ request, onSubmit, onReject }: Props) {
   );
   const fallbackDetail = detail || (Object.keys(input).length > 0 ? JSON.stringify(input, null, 2) : "");
 
+  if (toolName === "ExitPlanMode" && question && primaryOption) return <PlanReviewCard key={request.requestId} reviewId={request.sessionId + "/" + request.requestId}
+    plan={typeof input.plan === "string" ? input.plan : ""} onApprove={() => onSubmit(request, { [question.question]: primaryOption.label })}
+    onReject={() => onReject(request)} onRevise={feedback => onReject(request, feedback)} />;
   return (
     <section
       role="group"

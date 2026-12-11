@@ -18,6 +18,10 @@ const workspace = path.join(root, 'workspace');
 await fs.mkdir(workspace);
 const report = process.env.MOSS_ACCEPTANCE_OUTPUT;
 const recapMode = process.argv.includes('--recap');
+const planReviewMode = process.argv.includes('--plan-review');
+const reviewText = '检查本地文件\n核对范围\n检查本地文件';
+let planStage = '';
+let fixturePlanFile;
 const suggestionMode = process.argv.includes('--suggest-session');
 const queueMode = process.argv.includes('--queue-now');
 const selectionMode = process.argv.includes('--reply-selection');
@@ -40,7 +44,7 @@ const model = createServer(async (req, res) => {
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw || '{}');
-  if ((suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
+  if ((planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
   const held = holdRequest(body);
   if (held === true) return;
   if (held) await held;
@@ -60,6 +64,24 @@ const model = createServer(async (req, res) => {
       } else {
         formSteps.set(tag, 'requested');
         formToolCall = { name: formTool, input: { tag } };
+      }
+    }
+  }
+  if (planReviewMode && planStage && body.stream) {
+    const text = JSON.stringify(body.messages);
+    const file = /(?:create your plan at |plan file already exists at )([^"\n]*?\.md)/i.exec(text)?.[1];
+    if (file && planStage === 'write') {
+      fixturePlanFile = file;
+      formToolCall = {name:'Write',input:{file_path:file,content:reviewText}};
+      planStage = 'exit';
+    } else if (planStage === 'revise' && fixturePlanFile) {
+      formToolCall = {name:'Write',input:{file_path:fixturePlanFile,content:modelAnswer}};
+      planStage = 'exit';
+    } else if (planStage === 'exit' || planStage === 'discover') {
+      if (body.tools?.some(t=>t.name==='ExitPlanMode')) {
+        formToolCall = {name:'ExitPlanMode',input:{}};planStage='';
+      } else if (planStage === 'exit') {
+        formToolCall = {name:'ToolSearch',input:{query:'select:ExitPlanMode'}};planStage='discover';
       }
     }
   }
@@ -86,7 +108,7 @@ async function launch() {
   const id = randomUUID();
   target = await launchTestInstance({ run: { id, directory: root, home }, executable: process.env.MOSS_TEST_ELECTRON || path.join(ui, 'node_modules/electron/dist/Electron.app/Contents/MacOS/Electron'),
     args: [ui], cwd: ui,
-    env: formMode ? { ...process.env, ENABLE_TOOL_SEARCH: 'true', MCP_ELICITATION_TIMEOUT: '12000' } : process.env,
+    env: planReviewMode ? {...process.env, CLAUDE_CONFIG_DIR:path.join(root,"claude"), ENABLE_TOOL_SEARCH:"true"} : formMode ? { ...process.env, ENABLE_TOOL_SEARCH: 'true', MCP_ELICITATION_TIMEOUT: '12000' } : process.env,
     settings: { ...(formMode ? { mcp: { servers: { localform: { enabled: true, config: {
       type: 'stdio', command: process.execPath, args: [path.join(ui, 'tests/fixtures/mcp-form-server.mjs'), formLog, disconnectForm],
     } } } } } : {}), localModelEnabled: true, agentMode: 'local', language: 'chinese', model: 'test-model', apiKey: 'fixture', url: 'http://127.0.0.1:' + model.address().port + '/v1' },
@@ -112,6 +134,66 @@ async function capture(name) {
   await fs.mkdir(report, { recursive: true });
   await page.screenshot({ animations: 'disabled', path: path.join(report, name + '.png') });
 }
+async function testPlanReview() {
+  const create=async (title,permissionMode)=>(await page.evaluate(p=>window.agentDesktop.createSession(p),{workspace,title,permissionMode})).summary;
+  const card=page.getByRole('region',{name:'计划评审'});
+  const revised='已修订：先核对编码，再补充回归。';
+  const review=async (permission=false) => {
+    const pre=card.locator('pre');
+    await pre.waitFor();
+    assert.equal(await pre.innerText(),reviewText);
+    const annotate=async (last,note)=>{
+      await pre.evaluate((el,last)=>{
+        const text=el.firstChild; const from=last?text.textContent.lastIndexOf('检查本地文件'):0;
+        const range=document.createRange();range.setStart(text,from);range.setEnd(text,from+'检查本地文件'.length);
+        getSelection().removeAllRanges();getSelection().addRange(range);
+        el.dispatchEvent(new MouseEvent('mouseup',{bubbles:true}));
+      },last);
+      const field=card.getByRole('textbox',{name:'选段批注'});
+      await field.fill(note);
+      await field.dispatchEvent('keydown',{key:'Enter',isComposing:true});await field.dispatchEvent('keyup',{key:'Enter',isComposing:true});
+      await card.getByRole('button',{name:'添加批注'}).click();
+    };
+    await annotate(false,'核对编码');await annotate(true,'补充回归');
+    await card.getByRole('textbox',{name:'整体反馈'}).fill('优先兼容旧版本');
+    assert.ok(await card.getByRole('button',{name:'批准并执行'}).isDisabled());
+    await capture('03-计划选段反馈');
+    modelAnswer=revised;
+    if(permission) planStage='revise';
+    await card.getByRole('button',{name:'反馈后继续规划'}).press('Enter');
+  };
+  const legacy=await create('原有待审计划','default');
+  await openSession(legacy.title);modelAnswer=reviewText;
+  const original=await page.evaluate(p=>window.agentDesktop.send(p),{sessionId:legacy.id,prompt:'制定检查方案',mode:'plan'});
+  const version=original.pendingPlanApproval.requestedAt;
+  let before=requests.length;
+  pendingTool = {name:'Write',input:{file_path:path.join(workspace,'must-not-write.txt'),content:'unexpected'}};
+  await review();
+  await card.getByRole('alert').waitFor();
+  await assert.rejects(fs.stat(path.join(workspace,'must-not-write.txt')), {code:'ENOENT'});
+  assert.equal(await card.locator('pre').innerText(),reviewText);
+  before=requests.length;
+  await card.getByRole('button',{name:'反馈后继续规划'}).click();
+  await card.locator('pre').filter({hasText:revised}).waitFor();
+  assert.equal(requests.length,before+1);
+  assert.ok(JSON.stringify(requests.at(-1).messages).includes('优先兼容旧版本'));
+  await assert.rejects(page.evaluate(p=>window.agentDesktop.rejectPlan(p),{sessionId:legacy.id,requestedAt:version,feedback:'过期批注'}),/计划已更新/);
+  await card.getByRole('button',{name:'退回计划'}).click();await card.waitFor({state:'hidden'});
+  const normal=await create('权限计划评审','plan');await openSession(normal.title);
+  planStage='write';
+  const field=page.locator('[data-session-composer-input]');await field.fill('审核计划原文');await field.press('Enter');
+  await review(true);
+  await card.locator('pre').filter({hasText:revised}).waitFor();
+  assert.ok(await card.getByRole('button',{name:'批准并执行'}).isEnabled());
+  await card.getByRole('button',{name:'退回计划'}).click();
+  await card.waitFor({state:'hidden'});
+  for(let n=0;n<200&&!requests.some(r=>r.messages?.some(m=>Array.isArray(m.content)&&m.content.some(b=>b.type==='tool_result'&&JSON.stringify(b).includes('补充回归'))));n++) await page.waitForTimeout(50);
+  const results=requests.flatMap(r=>r.messages??[]).flatMap(m=>Array.isArray(m.content)?m.content:[])
+    .filter(b=>b.type==='tool_result'&&JSON.stringify(b).includes('优先兼容旧版本'));
+  assert.ok(results.some(b=>b.is_error && JSON.stringify(b).includes('核对编码') && JSON.stringify(b).includes('补充回归')));
+  console.log('PASS Electron plan selection, repeated text, IME, two distinct paths, single revision and stale rejection');
+}
+
 async function testSuggestedSession() {
   const create = async p => (await page.evaluate(p => window.agentDesktop.createSession(p),p)).summary;
   const sessions = () => page.evaluate(() => window.agentDesktop.listSessions());
@@ -781,6 +863,7 @@ async function runPreviousMigrations() {
 try {
   await launch();
   if (process.argv.includes('--failure-preview')) await testFailurePreview();
+  else if (planReviewMode) await testPlanReview();
   else if (suggestionMode) await testSuggestedSession();
   else if (recapMode) await testRecap();
   else if (formMode) await testMcpForm();

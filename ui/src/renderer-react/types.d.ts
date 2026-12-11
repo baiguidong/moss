@@ -1666,8 +1666,8 @@ declare global {
         apps?: Array<{ id: string; name?: string; displayName?: string; description?: string; icon?: string }>;
       }>;
       sessionInteraction: (payload: { sessionId: string; action: 'steer' | 'side_question' | 'cancel_side' | 'inspect'; id: string; prompt?: string; details?: import('./lib/session-interactions').InteractionDetails }) => Promise<{ status: string; id: string }>;
-      approvePlan: (payload: SessionRequest) => Promise<PlanDecisionResult>;
-      rejectPlan: (payload: SessionRequest) => Promise<PlanDecisionResult>;
+      approvePlan: (payload: SessionRequest & { requestedAt?: number }) => Promise<PlanDecisionResult>;
+      rejectPlan: (payload: SessionRequest & { requestedAt?: number; feedback?: string }) => Promise<PlanDecisionResult>;
       answerQuestion: (payload: AnswerQuestionRequest) => Promise<ControlResult>;
       rejectQuestion: (payload: RejectQuestionRequest) => Promise<ControlResult>;
       abort: (payload: AbortRequest) => Promise<AbortResult>;

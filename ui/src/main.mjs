@@ -4701,6 +4701,7 @@ function buildAskUserQuestionUpdatedInput(input, answers, annotations) {
 }
 
 function validateSessionToolUse(sessionRecord, toolName, input) {
+  if (sessionRecord.planTextOnly) return { behavior: 'deny', message: '本轮仅提交计划文本。' };
   if (sessionRecord?.projectCreationMode && !PROJECT_CREATION_TOOLS.includes(toolName)) return { behavior: 'deny', message: '项目创建会话仅支持查找资源、提问和更新方案。' };
   if (sessionRecord?.appTestRunId) return validateTestToolUse(sessionRecord, appTestingHost.isControllerActive(sessionRecord), toolName, input);
   const channelPolicy = isAppScopedSession(sessionRecord) ? normalizeAppScopedPolicy(sessionRecord.channelRuntimePolicy) : sessionRecord?.channelRuntimePolicy;
@@ -11642,6 +11643,7 @@ async function sendAgentPromptNow(event, {
   visualizationAnnotation,
 }, {
   allowBusyQueue = false,
+  planRevision,
   precedingInputs,
   explicitProjectTask = false,
   sourceChannel = 'desktop',
@@ -11847,14 +11849,16 @@ async function sendAgentPromptNow(event, {
     }
   }
 
-  if (isPlanOnly && sessionRecord.pendingPlanApproval) {
+  const previousPlan = sessionRecord.pendingPlanApproval;
+  if (planRevision && previousPlan?.requestedAt !== planRevision.requestedAt) throw new Error('计划已更新，请重新查看。');
+  if (isPlanOnly && previousPlan && !planRevision) {
     throw new Error('There is already a pending plan awaiting approval.');
   }
 
   const promptSpill = trimmedPrompt
     ? await maybeSpillLargePromptToWorkspace(sessionRecord, trimmedPrompt)
     : null;
-  const effectivePrompt = enterprisePrompt ?? (promptSpill
+  const effectivePrompt = planRevision ? [previousPlan.originalPrompt, previousPlan.plan, trimmedPrompt].join('\n\n') : enterprisePrompt ?? (promptSpill
     ? buildLargePromptRuntimePrompt(promptSpill)
     : trimmedPrompt);
   const visibleUserPrompt = promptSpill
@@ -11910,15 +11914,17 @@ async function sendAgentPromptNow(event, {
   const runtimePrompt = promptText;
 
   controllerSignal?.throwIfAborted();
+  const planHistoryStart = isPlanOnly ? sessionRecord.history.length : 0;
+  if (isPlanOnly) sessionRecord.planTextOnly = true;
   const turn = await runSessionPrompt({ sessionRecord, sender, runtimePrompt, visibleUserPrompt,
     precedingInputs, enableQueuedHandoff: sourceChannel === 'desktop', channelTurnId,
-    explicitProjectTask, selectedSkills: isPlanOnly ? [] : skills,
+    explicitProjectTask, selectedSkills: isPlanOnly ? [] : skills, failOnApiError: Boolean(planRevision),
     clientMessageId, onAccepted, onRuntimeMessage,
     attachments: visibleAttachments, resources: appResources,
     preparedTools: isPlanOnly ? [] : preparedApp?.tools || [], composerContext: appContext,
     visualizationAnnotation: preparedAnnotation?.annotation,
     runtimeSystemPrompt, controllerSignal,
-  });
+  }).finally(() => { if (isPlanOnly) delete sessionRecord.planTextOnly; });
   if (controllerSignal?.aborted || turn.interrupted) return { ok: true, sessionId, interrupted: true };
 
   // Deletion can race with a runtime that finishes successfully. Do not run
@@ -11965,7 +11971,7 @@ async function sendAgentPromptNow(event, {
 
   if (isPlanOnly) {
     // Check if agent used any tools - if so, it didn't follow the plan-only instruction
-    const usedTools = sessionRecord.history.some((msg) => {
+    const usedTools = sessionRecord.history.slice(planHistoryStart).some((msg) => {
       if (msg.type === 'user') {
         const content = msg.message && msg.message.content;
         return Array.isArray(content) && content.some((block) => block && block.type === 'tool_result');
@@ -11977,6 +11983,7 @@ async function sendAgentPromptNow(event, {
       return false;
     });
     if (usedTools) {
+      if (planRevision) throw new Error('本轮使用了工具，未能修订计划，请重试。');
       sessionRecord.busy = false;
       sessionRecord.preview = '';
       pushSessionHistoryEvent(sessionRecord, {
@@ -11999,19 +12006,25 @@ async function sendAgentPromptNow(event, {
     if (!planText) {
       throw new Error('Planner did not return a usable plan.');
     }
-    // Plan mode: store plan in history but don't show approval card - treat like normal conversation
+    if (planRevision) {
+      if (sessionRecord.pendingPlanApproval?.requestedAt !== planRevision.requestedAt) throw new Error('计划已更新，请重新查看。');
+      const result = sessionRecord.history.slice(planHistoryStart).findLast(entry => entry.type === 'result');
+      if (result?.is_error || (result?.subtype && result.subtype !== 'success')) throw new Error('计划修订失败，请重试。');
+      await respondToPlanDecision(event, sessionId, false, planRevision.requestedAt);
+    }
+    const originalPrompt = planRevision ? previousPlan.originalPrompt : trimmedPrompt;
     const planRequestedAt = Date.now();
     pushSessionHistoryEvent(sessionRecord, {
       type: 'app_plan_state',
       kind: 'plan',
       state: 'awaiting_approval',
-      originalPrompt: trimmedPrompt,
+      originalPrompt,
       plan: planText,
       timestamp: planRequestedAt,
     }, sender);
     const pendingPlanApproval = {
       kind: 'plan',
-      originalPrompt: trimmedPrompt,
+      originalPrompt,
       plan: planText,
       requestedAt: planRequestedAt,
     };
@@ -12187,6 +12200,9 @@ async function applyPlanApprovalDecision(sessionId, allowed, sender = null) {
 
 async function resolveDurableAppDecision(decision, { allowed, context }) {
   if (decision.kind === 'plan_approval') {
+    if (decision.payload?.requestedAt !== undefined && getSessionRecord(decision.sessionId).pendingPlanApproval?.requestedAt !== decision.payload.requestedAt) {
+      throw new Error('该计划已被替换。');
+    }
     return applyPlanApprovalDecision(decision.sessionId, allowed);
   }
   if (decision.kind === 'agent_mail_approval') {
@@ -12201,7 +12217,10 @@ async function resolveDurableAppDecision(decision, { allowed, context }) {
   throw new Error('This decision is no longer attached to a live Moss action.');
 }
 
-async function respondToPlanDecision(event, sessionId, allowed) {
+async function respondToPlanDecision(event, sessionId, allowed, requestedAt) {
+  if (requestedAt !== undefined && getSessionRecord(sessionId).pendingPlanApproval?.requestedAt !== requestedAt) {
+    throw new Error('计划已更新，请重新查看。');
+  }
   const decision = desktopStateStore.findPendingDecision(sessionId, 'plan_approval');
   if (decision && appDecisionBroker) {
     await appDecisionBroker.respond({
@@ -12218,13 +12237,19 @@ async function respondToPlanDecision(event, sessionId, allowed) {
   return applyPlanApprovalDecision(sessionId, allowed, event?.sender || null);
 }
 
-ipcMain.handle('agent:approve-plan', (event, { sessionId }) => (
-  respondToPlanDecision(event, sessionId, true)
+ipcMain.handle('agent:approve-plan', (event, { sessionId, requestedAt }) => (
+  respondToPlanDecision(event, sessionId, true, requestedAt)
 ));
 
-ipcMain.handle('agent:reject-plan', (event, { sessionId }) => (
-  respondToPlanDecision(event, sessionId, false)
-));
+ipcMain.handle('agent:reject-plan', async (event, { sessionId, requestedAt, feedback }) => {
+  if (!feedback?.trim()) return respondToPlanDecision(event, sessionId, false, requestedAt);
+  if (!Number.isFinite(requestedAt)) throw new Error('缺少待审计划版本。');
+  const result = await sendAgentPrompt(event, { sessionId, mode: 'plan', prompt: feedback.trim() }, {
+    sourceChannel: 'plan-review', planRevision: { requestedAt },
+  });
+  if (!result.ok || result.interrupted) throw new Error(result.error || '计划修订已停止。');
+  return result;
+});
 
 ipcMain.handle('coordinator:list-tasks', async (_event, { sessionId }) => {
   // List in-process teammate tasks from the coordinator session's runtime
