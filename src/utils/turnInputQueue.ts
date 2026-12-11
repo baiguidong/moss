@@ -24,3 +24,10 @@ export class TurnInputQueue {
     for (const entry of this.entries.splice(0)) entry.onState('cancelled')
   }
 }
+
+/** The foreground tool may register after the user already requested delivery. */
+export function onQueuedHandoff(signal: AbortSignal | undefined, background: () => void) {
+  if (signal?.aborted) background()
+  else signal?.addEventListener('abort', background, { once: true })
+  return () => signal?.removeEventListener('abort', background)
+}

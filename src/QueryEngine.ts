@@ -349,7 +349,17 @@ export class QueryEngine {
 
   async *submitMessage(
     prompt: string | ContentBlockParam[],
-    options?: { uuid?: string; isMeta?: boolean; mode?: PromptInputMode; preparedTools?: string[]; projectAgreementContext?: string; onInputRecorded?: () => void },
+    options?: {
+      uuid?: string
+      isMeta?: boolean
+      mode?: PromptInputMode
+      preparedTools?: string[]
+      projectAgreementContext?: string
+      onInputRecorded?: () => void
+      precedingInputs?: { text: string; uuid: string }[]
+      onModelWait?: (waiting: boolean) => void
+      queuedHandoffSignal?: AbortSignal
+    },
   ): AsyncGenerator<SDKMessage, void, unknown> {
     const plainConversation = this.config.plainConversation === true
     if (plainConversation && typeof prompt !== 'string') throw new Error('对话模式仅支持文本。')
@@ -636,6 +646,9 @@ export class QueryEngine {
     }
 
     // Push new messages, including user input and any attachments
+    for (const entry of options?.precedingInputs ?? []) {
+      this.mutableMessages.push(createUserMessage({ content: entry.text, uuid: entry.uuid }))
+    }
     this.mutableMessages.push(...messagesFromUserInput)
 
     // Update params to reflect updates from processing /slash commands
@@ -906,6 +919,7 @@ export class QueryEngine {
     const taskInbox = getSessionRuntimeContext()?.taskInbox
     let inlineReceipt: ReturnType<typeof nextTaskNotification>
     processUserInputContext = { ...processUserInputContext,
+      queuedHandoffSignal: options?.queuedHandoffSignal,
       takePendingUserMessages: closeIfEmpty => {
         const receipt = nextTaskNotification(taskInbox, this.mutableMessages)
         const inputs = this.turnInputs.take(closeIfEmpty && !receipt)
@@ -935,6 +949,7 @@ export class QueryEngine {
         effortValue: getAppState().effortValue,
       },
     }) : query({
+      onModelWait: options?.onModelWait,
       messages,
       systemPrompt,
       userContext,

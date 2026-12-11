@@ -434,6 +434,8 @@ export function getAuthDebugSnapshot() {
 export type PermissionMode = ExternalPermissionMode | 'allow-all'
 
 type DesktopTurnOptions = {
+  precedingInputs?: { text: string; uuid: string }[]
+  queuedHandoff?: { signal: AbortSignal; yieldModel: () => void }
   userMessageId?: string
   preparedTools?: string[]
   presentationTurn?: { id: string; sessionId: string; epoch?: string }
@@ -817,6 +819,7 @@ async function resolveResumeSourceJsonlFile(
 }
 
 export class ClaudeSession {
+  readonly supportsQueuedHandoff = true
   readonly sessionId: string
 
   #engine: QueryEngine | null = null
@@ -1364,7 +1367,20 @@ export class ClaudeSession {
     const combinedSignal = signal
       ? AbortSignal.any([signal, internalAbort.signal])
       : internalAbort.signal
-    const interruptEngine = () => this.#interruptEngine()
+    const queuedHandoff = turnOptions?.queuedHandoff
+    let modelWaiting = false
+    const yieldIfWaiting = () => {
+      if (modelWaiting && queuedHandoff?.signal.aborted) queuedHandoff.yieldModel()
+    }
+    queuedHandoff?.signal.addEventListener('abort', yieldIfWaiting, { once: true })
+    const onModelWait = (waiting: boolean) => {
+      modelWaiting = waiting
+      yieldIfWaiting()
+    }
+    const interruptEngine = () => {
+      if (combinedSignal.reason === 'send-queued-now') this.#engine?.interrupt()
+      else this.#interruptEngine()
+    }
     combinedSignal.addEventListener('abort', interruptEngine, { once: true })
     try {
       if (this.#disposed) throw new Error('Session has been disposed')
@@ -1577,6 +1593,9 @@ export class ClaudeSession {
                     uuid,
                     mode,
                     onInputRecorded,
+                    onModelWait: queuedHandoff ? onModelWait : undefined,
+                    queuedHandoffSignal: queuedHandoff?.signal,
+                    precedingInputs: uuid && uuid === turnOptions?.userMessageId ? turnOptions.precedingInputs : undefined,
                     preparedTools: turnOptions?.preparedTools,
                     projectAgreementContext: turnOptions?.projectAgreementContext,
                   })
@@ -1674,7 +1693,9 @@ export class ClaudeSession {
                     break
                   }
 
+                  onModelWait(true)
                   await sleep(hasTeamMembers ? 250 : 100, waitSignal, { unref: true })
+                  onModelWait(false)
                 }
 
                 if (finalResult) {
@@ -1693,6 +1714,7 @@ export class ClaudeSession {
         ),
       )
     } finally {
+      queuedHandoff?.signal.removeEventListener('abort', yieldIfWaiting)
       this.#engine?.closeTurnInputs()
       combinedSignal.removeEventListener('abort', interruptEngine)
       logForDiagnosticsNoPII('info', 'local_agent_send_completed', {

@@ -17,6 +17,9 @@ const workspace = path.join(root, 'workspace');
 await fs.mkdir(workspace);
 const report = process.env.MOSS_ACCEPTANCE_OUTPUT;
 const recapMode = process.argv.includes('--recap');
+const queueMode = process.argv.includes('--queue-now');
+let pendingTool;
+let nextInputTokens = 1;
 const requests = [];
 let holdRequest = () => false;
 let pendingWrite;
@@ -26,20 +29,25 @@ const model = createServer(async (req, res) => {
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw || '{}');
-  if (recapMode && body.stream) requests.push(body);
-  if (holdRequest(body)) return;
+  if ((recapMode || queueMode) && body.stream) requests.push(body);
+  const held = holdRequest(body);
+  if (held === true) return;
+  if (held) await held;
   if (body.stream) lastPromptMessages = body.messages;
   const write = body.stream && body.tools?.some(tool => tool.name === 'Write') && pendingWrite;
   if (write) pendingWrite = null;
-  const block = write ? { type: 'tool_use', id: randomUUID(), name: 'Write', input: {} } : { type: 'text', text: '' };
-  const message = { id: randomUUID(), type: 'message', role: 'assistant', model: body.model, content: [], usage: { input_tokens: 1, output_tokens: 1 } };
+  const tool = write ? { name: 'Write', input: write } : body.stream && pendingTool && body.tools?.some(t => t.name === pendingTool.name) ? pendingTool : undefined;
+  if (tool === pendingTool) pendingTool = null;
+  const block = tool ? { type: 'tool_use', id: randomUUID(), name: tool.name, input: {} } : { type: 'text', text: '' };
+  const message = { id: randomUUID(), type: 'message', role: 'assistant', model: body.model, content: [], usage: { input_tokens: nextInputTokens, output_tokens: 1 } };
+  if (body.stream) nextInputTokens = 1;
   if (!body.stream) { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify({ ...message, content: [{ type: 'text', text: answer }], stop_reason: 'end_turn' })); return; }
   const response = recapMode && JSON.stringify(body.messages?.at(-1)).includes('会话回顾')
     ? '已将发布目标改为预览版，构建已验证。下一步等待审批后签名。' : answer;
   const events = [
     { type: 'message_start', message }, { type: 'content_block_start', index: 0, content_block: block },
-    { type: 'content_block_delta', index: 0, delta: write ? { type: 'input_json_delta', partial_json: JSON.stringify(write) } : { type: 'text_delta', text: response } },
-    { type: 'content_block_stop', index: 0 }, { type: 'message_delta', delta: { stop_reason: write ? 'tool_use' : 'end_turn', stop_sequence: null }, usage: { output_tokens: 6 } },
+    { type: 'content_block_delta', index: 0, delta: tool ? { type: 'input_json_delta', partial_json: JSON.stringify(tool.input) } : { type: 'text_delta', text: response } },
+    { type: 'content_block_stop', index: 0 }, { type: 'message_delta', delta: { stop_reason: tool ? 'tool_use' : 'end_turn', stop_sequence: null }, usage: { output_tokens: 6 } },
     { type: 'message_stop' },
   ];
   res.setHeader('Content-Type', 'text/event-stream');
@@ -71,7 +79,7 @@ async function openSession(title) {
 async function capture(name) {
   if (!report) return;
   await fs.mkdir(report, { recursive: true });
-  await page.screenshot({ path: path.join(report, name + '.png') });
+  await page.screenshot({ animations: 'disabled', path: path.join(report, name + '.png') });
 }
 async function testRecap() {
   const send = (id, prompt) => page.evaluate(({ id, prompt }) => window.agentDesktop.send({ sessionId: id, prompt }), { id, prompt });
@@ -134,6 +142,156 @@ async function testRecap() {
   const detail = await page.evaluate(id => window.agentDesktop.getSession({ sessionId: id }), plain.id);
   assert.ok(!JSON.stringify(detail.history).includes('已将发布目标改为预览版'));
   console.log('PASS Electron manual recap: both modes and entry points, empty, 18 turns, corrected goal, current model, no tools, cache, restore, cancel, retry, draft and transcript isolation');
+}
+
+async function testQueueNow() {
+  const { summary } = await page.evaluate(workspace => window.agentDesktop.createSession({
+    title: '队列验收', workspace, permissionMode: 'bypassPermissions',
+  }), workspace);
+  await openSession(summary.title);
+  const input = page.locator('[data-session-composer-input]');
+  const button = name => page.getByRole('button', { name, exact: true });
+  const send = async message => { await input.fill(message); await input.press('Enter'); };
+  const queue = async message => { await input.fill(message); await button('加入队列').click(); };
+  const detail = () => page.evaluate(id => window.agentDesktop.getSession({ sessionId: id }), summary.id);
+  const until = async (test, label) => {
+    const deadline = Date.now() + 20000;
+    while (!(await test())) {
+      if (Date.now() > deadline) throw new Error(label);
+      await new Promise(r => setTimeout(r, 40));
+    }
+  };
+  const initial = '挂起前台轮次', a = '队列甲', b = '队列乙', c = '后来加入丙';
+  const tail = body => JSON.stringify(body.messages?.at(-1));
+  const previous = '已核对的原始目标';
+  await send(previous);
+  await until(() => requests.some(body => tail(body).includes(previous)), 'completed context setup');
+  await until(async () => !(await detail()).busy, 'first turn completed');
+  let release;
+  holdRequest = body => {
+    if (!body.stream) return false;
+    if (tail(body).includes(initial) && !tail(body).includes(b)) return true;
+    if (tail(body).includes(b) && !tail(body).includes(c)) return new Promise(resolve => { release = resolve; });
+    return false;
+  };
+  await send(initial);
+  await until(() => requests.some(body => tail(body).includes(initial)), 'initial model request');
+  await queue(a);
+  await button('立即发送').waitFor();
+  await capture('队列单条立即发送');
+  await queue(b);
+  await button('全部立即发送').waitFor();
+  assert.equal(await button('立即发送').count(), 0);
+  assert.equal(await button('全部立即发送').count(), 1);
+  await capture('队列全部立即发送');
+  await send('/recap');
+  const recap = page.getByRole('region', { name: '会话回顾' });
+  await recap.getByText(answer, { exact: true }).waitFor();
+  const recapBody = requests.find(body => tail(body).includes('会话回顾'));
+  assert.ok(recapBody && JSON.stringify(recapBody.messages).includes(previous));
+  for (const excluded of [initial, a, b]) assert.ok(!JSON.stringify(recapBody.messages).includes(excluded));
+  assert.ok((await detail()).busy);
+  await recap.getByRole('button', { name: '关闭回顾' }).click();
+  await button('全部立即发送').click();
+  await until(() => !!release, 'next model request containing B');
+  const inputSent = JSON.stringify(requests.at(-1).messages);
+  assert.ok(inputSent.indexOf(a) >= 0 && inputSent.indexOf(a) < inputSent.indexOf(b));
+  assert.ok(!inputSent.includes(c));
+  await queue(c);
+  const accepted = (await detail()).history.filter(event => event.type === 'user' && event.clientMessageId);
+  const text = event => JSON.stringify(event.prompt ?? event.message?.content);
+  for (const marker of [a, b]) assert.equal(accepted.filter(event => text(event).includes(marker)).length, 1);
+  assert.equal(accepted.filter(event => text(event).includes(c)).length, 0);
+  assert.equal(new Set(accepted.map(event => event.clientMessageId)).size, accepted.length);
+  holdRequest = () => false; release();
+  await until(() => requests.some(body => tail(body).includes(c)), 'C dispatched after A and B');
+  await until(async () => !(await detail()).busy, 'idle after C');
+  const final = await detail();
+  const transcript = createDesktopDataPaths(home).sessionTranscriptPath(summary.id, final.sessionId);
+  const rows = (await fs.readFile(transcript, 'utf8')).trim().split('\n').map(line => JSON.parse(line));
+  for (const marker of [a, b, c]) assert.equal(rows.filter(e => e.type === 'user' && text(e).includes(marker)).length, 1);
+  console.log('PASS Electron: one tail button, foreground preemption, A+B share the next request; C stays queued; unique live and durable receipts');
+
+  const nested = ['首个等待', '第二个等待', '再次立即发送'];
+  holdRequest = body => body.stream && (!tail(body).includes(nested[2]) && nested.slice(0, 2).some(text => tail(body).includes(text)));
+  await send(nested[0]);
+  await until(() => requests.some(body => tail(body).includes(nested[0])), 'initial nested request');
+  for (const marker of nested.slice(1)) {
+    await queue(marker);
+    await button('立即发送').click();
+    await until(() => requests.some(body => tail(body).includes(marker)), 'explicit handoff ' + marker);
+  }
+  holdRequest = () => false;
+  await until(async () => !(await detail()).busy, 'idle after a second explicit handoff');
+  console.log('PASS Electron: recap while busy preserves both queued inputs; an accepted priority turn can itself yield');
+
+  const shellStarted = path.join(workspace, 'shell-started');
+  const releaseShell = path.join(workspace, 'release-shell');
+  const shellDone = path.join(workspace, 'shell-done');
+  const exists = file => fs.access(file).then(() => true, () => false);
+  pendingTool = { name: 'Bash', input: { command: 'touch shell-started && for i in {1..100}; do test -e release-shell && break; sleep 0.3; done && touch shell-done', description: '等待工作区验收信号' } };
+  await send('启动可转入后台的本地命令');
+  await until(() => exists(shellStarted), 'foreground shell started');
+  await input.evaluate(el => {
+    const transfer = new DataTransfer();
+    transfer.items.add(new File(['fixture'], 'queue-attachment.txt', { type: 'text/plain' }));
+    el.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: transfer }));
+  });
+  await page.getByText('queue-attachment.txt', { exact: false }).first().waitFor();
+  const attachmentPrompt = '核对排队附件';
+  await queue(attachmentPrompt);
+  await button('立即发送').click();
+  await until(() => requests.some(body => tail(body).includes(attachmentPrompt)), 'attached input delivered while shell still running');
+  assert.ok(!await exists(shellDone));
+  const attachedBody = requests.find(body => tail(body).includes(attachmentPrompt));
+  assert.ok(tail(attachedBody).includes('queue-attachment.txt'));
+  assert.ok(JSON.stringify(attachedBody.messages).includes('background'));
+  await fs.writeFile(releaseShell, '');
+  await until(() => exists(shellDone), 'background command finished independently');
+  await until(async () => !(await detail()).busy, 'idle after attached input');
+  console.log('PASS Electron: a real Bash process continues in background and a dropped file reaches the next model request');
+
+  nextInputTokens = 1800000;
+  await send('记录本轮上下文使用量');
+  await until(() => requests.some(body => tail(body).includes('记录本轮上下文使用量')), 'token usage setup');
+  await until(async () => !(await detail()).busy, 'token usage persisted');
+  let releaseCompact;
+  holdRequest = body => {
+    if (body.stream && /detailed summary of the conversation|detailed summary of the RECENT/.test(tail(body))) {
+      return new Promise(resolve => { releaseCompact = resolve; });
+    }
+    return false;
+  };
+  await send('继续刚才的工作');
+  await until(() => !!releaseCompact, 'actual automatic compaction at model boundary');
+  await queue('压缩结束后处理');
+  await button('立即发送').click();
+  await page.getByText(/等待接收/).first().waitFor();
+  assert.ok(!requests.some(body => tail(body).includes('压缩结束后处理')));
+  holdRequest = () => false; releaseCompact();
+  await until(() => requests.some(body => tail(body).includes('压缩结束后处理')), 'delivery after compaction');
+  await until(async () => !(await detail()).busy, 'idle after compaction');
+  assert.ok((await detail()).history.some(e => e.subtype === 'compact_boundary'));
+  console.log('PASS Electron: automatic compaction completed before queued delivery');
+
+  // AskUserQuestion can only finish through a real host decision or Stop.
+  pendingTool = { name: 'AskUserQuestion', input: { questions: [{ question: '选择目标渠道？', header: '渠道', multiSelect: false,
+    options: [{ label: '预览', description: '预览发布' }, { label: '正式', description: '正式发布' }] }] } };
+  await send('向我确认渠道');
+  await until(async () => (await page.evaluate(() => window.agentDesktop.ipcInvoke('agent:list-pending-questions'))).length > 0, 'real user question');
+  await queue('停止后保留此项');
+  await button('立即发送').waitFor();
+  assert.ok(await button('立即发送').isDisabled());
+  await capture('队列等待确认');
+  await button('停止').click();
+  await page.getByText(/已保留草稿/).first().waitFor();
+  await until(async () => !(await detail()).busy, 'Stop finished');
+  assert.ok(!requests.some(body => tail(body).includes('停止后保留此项')));
+  const title = (await detail()).title;
+  await browser.close(); await target.close(); await launch(); await openSession(title);
+  await page.getByText(/已保留草稿/).first().waitFor();
+  assert.ok(!requests.some(body => tail(body).includes('停止后保留此项')));
+  console.log('PASS Electron: confirmation disables send-now; Stop and restart preserve the waiting draft');
 }
 
 async function runPreviousMigrations() {
@@ -267,6 +425,7 @@ async function runPreviousMigrations() {
 try {
   await launch();
   if (recapMode) await testRecap();
+  else if (queueMode) await testQueueNow();
   else await runPreviousMigrations();
 } catch (error) {
   console.error('Fixture:', root, await page?.locator('body').innerText().catch(() => ''));

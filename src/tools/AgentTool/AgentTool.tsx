@@ -1,3 +1,4 @@
+import { onQueuedHandoff } from '../../utils/turnInputQueue.js';
 import { feature } from 'bun:bundle';
 import { runAgentWorktreeCleanup } from './worktreeCleanup.js';
 import { cp, mkdir } from 'node:fs/promises';
@@ -15,7 +16,7 @@ import { startAgentSummarization } from '../../services/AgentSummary/agentSummar
 import { type AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS, logEvent } from '../../services/analytics/index.js';
 import { getAdvancedSetting, getAdvancedSettingsEnvironment } from '../../services/advancedSettings.js';
 import { getMcpToolInfo } from '../../services/mcp/mcpStringUtils.js';
-import { completeAgentTask as completeAsyncAgent, createActivityDescriptionResolver, createProgressTracker, enqueueAgentNotification, failAgentTask as failAsyncAgent, getProgressUpdate, getTokenCountFromTracker, isLocalAgentTask, killAsyncAgent, registerAgentForeground, registerAsyncAgent, unregisterAgentForeground, updateAgentProgress as updateAsyncAgentProgress, updateProgressFromMessage } from '../../tasks/LocalAgentTask/LocalAgentTask.js';
+import { backgroundAgentTask, completeAgentTask as completeAsyncAgent, createActivityDescriptionResolver, createProgressTracker, enqueueAgentNotification, failAgentTask as failAsyncAgent, getProgressUpdate, getTokenCountFromTracker, isLocalAgentTask, killAsyncAgent, registerAgentForeground, registerAsyncAgent, unregisterAgentForeground, updateAgentProgress as updateAsyncAgentProgress, updateProgressFromMessage } from '../../tasks/LocalAgentTask/LocalAgentTask.js';
 import { assembleToolPool } from '../../tools.js';
 import { asAgentId } from '../../types/ids.js';
 import { runWithAgentContext } from '../../utils/agentContext.js';
@@ -890,6 +891,7 @@ export const AgentTool = buildTool({
         let backgroundPromise: Promise<{
           type: 'background';
         }> | undefined;
+        let detachQueuedHandoff: (() => void) | undefined;
         let cancelAutoBackground: (() => void) | undefined;
         if (!isBackgroundTasksDisabled) {
           const registration = registerAgentForeground({
@@ -910,6 +912,10 @@ export const AgentTool = buildTool({
             type: 'background' as const
           }));
           cancelAutoBackground = registration.cancelAutoBackground;
+          if (!toolUseContext.agentId && toolUseContext.queuedHandoffSignal) {
+            detachQueuedHandoff = onQueuedHandoff(toolUseContext.queuedHandoffSignal, () =>
+              backgroundAgentTask(registration.taskId, toolUseContext.getAppState, rootSetAppState));
+          }
         }
 
         // Track if we've shown the background hint UI
@@ -1253,6 +1259,7 @@ export const AgentTool = buildTool({
           clearInvokedSkillsForAgent(syncAgentId);
 
           // Cancel auto-background timer if agent completed before it fired
+          detachQueuedHandoff?.();
           cancelAutoBackground?.();
 
           // Clean up worktree if applicable (in finally to handle abort/error paths)

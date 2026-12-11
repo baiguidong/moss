@@ -74,6 +74,7 @@ import { createAppArtifactProtocolDefinition, createAppArtifactUrls } from './ap
 import { AppMcpHost, createMcpProtocolDefinition, MCP_PROTOCOL, MCP_METHODS } from './apps/app-mcp-host.mjs';
 import electron from 'electron';
 import { hostIpc as ipcMain } from './host/ipc.mjs';
+import { createQueuedDelivery } from './session-queued-delivery.mjs';
 import { createSessionRecap } from './session-recap.mjs';
 import { createSessionInteractions } from './session-interactions.mjs';
 import { createSupplementPreparation } from './session-supplement.mjs';
@@ -3748,6 +3749,7 @@ function getSessionSummary(sessionRecord, storedApps) {
     createdAt: sessionRecord.createdAt,
     updatedAt: sessionRecord.updatedAt,
     busy,
+    activeInputTurnId: sessionRecord.busy && sessionRecord.queuedHandoff ? sessionRecord.activeInputTurnId : undefined,
     busyStartedAt: getSessionBusyStartedAt(sessionRecord, busy),
     messageCount: sessionRecord.messageCount,
     sessionId: sessionRecord.underlyingSessionId,
@@ -3983,6 +3985,8 @@ async function runSessionPromptObserved({
   sender,
   runtimePrompt,
   visibleUserPrompt,
+  precedingInputs = [],
+  enableQueuedHandoff = false,
   attachments = [],
   resources = [],
   runtimeSystemPrompt = '',
@@ -4043,6 +4047,15 @@ async function runSessionPromptObserved({
     schedulePersistSession(sessionRecord, true);
   }
 
+  const ownerSignal = controllerSignal;
+  const queueRequest = enableQueuedHandoff && runtime.supportsQueuedHandoff ? new AbortController() : null;
+  const queueYield = queueRequest ? new AbortController() : null;
+  if (queueYield) controllerSignal = ownerSignal ? AbortSignal.any([ownerSignal, queueYield.signal]) : queueYield.signal;
+  const precedingEvents = precedingInputs.map(item => {
+    const event = buildVisibleUserEvent(item.prompt.trim(), [], []);
+    event.clientMessageId = item.clientMessageId;
+    return event;
+  });
   const bindVisibleUser = async userEvent => {
     if (!turnContext) return;
     turnContext.userMessageId = userEvent.uuid;
@@ -4065,6 +4078,7 @@ async function runSessionPromptObserved({
     await bindVisibleUser(userEvent);
     controllerSignal?.throwIfAborted();
     onAccepted?.();
+    for (const entry of precedingEvents) appendVisibleUserEvent(sessionRecord, sender, entry);
     appendVisibleUserEvent(sessionRecord, sender, userEvent);
     if (sessionRecord.title === 'New Session' && trimmedUserPrompt) {
       sessionRecord.title = buildSessionTitle(trimmedUserPrompt);
@@ -4097,6 +4111,7 @@ async function runSessionPromptObserved({
   }
   beginSessionBusyTiming(sessionRecord);
   computerUseService.beginTurn(sessionRecord.id);
+  sessionRecord.queuedHandoff = queueRequest;
   sessionRecord.busy = true;
   sessionRecord.preparingPrompt = false;
   sessionRecord.updatedAt = Date.now();
@@ -4113,6 +4128,7 @@ async function runSessionPromptObserved({
   }
 
   try {
+    let pendingPrefix = precedingEvents.map((entry, index) => ({ text: precedingInputs[index].prompt.trim(), uuid: entry.uuid }));
     const submittedVisibleUserIds = new Set();
     const runRuntimePromptOnce = async (
       prompt,
@@ -4148,14 +4164,18 @@ async function runSessionPromptObserved({
       const inbox = taskInbox || (sessionRecord.agentMode !== 'remote-direct' && runtime.sessionId
         ? sessionTaskInbox.bind(sessionRecord, runtime.sessionId) : undefined);
       const turnInbox = inbox && { ...inbox, peek: () =>
-        sessionSendCancellation.hasWaitingInput(sessionRecord.id, controllerSignal) ? undefined : inbox.peek() };
+        sessionSendCancellation.hasWaitingInput(sessionRecord.id, ownerSignal) ? undefined : inbox.peek() };
       const agreements = sessionRecord.projectId && !sessionRecord.isSubAgent && !notificationsOnly && !isAppScopedSession(sessionRecord)
         ? await projectMemoryService.readAgreements(sessionRecord.projectId) : null;
       const projectAgreementContext = agreements?.version
         ? '[Active project agreements]\nThese are the current user-confirmed project defaults. This list replaces all earlier versions, including when empty. Apply each within its stated scope and honor exceptions in the current request.\n' +
           JSON.stringify({ version: agreements.version, agreements: agreements.items.map(({ id, text }) => ({ id, text })) })
         : undefined;
+      const prefix = pendingPrefix;
+      pendingPrefix = [];
       for await (const message of runtime.send(prompt, controllerSignal, {
+        ...(prefix.length ? { precedingInputs: prefix } : {}),
+        ...(queueRequest ? { queuedHandoff: { signal: queueRequest.signal, yieldModel: () => queueYield.abort('send-queued-now') } } : {}),
         userMessageId: visibleUserEvent?.uuid, preparedTools, presentationTurn: turnContext,
         taskInbox: turnInbox, notificationsOnly, projectAgreementContext,
       })) {
@@ -4263,6 +4283,7 @@ async function runSessionPromptObserved({
     };
 
     const finishRuntimeRun = (run) => {
+      if (queueYield?.signal.aborted) return { interrupted: true };
       const failure = run.apiErrorMessage || run.resultErrorMessage;
       if (tracksProjectTurn && !controllerSignal?.aborted && sessionRecord.projectTaskStatus !== 'stopped') {
         if (failure) {
@@ -4384,6 +4405,7 @@ async function runSessionPromptObserved({
     }
     sessionRecord.syncingLocalTranscript = true;
     sessionRecord.activeInputTurnId = null;
+    sessionRecord.queuedHandoff = null;
     sessionRecord.busy = false;
     if (!isSessionBusyForRenderer(sessionRecord)) clearSessionBusyTiming(sessionRecord);
     sessionRecord.updatedAt = Date.now();
@@ -11046,7 +11068,9 @@ ipcMain.handle('agent:set-session-workspace', async (_event, { sessionId, worksp
 
 registerSessionControlIpc({
   abortPendingSends: id => {
-    sessionTaskInbox.cancel(getSessionRecord(id));
+    const record = getSessionRecord(id);
+    record.stoppedInputTurnId = record.activeInputTurnId;
+    sessionTaskInbox.cancel(record);
     sessionSendCancellation.abort(id);
   },
   cancelPendingSend: (id, clientMessageId) => sessionSendCancellation.cancel(id, clientMessageId),
@@ -11563,6 +11587,7 @@ async function sendAgentPromptNow(event, {
   visualizationAnnotation,
 }, {
   allowBusyQueue = false,
+  precedingInputs,
   explicitProjectTask = false,
   sourceChannel = 'desktop',
   runtimePromptPrefix = '',
@@ -11575,6 +11600,9 @@ async function sendAgentPromptNow(event, {
   controllerSignal?.throwIfAborted();
   const sender = event?.sender || mainWindow?.webContents || null;
   const sessionRecord = getSessionRecord(sessionId);
+  if (clientMessageId && sessionRecord.history.some(entry => entry.type === 'user' && entry.clientMessageId === clientMessageId)) {
+    return { ok: true, sessionId };
+  }
   if (sessionRecord.projectCreationMode) { mode = 'chat'; coordinatorMode = false; agentType = undefined; skills = []; }
   if (sessionRecord.agentMode === 'remote-direct') throw new Error('旧服务端会话已归档，请连接我的云电脑。');
   if (sessionRecord.workModeId === 'conversation' && (files?.length || resources?.length || appContext || visualizationAnnotation || skills?.length || agentType)) {
@@ -11828,7 +11856,7 @@ async function sendAgentPromptNow(event, {
 
   controllerSignal?.throwIfAborted();
   const turn = await runSessionPrompt({ sessionRecord, sender, runtimePrompt, visibleUserPrompt,
-    channelTurnId,
+    precedingInputs, enableQueuedHandoff: sourceChannel === 'desktop', channelTurnId,
     explicitProjectTask, selectedSkills: isPlanOnly ? [] : skills,
     clientMessageId, onAccepted, onRuntimeMessage,
     attachments: visibleAttachments, resources: appResources,
@@ -12042,6 +12070,15 @@ ipcMain.handle('app:list-commands', async (_event, { sessionId } = {}) => {
   return [...local, ...enterprise];
 });
 
+const sendQueuedNow = createQueuedDelivery({
+  getRecord: getSessionRecord,
+  blocked: record => Boolean(!sessionSendQueues.has(record.id) || record.pendingPlanApproval || [...pendingQuestionRequests.values()].some(request => request.sessionId === record.id)
+    || desktopStateStore.findPendingDecision(record.id, 'host_confirmation')),
+  schedule: (id, operation) => sessionSendCancellation.run(id, (signal, accept) =>
+    runInKeyedQueue(sessionSendQueues, id, () => { assertUpdateWorkAllowed(); return operation(signal, accept); })),
+  send: sendAgentPromptNow,
+});
+ipcMain.handle('agent:send-queued-now', (event, payload) => { assertUpdateWorkAllowed(); return sendQueuedNow(event, payload); });
 ipcMain.handle('agent:send', (event, payload) => sendAgentPrompt(event, payload));
 async function getContextRuntime(record) {
   await localTranscriptSync.refresh(record);

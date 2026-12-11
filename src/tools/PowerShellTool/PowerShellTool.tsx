@@ -1,3 +1,4 @@
+import { onQueuedHandoff } from '../../utils/turnInputQueue.js';
 import type { ToolResultBlockParam } from '@anthropic-ai/sdk/resources/index.mjs';
 import * as React from 'react';
 import type { CanUseToolFn } from 'src/hooks/useCanUseTool.js';
@@ -417,6 +418,7 @@ export const PowerShellTool = buildTool({
         // shell tasks are actually registered (and killable on agent exit).
         setAppState: toolUseContext.setAppStateForTasks ?? setAppState,
         setToolJSX,
+        queuedHandoffSignal: isMainThread ? toolUseContext.queuedHandoffSignal : undefined,
         preventCwdChanges: !isMainThread,
         isMainThread,
         toolUseId: toolUseContext.toolUseId,
@@ -595,6 +597,7 @@ async function* runPowerShellCommand({
   abortController,
   setAppState,
   setToolJSX,
+  queuedHandoffSignal,
   preventCwdChanges,
   isMainThread,
   toolUseId,
@@ -604,6 +607,7 @@ async function* runPowerShellCommand({
   abortController: AbortController;
   setAppState: (f: (prev: AppState) => AppState) => void;
   setToolJSX?: SetToolJSXFn;
+  queuedHandoffSignal?: AbortSignal;
   preventCwdChanges?: boolean;
   isMainThread?: boolean;
   toolUseId?: string;
@@ -780,6 +784,14 @@ async function* runPowerShellCommand({
   const startTime = Date.now();
   let nextProgressTime = startTime + PROGRESS_THRESHOLD_MS;
   let foregroundTaskId: string | undefined = undefined;
+  if (queuedHandoffSignal && !isBackgroundTasksDisabled) {
+    const detach = onQueuedHandoff(queuedHandoffSignal, () => {
+      if (shellCommand.status === 'running') {
+        startBackgrounding('tengu_powershell_command_interrupt_backgrounded', () => resolveProgress?.());
+      }
+    });
+    void resultPromise.then(detach, detach);
+  }
 
   // Progress loop: wrap in try/finally so stopPolling is called on every exit
   // path — normal completion, timeout/interrupt backgrounding, and Ctrl+B

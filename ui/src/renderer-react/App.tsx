@@ -2399,6 +2399,7 @@ export default function App() {
   // Dispatch the next queued message when a turn ends. Kept in a ref so the
   // once-registered agent:state listener always calls the latest version.
   const flushQueuedMessagesRef = React.useRef<(sessionId: string) => void>(() => {});
+  const immediateQueues = React.useRef(new Map<string, number>());
   const flushingQueues = React.useRef(new Set<string>());
   const stoppingSessions = React.useRef(new Set<string>());
   React.useEffect(() => {
@@ -2406,7 +2407,7 @@ export default function App() {
       if (stoppingSessions.current.has(sessionId)) {
         return;
       }
-      if (flushingQueues.current.has(sessionId)) return;
+      if (flushingQueues.current.has(sessionId) || immediateQueues.current.has(sessionId)) return;
       const queue = queuedMessagesRef.current[sessionId] ?? [];
       const next = queue.find(item => !item.status || item.status === 'queued');
       if (!next) return;
@@ -2486,11 +2487,11 @@ export default function App() {
     const activeSessionBusy = Boolean(activeSessionId && (
       activeDetail?.busy
       || activeDetailRef.current?.busy
-      || pendingSendRequests.has(activeSessionId)
+      || pendingSendRequests.has(activeSessionId) || immediateQueues.current.has(activeSessionId)
     ));
     if (activeSessionBusy && activeSessionId) {
       const queued: QueuedMessage = {
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        id: clientMessageId,
         prompt,
         skills,
         files,
@@ -2736,6 +2737,58 @@ export default function App() {
     }
   }, [activeSessionId, updateQueue, updateQuestionRequests]);
 
+  const handleSendQueuedNow = React.useCallback(async (targetId: string) => {
+    const detail = activeDetailRef.current;
+    if (!detail?.activeInputTurnId || !detail.busy || stoppingSessions.current.has(detail.id)) return;
+    const sessionId = detail.id;
+    const queue = queuedMessagesRef.current[sessionId] ?? [];
+    if (queue.some(item => item.status === 'handed')) return;
+    const end = queue.findIndex(item => item.id === targetId && (!item.status || item.status === 'queued'));
+    if (end < 0) return;
+    const pending = queue.slice(0, end + 1).filter(item => !item.status || item.status === 'queued');
+    const ids = new Set(pending.map(item => item.id));
+    const epoch = queueEpochs.current.get(sessionId) ?? 0;
+    immediateQueues.current.set(sessionId, (immediateQueues.current.get(sessionId) ?? 0) + 1);
+    updateQueue(sessionId, items => items.map(item => ids.has(item.id) ? { ...item, status: 'handed', notice: undefined } : item));
+    try {
+      if (pending.some(item => item.workspace !== undefined && item.workspace !== detail.workspace)) throw new Error('工作区已变化，请切回原工作区。');
+      const items = pending.map(item => ({
+        sessionId, clientMessageId: item.id, prompt: item.prompt, mode: item.intent, skills: item.skills,
+        agentType: item.agentType, appContext: item.appSelection ? resourceContext(item.appSelection) : undefined,
+        files: item.files?.filter(file => !file.resource).map(file => file.path),
+        resources: item.files?.flatMap(file => file.resource ? [file.resource] : []), visualizationAnnotation: item.visualizationAnnotation,
+      }));
+      const paths = [...new Set(items.flatMap(item => item.files ?? []))];
+      if (paths.length) {
+        const resolved = await window.agentDesktop.preview.resolveFiles({ sessionId, paths });
+        if (resolved.some(file => !('file' in file))) throw new Error('附件已失效，请重新选择。');
+      }
+      if (epoch !== (queueEpochs.current.get(sessionId) ?? 0)) return;
+      const result = await window.agentDesktop.sendQueuedNow({ sessionId, targetId, turnId: detail.activeInputTurnId, workspace: detail.workspace, items });
+      const latest = await window.agentDesktop.getSession({ sessionId });
+      if (result.status === 'finished') {
+        const received = new Set(latest.history.filter(event => event.type === 'user').map(event => event.clientMessageId));
+        for (const item of pending) if (received.has(item.id)) recordHomeResourceUse(latest, item.skills, item.id);
+      }
+      updateQueue(sessionId, queue => reconcileQueuedMessages(queue, latest.history).filter(item => !result.completedCommands?.includes(item.id)).map(item =>
+        item.status === 'handed' && ids.has(item.id) ? result.status === 'finished'
+          ? { ...item, status: 'draft', notice: '未找到接收回执，请核对会话记录。' }
+          : { ...item, status: 'queued' } : item));
+    } catch (error) {
+      updateQueue(sessionId, items => items.map(item => item.status === 'handed' && ids.has(item.id)
+        ? { ...item, status: 'draft', notice: cleanIpcErrorMessage(error) } : item));
+    } finally {
+      const remaining = (immediateQueues.current.get(sessionId) ?? 1) - 1;
+      if (remaining) immediateQueues.current.set(sessionId, remaining);
+      else immediateQueues.current.delete(sessionId);
+      if (!removedSessionIdsRef.current.has(sessionId)) {
+        void window.agentDesktop.getSession({ sessionId }).then(current => {
+          if (!current.busy && epoch === (queueEpochs.current.get(sessionId) ?? 0)) flushQueuedMessagesRef.current(sessionId);
+        }).catch(() => {});
+      }
+    }
+  }, [updateQueue]);
+
   const handleEditQueuedMessage = React.useCallback((id: string) => {
     const sessionId = activeSessionIdRef.current || 'home';
     const annotation = queuedMessagesRef.current[sessionId]?.find(item => item.id === id && item.visualizationAnnotation);
@@ -2776,7 +2829,7 @@ export default function App() {
   const handleRemoveQueuedMessage = React.useCallback(async (id: string) => {
     const sessionId = activeSessionIdRef.current || 'home';
     const item = queuedMessagesRef.current[sessionId]?.find(message => message.id === id);
-    if (!item || item.status === 'canceling') return;
+    if (!item || item.status === 'handed' || item.status === 'canceling') return;
     if (item.status !== 'dispatching') {
       updateQueue(sessionId, items => items.filter(message => message.id !== id));
       return;
@@ -3746,6 +3799,8 @@ export default function App() {
                 onOpenSkillHub={() => setActiveView('skills')}
                 enterpriseEnabled={false}
                 queuedMessages={queuedMessages[activeSessionId] ?? []}
+                onSendQueuedNow={activeDetail?.activeInputTurnId && !plainConversation && !activeDetail.isSubAgent ? handleSendQueuedNow : undefined}
+                queueBusy={queuedMessages[activeSessionId]?.some(item => item.status === 'handed')}
                 onRemoveQueuedMessage={handleRemoveQueuedMessage}
                 onEditQueuedMessage={handleEditQueuedMessage}
                 composerChoices={composerChoices}

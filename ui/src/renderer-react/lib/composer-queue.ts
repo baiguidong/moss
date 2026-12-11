@@ -16,7 +16,7 @@ export type QueuedMessage = {
   agent?: DesktopAgentDefinition | null;
   appSelection?: AppComposerResource | null;
   workspace?: string;
-  status?: 'queued' | 'dispatching' | 'canceling' | 'draft';
+  status?: 'queued' | 'handed' | 'dispatching' | 'canceling' | 'draft';
   notice?: string;
 };
 export type ComposerDraft = {
@@ -46,7 +46,7 @@ export function composerIsEmpty(draft: ComposerDraft) {
 /** Only entries still owned by the UI queue can be withdrawn. */
 export function withdrawMessage(queue: QueuedMessage[], id: string, draft: ComposerDraft, workspace?: string) {
   const item = queue.find(value => value.id === id);
-  if (!item || item.status === 'dispatching' || item.status === 'canceling') return { queue, draft, restored: false };
+  if (!item || item.status === 'handed' || item.status === 'dispatching' || item.status === 'canceling') return { queue, draft, restored: false };
   const mismatch = item.workspace !== undefined && item.workspace !== workspace;
   if (mismatch || !composerIsEmpty(draft)) {
     return {
@@ -71,7 +71,7 @@ export function preserveQueuedMessages(queue: QueuedMessage[]) {
 /** Stop converts every unreceived item into a manual draft and pauses replay. */
 export function stopQueuedMessages(queue: QueuedMessage[]) {
   return queue.map(item => item.status === 'draft' ? item :
-    { ...item, status: 'draft' as const, notice: item.status === 'dispatching'
+    { ...item, status: 'draft' as const, notice: item.status === 'dispatching' || item.status === 'handed'
       ? '已停止发送，请先核对会话记录后再编辑。'
       : item.status === 'canceling' ? '取消请求未确认，内容已保留。'
       : '已停止排队，内容已保留。' });
@@ -87,7 +87,7 @@ export function requeueMessagesAfterStop(queue: QueuedMessage[]) {
 /** Restored browser/desktop drafts never resume sending automatically. */
 export function recoverQueuedMessages(queue: QueuedMessage[] = []) {
   return queue.map(item => ({ ...item, status: 'draft' as const,
-    notice: item.status === 'dispatching' ? '发送状态未确认，请先核对会话记录。' : item.notice || '已恢复草稿，附件将在发送时重新校验。' }));
+    notice: item.status === 'dispatching' || item.status === 'handed' ? '发送状态未确认，请先核对会话记录。' : item.notice || '已恢复草稿，附件将在发送时重新校验。' }));
 }
 
 export function messageFromDraft(draft: ComposerDraft, id: string): QueuedMessage {

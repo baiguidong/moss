@@ -197,6 +197,7 @@ function isWithheldMaxOutputTokens(
 }
 
 export type QueryParams = {
+  onModelWait?: (waiting: boolean) => void
   messages: Message[]
   systemPrompt: SystemPrompt
   userContext: { [k: string]: string }
@@ -614,6 +615,7 @@ async function* queryLoop(
         try {
           let streamingFallbackOccured = false
           queryCheckpoint('query_api_streaming_start')
+          params.onModelWait?.(true)
           for await (const message of withTraceRequestMetadata({
             compactBoundaryId: getPostCompactBoundaryId(messagesForQuery),
             agentId: toolUseContext.agentId ?? '',
@@ -667,6 +669,11 @@ async function* queryLoop(
               }),
             },
           }))) {
+            // Once a tool starts, yield only after its receipt and any compaction.
+            if ((message.type === 'assistant' && message.message.content.some(block => block.type === 'tool_use')) ||
+              (message.type === 'stream_event' && message.event.type === 'content_block_start' && message.event.content_block.type === 'tool_use')) {
+              params.onModelWait?.(false)
+            }
             // We won't use the tool_calls from the first attempt
             // We could.. but then we'd have to merge assistant messages
             // with different ids and double up on full the tool_results
@@ -890,6 +897,8 @@ async function* queryLoop(
             continue
           }
           throw innerError
+        } finally {
+          params.onModelWait?.(false)
         }
       }
     } catch (error) {

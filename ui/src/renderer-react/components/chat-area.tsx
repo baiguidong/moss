@@ -1071,7 +1071,7 @@ export function ComposerPanel({
   const hasDeliveryExtras = Boolean(attachments.length || selectedSkills.length || selectedAgent || appSelection);
   const delivery = !plainConversation && onInteraction ? composerDelivery({ loading, value }) : 'send';
   const sendLabel = '发送';
-  const handleSendClick = () => {
+  const handleSendClick = (queue = false) => {
     if (submitDisabled || pendingImports.current > 0) return;
     if (onRecap && value.trim().toLowerCase() === '/recap') {
       onRecap();
@@ -1079,7 +1079,7 @@ export function ComposerPanel({
       setSlashCommandFilter(null);
       return;
     }
-    if (delivery !== 'send' && onInteraction) {
+    if (!queue && delivery !== 'send' && onInteraction) {
       if (interactionLock.current) return;
       if (delivery === 'side_question' && hasDeliveryExtras) { setAttachmentError('侧问不携带附件。请打开顶部“···”中的“侧问”，当前输入会保留。'); return; }
       const prompt = delivery === 'side_question' ? value.trim().replace(/^\/btw(?:\s|$)/i, '').trim() : value.trim();
@@ -1646,6 +1646,9 @@ export function ComposerPanel({
             </div>
 
             <div className="composer-toolbar-actions ml-auto flex shrink-0 items-center justify-end gap-2">
+              {loading && delivery === 'steer' && sessionAgentMode === 'local' && !readOnlyReason && (
+                <Button variant="ghost" size="sm" disabled={submitDisabled} onClick={() => handleSendClick(true)}>加入队列</Button>
+              )}
               {loading && (
                 <Button
                   variant="outline"
@@ -1674,7 +1677,7 @@ export function ComposerPanel({
               <Button
                 className="composer-control composer-send h-9 rounded-full px-3.5 sm:px-4"
                 disabled={submitDisabled}
-                onClick={handleSendClick}
+                onClick={() => handleSendClick()}
                 aria-label={sendLabel}
                 title={sendLabel}
               >
@@ -1757,7 +1760,7 @@ export function ComposerPanel({
                 <Button
                   className="composer-home-send h-9 rounded-full px-3.5 sm:px-4"
                   disabled={submitDisabled}
-                  onClick={handleSendClick}
+                  onClick={() => handleSendClick()}
                   aria-label={loading ? '补充' : '发送'}
                 >
                   <Send className="h-4 w-4" />
@@ -2607,6 +2610,8 @@ export function ChatArea({
   queuedMessages,
   onRemoveQueuedMessage,
   onEditQueuedMessage,
+  onSendQueuedNow,
+  queueBusy,
   composerChoices,
   onComposerChoicesChange,
   backgroundTasks,
@@ -2706,6 +2711,8 @@ export function ChatArea({
   onNewSessionModeChange?: (mode: 'local' | 'remote-direct') => void;
   queuedMessages?: QueuedMessage[];
   onRemoveQueuedMessage?: (id: string) => void;
+  onSendQueuedNow?: (id: string) => void;
+  queueBusy?: boolean;
   onEditQueuedMessage?: (id: string) => void;
   composerChoices?: ComposerChoices;
   onComposerChoicesChange?: (choices: ComposerChoices) => void;
@@ -3094,7 +3101,8 @@ export function ChatArea({
           {visibleBackgroundTasks.length > 0 && (
             <BackgroundTaskPanel sessionId={sessionId} tasks={visibleBackgroundTasks} />
           )}
-          <QueuedMessages messages={queuedMessages ?? []} onEdit={onEditQueuedMessage} onRemove={onRemoveQueuedMessage} />
+          <QueuedMessages messages={queuedMessages ?? []} onEdit={onEditQueuedMessage} onRemove={onRemoveQueuedMessage}
+            onSendNow={onSendQueuedNow} sendNowDisabled={queueBusy || Boolean(toolPermissionRequest || questionRequest || pendingPlanApproval)} />
           {sessionId && <SessionInteractions key={sessionId} sessionId={sessionId} items={interactions} busy={loading} onRestore={item => onRestoreInteraction ? onRestoreInteraction(item) : onChange(value ? `${value}\n\n${item.prompt}` : item.prompt)} />}
           {openRecap && sessionId && <SessionRecap ref={recapRef} key={JSON.stringify([sessionId, currentModel, recapHead])} sessionId={sessionId} />}
           {commandNotice && <div className="mb-2 rounded-xl border border-border/70 bg-card/90 px-4 py-3 text-xs shadow-sm" role="status">

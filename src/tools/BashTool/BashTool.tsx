@@ -1,3 +1,4 @@
+import { onQueuedHandoff } from '../../utils/turnInputQueue.js';
 import type { ToolResultBlockParam } from '@anthropic-ai/sdk/resources/index.mjs';
 import * as React from 'react';
 import type { CanUseToolFn } from 'src/hooks/useCanUseTool.js';
@@ -610,6 +611,7 @@ export const BashTool = buildTool({
         // bash tasks are actually registered (and killable on agent exit).
         setAppState: toolUseContext.setAppStateForTasks ?? setAppState,
         setToolJSX,
+        queuedHandoffSignal: isMainThread ? toolUseContext.queuedHandoffSignal : undefined,
         preventCwdChanges,
         isMainThread,
         toolUseId: toolUseContext.toolUseId,
@@ -769,6 +771,7 @@ async function* runShellCommand({
   abortController,
   setAppState,
   setToolJSX,
+  queuedHandoffSignal,
   preventCwdChanges,
   isMainThread,
   toolUseId,
@@ -779,6 +782,7 @@ async function* runShellCommand({
   abortController: AbortController;
   setAppState: (f: (prev: AppState) => AppState) => void;
   setToolJSX?: SetToolJSXFn;
+  queuedHandoffSignal?: AbortSignal;
   preventCwdChanges?: boolean;
   isMainThread?: boolean;
   toolUseId?: string;
@@ -934,6 +938,14 @@ async function* runShellCommand({
   // Wait for the initial threshold before showing progress
   const startTime = Date.now();
   let foregroundTaskId: string | undefined = undefined;
+  if (queuedHandoffSignal && !isBackgroundTasksDisabled) {
+    const detach = onQueuedHandoff(queuedHandoffSignal, () => {
+      if (shellCommand.status === 'running') {
+        startBackgrounding('tengu_bash_command_interrupt_backgrounded', () => resolveProgress?.());
+      }
+    });
+    void resultPromise.then(detach, detach);
+  }
   {
     const initialResult = await Promise.race([resultPromise, new Promise<null>(resolve => {
       const t = setTimeout((r: (v: null) => void) => r(null), PROGRESS_THRESHOLD_MS, resolve);

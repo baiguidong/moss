@@ -198,6 +198,7 @@ export function createMossClient(transport, platform = {}) {
   setSessionEffort: (payload) => transport.invoke('agent:set-session-effort', payload),
   setSessionModel: (payload) => transport.invoke('agent:set-session-model', payload),
   listSessionTasks: (payload) => transport.invoke('agent:list-session-tasks', payload),
+  sendQueuedNow: payload => transport.invoke('agent:send-queued-now', payload),
   sessionRecap: payload => transport.invoke('agent:session-recap', payload),
   retrySessionSave: payload => transport.invoke('agent:retry-session-save', payload),
   getBookmarks: payload => transport.invoke('agent:get-bookmarks', payload),

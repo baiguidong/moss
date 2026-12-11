@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { TurnInputQueue } from './turnInputQueue'
+import { onQueuedHandoff, TurnInputQueue } from './turnInputQueue'
 import { query } from '../query'
 import { createAssistantMessage, createUserMessage } from './messages'
 import type { ToolUseContext } from '../Tool'
@@ -49,4 +49,21 @@ test('accepted input is incorporated before the next model request and closing r
   expect(JSON.stringify(seen[1])).toContain('Also use Chinese')
   expect(output.filter(message => message.type === 'user' && message.uuid === supplemental.uuid)).toHaveLength(1)
   expect(inbox.accept({ id: 'late', text: 'late', onState: () => {} })).toBe(false)
+})
+
+test('handoff backgrounds only a registered foreground agent, including a late registration', async () => {
+  const { backgroundAgentTask } = await import('../tasks/LocalAgentTask/LocalAgentTask')
+  const task = { type: 'local_agent', isBackgrounded: false, status: 'running' }
+  let state = { tasks: { foreground: { ...task }, other: { ...task }, completed: { ...task } } }
+  const controller = new AbortController()
+  const background = (id: string) => backgroundAgentTask(id, () => state as any, update => {
+    state = update(state as any) as unknown as typeof state
+  })
+  const detach = onQueuedHandoff(controller.signal, () => background('completed'))
+  detach()
+  controller.abort()
+  onQueuedHandoff(controller.signal, () => background('foreground'))
+  expect(state.tasks.foreground).toMatchObject({ isBackgrounded: true, status: 'running' })
+  expect(state.tasks.other.isBackgrounded).toBe(false)
+  expect(state.tasks.completed.isBackgrounded).toBe(false)
 })

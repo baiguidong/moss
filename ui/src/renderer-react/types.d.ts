@@ -101,6 +101,7 @@ export type AgentMailRuntimeStatus = {
 export type PermissionMode = 'plan' | 'acceptEdits' | 'default' | 'dontAsk' | 'bypassPermissions';
 
 export type SessionSummary = {
+  activeInputTurnId?: string;
   archivedAt?: number | null;
   id: string;
   title: string;
@@ -1582,6 +1583,7 @@ declare global {
       setSessionEffort: (payload: { sessionId: string; effort: EffortLevel | null }) => Promise<SessionEffortConfiguration>;
       setSessionModel: (payload: { sessionId: string; model: string | null }) => Promise<SessionDetail>;
       listSessionTasks: (payload: { sessionId: string }) => Promise<{ tasks: SessionTask[] }>;
+      sendQueuedNow: (payload: { sessionId: string; workspace?: string; turnId: string; targetId: string; items: SendRequest[] }) => Promise<{ status: 'nothing_waiting' | 'blocked' | 'finished'; completedCommands?: string[] }>;
       sessionRecap: (payload: { sessionId: string; id: string; cancel?: boolean }) => Promise<{ text: string; turns: number; incomplete?: boolean } | null>;
       retrySessionSave: (payload: { sessionId: string }) => Promise<void>;
       getBookmarks: (payload: { sessionId: string }) => Promise<{ messageId: string; addedAt: number }[]>;
