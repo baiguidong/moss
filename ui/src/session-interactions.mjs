@@ -14,7 +14,7 @@ export function createSessionInteractions({ getSessionRecord, publish, assertWor
     handle({ sessionId, action, id, prompt, details } = {}) {
       assertWorkAllowed();
       const record = getSessionRecord(sessionId);
-      if (record.deleted || record.isSubAgent || record.agentMode === 'remote-direct') throw new Error('当前会话不支持侧问或运行中补充。');
+      if (record.deleted || record.isSubAgent || record.agentMode === 'remote-direct' || record.workModeId === 'conversation') throw new Error('当前会话不支持侧问或运行中补充。');
       if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]{1,100}$/.test(id)) throw new Error('消息标识无效。');
       const existing = latest(record, id);
       if (action === 'inspect') {

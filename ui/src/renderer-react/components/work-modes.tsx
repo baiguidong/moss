@@ -35,11 +35,11 @@ export function useWorkModes(enabled = true) {
 export function WorkModePicker({ modes, selected, onSelect }: {
   modes: WorkMode[]; selected?: string; onSelect: (id?: string) => void;
 }) {
-  if (!modes.length) return null;
+  const choices = [{ id: 'work', name: '工作' }, { id: 'conversation', name: '对话' }, ...modes];
   return <div role="group" aria-label="工作模式" className="mb-6 inline-flex max-w-full shrink-0 gap-0.5 overflow-x-auto rounded-full border border-border/60 bg-muted p-1">
-    {modes.map(mode => {
-      const isSelected = selected === mode.id;
-      return <button key={mode.id} type="button" aria-pressed={isSelected} onClick={() => onSelect(isSelected ? undefined : mode.id)}
+    {choices.map(mode => {
+      const isSelected = (selected ?? 'work') === mode.id;
+      return <button key={mode.id} type="button" aria-pressed={isSelected} onClick={() => onSelect(isSelected ? 'work' : mode.id)}
         className={cn('max-w-56 shrink-0 truncate rounded-full px-4 py-1.5 text-sm font-medium focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#658c47]',
           isSelected ? 'bg-[#cee7b6] text-[#2d501f] dark:bg-[#38552e] dark:text-[#d9efcb]' : 'text-muted-foreground hover:text-foreground')}>
         {mode.name}

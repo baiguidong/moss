@@ -470,6 +470,7 @@ async function defaultDesktopPermissionRequest(
 }
 
 export interface ClaudeSessionOptions {
+  plainConversation?: boolean
   /** 工作目录 */
   cwd?: string
   /** Execution environment supplied by the session owner; defaults to desktop. */
@@ -566,6 +567,7 @@ export interface ClaudeSessionOptions {
 }
 
 type ResolvedClaudeSessionOptions = {
+  plainConversation: boolean
   runtime: SessionRuntime
   cwd: string
   model: string
@@ -893,6 +895,7 @@ export class ClaudeSession {
       )
     }
     this.#opts = {
+      plainConversation: opts.plainConversation === true,
       runtime: {
         executionEnvironment: opts.executionEnvironment ?? 'desktop',
         presentationEnabled: opts.presentationEnabled === true && Boolean(opts.onAppEvent),
@@ -1034,11 +1037,10 @@ export class ClaudeSession {
     logForDiagnosticsNoPII('info', 'local_agent_engine_dynamic_mcp_loaded', {
       dynamic_mcp_server_count: Object.keys(dynamicMcpServers).length,
     })
-    const bootstrapResult = await bootstrapHeadless(
-      cwd,
-      dynamicMcpServers,
-      this.#opts.addDirs,
-    )
+    const plainConversation = this.#opts.plainConversation
+    const bootstrapResult = plainConversation
+      ? { projectRoot: cwd, initialMessages: [], agents: [], mcp: { clients: [], commands: [], tools: [] } }
+      : await bootstrapHeadless(cwd, dynamicMcpServers, this.#opts.addDirs)
     this.#mcpLifetime.controller.signal.throwIfAborted()
     logForDiagnosticsNoPII('info', 'local_agent_engine_bootstrap_completed', {
       duration_ms: Date.now() - bootstrapStart,
@@ -1063,16 +1065,18 @@ export class ClaudeSession {
     const normalizedPermissionMode = permissionMode === 'allow-all'
       ? 'bypassPermissions'
       : permissionMode
-    const permissionInit = await initializeToolPermissionContext({
-      allowedToolsCli: this.#opts.resourceReadDirs.map(directory => `Read(/${directory}/**)`),
-      disallowedToolsCli: [],
-      permissionMode: normalizedPermissionMode,
-      // The desktop selector may switch into bypass mode later. Managed
-      // settings can still make that mode unavailable in the returned context.
-      allowDangerouslySkipPermissions: true,
-      addDirs: this.#opts.addDirs,
-      workspaceDirectories: this.#opts.workspaceDirectories,
-    })
+    const permissionInit = plainConversation
+      ? { toolPermissionContext: getDefaultAppState().toolPermissionContext, warnings: [] }
+      : await initializeToolPermissionContext({
+          allowedToolsCli: this.#opts.resourceReadDirs.map(directory => `Read(/${directory}/**)`),
+          disallowedToolsCli: [],
+          permissionMode: normalizedPermissionMode,
+          // The desktop selector may switch into bypass mode later. Managed
+          // settings can still make that mode unavailable in the returned context.
+          allowDangerouslySkipPermissions: true,
+          addDirs: this.#opts.addDirs,
+          workspaceDirectories: this.#opts.workspaceDirectories,
+        })
     const permissionContext = permissionInit.toolPermissionContext
     this.#mcpLifetime.controller.signal.throwIfAborted()
     for (const warning of permissionInit.warnings) {
@@ -1247,7 +1251,7 @@ export class ClaudeSession {
       this.#opts.environment,
       this.#opts.runtime,
     )
-    const tools = computeTools()
+    const tools = plainConversation ? [] : computeTools()
     logForDiagnosticsNoPII('info', 'local_agent_engine_tools_loaded', {
       duration_ms: Date.now() - toolsStart,
       tool_count: tools.length,
@@ -1257,7 +1261,9 @@ export class ClaudeSession {
     // 斜线命令（加载失败时降级为空列表）
     let commands: Awaited<ReturnType<typeof getCommands>> = []
     const commandsStart = Date.now()
-    try { commands = await getCommands(cwd) } catch {}
+    if (!plainConversation) {
+      try { commands = await getCommands(cwd) } catch {}
+    }
     this.#mcpLifetime.controller.signal.throwIfAborted()
     logForDiagnosticsNoPII('info', 'local_agent_engine_commands_loaded', {
       duration_ms: Date.now() - commandsStart,
@@ -1280,6 +1286,7 @@ export class ClaudeSession {
 
     const queryEngineStart = Date.now()
     this.#engine = new QueryEngine({
+      plainConversation,
       cwd,
       tools,
       commands,
@@ -1308,7 +1315,7 @@ export class ClaudeSession {
         const scopedEvent = { ...event, hostPresentationScope: turn ? { turnId: turn.id, sessionId: turn.sessionId, epoch: turn.epoch } : undefined }
         return onAppEvent(scopedEvent)
       } : undefined,
-      refreshTools: computeTools,
+      refreshTools: plainConversation ? undefined : computeTools,
     })
     logForDiagnosticsNoPII('info', 'local_agent_engine_query_engine_created', {
       duration_ms: Date.now() - queryEngineStart,
@@ -1441,6 +1448,7 @@ export class ClaudeSession {
       engine.resetAbort()
 
       const prompt = typeof text === 'string' ? text : text as any
+      const plainConversation = this.#opts.plainConversation
       const isCoordinator = this.#opts.coordinatorMode
       const waitSignal = combinedSignal
       let finalResult: SDKMessage | undefined
@@ -1623,7 +1631,7 @@ export class ClaudeSession {
 
                   // Both an idle wake and the coordinator's foreground loop use
                   // the same inbox. User turns stay free to finish in chat mode.
-                  if (waitSignal.aborted) break
+                  if (plainConversation || waitSignal.aborted) break
                   const receipt = (turnOptions?.notificationsOnly || isCoordinator) ? nextTaskNotification(inbox, engine.getMessages()) : undefined
                   if (receipt && inbox) {
                     let accepted = false
@@ -1697,7 +1705,7 @@ export class ClaudeSession {
   }
 
   steer(text: string, id: string, onState: Parameters<QueryEngine['steer']>[2]): boolean {
-    if (this.#disposed || !this.#processing || this.#abortController?.signal.aborted) return false
+    if (this.#opts.plainConversation || this.#disposed || !this.#processing || this.#abortController?.signal.aborted) return false
     return this.#engine?.steer(text, id, onState) ?? false
   }
 

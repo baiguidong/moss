@@ -141,6 +141,7 @@ export function createSessionPersistence({
       sessionRecord.projectDefaults ? JSON.stringify(sessionRecord.projectDefaults) : null,
       sessionRecord.projectCreationMode ? 1 : 0,
       sessionRecord.modelOverride || null,
+      sessionRecord.workModeId || sessionRecord.workMode?.id || 'work',
       sessionRecord.historyLoaded === false ? 0 : 1,
     ];
   }
@@ -216,6 +217,7 @@ export function createSessionPersistence({
       channelRuntimePolicy: sessionRecord.channelRuntimePolicy || null,
       effort: normalizeSessionEffort(sessionRecord.effort),
       modelOverride: sessionRecord.modelOverride || null,
+      workModeId: sessionRecord.workModeId || 'work',
       sourceSessionId: sessionRecord.sourceSessionId || null,
       sourceSessionTitle: sessionRecord.sourceSessionId
         ? sessions.get(sessionRecord.sourceSessionId)?.title || null
@@ -390,6 +392,7 @@ export function createSessionPersistence({
       const messageCount = Number(row.message_count) || 0;
       const sessionRecord = {
         id: row.id,
+        workModeId: row.work_mode_id || 'work',
         title: row.title,
         workspace: row.workspace,
         remoteWorkspace: agentMode === 'remote-direct'
@@ -477,6 +480,7 @@ export function createSessionPersistence({
       const messageCount = Number(row.message_count) || 0;
       const sessionRecord = {
         id: row.id,
+        workModeId: row.work_mode_id || 'work',
         title: row.title,
         workspace: row.workspace,
         remoteWorkspace: agentMode === 'remote-direct'

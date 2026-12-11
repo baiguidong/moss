@@ -484,6 +484,7 @@ export function ComposerPanel({
   contextUsage,
   homeComposerMode = 'chat',
   homeShortcuts,
+  plainConversation = false,
 }: {
   value: string;
   loading: boolean;
@@ -528,6 +529,7 @@ export function ComposerPanel({
   contextUsage?: ContextUsageInfo | null;
   homeComposerMode?: 'chat' | 'project-create';
   homeShortcuts?: HomeShortcutOptions;
+  plainConversation?: boolean;
 }) {
   const [internalAttachments, setInternalAttachments] = React.useState<Array<{ name: string; path: string }>>([]);
   const attachments = externalAttachments ?? internalAttachments;
@@ -572,7 +574,7 @@ export function ComposerPanel({
   React.useEffect(() => { setInteractionPending(false); interactionLock.current = false; }, [sessionId]);
   // The main composer always sends to the current conversation; scheduling is automatic.
   const submitDisabled =
-    (!value.trim() && attachments.length === 0) || Boolean(readOnlyReason) || importingFiles || toolApps.pending || interactionPending;
+    (!value.trim() && (plainConversation || attachments.length === 0)) || Boolean(readOnlyReason) || importingFiles || (!plainConversation && toolApps.pending) || interactionPending;
   const [appCommands, setAppCommands] = React.useState<Array<{name:string;description:string}>>([]);
   const slashCommands = React.useMemo(() => [...SLASH_COMMANDS, ...appCommands.filter(item => !SLASH_COMMANDS.some(command => command.name === item.name))], [appCommands]);
   const [slashCommandFilter, setSlashCommandFilter] = React.useState<string | null>(null);
@@ -620,7 +622,7 @@ export function ComposerPanel({
   const skillsLoadedRef = React.useRef(false);
   const agentLoadGeneration = React.useRef(0);
   const workspaceRootRef = React.useRef<string | null>(null);
-  const canSelectAgents = composerIntent === 'boss'
+  const canSelectAgents = !plainConversation && composerIntent === 'boss'
     && (hasActiveSession ? sessionAgentMode === 'local' : newSessionMode === 'local');
   const mentionTabs = React.useMemo(() => getComposerMentionTabs({
     includeFiles: hasActiveSession,
@@ -665,8 +667,8 @@ export function ComposerPanel({
   }, [allowSkillSelection, loadInstalledSkills]);
 
   React.useEffect(() => {
-    if (!allowSkillSelection) setSelectedSkills([]);
-  }, [allowSkillSelection]);
+    if (!plainConversation && !allowSkillSelection) setSelectedSkills([]);
+  }, [plainConversation, allowSkillSelection]);
 
   const loadAgents = React.useCallback(async () => {
     const generation = ++agentLoadGeneration.current;
@@ -696,10 +698,11 @@ export function ComposerPanel({
   }, [canSelectAgents, sessionId, workspace]);
 
   React.useEffect(() => {
+    if (plainConversation) return;
     void loadAgents();
     const unsubscribe = window.agentDesktop.agents?.onChanged?.(() => { void loadAgents(); });
     return () => { agentLoadGeneration.current++; unsubscribe?.(); };
-  }, [loadAgents]);
+  }, [plainConversation, loadAgents]);
 
   const mentionDirPart = React.useMemo(() => {
     if (mentionFilter === null) return null;
@@ -909,7 +912,7 @@ export function ComposerPanel({
   }, []);
 
   const importFiles = React.useCallback(async (files: File[]) => {
-    if (readOnlyReason || !files.length) return;
+    if (plainConversation || readOnlyReason || !files.length) return;
     const generation = importGeneration.current;
     pendingImports.current += 1; setImportingFiles(true); setAttachmentError('');
     try {
@@ -923,7 +926,7 @@ export function ComposerPanel({
         setImportingFiles(pendingImports.current > 0);
       }
     }
-  }, [readOnlyReason, sessionId, setAttachments]);
+  }, [plainConversation, readOnlyReason, sessionId, setAttachments]);
 
   const captureWebScreen = React.useCallback(async () => {
     if (!window.mossWeb || !navigator.mediaDevices?.getDisplayMedia) {
@@ -1011,17 +1014,18 @@ export function ComposerPanel({
   }, [importFiles]);
 
   React.useEffect(() => {
+    if (plainConversation) return;
     pasteService.init();
     pasteService.registerHandler(composerId.current, async event => handlePaste(event));
     pasteService.setLastFocusedComponent(composerId.current);
     return () => pasteService.unregisterHandler(composerId.current);
-  }, [handlePaste]);
+  }, [plainConversation, handlePaste]);
 
   const handleDragOver = (event: React.DragEvent) => {
     if (!event.dataTransfer.types.includes('Files')) return;
     event.preventDefault(); event.stopPropagation();
-    event.dataTransfer.dropEffect = readOnlyReason ? 'none' : 'copy';
-    setDraggingFiles(!readOnlyReason);
+    event.dataTransfer.dropEffect = plainConversation || readOnlyReason ? 'none' : 'copy';
+    setDraggingFiles(!plainConversation && !readOnlyReason);
   };
   const handleDrop = (event: React.DragEvent) => {
     if (!event.dataTransfer.types.includes('Files')) return;
@@ -1046,7 +1050,7 @@ export function ComposerPanel({
   };
 
   const hasDeliveryExtras = Boolean(attachments.length || selectedSkills.length || selectedAgent || appSelection);
-  const delivery = onInteraction ? composerDelivery({ loading, value }) : 'send';
+  const delivery = !plainConversation && onInteraction ? composerDelivery({ loading, value }) : 'send';
   const sendLabel = '发送';
   const handleSendClick = () => {
     if (submitDisabled || pendingImports.current > 0) return;
@@ -1072,6 +1076,10 @@ export function ComposerPanel({
       }).finally(() => {
         if (generation === importGeneration.current) { interactionLock.current = false; setInteractionPending(false); }
       });
+      return;
+    }
+    if (plainConversation) {
+      onSend();
       return;
     }
     if (canSelectAgents && selectedAgent?.active === false) {
@@ -1336,7 +1344,7 @@ export function ComposerPanel({
         )}
         <Textarea
           placeholder={
-            readOnlyReason
+            plainConversation ? readOnlyReason || '输入消息…' : readOnlyReason
               ? readOnlyReason
               : (
             isHomeComposer
@@ -1352,6 +1360,7 @@ export function ComposerPanel({
           onChange={(event) => {
             const newValue = event.target.value;
             onChange(newValue);
+            if (plainConversation) return;
             const caret = event.target.selectionStart ?? newValue.length;
             const filter = getSlashCommandFilter(newValue, caret);
             setSlashCommandFilter(filter);
@@ -1533,7 +1542,7 @@ export function ComposerPanel({
               void handleSendClick();
             }
           }}
-          onPaste={handlePaste}
+          onPaste={plainConversation ? undefined : handlePaste}
         />
 
         {slashCommandFilter && isHomeComposer && !subMenuCommand && (
@@ -1574,7 +1583,7 @@ export function ComposerPanel({
 
       {!isHomeComposer && (
         <div className="composer-footer px-4 py-2 sm:px-5">
-          {attachments.length > 0 && (
+          {!plainConversation && attachments.length > 0 && (
             <div className="mb-3 flex flex-wrap gap-2">
               {attachments.map((file, index) => (
                 <FilePreview sessionId={sessionId}
@@ -1589,36 +1598,38 @@ export function ComposerPanel({
 
           <div key={sessionId} className="composer-toolbar flex items-center justify-between gap-2">
             <div className="composer-toolbar-options flex min-w-0 flex-1 items-center gap-2 overflow-x-auto">
-              <button type="button" onClick={handleSelectFile} className="session-composer-icon" title="添加文件" aria-label="添加文件">
-                <Plus className="size-4" />
-              </button>
-              {screenCaptureButton}
-              <ComposerResourceSelectionArea
-                appResources={appResources.items}
-                appResourcesAvailable={workflowsAvailable}
-                selectedAppResource={appSelection}
-                onSelectAppResource={selectAppResource}
-                onAppResourceQuery={setPickerQuery}
-                onMoreAppResources={appResources.hasMore ? appResources.more : undefined}
-                agents={agentItems}
-                selectedAgent={selectedAgent}
-                onSelectAgent={canSelectAgents ? setSelectedAgent : undefined}
-                onClearAgent={() => setSelectedAgent(null)}
-                onOpenAgentManager={onOpenAgentManager}
-                skills={skillItems}
-                selectedSkills={selectedSkills}
-                onToggleSkill={allowSkillSelection ? toggleSelectedSkill : undefined}
-                onOpenSkillHub={onOpenSkillHub}
-                skillsLoading={skillsLoading}
-              />
+              {plainConversation ? <span className="text-sm text-muted-foreground">对话</span> : <>
+                <button type="button" onClick={handleSelectFile} className="session-composer-icon" title="添加文件" aria-label="添加文件">
+                  <Plus className="size-4" />
+                </button>
+                {screenCaptureButton}
+                <ComposerResourceSelectionArea
+                  appResources={appResources.items}
+                  appResourcesAvailable={workflowsAvailable}
+                  selectedAppResource={appSelection}
+                  onSelectAppResource={selectAppResource}
+                  onAppResourceQuery={setPickerQuery}
+                  onMoreAppResources={appResources.hasMore ? appResources.more : undefined}
+                  agents={agentItems}
+                  selectedAgent={selectedAgent}
+                  onSelectAgent={canSelectAgents ? setSelectedAgent : undefined}
+                  onClearAgent={() => setSelectedAgent(null)}
+                  onOpenAgentManager={onOpenAgentManager}
+                  skills={skillItems}
+                  selectedSkills={selectedSkills}
+                  onToggleSkill={allowSkillSelection ? toggleSelectedSkill : undefined}
+                  onOpenSkillHub={onOpenSkillHub}
+                  skillsLoading={skillsLoading}
+                />
 
-              <PermissionModeSelector
-                centered
-                value={permissionMode}
-                onChange={onPermissionModeChange}
-                disabled={loading || permissionModeChanging || Boolean(readOnlyReason)}
-              />
-              {selectedResourceIcons}
+                <PermissionModeSelector
+                  centered
+                  value={permissionMode}
+                  onChange={onPermissionModeChange}
+                  disabled={loading || permissionModeChanging || Boolean(readOnlyReason)}
+                />
+                {selectedResourceIcons}
+              </>}
             </div>
 
             <div className="composer-toolbar-actions ml-auto flex shrink-0 items-center justify-end gap-2">
@@ -1646,7 +1657,7 @@ export function ComposerPanel({
               {contextUsage && <ContextUsageRing usage={contextUsage} onClick={() => setContextOpen(true)} />}
               {contextOpen && <ContextUsageDialog open usage={contextUsage} sessionUsage={sessionUsage} onClose={() => setContextOpen(false)} />}
               {sessionId && <SessionEffortSelector sessionId={sessionId} disabled={Boolean(readOnlyReason)} busy={loading} />}
-              <CompactSessionButton onRunCommand={readOnlyReason ? undefined : onRunCommand} />
+              {!plainConversation && <CompactSessionButton onRunCommand={readOnlyReason ? undefined : onRunCommand} />}
               <Button
                 className="composer-control composer-send h-9 rounded-full px-3.5 sm:px-4"
                 disabled={submitDisabled}
@@ -1666,53 +1677,55 @@ export function ComposerPanel({
         <div className="composer-home-footer px-4 py-3 sm:px-5">
           <div className="composer-home-toolbar flex items-center justify-between gap-2">
             <div className="flex min-w-0 flex-1 flex-nowrap items-center gap-2 overflow-x-auto composer-home-options [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {newSessionAddMenu}
-              {screenCaptureButton}
+              {!plainConversation && <>
+                {newSessionAddMenu}
+                {screenCaptureButton}
 
 
-              <div className="composer-home-workspace min-w-0 shrink-0">
-              <WorkspaceSelector
-                value={workspace}
-                options={workspaceOptions}
-                onChange={(nextWorkspace) => onWorkspaceChange?.(nextWorkspace)}
-                disabled={loading}
-              />
-              </div>
+                <div className="composer-home-workspace min-w-0 shrink-0">
+                <WorkspaceSelector
+                  value={workspace}
+                  options={workspaceOptions}
+                  onChange={(nextWorkspace) => onWorkspaceChange?.(nextWorkspace)}
+                  disabled={loading}
+                />
+                </div>
 
-              <ComposerResourceSelectionArea
-                modeAppNames={modeResources.map(item => item.title)}
-                appResources={appResources.items}
-                appResourcesAvailable={workflowsAvailable}
-                selectedAppResource={appSelection}
-                onSelectAppResource={selectAppResource}
-                onAppResourceQuery={setPickerQuery}
-                onMoreAppResources={appResources.hasMore ? appResources.more : undefined}
-                assistants={installedAssistants}
-                selectedAssistant={selectedAssistant}
-                onSelectAssistant={onSelectAssistant}
-                onClearAssistant={onClearAssistant}
-                onOpenExpertHub={onOpenExpertHub}
-                agents={agentItems}
-                selectedAgent={selectedAgent}
-                onSelectAgent={canSelectAgents ? setSelectedAgent : undefined}
-                onClearAgent={() => setSelectedAgent(null)}
-                onOpenAgentManager={onOpenAgentManager}
-                skills={skillItems}
-                selectedSkills={selectedSkills}
-                onToggleSkill={allowSkillSelection ? toggleSelectedSkill : undefined}
-                onOpenSkillHub={onOpenSkillHub}
-                skillsLoading={skillsLoading}
-                triggerVisible
-                openTab={resourcePickerTab}
-                onOpenTabChange={setResourcePickerTab}
-              />
+                <ComposerResourceSelectionArea
+                  modeAppNames={modeResources.map(item => item.title)}
+                  appResources={appResources.items}
+                  appResourcesAvailable={workflowsAvailable}
+                  selectedAppResource={appSelection}
+                  onSelectAppResource={selectAppResource}
+                  onAppResourceQuery={setPickerQuery}
+                  onMoreAppResources={appResources.hasMore ? appResources.more : undefined}
+                  assistants={installedAssistants}
+                  selectedAssistant={selectedAssistant}
+                  onSelectAssistant={onSelectAssistant}
+                  onClearAssistant={onClearAssistant}
+                  onOpenExpertHub={onOpenExpertHub}
+                  agents={agentItems}
+                  selectedAgent={selectedAgent}
+                  onSelectAgent={canSelectAgents ? setSelectedAgent : undefined}
+                  onClearAgent={() => setSelectedAgent(null)}
+                  onOpenAgentManager={onOpenAgentManager}
+                  skills={skillItems}
+                  selectedSkills={selectedSkills}
+                  onToggleSkill={allowSkillSelection ? toggleSelectedSkill : undefined}
+                  onOpenSkillHub={onOpenSkillHub}
+                  skillsLoading={skillsLoading}
+                  triggerVisible
+                  openTab={resourcePickerTab}
+                  onOpenTabChange={setResourcePickerTab}
+                />
 
-              <PermissionModeSelector
-                key={sessionId || 'new-session'}
-                value={permissionMode}
-                onChange={onPermissionModeChange}
-              />
-              {selectedResourceIcons}
+                <PermissionModeSelector
+                  key={sessionId || 'new-session'}
+                  value={permissionMode}
+                  onChange={onPermissionModeChange}
+                />
+                {selectedResourceIcons}
+              </>}
             </div>
 
             <div className="composer-home-actions flex shrink-0 flex-nowrap items-center justify-end gap-2">
@@ -1741,7 +1754,7 @@ export function ComposerPanel({
             </div>
           </div>
 
-          {attachments.length > 0 && (
+          {!plainConversation && attachments.length > 0 && (
             <div className="mt-3 pt-1">
               <div className="flex flex-wrap items-center gap-2">
                 {attachments.map((file, index) => (
@@ -1756,7 +1769,7 @@ export function ComposerPanel({
       )}
 
     </div>
-    {isHomeComposer && homeComposerMode === 'chat' && newSessionMode === 'local' && homeShortcuts && onSelectAssistant && onClearAssistant && (
+    {!plainConversation && isHomeComposer && homeComposerMode === 'chat' && newSessionMode === 'local' && homeShortcuts && onSelectAssistant && onClearAssistant && (
       <HomeResourceShortcuts
         options={homeShortcuts}
         assistants={installedAssistants ?? []}
@@ -1805,6 +1818,7 @@ function HomeLanding({
   onOpenAgentManager,
   homeComposerMode = 'chat',
   homeShortcuts,
+  plainConversation = false,
 }: {
   value: string;
   loading: boolean;
@@ -1838,6 +1852,7 @@ function HomeLanding({
   onOpenAgentManager?: () => void;
   homeComposerMode?: 'chat' | 'project-create';
   homeShortcuts?: HomeShortcutOptions;
+  plainConversation?: boolean;
 }) {
   return (
     <div className="new-session-landing flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-y-auto py-6 sm:py-8">
@@ -1852,7 +1867,7 @@ function HomeLanding({
       </div>
 
       {homeComposerMode === 'chat' && homeShortcuts?.workModePicker}
-      <ComposerPanel
+      <ComposerPanel key={plainConversation ? 'conversation' : 'work'}
         value={value}
         loading={loading}
         composerIntent={composerIntent}
@@ -1885,8 +1900,10 @@ function HomeLanding({
         onOpenExpertHub={onOpenExpertHub}
         onOpenAgentManager={onOpenAgentManager}
         onOpenSkillHub={onOpenSkillHub}
+        allowSkillSelection={!plainConversation}
         homeComposerMode={homeComposerMode}
         homeShortcuts={homeShortcuts}
+        plainConversation={plainConversation}
         className="w-full"
       />
       </div>
@@ -2605,6 +2622,7 @@ export function ChatArea({
   onDiscussQuestion,
   homeComposerMode = 'chat',
   homeShortcuts,
+  plainConversation = false,
 }: {
   messages: TranscriptRenderMessage[];
   history?: AgentEvent[];
@@ -2706,6 +2724,7 @@ export function ChatArea({
   onDiscussQuestion?: AskUserQuestionCardProps["onDiscuss"];
   homeComposerMode?: 'chat' | 'project-create';
   homeShortcuts?: HomeShortcutOptions;
+  plainConversation?: boolean;
 }) {
   const [outlineOpen, setOutlineOpen] = React.useState(false);
   const toolCallDrafts = useSessionToolCallDrafts(sessionId);
@@ -2919,6 +2938,7 @@ export function ChatArea({
           onOpenSkillHub={onOpenSkillHub}
           homeComposerMode={homeComposerMode}
           homeShortcuts={homeShortcuts}
+          plainConversation={plainConversation}
           enterpriseEnabled={enterpriseEnabled}
           newSessionMode={newSessionMode}
           onNewSessionModeChange={onNewSessionModeChange}
@@ -3086,7 +3106,8 @@ export function ChatArea({
             onOpenExpertHub={onOpenExpertHub}
             onOpenAgentManager={onOpenAgentManager}
             onOpenSkillHub={onOpenSkillHub}
-            allowSkillSelection={true}
+            plainConversation={plainConversation}
+            allowSkillSelection={!plainConversation}
           />
           </div>
         </div>

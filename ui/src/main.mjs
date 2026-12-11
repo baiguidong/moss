@@ -2258,6 +2258,7 @@ async function getAgentChannelCatalog(context = null, options = {}) {
 }
 
 async function getSessionPluginCatalog(sessionRecord) {
+  if (sessionRecord?.workModeId === 'conversation') return { tools: [], skills: [], experts: [], apps: [] };
   const runtime = await getClaudeRuntimeModule();
   const { selectedAppIds, selectedAppServiceIds } = getRuntimeSessionAppSelection(sessionRecord);
   const selectedServiceAppIds = selectedAppServiceIds.map(parseAppServiceKey).map(value => value?.appId).filter(Boolean);
@@ -3143,6 +3144,17 @@ function getRuntimeSessionAppSelection(sessionRecord) {
 }
 
 async function buildClaudeSessionConfig(cwd, sessionRecord, runtimeSystemPrompt, modelSettings) {
+  if (sessionRecord?.workModeId === 'conversation') {
+    return {
+      cwd, plainConversation: true, model: modelSettings.model, url: modelSettings.url, apiKey: modelSettings.apiKey,
+      fastModel: modelSettings.fastModel, contextWindowLimit: desktopSettings.contextWindowLimit,
+      thinkingConfig: buildThinkingConfig(desktopSettings), effort: sessionRecord.effort,
+      projectDir: getLocalSessionEngineDir(sessionRecord.id, sessionRecord.storageRootSessionId),
+      environment: { MOSS_TRACE_SCOPE: APP_TRACE_SCOPE },
+      taskScope: { kind: 'session', sessionId: sessionRecord.id },
+      onUsage: event => recordUsageForSession(event, sessionRecord),
+    };
+  }
   restoreTestController(sessionRecord);
   applyManagedRuntimeEnv(getManagedRuntimeEnvOptions());
   const appScoped = isAppScopedSession(sessionRecord);
@@ -3718,6 +3730,7 @@ function getSessionSummary(sessionRecord, storedApps) {
   return {
     id: sessionRecord.id,
     archivedAt: sessionArchives.archivedAt(sessionRecord),
+    workModeId: sessionRecord.workModeId || 'work',
     title: sessionRecord.title,
     agentMode: sessionRecord.agentMode === 'remote-direct' ? 'remote-direct' : 'local',
     permissionMode: getHostPermissionMode(sessionRecord.permissionMode, desktopSettings.permissionMode),
@@ -3929,6 +3942,7 @@ function setPendingPlanApproval(sessionRecord, pendingPlanApproval) {
 async function runSessionPromptNow(options) {
   options.controllerSignal?.throwIfAborted();
   const turnContext = { id: randomUUID(), sessionId: options.sessionRecord.id };
+  if (options.sessionRecord.workModeId === 'conversation') return runSessionPromptObserved({ ...options, turnContext });
   const presentationTurn = await presentationService.beginTurn(turnContext.sessionId, turnContext.id).catch(error => mossLog('warn', 'presentation', 'Unable to start presentation turn', { error: error.message }));
   turnContext.epoch = presentationTurn?.epoch;
   const observation = await turnObservationService.begin(options.sessionRecord, turnContext.id, { signal: options.controllerSignal }).catch(error => {
@@ -3983,7 +3997,8 @@ async function runSessionPromptObserved({
 }) {
   controllerSignal?.throwIfAborted();
   assertWorkspaceVersionIdle(sessionRecord);
-  const catalog = await managedResourceClient.refresh();
+  const plainConversation = sessionRecord.workModeId === 'conversation';
+  const catalog = plainConversation ? null : await managedResourceClient.refresh();
   if (Array.isArray(selectedSkills) && selectedSkills.length) {
     const granted = catalog ? resolveInstalledSkillInfos(selectedSkills.map(skill => skill?.name || skill),
       catalog.resources.filter(item => item.kind === 'skill')) : selectedSkills;
@@ -4049,7 +4064,7 @@ async function runSessionPromptObserved({
     }
   }
 
-  if (sessionRecord.agentMode !== 'remote-direct' && sessionRecord.workspace) {
+  if (!plainConversation && sessionRecord.agentMode !== 'remote-direct' && sessionRecord.workspace) {
     const versionNote = await workspaceVersionService.contextNote(
       sessionRecord.workspace,
       getLocalSessionDir(sessionRecord.storageRootSessionId || sessionRecord.id),
@@ -4261,7 +4276,7 @@ async function runSessionPromptObserved({
     };
 
     const runtimePromptText = extractTextFromRuntimePrompt(runtimePrompt);
-    const allowAutoCompactRetry = !notificationsOnly &&
+    const allowAutoCompactRetry = !plainConversation && !notificationsOnly &&
       !runtimePromptText.trim().startsWith(AUTOMATIC_COMPACT_PROMPT);
 
     const runAutomaticCompactRetry = async (reason) => {
@@ -5117,6 +5132,7 @@ function normalizeWorkspace(workspace, sessionId) {
 }
 
 async function prepareAssistantContextForSessionStart(sessionRecord) {
+  if (sessionRecord.workModeId === 'conversation') return;
   const normalizedAssistantName = typeof sessionRecord.assistantName === 'string'
     ? sessionRecord.assistantName.trim()
     : '';
@@ -5638,6 +5654,7 @@ function createSessionRecord({
   assistantName,
   skillIds,
   workMode = null,
+  workModeId = workMode?.id || 'work',
   projectId,
   connectorIds,
   appIds,
@@ -5679,6 +5696,7 @@ function createSessionRecord({
     agentMode,
     permissionMode: normalizePermissionMode(permissionMode, desktopSettings.permissionMode),
     modelOverride,
+    workModeId,
     sessionDir,
     storageRootSessionId,
     isCoordinatorMode: mode === 'boss',
@@ -7094,7 +7112,7 @@ async function createOrReuseRuntime(sessionRecord, runtimeSystemPrompt = '', exe
     return sessionRecord.runtime;
   }
 
-  await waitForManagedRuntimesBeforeLocalSession();
+  if (sessionRecord.workModeId !== 'conversation') await waitForManagedRuntimesBeforeLocalSession();
   await prepareAssistantContextForSessionStart(sessionRecord);
   const ClaudeSession = await getClaudeSessionCtor();
   const modelSettings = await getSessionRuntimeModelSettings(sessionRecord);
@@ -7153,7 +7171,7 @@ async function restoreSessionRuntime(sessionRecord, runtimeSystemPrompt = '') {
 
   const targetSessionId = sessionRecord.underlyingSessionId;
   const desiredCoordinatorMode = Boolean(sessionRecord.isCoordinatorMode);
-  await waitForManagedRuntimesBeforeLocalSession();
+  if (sessionRecord.workModeId !== 'conversation') await waitForManagedRuntimesBeforeLocalSession();
   await prepareAssistantContextForSessionStart(sessionRecord);
   const resumeClaudeSession = await getResumeClaudeSessionFn();
 
@@ -10061,8 +10079,11 @@ async function createDesktopSession(payload = {}, internal = {}) {
     payload = resolveProjectSessionDefaults(project, payload, desktopSettings, getProjectWorkspaceDir(project.id));
     if (!fs.existsSync(payload.workspace) || !fs.statSync(payload.workspace).isDirectory()) throw new Error('项目工作目录不存在，请在项目设置中选择有效目录。');
   }
-  const workMode = payload.workModeId && !payload.projectId && !payload.projectCreationMode
-    ? workModes.get(payload.workModeId) : null;
+  const workModeId = !payload.projectId && !payload.projectCreationMode ? payload.workModeId || 'work' : 'work';
+  const workMode = workModeId === 'work' || workModeId === 'conversation' ? null : workModes.get(workModeId);
+  if (workModeId === 'conversation') {
+    payload = { ...payload, assistant_name: '', mode: 'chat', skillIds: [], appIds: [], appServiceIds: [], connectorIds: [] };
+  }
   if (workMode) {
     payload = {
       ...payload,
@@ -10087,6 +10108,7 @@ async function createDesktopSession(payload = {}, internal = {}) {
     title: payload.title,
     assistantName: requestedAssistantName || null,
     workMode,
+    workModeId,
     skillIds: payload.skillIds,
     projectId: payload.projectId,
     projectDefaults: payload.projectDefaults,
@@ -10228,6 +10250,7 @@ ipcMain.handle('agent:fork-session', async (_event, { sessionId } = {}) => {
     const forked = createSessionRecord({
       workspace: usesManagedWorkspace ? undefined : sourceSession.workspace,
       projectId: sourceSession.projectId,
+      workModeId: sourceSession.workModeId,
       workMode: sourceSession.workMode ? structuredClone(sourceSession.workMode) : null,
       projectDefaults: sourceSession.projectDefaults ? structuredClone(sourceSession.projectDefaults) : null,
       mode: sourceSession.isCoordinatorMode ? 'boss' : 'chat',
@@ -11517,7 +11540,10 @@ async function sendAgentPromptNow(event, {
   const sessionRecord = getSessionRecord(sessionId);
   if (sessionRecord.projectCreationMode) { mode = 'chat'; coordinatorMode = false; agentType = undefined; skills = []; }
   if (sessionRecord.agentMode === 'remote-direct') throw new Error('旧服务端会话已归档，请连接我的云电脑。');
-  const modelCommand = sourceChannel === 'desktop' && typeof prompt === 'string'
+  if (sessionRecord.workModeId === 'conversation' && (files?.length || resources?.length || appContext || visualizationAnnotation || skills?.length || agentType)) {
+    throw new Error('对话模式仅支持文本。');
+  }
+  const modelCommand = sessionRecord.workModeId !== 'conversation' && sourceChannel === 'desktop' && typeof prompt === 'string'
     ? /^\/model(?:\s+(.+))?$/i.exec(prompt.trim())
     : null;
   if (modelCommand) {
@@ -11573,6 +11599,14 @@ async function sendAgentPromptNow(event, {
     if (!project || project.archivedAt) {
       throw new Error('项目已删除或项目记录不存在，不能再发起新的会话工作。');
     }
+  }
+
+  if (sessionRecord.workModeId === 'conversation') {
+    if (typeof prompt !== 'string' || !prompt.trim()) throw new Error('请输入消息。');
+    const turn = await runSessionPrompt({ sessionRecord, sender, runtimePrompt: prompt, visibleUserPrompt: prompt,
+      channelTurnId, clientMessageId, onAccepted, onRuntimeMessage, controllerSignal });
+    return { ok: true, sessionId, summary: getSessionSummary(sessionRecord), interrupted: turn.interrupted,
+      assistantText: turn.latestAssistantText || turn.streamedAssistantText || '' };
   }
 
   mode ??= sessionRecord.isCoordinatorMode ? 'boss' : 'chat';

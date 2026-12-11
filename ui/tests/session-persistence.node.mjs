@@ -372,3 +372,22 @@ test('cold opening an unchanged chunked history only saves the updated metadata'
   assert.equal(service.statements.loadSessionsStmt.all()[0].updated_at, session.updatedAt);
   assert.deepEqual(JSON.parse(service.statements.loadSessionHistoryStmt.get('cold').history_json), events);
 });
+
+test('work mode IDs migrate from legacy presets and survive a database reopen', t => {
+  const f = fixture(t);
+  let service = f.open();
+  service.persistSessionRecord(record('legacy-work'));
+  const custom = { id: 'custom-id', name: '周报', skillIds: ['report'] };
+  service.persistSessionRecord(record('legacy-custom', { workMode: custom }));
+  service.db.exec('ALTER TABLE sessions DROP COLUMN work_mode_id');
+  service = f.open();
+  service.hydratePersistedSessions();
+  assert.equal(service.sessions.get('legacy-work').workModeId, 'work');
+  assert.equal(service.sessions.get('legacy-custom').workModeId, custom.id);
+  assert.deepEqual(service.sessions.get('legacy-custom').workMode, custom);
+  service.persistSessionRecord(record('chat', { workModeId: 'conversation' }));
+  service = f.open();
+  service.hydratePersistedSessions();
+  assert.equal(service.sessions.get('chat').workModeId, 'conversation');
+  assert.equal(service.db.prepare('SELECT work_mode_id FROM sessions WHERE id = ?').get('legacy-custom').work_mode_id, custom.id);
+});

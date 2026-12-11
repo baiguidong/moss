@@ -142,6 +142,7 @@ export type SessionSummary = {
   subagentStatus?: 'running' | 'completed' | 'failed' | null;
   workerName?: string | null;
   projectCreationMode?: boolean;
+  workModeId?: string;
   modelOverride?: string | null;
   model?: string;
 };

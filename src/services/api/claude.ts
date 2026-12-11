@@ -635,6 +635,7 @@ export function assistantMessageToMessageParam(
 }
 
 export type Options = {
+  plainConversation?: boolean
   /** Host-owned allowance for one logical request and its protocol recovery. */
   retryBudget?: RetryBudget
   getToolPermissionContext: () => Promise<ToolPermissionContext>
@@ -1014,12 +1015,12 @@ async function* queryModel(
       : options.model
 
   queryCheckpoint('query_tool_schema_build_start')
-  const isAgenticQuery =
+  const isAgenticQuery = !options.plainConversation && (
     options.querySource.startsWith('repl_main_thread') ||
     options.querySource.startsWith('agent:') ||
     options.querySource === 'sdk' ||
     options.querySource === 'hook_agent' ||
-    options.querySource === 'verification_agent'
+    options.querySource === 'verification_agent')
   const betas = getMergedBetas(options.model, { isAgenticQuery })
 
   // Always send the advisor beta header when advisor is enabled, so
@@ -1069,7 +1070,7 @@ async function* queryModel(
 
   // Check if tool search is enabled (including the automatic-threshold check).
   // This is async because it may need to calculate MCP tool description sizes for TstAuto mode
-  let useToolSearch = await isToolSearchEnabled(
+  let useToolSearch = !options.plainConversation && await isToolSearchEnabled(
     options.model,
     tools,
     options.getToolPermissionContext,
@@ -1251,7 +1252,7 @@ async function* queryModel(
 
   // filter(Boolean) works by converting each element to a boolean - empty strings become false and are filtered out.
   systemPrompt = asSystemPrompt(
-    [
+    options.plainConversation ? [] : [
       getAttributionHeader(fingerprint),
       getCLISyspromptPrefix({
         isNonInteractive: options.isNonInteractiveSession,
@@ -1409,6 +1410,17 @@ async function* queryModel(
   // were dynamically added, so we can log and send it to telemetry.
   let lastRequestBetas: string[] | undefined
 
+  // Only authored text crosses this boundary, including after transcript recovery.
+  const conversationMessages: MessageParam[] | undefined = options.plainConversation
+    ? messages.flatMap((message): MessageParam[] => {
+        if (message.type !== 'user' && message.type !== 'assistant') return []
+        if (message.type === 'user' && (message.isMeta || message.isVisibleInTranscriptOnly)) return []
+        if (message.type === 'assistant' && message.isApiErrorMessage) return []
+        const content = message.message.content
+        const text = typeof content === 'string' ? content : content.filter(block => block.type === 'text').map(block => block.text).join('')
+        return text ? [{ role: message.type, content: text }] : []
+      })
+    : undefined
   const paramsFromContext = (retryContext: RetryContext) => {
     const betasParams = [...betas]
 
@@ -1532,6 +1544,17 @@ async function* queryModel(
       : undefined
 
     lastRequestBetas = betasParams
+    if (conversationMessages) {
+      return {
+        model: normalizeModelStringForAPI(options.model),
+        messages: conversationMessages,
+        max_tokens: maxOutputTokens,
+        thinking,
+        ...(temperature !== undefined && { temperature }),
+        ...(Object.keys(outputConfig).length > 0 && { output_config: outputConfig }),
+        ...(useBetas && { betas: betasParams }),
+      }
+    }
 
     return {
       model: normalizeModelStringForAPI(options.model),

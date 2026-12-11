@@ -215,15 +215,30 @@ export function prepareSessionStatements(sessionDb) {
         app_service_ids_json TEXT NOT NULL DEFAULT '[]',
         project_defaults_json TEXT,
         project_creation_mode INTEGER NOT NULL DEFAULT 0,
-        model_override TEXT
+        model_override TEXT,
+        work_mode_id TEXT NOT NULL DEFAULT 'work'
       )
     `);
+    sessionDb.exec(`CREATE TABLE IF NOT EXISTS session_projections (session_id TEXT PRIMARY KEY, projection_json TEXT NOT NULL)`);
+    if (!sessionDb.prepare("SELECT 1 FROM pragma_table_info('sessions') WHERE name = 'work_mode_id'").get()) {
+      sessionDb.exec('SAVEPOINT migrate_work_mode');
+      try {
+        sessionDb.exec(`ALTER TABLE sessions ADD COLUMN work_mode_id TEXT NOT NULL DEFAULT 'work';
+          UPDATE sessions SET work_mode_id = json_extract(p.projection_json, '$.workMode.id')
+          FROM session_projections p WHERE p.session_id = sessions.id AND json_valid(p.projection_json)
+          AND json_type(p.projection_json, '$.workMode.id') = 'text'`);
+        sessionDb.exec('RELEASE migrate_work_mode');
+      } catch (error) {
+        sessionDb.exec('ROLLBACK TO migrate_work_mode; RELEASE migrate_work_mode');
+        throw error;
+      }
+    }
     migrateCronSessionIndex(sessionDb);
     return sessionDb.prepare(`
       INSERT INTO sessions (
-        id, title, workspace, created_at, updated_at, message_count, preview, agent_mode, permission_mode, is_coordinator_mode, remote_workspace, underlying_session_id, history_json, is_sub_agent, worker_summaries_json, assistant_name, project_id, origin_channel, connector_ids_json, session_kind, source_session_id, cron_task_id, parent_session_id, session_role, subagent_status, project_task_status, project_task_prompt, project_task_error, project_task_completed_at, auto_collapse_tool_calls, tool_display_mode, rewind_message_id, rewind_created_at, channel_app_id, channel_instance_id, channel_runtime_policy_json, app_ids_json, effort, app_service_ids_json, project_defaults_json, project_creation_mode, model_override
+        id, title, workspace, created_at, updated_at, message_count, preview, agent_mode, permission_mode, is_coordinator_mode, remote_workspace, underlying_session_id, history_json, is_sub_agent, worker_summaries_json, assistant_name, project_id, origin_channel, connector_ids_json, session_kind, source_session_id, cron_task_id, parent_session_id, session_role, subagent_status, project_task_status, project_task_prompt, project_task_error, project_task_completed_at, auto_collapse_tool_calls, tool_display_mode, rewind_message_id, rewind_created_at, channel_app_id, channel_instance_id, channel_runtime_policy_json, app_ids_json, effort, app_service_ids_json, project_defaults_json, project_creation_mode, model_override, work_mode_id
       ) VALUES (
-        ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
       )
       ON CONFLICT(id) DO UPDATE SET
         title = excluded.title,
@@ -266,11 +281,11 @@ export function prepareSessionStatements(sessionDb) {
         project_defaults_json = excluded.project_defaults_json,
         effort = excluded.effort,
         project_creation_mode = excluded.project_creation_mode,
-        model_override = excluded.model_override
+        model_override = excluded.model_override,
+        work_mode_id = excluded.work_mode_id
     `);
   })();
   const deleteSessionStmt = sessionDb.prepare('DELETE FROM sessions WHERE id = ?');
-  sessionDb.exec(`CREATE TABLE IF NOT EXISTS session_projections (session_id TEXT PRIMARY KEY, projection_json TEXT NOT NULL)`);
   sessionDb.exec(`
     CREATE TABLE IF NOT EXISTS session_history_chunks (
       session_id TEXT NOT NULL, chunk_index INTEGER NOT NULL, events_json TEXT NOT NULL,
@@ -339,7 +354,8 @@ export function prepareSessionStatements(sessionDb) {
       app_service_ids_json,
       project_defaults_json,
       project_creation_mode,
-      model_override
+      model_override,
+      work_mode_id
     FROM sessions
     WHERE is_sub_agent = 0
     ORDER BY updated_at DESC
@@ -386,7 +402,8 @@ export function prepareSessionStatements(sessionDb) {
       app_service_ids_json,
       project_defaults_json,
       project_creation_mode,
-      model_override
+      model_override,
+      work_mode_id
     FROM sessions
     WHERE is_sub_agent = 1
     ORDER BY created_at ASC

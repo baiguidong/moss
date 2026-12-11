@@ -21,7 +21,7 @@ import type {
   SDKStatus,
   SDKUserMessageReplay,
 } from 'src/entrypoints/agentSdkTypes.js'
-import { accumulateUsage, updateUsage } from 'src/services/api/claude.js'
+import { accumulateUsage, queryModelWithStreaming, updateUsage } from 'src/services/api/claude.js'
 import type { NonNullableUsage } from 'src/services/api/logging.js'
 import { EMPTY_USAGE } from 'src/services/api/logging.js'
 import stripAnsi from 'strip-ansi'
@@ -131,6 +131,7 @@ const getCoordinatorUserContext: (
 /* eslint-enable @typescript-eslint/no-require-imports */
 
 export type QueryEngineConfig = {
+  plainConversation?: boolean
   cwd: string
   tools: Tools
   commands: Command[]
@@ -307,6 +308,8 @@ export class QueryEngine {
     prompt: string | ContentBlockParam[],
     options?: { uuid?: string; isMeta?: boolean; mode?: PromptInputMode; preparedTools?: string[]; projectAgreementContext?: string; onInputRecorded?: () => void },
   ): AsyncGenerator<SDKMessage, void, unknown> {
+    const plainConversation = this.config.plainConversation === true
+    if (plainConversation && typeof prompt !== 'string') throw new Error('对话模式仅支持文本。')
     const recoveredMessages = sanitizeMessagesAfterApiFailure(
       this.mutableMessages,
     )
@@ -401,7 +404,7 @@ export class QueryEngine {
       defaultSystemPrompt,
       userContext: baseUserContext,
       systemContext,
-    } = await fetchSystemPromptParts({
+    } = plainConversation ? { defaultSystemPrompt: [], userContext: {}, systemContext: {} } : await fetchSystemPromptParts({
       tools,
       mainLoopModel: initialMainLoopModel,
       additionalWorkingDirectories: Array.from(
@@ -422,7 +425,7 @@ export class QueryEngine {
       },
     )
     headlessProfilerCheckpoint('after_getSystemPrompt')
-    const userContext = {
+    const userContext = plainConversation ? {} : {
       ...baseUserContext,
       ...getCoordinatorUserContext(
         mcpClients,
@@ -437,11 +440,11 @@ export class QueryEngine {
     // Write/Edit tools to call, MEMORY.md filename, loading semantics).
     // The caller can layer their own policy text via appendSystemPrompt.
     const memoryMechanicsPrompt =
-      customPrompt !== undefined && hasAutoMemPathOverride()
+      !plainConversation && customPrompt !== undefined && hasAutoMemPathOverride()
         ? await loadMemoryPrompt()
         : null
 
-    const systemPrompt = asSystemPrompt([
+    const systemPrompt = asSystemPrompt(plainConversation ? [] : [
       ...(customPrompt !== undefined ? [customPrompt] : defaultSystemPrompt),
       ...(memoryMechanicsPrompt ? [memoryMechanicsPrompt] : []),
       ...(appendSystemPrompt ? [appendSystemPrompt] : []),
@@ -557,7 +560,10 @@ export class QueryEngine {
       allowedTools,
       model: modelFromUserInput,
       resultText,
-    } = await processUserInput({
+    } = plainConversation ? {
+      messages: [createUserMessage({ content: prompt, uuid: options?.uuid })],
+      shouldQuery: true, allowedTools: [], model: undefined, resultText: undefined,
+    } : await processUserInput({
       input: prompt,
       mode: options?.mode ?? 'prompt',
       setToolJSX: () => {},
@@ -702,7 +708,7 @@ export class QueryEngine {
 
     headlessProfilerCheckpoint('before_skills')
     const skillsStart = Date.now()
-    const skills = await getSlashCommandToolSkills(getCwd())
+    const skills = plainConversation ? [] : await getSlashCommandToolSkills(getCwd())
     logForDiagnosticsNoPII('info', 'query_engine_skills_completed', {
       duration_ms: Date.now() - skillsStart,
       skill_count: skills.length,
@@ -815,7 +821,7 @@ export class QueryEngine {
       return
     }
 
-    if (fileHistoryEnabled() && persistSession) {
+    if (!plainConversation && fileHistoryEnabled() && persistSession) {
       messagesFromUserInput
         .filter(messageSelector().selectableUserMessagesFilter)
         .forEach(message => {
@@ -874,7 +880,18 @@ export class QueryEngine {
     }
     this.sideQuestionContext = { systemPrompt, userContext, systemContext,
       toolUseContext: processUserInputContext, forkContextMessages: [] }
-    for await (const message of query({
+    // Use the same streaming client and transcript lifecycle for text conversations.
+    // A single sampling request does not need the agent tool/hook loop.
+    const response = plainConversation ? queryModelWithStreaming({
+      messages, systemPrompt, thinkingConfig: initialThinkingConfig, tools: [],
+      signal: this.abortController.signal,
+      options: {
+        plainConversation: true, model: mainLoopModel, querySource: 'sdk',
+        getToolPermissionContext: async () => getAppState().toolPermissionContext,
+        isNonInteractiveSession: true, agents: [], mcpTools: [], hasAppendSystemPrompt: false,
+        effortValue: getAppState().effortValue,
+      },
+    }) : query({
       messages,
       systemPrompt,
       userContext,
@@ -885,7 +902,8 @@ export class QueryEngine {
       querySource: 'sdk',
       maxTurns,
       taskBudget,
-    })) {
+    })
+    for await (const message of response) {
       attachToolSources(message, processUserInputContext.options.tools)
       // Record assistant, user, and compact boundary messages
       if (

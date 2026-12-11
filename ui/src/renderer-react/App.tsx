@@ -561,6 +561,9 @@ export default function App() {
   const [preferredModeId, setPreferredModeId] = React.useState<string>();
   const workMode = workModes.find(mode => mode.id === preferredModeId);
   const [homeComposerMode, setHomeComposerMode] = React.useState<'chat' | 'project-create'>('chat');
+  const selectedWorkModeId = preferredModeId === 'conversation' ? 'conversation' : workMode?.id ?? 'work';
+  const plainConversation = activeSessionId ? activeDetail?.workModeId === 'conversation'
+    : !draftProject && homeComposerMode === 'chat' && selectedWorkModeId === 'conversation';
   const [newSessionPermissionMode, setNewSessionPermissionMode] = React.useState<PermissionMode>();
   const [permissionModeSettingSessionId, setPermissionModeSettingSessionId] = React.useState<string | null>(null);
   const permissionModeSettingRequestRef = React.useRef<string | null>(null);
@@ -1036,6 +1039,7 @@ export default function App() {
       setComposerIntent('chat');
     }
     if (options?.resetInput) {
+      setPreferredModeId('work');
       setPreferredModeId(undefined);
       setInput('');
       setHomeWorkspaceChoice(null);
@@ -2454,14 +2458,20 @@ export default function App() {
     skills?: Array<{ name: string; displayName?: string; source?: string }>,
     agent?: DesktopAgentDefinition,
   ) => {
+    if (plainConversation) {
+      intent = 'chat';
+      files = undefined;
+      skills = undefined;
+      agent = undefined;
+    }
     const hasText = input.trim().length > 0;
     const hasFiles = files && files.length > 0;
     if (!hasText && !hasFiles) return;
     if (planDecisionBusy) return;
 
-    const prompt = input.trim();
+    const prompt = plainConversation ? input : input.trim();
     const clientMessageId = crypto.randomUUID();
-    const selection = appSelection;
+    const selection = plainConversation ? null : appSelection;
     const messageWorkspace = activeSessionId ? activeDetail?.workspace : workspace || appDraftWorkspace;
 
     // Session is busy: queue the message; it is dispatched automatically when
@@ -2511,12 +2521,12 @@ export default function App() {
           setPreparingNewSession(true);
           creatingSessionRef.current = createAndOpenSession(
             firstMessageTitle(prompt),
-            workspace || appDraftWorkspace,
-            selectedAssistant?.name,
+            plainConversation ? undefined : workspace || appDraftWorkspace,
+            plainConversation ? undefined : selectedAssistant?.name,
             newSessionPermissionMode,
             newSessionAgentMode,
-            draftAppIds,
-            draftAppServiceIds,
+            plainConversation ? [] : draftAppIds,
+            plainConversation ? [] : draftAppServiceIds,
             (createdId) => {
               pendingFirstMessageId = crypto.randomUUID();
               setPendingFirstMessage({
@@ -2531,7 +2541,7 @@ export default function App() {
               ? { projectId: draftProject.id, mode: intent, skillIds: (skills || []).map(skill => skill.name) }
               : homeComposerMode === 'project-create'
                 ? { projectCreationMode: true, mode: 'chat', skillIds: [] }
-                : workMode ? { workModeId: workMode.id } : undefined,
+                : { workModeId: selectedWorkModeId },
             draftModel,
           ).finally(() => {
             creatingSessionRef.current = null;
@@ -2591,7 +2601,7 @@ export default function App() {
         setPendingFirstMessage(current => current?.id === pendingFirstMessageId ? null : current);
       }
     }
-  }, [workMode, draftProject, homeComposerMode, appSelection, appDraftWorkspace, activeDetail?.busy, activeDetail?.workspace, activeDetail?.agentMode, activeSessionId, createAndOpenSession, dispatchToSession, draftAppIds, draftAppServiceIds, input, newSessionAgentMode, draftModel, newSessionPermissionMode, pendingSendRequests, planDecisionBusy, selectedAssistant, updateQueue, handleComposerIntentChange]);
+  }, [plainConversation, selectedWorkModeId, draftProject, homeComposerMode, appSelection, appDraftWorkspace, activeDetail?.busy, activeDetail?.workspace, activeDetail?.agentMode, activeSessionId, createAndOpenSession, dispatchToSession, draftAppIds, draftAppServiceIds, input, newSessionAgentMode, draftModel, newSessionPermissionMode, pendingSendRequests, planDecisionBusy, selectedAssistant, updateQueue, handleComposerIntentChange]);
 
   const handleSend = React.useCallback(async (
     files?: ComposerAttachment[],
@@ -3622,6 +3632,7 @@ export default function App() {
           ) : activeView === 'chat' ? (
             activeSessionId ? (
               <ChatArea
+                plainConversation={plainConversation}
                 messages={chatMessages}
                 history={activeDetail?.id === activeSessionId ? activeDetail.history : undefined}
                 projectCreationReview={projectCreationDraft?.sessionId === activeSessionId && activeDetail?.projectCreationMode ? (
@@ -3641,8 +3652,8 @@ export default function App() {
                 ) : undefined}
                 interactions={latestSessionInteractions(activeDetail?.history ?? [])}
                 onRestoreInteraction={handleRestoreInteraction}
-                onInteraction={activeDetail?.agentMode !== 'remote-direct' && !activeDetail?.isSubAgent ? handleSessionInteraction : undefined}
-                onRunCommand={activeDetail?.agentMode !== 'remote-direct' && !activeDetail?.isSubAgent ? handleSessionCommand : undefined}
+                onInteraction={!plainConversation && activeDetail?.agentMode !== 'remote-direct' && !activeDetail?.isSubAgent ? handleSessionInteraction : undefined}
+                onRunCommand={!plainConversation && activeDetail?.agentMode !== 'remote-direct' && !activeDetail?.isSubAgent ? handleSessionCommand : undefined}
                 permissionMode={activeDetail?.permissionMode ?? desktopSettings?.permissionMode ?? 'default'}
                 onPermissionModeChange={handleSessionPermissionModeChange}
                 permissionModeChanging={permissionModeSettingSessionId === activeSessionId}
@@ -3739,6 +3750,7 @@ export default function App() {
               />
             ) : (
               <ChatArea
+                plainConversation={plainConversation}
                 messages={[]}
                 value={input}
                 loading={preparingNewSession}
@@ -3753,8 +3765,10 @@ export default function App() {
                 homeComposerMode={homeComposerMode}
                 homeShortcuts={!draftProject ? {
                   workMode,
-                  workModePicker: workModesError ? <p role="alert" className="text-xs text-destructive">{workModesError}</p>
-                    : <WorkModePicker modes={workModes} selected={workMode?.id} onSelect={setPreferredModeId} />,
+                  workModePicker: <>
+                    <WorkModePicker modes={workModes} selected={selectedWorkModeId} onSelect={setPreferredModeId} />
+                    {workModesError && <p role="alert" className="text-xs text-destructive">{workModesError}</p>}
+                  </>,
                   projects,
                   onOpenProject: handleNewProjectSession,
                 } : undefined}

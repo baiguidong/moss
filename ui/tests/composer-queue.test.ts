@@ -222,7 +222,7 @@ function submitHarness() {
     pendingSendRequests: new Map(),
     cleanIpcErrorMessage: (error: Error) => error.message,
     setPreparingNewSession: () => {}, setDraftAppIds: () => {}, setDraftAppServiceIds: () => {},
-    input: 'original', appSelection: null, appDraftWorkspace: undefined, draftProject: null, workMode: { id: 'office' }, homeComposerMode: 'chat', planDecisionBusy: false,
+    input: 'original', appSelection: null, appDraftWorkspace: undefined, draftProject: null, plainConversation: false, selectedWorkModeId: 'office', homeComposerMode: 'chat', planDecisionBusy: false,
     activeSessionId: 'session', activeDetail: { workspace: '/work', agentMode: 'local', busy: false },
     draftModel: null,
     activeSessionIdRef: { current: 'session' }, activeDetailRef: { current: { workspace: '/work' } },
