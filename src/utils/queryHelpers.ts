@@ -405,6 +405,7 @@ export function extractReadFilesFromMessages(
 
   // First pass: find all FileReadTool/FileWriteTool/FileEditTool uses in assistant messages
   const fileReadToolUseIds = new Map<string, string>() // toolUseId -> filePath
+  const largeReadIds = new Set<string>()
   const fileWriteToolUseIds = new Map<
     string,
     { filePath: string; content: string }
@@ -432,6 +433,7 @@ export function extractReadFilesFromMessages(
             // Normalize to absolute path for consistent cache lookups
             const absolutePath = expandPath(input.file_path, cwd)
             fileReadToolUseIds.set(content.id, absolutePath)
+            if (input.allow_large) largeReadIds.add(content.id)
           }
         } else if (
           content.type === 'tool_use' &&
@@ -473,26 +475,35 @@ export function extractReadFilesFromMessages(
           // Handle Read tool results
           const readFilePath = fileReadToolUseIds.get(content.tool_use_id)
           if (
-            readFilePath &&
+            readFilePath && !content.is_error &&
             typeof content.content === 'string' &&
             // Dedup stubs contain no file content — the earlier real Read
             // already cached it. Chronological last-wins would otherwise
             // overwrite the real entry with stub text.
             !content.content.startsWith(FILE_UNCHANGED_STUB)
           ) {
-            // Remove system-reminder blocks from the content
-            const processedContent = content.content.replace(
-              /<system-reminder>[\s\S]*?<\/system-reminder>/g,
-              '',
-            )
-
-            // Extract the actual file content from the tool result
-            // Tool results for text files contain line numbers, we need to strip those
-            const fileContent = processedContent
-              .split('\n')
-              .map(stripLineNumberPrefix)
-              .join('\n')
-              .trim()
+            let fileContent: string
+            if (largeReadIds.has(content.tool_use_id)) {
+              // Transcripts without a structured result cannot establish that
+              // the entire selection was returned before the session stopped.
+              const result = message.toolUseResult as {
+                type?: string
+                file?: { content?: string; truncatedByTokenCap?: boolean }
+              } | undefined
+              if (result?.type !== 'text' || result.file?.truncatedByTokenCap ||
+                  typeof result.file?.content !== 'string') {
+                cache.delete(readFilePath)
+                continue
+              }
+              fileContent = result.file.content
+            } else {
+              fileContent = content.content
+                .replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, '')
+                .split('\n')
+                .map(stripLineNumberPrefix)
+                .join('\n')
+                .trim()
+            }
 
             // Cache the file content with the message timestamp
             if (message.timestamp) {

@@ -73,6 +73,8 @@ import { readFileInRange } from '../../utils/readFileInRange.js'
 import { semanticNumber } from '../../utils/semanticNumber.js'
 import { jsonStringify } from '../../utils/slowOperations.js'
 import { BASH_TOOL_NAME } from '../BashTool/toolName.js'
+import type { AssistantMessage } from '../../types/message.js'
+import { readLargeText } from './largeText.js'
 import { getDefaultFileReadingLimits, MAX_IMAGE_READ_BYTES } from './limits.js'
 import {
   DESCRIPTION,
@@ -232,6 +234,9 @@ const inputSchema = lazySchema(() =>
     limit: semanticNumber(z.number().int().positive().optional()).describe(
       'The number of lines to read. Only provide if the file is too large to read at once.',
     ),
+    allow_large: z.boolean().optional().describe(
+      'Read a text file or line range over the usual size limits, up to what fits in the current context. Use when the whole selection is needed.',
+    ),
     pages: z
       .string()
       .optional()
@@ -264,6 +269,8 @@ const outputSchema = lazySchema(() => {
           .describe('Number of lines in the returned content'),
         startLine: z.number().describe('The starting line number'),
         totalLines: z.number().describe('Total number of lines in the file'),
+        truncatedByTokenCap: z.literal(true).optional().describe('Only a first page of the requested text fit in the context budget'),
+        truncatedFirstLine: z.literal(true).optional().describe('The returned line is incomplete'),
       }),
     }),
     z.object({
@@ -490,7 +497,7 @@ export const FileReadTool = buildTool({
     return { result: true }
   },
   async call(
-    { file_path, offset = 1, limit = undefined, pages },
+    { file_path, offset = 1, limit = undefined, pages, allow_large = false },
     context,
     _canUseTool?,
     parentMessage?,
@@ -536,7 +543,8 @@ export const FileReadTool = buildTool({
       existingState.offset !== undefined
     ) {
       const rangeMatch =
-        existingState.offset === offset && existingState.limit === limit
+        existingState.offset === offset && existingState.limit === limit &&
+        Boolean(existingState.allowLarge) === allow_large
       if (rangeMatch) {
         try {
           const mtimeMs = await getFileModificationTimeAsync(fullFilePath)
@@ -589,7 +597,8 @@ export const FileReadTool = buildTool({
         maxTokens,
         readFileState,
         context,
-        parentMessage?.message.id,
+        parentMessage,
+        allow_large,
       )
     } catch (error) {
       // Handle file-not-found: suggest similar files
@@ -612,7 +621,8 @@ export const FileReadTool = buildTool({
               maxTokens,
               readFileState,
               context,
-              parentMessage?.message.id,
+              parentMessage,
+              allow_large,
             )
           } catch (altError) {
             if (!isENOENT(altError)) {
@@ -678,7 +688,7 @@ export const FileReadTool = buildTool({
       case 'text': {
         let content: string
 
-        if (data.file.content) {
+        if (data.file.content || data.file.truncatedByTokenCap) {
           content =
             memoryFileFreshnessPrefix(data) +
             formatFileLines(data.file) +
@@ -691,6 +701,14 @@ export const FileReadTool = buildTool({
             data.file.totalLines === 0
               ? '<system-reminder>Warning: the file exists but the contents are empty.</system-reminder>'
               : `<system-reminder>Warning: the file exists but is shorter than the provided offset (${data.file.startLine}). The file has ${data.file.totalLines} lines.</system-reminder>`
+        }
+
+        if (data.file.truncatedByTokenCap) {
+          const { startLine, numLines, totalLines, truncatedFirstLine } = data.file
+          const next = startLine + numLines
+          const lineNote = truncatedFirstLine ? ' Only a prefix of the first line fit. Use a targeted search for the rest of that line.' : ''
+          const nextPage = next <= totalLines ? ` Continue with Read offset ${next}.` : ''
+          content += `\n\n<system-reminder>Partial Read: showing lines ${startLine}–${next - 1} of ${totalLines}.${lineNote}${nextPage}</system-reminder>`
         }
 
         return {
@@ -799,7 +817,8 @@ async function callInner(
   maxTokens: number,
   readFileState: ToolUseContext['readFileState'],
   context: ToolUseContext,
-  messageId: string | undefined,
+  parentMessage: AssistantMessage | undefined,
+  allowLarge: boolean,
 ): Promise<{
   data: Output
   newMessages?: ReturnType<typeof createUserMessage>[]
@@ -1004,8 +1023,9 @@ async function callInner(
 
   // --- Text file (single async read via readFileInRange) ---
   const lineOffset = offset === 0 ? 0 : offset - 1
-  const { content, lineCount, totalLines, totalBytes, readBytes, mtimeMs } =
-    await readFileInRange(
+  const range = allowLarge
+    ? await readLargeText(resolvedFilePath, lineOffset + 1, limit, maxTokens, context, parentMessage)
+    : await readFileInRange(
       resolvedFilePath,
       lineOffset,
       limit,
@@ -1013,13 +1033,16 @@ async function callInner(
       context.abortController.signal,
     )
 
-  await validateContentTokens(content, ext, maxTokens)
+  const { content, lineCount, totalLines, totalBytes, readBytes, mtimeMs } = range
+  if (!allowLarge) await validateContentTokens(content, ext, maxTokens)
 
   readFileState.set(fullFilePath, {
     content,
     timestamp: Math.floor(mtimeMs),
     offset,
     limit,
+    ...(allowLarge && { allowLarge: true }),
+    ...(range.truncatedByBytes && { isPartialView: true }),
   })
   context.nestedMemoryAttachmentTriggers?.add(fullFilePath)
 
@@ -1035,8 +1058,10 @@ async function callInner(
       filePath: file_path,
       content,
       numLines: lineCount,
-      startLine: offset,
+      startLine: allowLarge ? lineOffset + 1 : offset,
       totalLines,
+      ...(range.truncatedByBytes && { truncatedByTokenCap: true as const }),
+      ...(range.truncatedFirstLine && { truncatedFirstLine: true as const }),
     },
   }
   if (isAutoMemFile(fullFilePath)) {
@@ -1060,9 +1085,9 @@ async function callInner(
     offset,
     ...(limit !== undefined && { limit }),
     ...(analyticsExt !== undefined && { ext: analyticsExt }),
-    ...(messageId !== undefined && {
+    ...(parentMessage?.message.id !== undefined && {
       messageID:
-        messageId as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
+        parentMessage.message.id as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
     }),
     is_session_memory: sessionFileType === 'session_memory',
     is_session_transcript: sessionFileType === 'session_transcript',

@@ -39,6 +39,7 @@
 
 import { createReadStream, fstat } from 'fs'
 import { stat as fsStat, readFile } from 'fs/promises'
+import { utf8Prefix } from './boundedToolOutput.js'
 import { formatFileSize } from './format.js'
 
 const FAST_PATH_MAX_SIZE = 10 * 1024 * 1024 // 10 MB
@@ -52,6 +53,7 @@ export type ReadFileRangeResult = {
   mtimeMs: number
   /** true when output was clipped to maxBytes under truncate mode */
   truncatedByBytes?: boolean
+  truncatedFirstLine?: boolean
 }
 
 export class FileTooLargeError extends Error {
@@ -76,7 +78,7 @@ export async function readFileInRange(
   maxLines?: number,
   maxBytes?: number,
   signal?: AbortSignal,
-  options?: { truncateOnByteLimit?: boolean },
+  options?: { truncateOnByteLimit?: boolean; keepFirstLinePrefix?: boolean },
 ): Promise<ReadFileRangeResult> {
   signal?.throwIfAborted()
   const truncateOnByteLimit = options?.truncateOnByteLimit ?? false
@@ -92,7 +94,7 @@ export async function readFileInRange(
     )
   }
 
-  if (stats.isFile() && stats.size < FAST_PATH_MAX_SIZE) {
+  if (stats.isFile() && stats.size < FAST_PATH_MAX_SIZE && !options?.keepFirstLinePrefix) {
     if (
       !truncateOnByteLimit &&
       maxBytes !== undefined &&
@@ -117,6 +119,7 @@ export async function readFileInRange(
     maxLines,
     maxBytes,
     truncateOnByteLimit,
+    options?.keepFirstLinePrefix ?? false,
     signal,
   )
 }
@@ -207,6 +210,8 @@ type StreamState = {
   totalBytesRead: number
   selectedBytes: number
   truncatedByBytes: boolean
+  keepFirstLinePrefix: boolean
+  truncatedFirstLine: boolean
   currentLineIndex: number
   selectedLines: string[]
   partial: string
@@ -219,6 +224,15 @@ function streamOnOpen(this: StreamState, fd: number): void {
   fstat(fd, (err, stats) => {
     this.resolveMtime(err ? 0 : stats.mtimeMs)
   })
+}
+
+function truncateSelection(state: StreamState, line: string, maxBytes: number): void {
+  if (state.keepFirstLinePrefix && state.selectedLines.length === 0) {
+    state.selectedLines.push(utf8Prefix(line, maxBytes))
+    state.truncatedFirstLine = true
+  }
+  state.truncatedByBytes = true
+  state.endLine = state.currentLineIndex
 }
 
 function streamOnData(this: StreamState, chunk: string): void {
@@ -261,8 +275,7 @@ function streamOnData(this: StreamState, chunk: string): void {
         if (nextBytes > this.maxBytes) {
           // Cap hit — collapse the selection range so nothing more is
           // accumulated.  Stream continues (to count totalLines).
-          this.truncatedByBytes = true
-          this.endLine = this.currentLineIndex
+          truncateSelection(this, line, this.maxBytes)
         } else {
           this.selectedBytes = nextBytes
           this.selectedLines.push(line)
@@ -293,8 +306,7 @@ function streamOnData(this: StreamState, chunk: string): void {
         const sep = this.selectedLines.length > 0 ? 1 : 0
         const fragBytes = this.selectedBytes + sep + Buffer.byteLength(fragment)
         if (fragBytes > this.maxBytes) {
-          this.truncatedByBytes = true
-          this.endLine = this.currentLineIndex
+          truncateSelection(this, fragment, this.maxBytes)
           return
         }
       }
@@ -316,7 +328,7 @@ function streamOnEnd(this: StreamState): void {
       const sep = this.selectedLines.length > 0 ? 1 : 0
       const nextBytes = this.selectedBytes + sep + Buffer.byteLength(line)
       if (nextBytes > this.maxBytes) {
-        this.truncatedByBytes = true
+        truncateSelection(this, line, this.maxBytes)
       } else {
         this.selectedLines.push(line)
       }
@@ -337,6 +349,7 @@ function streamOnEnd(this: StreamState): void {
       readBytes: Buffer.byteLength(content, 'utf8'),
       mtimeMs,
       ...(truncated ? { truncatedByBytes: true } : {}),
+      ...(this.truncatedFirstLine ? { truncatedFirstLine: true } : {}),
     })
   })
 }
@@ -347,6 +360,7 @@ function readFileInRangeStreaming(
   maxLines: number | undefined,
   maxBytes: number | undefined,
   truncateOnByteLimit: boolean,
+  keepFirstLinePrefix: boolean,
   signal?: AbortSignal,
 ): Promise<ReadFileRangeResult> {
   return new Promise((resolve, reject) => {
@@ -360,6 +374,8 @@ function readFileInRangeStreaming(
       endLine: maxLines !== undefined ? offset + maxLines : Infinity,
       maxBytes,
       truncateOnByteLimit,
+      keepFirstLinePrefix,
+      truncatedFirstLine: false,
       resolve,
       totalBytesRead: 0,
       selectedBytes: 0,

@@ -36,6 +36,7 @@ Usage:
 - The file_path parameter must be an absolute path, not a relative path
 - By default, it reads up to ${MAX_LINES_TO_READ} lines starting from the beginning of the file${maxSizeInstruction}
 ${offsetInstruction}
+- For a text file or line range over the usual size limits that you genuinely need in full, set allow_large to true. Follow a partial result’s continuation to read further.
 ${lineFormat}
 - This tool allows Claude Code to read images (eg PNG, JPG, etc). When reading an image file the contents are presented visually as Claude Code is a multimodal LLM.${
     isPDFSupported()

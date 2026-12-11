@@ -1,0 +1,126 @@
+import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import sharp from 'sharp'
+import type { ToolUseContext } from '../../Tool.js'
+import { createFileStateCacheWithSizeLimit } from '../../utils/fileStateCache.js'
+import { extractReadFilesFromMessages } from '../../utils/queryHelpers.js'
+import { runWithSessionApiOverrides } from '../../utils/sessionApiOverrides.js'
+import { FileReadTool, type Input } from './FileReadTool.js'
+
+let dir: string
+let path: string
+let ctx: ToolUseContext
+const originalMacro = Object.getOwnPropertyDescriptor(globalThis, 'MACRO')
+const originalSimple = process.env.CLAUDE_CODE_SIMPLE
+const read = (args: Partial<Input> = {}, parent?: Parameters<typeof FileReadTool.call>[3]) =>
+  FileReadTool.call({ file_path: path, allow_large: true, ...args }, ctx, undefined, parent)
+function parentMessage(inputTokens: number) {
+  return { type: 'assistant', message: { id: 'test-response', model: 'fixture', content: [], usage: {
+    input_tokens: inputTokens, output_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0,
+  } } } as NonNullable<Parameters<typeof FileReadTool.call>[3]>
+}
+
+beforeEach(async () => {
+  if (!originalMacro) Reflect.set(globalThis, 'MACRO', { VERSION: 'test' })
+  process.env.CLAUDE_CODE_SIMPLE = '1'
+  dir = await mkdtemp(join(tmpdir(), 'moss-read-'))
+  path = join(dir, 'large.txt')
+  ctx = { readFileState: createFileStateCacheWithSizeLimit(10), options: { mainLoopModel: 'fixture' },
+    abortController: new AbortController(), messages: [] } as unknown as ToolUseContext
+})
+afterEach(async () => {
+  if (!originalMacro) Reflect.deleteProperty(globalThis, 'MACRO')
+  if (originalSimple === undefined) delete process.env.CLAUDE_CODE_SIMPLE
+  else process.env.CLAUDE_CODE_SIMPLE = originalSimple
+  await rm(dir, { recursive: true, force: true })
+})
+
+test('default size error, bounded first page, exact continuation, explicit range and EOF', async () => {
+  const lines = Array.from({ length: 10_000 }, (_, i) => String(i + 1) + ' alphabet '.repeat(5))
+  await writeFile(path, '\uFEFF' + lines.join('\r\n'))
+  await expect(read({ allow_large: false })).rejects.toThrow('maximum allowed size')
+  const { data } = await read()
+  if (data.type !== 'text') throw new Error('expected text')
+  const page = data.file
+  expect(page.truncatedByTokenCap).toBe(true)
+  expect(page.content).toBe(lines.slice(0, page.numLines).join('\n'))
+  expect(ctx.readFileState.get(path)?.isPartialView).toBe(true)
+  const block = FileReadTool.mapToolResultToToolResultBlockParam(data, 'id')
+  expect(block.content).toContain('Read offset ' + (page.numLines + 1))
+  expect((await read()).data.type).toBe('text')
+  const next = await read({ offset: page.numLines + 1, limit: 2 })
+  expect(next.data).toMatchObject({ file: { content: lines.slice(page.numLines, page.numLines + 2).join('\n'), numLines: 2 } })
+  expect((await read({ offset: 9999, limit: 8 })).data).toMatchObject({ file: { content: lines.slice(-2).join('\n'), numLines: 2 } })
+  await expect(read({ limit: lines.length })).rejects.toThrow('Reduce limit')
+})
+
+test('matches the measured first page of the official CLI fixture', async () => {
+  const rows = Array.from({ length: 10_000 }, (_, i) => String(i).padStart(6, '0') + ' abcdefghijklmnopqrstuvwxyz')
+  await writeFile(path, ['FIRST_SAMPLE_A', ...rows, 'LAST_SAMPLE_B', ''].join('\n'))
+  const { data } = await read({}, parentMessage(200))
+  expect(data).toMatchObject({ file: { numLines: 1093, totalLines: 10003, truncatedByTokenCap: true } })
+  if (data.type !== 'text') throw new Error('expected text')
+  expect(data.file.content.length).toBe(37142)
+})
+
+test('an oversized file can fit completely, and its opt-in cache cannot satisfy an ordinary read', async () => {
+  ctx.fileReadingLimits = { maxSizeBytes: 100 }
+  await writeFile(path, 'long text '.repeat(2000))
+  expect((await read()).data).toMatchObject({ file: { numLines: 1 } })
+  expect((await read()).data.type).toBe('file_unchanged')
+  await expect(read({ allow_large: false })).rejects.toThrow('maximum allowed size')
+})
+
+test('a long first line yields a UTF-8 prefix and identifies the missing part', async () => {
+  const line = '😀'.repeat(100_000)
+  await writeFile(path, line + '\n末行')
+  const { data } = await read()
+  if (data.type !== 'text') throw new Error('expected text')
+  expect(data.file.truncatedFirstLine).toBe(true)
+  expect([...data.file.content].every(char => char === '😀')).toBe(true)
+  expect(data.file.content.length).toBeGreaterThan(0)
+  expect(FileReadTool.mapToolResultToToolResultBlockParam(data, 'id').content).toContain('prefix')
+  expect((await read({ offset: 2 })).data).toMatchObject({ file: { content: '末行' } })
+})
+
+test('small model windows, current assistant usage and simultaneous large reads share the budget', async () => {
+  await writeFile(path, 'x'.repeat(1600))
+  await runWithSessionApiOverrides({ declaredContextWindows: { fixture: 4096 } }, async () => {
+    const parent = parentMessage(500)
+    const reads = await Promise.allSettled([read({ limit: 1 }, parent), read({ limit: 1 }, parent)])
+    expect(reads.filter(r => r.status === 'fulfilled')).toHaveLength(1)
+    expect(reads.filter(r => r.status === 'rejected')).toHaveLength(1)
+    ctx.readFileState.clear()
+    await expect(read({}, parentMessage(2000))).rejects.toThrow('Too little context')
+  })
+})
+
+test('cancellation leaves the file cache empty, notebook limits and PDF page validation still apply', async () => {
+  await writeFile(path, 'hello')
+  ctx.abortController.abort(new Error('cancel-read'))
+  await expect(read()).rejects.toThrow('cancel-read')
+  expect(ctx.readFileState.get(path)).toBeUndefined()
+  ctx.abortController = new AbortController()
+  ctx.fileReadingLimits = { maxSizeBytes: 32 }
+  const notebook = join(dir, 'book.ipynb')
+  await writeFile(notebook, JSON.stringify({ metadata: {}, cells: [{ cell_type: 'markdown', source: 'x'.repeat(90) }] }))
+  await expect(read({ file_path: notebook })).rejects.toThrow('Notebook content')
+  const image = join(dir, 'small.png')
+  await sharp({ create: { width: 16, height: 16, channels: 3, background: 'red' } }).png().toFile(image)
+  expect((await read({ file_path: image })).data.type).toBe('image')
+  const validity = await FileReadTool.validateInput({ file_path: join(dir, 'a.pdf'), allow_large: true, pages: '0' }, ctx)
+  expect(validity.result).toBe(false)
+})
+
+test('resume restores successful whole reads and skips partial or unconfirmed large reads', () => {
+  const assistant = { type: 'assistant', message: { content: [{ type: 'tool_use', id: 'id', name: 'Read', input: { file_path: path, allow_large: true } }] } }
+  const restore = (toolUseResult: unknown) => extractReadFilesFromMessages([assistant, {
+    type: 'user', timestamp: new Date().toISOString(), toolUseResult,
+    message: { content: [{ type: 'tool_result', tool_use_id: 'id', content: '1\ttext' }] },
+  }] as Parameters<typeof extractReadFilesFromMessages>[0], dir)
+  expect(restore({ type: 'text', file: { truncatedByTokenCap: true } }).has(path)).toBe(false)
+  expect(restore(undefined).has(path)).toBe(false)
+  expect(restore({ type: 'text', file: { content: '  text\n' } }).get(path)?.content).toBe('  text\n')
+})
