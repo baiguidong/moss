@@ -51,6 +51,8 @@ import type {
   ToolUseRenderMessage,
 } from "@/lib/agent-transcript";
 
+import { failedCommandPreview } from "./failed-command-preview";
+
 const OUTPUT_PREVIEW_LINES = 4;
 
 function StatusDot({
@@ -235,16 +237,22 @@ function outputLines(segments: Array<{ text?: string; isError?: boolean }>): Out
 function TranscriptOutput({
   segments,
   expanded,
+  failedCommand,
   emptyLabel,
   onExpand,
 }: {
   segments: Array<{ text?: string; isError?: boolean }>;
   expanded: boolean;
+  failedCommand?: boolean;
   emptyLabel?: string;
   onExpand?: () => void;
 }) {
   const lines = React.useMemo(() => outputLines(segments), [segments]);
-  const visibleLines = expanded ? lines : lines.slice(0, OUTPUT_PREVIEW_LINES);
+  const selected = React.useMemo(() => failedCommand && !expanded ? failedCommandPreview(lines) : undefined, [failedCommand, expanded, lines]);
+  const visibleLines = expanded ? lines : selected ? selected.map(index => ({
+    ...lines[index], text: lines[index].text.length > 2000 ? lines[index].text.slice(0, 2000) + "…" : lines[index].text,
+  })) : lines.slice(0, OUTPUT_PREVIEW_LINES);
+  const truncated = selected?.some(index => lines[index].text.length > 2000);
   const hiddenCount = lines.length - visibleLines.length;
 
   if (lines.length === 0 && !emptyLabel) return null;
@@ -265,13 +273,13 @@ function TranscriptOutput({
         ) : (
           <span>{emptyLabel}</span>
         )}
-        {hiddenCount > 0 ? (
+        {hiddenCount > 0 || truncated ? (
           <button
             type="button"
             onClick={onExpand}
             className="mt-0.5 text-left text-[11px] text-[color:var(--color-repl-muted)] opacity-70 transition-opacity hover:opacity-100"
           >
-            … +{hiddenCount} lines (click to expand)
+            {hiddenCount ? `… +${hiddenCount} lines (click to expand)` : "展开完整输出"}
           </button>
         ) : null}
       </div>
@@ -622,6 +630,7 @@ function StandardToolCallBlock({
             />
             <div className="min-w-0 flex-1">
               <TranscriptOutput
+                failedCommand={failed && (kind === "bash" || toolCall.toolName === "PowerShell")}
                 segments={segments}
                 expanded={outputExpanded}
                 emptyLabel={awaitingDraft ? '等待确认草稿，尚未执行' : inlineDiff

@@ -35,6 +35,7 @@ let pendingWrite;
 let lastPromptMessages;
 const answer = '本地验收回答。';
 const model = createServer(async (req, res) => {
+  req.setEncoding('utf8');
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw || '{}');
@@ -110,6 +111,36 @@ async function capture(name) {
   await fs.mkdir(report, { recursive: true });
   await page.screenshot({ animations: 'disabled', path: path.join(report, name + '.png') });
 }
+async function testFailurePreview() {
+  const session = (await page.evaluate(p => window.agentDesktop.createSession(p), {
+    workspace, title: '失败输出验收', permissionMode: 'bypassPermissions',
+  })).summary;
+  await openSession(session.title);
+  const setup = Array.from({length:44}, (_,i) => 'preparing ' + i + ' ' + '.'.repeat(91));
+  const log = [...setup, 'PASS error handling passed', 'FAILED - RETRYING test_preview', 'FAIL test_choice',
+    '  expected 2, received 1', ...Array.from({length:9}, (_,i) => 'detail ' + i), '1 failed'].join('\n');
+  await fs.writeFile(path.join(workspace, 'fixture-output.txt'), log + '\n');
+  for (const failure of [true, false]) {
+    pendingTool = {name:'Bash',input:{command:'cat fixture-output.txt' + (failure ? ' && exit 1' : ''), description:'读取本地测试输出'}};
+    await page.evaluate(p => window.agentDesktop.send(p), {sessionId:session.id,prompt:failure ? '运行失败样例' : '运行成功样例'});
+    const row = page.locator('[data-tool-use-id]').last();
+    const toggle = row.locator('button[aria-expanded]').first();
+    if (await toggle.getAttribute('aria-expanded') === 'false') await toggle.click();
+    const preview = row.locator('pre').first();
+    if (failure) {
+      assert.equal(await preview.innerText(), 'FAIL test_choice\n  expected 2, received 1\n1 failed');
+      await capture('01-失败命令预览');
+      await row.getByRole('button', {name:/click to expand/}).click();
+      assert.ok((await preview.innerText()).includes(log));
+      const copy = row.getByRole('button',{name:/复制/}).first();
+      await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {configurable:true,value:{writeText: async value => {window.copiedFixture = value;}}}));
+      await copy.click();
+      assert.ok((await page.evaluate(() => window.copiedFixture)).includes(log));
+    } else assert.ok((await preview.innerText()).startsWith('preparing 0'));
+  }
+  console.log('PASS Electron failed command preview, full output, clipboard and successful command');
+}
+
 async function testRecap() {
   const send = (id, prompt) => page.evaluate(({ id, prompt }) => window.agentDesktop.send({ sessionId: id, prompt }), { id, prompt });
   const input = () => page.locator('[data-session-composer-input]');
@@ -696,7 +727,8 @@ async function runPreviousMigrations() {
 }
 try {
   await launch();
-  if (recapMode) await testRecap();
+  if (process.argv.includes('--failure-preview')) await testFailurePreview();
+  else if (recapMode) await testRecap();
   else if (formMode) await testMcpForm();
   else if (findMode) await testSessionFind();
   else if (selectionMode) await testReplySelection();
