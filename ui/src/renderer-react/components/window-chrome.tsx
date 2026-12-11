@@ -12,7 +12,7 @@ export function WebSidebarActions() {
   return <>{React.useContext(SidebarActionsContext)}</>;
 }
 
-export function WindowChrome({ desktop, web = false, isMacOS, sidebarWidth, rightWidth, sessionActive, sessionTabs, leftCollapsed, rightCollapsed, onToggleLeft, canGoBack, canGoForward, onBack, onForward, onToggleWorkspace, onOpenBrowser, browserActive, notifications, children }: {
+export function WindowChrome({ desktop, web = false, isMacOS, sidebarWidth, rightWidth, sessionActive, sessionTabs, leftCollapsed, rightCollapsed, onToggleLeft, canGoBack, canGoForward, onBack, onForward, onToggleWorkspace, onToggleBrowser, browserActive, notifications, children }: {
   desktop: boolean;
   web?: boolean;
   isMacOS: boolean;
@@ -28,7 +28,7 @@ export function WindowChrome({ desktop, web = false, isMacOS, sidebarWidth, righ
   onBack: () => void;
   onForward: () => void;
   onToggleWorkspace?: () => void;
-  onOpenBrowser?: () => void;
+  onToggleBrowser?: () => void;
   browserActive?: boolean;
   notifications: React.ReactNode;
   children: React.ReactNode;
@@ -45,15 +45,15 @@ export function WindowChrome({ desktop, web = false, isMacOS, sidebarWidth, righ
   }), [web, desktop, sessionActive, sessionTabs, rightCollapsed, sessionTarget, presentationTarget]);
   const showPresentation = sessionActive && !sessionTabs && !rightCollapsed;
   const controlsRight = desktop && !isMacOS ? 144 : 8;
-  const controlsWidth = controlsRight + 36 + (onOpenBrowser ? 32 : 0) + (showWorkspace ? 32 : 0);
+  const controlsWidth = controlsRight + 36 + (onToggleBrowser ? 32 : 0) + (showWorkspace ? 32 : 0);
 
   const actions = <>
     {showWorkspace && <button type="button" aria-label="工作区" title="工作区"
       className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       onClick={onToggleWorkspace}><Folder className="h-3.5 w-3.5" /></button>}
-    {onOpenBrowser && <button type="button" aria-label="浏览器" title="浏览器" aria-pressed={Boolean(browserActive)}
+    {onToggleBrowser && <button type="button" aria-label="浏览器" title={browserActive ? '关闭浏览器' : '打开浏览器'} aria-pressed={Boolean(browserActive)}
       className={cn('inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', browserActive && 'bg-muted text-primary')}
-      onClick={onOpenBrowser}><Globe2 className="h-3.5 w-3.5" /></button>}
+      onClick={onToggleBrowser}><Globe2 className="h-3.5 w-3.5" /></button>}
     {notifications}
   </>;
 

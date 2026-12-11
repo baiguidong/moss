@@ -497,6 +497,11 @@ export default function App() {
     return () => { active = false; off(); };
   }, []);
   const [browserSessionId, setBrowserSessionId] = React.useState<string | null>(null);
+  const browserReturnView = React.useRef<MainView>('chat');
+  React.useLayoutEffect(() => {
+    if (activeView !== 'browser') browserReturnView.current = activeView;
+  }, [activeView]);
+  const [sessionBrowserShown, setSessionBrowserShown] = React.useState(false);
   const [globalBrowserOpen, setGlobalBrowserOpen] = React.useState(false);
   const [workspaceOpenSignal, setWorkspaceOpenSignal] = React.useState(0);
   const [browserOpenSignal, setBrowserOpenSignal] = React.useState(0);
@@ -3316,6 +3321,7 @@ export default function App() {
   const messageHeader = !messageApp ? undefined
     : satisfies(messageApp.currentVersion || messageApp.currentVersionId, '>=0.2.21-rc.1', { includePrerelease: true }) ? 'app-title' : 'title-only';
   const inSession = activeView === 'chat' && Boolean(activeSessionId);
+  const sessionBrowserVisible = inSession && !sessionPanel.presentationHidden && sessionBrowserShown;
   React.useEffect(() => { if (inSession) setGlobalBrowserOpen(false); }, [inSession]);
 
   const notificationCenter = (
@@ -3449,7 +3455,15 @@ export default function App() {
           setWorkspaceOpenSignal(value => value + 1);
           sessionPanel.selectTab('presentation');
         }}
-        onOpenBrowser={() => {
+        onToggleBrowser={() => {
+          if (activeView === 'browser') {
+            setActiveView(browserReturnView.current);
+            return;
+          }
+          if (sessionBrowserVisible) {
+            toggleSidebar('right');
+            return;
+          }
           if (window.mossWeb) {
             if (inSession) {
               if (rightCollapsed && layout.rightWidth === DEFAULT_LAYOUT.rightWidth) {
@@ -3463,11 +3477,10 @@ export default function App() {
             }
             return;
           }
-          if (activeView === 'browser') return;
           setBrowserSessionId(activeView === 'chat' ? activeSessionId : null);
           setActiveView('browser');
         }}
-        browserActive={activeView === 'browser' || globalBrowserOpen || (inSession && !sessionPanel.presentationHidden && presentation.snapshot?.state.activeId === 'browser')}
+        browserActive={activeView === 'browser' || globalBrowserOpen || sessionBrowserVisible}
         notifications={mobile ? undefined : notificationCenter}
       >
 
@@ -3894,6 +3907,7 @@ export default function App() {
               {!mobile && !rightCollapsed && <PanelResizeHandle onBeginResize={sessionPanel.beginResize} onRestoreSplit={sessionPanel.restoreSplit} width={sessionPanel.rightWidth} />}
               <div className="h-full min-h-0 overflow-hidden">
               <TaskPanel
+                onBrowserVisibilityChange={setSessionBrowserShown}
                 presentationOpenSignal={presentation.openSignal + workspaceOpenSignal}
                 browserTabId={presentation.snapshot?.resources.find(resource => resource.id === presentation.snapshot.state.activeId)?.source.tabId}
                 onBrowserReady={() => { const request = presentation.snapshot?.request; if (request) void window.agentDesktop.presentation.acknowledge({ sessionId: activeSessionId, ...request, state: 'shown' }).catch(() => {}); }}

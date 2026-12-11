@@ -173,6 +173,7 @@ export function TaskPanel({
   navigation,
   content,
   showBrowser,
+  onBrowserVisibilityChange,
   browserTabId,
   onBrowserReady,
 }: {
@@ -201,6 +202,7 @@ export function TaskPanel({
   navigation?: React.ReactNode | ((props: TaskPanelNavigationProps) => React.ReactNode);
   content?: React.ReactNode;
   showBrowser?: boolean;
+  onBrowserVisibilityChange?: (visible: boolean) => void;
   browserTabId?: string;
   onBrowserReady?: () => void;
 }) {
@@ -258,7 +260,11 @@ export function TaskPanel({
     </WorkspaceToolbarButton>
   </>;
 
-  const browserVisible = !tasksActive && (showBrowser ?? activeView === 'browser');
+  const browserVisible = !collapsed && !tasksActive && (showBrowser ?? activeView === 'browser');
+  React.useLayoutEffect(() => {
+    onBrowserVisibilityChange?.(browserVisible);
+    return () => onBrowserVisibilityChange?.(false);
+  }, [browserVisible, onBrowserVisibilityChange]);
   if (collapsed) return null;
 
   const navigationContent = typeof navigation === "function"
@@ -295,7 +301,7 @@ export function TaskPanel({
         </div>
       </div>)}
 
-      {tasksActive ? <SessionTasks key={sessionId} tasks={sessionTasks} projectName={projectName} /> : (showBrowser ?? activeView === "browser") ? (
+      {tasksActive ? <SessionTasks key={sessionId} tasks={sessionTasks} projectName={projectName} /> : browserVisible ? (
         <BrowserPanel sessionId={sessionId} tabId={browserTabId} onReady={onBrowserReady} />
       ) : content || (
         <>
