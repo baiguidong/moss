@@ -1156,6 +1156,7 @@ const { persistSessionRecord, schedulePersistSession, deletePersistedSession, hy
 });
 const { localTranscriptSync, loadDisplayHistoryFromLocalTranscript, recoverInterruptedLocalSession, syncSessionRecordHistory, loadSessionHistoryFromSource, refreshSessionHistoryFromTranscriptAfterTurn } = createSessionHistoryService({
   DESKTOP_DATA_PATHS, sessionPaths, disposeRuntime, emitSessionHistory, emitSessionMeta,
+  agentChannelStore,
   fetchRemoteDirectSessionContext, getLoadClaudeSessionSnapshotFn, hasActiveAgentTeam,
   isRemoteDirectSessionNotFoundError, mossLog, resolveEnterpriseAccountConnection, schedulePersistSession,
 });
@@ -2583,6 +2584,7 @@ async function sendPromptFromAgentChannel(sessionId, prompt, options = {}) {
     allowBusyQueue: true,
     sourceChannel: options.sourceChannel || 'channel',
     runtimePromptPrefix: options.runtimeContext,
+    channelTurnId: options.channelTurnId,
     additionalSystemPrompt: options.runtimeSystemPrompt,
     onRuntimeMessage: options.onRuntimeMessage,
   });
@@ -3965,6 +3967,7 @@ async function runSessionPromptObserved({
   preparedTools = [],
   composerContext,
   visualizationAnnotation,
+  channelTurnId,
   clientMessageId,
   onAccepted,
   onRuntimeMessage,
@@ -4030,6 +4033,7 @@ async function runSessionPromptObserved({
   let activeVisibleUserEvent = null;
   if (trimmedUserPrompt || attachments.length > 0 || resources.length > 0) {
     const userEvent = buildVisibleUserEvent(trimmedUserPrompt, attachments, resources);
+    if (channelTurnId) userEvent.uuid = channelTurnId;
     if (typeof clientMessageId === 'string' && clientMessageId) userEvent.clientMessageId = clientMessageId;
     if (composerContext) userEvent.appContext = composerContext;
     if (visualizationAnnotation) userEvent.visualizationAnnotation = visualizationAnnotation;
@@ -7183,9 +7187,10 @@ async function restoreSessionRuntime(sessionRecord, runtimeSystemPrompt = '') {
     sessionRecord.underlyingSessionId = resumed.metadata.sourceSessionId || resumed.metadata.sessionId;
     if (!Array.isArray(sessionRecord.history) || sessionRecord.history.length === 0) {
       const displayHistory = await loadDisplayHistoryFromLocalTranscript(sessionRecord);
-      sessionRecord.history = Array.isArray(displayHistory)
+      const restored = Array.isArray(displayHistory)
         ? displayHistory
         : (Array.isArray(resumed.messages) ? resumed.messages : []);
+      syncSessionRecordHistory(sessionRecord, restored, { allowReplacement: true });
     }
     sessionRecord.historyLoadedFromSource = true;
     sessionRecord.messageCount = countSessionMessages(sessionRecord.history);
@@ -11501,6 +11506,7 @@ async function sendAgentPromptNow(event, {
   explicitProjectTask = false,
   sourceChannel = 'desktop',
   runtimePromptPrefix = '',
+  channelTurnId,
   additionalSystemPrompt = '',
   controllerSignal,
   onAccepted,
@@ -11751,6 +11757,7 @@ async function sendAgentPromptNow(event, {
 
   controllerSignal?.throwIfAborted();
   const turn = await runSessionPrompt({ sessionRecord, sender, runtimePrompt, visibleUserPrompt,
+    channelTurnId,
     explicitProjectTask, selectedSkills: isPlanOnly ? [] : skills,
     clientMessageId, onAccepted, onRuntimeMessage,
     attachments: visibleAttachments, resources: appResources,

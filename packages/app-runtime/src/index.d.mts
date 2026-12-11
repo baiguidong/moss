@@ -237,6 +237,7 @@ export const DEFAULT_AGENT_CHANNEL_POLICY: Readonly<Record<string, any>>
 export const AGENT_CHANNEL_SYSTEM_PROMPT: string
 export function createAgentChannelStore(db: any, options?: { now?: () => number }): any
 export function createAgentChannelController(options: Record<string, any>): any
+export function agentChannelTurnPrompts(input?: Record<string, any>): { prompt: string; context: string }
 export function toPublicAgentChannelTurn(turn: any): any
 export function validateAgentChannelDelegation(policy: any, toolName: string, input: any): string | null
 export function resolveAgentChannelConnectorIds(policy: any, baseConnectorIds: string[]): string[]

@@ -318,6 +318,8 @@ export function createAgentChannelStore(db, { now = () => Date.now() } = {}) {
     );
     CREATE INDEX IF NOT EXISTS idx_agent_channel_turns_queue
       ON agent_channel_turns(status, session_id, created_at);
+    CREATE INDEX IF NOT EXISTS idx_agent_channel_turns_session
+      ON agent_channel_turns(session_id, created_at);
 
     CREATE TABLE IF NOT EXISTS agent_channel_observations (
       id TEXT PRIMARY KEY,
@@ -389,6 +391,10 @@ export function createAgentChannelStore(db, { now = () => Date.now() } = {}) {
   `);
 
   const selectTurn = db.prepare('SELECT * FROM agent_channel_turns WHERE id = ?');
+  const sessionInputs = db.prepare(`
+    SELECT id, input_json, created_at, updated_at FROM agent_channel_turns
+    WHERE session_id = ? AND app_id = ? AND instance_id = ? ORDER BY created_at
+  `);
   const selectTurnByEvent = db.prepare(`
     SELECT * FROM agent_channel_turns WHERE app_id = ? AND instance_id = ? AND external_event_id = ?
   `);
@@ -853,6 +859,12 @@ export function createAgentChannelStore(db, { now = () => Date.now() } = {}) {
         );
       }
       return { claimed: result.changes === 1, turn };
+    },
+
+    listSessionInputs(sessionId, appId, instanceId) {
+      return sessionInputs.all(sessionId, appId, instanceId).map(row => ({
+        id: row.id, input: parseJson(row.input_json, {}), createdAt: row.created_at, updatedAt: row.updated_at,
+      }));
     },
 
     getTurn(turnId, scopeInput = null) {

@@ -107,6 +107,13 @@ function buildExternalContext(input, continuitySummary = '', observations = []) 
   return sections.join('\n\n');
 }
 
+export function agentChannelTurnPrompts(input = {}) {
+  const message = input.message || {};
+  const prompt = buildExternalPrompt(message);
+  const context = buildExternalContext(message, input.continuitySummary, Array.isArray(input.observations) ? input.observations : []);
+  return { prompt, context };
+}
+
 function boundedObservations(observations, maxCharacters = 20_000) {
   let remaining = maxCharacters;
   const selected = [];
@@ -375,9 +382,10 @@ export function createAgentChannelController({
           instanceId: turn.instanceId,
           turnId: turn.id,
         });
+        const { prompt, context } = agentChannelTurnPrompts(turn.input);
         const result = await sendPrompt(
           turn.sessionId,
-          buildExternalPrompt(turn.input?.message || {}),
+          prompt,
           {
             policy: turn.policy,
             skills: turn.policy?.resources?.skills || [],
@@ -385,13 +393,10 @@ export function createAgentChannelController({
             appId: turn.appId,
             instanceId: turn.instanceId,
             sourceChannel: turn.appId,
+            channelTurnId: turn.id,
             runtimeSystemPrompt: AGENT_CHANNEL_SYSTEM_PROMPT,
             ...(progress && { onRuntimeMessage: progress.observe }),
-            runtimeContext: buildExternalContext(
-              turn.input?.message || {},
-              turn.input?.continuitySummary || '',
-              Array.isArray(turn.input?.observations) ? turn.input.observations : [],
-            ),
+            runtimeContext: context,
           },
         );
         await progress?.flush();

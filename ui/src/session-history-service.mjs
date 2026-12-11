@@ -9,8 +9,44 @@ import { applyRemoteSessionWorkspace } from './workspace-paths.mjs';
 import { applyRemoteSessionHistoryTitle } from './remote-session-reconcile.mjs';
 import { backfillVisibleUserMessageIds, isTopLevelUserMessage, truncateHistoryBeforeUserMessage } from './shared/turn-changes.mjs';
 import { countSessionMessages } from './shared/session-message-count.mjs';
+import { agentChannelTurnPrompts } from '../../packages/app-runtime/src/agent-channel/controller.mjs';
 import { mergeInterruptedSessionHistory, shouldAdoptSessionHistory } from './shared/session-history-reconcile.mjs';
-import { deriveSessionPreview, derivePendingPlanApproval, historyCompletenessScore, isDisplayTranscriptEntry } from './shared/session-history-display.mjs';
+import { deriveSessionPreview, derivePendingPlanApproval, extractDisplayTextFromTranscriptEntry, historyCompletenessScore, isDisplayTranscriptEntry } from './shared/session-history-display.mjs';
+
+// Engine JSONL is model input. Restore the Host's visible prompt on a copy,
+// leaving the engine transcript and the App's conversation history intact.
+export function restoreChannelPrompts(record, history, store) {
+  if (!record.channelAppId || !record.channelInstanceId || !Array.isArray(history) || !history.length) return history;
+  const byId = new Map();
+  const legacyInputs = new Map();
+  for (const turn of store.listSessionInputs(record.id, record.channelAppId, record.channelInstanceId)) {
+    const { prompt, context } = agentChannelTurnPrompts(turn.input);
+    if (!prompt) continue;
+    byId.set(turn.id, prompt);
+    if (!context) continue;
+    const text = context + '\n\n' + prompt;
+    if (!legacyInputs.has(text)) legacyInputs.set(text, []);
+    legacyInputs.get(text).push({ prompt, start: turn.createdAt, end: turn.updatedAt });
+  }
+  return history.map(event => {
+    if (!isTopLevelUserMessage(event)) return event;
+    const text = extractDisplayTextFromTranscriptEntry(event).trim();
+    let prompt = byId.get(event.uuid);
+    if (prompt === undefined) {
+      // Older turns have independent engine UUIDs. Require an exact match to
+      // the recorded model input inside the corresponding channel turn.
+      const time = new Date(event.timestamp).getTime();
+      prompt = legacyInputs.get(text)?.find(turn => turn.start <= time && time <= turn.end)?.prompt;
+    }
+    if (prompt === undefined || text === prompt) return event;
+    const content = event.message?.content;
+    if (content === undefined) return { ...event, prompt };
+    const visible = Array.isArray(content)
+      ? [{ type: 'text', text: prompt }, ...content.filter(block => block.type !== 'text')]
+      : prompt;
+    return { ...event, prompt, message: { ...event.message, content: visible } };
+  });
+}
 
 function sleepMs(ms) {
   return new Promise((resolve) => {
@@ -77,6 +113,7 @@ export async function restoreAppTestScreenshotAttachments(sessionRecord, history
 /** JSONL recovery and synchronization; the returned watcher is disposed by Main. */
 export function createSessionHistoryService({
   DESKTOP_DATA_PATHS,
+  agentChannelStore,
   sessionPaths: { getLocalSessionEngineDir, getLocalSessionTranscriptPath },
   disposeRuntime,
   emitSessionHistory,
@@ -199,10 +236,12 @@ export function createSessionHistoryService({
   }
 
   function syncSessionRecordHistory(sessionRecord, history, metadata = {}) {
+    history = restoreChannelPrompts(sessionRecord, history, agentChannelStore);
     const nextHistory = preserveClientMessageIds(sessionRecord.history,
       preserveAppTaskHistory(sessionRecord.history, preserveVisualizationAnnotations(sessionRecord.history, history)));
     if (!metadata.allowReplacement && !shouldAdoptSessionHistory(sessionRecord.history, nextHistory)) {
-      const enrichedHistory = backfillVisibleUserMessageIds(sessionRecord.history, nextHistory);
+      const current = restoreChannelPrompts(sessionRecord, sessionRecord.history, agentChannelStore);
+      const enrichedHistory = backfillVisibleUserMessageIds(current, nextHistory);
       if (enrichedHistory !== sessionRecord.history) {
         sessionRecord.history = enrichedHistory;
         sessionRecord.messageCount = countSessionMessages(enrichedHistory);
@@ -263,6 +302,9 @@ export function createSessionHistoryService({
   }
 
   async function loadSessionHistoryFromSource(sessionRecord) {
+    if (!sessionRecord.historyLoadedFromSource && sessionRecord.channelAppId) {
+      sessionRecord.history = restoreChannelPrompts(sessionRecord, sessionRecord.history, agentChannelStore);
+    }
     if (sessionRecord?.isSubAgent) {
       sessionRecord.historyLoadedFromSource = true;
       return Array.isArray(sessionRecord.history) ? sessionRecord.history : [];
