@@ -277,20 +277,21 @@ api.runSessionInteractionReview = async () => {
   }
   const scissors = toolbar.querySelector<HTMLButtonElement>('button[aria-label="截图"]')!;
   assert(file.nextElementSibling?.contains(scissors) && file.nextElementSibling.nextElementSibling === resources, 'Screenshot should be between Add file and the resource picker');
-  const captures: { hideMoss: boolean; fullScreen: boolean }[] = [];
-  api.agentDesktop.screenCapture = { start: async options => { captures.push(options); return null; } };
+  const captures: boolean[] = [];
+  api.agentDesktop.screenCapture = { start: async ({ hideMoss }) => { captures.push(hideMoss); return null; } };
   scissors.click(); await delay();
   scissors.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' })); await delay();
-  const captureMenu = document.querySelector<HTMLElement>('[role="dialog"][aria-label="隐藏 Moss 后截图"]')!;
-  const fullScreen = [...captureMenu.querySelectorAll('button')].find(button => button.textContent === '全屏截图')!;
-  fullScreen.click(); await delay();
+  const captureMenu = document.querySelector<HTMLElement>('[role="dialog"][aria-label="截图选项"]')!;
+  const actions = captureMenu.querySelectorAll('button');
+  assert(actions.length === 1 && actions[0].textContent?.includes('隐藏窗口'), 'The only screenshot option should be Hide window');
+  assert(captures.length === 1 && captures[0] === false, 'Click should keep Moss visible and hover should only open the menu');
+  actions[0].click(); await delay();
   const mac = /Mac/.test(navigator.platform);
   window.dispatchEvent(new KeyboardEvent('keydown', { key: mac ? 'ß' : 's', code: 'KeyS', altKey: true, metaKey: mac, ctrlKey: !mac })); await delay();
-  assert(captures.length === 3, 'Each screenshot action should start one capture');
-  assert(!captures[0].hideMoss && !captures[0].fullScreen, 'Clicking the scissors should select a region');
-  assert(captures[1].hideMoss && captures[1].fullScreen, 'Full screen should hide Moss and skip region selection');
-  assert(captures[2].hideMoss && !captures[2].fullScreen, 'The hidden screenshot shortcut should select a region');
-  passed.push('剪刀按钮普通框选，悬停可截全屏，三键快捷键隐藏后框选');
+  scissors.dispatchEvent(new MouseEvent('click', { bubbles: true, shiftKey: true })); await delay();
+  assert(captures.length === 4 && captures[1] === true && captures[2] === true && captures[3] === false,
+    'Only the Hide window action and its shortcut should hide Moss for that capture');
+  passed.push('默认保留窗口框选，只有点击隐藏窗口或使用对应快捷键才隐藏');
   const compact = toolbar.querySelector<HTMLButtonElement>('button[aria-label="压缩会话"]')!;
   assert(document.querySelectorAll('button[aria-label^="选择资源"]').length === 1, 'Session has duplicate resource picker triggers');
   const context = toolbar.querySelector('button[aria-label^="上下文用量"]')!;

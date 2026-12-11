@@ -962,14 +962,14 @@ export function ComposerPanel({
     }
   }, []);
 
-  const captureScreen = React.useCallback(async (hideMoss: boolean, fullScreen = false) => {
+  const captureScreen = React.useCallback(async (hideMoss: boolean) => {
     if (readOnlyReason || screenCaptureBusy) return;
     setScreenCaptureBusy(true);
     setAttachmentError('');
     try {
       const screenshot = window.mossWeb
         ? await captureWebScreen()
-        : await window.agentDesktop.screenCapture.start({ hideMoss, fullScreen });
+        : await window.agentDesktop.screenCapture.start({ hideMoss });
       if (screenshot) {
         setAttachments(prev => mergeFileAttachments(prev, [{ name: screenshot.name, path: screenshot.path }]));
         textareaRef.current?.focus();

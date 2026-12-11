@@ -8,29 +8,29 @@ import { hiddenRegionShortcut } from '../../../shared/screen-capture-shortcuts.m
 export function ScreenCaptureButton({ busy, disabled, onCapture }: {
   busy: boolean;
   disabled: boolean;
-  onCapture: (hideMoss: boolean, fullScreen?: boolean) => void;
+  onCapture: (hideMoss: boolean) => void;
 }) {
   const [open, setOpen] = React.useState(false);
   const trigger = React.useRef<HTMLButtonElement>(null);
-  const firstAction = React.useRef<HTMLButtonElement>(null);
+  const hideAction = React.useRef<HTMLButtonElement>(null);
   const closeTimer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const cancelClose = () => clearTimeout(closeTimer.current);
   React.useEffect(() => cancelClose, []);
 
-  const capture = (hideMoss: boolean, fullScreen = false) => {
+  const capture = (hideMoss: boolean) => {
     cancelClose();
     setOpen(false);
-    onCapture(hideMoss, fullScreen);
+    onCapture(hideMoss);
   };
   const button = <button ref={trigger} type="button" aria-label="截图" disabled={disabled || busy}
     className="session-composer-icon screen-capture-icon"
-    onClick={event => { event.preventDefault(); capture(event.shiftKey); }}
+    onClick={event => { event.preventDefault(); capture(false); }}
     onKeyDown={event => {
       if (window.mossWeb || event.key !== 'ArrowDown') return;
       event.preventDefault();
       cancelClose();
       setOpen(true);
-      requestAnimationFrame(() => firstAction.current?.focus());
+      requestAnimationFrame(() => hideAction.current?.focus());
     }}>
     <Scissors className={cn('size-4', busy && 'animate-pulse')} />
   </button>;
@@ -40,7 +40,6 @@ export function ScreenCaptureButton({ busy, disabled, onCapture }: {
   }
 
   const shortcut = (/Mac/.test(navigator.platform) ? '⌘⌥' : 'Ctrl+Alt+') + hiddenRegionShortcut.key;
-  const itemClass = 'flex w-full items-center justify-between gap-5 rounded-sm px-2 py-1.5 text-left text-sm hover:bg-accent focus-visible:bg-accent';
   return <span className="inline-flex shrink-0"
     onPointerEnter={event => {
       if (event.pointerType !== 'mouse' || disabled || busy) return;
@@ -54,17 +53,16 @@ export function ScreenCaptureButton({ busy, disabled, onCapture }: {
     }}>
     <Popover open={open && !disabled && !busy} onOpenChange={setOpen}>
       <PopoverTrigger asChild>{button}</PopoverTrigger>
-      <PopoverContent side="top" align="start" aria-label="隐藏 Moss 后截图" className="w-auto p-1"
+      <PopoverContent side="top" align="start" aria-label="截图选项" className="w-auto p-1"
         onOpenAutoFocus={event => event.preventDefault()}
         onCloseAutoFocus={event => event.preventDefault()}
         onEscapeKeyDown={() => {
-          if (firstAction.current?.parentElement?.contains(document.activeElement)) trigger.current?.focus();
+          if (document.activeElement === hideAction.current) trigger.current?.focus();
         }}>
-        <div className="px-2 py-1 text-xs text-muted-foreground">隐藏 Moss 后截图</div>
-        <button ref={firstAction} type="button" className={itemClass} onClick={() => capture(true)}>
-          框选截图 <kbd className="text-xs text-muted-foreground">{shortcut}</kbd>
+        <button ref={hideAction} type="button" onClick={() => capture(true)}
+          className="flex items-center gap-5 rounded-sm px-2 py-1.5 text-sm hover:bg-accent focus-visible:bg-accent">
+          隐藏窗口 <kbd className="text-xs text-muted-foreground">{shortcut}</kbd>
         </button>
-        <button type="button" className={itemClass} onClick={() => capture(true, true)}>全屏截图</button>
       </PopoverContent>
     </Popover>
   </span>;

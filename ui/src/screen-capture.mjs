@@ -117,25 +117,31 @@ function overlayHtml() {
 </script></body></html>`;
 }
 
+const previewFrameInset = 2;
+const previewButtonSize = 30;
+const previewButtonGap = 6;
+const previewFooterHeight = previewButtonSize + 8;
+
 function confirmationHtml() {
   return `<!doctype html>
 <html><head><meta charset="utf-8"><style>
   * { box-sizing: border-box; }
   html, body, main { width: 100%; height: 100%; margin: 0; overflow: hidden; background: transparent; }
   body { font: 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-  main { position: relative; display: flex; align-items: center; justify-content: center; }
-  img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
-  footer { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
-    display: flex; gap: 6px; white-space: nowrap; opacity: 0; pointer-events: none; }
-  main:hover footer, main:focus-within footer { opacity: 1; pointer-events: auto; }
-  button { border: 0; border-radius: 6px; padding: 7px 13px; color: #f5f5f5; background: #3b3d42; font: inherit; cursor: pointer;
-    box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+  main { display: grid; grid-template-rows: minmax(0, 1fr) ${previewFooterHeight}px; justify-items: end; padding: ${previewFrameInset}px; }
+  img { display: block; align-self: end; max-width: 100%; max-height: 100%;
+    outline: 1px solid #303030; box-shadow: 0 0 0 ${previewFrameInset}px #fff; }
+  footer { display: flex; align-items: end; gap: ${previewButtonGap}px; }
+  button { display: grid; place-items: center; width: ${previewButtonSize}px; height: ${previewButtonSize}px;
+    border: 0; border-radius: 6px; padding: 0; color: #f5f5f5; background: #3b3d42;
+    font: 600 20px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
   button:hover { background: #51545b; }
   #save { color: #fff; background: #1677ff; }
   #save:hover { background: #3388ff; }
 </style></head><body>
 <main><img id="image" alt="截图预览" draggable="false">
-<footer><button id="cancel" type="button">取消</button><button id="save" type="button">保存到剪贴板</button></footer></main>
+<footer><button id="cancel" type="button" aria-label="取消">×</button>
+<button id="save" type="button" aria-label="保存到剪贴板">✓</button></footer></main>
 <script>
 (() => {
   let submitted = false;
@@ -214,10 +220,14 @@ export function createScreenCaptureController({
     }
     const bounds = state.display.workArea;
     const size = image.getSize();
-    const scale = Math.min(1, Math.min(520, bounds.width) / size.width, Math.min(390, bounds.height) / size.height);
-    // Leave room for the hover controls even when the selection is very narrow.
-    const width = Math.min(bounds.width, Math.max(200, Math.round(size.width * scale)));
-    const height = Math.min(bounds.height, Math.max(48, Math.round(size.height * scale)));
+    const frame = 2 * previewFrameInset;
+    const maxImageWidth = Math.max(1, Math.min(520, bounds.width - frame));
+    const maxImageHeight = Math.max(1, Math.min(390, bounds.height - frame - previewFooterHeight));
+    const scale = Math.min(1, maxImageWidth / size.width, maxImageHeight / size.height);
+    // Narrow selections share their right edge with the wider row of buttons below.
+    const footerWidth = 2 * previewButtonSize + previewButtonGap;
+    const width = Math.min(bounds.width, Math.max(footerWidth, Math.ceil(size.width * scale)) + frame);
+    const height = Math.min(bounds.height, Math.ceil(size.height * scale) + frame + previewFooterHeight);
     const overlay = new BrowserWindow({
       x: Math.round(bounds.x + Math.max(0, (bounds.width - width) / 2)),
       y: Math.round(bounds.y + Math.max(0, (bounds.height - height) / 2)),
@@ -320,7 +330,7 @@ export function createScreenCaptureController({
     }
   }
 
-  async function capture({ hideMoss = false, fullScreen = false } = {}) {
+  async function capture({ hideMoss = false } = {}) {
     if (isWebHost) throw new Error('网页模式请使用浏览器的屏幕共享入口截图');
     if (active) return active.promise;
     const mainWindow = getMainWindow();
@@ -351,20 +361,16 @@ export function createScreenCaptureController({
         mainWindow.hide();
         await sleep(100);
       }
-      if (process.platform === 'darwin' && !fullScreen) {
+      if (process.platform === 'darwin') {
         startNativeCapture(state);
         return state.promise;
       }
-      const thumbnailSize = fullScreen ? {
-        width: Math.round(display.size.width * display.scaleFactor),
-        height: Math.round(display.size.height * display.scaleFactor),
-      } : {
-        width: Math.min(1920, Math.max(1, Math.round(display.size.width))),
-        height: Math.min(1080, Math.max(1, Math.round(display.size.height))),
-      };
       const sources = await desktopCapturer.getSources({
         types: ['screen'],
-        thumbnailSize,
+        thumbnailSize: {
+          width: Math.min(1920, Math.max(1, Math.round(display.size.width))),
+          height: Math.min(1080, Math.max(1, Math.round(display.size.height))),
+        },
         fetchWindowIcons: false,
       });
       const source = sources.find(item => String(item.display_id) === String(display.id) && !item.thumbnail.isEmpty())
@@ -372,10 +378,6 @@ export function createScreenCaptureController({
       if (!source || source.thumbnail.isEmpty()) throw new Error('未找到可截图的显示器');
       const captureDisplay = screen.getAllDisplays().find(item => String(item.id) === String(source.display_id)) || display;
       state.display = captureDisplay;
-      if (fullScreen) {
-        previewCapture(state, source.thumbnail);
-        return state.promise;
-      }
       state.source = source.thumbnail;
 
       const overlay = new BrowserWindow({

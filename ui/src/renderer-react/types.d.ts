@@ -1460,7 +1460,7 @@ declare global {
       getStatus: () => Promise<any>;
       getCapabilities: () => Promise<import('../shared/host-capabilities.mjs').HostCapabilities>;
       screenCapture: {
-        start: (payload?: { hideMoss?: boolean; fullScreen?: boolean }) => Promise<{ name: string; path: string; size: number } | null>;
+        start: (payload?: { hideMoss?: boolean }) => Promise<{ name: string; path: string; size: number } | null>;
         onShortcut: (callback: (payload: { hideMoss: boolean }) => void) => () => void;
       };
       confirmations: {
