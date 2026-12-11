@@ -1,39 +1,38 @@
-import type { ContentBlockParam } from '@anthropic-ai/sdk/resources/messages.js'
 import type { Command } from '../commands.js'
-
-const LOCAL_REVIEW_PROMPT = (args: string) => `
-      You are an expert code reviewer. Follow these steps:
-
-      1. If no PR number is provided in the args, run \`gh pr list\` to show open PRs
-      2. If a PR number is provided, run \`gh pr view <number>\` to get PR details
-      3. Run \`gh pr diff <number>\` to get the diff
-      4. Analyze the changes and provide a thorough code review that includes:
-         - Overview of what the PR does
-         - Analysis of code quality and style
-         - Specific suggestions for improvements
-         - Any potential issues or risks
-
-      Keep your review concise but thorough. Focus on:
-      - Code correctness
-      - Following project conventions
-      - Performance implications
-      - Test coverage
-      - Security considerations
-
-      Format your review with clear sections and bullet points.
-
-      PR number: ${args}
-    `
+import { getIsNonInteractiveSession } from '../bootstrap/state.js'
+import { checkHasTrustDialogAccepted } from '../utils/config.js'
+import { getCwd, getSessionOriginalCwd } from '../utils/cwd.js'
+import { isBareMode } from '../utils/envUtils.js'
+import { findGitRoot, gitExe } from '../utils/git.js'
+import { matchingRuleForInput } from '../utils/permissions/filesystem.js'
+import { isSettingSourceEnabled } from '../utils/settings/constants.js'
+import { localReviewPrompt } from './localReview.js'
 
 const review: Command = {
   type: 'prompt',
   name: 'review',
-  description: 'Review a pull request',
-  progressMessage: 'reviewing pull request',
+  aliases: ['code-review'],
+  description: 'Review local branch changes, a Git range, a path, or a pull request',
+  progressMessage: 'reviewing changes',
   contentLength: 0,
   source: 'builtin',
-  async getPromptForCommand(args): Promise<ContentBlockParam[]> {
-    return [{ type: 'text', text: LOCAL_REVIEW_PROMPT(args) }]
+  async getPromptForCommand(args, context) {
+    const cwd = getCwd()
+    let skipRules: string | undefined
+    if (isBareMode() || !isSettingSourceEnabled('projectSettings')) {
+      skipRules = 'project instructions are disabled'
+    } else if (findGitRoot(cwd) !== findGitRoot(getSessionOriginalCwd())) {
+      skipRules = 'the session started in a different repository'
+    } else if (!getIsNonInteractiveSession() && !checkHasTrustDialogAccepted()) {
+      skipRules = 'the workspace is not trusted'
+    }
+    const permissions = context.getAppState().toolPermissionContext
+    const text = await localReviewPrompt(args.trim(), {
+      cwd, git: gitExe(), skipRules, signal: context.abortController.signal,
+      canRead: path => !matchingRuleForInput(path, permissions, 'read', 'deny') &&
+        !matchingRuleForInput(path, permissions, 'read', 'ask'),
+    })
+    return [{ type: 'text', text }]
   },
 }
 
