@@ -16,6 +16,9 @@ const home = path.join(root, 'profile');
 const workspace = path.join(root, 'workspace');
 await fs.mkdir(workspace);
 const report = process.env.MOSS_ACCEPTANCE_OUTPUT;
+const recapMode = process.argv.includes('--recap');
+const requests = [];
+let holdRequest = () => false;
 let pendingWrite;
 let lastPromptMessages;
 const answer = '本地验收回答。';
@@ -23,15 +26,19 @@ const model = createServer(async (req, res) => {
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw || '{}');
+  if (recapMode && body.stream) requests.push(body);
+  if (holdRequest(body)) return;
   if (body.stream) lastPromptMessages = body.messages;
   const write = body.stream && body.tools?.some(tool => tool.name === 'Write') && pendingWrite;
   if (write) pendingWrite = null;
   const block = write ? { type: 'tool_use', id: randomUUID(), name: 'Write', input: {} } : { type: 'text', text: '' };
   const message = { id: randomUUID(), type: 'message', role: 'assistant', model: body.model, content: [], usage: { input_tokens: 1, output_tokens: 1 } };
   if (!body.stream) { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify({ ...message, content: [{ type: 'text', text: answer }], stop_reason: 'end_turn' })); return; }
+  const response = recapMode && JSON.stringify(body.messages?.at(-1)).includes('会话回顾')
+    ? '已将发布目标改为预览版，构建已验证。下一步等待审批后签名。' : answer;
   const events = [
     { type: 'message_start', message }, { type: 'content_block_start', index: 0, content_block: block },
-    { type: 'content_block_delta', index: 0, delta: write ? { type: 'input_json_delta', partial_json: JSON.stringify(write) } : { type: 'text_delta', text: answer } },
+    { type: 'content_block_delta', index: 0, delta: write ? { type: 'input_json_delta', partial_json: JSON.stringify(write) } : { type: 'text_delta', text: response } },
     { type: 'content_block_stop', index: 0 }, { type: 'message_delta', delta: { stop_reason: write ? 'tool_use' : 'end_turn', stop_sequence: null }, usage: { output_tokens: 6 } },
     { type: 'message_stop' },
   ];
@@ -66,8 +73,70 @@ async function capture(name) {
   await fs.mkdir(report, { recursive: true });
   await page.screenshot({ path: path.join(report, name + '.png') });
 }
-try {
-  await launch();
+async function testRecap() {
+  const send = (id, prompt) => page.evaluate(({ id, prompt }) => window.agentDesktop.send({ sessionId: id, prompt }), { id, prompt });
+  const input = () => page.locator('[data-session-composer-input]');
+  const panel = () => page.getByRole('region', { name: '会话回顾' });
+  const menu = async () => {
+    await page.getByRole('button', { name: '打开会话操作' }).click();
+    await page.getByRole('menuitem', { name: '回顾会话' }).click();
+  };
+  const slash = async () => { await input().fill('/recap'); await input().press('Enter'); };
+  const recaps = () => requests.filter(body => JSON.stringify(body.messages.at(-1)).includes('会话回顾'));
+  const create = async options => (await page.evaluate(payload => window.agentDesktop.createSession(payload), options)).summary;
+  const work = await create({ title: '工作回顾验收', workspace });
+  await openSession(work.title);
+  await slash();
+  await panel().getByText('还没有可回顾的已完成对话。').waitFor();
+  assert.equal(requests.length, 0);
+  const goal = '最初计划正式发布';
+  const correction = '纠正目标，只发布预览版';
+  const waiting = '构建已验证，签名等待审批';
+  const prompts = [goal, correction, ...Array.from({ length: 15 }, (_, i) => '检查记录 ' + i), waiting];
+  for (const prompt of prompts) await send(work.id, prompt);
+  assert.equal(recaps().length, 0);
+  await input().fill('保留我的草稿');
+  await menu();
+  await panel().getByText('已将发布目标改为预览版', { exact: false }).waitFor();
+  assert.equal(await input().inputValue(), '保留我的草稿');
+  assert.equal(recaps().length, 1);
+  const body = recaps()[0];
+  assert.equal(body.model, 'test-model');
+  assert.deepEqual(body.tools ?? [], []);
+  assert.ok(body.messages.length > 30);
+  for (const fact of [goal, correction, waiting]) assert.ok(JSON.stringify(body.messages).includes(fact));
+  await capture('手动会话回顾');
+  await panel().getByRole('button', { name: '关闭回顾' }).click();
+  await slash();
+  await panel().getByText('已将发布目标改为预览版', { exact: false }).waitFor();
+  assert.equal(recaps().length, 1);
+  const title = await page.evaluate(async id => (await window.agentDesktop.getSession({ sessionId: id })).title, work.id);
+  await browser.close(); await target.close(); await launch(); await openSession(title);
+  await menu();
+  await panel().getByText('已将发布目标改为预览版', { exact: false }).waitFor();
+  assert.equal(recaps().length, 2);
+  assert.ok(JSON.stringify(recaps()[1].messages).includes(correction));
+  const plain = await create({ title: '轻量回顾验收', workModeId: 'conversation' });
+  await openSession(plain.title);
+  await send(plain.id, '核对轻量对话');
+  holdRequest = body => JSON.stringify(body.messages?.at(-1)).includes('会话回顾');
+  await slash();
+  await panel().getByRole('button', { name: '取消回顾' }).waitFor();
+  for (let i = 0; i < 400 && recaps().length < 3; i++) await new Promise(r => setTimeout(r, 25));
+  assert.equal(recaps().length, 3);
+  await panel().getByRole('button', { name: '取消回顾' }).click();
+  await panel().waitFor({ state: 'hidden' });
+  holdRequest = () => false;
+  await menu();
+  await panel().getByText('已将发布目标改为预览版', { exact: false }).waitFor();
+  assert.equal(recaps().length, 4);
+  assert.ok(!JSON.stringify(recaps().at(-1).messages).includes(goal));
+  const detail = await page.evaluate(id => window.agentDesktop.getSession({ sessionId: id }), plain.id);
+  assert.ok(!JSON.stringify(detail.history).includes('已将发布目标改为预览版'));
+  console.log('PASS Electron manual recap: both modes and entry points, empty, 18 turns, corrected goal, current model, no tools, cache, restore, cancel, retry, draft and transcript isolation');
+}
+
+async function runPreviousMigrations() {
   const title = '本地迁移验收';
   const { summary } = await page.evaluate(({ title, workspace }) => window.agentDesktop.createSession({ title, workspace, permissionMode: 'bypassPermissions' }), { title, workspace });
   await openSession(title);
@@ -194,6 +263,11 @@ try {
   assert.equal(unavailable.incompleteHistory, false);
   assert.equal(await page.getByText(/Agent 只恢复了部分会话/).count(), 0);
   console.log('PASS Electron failed full resume retains its separate read-only state');
+}
+try {
+  await launch();
+  if (recapMode) await testRecap();
+  else await runPreviousMigrations();
 } catch (error) {
   console.error('Fixture:', root, await page?.locator('body').innerText().catch(() => ''));
   throw error;

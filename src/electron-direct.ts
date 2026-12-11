@@ -1712,6 +1712,14 @@ export class ClaudeSession {
   }
 
   async askSideQuestion(question: string, signal?: AbortSignal) {
+    return this.#readContext(signal, (engine, controller) => engine.askSideQuestion(question, controller))
+  }
+
+  async recap(signal?: AbortSignal) {
+    return this.#readContext(signal, (engine, controller) => engine.recap(controller))
+  }
+
+  async #readContext<T>(signal: AbortSignal | undefined, query: (engine: QueryEngine, controller: AbortController) => Promise<T>) {
     if (this.#disposed) throw new Error('Session has been disposed')
     const controller = new AbortController()
     const combined = AbortSignal.any([this.#mcpLifetime.controller.signal, ...(signal ? [signal] : [])])
@@ -1724,7 +1732,7 @@ export class ClaudeSession {
         const engine = await this.#initializeForControl()
         return runWithSessionApiOverrides(this.#sessionApiOverrides, () => runWithCwdOverride(cwd, () =>
           runWithSessionIdContext(asSessionId(this.sessionId), this.#opts.projectDir,
-            () => runWithCoordinatorMode(false, () => engine.askSideQuestion(question, controller)),
+            () => runWithCoordinatorMode(false, () => query(engine, controller)),
             this.#opts.taskScope, this.#opts.environment, { ...this.#opts.runtime, unattended: false }),
           { projectRoot: this.#projectRoot, additionalDirectories: this.#opts.addDirs }))
       })

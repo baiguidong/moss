@@ -89,6 +89,7 @@ import { FilePreview } from "@/components/file-preview";
 import { PermissionModeSelector } from "@/components/permission-mode-selector";
 import { SessionTerminalActions } from "./session-terminal-actions";
 import { SessionEffortSelector } from "@/components/session-effort-selector";
+import { SessionRecap } from "./chat/session-recap";
 import { SessionHistoryNotices } from "./chat/session-history-notices";
 import { AnswerBookmarksButton, AnswerBookmarksProvider } from "./chat/answer-bookmarks";
 import { SessionChangesButton } from "./chat/session-changes";
@@ -211,6 +212,7 @@ export function SessionTabBar({
   sessionInfo,
   onSideQuestion,
   onOutline,
+  onRecap,
   onExport,
   isPinned = false,
   onTogglePin,
@@ -242,6 +244,7 @@ export function SessionTabBar({
   sessionInfo?: React.ReactNode;
   onSideQuestion?: () => void;
   onOutline?: () => void;
+  onRecap?: () => void;
   onExport?: () => Promise<void>;
   isPinned?: boolean;
   onTogglePin?: () => void;
@@ -344,6 +347,7 @@ export function SessionTabBar({
               {mobileBack && childSessions.length > 0 && <DropdownMenuItem onSelect={() => openPanel(onOpenWorkers)}><Activity />协作状态</DropdownMenuItem>}
               <DropdownMenuItem disabled={!onSideQuestion} onSelect={() => onSideQuestion && openPanel(onSideQuestion)}><MessageSquareText />侧问</DropdownMenuItem>
               <DropdownMenuItem disabled={!onOutline} onSelect={() => onOutline && openPanel(onOutline)}><ListTree />会话大纲</DropdownMenuItem>
+              {onRecap && <DropdownMenuItem onSelect={() => openPanel(onRecap)}><MessageSquareText />回顾会话</DropdownMenuItem>}
               <DropdownMenuItem disabled={!sessionInfo} onSelect={() => openPanel(() => setStatusOpen(true))}><Activity />会话状态</DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuSub>
@@ -475,6 +479,7 @@ export function ComposerPanel({
   installedAssistants,
   onInteraction,
   onAskSideQuestion,
+  onRecap,
   onRunCommand,
   currentModel,
   onModelChange,
@@ -526,6 +531,7 @@ export function ComposerPanel({
   onSend: (files?: Array<{ name: string; path: string }>, skills?: SkillMentionItem[], agent?: DesktopAgentDefinition) => void;
   onStop?: () => void;
   onInteraction?: SendInteraction;
+  onRecap?: () => void;
   onAskSideQuestion?: (prompt: string) => Promise<void>;
   onRunCommand?: (prompt: string) => Promise<void>;
   currentModel?: string;
@@ -583,12 +589,16 @@ export function ComposerPanel({
   const submitDisabled =
     (!value.trim() && (plainConversation || attachments.length === 0)) || Boolean(readOnlyReason) || importingFiles || (!plainConversation && toolApps.pending) || interactionPending;
   const [appCommands, setAppCommands] = React.useState<Array<{name:string;description:string}>>([]);
-  const slashCommands = React.useMemo(() => [...SLASH_COMMANDS, ...appCommands.filter(item => !SLASH_COMMANDS.some(command => command.name === item.name))], [appCommands]);
+  const slashCommands = React.useMemo(() => {
+    const recap = onRecap ? [{ name: '/recap', description: '回顾会话' }] : [];
+    return plainConversation ? recap : [...recap, ...SLASH_COMMANDS, ...appCommands.filter(item =>
+      ![...recap, ...SLASH_COMMANDS].some(command => command.name === item.name))];
+  }, [appCommands, onRecap, plainConversation]);
   const [slashCommandFilter, setSlashCommandFilter] = React.useState<string | null>(null);
   const showSlashCommands = slashCommandFilter !== null;
   React.useEffect(() => {
     setAppCommands([]);
-    if (!sessionId || !showSlashCommands) return;
+    if (!sessionId || !showSlashCommands || plainConversation) return;
     let active = true;
     const refresh = () => {
       void window.agentDesktop.listAppCommands({ sessionId }).then(items => {
@@ -598,7 +608,7 @@ export function ComposerPanel({
     refresh();
     const timer = setInterval(refresh, 10000);
     return () => { active = false; clearInterval(timer); };
-  }, [sessionId, showSlashCommands]);
+  }, [sessionId, showSlashCommands, plainConversation]);
   const [slashCommandIndex, setSlashCommandIndex] = React.useState(0);
   const [subMenuCommand, setSubMenuCommand] = React.useState<string | null>(null);
   const [subMenuIndex, setSubMenuIndex] = React.useState(0);
@@ -1063,6 +1073,12 @@ export function ComposerPanel({
   const sendLabel = '发送';
   const handleSendClick = () => {
     if (submitDisabled || pendingImports.current > 0) return;
+    if (onRecap && value.trim().toLowerCase() === '/recap') {
+      onRecap();
+      onChange('');
+      setSlashCommandFilter(null);
+      return;
+    }
     if (delivery !== 'send' && onInteraction) {
       if (interactionLock.current) return;
       if (delivery === 'side_question' && hasDeliveryExtras) { setAttachmentError('侧问不携带附件。请打开顶部“···”中的“侧问”，当前输入会保留。'); return; }
@@ -1357,10 +1373,10 @@ export function ComposerPanel({
           onChange={(event) => {
             const newValue = event.target.value;
             onChange(newValue);
-            if (plainConversation) return;
             const caret = event.target.selectionStart ?? newValue.length;
             const filter = getSlashCommandFilter(newValue, caret);
-            setSlashCommandFilter(filter);
+            setSlashCommandFilter(plainConversation && !(onRecap && filter && '/recap'.startsWith(filter.toLowerCase())) ? null : filter);
+            if (plainConversation) return;
             const mention = getFileMentionFilter(newValue, caret);
             setMentionFilter(mention);
             setMentionIndex(0);
@@ -2730,6 +2746,10 @@ export function ChatArea({
   const [outlineOpen, setOutlineOpen] = React.useState(false);
   const toolCallDrafts = useSessionToolCallDrafts(sessionId);
   const pendingDraftTools = React.useMemo(() => new Set(toolCallDrafts.filter(d => d.status === 'draft').map(d => d.toolCall!.toolUseId)), [toolCallDrafts]);
+  const recapRef = React.useRef<{ open: () => void }>(null);
+  const openRecap = sessionId && sessionAgentMode === 'local' && !onReturnToParentSession && !readOnlyReason
+    ? () => recapRef.current?.open() : undefined;
+  const recapHead = messages.findLast(message => message.type === 'user_text')?.id;
   const [sideOpen, setSideOpen] = React.useState(false);
   const [commandNotice, setCommandNotice] = React.useState<{ title: string; message: string } | null>(null);
   React.useEffect(() => { setSideOpen(false); setOutlineOpen(false); }, [sessionId]);
@@ -2977,6 +2997,7 @@ export function ChatArea({
         terminalSession={terminalSession}
         sessionInfo={sessionInfo}
         onSideQuestion={onInteraction && !readOnlyReason ? () => setSideOpen(true) : undefined}
+        onRecap={openRecap}
         onOutline={() => {
           appWorkbench.close();
           setAgentTeamsOpen(false);
@@ -3075,6 +3096,7 @@ export function ChatArea({
           )}
           <QueuedMessages messages={queuedMessages ?? []} onEdit={onEditQueuedMessage} onRemove={onRemoveQueuedMessage} />
           {sessionId && <SessionInteractions key={sessionId} sessionId={sessionId} items={interactions} busy={loading} onRestore={item => onRestoreInteraction ? onRestoreInteraction(item) : onChange(value ? `${value}\n\n${item.prompt}` : item.prompt)} />}
+          {openRecap && sessionId && <SessionRecap ref={recapRef} key={JSON.stringify([sessionId, currentModel, recapHead])} sessionId={sessionId} />}
           {commandNotice && <div className="mb-2 rounded-xl border border-border/70 bg-card/90 px-4 py-3 text-xs shadow-sm" role="status">
             <div className="font-medium">{commandNotice.title}</div>
             <div className="mt-1 break-words text-muted-foreground">{commandNotice.message}</div>
@@ -3101,6 +3123,7 @@ export function ChatArea({
             permissionModeChanging={permissionModeChanging}
             onSend={(files, skills, agent) => { appWorkbench.close(); onSend(files, undefined, skills, agent); }}
             onInteraction={onInteraction}
+            onRecap={openRecap}
             onAskSideQuestion={onInteraction ? async prompt => { setSideOpen(true); await onInteraction('side_question', prompt); } : undefined}
             onRunCommand={onRunCommand}
             currentModel={currentModel}

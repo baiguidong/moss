@@ -2,9 +2,9 @@ import { runAppAgent, type AppAgentRunParams } from './services/appExecution/run
 import { TurnInputQueue, type TurnInputState } from './utils/turnInputQueue.js'
 import { attachToolSources } from './utils/toolSources.js'
 import { toolSourceMetadata } from '../shared/tool-source.mjs'
-import { createUserMessage, getMessagesAfterCompactBoundary } from './utils/messages.js'
+import { createUserMessage, getMessagesAfterCompactBoundary, isSyntheticMessage } from './utils/messages.js'
 import type { CacheSafeParams } from './utils/forkedAgent.js'
-import { runSideQuestion } from './utils/sideQuestion.js'
+import { runIsolatedContextQuery, runSideQuestion } from './utils/sideQuestion.js'
 import { feature } from 'bun:bundle'
 import type { ContentBlockParam } from '@anthropic-ai/sdk/resources/messages.mjs'
 import { randomUUID } from 'crypto'
@@ -167,6 +167,12 @@ export type QueryEngineConfig = {
   refreshTools?: () => Tools
 }
 
+function isRecapUser(message: Message): boolean {
+  return message.type === 'user' && !message.isMeta && !message.isCompactSummary && !message.toolUseResult &&
+    !message.isVisibleInTranscriptOnly && !isSyntheticMessage(message) &&
+    !(Array.isArray(message.message.content) && message.message.content.some(block => block.type === 'tool_result'))
+}
+
 /**
  * QueryEngine owns the query lifecycle and session state for a conversation.
  * It extracts the core logic from ask() into a standalone class that can be
@@ -196,14 +202,22 @@ export class QueryEngine {
   private sideQuestionContext: CacheSafeParams | null = null
   private sideQuestionContextPromise: Promise<CacheSafeParams> | null = null
 
-  beginTurnInputs() { this.turnInputs.open() }
-  closeTurnInputs() { this.turnInputs.close() }
+  private recapBeforeTurn: Message[] | null = null
+  private lastRecap?: { key: string; text: string }
+  beginTurnInputs() {
+    this.recapBeforeTurn = this.mutableMessages.slice()
+    this.turnInputs.open()
+  }
+  closeTurnInputs() {
+    this.recapBeforeTurn = null
+    this.turnInputs.close()
+  }
   steer(text: string, id: string, onState: (state: TurnInputState) => void): boolean {
     if (this.abortController.signal.aborted) return false
     return this.turnInputs.accept({ text, id, onState })
   }
 
-  async askSideQuestion(question: string, abortController: AbortController) {
+  private async getSideQuestionContext() {
     if (!this.sideQuestionContext) {
       // A desktop runtime may be rebuilt from a saved transcript after being
       // retired while idle. Recreate the same cache-safe prefix the CLI uses
@@ -237,7 +251,36 @@ export class QueryEngine {
         this.sideQuestionContextPromise = null
       })
     }
-    const sideQuestionContext = this.sideQuestionContext || await this.sideQuestionContextPromise!
+    return this.sideQuestionContext || await this.sideQuestionContextPromise!
+  }
+
+  async recap(abortController: AbortController) {
+    const messages = getMessagesAfterCompactBoundary(this.recapBeforeTurn ?? this.mutableMessages).slice()
+    const answered = messages.findLastIndex(message => message.type === 'assistant' && !message.isApiErrorMessage && !isSyntheticMessage(message))
+    if (answered === -1) return { text: '', turns: 0 }
+    // A restored file may end with an interrupted user input.
+    const nextUser = messages.findIndex((message, i) => i > answered && isRecapUser(message))
+    if (nextUser >= 0) messages.length = nextUser
+    const turns = messages.filter(isRecapUser).length
+    const context = await this.getSideQuestionContext()
+    const model = this.config.userSpecifiedModel ? parseUserSpecifiedModel(this.config.userSpecifiedModel) : context.toolUseContext.options.mainLoopModel
+    const key = JSON.stringify([model, messages.length, messages[0]?.uuid, messages.at(-1)?.uuid])
+    if (this.lastRecap?.key === key) return { text: this.lastRecap.text, turns }
+    const result = await runIsolatedContextQuery(
+      '用用户的语言写一两句简短的会话回顾。先写用户最后确认的总体目标和已验证的当前进度，再写唯一明确的下一步。等待、失败、未获授权均不能写成已完成。任务已完成或下一步未定时如实说明。只用纯文本，不列清单，不执行任务。',
+      { ...context, forkContextMessages: messages, toolUseContext: { ...context.toolUseContext,
+        options: { ...context.toolUseContext.options, mainLoopModel: model } } }, abortController, 'away_summary',
+    )
+    if (!result.response?.trim() || result.status !== 'completed') throw new Error('回顾生成失败，请重试。')
+    abortController.signal.throwIfAborted()
+    const chars = Array.from(result.response.trim())
+    const text = chars.length > 400 ? chars.slice(0, 399).join('') + '…' : chars.join('')
+    this.lastRecap = { key, text }
+    return { text, turns }
+  }
+
+  async askSideQuestion(question: string, abortController: AbortController) {
+    const sideQuestionContext = await this.getSideQuestionContext()
     return runSideQuestion({ question, abortController, isolated: true,
       cacheSafeParams: { ...sideQuestionContext, forkContextMessages: structuredClone(this.mutableMessages) } })
   }

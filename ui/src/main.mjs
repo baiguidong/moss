@@ -74,6 +74,7 @@ import { createAppArtifactProtocolDefinition, createAppArtifactUrls } from './ap
 import { AppMcpHost, createMcpProtocolDefinition, MCP_PROTOCOL, MCP_METHODS } from './apps/app-mcp-host.mjs';
 import electron from 'electron';
 import { hostIpc as ipcMain } from './host/ipc.mjs';
+import { createSessionRecap } from './session-recap.mjs';
 import { createSessionInteractions } from './session-interactions.mjs';
 import { createSupplementPreparation } from './session-supplement.mjs';
 import { startWebServer } from './web/server.mjs';
@@ -12042,20 +12043,21 @@ ipcMain.handle('app:list-commands', async (_event, { sessionId } = {}) => {
 });
 
 ipcMain.handle('agent:send', (event, payload) => sendAgentPrompt(event, payload));
+async function getContextRuntime(record) {
+  await localTranscriptSync.refresh(record);
+  if (!record.runtime && record.underlyingSessionId) {
+    const resumed = await resumeSessionRecord(record);
+    if (!resumed && record.resumeReadOnlyReason) {
+      throw new Error(record.resumeReadOnlyReason);
+    }
+  }
+  return record.runtime || ensureRuntime(record);
+}
+const sessionRecap = createSessionRecap({ getSessionRecord, getRuntime: getContextRuntime });
+ipcMain.handle('agent:session-recap', (_event, payload) => sessionRecap(payload));
 const sessionInteractions = createSessionInteractions({
   getSessionRecord, publish: pushSessionHistoryEvent, assertWorkAllowed: assertUpdateWorkAllowed,
-  // A runtime can be retired while a session is idle. Side questions still
-  // need the conversation checkpoint, so restore that runtime before asking
-  // instead of treating an idle session as a cold, empty one.
-  ensureRuntime: async record => {
-    if (!record.runtime && record.underlyingSessionId) {
-      const resumed = await resumeSessionRecord(record);
-      if (!resumed && record.resumeReadOnlyReason) {
-        throw new Error(record.resumeReadOnlyReason);
-      }
-    }
-    return record.runtime || ensureRuntime(record);
-  },
+  ensureRuntime: getContextRuntime,
   prepareSteer: createSupplementPreparation({
     resolveResource: uri => resolveAppResourceFile(appRuntime, uri), isResourceUri: isAppResourceUri, getAgentCatalog: getDesktopAgentCatalog }),
 });

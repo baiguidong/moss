@@ -82,6 +82,48 @@ export function sideQuestionApiMessages(messages: Message[]): Message[] {
   })
 }
 
+export async function runIsolatedContextQuery(
+  prompt: string, cacheSafeParams: CacheSafeParams, abortController: AbortController | undefined,
+  querySource: 'side_question' | 'away_summary',
+): Promise<SideQuestionResult> {
+  // Desktop/Web side questions use only the model adapter. No query loop,
+  // hooks, tool executor, task mutations, or main transcript writes run here.
+  const { prependUserContext, appendSystemContext } = await import('./api.js')
+  const context = cacheSafeParams.toolUseContext
+  const signal = (abortController ?? new AbortController()).signal
+  signal.throwIfAborted()
+  const output: Message[] = []
+  let usage = { ...EMPTY_USAGE }
+  let truncated = false
+  for await (const message of queryModelWithStreaming({
+    messages: prependUserContext([...sideQuestionApiMessages(cacheSafeParams.forkContextMessages), createUserMessage({ content: prompt })], cacheSafeParams.userContext),
+    systemPrompt: asSystemPrompt(appendSystemContext(
+      stripMainSessionSystemPrompt(cacheSafeParams.systemPrompt, context.options.mainSessionSystemPrompt),
+      cacheSafeParams.systemContext,
+    )),
+    tools: [], thinkingConfig: querySource === 'away_summary' ? { type: 'disabled' } : context.options.thinkingConfig, signal,
+    options: { model: context.options.mainLoopModel, isNonInteractiveSession: true,
+      querySource, agents: [], mcpTools: [], hasAppendSystemPrompt: false,
+      maxOutputTokensOverride: querySource === 'away_summary' ? 512 : 4096, skipCacheWrite: true,
+      effortValue: context.getAppState().effortValue,
+      getToolPermissionContext: async () => context.getAppState().toolPermissionContext },
+  })) {
+    if (message.type === 'stream_event') {
+      if (message.event.type === 'message_delta') {
+        usage = accumulateUsage(usage, updateUsage({ ...EMPTY_USAGE }, message.event.usage))
+        truncated ||= message.event.delta.stop_reason === 'max_tokens'
+      }
+    } else output.push(message)
+  }
+  signal.throwIfAborted()
+  const failed = output.some(message => message.type === 'assistant' && message.isApiErrorMessage)
+  const response = extractSideQuestionResponse(output.filter(message => !(message.type === 'assistant' && message.isApiErrorMessage)))
+    ?? (failed ? extractSideQuestionResponse(output) : null)
+  const limited = response ? utf8Prefix(response, 32_000) : null
+  const usedTool = output.some(message => message.type === 'assistant' && message.message.content.some((block: { type: string }) => block.type === 'tool_use'))
+  return { response: limited, usage, status: truncated && response ? 'truncated' : failed ? 'failed' : usedTool ? 'tool_unavailable' : !response ? 'empty' : limited !== response ? 'truncated' : 'completed' }
+}
+
 /**
  * Run a side question using a forked agent.
  * Shares the parent's prompt cache — no thinking override, no cache write.
@@ -119,44 +161,7 @@ Simply answer the question with the information you have.</system-reminder>
 
 ${question}`
 
-  if (isolated) {
-    // Desktop/Web side questions use only the model adapter. No query loop,
-    // hooks, tool executor, task mutations, or main transcript writes run here.
-    const { prependUserContext, appendSystemContext } = await import('./api.js')
-    const context = cacheSafeParams.toolUseContext
-    const signal = (abortController ?? new AbortController()).signal
-    signal.throwIfAborted()
-    const output: Message[] = []
-    let usage = { ...EMPTY_USAGE }
-    let truncated = false
-    for await (const message of queryModelWithStreaming({
-      messages: prependUserContext([...sideQuestionApiMessages(cacheSafeParams.forkContextMessages), createUserMessage({ content: wrappedQuestion })], cacheSafeParams.userContext),
-      systemPrompt: asSystemPrompt(appendSystemContext(
-        stripMainSessionSystemPrompt(cacheSafeParams.systemPrompt, context.options.mainSessionSystemPrompt),
-        cacheSafeParams.systemContext,
-      )),
-      tools: [], thinkingConfig: context.options.thinkingConfig, signal,
-      options: { model: context.options.mainLoopModel, isNonInteractiveSession: true,
-        querySource: 'side_question', agents: [], mcpTools: [], hasAppendSystemPrompt: false,
-        maxOutputTokensOverride: 4096, skipCacheWrite: true,
-        effortValue: context.getAppState().effortValue,
-        getToolPermissionContext: async () => context.getAppState().toolPermissionContext },
-    })) {
-      if (message.type === 'stream_event') {
-        if (message.event.type === 'message_delta') {
-          usage = accumulateUsage(usage, updateUsage({ ...EMPTY_USAGE }, message.event.usage))
-          truncated ||= message.event.delta.stop_reason === 'max_tokens'
-        }
-      } else output.push(message)
-    }
-    signal.throwIfAborted()
-    const failed = output.some(message => message.type === 'assistant' && message.isApiErrorMessage)
-    const response = extractSideQuestionResponse(output.filter(message => !(message.type === 'assistant' && message.isApiErrorMessage)))
-      ?? (failed ? extractSideQuestionResponse(output) : null)
-    const limited = response ? utf8Prefix(response, 32_000) : null
-    const usedTool = output.some(message => message.type === 'assistant' && message.message.content.some((block: { type: string }) => block.type === 'tool_use'))
-    return { response: limited, usage, status: truncated && response ? 'truncated' : failed ? 'failed' : usedTool ? 'tool_unavailable' : !response ? 'empty' : limited !== response ? 'truncated' : 'completed' }
-  }
+  if (isolated) return runIsolatedContextQuery(wrappedQuestion, cacheSafeParams, abortController, 'side_question')
 
   const agentResult = await runForkedAgent({
     promptMessages: [createUserMessage({ content: wrappedQuestion })],

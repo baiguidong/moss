@@ -1582,6 +1582,7 @@ declare global {
       setSessionEffort: (payload: { sessionId: string; effort: EffortLevel | null }) => Promise<SessionEffortConfiguration>;
       setSessionModel: (payload: { sessionId: string; model: string | null }) => Promise<SessionDetail>;
       listSessionTasks: (payload: { sessionId: string }) => Promise<{ tasks: SessionTask[] }>;
+      sessionRecap: (payload: { sessionId: string; id: string; cancel?: boolean }) => Promise<{ text: string; turns: number; incomplete?: boolean } | null>;
       retrySessionSave: (payload: { sessionId: string }) => Promise<void>;
       getBookmarks: (payload: { sessionId: string }) => Promise<{ messageId: string; addedAt: number }[]>;
       setBookmark: (payload: { sessionId: string; messageId: string; saved: boolean }) => Promise<void>;

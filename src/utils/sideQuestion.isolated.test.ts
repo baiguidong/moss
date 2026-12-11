@@ -102,3 +102,42 @@ test.each(['auto', 'adaptive', 'disabled'])('gpt-6.1-sol side question inherits 
   expect(result.status).toBe('completed')
   expect(result.response).toBe('The worker was stopped.')
 })
+
+test('manual recap follows compaction, completed turns, rewinds and the selected model', async () => {
+  const { QueryEngine } = await import('../QueryEngine')
+  const { createCompactBoundaryMessage } = await import('./messages')
+  const user = (content: string) => createUserMessage({ content })
+  const assistant = (content: string) => createAssistantMessage({ content })
+  const branch = [user('撤回的发布目标'), assistant('旧答复'), createCompactBoundaryMessage('manual', 500),
+    user('现在只发布预览版'), assistant('构建已通过')]
+  const engine = new QueryEngine({ initialMessages: branch, userSpecifiedModel: 'fixture-model' } as any)
+  Object.assign(engine, { sideQuestionContext: params() })
+  const requests: any[] = []
+  fetchMock = spyOn(globalThis, 'fetch').mockImplementation(Object.assign(async (_input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
+    requests.push(JSON.parse(String(init?.body)))
+    return stream([{ type: 'text', text: '等'.repeat(410) }])
+  }, { preconnect: () => {} }))
+  engine.beginTurnInputs()
+  const pending = user('尚未批准签名')
+  branch.push(pending)
+  const recap = () => engine.recap(new AbortController())
+  const result = await recap()
+  expect(result.turns).toBe(1)
+  expect(Array.from(result.text).length).toBe(400)
+  expect(JSON.stringify(requests[0].messages)).toContain('现在只发布预览版')
+  expect(JSON.stringify(requests[0].messages)).not.toContain('撤回的发布目标')
+  expect(JSON.stringify(requests[0].messages)).not.toContain('尚未批准签名')
+  engine.closeTurnInputs()
+  await recap()
+  expect(requests).toHaveLength(1)
+  branch.push(assistant('正在等待批准'))
+  expect((await recap()).turns).toBe(2)
+  expect(JSON.stringify(requests[1].messages)).toContain('尚未批准签名')
+  engine.rewindToUserMessage(pending.uuid)
+  // The test VCR keys fixtures by input alone. Exercise the second HTTP adapter call.
+  await rm(join(temp, 'fixtures'), { recursive: true, force: true })
+  engine.setModel('new-fixture-model')
+  await recap()
+  expect(requests[2].model).toBe('new-fixture-model')
+  expect(JSON.stringify(requests[2].messages)).not.toContain('尚未批准签名')
+})

@@ -139,6 +139,7 @@ export function createSessionHistoryService({
       ? null : getLocalSessionTranscriptPath(record),
     readHistory: record => loadDisplayHistoryFromLocalTranscript(record, { requireComplete: true }),
     canSync: (record, duringPreparation) => !record.retryTranscriptSave && !record.busy && (!record.preparingPrompt || duringPreparation)
+      && record.runtime?.getIdleRetirementBlocker?.() !== 'request-running'
       && !record.syncingLocalTranscript && !hasActiveAgentTeam(record)
       && !Object.values(record.runtime?.getAppState?.()?.tasks || {}).some(task => task?.status === 'running'),
     invalidateRuntime: record => disposeRuntime(record),
