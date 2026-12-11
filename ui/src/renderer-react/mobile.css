@@ -173,6 +173,31 @@
 .moss-mobile .composer-toolbar .session-permission { width: 32px; padding: 0; }
 .moss-mobile .composer-toolbar .session-permission > span { display: none; }
 .moss-mobile [data-radix-popper-content-wrapper] [role="menu"] { max-width: var(--radix-popper-available-width); }
+.moss-mobile .moss-terminal-window {
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.moss-mobile .moss-terminal-header {
+  min-height: 52px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding: 6px 10px;
+}
+.moss-mobile .moss-terminal-cwd {
+  order: 3;
+  flex-basis: 100%;
+  font-size: 11px;
+}
+.moss-mobile .moss-terminal-status { margin-left: auto; }
+.moss-mobile .moss-terminal-hint { display: none; }
+.moss-mobile .moss-terminal-action {
+  min-height: 38px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: color-mix(in oklab, white 8%, transparent);
+}
+.moss-mobile .moss-terminal-host { padding: 4px; }
+.moss-mobile .moss-terminal-host .xterm { padding: 2px; }
 @media (max-width: 350px) {
   .moss-mobile .composer-home-toolbar,
   .moss-mobile .composer-home-options,

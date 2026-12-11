@@ -109,18 +109,18 @@ export default function TerminalWindow() {
   }, [generation]);
 
   return (
-    <main className="flex h-screen flex-col bg-[#10151c] text-slate-200">
-      <header className="flex items-center gap-3 border-b border-white/10 px-4 py-2 text-xs">
+    <main className="moss-terminal-window flex h-screen flex-col bg-[#10151c] text-slate-200">
+      <header className="moss-terminal-header flex items-center gap-3 border-b border-white/10 px-4 py-2 text-xs">
         <strong className="shrink-0">{info.title}</strong>
-        <span className="min-w-0 flex-1 truncate text-slate-400" title={info.cwd}>{info.cwd}</span>
-        <span className="shrink-0 text-slate-400">{status}</span>
-        {window.mossWeb && <><span className="shrink-0 text-slate-400">关闭页面后继续运行</span><button disabled={status !== '运行中'} onClick={() => void window.mossTerminal.terminate?.().catch(reason => setError(String(reason)))}>终止终端</button></>}
+        <span className="moss-terminal-cwd min-w-0 flex-1 truncate text-slate-400" title={info.cwd}>{info.cwd}</span>
+        <span className="moss-terminal-status shrink-0 text-slate-400">{status}</span>
+        {window.mossWeb && <><span className="moss-terminal-hint shrink-0 text-slate-400">关闭页面后继续运行</span><button className="moss-terminal-action" disabled={status !== '运行中'} onClick={() => void window.mossTerminal.terminate?.().catch(reason => setError(String(reason)))}>终止终端</button></>}
         {(error || status.startsWith('已退出')) && (
-          <button className="rounded px-2 py-1 hover:bg-white/10" onClick={() => { restartRef.current = true; setGeneration((value) => value + 1); }}>重新启动</button>
+          <button className="moss-terminal-action rounded px-2 py-1 hover:bg-white/10" onClick={() => { restartRef.current = true; setGeneration((value) => value + 1); }}>重新启动</button>
         )}
       </header>
       {error && <div role="alert" className="px-4 py-2 text-sm text-red-300">{error}</div>}
-      <div ref={hostRef} className="min-h-0 flex-1 overflow-hidden p-2" aria-label="交互式终端" />
+      <div ref={hostRef} className="moss-terminal-host min-h-0 flex-1 overflow-hidden p-2" aria-label="交互式终端" />
     </main>
   );
 }

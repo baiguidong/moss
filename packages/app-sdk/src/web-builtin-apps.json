@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "apps": [
+    "moss.visualize",
+    "moss.document",
+    "moss.pdf",
+    "moss.spreadsheets",
+    "moss.presentations",
+    "moss.templates",
+    "moss.app-builder",
+    "moss.buddy",
+    "moss.browser-use",
+    "moss.computer-use"
+  ],
+  "versions": {
+    "moss.visualize": "0.2.0",
+    "moss.document": "0.4.5",
+    "moss.pdf": "0.3.5",
+    "moss.spreadsheets": "0.2.19",
+    "moss.presentations": "0.3.4",
+    "moss.templates": "0.2.4",
+    "moss.app-builder": "0.1.12",
+    "moss.buddy": "0.1.12",
+    "moss.browser-use": "0.1.11",
+    "moss.computer-use": "0.2.8"
+  },
+  "toolDefaults": {
+    "moss.visualize": { "scope": "global", "loading": "always" },
+    "moss.document": { "scope": "global", "loading": "on-demand" },
+    "moss.pdf": { "scope": "global", "loading": "on-demand" },
+    "moss.spreadsheets": { "scope": "global", "loading": "on-demand" },
+    "moss.presentations": { "scope": "global", "loading": "on-demand" },
+    "moss.templates": { "scope": "global", "loading": "on-demand" },
+    "moss.app-builder": { "scope": "global", "loading": "on-demand" },
+    "moss.buddy": { "scope": "session", "loading": "on-demand" },
+    "moss.browser-use": { "scope": "global", "loading": "on-demand" },
+    "moss.computer-use": { "scope": "global", "loading": "on-demand" }
+  }
+}

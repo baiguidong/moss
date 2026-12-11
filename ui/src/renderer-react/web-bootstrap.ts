@@ -144,7 +144,8 @@ export async function initializeHostClient({ mobile = false } = {}) {
     tab.opener = null;
     try {
       const result = await transport.invoke('terminal:open', payload);
-      tab.location.href = `/?window=terminal&terminalId=${encodeURIComponent(result.terminalId)}`;
+      const terminalPath = mobile ? '/m/' : '/';
+      tab.location.href = `${terminalPath}?window=terminal&terminalId=${encodeURIComponent(result.terminalId)}`;
       return { ok: true };
     } catch (error) { tab.close(); throw error; }
   };

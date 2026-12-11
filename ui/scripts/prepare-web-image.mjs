@@ -4,6 +4,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { prepareBuiltinApps } from './prepare-builtin-apps.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const target = path.resolve(process.argv[2] || '/opt/moss-release');
@@ -13,6 +14,14 @@ for (const relative of ['package.json', 'cloud', 'bin', 'shared', 'packages', 'u
   try { await fs.cp(path.join(repo, relative), path.join(target, relative), { recursive: true, filter: source => !source.includes('/node_modules/') && !source.includes('/resources/runtimes/') }); }
   catch (error) { if (error.code !== 'ENOENT') throw error; }
 }
+
+const webBuiltinSelection = JSON.parse(await fs.readFile(path.join(repo, 'packages/app-sdk/src/web-builtin-apps.json'), 'utf8'));
+await prepareBuiltinApps({
+  platform: `linux-${process.arch}`,
+  output: path.join(target, 'ui/dist/web-builtin-apps'),
+  selection: webBuiltinSelection,
+});
+
 const copied = new Set();
 async function copyPackage(name, from, optional = false) {
   let directory = from;

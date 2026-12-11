@@ -21,6 +21,7 @@ const groups = [
     'app-tool-scopes.json',
     'app-capability-key',
     'builtin-apps.json',
+    'web-builtin-apps.json',
   ] },
   { id: 'runtimes', label: '运行环境', roots: ['runtimes'] },
   { id: 'resources', label: '资源与记忆', roots: ['skills', 'assistants', 'agents', 'library', 'memory', 'workflows', 'plans', 'teams', 'tasks'] },
@@ -38,6 +39,7 @@ const rootFiles = new Set([
   'app-tool-scopes.json',
   'app-capability-key',
   'builtin-apps.json',
+  'web-builtin-apps.json',
 ]);
 // Finder metadata is not Moss-owned content. Counting it makes every folder
 // touched in Finder look like an App data entry and adds noise to storage

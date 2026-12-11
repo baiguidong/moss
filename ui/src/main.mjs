@@ -3064,6 +3064,10 @@ function getManagedRuntimeEnvOptions() {
 async function waitForManagedRuntimesBeforeLocalSession() {
   const options = getManagedRuntimeEnvOptions();
   if (options.node) await ensureManagedRuntimeOnUse('node');
+  // Python is part of the runtime contract for local sessions and browser
+  // terminals. Prepare it on first use so a fresh Web/FRP Host does not
+  // require opening Settings and toggling Python before the first terminal.
+  if (options.python) await ensureManagedRuntimeOnUse('python');
   if (process.platform === 'win32' && options.git) await ensureManagedRuntimeOnUse('git');
   applyManagedRuntimeEnv(getManagedRuntimeEnvOptions());
 }
@@ -8435,35 +8439,38 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     },
   });
   // Bundled archives use the same package validation and runtime as other Apps.
-  if (!isWebHost) {
-    builtinApps = await new BuiltinApps({
-      directory: app.isPackaged ? path.join(process.resourcesPath, 'builtin-apps') : path.join(__dirname, '../dist/builtin-apps'),
-      statePath: path.join(MOSS_HOME, 'builtin-apps.json'),
-      runtime: appRuntime,
+  // Desktop and WebUI have separate manifests and durable receipts so each
+  // release can select its own platform-compatible builtin set.
+  const builtinDirectory = isWebHost
+    ? path.join(__dirname, '../dist/web-builtin-apps')
+    : app.isPackaged ? path.join(process.resourcesPath, 'builtin-apps') : path.join(__dirname, '../dist/builtin-apps');
+  builtinApps = await new BuiltinApps({
+    directory: builtinDirectory,
+    statePath: path.join(MOSS_HOME, isWebHost ? 'web-builtin-apps.json' : 'builtin-apps.json'),
+    runtime: appRuntime,
+    getInstalled: id => listAllStoredApps().find(item => item.id === id),
+    getRevision: getAppInstallationRevision,
+    verifyInstalled: installed => verifyBuiltinInstallation(installed, listAppVersions(installed.id)),
+    installPackage: (root, options) => publishBuiltinPackage(root, options, {
+      runtime: appRuntime, publish: installAppPackage,
+      activate: (installed, grants) => emitAppsChanged({ action: 'install', app: installed, ...(grants ? { grants } : {}) }),
+      rollback: rollbackAppInstallationIfCurrent, getRevision: getAppInstallationRevision,
       getInstalled: id => listAllStoredApps().find(item => item.id === id),
-      getRevision: getAppInstallationRevision,
-      verifyInstalled: installed => verifyBuiltinInstallation(installed, listAppVersions(installed.id)),
-      installPackage: (root, options) => publishBuiltinPackage(root, options, {
-        runtime: appRuntime, publish: installAppPackage,
-        activate: (installed, grants) => emitAppsChanged({ action: 'install', app: installed, ...(grants ? { grants } : {}) }),
-        rollback: rollbackAppInstallationIfCurrent, getRevision: getAppInstallationRevision,
-        getInstalled: id => listAllStoredApps().find(item => item.id === id),
-      }),
-    }).initialize().catch(error => {
-      if (prepareInstall) throw error;
-      mossLog('error', 'builtin-apps', '无法加载内置应用清单', { error: String(error) });
-      return null;
-    });
-    const results = await builtinApps?.sync() || [];
-    const failures = results.filter(item => item.error);
-    for (const item of failures) mossLog('error', 'builtin-apps', item.error, { appId: item.id });
-    if (prepareInstall) {
-      if (failures.length) throw new Error(failures.map(item => `${item.displayName || item.id}: ${item.error}`).join('\n'));
-      await appRuntime.shutdown();
-      mossLog('info', 'app', 'Desktop installation ready', { durationMs: Date.now() - startedAt });
-      app.exit(0);
-      return;
-    }
+    }),
+  }).initialize().catch(error => {
+    if (prepareInstall) throw error;
+    mossLog('error', 'builtin-apps', '无法加载内置应用清单', { error: String(error) });
+    return null;
+  });
+  const results = await builtinApps?.sync() || [];
+  const failures = results.filter(item => item.error);
+  for (const item of failures) mossLog('error', 'builtin-apps', item.error, { appId: item.id });
+  if (prepareInstall) {
+    if (failures.length) throw new Error(failures.map(item => `${item.displayName || item.id}: ${item.error}`).join('\n'));
+    await appRuntime.shutdown();
+    mossLog('info', 'app', 'Desktop installation ready', { durationMs: Date.now() - startedAt });
+    app.exit(0);
+    return;
   }
   ipcMain.handle('app:list-builtins', () => builtinApps?.list() || []);
   updateGuardedAppIpc.handle('app:restore-builtin', async (_event, { id } = {}) => {
