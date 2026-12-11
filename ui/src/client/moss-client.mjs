@@ -198,6 +198,7 @@ export function createMossClient(transport, platform = {}) {
   setSessionEffort: (payload) => transport.invoke('agent:set-session-effort', payload),
   setSessionModel: (payload) => transport.invoke('agent:set-session-model', payload),
   listSessionTasks: (payload) => transport.invoke('agent:list-session-tasks', payload),
+  getSessionChanges: payload => transport.invoke('agent:get-session-changes', payload),
   getTurnChanges: (payload) => transport.invoke('agent:get-turn-changes', payload),
   getObservationDiff: (payload) => transport.invoke('agent:get-observation-diff', payload),
   onTurnObservation: (callback) => { transport.on('turn-observation:updated', callback); return () => transport.off('turn-observation:updated', callback); },

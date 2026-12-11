@@ -268,6 +268,12 @@ export type TurnChangeSummary = {
   hasUnverifiedChanges: boolean;
 };
 
+export type SessionChanges = {
+  partial: boolean;
+  files: { filePath: string; path: string; mixed: boolean; status: 'added' | 'deleted' | 'modified'; additions: number; deletions: number }[];
+  diff?: { structuredPatch?: TurnChangeHunk[]; detail?: string };
+};
+
 export type TurnChangesPayload = {
   turns: TurnChangeSummary[];
   rewind: { supported: boolean; reason: string | null };
@@ -1574,6 +1580,7 @@ declare global {
       setSessionEffort: (payload: { sessionId: string; effort: EffortLevel | null }) => Promise<SessionEffortConfiguration>;
       setSessionModel: (payload: { sessionId: string; model: string | null }) => Promise<SessionDetail>;
       listSessionTasks: (payload: { sessionId: string }) => Promise<{ tasks: SessionTask[] }>;
+      getSessionChanges: (payload: { sessionId: string; filePath?: string }) => Promise<SessionChanges>;
       getTurnChanges: (payload: { sessionId: string }) => Promise<TurnChangesPayload>;
       getObservationDiff: (payload: { sessionId: string; observationId: string; filePath: string }) => Promise<TurnFileChange>;
       onTurnObservation: (callback: (payload: { sessionId: string }) => void) => () => void;

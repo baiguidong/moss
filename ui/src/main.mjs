@@ -10435,6 +10435,12 @@ async function ensureRuntimeForTurnRewind(sessionRecord) {
   return sessionRecord.runtime;
 }
 
+ipcMain.handle('agent:get-session-changes', async (_event, { sessionId, filePath } = {}) => {
+  await interruptedSessionRecoveryPromise;
+  const record = getSessionRecord(sessionId);
+  if (record.isSubAgent || record.workModeId === 'conversation' || record.agentMode === 'remote-direct') throw new Error('仅本地工作会话支持改动总览');
+  return turnObservationService.sessionChanges(sessionId, await loadSessionHistoryFromSource(record), filePath);
+});
 ipcMain.handle('agent:get-turn-changes', async (_event, { sessionId } = {}) => {
   await interruptedSessionRecoveryPromise;
   const sessionRecord = getSessionRecord(sessionId);

@@ -1,0 +1,90 @@
+// Production Electron, preload and renderer against a fresh profile and loopback model.
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import { createServer } from 'node:http';
+import { randomUUID } from 'node:crypto';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { launchTestInstance } from '../src/app-testing/instance.mjs';
+
+const ui = fileURLToPath(new URL('..', import.meta.url));
+const root = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-desktop-review-'));
+const home = path.join(root, 'profile');
+const workspace = path.join(root, 'workspace');
+await fs.mkdir(workspace);
+const report = process.env.MOSS_ACCEPTANCE_OUTPUT;
+let pendingWrite;
+const answer = '本地验收回答。';
+const model = createServer(async (req, res) => {
+  let raw = '';
+  for await (const chunk of req) raw += chunk;
+  const body = JSON.parse(raw || '{}');
+  const write = body.stream && body.tools?.some(tool => tool.name === 'Write') && pendingWrite;
+  if (write) pendingWrite = null;
+  const block = write ? { type: 'tool_use', id: randomUUID(), name: 'Write', input: {} } : { type: 'text', text: '' };
+  const message = { id: randomUUID(), type: 'message', role: 'assistant', model: body.model, content: [], usage: { input_tokens: 1, output_tokens: 1 } };
+  if (!body.stream) { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify({ ...message, content: [{ type: 'text', text: answer }], stop_reason: 'end_turn' })); return; }
+  const events = [
+    { type: 'message_start', message }, { type: 'content_block_start', index: 0, content_block: block },
+    { type: 'content_block_delta', index: 0, delta: write ? { type: 'input_json_delta', partial_json: JSON.stringify(write) } : { type: 'text_delta', text: answer } },
+    { type: 'content_block_stop', index: 0 }, { type: 'message_delta', delta: { stop_reason: write ? 'tool_use' : 'end_turn', stop_sequence: null }, usage: { output_tokens: 6 } },
+    { type: 'message_stop' },
+  ];
+  res.setHeader('Content-Type', 'text/event-stream');
+  res.end(events.map(event => 'event: ' + event.type + '\ndata: ' + JSON.stringify(event) + '\n\n').join(''));
+});
+await new Promise(resolve => model.listen(0, '127.0.0.1', resolve));
+let target, browser, page;
+async function launch() {
+  const id = randomUUID();
+  target = await launchTestInstance({ run: { id, directory: root, home }, executable: process.env.MOSS_TEST_ELECTRON || path.join(ui, 'node_modules/electron/dist/Electron.app/Contents/MacOS/Electron'),
+    args: [ui], cwd: ui, settings: { localModelEnabled: true, agentMode: 'local', language: 'chinese', model: 'test-model', apiKey: 'fixture', url: 'http://127.0.0.1:' + model.address().port + '/v1' },
+    runtimeHome: process.env.MOSS_TEST_RUNTIME_HOME, prepareEnvironment: false, signal: new AbortController().signal, timeoutMs: 60000 });
+  let chromium;
+  try { ({ chromium } = await import('playwright')); }
+  catch {
+    const modules = path.resolve(ui, '../../moss-apps/node_modules/.bun');
+    const installed = (await fs.readdir(modules)).filter(name => name.startsWith('playwright@')).sort().at(-1);
+    ({ chromium } = await import(pathToFileURL(path.join(modules, installed, 'node_modules/playwright/index.mjs'))));
+  }
+  browser = await chromium.connectOverCDP(target.endpoint);
+  page = browser.contexts().flatMap(ctx => ctx.pages()).find(p => p.url().includes(id));
+  page.setDefaultTimeout(20000);
+  await page.waitForSelector('button:visible');
+}
+async function openSession(title) {
+  await page.reload();
+  await page.getByText(title, { exact: true }).first().click();
+}
+async function capture(name) {
+  if (!report) return;
+  await fs.mkdir(report, { recursive: true });
+  await page.screenshot({ path: path.join(report, name + '.png') });
+}
+try {
+  await launch();
+  const title = '本地迁移验收';
+  const { summary } = await page.evaluate(({ title, workspace }) => window.agentDesktop.createSession({ title, workspace, permissionMode: 'bypassPermissions' }), { title, workspace });
+  await openSession(title);
+  pendingWrite = { file_path: path.join(workspace, 'review.txt'), content: 'verified change\n' };
+  await page.evaluate(id => window.agentDesktop.send({ sessionId: id, prompt: '生成验收文件' }), summary.id);
+  await page.getByRole('button', { name: '会话改动总览' }).click();
+  const dialog = page.getByRole('dialog', { name: '会话改动总览' });
+  await dialog.getByRole('button', { name: /review\.txt/ }).click();
+  await dialog.getByText('verified change', { exact: false }).first().waitFor();
+  assert.equal(await fs.readFile(path.join(workspace, 'review.txt'), 'utf8'), 'verified change\n');
+  assert.equal(await dialog.getByText(/工具涉及 1 个文件/).count(), 1);
+  await capture('会话改动总览');
+  await dialog.getByRole('button', { name: '关闭', exact: true }).click();
+  console.log('PASS Electron workspace edit, session overview, net counts and file diff');
+} catch (error) {
+  console.error('Fixture:', root, await page?.locator('body').innerText().catch(() => ''));
+  throw error;
+} finally {
+  await browser?.close().catch(() => {});
+  await target?.close();
+  model.closeAllConnections();
+  model.close();
+  await fs.rm(root, { recursive: true, force: true });
+}

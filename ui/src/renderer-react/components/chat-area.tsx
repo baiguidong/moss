@@ -88,6 +88,7 @@ import { FilePreview } from "@/components/file-preview";
 import { PermissionModeSelector } from "@/components/permission-mode-selector";
 import { SessionTerminalActions } from "./session-terminal-actions";
 import { SessionEffortSelector } from "@/components/session-effort-selector";
+import { SessionChangesButton } from "./chat/session-changes";
 import { SessionDialog } from "./session-dialog";
 import { ModelSelector, ContextUsageDialog, OutlineDialog, type SessionOutlineEntry, type SessionUsageSummary } from "@/components/session-command-launcher";
 import { collectFileAttachments, mergeFileAttachments } from "@/lib/file-attachments";
@@ -214,6 +215,7 @@ export function SessionTabBar({
   onReturnToParentSession,
   onOpenWorkers,
   onSelectWorker,
+  sessionActions,
   appWorkbenchAction,
   agentTeamsStatus,
 }: {
@@ -244,6 +246,7 @@ export function SessionTabBar({
   onReturnToParentSession?: () => void;
   onOpenWorkers: () => void;
   onSelectWorker: (workerId: string) => void;
+  sessionActions?: React.ReactNode;
   appWorkbenchAction?: React.ReactNode;
   agentTeamsStatus?: React.ReactNode;
 }) {
@@ -322,6 +325,7 @@ export function SessionTabBar({
         ) : null}
 
         <div className="flex shrink-0 items-center gap-1" role="group" aria-label="会话功能按钮">
+          {sessionActions}
           {appWorkbenchAction}
           <DropdownMenu modal={false} open={menuOpen} onOpenChange={setMenuOpen}>
             <DropdownMenuTrigger asChild>
@@ -2986,6 +2990,7 @@ export function ChatArea({
         onTogglePin={onTogglePin}
         childSessions={childSessions}
         onReturnToParentSession={onReturnToParentSession}
+        sessionActions={sessionId && !plainConversation && !onReturnToParentSession && sessionAgentMode === 'local' && <SessionChangesButton key={sessionId} sessionId={sessionId} busy={loading} />}
         appWorkbenchAction={<AppWorkbenchButton entries={appWorkbench.entries} entry={appWorkbench.entry} open={appWorkbench.open} onClick={() => {
           if (appWorkbench.open) appWorkbench.close();
           else { setAgentTeamsOpen(false); setCoordinatorWorkersOpen(false); appWorkbench.show(); }

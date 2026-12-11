@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { structuredPatch } from 'diff';
+import { sessionWritePaths, summarizeSessionChanges } from './session-changes.mjs';
 import { indexHistoryTurns, resolveObservationUser } from '../shared/turn-identity.mjs';
 
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -49,6 +50,23 @@ export function createTurnObservationService({ storageRoot, versions, getSession
         new Promise((_, reject) => { timer = setTimeout(() => { controller.abort(new Error('文件观察超时')); reject(controller.signal.reason); }, captureMs); }),
       ]);
     } finally { clearTimeout(timer); externalSignal?.removeEventListener('abort', abort); }
+  }
+  async function observationsForHistory(sessionId, history) {
+    // Worker transcripts are not observed main-session turns and cannot rewind.
+    if (getSessionRecord?.(sessionId)?.isSubAgent) return { index: indexHistoryTurns([]), matched: new Map() };
+    await writes.get(sessionId);
+    const index = indexHistoryTurns(history);
+    const observations = await list(sessionId);
+    // Older observations can be recovered using durable presentation bindings.
+    // These IDs establish ownership only; they never supply file-change data.
+    const bindings = observations.some(record => !index.turns.has(record.userMessageId)) ? await getTurnBindings(sessionId) : [];
+    const matched = new Map();
+    for (const record of observations) {
+      const userMessageId = resolveObservationUser(record, index, bindings);
+      if (!userMessageId) continue;
+      const records = matched.get(userMessageId) || []; records.push(record); matched.set(userMessageId, records);
+    }
+    return { index, matched };
   }
   return {
     list,
@@ -117,20 +135,7 @@ export function createTurnObservationService({ storageRoot, versions, getSession
       return finished;
     },
     async turnsForHistory(sessionId, history) {
-      // Worker transcripts are not observed main-session turns and cannot rewind.
-      if (getSessionRecord?.(sessionId)?.isSubAgent) return [];
-      await writes.get(sessionId);
-      const index = indexHistoryTurns(history);
-      const observations = await list(sessionId);
-      // Older observations can be recovered using durable presentation bindings.
-      // These IDs establish ownership only; they never supply file-change data.
-      const bindings = observations.some(record => !index.turns.has(record.userMessageId)) ? await getTurnBindings(sessionId) : [];
-      const matched = new Map();
-      for (const record of observations) {
-        const userMessageId = resolveObservationUser(record, index, bindings);
-        if (!userMessageId) continue;
-        const records = matched.get(userMessageId) || []; records.push(record); matched.set(userMessageId, records);
-      }
+      const { index, matched } = await observationsForHistory(sessionId, history);
       const results = [];
       for (const { userMessageId, hasTools } of index.turns.values()) {
         const records = matched.get(userMessageId) || [];
@@ -153,6 +158,12 @@ export function createTurnObservationService({ storageRoot, versions, getSession
         });
       }
       return results;
+    },
+    async sessionChanges(sessionId, history, filePath) {
+      const { index, matched } = await observationsForHistory(sessionId, history);
+      const receipts = sessionWritePaths(history, index.toolOwners);
+      const ownerRoot = getSessionStorageRoot(getSessionRecord?.(sessionId));
+      return summarizeSessionChanges({ index, matched, receipts, versions, ownerRoot, filePath });
     },
     async diff(sessionId, observationId, filePath) {
       const record = (await list(sessionId)).find(item => item.id === observationId), file = record?.changes.find(item => item.filePath === filePath);

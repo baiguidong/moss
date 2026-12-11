@@ -153,3 +153,47 @@ test('ambiguous anchors, conflicting observations and nested tools cannot cross-
   const conflicting = [user('c'), tool('shared')];
   expect((await observer.turnsForHistory(session.id, conflicting))[0].observationNote).toContain('冲突');
 });
+
+test('session overview compares endpoints across turns and keeps unowned changes separate', async () => {
+  const { session, workspace, observer } = await setup();
+  const file = path.join(await fs.realpath(workspace), 'report.md');
+  await fs.writeFile(file, 'dirty before\n');
+  const history: any[] = [];
+  async function edit(id: string, before: string, after: string) {
+    const turn = await observer.begin(session, id);
+    await fs.writeFile(file, after);
+    if (id === 'one') await fs.writeFile(path.join(workspace, 'external'), 'another writer');
+    await observer.finish(turn, id);
+    history.push(user(id), tool(id, 'Edit'), {
+      type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: id }] },
+      toolUseResult: { type: 'update', filePath: file, originalFile: before,
+        structuredPatch: [{ oldStart: 1, oldLines: 1, newStart: 1, newLines: 1, lines: ['-' + before.trim(), '+' + after.trim()] }] },
+    });
+  }
+  await edit('one', 'dirty before\n', 'first\n');
+  await edit('two', 'first\n', 'second\n');
+  const result = await observer.sessionChanges(session.id, history, file);
+  expect(result.files[0]).toMatchObject({ path: 'report.md', mixed: false, additions: 1, deletions: 1 });
+  expect(result.diff.structuredPatch[0].lines).toEqual(['-dirty before', '+second']);
+  expect((await observer.sessionChanges(session.id, history)).files[0]).toMatchObject({ path: 'external', mixed: true });
+  await edit('three', 'second\n', 'dirty before\n');
+  expect((await observer.sessionChanges(session.id, history, file)).files).toEqual([]);
+  expect((await observer.sessionChanges(session.id, history.slice(0, 3), file)).diff.structuredPatch[0].lines).toContain('+first');
+  expect((await observer.sessionChanges(session.id, [user('old'), tool()])).partial).toBe(true);
+});
+
+test('session overview distinguishes overlap, a deleted file, and a missing file detail', async () => {
+  const { session, workspace, observer } = await setup();
+  const name = path.join(await fs.realpath(workspace), 'gone');
+  await fs.writeFile(name, 'obsolete\n');
+  const a = await observer.begin(session, 'a');
+  const b = await observer.begin({ ...session, id: 'second' }, 'b');
+  await fs.rm(name);
+  await observer.finish(b, 'foreign');
+  await observer.finish(a, 'mine');
+  const history = [user('mine'), tool('cmd', 'Bash')];
+  const payload = await observer.sessionChanges(session.id, history, name);
+  expect(payload.files).toEqual([expect.objectContaining({ path: 'gone', mixed: true, status: 'deleted', deletions: 1 })]);
+  expect(payload.diff.structuredPatch[0].lines).toEqual(['-obsolete']);
+  expect((await observer.sessionChanges(session.id, history, '/unobserved/secret')).diff).toBeUndefined();
+});
