@@ -379,6 +379,7 @@ export async function loadConversationForResume(
   source: string | LogOption | undefined,
   sourceJsonlFile: string | undefined,
 ): Promise<{
+  incompleteHistory?: boolean
   messages: Message[]
   turnInterruptionState: TurnInterruptionState
   fileHistorySnapshots?: FileHistorySnapshot[]
@@ -465,6 +466,7 @@ export async function loadConversationForResume(
 
     return {
       messages,
+      incompleteHistory: log?.incompleteHistory,
       turnInterruptionState: deserialized.turnInterruptionState,
       fileHistorySnapshots: log?.fileHistorySnapshots,
       attributionSnapshots: log?.attributionSnapshots,

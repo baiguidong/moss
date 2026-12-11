@@ -17,6 +17,7 @@ export type SerializedMessage = Message & {
 }
 
 export type LogOption = {
+  incompleteHistory?: boolean
   date: string
   messages: SerializedMessage[]
   fullPath?: string

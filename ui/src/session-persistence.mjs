@@ -29,6 +29,7 @@ export function createSessionPersistence({
   getTraceHost,
   getDesktopAgentMode,
   mossLog,
+  onSaveState = () => {},
 }) {
   const savedRows = new WeakMap();
   const savedChunks = new WeakMap();
@@ -256,7 +257,9 @@ export function createSessionPersistence({
         sessionId: sessionRecord?.id,
         error: error?.message || String(error),
       });
+      return error;
     }
+    return null;
   }
 
   function syncSessionSearchIndexBestEffort(sessionRecord) {
@@ -276,6 +279,16 @@ export function createSessionPersistence({
 
   function persistSessionRecord(sessionRecord, isSubAgent = false, unchangedPrefixLength = 0) {
     if (sessionRecord?.deleted) return;
+    try {
+      writeSessionRecord(sessionRecord, isSubAgent, unchangedPrefixLength);
+    } catch (error) {
+      savedRows.delete(sessionRecord);
+      onSaveState(sessionRecord, '会话记录', error);
+      throw error;
+    }
+  }
+
+  function writeSessionRecord(sessionRecord, isSubAgent, unchangedPrefixLength) {
     if (sessionRecord.historyLoaded !== false) sessionRecord.pendingPlanApproval = derivePendingPlanApproval(sessionRecord.history);
     if (sessionRecord.agentMode === 'remote-direct' && sessionRecord.historyLoaded !== false) applyRemoteSessionHistoryTitle(sessionRecord);
     const saved = savedChunks.get(sessionRecord);
@@ -293,14 +306,20 @@ export function createSessionPersistence({
     const expectedRevision = saved?.length ? sessionRecord.historyRevision : undefined;
     if (!saveSession(row, projection, history, expectedRevision)) {
       savedRows.delete(sessionRecord);
-      return persistSessionRecord(sessionRecord, isSubAgent);
+      return writeSessionRecord(sessionRecord, isSubAgent, 0);
     }
     if (history) savedChunks.set(sessionRecord, history.hashes);
     sessionRecord.historyLength = projection.historyLength;
     sessionRecord.historyRevision = projection.historyRevision;
     if (!sessionRecord.busy && sessionRecord.historyLoaded !== false) syncSessionSearchIndexBestEffort(sessionRecord);
     if (sessionRecord.historyLoaded === false) sessionSearchIndex.syncTitle?.(sessionRecord);
-    persistSessionManifest(sessionRecord, isSubAgent);
+    const manifestError = persistSessionManifest(sessionRecord, isSubAgent);
+    if (manifestError) {
+      savedRows.delete(sessionRecord);
+      onSaveState(sessionRecord, '会话清单', manifestError);
+      return;
+    }
+    onSaveState(sessionRecord, null, null);
     if (history) void getTraceHost()?.recordSession(sessionRecord, unchangedPrefixLength).catch(error => mossLog('warn', 'trace', error.message));
     savedRows.set(sessionRecord, signature);
   }

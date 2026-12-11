@@ -128,7 +128,7 @@ export function createSessionHistoryService({
 }) {
   async function loadDisplayHistoryFromLocalTranscript(sessionRecord, { requireComplete = false } = {}) {
     const transcriptPath = getLocalSessionTranscriptPath(sessionRecord);
-    if (!transcriptPath) return null;
+    if (!transcriptPath || sessionRecord.retryTranscriptSave) return null;
     const history = await measureStage('transcript.read', () => readTranscriptHistory(transcriptPath, { isDisplayEntry: isDisplayTranscriptEntry, requireComplete }));
     return restoreAppTestScreenshotAttachments(sessionRecord, preserveClientMessageIds(sessionRecord.history,
       preserveVisualizationAnnotations(sessionRecord.history, history)));
@@ -138,11 +138,14 @@ export function createSessionHistoryService({
     getPath: record => record.agentMode === 'remote-direct' || record.isSubAgent
       ? null : getLocalSessionTranscriptPath(record),
     readHistory: record => loadDisplayHistoryFromLocalTranscript(record, { requireComplete: true }),
-    canSync: (record, duringPreparation) => !record.busy && (!record.preparingPrompt || duringPreparation)
+    canSync: (record, duringPreparation) => !record.retryTranscriptSave && !record.busy && (!record.preparingPrompt || duringPreparation)
       && !record.syncingLocalTranscript && !hasActiveAgentTeam(record)
       && !Object.values(record.runtime?.getAppState?.()?.tasks || {}).some(task => task?.status === 'running'),
     invalidateRuntime: record => disposeRuntime(record),
     applyHistory: (record, history, { modifiedAt }) => {
+      // A metadata-only file cannot resume the agent. Keep any readable
+      // desktop messages while waiting for a transcript or an explicit rewind.
+      if (!history.length && !record.rewindMessageId && record.history?.some(isDisplayTranscriptEntry)) return;
       const filtered = applyPendingConversationRewind(record, history);
       syncSessionRecordHistory(record, filtered.history, { allowReplacement: true });
       record.updatedAt = Math.max(record.updatedAt || 0, modifiedAt);
@@ -302,6 +305,7 @@ export function createSessionHistoryService({
   }
 
   async function loadSessionHistoryFromSource(sessionRecord) {
+    if (sessionRecord.retryTranscriptSave) return sessionRecord.history;
     if (!sessionRecord.historyLoadedFromSource && sessionRecord.channelAppId) {
       sessionRecord.history = restoreChannelPrompts(sessionRecord, sessionRecord.history, agentChannelStore);
     }

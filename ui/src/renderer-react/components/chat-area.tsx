@@ -89,6 +89,7 @@ import { FilePreview } from "@/components/file-preview";
 import { PermissionModeSelector } from "@/components/permission-mode-selector";
 import { SessionTerminalActions } from "./session-terminal-actions";
 import { SessionEffortSelector } from "@/components/session-effort-selector";
+import { SessionHistoryNotices } from "./chat/session-history-notices";
 import { AnswerBookmarksButton, AnswerBookmarksProvider } from "./chat/answer-bookmarks";
 import { SessionChangesButton } from "./chat/session-changes";
 import { SessionDialog } from "./session-dialog";
@@ -2530,6 +2531,8 @@ export function ChatArea({
   loading,
   busyStartedAt,
   readOnlyReason,
+  saveNotice,
+  incompleteHistory,
   hasActiveSession,
   isProjectSession = false,
   sessionTitle,
@@ -2628,6 +2631,8 @@ export function ChatArea({
   loading: boolean;
   busyStartedAt?: number | null;
   readOnlyReason?: string | null;
+  saveNotice?: string | null;
+  incompleteHistory?: boolean;
   hasActiveSession: boolean;
   isProjectSession?: boolean;
   sessionTitle: string;
@@ -3012,6 +3017,7 @@ export function ChatArea({
         }}
       />
 
+      {sessionId && (saveNotice || incompleteHistory) && <SessionHistoryNotices key={sessionId} sessionId={sessionId} saveNotice={saveNotice} incompleteHistory={incompleteHistory} />}
       <AppConversationFlow savedView={appWorkbench.workflowView} sessionId={sessionId} tasks={backgroundTasks || []} suspended={appWorkbench.open}>
       {showAgentTeamsWorkbench && agentTeams ? (
         <AgentTeamsWorkbench state={agentTeams} onClose={() => setAgentTeamsOpen(false)} />

@@ -198,3 +198,12 @@ it('recovers annotation cards from engine JSONL without showing hidden model con
   expect(restored[0]).toMatchObject({ visualizationAnnotation: annotation, prompt: '1 处标注', message: { content: '1 处标注' } });
   expect(buildMainChatRenderMessagesFromHistory(restored)[0]).toMatchObject({ type: 'user_text', content: '1 处标注', visualizationAnnotation: annotation });
 });
+
+
+it('retains the readable desktop copy when the agent transcript contains only metadata', async () => {
+  const { paths, service, record } = await fixture();
+  record.underlyingSessionId = 'engine';
+  await writeFile(paths.sessionTranscriptPath('session', 'engine'), jsonl([{ type: 'custom-title', customTitle: 'old title' }]));
+  expect(await service.loadSessionHistoryFromSource(record)).toEqual([user('question')]);
+  expect(record.incompleteHistory).toBeUndefined();
+});

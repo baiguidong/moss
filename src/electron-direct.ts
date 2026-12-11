@@ -470,6 +470,7 @@ async function defaultDesktopPermissionRequest(
 }
 
 export interface ClaudeSessionOptions {
+  onTranscriptSave?: SessionRuntime['onTranscriptSave']
   plainConversation?: boolean
   /** 工作目录 */
   cwd?: string
@@ -897,6 +898,7 @@ export class ClaudeSession {
     this.#opts = {
       plainConversation: opts.plainConversation === true,
       runtime: {
+        onTranscriptSave: opts.onTranscriptSave,
         executionEnvironment: opts.executionEnvironment ?? 'desktop',
         presentationEnabled: opts.presentationEnabled === true && Boolean(opts.onAppEvent),
         mcpLifetime: { id: this.#mcpLifetime.id, signal: this.#mcpLifetime.controller.signal, revokedServers: this.#mcpLifetime.revokedServers },
@@ -2114,6 +2116,7 @@ export interface ResumeClaudeSessionResult {
   session: ClaudeSession
   messages: Message[]
   metadata: {
+    incompleteHistory?: boolean
     sessionId: string
     sourceSessionId: string
     customTitle?: string
@@ -2127,6 +2130,7 @@ export interface ResumeClaudeSessionResult {
 export interface ClaudeSessionSnapshot {
   messages: Message[]
   metadata: {
+    incompleteHistory?: boolean
     sessionId: string
     sourceSessionId: string
     customTitle?: string
@@ -2157,6 +2161,7 @@ export async function loadClaudeSessionSnapshot(
     metadata: {
       sessionId: prepared.sessionId,
       sourceSessionId: prepared.sourceSessionId,
+      incompleteHistory: prepared.incompleteHistory,
       customTitle: prepared.customTitle,
       projectDir: prepared.projectDir,
       cwd: prepared.cwd,
@@ -2206,6 +2211,7 @@ export async function resumeClaudeSession(
     metadata: {
       sessionId: prepared.sessionId,
       sourceSessionId: prepared.sourceSessionId,
+      incompleteHistory: prepared.incompleteHistory,
       customTitle: prepared.customTitle,
       projectDir: prepared.projectDir,
       cwd: effectiveCwd ?? null,

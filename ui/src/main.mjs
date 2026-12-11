@@ -31,6 +31,7 @@ import { DEFAULT_PROJECT_PERMISSION_MODE } from './shared/project-instructions.m
 import { createProjectStore } from './project-store.mjs';
 import { createSessionPaths, normalizeSessionDirName } from './session-paths.mjs';
 import { createSessionBookmarks } from './session-bookmarks.mjs';
+import { createSessionSaveNotices } from './session-save-notices.mjs';
 import { createSessionPersistence } from './session-persistence.mjs';
 import { createSessionHistoryService } from './session-history-service.mjs';
 import { cleanAppStorage } from './storage-apps.mjs';
@@ -731,6 +732,7 @@ const sessionRuntimePool = new SessionRuntimePool({
   getPolicy: () => normalizeRuntimeLifecycle(desktopSettings.runtimeLifecycle),
   blocked: record => {
     if (record.busy || record.preparingPrompt || record.syncingLocalTranscript || record.deleting) return 'session-busy';
+    if (record.retryTranscriptSave) return 'unsaved-transcript';
     if (record.isSubAgent) return 'subagent-owner';
     if ([...pendingQuestionRequests.values()].some(request => request.sessionId === record.id)) return 'user-input';
     if (record.projectId && getProjectWorkerTasks(record).some(isActiveProjectWorker)) return 'project-worker';
@@ -1150,8 +1152,10 @@ async function getRemoteMemoryCatalogForDesktop() { return null; }
 async function readRemoteGlobalMemoryForDesktop() { throw new Error('请在对应云电脑查看个人记忆。'); }
 async function readRemoteSessionMemoryForDesktop() { throw new Error('请在对应云电脑查看会话记忆。'); }
 
+const sessionSaveNotices = createSessionSaveNotices(emitSessionMeta);
 const { persistSessionRecord, schedulePersistSession, deletePersistedSession, hydratePersistedSessions } = createSessionPersistence({
   statements: sessionStatements,
+  onSaveState: sessionSaveNotices.onSaveState,
   sessions, subAgentSessions, DESKTOP_DATA_PATHS, sessionPaths,
   sessionSearchIndex, remoteSessionDeletions, getDesktopAgentMode, mossLog,
   getSettings: () => desktopSettings, getTraceHost: () => appTraceHost,
@@ -3748,6 +3752,8 @@ function getSessionSummary(sessionRecord, storedApps) {
     sessionId: sessionRecord.underlyingSessionId,
     preview: sessionRecord.preview,
     pendingPlanApproval: sessionRecord.pendingPlanApproval || null,
+    saveNotice: [sessionRecord.desktopSaveNotice, sessionRecord.transcriptSaveNotice].filter(Boolean).join(' ') || null,
+    incompleteHistory: Boolean(sessionRecord.incompleteHistory),
     resumeReadOnlyReason: sessionRecord.resumeReadOnlyReason || (
       projectArchived
         ? '项目已删除；会话记录仅供查看，不能继续执行。'
@@ -7083,6 +7089,7 @@ async function createOrReuseRuntime(sessionRecord, runtimeSystemPrompt = '', exe
     const existingCoordinatorMode = sessionRecord.runtime.coordinatorMode ?? false
     if (currentCoordinatorMode !== existingCoordinatorMode) {
       if (hasLiveShell(sessionRecord)) throw new Error('切换会话模式前请先停止后台命令。');
+      if (sessionRecord.retryTranscriptSave) throw new Error('切换会话模式前请先重试保存。');
       await disposeRuntime(sessionRecord)
     } else {
       attachBackgroundTaskWatcher(sessionRecord);
@@ -7122,6 +7129,7 @@ async function createOrReuseRuntime(sessionRecord, runtimeSystemPrompt = '', exe
   sessionRecord.runtime = new ClaudeSession({
     ...(executionSessionId ? { sessionId: executionSessionId } : {}),
     ...sessionConfig,
+    onTranscriptSave: sessionSaveNotices.transcriptListener(sessionRecord),
     coordinatorMode: sessionRecord.isCoordinatorMode ?? false,
     onPermissionRequest,
     onToolUseValidation: async (toolName, input) => validateSessionToolUse(sessionRecord, toolName, input),
@@ -7171,6 +7179,7 @@ async function restoreSessionRuntime(sessionRecord, runtimeSystemPrompt = '') {
     }
   }
 
+  if (sessionRecord.retryTranscriptSave) throw new Error('请先重试保存，再恢复 Agent 会话。');
   const targetSessionId = sessionRecord.underlyingSessionId;
   const desiredCoordinatorMode = Boolean(sessionRecord.isCoordinatorMode);
   if (sessionRecord.workModeId !== 'conversation') await waitForManagedRuntimesBeforeLocalSession();
@@ -7182,6 +7191,7 @@ async function restoreSessionRuntime(sessionRecord, runtimeSystemPrompt = '') {
     const transcriptPath = getLocalSessionTranscriptPath(sessionRecord);
     const resumed = await resumeClaudeSession(targetSessionId, {
       ...(await buildClaudeSessionConfig(sessionRecord.workspace, sessionRecord, runtimeSystemPrompt, modelSettings)),
+      onTranscriptSave: sessionSaveNotices.transcriptListener(sessionRecord),
       coordinatorMode: desiredCoordinatorMode,
       sourceJsonlFile: hasFile(transcriptPath) ? transcriptPath : undefined,
       onPermissionRequest: async (toolName, input, request) => {
@@ -7192,11 +7202,14 @@ async function restoreSessionRuntime(sessionRecord, runtimeSystemPrompt = '') {
     });
 
     if (!resumed) {
+      sessionRecord.incompleteHistory = false;
       sessionRecord.resumeReadOnlyReason = `找不到 Claude transcript：${targetSessionId}`;
       sessionRecord.runtime = null;
+      emitSessionMeta(sessionRecord);
       return null;
     }
 
+    sessionRecord.incompleteHistory = Boolean(resumed.metadata.incompleteHistory);
     sessionRecord.runtime = resumed.session;
     if (sessionRecord.rewindMessageId) {
       await sessionRecord.runtime.rewindConversation(sessionRecord.rewindMessageId);
@@ -7231,6 +7244,7 @@ async function restoreSessionRuntime(sessionRecord, runtimeSystemPrompt = '') {
     return { history: sessionRecord.history, metadata: resumed.metadata };
   } catch (error) {
     await disposeRuntime(sessionRecord);
+    sessionRecord.incompleteHistory = false;
     sessionRecord.resumeReadOnlyReason = error instanceof Error ? error.message : String(error);
     schedulePersistSession(sessionRecord, true);
     emitSessionMeta(sessionRecord);
@@ -10436,6 +10450,11 @@ async function ensureRuntimeForTurnRewind(sessionRecord) {
   return sessionRecord.runtime;
 }
 
+ipcMain.handle('agent:retry-session-save', async (_event, { sessionId }) => {
+  const record = getSessionRecord(sessionId);
+  await record.retryTranscriptSave?.();
+  if (record.desktopSaveNotice) schedulePersistSession(record, true);
+});
 ipcMain.handle('agent:get-bookmarks', (_event, { sessionId }) => sessionBookmarks.list(getSessionRecord(sessionId).id));
 ipcMain.handle('agent:set-bookmark', async (_event, { sessionId, messageId, saved }) => {
   const record = getSessionRecord(sessionId);
@@ -10854,6 +10873,8 @@ async function deleteSessionRecordById(sessionId, guard) {
   }
   const removedSubAgentSessions = await removeSubAgentSessionRecords(sessionRecord.id);
   await appSessionStorage.removeSessionFiles(sessionId);
+  sessionRecord.discardedTranscript = true;
+  await sessionRecord.discardTranscriptSave?.();
   sessions.delete(sessionId);
   if (sessionRecord.projectId) void projectMemoryService.consider(sessionRecord.projectId).catch(() => {});
   deletePersistedSession(sessionId);

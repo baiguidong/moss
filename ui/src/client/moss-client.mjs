@@ -198,6 +198,7 @@ export function createMossClient(transport, platform = {}) {
   setSessionEffort: (payload) => transport.invoke('agent:set-session-effort', payload),
   setSessionModel: (payload) => transport.invoke('agent:set-session-model', payload),
   listSessionTasks: (payload) => transport.invoke('agent:list-session-tasks', payload),
+  retrySessionSave: payload => transport.invoke('agent:retry-session-save', payload),
   getBookmarks: payload => transport.invoke('agent:get-bookmarks', payload),
   setBookmark: payload => transport.invoke('agent:set-bookmark', payload),
   onBookmarksChanged: callback => { transport.on('agent:bookmarks-changed', callback); return () => transport.off('agent:bookmarks-changed', callback); },

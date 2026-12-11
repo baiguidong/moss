@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync, statSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { setTimeout as delay } from 'node:timers/promises';
 import { loadSessionStartupRows, prepareSessionStatements } from '../src/session-database.mjs';
+import { createSessionSaveNotices } from '../src/session-save-notices.mjs';
 import { createSessionPersistence } from '../src/session-persistence.mjs';
 import { createSessionPaths } from '../src/session-paths.mjs';
 import { createDesktopDataPaths } from '../src/desktop-data-layout.mjs';
@@ -35,6 +36,7 @@ function fixture(t) {
     const searchIndex = createSessionSearchIndex(db);
     const indexed = [];
     const warnings = [];
+    const saveEvents = [];
     const service = createSessionPersistence({
       statements, sessions, subAgentSessions, DESKTOP_DATA_PATHS: paths, sessionPaths,
       remoteSessionDeletions,
@@ -45,9 +47,10 @@ function fixture(t) {
       },
       getSettings: () => settings, getTraceHost: () => traceHost,
       getDesktopAgentMode: () => 'remote-direct',
+      onSaveState: (record, label, error) => saveEvents.push([record.id, label, error?.message]),
       mossLog: (...args) => warnings.push(args),
     });
-    return { db, statements, sessions, subAgentSessions, remoteSessionDeletions, indexed, warnings, ...service };
+    return { db, statements, sessions, subAgentSessions, remoteSessionDeletions, indexed, warnings, saveEvents, ...service };
   }
   return {
     root, paths, sessionPaths, open, timers,
@@ -390,4 +393,69 @@ test('work mode IDs migrate from legacy presets and survive a database reopen', 
   service.hydratePersistedSessions();
   assert.equal(service.sessions.get('chat').workModeId, 'conversation');
   assert.equal(service.db.prepare('SELECT work_mode_id FROM sessions WHERE id = ?').get('legacy-custom').work_mode_id, custom.id);
+});
+
+
+test('immediate and delayed SQLite failures keep all changes for a subsequent retry', async t => {
+  const f = fixture(t);
+  const service = f.open();
+  const session = record('failed-save');
+  service.persistSessionRecord(session);
+  service.db.exec("CREATE TRIGGER failed_update BEFORE UPDATE ON sessions BEGIN SELECT RAISE(ABORT,'database or disk is full'); END");
+  session.history.push({ type: 'assistant', uuid: 'two', message: { content: 'answer' } });
+  session.messageCount++;
+  assert.throws(() => service.schedulePersistSession(session, true), /disk is full/);
+  service.schedulePersistSession(session);
+  await delay(300);
+  assert.deepEqual(service.saveEvents.slice(-2), Array(2).fill([session.id, '会话记录', 'database or disk is full']));
+  service.db.exec('DROP TRIGGER failed_update');
+  service.schedulePersistSession(session, true);
+  assert.deepEqual(service.saveEvents.at(-1), [session.id, null, undefined]);
+  const reopened = f.open();
+  reopened.hydratePersistedSessions();
+  assert.deepEqual(reopened.sessions.get(session.id).history, session.history);
+});
+
+test('manifest write failure can be retried after SQLite has committed', t => {
+  const f = fixture(t);
+  const service = f.open();
+  const session = record('manifest');
+  service.persistSessionRecord(session);
+  const file = path.join(f.sessionPaths.getLocalSessionDir(session.id), 'session.json');
+  rmSync(file);
+  mkdirSync(file);
+  session.title = 'Updated';
+  service.persistSessionRecord(session);
+  assert.equal(service.saveEvents.at(-1)[1], '会话清单');
+  rmSync(file, { recursive: true });
+  service.persistSessionRecord(session);
+  assert.equal(JSON.parse(readFileSync(file, 'utf8')).title, session.title);
+  assert.equal(service.saveEvents.at(-1)[1], null);
+});
+
+test('independent save warnings clear only their own source and belong to the affected session', async () => {
+  const events = [];
+  const notices = createSessionSaveNotices(record => events.push(record.id));
+  const a = record('one');
+  const b = record('two');
+  const listener = notices.transcriptListener(a);
+  notices.onSaveState(b, '会话记录', new Error('SQLITE_FULL'));
+  const retry = async () => listener(null);
+  listener(new Error('EACCES'), retry);
+  notices.onSaveState(a, '会话清单', new Error('EROFS'));
+  notices.onSaveState(a, '会话清单', new Error('EROFS'));
+  assert.equal(events.length, 3);
+  assert.match(a.transcriptSaveNotice, /写入权限/);
+  assert.match(b.desktopSaveNotice, /磁盘空间/);
+  await a.retryTranscriptSave();
+  assert.equal(a.transcriptSaveNotice, null);
+  assert.match(a.desktopSaveNotice, /会话清单/);
+  notices.onSaveState(a, null, null);
+  assert.equal(a.desktopSaveNotice, null);
+  assert.match(b.desktopSaveNotice, /磁盘空间/);
+  let discarded = false;
+  a.discardedTranscript = true;
+  listener(new Error('late failure'), retry, async () => { discarded = true; });
+  assert.ok(discarded);
+  assert.equal(a.transcriptSaveNotice, null);
 });

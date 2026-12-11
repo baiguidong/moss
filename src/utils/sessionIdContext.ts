@@ -16,6 +16,7 @@ export type SessionTaskInbox = {
 
 /** Host-owned capabilities, inherited by workers; never taken from model input. */
 export type SessionRuntime = {
+  onTranscriptSave?: import('./desktopTranscriptWrites.js').TranscriptSaveListener
   taskInbox?: SessionTaskInbox
   /** Explicit host capability; a desktop execution environment alone is insufficient. */
   presentationEnabled?: boolean

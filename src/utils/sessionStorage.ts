@@ -64,6 +64,8 @@ import type {
 } from '../types/message.js'
 import type { QueueOperationMessage } from '../types/messageQueueTypes.js'
 import { uniq } from './array.js'
+import { DesktopTranscriptWrites } from './desktopTranscriptWrites.js'
+import { getSessionRuntimeContext } from './sessionIdContext.js'
 import { registerCleanup } from './cleanupRegistry.js'
 import { updateSessionName } from './concurrentSessions.js'
 import { getCwd } from './cwd.js'
@@ -97,6 +99,20 @@ import { validateUuid } from './uuid.js'
 // Cache MACRO.VERSION at module level to work around bun --define bug in async contexts
 // See: https://github.com/oven-sh/bun/issues/26168
 const VERSION = typeof MACRO !== 'undefined' ? MACRO.VERSION : 'unknown'
+
+const desktopTranscriptWrites = new Map<string, DesktopTranscriptWrites>()
+
+function appendDesktopTranscript(filePath: string, entry: object): boolean {
+  let writer = desktopTranscriptWrites.get(filePath)
+  if (!writer) {
+    const listener = getSessionRuntimeContext()?.onTranscriptSave
+    if (!listener || filePath !== getTranscriptPath()) return false
+    writer = new DesktopTranscriptWrites(filePath, listener, () => desktopTranscriptWrites.delete(filePath))
+    desktopTranscriptWrites.set(filePath, writer)
+  }
+  writer.append(jsonStringify(entry) + '\n')
+  return true
+}
 
 type Transcript = (
   | UserMessage
@@ -675,6 +691,7 @@ class Project {
   }
 
   private enqueueWrite(filePath: string, entry: Entry): Promise<void> {
+    if (appendDesktopTranscript(filePath, entry)) return Promise.resolve()
     return new Promise<void>(resolve => {
       let queue = this.writeQueues.get(filePath)
       if (!queue) {
@@ -952,12 +969,10 @@ class Project {
     await this.drainWriteQueue()
 
     // Wait for non-queue tracked operations (e.g. removeMessageByUuid)
-    if (this.pendingWriteCount === 0) {
-      return
+    if (this.pendingWriteCount > 0) {
+      await new Promise<void>(resolve => this.flushResolvers.push(resolve))
     }
-    return new Promise<void>(resolve => {
-      this.flushResolvers.push(resolve)
-    })
+    await Promise.all([...desktopTranscriptWrites.values()].map(writer => writer.flush()))
   }
 
   /**
@@ -1879,25 +1894,29 @@ function findLatestMessage<T extends { timestamp: string }>(
 export function buildConversationChain(
   messages: Map<UUID, TranscriptMessage>,
   leafMessage: TranscriptMessage,
+  onIncomplete?: () => void,
 ): TranscriptMessage[] {
   const transcript: TranscriptMessage[] = []
   const seen = new Set<UUID>()
   let currentMsg: TranscriptMessage | undefined = leafMessage
+  let reachedSummary = false
   while (currentMsg) {
+    reachedSummary ||= isCompactBoundaryMessage(currentMsg)
     if (seen.has(currentMsg.uuid)) {
       logError(
         new Error(
           `Cycle detected in parentUuid chain at message ${currentMsg.uuid}. Returning partial transcript.`,
         ),
       )
+      if (!reachedSummary) onIncomplete?.()
       logEvent('tengu_chain_parent_cycle', {})
       break
     }
     seen.add(currentMsg.uuid)
     transcript.push(currentMsg)
-    currentMsg = currentMsg.parentUuid
-      ? messages.get(currentMsg.parentUuid)
-      : undefined
+    const parent: TranscriptMessage | undefined = currentMsg.parentUuid ? messages.get(currentMsg.parentUuid) : undefined
+    if (currentMsg.parentUuid && !parent && !reachedSummary) onIncomplete?.()
+    currentMsg = parent
   }
   transcript.reverse()
   return recoverOrphanedParallelToolResults(messages, transcript, seen)
@@ -2142,7 +2161,8 @@ export async function loadTranscriptFromFile(
     }
 
     // Build the conversation chain backwards from leaf to root
-    const transcript = buildConversationChain(messages, leafMessage)
+    let incompleteHistory = false
+    const transcript = buildConversationChain(messages, leafMessage, () => { incompleteHistory = true })
 
     const summary = summaries.get(leafMessage.uuid)
     const sessionId = leafMessage.sessionId as UUID
@@ -2171,6 +2191,7 @@ export async function loadTranscriptFromFile(
       prNumber: prNumbers.get(sessionId),
       prUrl: prUrls.get(sessionId),
       prRepository: prRepositories.get(sessionId),
+      ...(incompleteHistory && { incompleteHistory }),
       worktreeSession: worktreeStates.has(sessionId)
         ? worktreeStates.get(sessionId)
         : undefined,
@@ -2395,6 +2416,7 @@ function appendEntryToFile(
   fullPath: string,
   entry: Record<string, unknown>,
 ): void {
+  if (appendDesktopTranscript(fullPath, entry)) return
   const fs = getFsImplementation()
   const line = jsonStringify(entry) + '\n'
   try {
@@ -2816,12 +2838,14 @@ export async function loadFullLog(log: LogOption): Promise<LogOption> {
     }
 
     // Build the conversation chain from this leaf
-    const transcript = buildConversationChain(messages, mostRecentLeaf)
+    let incompleteHistory = false
+    const transcript = buildConversationChain(messages, mostRecentLeaf, () => { incompleteHistory = true })
     // Leaf's sessionId — forked sessions copy chain[0] from the source, but
     // metadata entries (custom-title etc.) are keyed by the current session.
     const sessionId = mostRecentLeaf.sessionId as UUID | undefined
     return {
       ...log,
+      incompleteHistory: incompleteHistory || undefined,
       messages: removeExtraFields(transcript),
       firstPrompt: extractFirstPrompt(transcript),
       messageCount: countVisibleMessages(transcript),
@@ -3736,7 +3760,8 @@ export async function getLastSessionLog(
   if (!lastMessage) return null
 
   // Build the transcript chain from the last message
-  const transcript = buildConversationChain(messages, lastMessage)
+  let incompleteHistory = false
+  const transcript = buildConversationChain(messages, lastMessage, () => { incompleteHistory = true })
 
   const summary = summaries.get(lastMessage.uuid)
   const customTitle = customTitles.get(lastMessage.sessionId as UUID)
@@ -3755,6 +3780,7 @@ export async function getLastSessionLog(
       agentSetting,
       contentReplacements.get(sessionId) ?? [],
     ),
+    ...(incompleteHistory && { incompleteHistory }),
     worktreeSession: worktreeStates.get(sessionId),
   }
 }

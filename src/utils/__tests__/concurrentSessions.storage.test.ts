@@ -21,6 +21,7 @@ import { asSessionId } from '../../types/ids.js'
 import type { Message } from '../../types/message.js'
 
 const {
+  buildConversationChain,
   flushSessionStorage,
   recordTranscript,
   removeTranscriptMessage,
@@ -126,4 +127,22 @@ describe('concurrent session storage isolation', () => {
     expect(readFileSync(fileB, 'utf8')).toBe(before)
     expect(JSON.stringify(readEntries(fileB))).toContain('hello from session B')
   })
+})
+
+
+it('reports missing ancestry and cycles, and accepts a real root or a compression boundary', () => {
+  const missing = randomUUID()
+  const root = { ...userMessage('root', randomUUID()), parentUuid: null }
+  const child = { ...userMessage('leaf', randomUUID()), parentUuid: root.uuid }
+  for (const [first, expected] of [
+    [root, false],
+    [{ ...root, parentUuid: missing }, true],
+    [{ ...root, parentUuid: child.uuid }, true],
+    [{ ...root, type: 'system', subtype: 'compact_boundary', parentUuid: missing }, false],
+  ] as const) {
+    let warned = false
+    const chain = [first, child] as unknown as import('../../types/logs.js').TranscriptMessage[]
+    expect(buildConversationChain(new Map(chain.map(m => [m.uuid, m])), chain[1]!, () => { warned = true })).toHaveLength(2)
+    expect(warned).toBe(expected)
+  }
 })

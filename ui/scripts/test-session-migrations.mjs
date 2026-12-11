@@ -7,6 +7,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { createServer } from 'node:http';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createDesktopDataPaths } from '../src/desktop-data-layout.mjs';
 import { launchTestInstance } from '../src/app-testing/instance.mjs';
 
 const ui = fileURLToPath(new URL('..', import.meta.url));
@@ -16,11 +17,13 @@ const workspace = path.join(root, 'workspace');
 await fs.mkdir(workspace);
 const report = process.env.MOSS_ACCEPTANCE_OUTPUT;
 let pendingWrite;
+let lastPromptMessages;
 const answer = '本地验收回答。';
 const model = createServer(async (req, res) => {
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw || '{}');
+  if (body.stream) lastPromptMessages = body.messages;
   const write = body.stream && body.tools?.some(tool => tool.name === 'Write') && pendingWrite;
   if (write) pendingWrite = null;
   const block = write ? { type: 'tool_use', id: randomUUID(), name: 'Write', input: {} } : { type: 'text', text: '' };
@@ -108,6 +111,89 @@ try {
   await panel().getByText('还没有收藏的回答。').waitFor();
   assert.equal((await page.evaluate(id => window.agentDesktop.getBookmarks({sessionId:id}), summary.id)).length,1);
   console.log('PASS Electron answer bookmarks: failed write, restart, jump, plain chat and independent removal');
+  await page.getByRole('dialog', { name: '回答书签' }).getByRole('button', { name: '关闭', exact: true }).click();
+  const plainId = plain.summary.id;
+  const detail = await page.evaluate(id => window.agentDesktop.getSession({ sessionId: id }), plainId);
+  const retry = page.getByRole('button', { name: '重试保存' });
+  const store = new DatabaseSync(path.join(home, 'moss.db'));
+  try {
+    const before = store.prepare('SELECT message_count FROM sessions WHERE id = ?').get(plainId).message_count;
+    store.exec("CREATE TRIGGER test_save_failure BEFORE UPDATE ON sessions WHEN NEW.tool_display_mode='collapsed' BEGIN SELECT RAISE(ABORT,'database or disk is full'); END");
+    await assert.rejects(page.evaluate(id => window.agentDesktop.setSessionToolDisplayMode({ sessionId: id, mode: 'collapsed' }), plainId), /disk is full/);
+    await page.getByRole('alert').filter({ hasText: '请释放磁盘空间' }).waitFor();
+    await capture('会话保存失败');
+    // Switching sessions must not transfer the active warning.
+    await openSession(currentTitle);
+    assert.equal(await page.getByRole('button', { name: '重试保存' }).count(), 0);
+    await openSession(detail.title);
+    await retry.waitFor();
+    await retry.click();
+    await page.getByText(/disk is full/).last().waitFor();
+    store.exec('DROP TRIGGER test_save_failure');
+    await retry.click();
+    await retry.waitFor({ state: 'hidden' });
+    assert.deepEqual({ ...store.prepare('SELECT message_count AS count, tool_display_mode AS mode FROM sessions WHERE id = ?').get(plainId) }, { count: before, mode: 'collapsed' });
+  } finally { store.close(); }
+  console.log('PASS Electron SQLite save failure, persistent warning, manual retry and durable settings');
+
+  const transcript = createDesktopDataPaths(home).sessionTranscriptPath(plainId, detail.sessionId);
+  const entries = async () => (await fs.readFile(transcript, 'utf8')).trimEnd().split('\n').map(line => JSON.parse(line));
+  const prompt = '保留这条尚未写入的消息';
+  await fs.chmod(transcript, 0o400);
+  try {
+    await page.evaluate(({ id, prompt }) => window.agentDesktop.send({ sessionId: id, prompt }), { id: plainId, prompt });
+    await page.getByRole('alert').filter({ hasText: 'Agent 会话记录未保存' }).waitFor();
+    await page.getByText(prompt, { exact: true }).first().waitFor();
+    assert.ok(!(await entries()).some(e => (JSON.stringify(e.message?.content) || '').includes(prompt)));
+    await capture('Agent记录保存失败');
+  } finally { await fs.chmod(transcript, 0o600); }
+  await retry.click();
+  await retry.waitFor({ state: 'hidden' });
+  const stored = await entries();
+  const targetEntry = stored.find(e => e.type === 'user' && JSON.stringify(e.message.content).includes(prompt));
+  assert.ok(targetEntry?.parentUuid);
+  assert.equal(stored.filter(e => e.uuid === targetEntry.uuid).length, 1);
+  assert.equal(await page.getByText(/Agent 只恢复了部分会话/).count(), 0);
+  console.log('PASS Electron read-only JSONL, preserved live message, byte-safe retry');
+
+  await browser.close(); await target.close();
+  async function setParent(uuid) {
+    const rows = await entries();
+    rows.find(e => e.uuid === targetEntry.uuid).parentUuid = uuid;
+    await fs.writeFile(transcript, rows.map(e => JSON.stringify(e)).join('\n') + '\n');
+  }
+  const send = prompt => page.evaluate(({ id, prompt }) => window.agentDesktop.send({ sessionId: id, prompt }), { id: plainId, prompt });
+  async function reopenPlain() {
+    await launch();
+    const title = await page.evaluate(async id => (await window.agentDesktop.getSession({ sessionId: id })).title, plainId);
+    await openSession(title);
+  }
+  await setParent(randomUUID());
+  await reopenPlain();
+  await send('从剩余上下文继续');
+  await page.getByRole('status').filter({ hasText: 'Agent 只恢复了部分会话' }).waitFor();
+  assert.ok(JSON.stringify(lastPromptMessages).includes(prompt));
+  assert.ok(!JSON.stringify(lastPromptMessages).includes('给出一条结论'));
+  await capture('恢复缺少早期消息');
+  await browser.close(); await target.close();
+  await setParent(targetEntry.parentUuid);
+  await reopenPlain();
+  await send('验证完整恢复');
+  assert.ok(JSON.stringify(lastPromptMessages).includes('给出一条结论'));
+  assert.equal(await page.getByText(/Agent 只恢复了部分会话/).count(), 0);
+  console.log('PASS Electron interrupted and repaired ancestry verified against actual messages sent to the local model');
+
+  await browser.close(); await target.close();
+  // A metadata-only transcript has no resumable messages.
+  await fs.writeFile(transcript, JSON.stringify({ type: 'custom-title', sessionId: detail.sessionId, customTitle: detail.title }) + '\n');
+  await reopenPlain();
+  await assert.rejects(send('检查只读恢复'));
+  const unavailable = await page.evaluate(id => window.agentDesktop.getSession({ sessionId: id }), plainId);
+  assert.ok(unavailable.resumeReadOnlyReason);
+  assert.ok(JSON.stringify(unavailable.history).includes('给出一条结论'));
+  assert.equal(unavailable.incompleteHistory, false);
+  assert.equal(await page.getByText(/Agent 只恢复了部分会话/).count(), 0);
+  console.log('PASS Electron failed full resume retains its separate read-only state');
 } catch (error) {
   console.error('Fixture:', root, await page?.locator('body').innerText().catch(() => ''));
   throw error;

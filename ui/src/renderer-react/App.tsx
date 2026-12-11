@@ -3665,6 +3665,8 @@ export default function App() {
                 value={input}
                 loading={Boolean(activeDetail?.busy || pendingSendRequests.has(activeSessionId) || pendingFirstMessage?.sessionId === activeSessionId)}
                 busyStartedAt={activeDetail?.busyStartedAt ?? null}
+                saveNotice={activeDetail?.saveNotice}
+                incompleteHistory={activeDetail?.incompleteHistory}
                 readOnlyReason={activeDetail?.resumeReadOnlyReason || null}
                 hasActiveSession={Boolean(activeSessionId)}
                 isProjectSession={Boolean(activeDetail?.projectId)}

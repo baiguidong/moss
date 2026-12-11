@@ -15,6 +15,7 @@ import { sanitizeMessagesForResume } from './sessionResumeSanitizer.js'
 import type { ContentReplacementRecord } from './toolResultStorage.js'
 
 type LoadedResumeConversation = {
+  incompleteHistory?: boolean
   messages: Message[]
   turnInterruptionState: TurnInterruptionState
   fileHistorySnapshots?: FileHistorySnapshot[]
@@ -35,6 +36,7 @@ type LoadedResumeConversation = {
 }
 
 export interface PreparedSessionResume {
+  incompleteHistory?: boolean
   sessionId: string
   sourceSessionId: string
   projectDir: string | null
@@ -93,6 +95,7 @@ export function prepareLoadedSessionResume(
       ? (options.sessionIdOverride ?? randomUUID())
       : (options.sessionIdOverride ?? result.sessionId),
     sourceSessionId: result.sessionId,
+    incompleteHistory: result.incompleteHistory,
     projectDir,
     cwd,
     fullPath: result.fullPath,
