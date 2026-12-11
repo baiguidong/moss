@@ -1,6 +1,7 @@
 import { z } from 'zod/v4'
 import { buildTool, type ToolDef } from '../../Tool.js'
 import type { PermissionUpdate } from '../../types/permissions.js'
+import { isBinaryContentType } from '../../utils/mcpOutputStorage.js'
 import { formatFileSize } from '../../utils/format.js'
 import { lazySchema } from '../../utils/lazySchema.js'
 import type { PermissionDecision } from '../../utils/permissions/PermissionResult.js'
@@ -16,6 +17,7 @@ import {
 import {
   applyPromptToMarkdown,
   type FetchedContent,
+  getMarkdownPage,
   getURLMarkdownContent,
   isPreapprovedUrl,
   MAX_MARKDOWN_LENGTH,
@@ -25,6 +27,9 @@ const inputSchema = lazySchema(() =>
   z.strictObject({
     url: z.string().url().describe('The URL to fetch content from'),
     prompt: z.string().describe('The prompt to run on the fetched content'),
+    offset: z.number().int().nonnegative().optional().describe(
+      'Character position in the page text to start reading from. Use the offset from the previous result to continue.',
+    ),
   }),
 )
 type InputSchema = ReturnType<typeof inputSchema>
@@ -202,7 +207,7 @@ ${DESCRIPTION}`
   renderToolUseProgressMessage,
   renderToolResultMessage,
   async call(
-    { url, prompt },
+    { url, prompt, offset = 0 },
     { abortController, options: { isNonInteractiveSession } },
   ) {
     const start = Date.now()
@@ -228,7 +233,7 @@ Status: ${response.statusCode} ${statusText}
 
 To complete your request, I need to fetch content from the redirected URL. Please use WebFetch again with these parameters:
 - url: "${response.redirectUrl}"
-- prompt: "${prompt}"`
+- prompt: "${prompt}"${offset ? `\n- offset: ${offset}` : ''}`
 
       const output: Output = {
         bytes: Buffer.byteLength(message),
@@ -252,25 +257,32 @@ To complete your request, I need to fetch content from the redirected URL. Pleas
       contentType,
       persistedPath,
       persistedSize,
+      fromCache,
     } = response as FetchedContent
 
     const isPreapproved = isPreapprovedUrl(url)
 
+    const binary = isBinaryContentType(contentType)
+    const page = getMarkdownPage(content, binary ? 0 : offset)
     let result: string
-    if (
-      isPreapproved &&
-      contentType.includes('text/markdown') &&
-      content.length < MAX_MARKDOWN_LENGTH
-    ) {
-      result = content
+    if (binary && offset > 0) {
+      result = 'Character offsets apply to page text. This URL returned binary content.'
+    } else if (offset > 0 && page.start >= content.length) {
+      result = `Nothing left to read from offset ${offset}: this page's text is ${content.length} characters long.`
+    } else if (isPreapproved && contentType.includes('text/markdown') && content.length < MAX_MARKDOWN_LENGTH) {
+      result = page.text
     } else {
-      result = await applyPromptToMarkdown(
-        prompt,
-        content,
-        abortController.signal,
-        isNonInteractiveSession,
-        isPreapproved,
-      )
+      const text = binary && page.end < content.length
+        ? page.text + '\n\n[Content truncated due to length...]'
+        : page.text
+      result = await applyPromptToMarkdown(prompt, text, abortController.signal, isNonInteractiveSession, isPreapproved)
+    }
+
+    if (!binary && page.end < content.length) {
+      result += `\n\n[WebFetch note: this page's text is ${content.length} characters long and the answer above covers only characters ${page.start} to ${page.end}; the final ${content.length - page.end} were not read — to read on, call WebFetch again with the same url and offset: ${page.end}.]`
+    }
+    if (!binary && offset > 0 && !fromCache) {
+      result += '\n\n[WebFetch note: the page was fetched again and may have changed since the previous read.]'
     }
 
     // Binary content (PDFs, etc.) was additionally saved to disk with a

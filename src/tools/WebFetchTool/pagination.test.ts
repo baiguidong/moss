@@ -1,0 +1,109 @@
+import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
+import axios, { AxiosError } from 'axios'
+import { readFile, unlink } from 'node:fs/promises'
+import { WebFetchTool } from './WebFetchTool.js'
+import { clearWebFetchCache, getMarkdownPage, getURLMarkdownContent } from './utils.js'
+
+const originalMacro = Object.getOwnPropertyDescriptor(globalThis, 'MACRO')
+beforeAll(() => {
+  if (!originalMacro) Reflect.set(globalThis, 'MACRO', { VERSION: 'test' })
+})
+afterAll(() => {
+  if (!originalMacro) Reflect.deleteProperty(globalThis, 'MACRO')
+})
+
+const adapter = axios.defaults.adapter
+const input = { url: 'https://docs.python.org/moss-fixture', prompt: 'Read the page' }
+function fetchPage(offset?: number, abortController = new AbortController()) {
+  const context = { options: { isNonInteractiveSession: true }, abortController }
+  return WebFetchTool.call({ ...input, offset }, context as Parameters<typeof WebFetchTool.call>[1])
+}
+afterEach(() => {
+  axios.defaults.adapter = adapter
+  clearWebFetchCache()
+})
+
+test('cursor uses converted UTF-16 offsets and preserves surrogate pairs across three pages', () => {
+  const source = '中'.repeat(99_999) + '😀' + '界'.repeat(99_998) + 'end'
+  const first = getMarkdownPage(source, 0)
+  const second = getMarkdownPage(source, first.end)
+  const last = getMarkdownPage(source, second.end)
+  expect(first.end).toBe(99_999)
+  expect(second.text.startsWith('😀')).toBe(true)
+  expect(last.text).toBe('end')
+  expect(first.text + second.text + last.text).toBe(source)
+  expect(getMarkdownPage('x'.repeat(100_000), 0).end).toBe(100_000)
+  expect(getMarkdownPage(source, 100_000).text.startsWith('界')).toBe(true)
+})
+
+test('schema accepts the original call and rejects invalid offsets', () => {
+  expect(WebFetchTool.inputSchema.safeParse(input).success).toBe(true)
+  for (const offset of [-1, 1.5, Infinity]) {
+    expect(WebFetchTool.inputSchema.safeParse({ ...input, offset }).success).toBe(false)
+  }
+})
+
+test('cache hits retain one page version, cache misses disclose refetch, EOF skips the model', async () => {
+  let calls = 0
+  axios.defaults.adapter = async config => ({
+    config, status: 200, statusText: 'OK', headers: { 'content-type': 'text/markdown' },
+    data: Buffer.from(++calls === 1 ? '版本甲abc' : '版本乙xyz'),
+  })
+  expect((await fetchPage()).data.result).toBe('版本甲abc')
+  expect((await fetchPage(2)).data.result).toBe('甲abc')
+  expect((await fetchPage(6)).data.result).toContain('Nothing left to read')
+  expect(calls).toBe(1)
+  const abort = new AbortController()
+  abort.abort()
+  await expect(fetchPage(2, abort)).rejects.toThrow()
+  clearWebFetchCache()
+  const refreshed = (await fetchPage(2)).data
+  expect(refreshed.result).toContain('乙xyz')
+  expect(refreshed.result).toContain('fetched again')
+  expect(refreshed.bytes).toBe(Buffer.byteLength('版本乙xyz'))
+  expect(calls).toBe(2)
+})
+
+test('cross-host redirects preserve the requested cursor for the next permission check', async () => {
+  let calls = 0
+  axios.defaults.adapter = async config => {
+    calls++
+    throw new AxiosError('Redirect', undefined, config, undefined, {
+      config, status: 302, statusText: 'Found', data: '', headers: { location: 'https://example.org/page' },
+    })
+  }
+  const { data } = await fetchPage(73)
+  expect(data.code).toBe(302)
+  expect(data.result).toContain('https://example.org/page')
+  expect(data.result).toContain('offset: 73')
+  expect(calls).toBe(1)
+})
+
+test('a binary response retains the complete attachment on a continuation request', async () => {
+  const bytes = Buffer.from('%PDF-1.4\nfixture')
+  axios.defaults.adapter = async config => ({
+    config, status: 200, statusText: 'OK', headers: { 'content-type': 'application/pdf' }, data: bytes,
+  })
+  const { data } = await fetchPage(3)
+  const path = /also saved to (.+)\]$/.exec(data.result)?.[1]
+  expect(path).toBeDefined()
+  try {
+    expect(await readFile(path!)).toEqual(bytes)
+    expect(data.result).not.toContain('same url and offset')
+  } finally {
+    await unlink(path!)
+  }
+})
+
+test('offsets address converted HTML text using the original URL cache key', async () => {
+  axios.defaults.adapter = async config => ({
+    config, status: 200, statusText: 'OK', headers: { 'content-type': 'text/html' },
+    data: Buffer.from('<p>第一段</p><p>第二段</p>'),
+  })
+  const url = 'http://example.org/fixture'
+  const response = await getURLMarkdownContent(url, new AbortController())
+  if (!('content' in response)) throw new Error('Unexpected redirect')
+  expect(getMarkdownPage(response.content, 5).text).toBe('第二段')
+  const cached = await getURLMarkdownContent(url, new AbortController())
+  expect('fromCache' in cached && cached.fromCache).toBe(true)
+})

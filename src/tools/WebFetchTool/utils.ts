@@ -119,6 +119,17 @@ const MAX_REDIRECTS = 10
 // Truncate to not spend too many tokens
 export const MAX_MARKDOWN_LENGTH = 100_000
 
+// Offsets refer to UTF-16 positions in the converted page, as returned to the caller.
+export function getMarkdownPage(content: string, offset: number) {
+  const splitsPair = (at: number) =>
+    /[\uD800-\uDBFF]/.test(content.charAt(at - 1)) &&
+    /[\uDC00-\uDFFF]/.test(content.charAt(at))
+  const start = splitsPair(offset) ? offset + 1 : offset
+  let end = Math.min(start + MAX_MARKDOWN_LENGTH, content.length)
+  if (splitsPair(end)) end--
+  return { text: content.slice(start, end), start, end }
+}
+
 export function isPreapprovedUrl(url: string): boolean {
   try {
     const parsedUrl = new URL(url)
@@ -307,20 +318,13 @@ function isRedirectInfo(
   return 'type' in response && response.type === 'redirect'
 }
 
-export type FetchedContent = {
-  content: string
-  bytes: number
-  code: number
-  codeText: string
-  contentType: string
-  persistedPath?: string
-  persistedSize?: number
-}
+export type FetchedContent = CacheEntry & { fromCache: boolean }
 
 export async function getURLMarkdownContent(
   url: string,
   abortController: AbortController,
 ): Promise<FetchedContent | RedirectInfo> {
+  abortController.signal.throwIfAborted()
   if (!validateURL(url)) {
     throw new Error('Invalid URL')
   }
@@ -328,15 +332,7 @@ export async function getURLMarkdownContent(
   // Check cache (LRUCache handles TTL automatically)
   const cachedEntry = URL_CACHE.get(url)
   if (cachedEntry) {
-    return {
-      bytes: cachedEntry.bytes,
-      code: cachedEntry.code,
-      codeText: cachedEntry.codeText,
-      content: cachedEntry.content,
-      contentType: cachedEntry.contentType,
-      persistedPath: cachedEntry.persistedPath,
-      persistedSize: cachedEntry.persistedSize,
-    }
+    return { ...cachedEntry, fromCache: true }
   }
 
   let parsedUrl: URL
@@ -445,7 +441,7 @@ export async function getURLMarkdownContent(
   }
   // lru-cache requires positive integers; clamp to 1 for empty responses.
   URL_CACHE.set(url, entry, { size: Math.max(1, contentBytes) })
-  return entry
+  return { ...entry, fromCache: false }
 }
 
 export async function applyPromptToMarkdown(
@@ -455,15 +451,8 @@ export async function applyPromptToMarkdown(
   isNonInteractiveSession: boolean,
   isPreapprovedDomain: boolean,
 ): Promise<string> {
-  // Truncate content to avoid "Prompt is too long" errors from the secondary model
-  const truncatedContent =
-    markdownContent.length > MAX_MARKDOWN_LENGTH
-      ? markdownContent.slice(0, MAX_MARKDOWN_LENGTH) +
-        '\n\n[Content truncated due to length...]'
-      : markdownContent
-
   const modelPrompt = makeSecondaryModelPrompt(
-    truncatedContent,
+    markdownContent,
     prompt,
     isPreapprovedDomain,
   )
