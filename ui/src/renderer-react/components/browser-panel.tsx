@@ -1,6 +1,5 @@
 "use client";
 import { CloudBrowserViewport } from './cloud-browser-viewport';
-import { WindowToolbarContext } from './window-chrome';
 import { WebBrowserPanel } from './web-browser-panel';
 import { isWebUI } from '@/lib/host-environment';
 
@@ -103,7 +102,6 @@ export function BrowserPanel({ sessionId, tabId, onReady }: { sessionId?: string
 
 function DesktopBrowserPanel({ sessionId, tabId, onReady }: { sessionId?: string | null; tabId?: string; onReady?: () => void }) {
   const cloud = isWebUI();
-  const { webActions, presentationTabbed } = React.useContext(WindowToolbarContext);
   const sessionKey = sessionId || FALLBACK_SESSION_KEY;
   const hostRef = React.useRef<HTMLDivElement | null>(null);
   const inputRef = React.useRef<HTMLInputElement | null>(null);
@@ -337,7 +335,7 @@ function DesktopBrowserPanel({ sessionId, tabId, onReady }: { sessionId?: string
       "moss-no-drag flex min-h-0 flex-1 flex-col bg-background",
       isFullscreen && "fixed inset-x-0 bottom-0 top-9 z-[70]",
     )}>
-      <div className={cn("flex h-9 shrink-0 items-end gap-1 border-b border-border/80 bg-muted/35 px-1.5 pt-1", webActions && !presentationTabbed && !isFullscreen && "pr-28")}>
+      <div className="flex h-9 shrink-0 items-end gap-1 border-b border-border/80 bg-muted/35 px-1.5 pt-1">
         <div className="flex min-w-0 flex-1 items-end gap-0.5 overflow-x-auto" role="tablist" aria-label="浏览器标签页">
           {state?.tabs.map((tab) => {
             const isActive = tab.id === activeTab?.id;

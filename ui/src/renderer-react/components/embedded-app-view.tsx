@@ -22,7 +22,7 @@ export function EmbeddedAppView({
   app,
   route = '',
   sessionId, workspace, previewRef, compact = false, widget = false, miniWidget = false,
-  settingId, version, onViewState, onBack,
+  settingId, version, onViewState, onBack, header,
 }: {
   appName: string;
   app?: StoredApp;
@@ -31,6 +31,7 @@ export function EmbeddedAppView({
   workspace?: string;
   previewRef?: string;
   compact?: boolean;
+  header?: 'app-title' | 'title-only';
   widget?: boolean;
   miniWidget?: boolean;
   settingId?: string;
@@ -140,7 +141,8 @@ export function EmbeddedAppView({
 
   return (
     <div className={`flex h-full min-h-0 flex-col ${widget ? 'bg-transparent' : 'bg-background'}`}>
-      {!widget && !compact && <div className="flex h-12 shrink-0 items-center gap-3 border-b border-border/80 px-4">
+      {header === 'title-only' && <h1 className="shrink-0 border-b px-4 py-2 text-sm font-semibold">{title}</h1>}
+      {!header && !widget && !compact && <div className="flex h-12 shrink-0 items-center gap-3 border-b border-border/80 px-4">
         {onBack && <Button variant="ghost" size="icon" aria-label="返回应用详情" className="h-8 w-8 shrink-0" onClick={onBack}><ArrowLeft className="h-4 w-4" /></Button>}
         <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
           <MonitorPlay className="h-4 w-4" />
@@ -155,7 +157,7 @@ export function EmbeddedAppView({
       </div>
       }
       <div className={`relative min-h-0 flex-1 ${widget ? 'bg-transparent' : 'bg-background'}`}>
-        {session && (isWebUI() ? <WebAppFrame key={session.embedId} embedId={session.embedId} url={viewUrl!} onReady={() => setLoading(false)} onError={message => { setLoading(false); setError(message); }} /> :
+        {session && (isWebUI() ? <WebAppFrame key={session.embedId} embedId={session.embedId} url={viewUrl!} inlineTitle={header === 'app-title'} onReady={() => setLoading(false)} onError={message => { setLoading(false); setError(message); }} /> :
           <webview
             key={session.embedId}
             ref={webviewRef}

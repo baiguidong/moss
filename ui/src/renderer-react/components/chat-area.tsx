@@ -266,7 +266,7 @@ export function SessionTabBar({
   };
   const toolbar = (
     <div
-      className={cn('@container/session-header relative z-40 shrink-0', mobileBack && 'moss-mobile-chat-header', webActions && rightCollapsed && 'pr-28',
+      className={cn('@container/session-header relative z-40 shrink-0', mobileBack && 'moss-mobile-chat-header',
         (toolbarTarget || webActions) && 'h-9 [&_button.h-8.w-8]:h-7 [&_button.h-8.w-8]:w-7 [&_button.h-8.w-8]:rounded-md',
         toolbarTarget ? 'py-0.5' : 'border-b border-border/70 bg-background/88 backdrop-blur',
         !toolbarTarget && !webActions && 'py-2')}

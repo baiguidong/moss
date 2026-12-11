@@ -6,6 +6,8 @@ import { WorkComputerSelector } from './work-computer-selector';
 import * as React from "react";
 import {
   Archive,
+  ArrowLeft,
+  RefreshCw,
   BookOpen,
   Cloud,
   Monitor,
@@ -199,6 +201,7 @@ interface AppSidebarProps {
   onSearchChange: (query: string) => void;
   onOpenGlobalSearch?: () => void;
   headerActions?: React.ReactNode;
+  currentApp?: { title: string; onBack: () => void; onReload: () => void };
   webAccountMenu?: React.ReactNode;
   serverAccount?: { userName: string; userEmail: string } | null;
   serverConfigured?: boolean;
@@ -424,6 +427,7 @@ export function AppSidebar({
   onSearchChange,
   onOpenGlobalSearch,
   headerActions,
+  currentApp,
   webAccountMenu,
   serverAccount,
   serverConfigured = false,
@@ -620,6 +624,15 @@ export function AppSidebar({
                 {!collapsed && "更多"}
               </Button>
           </MoreNavigationMenu>
+          {currentApp && <div className={cn("mt-1 flex min-w-0 items-center gap-1 border-t border-sidebar-border pt-1", collapsed && "flex-col")}>
+            <Button variant="ghost" size="sm" className={cn("h-8 min-w-0 flex-1 justify-start px-2", collapsed && "w-8 flex-none justify-center px-0")}
+              aria-label="返回应用详情" title={`返回${currentApp.title}详情`} onClick={currentApp.onBack}>
+              <ArrowLeft className="size-4" />{!collapsed && <span className="truncate">{currentApp.title}</span>}
+            </Button>
+            <Button variant="ghost" size="icon-sm" className="size-8 shrink-0" aria-label="重新加载应用" title="重新加载应用" onClick={currentApp.onReload}>
+              <RefreshCw className="size-3.5" />
+            </Button>
+          </div>}
         </div>
       </div>
 

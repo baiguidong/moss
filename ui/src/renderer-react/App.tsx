@@ -1,3 +1,4 @@
+import satisfies from 'semver/functions/satisfies';
 import { confirmAppViewLeave } from '@/lib/app-view-guard';
 import { connectorIdFromApp } from '../../../packages/app-sdk/src/discovery.mjs';
 import { appendSessionRuntimeEvent } from '../shared/assistant-usage-reconcile.mjs';
@@ -28,7 +29,7 @@ import { AgentMailView } from '@/components/agent-mail-view';
 import { ChatArea } from '@/components/chat-area';
 import { ComposerResourceSelectionArea } from '@/components/composer-resource-selection-area';
 import type { InstalledSkillOption } from '@/components/skill-selection-area';
-import { WindowChrome } from '@/components/window-chrome';
+import { WebSidebarActions, WindowChrome } from '@/components/window-chrome';
 import { PanelResizeHandle } from '@/components/panel-resize-handle';
 import { SessionPanelTabs } from '@/components/session-panel-tabs';
 import { MIN_PRESENTATION_WIDTH, useSessionPanelLayout, type SessionPanelLayout } from '@/lib/use-session-panel-layout';
@@ -158,20 +159,21 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
 }
 
-function loadPanelLayout(): LayoutState {
+function loadPanelLayout(sidebar: typeof DESKTOP_SIDEBAR_WIDTH): LayoutState {
+  const defaults = { ...DEFAULT_LAYOUT, leftWidth: sidebar.initial };
   try {
     const raw = localStorage.getItem(LAYOUT_STORAGE_KEY);
-    if (!raw) return DEFAULT_LAYOUT;
+    if (!raw) return defaults;
     const parsed = JSON.parse(raw);
     return {
-      leftWidth: clamp(Number(parsed.leftWidth) || DEFAULT_LAYOUT.leftWidth, LEFT_WIDTH_RANGE.min, LEFT_WIDTH_RANGE.max),
+      leftWidth: clamp(Number(parsed.leftWidth) || sidebar.initial, sidebar.min, MAX_SIDEBAR_WIDTH),
       rightWidth: Number.isFinite(parsed.rightWidth) ? Math.max(parsed.rightWidth, MIN_PRESENTATION_WIDTH) : DEFAULT_LAYOUT.rightWidth,
       leftCollapsed: Boolean(parsed.leftCollapsed),
       rightCollapsed: Boolean(parsed.rightCollapsed),
       rightExpanded: Boolean(parsed.rightExpanded),
     };
   } catch {
-    return DEFAULT_LAYOUT;
+    return defaults;
   }
 }
 
@@ -206,14 +208,15 @@ type PreviewTabMetadata = Record<string, unknown> & {
 };
 
 const LAYOUT_STORAGE_KEY = 'ui.panelLayout.v1';
-const DEFAULT_LAYOUT: LayoutState = {
-  leftWidth: 224,
+const DESKTOP_SIDEBAR_WIDTH = { initial: 224, min: 210 };
+const WEB_SIDEBAR_WIDTH = { initial: 280, min: 272 };
+const MAX_SIDEBAR_WIDTH = 420;
+const DEFAULT_LAYOUT = {
   rightWidth: 320,
   leftCollapsed: false,
   rightCollapsed: false,
   rightExpanded: false,
 };
-const LEFT_WIDTH_RANGE = { min: 210, max: 420 };
 
 function canEditPreviewType(contentType: WorkspacePreviewData['contentType']): boolean {
   return ['markdown', 'html', 'text', 'code', 'diff', 'url', 'unsupported'].includes(contentType);
@@ -363,6 +366,8 @@ export default function App() {
   const [operationDrafts, setOperationDrafts] = React.useState<OperationDraft[]>([]);
   const [selectedOperationDraftId, setSelectedOperationDraftId] = React.useState<string | null>(null);
   const mobile = document.documentElement.classList.contains('moss-mobile');
+  const webToolbar = Boolean(window.mossWeb) && !window.mossDesktopShell?.getPresentation && !mobile;
+  const sidebarWidth = webToolbar ? WEB_SIDEBAR_WIDTH : DESKTOP_SIDEBAR_WIDTH;
   const [showMobileSessions, setShowMobileSessions] = React.useState(mobile);
   const [mobileSearch, setMobileSearch] = React.useState<string | null>(null);
   const searchToggle = React.useRef<HTMLButtonElement>(null);
@@ -475,7 +480,7 @@ export default function App() {
     messageId: string;
     requestId: number;
   } | null>(null);
-  const [layout, setLayout] = React.useState<LayoutState>(() => loadPanelLayout());
+  const [layout, setLayout] = React.useState<LayoutState>(() => loadPanelLayout(sidebarWidth));
   const effectiveLeftCollapsed = layout.leftCollapsed || compactViewport;
 
   React.useEffect(() => {
@@ -1228,7 +1233,7 @@ export default function App() {
     const apply = (value: { panelLayout?: string | null }) => {
       if (typeof value.panelLayout !== 'string') return;
       localStorage.setItem(LAYOUT_STORAGE_KEY, value.panelLayout);
-      setLayout(loadPanelLayout());
+      setLayout(loadPanelLayout(sidebarWidth));
     };
     const listener = (event: Event) => apply((event as CustomEvent).detail);
     window.addEventListener('moss:desktop-presentation', listener);
@@ -1237,7 +1242,7 @@ export default function App() {
       window.removeEventListener('moss:desktop-presentation', listener);
       if (handler) window.agentDesktop.ipcOff('desktop:presentation', handler);
     };
-  }, []);
+  }, [sidebarWidth]);
 
   React.useEffect(() => {
     activeDetailRef.current = activeDetail;
@@ -2020,7 +2025,7 @@ export default function App() {
 
     const onMouseMove = (event: MouseEvent) => {
       const delta = event.clientX - clientX;
-      setLayout((prev) => ({ ...prev, leftWidth: clamp(start.leftWidth + delta, LEFT_WIDTH_RANGE.min, LEFT_WIDTH_RANGE.max) }));
+      setLayout((prev) => ({ ...prev, leftWidth: clamp(start.leftWidth + delta, sidebarWidth.min, MAX_SIDEBAR_WIDTH) }));
     };
 
     const onMouseUp = () => {
@@ -2031,7 +2036,7 @@ export default function App() {
 
     window.addEventListener('mousemove', onMouseMove);
     window.addEventListener('mouseup', onMouseUp);
-  }, []);
+  }, [sidebarWidth]);
 
   const handleNewProjectSession = React.useCallback(async (project: Project) => {
     try {
@@ -3294,13 +3299,18 @@ export default function App() {
     else if (confirmAppViewLeave()) setShowMobileSessions(true);
   };
 
-  const webToolbar = Boolean(window.mossWeb) && !window.mossDesktopShell?.getPresentation && !mobile;
+  const messageApp = webToolbar && embeddedAppName
+    ? apps.find(app => app.name === embeddedAppName && (app.id || app.name) === 'moss.openim' && app.navigation?.location !== 'details')
+    : undefined;
+  // Older OpenIM packages rely on the Host to show their workspace title.
+  const messageHeader = !messageApp ? undefined
+    : satisfies(messageApp.currentVersion || messageApp.currentVersionId, '>=0.2.21-rc.1', { includePrerelease: true }) ? 'app-title' : 'title-only';
   const inSession = activeView === 'chat' && Boolean(activeSessionId);
   React.useEffect(() => { if (inSession) setGlobalBrowserOpen(false); }, [inSession]);
 
   const notificationCenter = (
     <NotificationCenter
-      placement={mobile ? 'mobile' : 'window'}
+      placement={mobile ? 'mobile' : webToolbar ? 'sidebar' : 'window'}
       notifications={appNotifications}
       onMarkRead={(id) => {
         void window.agentDesktop.notifications.markRead(id);
@@ -3485,6 +3495,12 @@ export default function App() {
             activeSessionId={activeSessionId}
             activeView={activeView}
             pendingCount={pendingWorkCount}
+            headerActions={webToolbar ? <WebSidebarActions /> : undefined}
+            currentApp={activeView === 'embedded-app' && messageApp ? {
+              title: messageApp.displayName || messageApp.title || messageApp.name,
+              onBack: () => { void handleLaunchApp(messageApp.name); },
+              onReload: () => setEmbeddedAppRevision(value => value + 1),
+            } : undefined}
             webAccountMenu={webAccountMenu}
             serverAccount={serverAccount}
             projectsCount={projects.length}
@@ -3518,7 +3534,7 @@ export default function App() {
           />
           {!effectiveLeftCollapsed && <div
             role="separator" aria-label="调整左侧栏宽度" aria-orientation="vertical"
-            aria-valuenow={Math.round(layout.leftWidth)} aria-valuemin={LEFT_WIDTH_RANGE.min} aria-valuemax={LEFT_WIDTH_RANGE.max}
+            aria-valuenow={Math.round(layout.leftWidth)} aria-valuemin={sidebarWidth.min} aria-valuemax={MAX_SIDEBAR_WIDTH}
             tabIndex={0}
             className="session-panel-resize-handle absolute inset-y-0 -right-1.5 z-30 hidden w-3 cursor-col-resize focus-visible:outline-none lg:block"
             onMouseDown={(event) => { event.preventDefault(); startResize(event.clientX); }}
@@ -3526,13 +3542,13 @@ export default function App() {
               if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
               event.preventDefault();
               const delta = event.key === 'ArrowLeft' ? -16 : 16;
-              setLayout(prev => ({ ...prev, leftWidth: clamp(prev.leftWidth + delta, LEFT_WIDTH_RANGE.min, LEFT_WIDTH_RANGE.max) }));
+              setLayout(prev => ({ ...prev, leftWidth: clamp(prev.leftWidth + delta, sidebarWidth.min, MAX_SIDEBAR_WIDTH) }));
             }}
           />}
         </div>}
 
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-          {webToolbar && sessionPanelTabs && <div className="border-b border-border/70 pr-28">{sessionPanelTabs}</div>}
+          {webToolbar && sessionPanelTabs && <div className="border-b border-border/70">{sessionPanelTabs}</div>}
           {showMobileChat && sessionPanel.conversationHidden && <header className="moss-mobile-topbar border-b border-border">
             <Button type="button" variant="ghost" size="icon" className="moss-mobile-round" aria-label="返回会话" onClick={returnToMobileChat}><ArrowLeft aria-hidden="true" /></Button>
             <span className="min-w-0 flex-1 truncate text-sm font-semibold">{activePresentationResource?.title || '工作区与结果'}</span>
@@ -3577,6 +3593,7 @@ export default function App() {
               <EmbeddedAppView
                 key={`${embeddedAppName}:${embeddedAppRoute}:${embeddedAppRevision}`}
                 appName={embeddedAppName}
+                header={messageHeader}
                 app={apps.find(app => app.name === embeddedAppName)}
                 workspace={activeDetail?.workspace}
                 route={embeddedAppRoute}

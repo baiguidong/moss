@@ -16,7 +16,9 @@ import { PresentationToolbar, PresentationContent } from '@/components/presentat
 import { AssistantOutputFileCard } from '@/components/chat/assistant-output-file-card';
 import { usePresentation } from '@/lib/use-presentation';
 import { usePreviewDocument } from '@/lib/use-preview-document';
-import { WindowChrome } from '@/components/window-chrome';
+import { AppSidebar } from '@/components/app-sidebar';
+import { NotificationCenter } from '@/components/notification-center';
+import { WebSidebarActions, WindowChrome } from '@/components/window-chrome';
 import { PanelResizeHandle } from '@/components/panel-resize-handle';
 import { SessionPanelTabs } from '@/components/session-panel-tabs';
 import { useSessionPanelLayout, type SessionPanelLayout } from '@/lib/use-session-panel-layout';
@@ -287,7 +289,7 @@ function WindowToolbarExample({ desktop = true, isMacOS = true, rightWidth = 440
       notifications={<button aria-label="通知" className="h-7 w-7">铃</button>}>
       <div className="flex min-h-0 flex-1">
         <aside style={{ width: leftCollapsed ? 68 : 224 }} className="shrink-0 bg-sidebar p-2">
-          <div className="mb-5 p-2">Moss</div>
+          <div className="mb-5 flex items-center gap-1 p-2" data-test-sidebar-actions>Moss<WebSidebarActions /></div>
           {(['common', 'apps', 'projects', 'settings'] as const).map((view, i) => <button key={view} className="block p-2" aria-label={`访问 ${view}`} onClick={() => setEntry({ view })}>{['插件', 'Apps', '项目', '设置'][i]}</button>)}
           <button className="block p-2" aria-label="访问第二个会话" onClick={() => setEntry({ view: 'chat', sessionId: 'two' })}>第二个会话</button>
         </aside>
@@ -309,6 +311,41 @@ function WindowToolbarExample({ desktop = true, isMacOS = true, rightWidth = 440
       </div>
     </WindowChrome>
   </div>;
+}
+
+async function reviewWebSidebar() {
+  const previousWeb = api.mossWeb;
+  api.mossWeb = {};
+  try {
+    for (const width of [272, 280, 420, 68]) for (const sessionActive of [true, false]) {
+      const collapsed = width === 68;
+      render(<WindowChrome desktop={false} web isMacOS={false} sidebarWidth={width} rightWidth={320} sessionActive={sessionActive}
+        leftCollapsed={collapsed} rightCollapsed onToggleLeft={noop} canGoBack={false} canGoForward={false} onBack={noop} onForward={noop}
+        onToggleWorkspace={noop} onOpenBrowser={noop} notifications={<NotificationCenter placement="sidebar"
+          notifications={Array.from({ length: 100 }, (_, i) => ({ id: String(i), read: false }) as any)}
+          onMarkRead={noop} onMarkAllRead={noop} onRemove={noop} onClear={noop} onResolveDecision={async () => {}} />}>
+        <aside style={{ width }} className="h-screen border-r">
+          <AppSidebar sessions={[]} apps={[]} activeSessionId={null} activeView="chat" projectsCount={0} pendingCount={100} collapsed={collapsed}
+            themeMode="system" searchQuery="" headerActions={<WebSidebarActions />} onChangeView={noop} onChangeTheme={noop} onSelectSession={noop}
+            onLaunchApp={noop} onNewSession={noop} onDeleteSession={noop} onSearchChange={noop} />
+        </aside>
+      </WindowChrome>);
+      await delay();
+      const brand = document.querySelector<HTMLImageElement>('img[alt=Moss]')!;
+      const buttons = [...brand.closest('[data-sidebar-shell]')!.querySelectorAll<HTMLButtonElement>('button')].slice(0, sessionActive ? 5 : 4);
+      assert(buttons.at(-1)?.title === '搜索会话', 'Missing sidebar header action');
+      let previous = (collapsed ? brand : brand.parentElement!).getBoundingClientRect();
+      for (const button of buttons) {
+        const rect = button.getBoundingClientRect();
+        const x = rect.x + rect.width / 2, y = rect.y + rect.height / 2;
+        assert(button.contains(document.elementFromPoint(x, y)), 'Sidebar button is covered');
+        assert(rect.left >= 0 && rect.right <= width, 'Sidebar button is clipped');
+        assert(collapsed ? rect.top >= previous.bottom : rect.left >= previous.right && Math.abs(y - (previous.y + previous.height / 2)) <= 1,
+          `Sidebar header wrapped or overlapped at ${width}px (session=${sessionActive})`);
+        previous = rect;
+      }
+    }
+  } finally { api.mossWeb = previousWeb; }
 }
 
 async function reviewWindowToolbars() {
@@ -382,7 +419,8 @@ async function reviewWindowToolbars() {
   assert(document.querySelector('[data-test-page="settings:"]'), 'Late session response overwrote a newer navigation');
   render(<WindowToolbarExample key="web" desktop={false} />); await delay();
   assert(!document.querySelector('.moss-window-chrome'), 'WebUI added a separate title bar');
-  const actions = document.querySelector<HTMLElement>('.moss-window-actions')!;
+  assert(!document.querySelector('.moss-window-actions'), 'WebUI actions overlap the content');
+  const actions = document.querySelector<HTMLElement>('[data-test-sidebar-actions]')!;
   const folder = actions.querySelector<HTMLButtonElement>('button[title=工作区]')!;
   assert(folder.nextElementSibling === button('浏览器') && button('浏览器').nextElementSibling === button('通知'), 'Unexpected WebUI action order');
   await click('收起工作区'); folder.click(); await delay();
@@ -522,6 +560,7 @@ api.runPresentationReview = async () => {
   passed.push('single filename header; file dropdown switches and closes; responsive navigation keeps all views reachable at 280–560px');
   await reviewOpenFromTasks();
   passed.push('image eye button exits tasks, including reopening the same image with follow off; refreshes and background events preserve tasks');
+  await reviewWebSidebar();
   await reviewWindowToolbars();
   passed.push('title bar toolbars at 320/440/560px on Mac/Windows; drag regions, menus, collapse, history branches, failed/aborted navigation and shared WebUI actions');
   return passed;

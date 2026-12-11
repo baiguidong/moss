@@ -6,6 +6,12 @@ type ToolbarTargets = { session: HTMLDivElement | null; presentation: HTMLDivEle
 
 export const WindowToolbarContext = React.createContext<ToolbarTargets>({ session: null, presentation: null });
 
+const SidebarActionsContext = React.createContext<React.ReactNode>(null);
+
+export function WebSidebarActions() {
+  return <>{React.useContext(SidebarActionsContext)}</>;
+}
+
 export function WindowChrome({ desktop, web = false, isMacOS, sidebarWidth, rightWidth, sessionActive, sessionTabs, leftCollapsed, rightCollapsed, onToggleLeft, canGoBack, canGoForward, onBack, onForward, onToggleWorkspace, onOpenBrowser, browserActive, notifications, children }: {
   desktop: boolean;
   web?: boolean;
@@ -41,7 +47,7 @@ export function WindowChrome({ desktop, web = false, isMacOS, sidebarWidth, righ
   const controlsRight = desktop && !isMacOS ? 144 : 8;
   const controlsWidth = controlsRight + 36 + (onOpenBrowser ? 32 : 0) + (showWorkspace ? 32 : 0);
 
-  const actions = <div className="moss-window-actions moss-no-drag absolute top-1 z-50 flex items-center gap-1 rounded-md bg-background" style={{ right: controlsRight }}>
+  const actions = <>
     {showWorkspace && <button type="button" aria-label="工作区" title="工作区"
       className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       onClick={onToggleWorkspace}><Folder className="h-3.5 w-3.5" /></button>}
@@ -49,7 +55,7 @@ export function WindowChrome({ desktop, web = false, isMacOS, sidebarWidth, righ
       className={cn('inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', browserActive && 'bg-muted text-primary')}
       onClick={onOpenBrowser}><Globe2 className="h-3.5 w-3.5" /></button>}
     {notifications}
-  </div>;
+  </>;
 
   return <WindowToolbarContext.Provider value={targets}>
     {desktop && <div className={cn('moss-window-chrome relative z-40 flex h-9 shrink-0 items-center', desktop && 'moss-window-drag', desktop && !isMacOS && 'moss-window-chrome-native')}>
@@ -69,9 +75,8 @@ export function WindowChrome({ desktop, web = false, isMacOS, sidebarWidth, righ
         <div ref={setPresentationTarget} data-window-toolbar="presentation" className="h-full min-w-0" />
       </div>}
       {!showPresentation && <div className="h-full shrink-0" style={{ width: controlsWidth }} />}
-      {actions}
+      <div className="moss-window-actions moss-no-drag absolute top-1 z-50 flex items-center gap-1 rounded-md bg-background" style={{ right: controlsRight }}>{actions}</div>
     </div>}
-    {web && !desktop && actions}
-    {children}
+    <SidebarActionsContext.Provider value={web && !desktop ? actions : null}>{children}</SidebarActionsContext.Provider>
   </WindowToolbarContext.Provider>;
 }

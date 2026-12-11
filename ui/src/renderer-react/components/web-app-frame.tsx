@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export function WebAppFrame({ embedId, url, onReady, onError }: { embedId: string; url: string; onReady: () => void; onError: (error: string) => void }) {
+export function WebAppFrame({ embedId, url, inlineTitle, onReady, onError }: { embedId: string; url: string; inlineTitle?: boolean; onReady: () => void; onError: (error: string) => void }) {
   const frame = React.useRef<HTMLIFrameElement>(null);
   const callbacks = React.useRef({ onReady, onError }); callbacks.current = { onReady, onError };
   React.useEffect(() => {
@@ -37,5 +37,5 @@ export function WebAppFrame({ embedId, url, onReady, onError }: { embedId: strin
     node.addEventListener('load', load);
     return () => { active = false; node.removeEventListener('load', load); channel?.port1.close(); window.agentDesktop.ipcOff('web:app-event', eventHandler); window.agentDesktop.ipcOff('web:app-closed', closeHandler); };
   }, [embedId]);
-  return <iframe ref={frame} title="App 页面" src={url} sandbox="allow-scripts allow-forms allow-modals" referrerPolicy="no-referrer" className="h-full w-full border-0" />;
+  return <iframe ref={frame} name={inlineTitle ? 'moss-app-inline-title' : undefined} title="App 页面" src={url} sandbox="allow-scripts allow-forms allow-modals" referrerPolicy="no-referrer" className="h-full w-full border-0" />;
 }
