@@ -2,11 +2,14 @@
 
 import * as React from "react";
 import { FilePreview } from "@/components/file-preview";
+import { SessionFindContext } from './session-find';
 import { UserAvatar } from "@/components/user-avatar";
 import type { UserTextRenderMessage } from "@/lib/agent-transcript";
 import { VisualizationAnnotationCard } from '@/components/visualization/annotation-card';
 
 export const UserMessage = React.memo(function UserMessage({ message, sessionId }: { message: UserTextRenderMessage; sessionId?: string }) {
+  const current = React.useContext(SessionFindContext);
+  const hit = current?.messageId === message.id ? current : undefined;
   const hasText = message.content.trim().length > 0;
   const attachments = message.attachments || [];
 
@@ -45,7 +48,7 @@ export const UserMessage = React.memo(function UserMessage({ message, sessionId 
               paddingBlock: "var(--chat-bubble-padding-y, 8px)",
             }}
           >
-            {message.content}
+            {hit ? <>{message.content.slice(0, hit.start)}<mark data-session-find-hit>{message.content.slice(hit.start, hit.end)}</mark>{message.content.slice(hit.end)}</> : message.content}
           </div>
         )}
       </div>

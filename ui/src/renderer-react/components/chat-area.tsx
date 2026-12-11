@@ -3070,6 +3070,7 @@ export function ChatArea({
           <MessageListPane
             key={sessionId || "default"}
             ref={virtualListRef}
+            searchable={Boolean(sessionId && sessionAgentMode === 'local' && !appWorkbench.open)}
             replyActions={sessionId && sessionAgentMode === 'local' && !onReturnToParentSession && !readOnlyReason && !conversationRequest ? {
               quote: quote => {
                 onChange(appendReplyQuote(value, quote));

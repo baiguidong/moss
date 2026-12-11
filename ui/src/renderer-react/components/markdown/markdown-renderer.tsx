@@ -3,6 +3,8 @@
 import * as React from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { SessionFindContext } from '../chat/session-find';
+import { markSessionHit } from '@/lib/session-find';
 import { InlineVisualization } from "./inline-visualization";
 import { cn } from "@/lib/utils";
 import { LocalImage } from "@/components/local-image";
@@ -59,6 +61,8 @@ export const MarkdownRenderer = React.memo(function MarkdownRenderer({
   chatDensity?: boolean;
   sessionId?: string;
 }) {
+  const currentHit = React.useContext(SessionFindContext);
+  const hit = currentHit?.messageId === sourceId ? currentHit : undefined;
   const compact = variant === "compact";
   const contentRef = React.useRef(content); contentRef.current = content;
   const [linkError, setLinkError] = React.useState("");
@@ -67,6 +71,10 @@ export const MarkdownRenderer = React.memo(function MarkdownRenderer({
   // replaces selected text nodes even when the displayed paragraph is unchanged.
   const components = React.useMemo<Components>(() => ({
     code: ({ className, children, ...props }: any) => {
+      if (props['data-find-code']) {
+        const fenced = Boolean(className || props.node?.children?.some((child: any) => child.type === 'text' && child.value.includes('\n')));
+        return fenced ? <pre className="max-h-[420px] overflow-auto rounded-lg bg-muted p-3"><code>{children}</code></pre> : <code>{children}</code>;
+      }
       const code = String(children || "").replace(/\n$/, "");
       const match = /language-([\w-]+)/.exec(className || "");
       const language = normalizeCodeLanguage(match?.[1] || "text");
@@ -151,6 +159,7 @@ export const MarkdownRenderer = React.memo(function MarkdownRenderer({
       } : undefined}
     >
       <ReactMarkdown
+        rehypePlugins={hit ? [[markSessionHit, hit]] : undefined}
         remarkPlugins={[remarkGfm, remarkFileReferences]}
         urlTransform={markdownUrlTransform}
         components={components}

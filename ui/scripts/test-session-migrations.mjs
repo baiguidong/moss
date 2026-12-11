@@ -19,6 +19,8 @@ const report = process.env.MOSS_ACCEPTANCE_OUTPUT;
 const recapMode = process.argv.includes('--recap');
 const queueMode = process.argv.includes('--queue-now');
 const selectionMode = process.argv.includes('--reply-selection');
+const findMode = process.argv.includes('--session-find');
+let modelAnswer;
 let pendingTool;
 let nextInputTokens = 1;
 const requests = [];
@@ -30,7 +32,7 @@ const model = createServer(async (req, res) => {
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw || '{}');
-  if ((recapMode || queueMode || selectionMode) && body.stream) requests.push(body);
+  if ((recapMode || queueMode || selectionMode || findMode) && body.stream) requests.push(body);
   const held = holdRequest(body);
   if (held === true) return;
   if (held) await held;
@@ -44,7 +46,7 @@ const model = createServer(async (req, res) => {
   if (body.stream) nextInputTokens = 1;
   if (!body.stream) { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify({ ...message, content: [{ type: 'text', text: answer }], stop_reason: 'end_turn' })); return; }
   const response = recapMode && JSON.stringify(body.messages?.at(-1)).includes('会话回顾')
-    ? '已将发布目标改为预览版，构建已验证。下一步等待审批后签名。' : answer;
+    ? '已将发布目标改为预览版，构建已验证。下一步等待审批后签名。' : modelAnswer ?? answer;
   const events = [
     { type: 'message_start', message }, { type: 'content_block_start', index: 0, content_block: block },
     { type: 'content_block_delta', index: 0, delta: tool ? { type: 'input_json_delta', partial_json: JSON.stringify(tool.input) } : { type: 'text_delta', text: response } },
@@ -218,6 +220,49 @@ async function testReplySelection() {
   await page.keyboard.press('Escape');
   await button('引用').waitFor({ state: 'hidden' });
   console.log('PASS Electron reply selection: real drag, first click, context menu, existing drafts, explicit side submission, session isolation and conversation mode');
+}
+
+async function testSessionFind() {
+  const session = (await page.evaluate(() => window.agentDesktop.createSession({ title: '会话查找验收', workModeId: 'conversation' }))).summary;
+  await openSession(session.title);
+  const send = prompt => page.evaluate(({ id, prompt }) => window.agentDesktop.send({ sessionId: id, prompt }), { id: session.id, prompt });
+  modelAnswer = ['开头 **Fo**o；第二个 foo。', '```js', ...Array.from({ length: 40 }, (_, i) => 'line' + i), '深处命中', '```'].join('\n');
+  await send('开头正文');
+  modelAnswer = undefined;
+  for (let i = 0; i < 5; i++) await send(i + ' 长段落 ' + '占位文字'.repeat(6600));
+  const main = page.locator('[data-session-composer-input]');
+  await main.focus();
+  const early = page.getByText('开头正文', { exact: true });
+  await early.waitFor({ state: 'detached' });
+  const before = requests.length;
+  await page.keyboard.press('Meta+f');
+  const input = page.getByRole('textbox', { name: '查找会话正文' });
+  const mark = page.locator('mark[data-session-find-hit]');
+  await input.fill('foo');
+  await page.getByText('1/2', { exact: true }).waitFor();
+  await mark.nth(1).waitFor();
+  assert.deepEqual(await mark.allTextContents(), ['Fo', 'o']);
+  await input.press('Enter');
+  await page.getByText('2/2', { exact: true }).waitFor();
+  assert.equal(await mark.first().textContent(), 'foo');
+  await input.press('Enter'); await page.getByText('1/2', { exact: true }).waitFor();
+  await input.press('Shift+Enter'); await page.getByText('2/2', { exact: true }).waitFor();
+  await input.fill('深处命中');
+  await mark.filter({ hasText: '深处命中' }).waitFor();
+  await capture('会话内查找折叠代码');
+  await input.fill('未见结果');
+  await page.getByText('无匹配', { exact: true }).waitFor();
+  assert.equal(requests.length, before);
+  modelAnswer = '补充：未见结果';
+  await send('增加最新回答');
+  await mark.filter({ hasText: '未见结果' }).waitFor();
+  await input.press('Escape');
+  assert.ok(await main.evaluate(el => el === document.activeElement));
+  assert.equal(await mark.count(), 0);
+  await page.getByRole('button', { name: '在当前会话中查找' }).click();
+  await input.fill('开头正文');
+  await mark.filter({ hasText: '开头正文' }).waitFor();
+  console.log('PASS Electron session find: unmounted history, cross-inline and repeated hits, wrap both directions, hidden code, live update, user and assistant bodies, no model requests, focus restoration');
 }
 
 async function testQueueNow() {
@@ -526,6 +571,7 @@ async function runPreviousMigrations() {
 try {
   await launch();
   if (recapMode) await testRecap();
+  else if (findMode) await testSessionFind();
   else if (selectionMode) await testReplySelection();
   else if (queueMode) await testQueueNow();
   else await runPreviousMigrations();

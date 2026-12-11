@@ -2,6 +2,8 @@
 
 import { mossIconUrl } from '@/lib/moss-icon';
 import * as React from "react";
+import { SessionFind, SessionFindContext } from './session-find';
+import type { FindHit } from '@/lib/session-find';
 import { readReplySelection, ReplyActionButtons, ReplySelectionToolbar, type ReplyDraftActions } from './reply-selection';
 import { CompactionDetails, CompactionMarker } from "./compaction-details";
 import { CompactionNavigator } from "./compaction-navigator";
@@ -885,6 +887,7 @@ export const VirtualMessageList = React.forwardRef<
           );
           return (
           <div
+            data-find-message={id}
             data-reply-selectable={item.kind === "message" && item.message.type === "assistant_text" || undefined}
             data-chat-message-list
             className={cn(
@@ -933,6 +936,7 @@ export const MessageListPane = React.forwardRef<
   VirtualMessageListHandle,
   {
     messages: TranscriptRenderMessage[];
+    searchable?: boolean;
     workspace?: string;
     loading?: boolean;
     loadingStartTime?: number;
@@ -949,7 +953,7 @@ export const MessageListPane = React.forwardRef<
     latestMessageActions?: React.ReactNode;
     sessionShareAction?: React.ReactNode;
   }
->(function MessageListPane({ className, ...listProps }, ref) {
+>(function MessageListPane({ className, searchable, ...listProps }, ref) {
   const pane = React.useRef<HTMLDivElement>(null);
   const innerRef = React.useRef<VirtualMessageListHandle>(null);
   React.useImperativeHandle(
@@ -962,6 +966,8 @@ export const MessageListPane = React.forwardRef<
     }),
     [],
   );
+  const [findHit, setFindHit] = React.useState<FindHit>();
+  const locateFind = React.useCallback((id: string) => innerRef.current?.scrollToMessage(id), []);
   const compactions = React.useMemo(() => listProps.messages.flatMap(message =>
     message.type === 'system' && message.compaction ? [{ messageId: message.id, record: message.compaction }] : []), [listProps.messages]);
   const [selectedCompactId, setSelectedCompactId] = React.useState<string | null>(null);
@@ -981,6 +987,7 @@ export const MessageListPane = React.forwardRef<
     <div ref={pane} className={cn("group/message-pane relative flex min-h-0 min-w-0 flex-col", className)}>
       <div className="relative min-h-0 flex-1">
       {listProps.replyActions && <ReplySelectionToolbar pane={pane} actions={listProps.replyActions} />}
+      <SessionFindContext.Provider value={searchable ? findHit : undefined}>
       <VirtualMessageList
         ref={innerRef}
         onAtTopChange={setAtTop}
@@ -988,7 +995,9 @@ export const MessageListPane = React.forwardRef<
         {...listProps}
         onInspectCompaction={record => setSelectedCompactId(record.id)}
       />
+      </SessionFindContext.Provider>
       <div data-chat-floating-tools className="absolute right-2 top-2 z-30 flex items-center gap-1.5">
+        {searchable && <SessionFind messages={listProps.messages} pane={pane} onHit={setFindHit} locate={locateFind} />}
         <CompactionNavigator key={listProps.sessionId} items={compactions}
           onNavigate={messageId => innerRef.current?.scrollToMessage(messageId)} />
         <AppAuthoringOperations sessionId={listProps.sessionId} />
