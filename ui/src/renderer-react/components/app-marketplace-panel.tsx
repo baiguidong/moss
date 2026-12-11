@@ -59,7 +59,6 @@ export function AppMarketplacePanel({ installedApps, onBack, onInstalled, hub = 
       const result = await window.agentDesktop.installAppArchive();
       if (!result.ok && !result.canceled) throw new Error(result.error || 'App 安装失败');
       if (result.ok) {
-        await onInstalled();
         await loadCatalog();
       }
     } catch (reason) { setError(cleanIpcErrorMessage(reason)); }
@@ -151,7 +150,8 @@ export function AppMarketplacePanel({ installedApps, onBack, onInstalled, hub = 
       }
       if (result.canceled) return;
       if (!result.ok) throw new Error("App 安装未完成");
-      await onInstalled();
+      // A successful commit publishes app:changed to all connected windows.
+      if (result.alreadyInstalled) await onInstalled();
       await loadCatalog();
     } catch (installError) {
       setError(cleanIpcErrorMessage(installError));

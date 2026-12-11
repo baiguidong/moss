@@ -34,6 +34,17 @@ async function fixture(intervalMs = 60_000) {
 }
 
 describe('local transcript synchronization', () => {
+  it('preserves multibyte events across chunks and distinguishes a malformed line from an unfinished tail', async () => {
+    const { record } = await fixture();
+    const large = user('记录'.repeat(80_000));
+    const next = user('下一条');
+    await writeFile(record.file, JSON.stringify(large) + '\r\n{invalid}\n' + JSON.stringify(next));
+    expect(await readTranscriptHistory(record.file, readOptions)).toEqual([large, next]);
+    await appendFile(record.file, '\n{');
+    expect(await readTranscriptHistory(record.file, readOptions)).toBeNull();
+    expect(await readTranscriptHistory(record.file, { ...readOptions, requireComplete: false })).toEqual([large, next]);
+  });
+
   it('reloads an already cached, live Desktop session from its transcript when opened again', async () => {
     const { record } = await fixture();
     Object.assign(record, { underlyingSessionId: 'engine-session', historyLoadedFromSource: true });

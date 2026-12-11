@@ -369,10 +369,13 @@ export function createSessionPersistence({
     return transcriptPath && hasFile(transcriptPath) ? 'local' : 'remote-direct';
   }
 
-  function hydratePersistedSessions() {
-    const projections = new Map((loadSessionProjectionsStmt?.all() || []).map(row => [row.session_id, parsePersistedObject(row.projection_json)]));
-    const rows = loadSessionsStmt.all();
-    const allRows = [...rows, ...(loadSubAgentSessionsStmt?.all?.() || [])];
+  function hydratePersistedSessions({
+    rows = loadSessionsStmt.all(),
+    subAgentRows = loadSubAgentSessionsStmt.all(),
+    projectionRows = loadSessionProjectionsStmt?.all() || [],
+  } = {}) {
+    const projections = new Map(projectionRows.map(row => [row.session_id, parsePersistedObject(row.projection_json)]));
+    const allRows = [...rows, ...subAgentRows];
     const parentById = new Map(allRows.map(row => [row.id, row.parent_session_id || null]));
     const rootFor = id => {
       const seen = new Set(); let current = id;
@@ -467,7 +470,6 @@ export function createSessionPersistence({
     }
 
     // Load sub-agent sessions
-    const subAgentRows = loadSubAgentSessionsStmt.all();
     for (const row of subAgentRows) {
       const agentMode = inferPersistedSessionAgentMode(row);
       const history = loadSessionHistoryStmt ? [] : parsePersistedSessionHistory(row.history_json);

@@ -348,9 +348,9 @@ export class AppMcpHost {
     }
     await this.refresh(null, { notify: false })
   }
-  connectorServices(appId = null) {
+  connectorServices(appId = null, connectorId) {
     let services = []
-    try { services = this.getConnectorServices?.(appId) || [] } catch { services = [] }
+    try { services = this.getConnectorServices?.(appId, connectorId) || [] } catch { services = [] }
     return Array.isArray(services) ? services.filter(service => service && (!appId || service.appId === appId)) : []
   }
   connectorCatalogKey(service) { return `${service.appId}/${service.instanceId}/${service.serviceId}` }
@@ -607,7 +607,7 @@ export class AppMcpHost {
     })
   }
   /** Desktop disclosure only: never include launch configuration or credentials. */
-  toolCatalog(appId) {
+  toolCatalog(appId, connectorId) {
     const result = [], runtime = this.getRuntime()
     let budget = 400 * 1024
     for (const provider of this.providers.values()) {
@@ -638,7 +638,7 @@ export class AppMcpHost {
           truncated: Boolean((live ? server.check.truncated : cached?.truncated) || tools.length < knownTools.length) })
       }
     }
-    for (const service of this.connectorServices(appId)) {
+    for (const service of this.connectorServices(appId, connectorId)) {
       const installation = runtime?.installations.get(appId)
       const instance = runtime?.instances.get(service.instanceId)
       if (!installation || !instance || installation.activeVersion !== service.version) continue

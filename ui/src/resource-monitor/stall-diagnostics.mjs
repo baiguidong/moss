@@ -6,7 +6,7 @@ import { performance } from 'node:perf_hooks';
 import os from 'node:os';
 import { MOSS_METHODS } from '../client/methods.mjs';
 
-const methods = new Set([...MOSS_METHODS, 'package.verify', 'workspace.scan', 'transcript.read']);
+const methods = new Set([...MOSS_METHODS, 'package.verify', 'workspace.scan', 'transcript.read', 'session.restore']);
 const kinds = { host: 'Host 主线程延迟', renderer: '页面长任务', request: '慢请求' };
 const namePattern = /^\d{13}-[a-f0-9-]{36}\.json$/;
 const numeric = n => typeof n === 'number' && Number.isFinite(n) && n >= 0;

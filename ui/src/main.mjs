@@ -45,7 +45,7 @@ import { runInKeyedQueue } from './shared/keyed-queue.mjs';
 import { readJsonFile, readJsonFileAsync, writeTextFileAtomicAsync, writeJsonFileAtomicAsync } from './shared/json-files.mjs';
 import { normalizeSessionKind, normalizeOriginChannel, normalizeToolDisplayMode } from './shared/session-normalization.mjs';
 import { deriveSessionPreview, derivePendingPlanApproval, extractTextFromAssistantMessage, normalizePreviewText } from './shared/session-history-display.mjs';
-import { prepareSessionStatements } from './session-database.mjs';
+import { loadSessionStartupRows, prepareSessionStatements } from './session-database.mjs';
 import { createWorkspaceWatcherService } from './workspace-watcher.mjs';
 import { createWorkspaceFileService } from './workspace-files.mjs';
 import { createProjectAssetService } from './project-assets.mjs';
@@ -246,7 +246,7 @@ import { registerLogIpcHandlers, mossLog } from './log-ipc.mjs';
 import { createMarketplaceDownloads } from './apps/marketplace-downloads.mjs';
 import { desktopHostdClient } from './resource-monitor/hostd-client.mjs';
 import { createStallDiagnostics } from './resource-monitor/stall-diagnostics.mjs';
-import { setStageObserver } from './resource-monitor/stall-stages.mjs';
+import { measureStage, setStageObserver } from './resource-monitor/stall-stages.mjs';
 import { registerResourceMonitorIpc } from './resource-monitor/resource-monitor-ipc.mjs';
 import { AppSessionSourceHost, createSessionSourceProtocolDefinition, SESSION_SOURCE_PROTOCOL } from './apps/app-session-source-host.mjs';
 import { shouldRefreshAppCatalogForRuntimeEvent } from './apps/app-runtime-refresh-policy.mjs';
@@ -3483,7 +3483,9 @@ function refreshDesktopSettings(payload = {}, { policyUpdate = false } = {}) {
   });
 }
 
-hydratePersistedSessions();
+await measureStage('session.restore', async () => {
+  hydratePersistedSessions(await loadSessionStartupRows(SESSION_DB_PATH, sessionStatements));
+});
 for (const record of sessions.values()) {
   if (record.agentMode === 'local' && !record.modelOverride) {
     // Older sessions only saved explicit overrides. Recover the model from their main conversation.
@@ -4999,7 +5001,9 @@ async function requestToolPermission(sessionRecord, toolName, input, request = {
   );
 }
 
-async function emitAppsChanged(payload = {}) {
+// Installers that activate inside the publication queue get one final change
+// event and an acknowledgement that the Runtime already owns the new version.
+async function emitAppsChanged(payload = {}, installedAction) {
   const broadcast = (nextPayload = payload) => { emitToRenderer('app:changed', {
     timestamp: Date.now(),
     ...nextPayload,
@@ -5032,7 +5036,7 @@ async function emitAppsChanged(payload = {}) {
       await activation;
       await connectorAppHost?.refresh(appId);
       if (openViews.standalone) launchAppWindow(getPublishedApp(appId), { mode: 'published' });
-      broadcast();
+      broadcast(installedAction ? { ...payload, appId, action: installedAction } : payload);
     } catch (error) {
       mossLog('error', 'app-runtime', 'App version activation failed', { appId, version, error: error.message || String(error) });
       // Publication callers use their committed revision to roll back after
@@ -5043,7 +5047,7 @@ async function emitAppsChanged(payload = {}) {
       broadcast({ action: 'activation-error', appId, version, error: error.message || String(error) });
       throw error;
     }
-    return;
+    return { activated: true };
   }
   if (payload.action !== 'runtime' && appId) await connectorAppHost?.refresh(appId);
   broadcast();
@@ -7793,8 +7797,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     },
   });
   appMcpHost = new AppMcpHost({
-    getConnectorServices: (appId) => {
-      const connectorId = getStoredConnectorId(appId)
+    getConnectorServices: (appId, connectorId = getStoredConnectorId(appId)) => {
       if (!connectorId || !appRuntime?.getInstallation(appId)) return []
       const servers = getConnectorMcpServers([connectorId], {}, { includeUnavailable: true })
       const instanceId = `${appId}--default`
@@ -8420,9 +8423,10 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     emitChanged: emitAppsChanged,
     emitProgress: emitAppInstallProgress,
     installArchivePackage: installAppPackage,
+    packageChecksums: isWebHost ? undefined : hostdClient.packageChecksums,
     rollbackPackage: rollbackInstalledAppPackage,
     getInstallationRevision: getAppInstallationRevision,
-    getInstalledApp: id => listAllStoredApps().find(app => (app.id || app.name) === id),
+    getInstalledApp: getListedApp,
     confirmInstallation: (manifest, permissions, details) => confirmAppInstallation(hostConfirmations.dialog, manifest, permissions, details),
   });
   connectorAppHost = createConnectorAppHost({ getRuntime: () => appRuntime, isCurrentActivation: isConnectorAppActivationCurrent });
@@ -8448,14 +8452,14 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     directory: builtinDirectory,
     statePath: path.join(MOSS_HOME, isWebHost ? 'web-builtin-apps.json' : 'builtin-apps.json'),
     runtime: appRuntime,
-    getInstalled: id => listAllStoredApps().find(item => item.id === id),
+    getInstalled: getListedApp,
     getRevision: getAppInstallationRevision,
     verifyInstalled: installed => verifyBuiltinInstallation(installed, listAppVersions(installed.id)),
     installPackage: (root, options) => publishBuiltinPackage(root, options, {
       runtime: appRuntime, publish: installAppPackage,
       activate: (installed, grants) => emitAppsChanged({ action: 'install', app: installed, ...(grants ? { grants } : {}) }),
       rollback: rollbackAppInstallationIfCurrent, getRevision: getAppInstallationRevision,
-      getInstalled: id => listAllStoredApps().find(item => item.id === id),
+      getInstalled: getListedApp,
     }),
   }).initialize().catch(error => {
     if (prepareInstall) throw error;
@@ -8499,7 +8503,8 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     cachePath: path.join(MOSS_HOME, 'app-market', 'catalog-v1.json'),
     trustedPublishers,
     getRuntime: () => appRuntime,
-    getInstalledApps: () => listAllStoredApps(),
+    getInstalledApps: listAllStoredAppsAsync,
+    getInstalledApp: getListedApp,
     getInstallationRevision: getAppInstallationRevision,
     installPackage: installAppPackage,
     confirmInstallation: (manifest, permissions, details) => confirmAppInstallation(hostConfirmations.dialog, manifest, permissions, details),
@@ -11036,9 +11041,14 @@ async function listAppsForRenderer(appId) {
   const results = [];
   const storedApps = appId ? [getListedApp(appId)].filter(Boolean) : await listAllStoredAppsAsync();
   if (!storedApps.length) return results;
-  const connectors = storedApps.some(app => app.manifest?.connectorApp) ? await listInstalledConnectors() : [];
+  const connectors = storedApps.some(app => app.manifest?.connectorApp) ? await listInstalledConnectors(appId) : [];
   const connectorRecords = new Map(connectors.map(item => [item.id, item]));
+  let sliceStarted = performance.now();
   for (const stored of storedApps) {
+    if (performance.now() - sliceStarted >= 8) {
+      await new Promise(resolve => setImmediate(resolve));
+      sliceStarted = performance.now();
+    }
     const { filePath, entryPath, versionDir, manifest, ...appEntry } = stored;
     let runtimeState = null;
     try {
@@ -11111,7 +11121,7 @@ async function listAppsForRenderer(appId) {
       toolScope: runtimeState?.toolScope || appRuntime?.getToolScope(stored.id, manifest?.toolScope) || 'session',
       toolLoading: appRuntime?.getToolLoading(stored.id, manifest?.toolLoading) || 'on-demand',
       agentTools: describeAppTools(runtimeState?.manifest || manifest),
-      mcpServices: appMcpHost?.toolCatalog(stored.id) || [],
+      mcpServices: appMcpHost?.toolCatalog(stored.id, connectorIdFromApp(manifest)) || [],
       enabled: packageReady && Boolean(runtimeState?.installation?.enabled),
       configuration: runtimeState?.configuration || null,
       instances,

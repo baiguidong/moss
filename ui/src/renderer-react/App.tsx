@@ -1527,9 +1527,13 @@ export default function App() {
       if (sessionId) void openSession(sessionId).catch(() => {});
     };
     restore();
-    window.addEventListener('moss:reconnected', restore);
-    return () => window.removeEventListener('moss:reconnected', restore);
-  }, [refreshSummaries, openSession]);
+    const onReconnect = () => {
+      restore();
+      void refreshApps().catch(error => console.error('App 目录刷新失败', error));
+    };
+    window.addEventListener('moss:reconnected', onReconnect);
+    return () => window.removeEventListener('moss:reconnected', onReconnect);
+  }, [refreshSummaries, openSession, refreshApps]);
 
   React.useEffect(() => {
     if (activeView !== 'chat' || !activeSessionId || activeDetail?.id !== activeSessionId || activeDetail.agentMode !== 'remote-direct') return;

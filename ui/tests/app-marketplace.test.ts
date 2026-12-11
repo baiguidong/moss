@@ -35,7 +35,8 @@ it.each([0, 1].flatMap(response => [
   const progress: any[] = []
   const service = createAppMarketplaceService({
     indexUrl: 'https://example.com/index.json', cachePath: path.join(root, 'catalog.json'), platform: 'darwin-arm64',
-    getInstalledApps: async () => [],
+    getInstalledApps: () => { throw new Error('Installing a single App should only look up that App') },
+    getInstalledApp: (appId: string) => { expect(appId).toBe('example.app'); return null },
     getRuntime: () => ({ getInstallation: () => null, registerInstalled: async () => { registrations++ } }),
     download: async (url: string) => responses.get(url),
     emitProgress: (value: any) => progress.push(value),
@@ -582,7 +583,7 @@ describe('App marketplace', () => {
     expect(recoveryOrder).toEqual(['package-rollback', 'runtime-lock'])
   })
 
-  it('loads the catalog, asks for new permissions, then installs the selected signed version', async () => {
+  it.each([true, false])('loads the catalog and activates the signed version once (activation at commit: %s)', async activateAtCommit => {
     const root = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-app-market-'))
     roots.push(root)
     const archive = Buffer.from('signed zip bytes')
@@ -609,7 +610,14 @@ describe('App marketplace', () => {
       trustedPublishers: { moss: { keys: { 'release-1': 'public key' } } },
       getInstalledApps: async () => [],
       getRuntime: () => runtime,
-      emitChanged: async (value: any) => { changes.push(value) },
+      emitChanged: async (value: any, installedAction?: string) => {
+        if (activateAtCommit && value.action === 'install') {
+          await runtime.registerInstalled(value.app.id, value.app.currentVersion, { grants: value.grants })
+          changes.push({ action: installedAction, appId: value.app.id })
+          return { activated: true }
+        }
+        changes.push(value)
+      },
       emitProgress: (value: unknown) => progress.push(value),
       download: async (url: string, options: { onProgress?: (value: unknown) => void }) => {
         const response = responses.get(url)
@@ -642,10 +650,8 @@ describe('App marketplace', () => {
     expect(progress).toHaveLength(0)
     expect(await service.install({ appId: 'example.app', acceptPermissions: true })).toMatchObject({ ok: true, version: '1.2.0' })
     expect(calls).toEqual([{ version: '1.2.0', grants: ['agent:turns:write'] }])
-    expect(changes).toEqual([
-      { action: 'install', app: { id: 'example.app', name: 'example.app', currentVersion: '1.2.0' }, grants: ['agent:turns:write'] },
-      { action: 'marketplace-installed', appId: 'example.app' },
-    ])
+    expect(changes.at(-1)).toEqual({ action: 'marketplace-installed', appId: 'example.app' })
+    expect(changes).toHaveLength(activateAtCommit ? 1 : 2)
     expect(progress.map((value) => value.phase)).toEqual([
       'downloading', 'downloading', 'verifying', 'extracting', 'validating', 'installing', 'activating', 'completed',
     ])

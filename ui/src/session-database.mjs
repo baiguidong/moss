@@ -1,4 +1,21 @@
 import { migrateCronSessionIndex } from './moss-cron-scheduler.mjs';
+import { Worker } from 'node:worker_threads';
+
+export function loadSessionStartupRows(file, statements) {
+  const worker = new Worker(new URL('./session-startup-worker.mjs', import.meta.url), {
+    workerData: {
+      file,
+      sessions: statements.loadSessionsStmt.sourceSQL,
+      subAgents: statements.loadSubAgentSessionsStmt.sourceSQL,
+      projections: statements.loadSessionProjectionsStmt.sourceSQL,
+    },
+  });
+  return new Promise((resolve, reject) => {
+    worker.once('message', resolve);
+    worker.once('error', reject);
+    worker.once('exit', code => reject(new Error(`Session reader exited before delivering its snapshot (${code})`)));
+  });
+}
 
 // Owns the session table migrations and SQL statements. Main owns the database
 // connection and initializes the other stores in their existing order.

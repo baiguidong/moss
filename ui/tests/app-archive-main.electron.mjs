@@ -1,6 +1,6 @@
 // Opt-in acceptance for a real archive through the complete Desktop Main.
-// Only native file selection / permission confirmation are deterministic.
-import { app, BrowserWindow, ipcMain, dialog } from 'electron'
+// File selection and the install review use deterministic test input.
+import { app, ipcMain, dialog } from 'electron'
 import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
@@ -19,7 +19,6 @@ app.on('window-all-closed', () => {})
 const handlers = new Map(), handle = ipcMain.handle.bind(ipcMain)
 ipcMain.handle = (name, callback) => { handlers.set(name, callback); return handle(name, callback) }
 dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [archive] })
-dialog.showMessageBox = async () => { await new Promise(resolve => setTimeout(resolve, 250)); return { response: 1 } }
 let mainWindow
 const ready = new Promise(resolve => app.on('browser-window-created', (_event, window) => {
   window.show = () => {}; window.showInactive = () => {}
@@ -29,17 +28,31 @@ const ready = new Promise(resolve => app.on('browser-window-created', (_event, w
 }))
 const timeout = setTimeout(() => { console.error('Archive Desktop acceptance timed out'); app.exit(1) }, 60000)
 app.on('will-quit', () => { clearTimeout(timeout); void fs.rm(root, { recursive: true, force: true }) })
-try {
-  await import('../src/main.mjs')
-  await ready
+const fail = error => { console.error(error.stack); clearTimeout(timeout); app.exit(1) }
+await import('../src/main.mjs').catch(fail)
+// Electron emits ready once its ESM entry point has finished evaluating.
+ready.then(async () => {
   const invoke = (name, input) => handlers.get(name)({ sender: mainWindow.webContents }, input)
+  const { hostIpc } = await import('../src/host/ipc.mjs')
+  const changes = []
+  const respondToInstallReview = async () => {
+    const { requests } = await invoke('host:confirmations-list')
+    const review = requests.find(request => request.disclosure?.type === 'app-installation')
+    if (review) await invoke('host:confirmations-respond', { id: review.id, revision: review.revision, allowed: true })
+  }
+  const unsubscribe = hostIpc.subscribe((method, change) => {
+    if (method === 'host:confirmations-changed') void respondToInstallReview().catch(fail)
+    if (method === 'app:changed' && ['install', 'installed'].includes(change.action)) changes.push(change)
+  })
   const result = await invoke('app:install-archive')
+  unsubscribe()
   assert.equal(result.ok, true)
   const id = result.app.id
+  assert.deepEqual(changes.filter(change => (change.appId || change.app?.id) === id).map(change => change.action), ['installed'])
   const listed = await invoke('app:list')
   assert.ok(listed.some(item => item.id === id && item.enabled))
   const stored = await invoke('app:get-runtime-state', { appId: id })
   assert.equal(stored.manifest.id, id)
-  console.log(JSON.stringify({ passed: true, archive, id, version: stored.manifest.version, checks: ['complete Electron Main', 'production install IPC', 'permission callback delay', 'registry publication', 'runtime activation', 'App list visibility'] }))
+  console.log(JSON.stringify({ passed: true, archive, id, version: stored.manifest.version, checks: ['complete Electron Main', 'production install IPC', 'registry publication', 'runtime activation', 'single install notification', 'App list visibility'] }))
   app.quit()
-} catch (error) { console.error(error.stack); clearTimeout(timeout); app.exit(1) }
+}).catch(fail)

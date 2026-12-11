@@ -252,6 +252,8 @@ export function createAppMarketplaceService(options = {}) {
   const archiveInstaller = options.installArchive || installAppArchive
   const packageValidator = options.validatePackage || validateAppPackage
   const trustedPublishers = options.trustedPublishers || {}
+  const getInstalledApp = options.getInstalledApp || (async appId =>
+    (await options.getInstalledApps()).find(entry => (entry.id || entry.name) === appId))
   let memoryCache = readCache(cachePath, indexUrl)
   const installLocks = new Map()
   const enrichDetail = (detail) => ({
@@ -398,7 +400,7 @@ export function createAppMarketplaceService(options = {}) {
       const runtime = options.getRuntime()
       const installationOwner = runtime.currentOwner?.().key
       const installationRevision = options.getInstallationRevision?.(appId)
-      const installedEntry = (await options.getInstalledApps()).find(entry => (entry.id || entry.name) === appId)
+      const installedEntry = await getInstalledApp(appId)
       const localVersion = installedEntry?.localModification ? installedEntry.currentVersion : null
       // Different immutable versions can coexist, including their source packages.
       // Replacing the contents of the same version still requires an explicit uninstall.
@@ -420,7 +422,7 @@ export function createAppMarketplaceService(options = {}) {
       const grantsSnapshot = JSON.stringify([...(installation?.grants || [])].sort())
       const assertInstallationUnchanged = async () => {
         if (runtime.currentOwner?.().key !== installationOwner) throw new Error('当前账户已变化，请重新打开应用市场。')
-        const current = (await options.getInstalledApps()).find(entry => (entry.id || entry.name) === appId)
+        const current = await getInstalledApp(appId)
         if (JSON.stringify([...(runtime.getInstallation(appId)?.grants || [])].sort()) !== grantsSnapshot || installationSnapshot(current) !== initialInstallationSnapshot
           || (installationRevision !== undefined && options.getInstallationRevision(appId) !== installationRevision)) {
           throw new Error('此 App 的安装状态已变化，请重试安装市场版本。')
@@ -448,6 +450,8 @@ export function createAppMarketplaceService(options = {}) {
       let resourcesPublished = false
       let packageInstallStarted = false
       let activationCompleted = false
+      let activatedAtCommit = false
+      const installedAction = installation ? 'marketplace-updated' : 'marketplace-installed'
       let commitRevision
       try {
         const delivery = kit || artifact
@@ -538,7 +542,11 @@ export function createAppMarketplaceService(options = {}) {
             return options.installPackage(packageRoot, {
               packageChecksums: options.packageChecksums,
               trustedPublishers,
-              activateInstallation: app => options.emitChanged?.({ action: 'install', app, grants }),
+              activateInstallation: async app => {
+                report({ phase: 'activating' })
+                const result = await options.emitChanged?.({ action: 'install', app, grants }, installedAction)
+                activatedAtCommit = result?.activated === true
+              },
               onCommit: state => { commitRevision = state.installationRevision },
               validateCommit: assertInstallationUnchanged, expectedPackageChecksums: packageInfo.checksums,
               requireTrustedPublisher: true,
@@ -551,9 +559,11 @@ export function createAppMarketplaceService(options = {}) {
             })
           },
         })
-        report({ phase: 'activating' })
-        await runtime.registerInstalled(appId, version.version, { grants })
-        await options.emitChanged?.({ action: installation ? 'marketplace-updated' : 'marketplace-installed', appId })
+        if (!activatedAtCommit) {
+          if (progress.phase !== 'activating') report({ phase: 'activating' })
+          await runtime.registerInstalled(appId, version.version, { grants })
+          await options.emitChanged?.({ action: installedAction, appId })
+        }
         activationCompleted = true
         return { ok: true, appId, version: version.version, app }
       } catch (error) {
@@ -564,7 +574,7 @@ export function createAppMarketplaceService(options = {}) {
               // A failed pre-commit install may have staged an immutable version,
               // but it did not replace the active registry entry.
               if (options.getInstallationRevision && options.getInstallationRevision(appId) !== commitRevision) return
-              const published = (await options.getInstalledApps()).find(entry => (entry.id || entry.name) === appId)
+              const published = await getInstalledApp(appId)
               if (published?.currentVersion !== version.version) return
               const rolledBack = await options.rollbackPackage?.({ appId, previousVersion, failedVersion: version.version,
                 expectedInstallationRevision: commitRevision })
@@ -575,7 +585,7 @@ export function createAppMarketplaceService(options = {}) {
               const rollbackRevision = options.getInstallationRevision?.(appId)
               const restoreRuntime = async () => {
                 if (rollbackRevision !== undefined && options.getInstallationRevision?.(appId) !== rollbackRevision) return false
-                const currentPublished = (await options.getInstalledApps()).find(entry => (entry.id || entry.name) === appId)
+                const currentPublished = await getInstalledApp(appId)
                 if ((currentPublished?.currentVersion || null) !== previousVersion) return false
                 const current = runtime.getInstallation(appId)
                 if (current?.activeVersion === version.version) {

@@ -1,25 +1,39 @@
-import { readFile, stat } from 'node:fs/promises';
+import { createReadStream } from 'node:fs';
+import { stat } from 'node:fs/promises';
 
 export async function readTranscriptHistory(filePath, { isDisplayEntry, requireComplete = false }) {
-  let raw;
-  try { raw = await readFile(filePath, 'utf8'); } catch (error) {
+  const history = [];
+  function readLine(raw) {
+    const line = raw.trim();
+    if (!line) return true;
+    let entry;
+    try { entry = JSON.parse(line); } catch { return false; }
+    if (isDisplayEntry(entry)) history.push(entry);
+    return true;
+  }
+
+  // A single event can span multiple chunks (e.g. an attachment). Join its
+  // fragments once, and release each complete batch of lines before reading on.
+  const fragments = [];
+  try {
+    for await (const chunk of createReadStream(filePath, { encoding: 'utf8' })) {
+      let start = 0;
+      for (let end = chunk.indexOf('\n'); end !== -1; end = chunk.indexOf('\n', start)) {
+        const line = chunk.slice(start, end);
+        if (fragments.length) {
+          fragments.push(line);
+          readLine(fragments.join(''));
+          fragments.length = 0;
+        } else readLine(line);
+        start = end + 1;
+      }
+      if (start < chunk.length) fragments.push(chunk.slice(start));
+    }
+  } catch (error) {
     if (error.code === 'ENOENT') return null;
     throw error;
   }
-  const history = [];
-  const lines = raw.split('\n');
-  for (let index = 0; index < lines.length; index += 1) {
-    const line = lines[index].trim();
-    if (!line) continue;
-    let entry;
-    try { entry = JSON.parse(line); } catch {
-      // Only an unfinished tail needs a retry. Historical malformed lines
-      // should not prevent the rest of the transcript from ever syncing.
-      if (requireComplete && index === lines.length - 1) return null;
-      continue;
-    }
-    if (isDisplayEntry(entry)) history.push(entry);
-  }
+  if (fragments.length && !readLine(fragments.join('')) && requireComplete) return null;
   return history;
 }
 

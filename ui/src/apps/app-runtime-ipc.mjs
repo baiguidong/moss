@@ -1,4 +1,5 @@
 import { assertReviewedPackage, packageReviewRevision } from './app-package-review.mjs'
+import { measureStage } from '../resource-monitor/stall-stages.mjs'
 import { resolveAppResourceFile } from './app-resources.mjs'
 import { installAppArchive } from './app-runtime.mjs'
 import path from 'node:path'
@@ -60,6 +61,7 @@ export function registerAppRuntimeIpc(options) {
       emitProgress?.(progress)
     }
     let committed = null
+    let activatedAtCommit = false
     try {
       report({ phase: 'preparing' })
       let approvedGrants = []
@@ -67,7 +69,8 @@ export function registerAppRuntimeIpc(options) {
         onProgress: report,
         installPackage: async (packageRoot) => {
           report({ phase: 'validating' })
-          const packageInfo = await validatePackage(packageRoot)
+          const verify = () => measureStage('package.verify', () => validatePackage(packageRoot, { packageChecksums: options.packageChecksums }))
+          const packageInfo = await verify()
           const appId = packageInfo.manifest.id
           report({ appId, version: packageInfo.manifest.version })
           const installation = () => runtime().installations.list().find(item => item.appId === appId);
@@ -106,13 +109,17 @@ export function registerAppRuntimeIpc(options) {
             }
           }
           assertUnchanged();
-          assertReviewedPackage(packageInfo, await validatePackage(packageRoot));
+          assertReviewedPackage(packageInfo, await verify());
           const declaredPermissions = new Set(packageInfo.manifest.permissions || [])
           const retainedGrants = currentGrants.filter((permission) => declaredPermissions.has(permission))
           approvedGrants = [...new Set([...retainedGrants, ...addedPermissions])]
           report({ phase: 'installing' })
           return installArchivePackage(packageRoot, { validateCommit: assertUnchanged, expectedPackageChecksums: packageInfo.checksums,
-            activateInstallation: app => emitChanged?.({ action: 'install', app, grants: approvedGrants }),
+            activateInstallation: async app => {
+              report({ phase: 'activating', appId, version: packageInfo.manifest.version })
+              const result = await emitChanged?.({ action: 'install', app, grants: approvedGrants }, 'installed')
+              activatedAtCommit = result?.activated === true
+            },
             onCommit: ({ installationRevision: committedRevision }) => {
               committed = { appId, version: packageInfo.manifest.version, revision: committedRevision,
                 previousVersion: expectedBaseVersion, previousRuntimeVersion, previousRuntimeGrants,
@@ -125,9 +132,11 @@ export function registerAppRuntimeIpc(options) {
       const appId = app.id || app.manifest?.id
       const version = app.currentVersion || app.version || app.manifest?.version
       if (!appId || !version) throw new Error('Installed App package did not return an identity and version')
-      report({ phase: 'activating', appId, version })
-      await runtime().registerInstalled(appId, version, { grants: approvedGrants })
-      await emitChanged?.({ action: 'installed', appId })
+      if (!activatedAtCommit) {
+        if (progress.phase !== 'activating') report({ phase: 'activating', appId, version })
+        await runtime().registerInstalled(appId, version, { grants: approvedGrants })
+        await emitChanged?.({ action: 'installed', appId })
+      }
       const result = { ok: true, app }
       report({ phase: 'completed' })
       return result

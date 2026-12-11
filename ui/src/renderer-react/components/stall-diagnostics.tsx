@@ -123,7 +123,9 @@ export function StallRecords() {
             <time className="text-muted-foreground tabular-nums">{new Date(record.at).toLocaleString()}</time>
             <span>{labels[record.kind]}</span>
             <span className="tabular-nums">{record.durationMs} ms</span>
-            <span className="break-all text-muted-foreground">{[...new Set(ops.map(op => op.method))].join('、')}</span>
+            {ops.length > 0 && <span className="break-all text-muted-foreground">
+              同期操作 {ops.map(op => `${op.method}（${Math.round(op.end - op.start)} ms）`).join('、')}
+            </span>}
           </li>;
         })}
       </ul>}

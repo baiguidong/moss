@@ -960,9 +960,10 @@ async function readInstalledConnector(connectorId) {
   };
 }
 
-async function listInstalledConnectorMap() {
+async function listInstalledConnectorMap(appId) {
   const map = new Map();
   for (const record of appServiceStorage.list()) {
+    if (appId && record.appId !== appId) continue;
     if (!record.enabled || (connectorAppLifecycle && !connectorAppLifecycle.getInstallation?.(record.appId))) continue;
     const connector = await readInstalledConnector(record.id);
     if (connector) map.set(record.id, connector);
@@ -970,8 +971,8 @@ async function listInstalledConnectorMap() {
   return map;
 }
 
-export async function listInstalledConnectors() {
-  const installed = await listInstalledConnectorMap();
+export async function listInstalledConnectors(appId) {
+  const installed = await listInstalledConnectorMap(appId);
   return Array.from(installed.values())
     .sort((a, b) => String(a.name).localeCompare(String(b.name), 'zh-Hans-CN'));
 }

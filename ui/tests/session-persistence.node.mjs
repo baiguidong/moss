@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { setTimeout as delay } from 'node:timers/promises';
-import { prepareSessionStatements } from '../src/session-database.mjs';
+import { loadSessionStartupRows, prepareSessionStatements } from '../src/session-database.mjs';
 import { createSessionPersistence } from '../src/session-persistence.mjs';
 import { createSessionPaths } from '../src/session-paths.mjs';
 import { createDesktopDataPaths } from '../src/desktop-data-layout.mjs';
@@ -65,7 +65,7 @@ function record(id, extra = {}) {
   };
 }
 
-test('reopens real SQLite records, manifests and read-only child sessions with metadata intact', t => {
+test('reopens real SQLite records, manifests and read-only child sessions with metadata intact', async t => {
   const f = fixture(t);
   let service = f.open();
   const main = record('parent', {
@@ -96,7 +96,11 @@ test('reopens real SQLite records, manifests and read-only child sessions with m
   assert.equal(manifest.modelOverride, 'model-a');
   service = f.open();
   f.setSettings({ permissionMode: 'default', model: 'model-b' });
-  service.hydratePersistedSessions();
+  const startupRows = await loadSessionStartupRows(path.join(f.root, 'sessions.db'), service.statements);
+  for (const statement of [service.statements.loadSessionsStmt, service.statements.loadSubAgentSessionsStmt, service.statements.loadSessionProjectionsStmt]) {
+    statement.all = () => assert.fail('Hydration must reuse the worker snapshot');
+  }
+  service.hydratePersistedSessions(startupRows);
   const restored = service.sessions.get('parent');
   for (const key of ['title', 'workspace', 'createdAt', 'updatedAt', 'messageCount', 'underlyingSessionId',
     'history', 'projectId', 'isCoordinatorMode', 'permissionMode', 'effort', 'modelOverride', 'sessionKind', 'originChannel',
