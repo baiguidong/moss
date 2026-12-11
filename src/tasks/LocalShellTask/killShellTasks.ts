@@ -46,6 +46,14 @@ export function killTask(taskId: string, setAppState: SetAppStateFn): void {
   void evictTaskOutput(taskId)
 }
 
+export function killHandedOffShells(state: AppState, setAppState: SetAppStateFn): void {
+  for (const task of Object.values(state.tasks)) {
+    if (isLocalShellTask(task) && task.queuedHandoff && task.status === 'running') {
+      killTask(task.id, setAppState)
+    }
+  }
+}
+
 /**
  * Kill all running bash tasks spawned by a given agent.
  * Called from runAgent.ts finally block so background processes don't outlive

@@ -160,6 +160,7 @@ export const LocalShellTask: Task = {
   }
 };
 export async function spawnShellTask(input: LocalShellSpawnInput & {
+  queuedHandoff?: boolean;
   shellCommand: ShellCommand;
 }, context: TaskContext): Promise<TaskHandle> {
   const {
@@ -191,6 +192,7 @@ export async function spawnShellTask(input: LocalShellSpawnInput & {
     unregisterCleanup,
     lastReportedTotalLines: 0,
     isBackgrounded: true,
+    queuedHandoff: input.queuedHandoff,
     agentId
   };
   registerTask(taskState, setAppState);
@@ -396,7 +398,7 @@ export function backgroundAll(getAppState: () => AppState, setAppState: SetAppSt
  * already registered the task (avoiding duplicate task_started SDK events
  * and leaked cleanup callbacks).
  */
-export function backgroundExistingForegroundTask(taskId: string, shellCommand: ShellCommand, description: string, setAppState: SetAppState, toolUseId?: string): boolean {
+export function backgroundExistingForegroundTask(taskId: string, shellCommand: ShellCommand, description: string, setAppState: SetAppState, toolUseId?: string, queuedHandoff?: boolean): boolean {
   if (!shellCommand.background(taskId)) {
     return false;
   }
@@ -413,7 +415,8 @@ export function backgroundExistingForegroundTask(taskId: string, shellCommand: S
         ...prev.tasks,
         [taskId]: {
           ...prevTask,
-          isBackgrounded: true
+          isBackgrounded: true,
+          queuedHandoff
         }
       }
     };

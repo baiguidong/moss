@@ -30,3 +30,11 @@ REA 6.5.0 分析官方 2.1.341 VS Code 扩展的 extension.js 与 webview/index.
 桌面复跑使用 `node ui/scripts/test-session-migrations.mjs --queue-now` 及已有测试运行时目录。官方扩展宿主原方法的四项队列断言通过，官方 CLI 2.1.341 复测确认缺失 UUID 返回 nothing_waiting，命中末项返回 stopped。[官方发行说明](https://github.com/anthropics/claude-code/blob/649016455e36bc66c33e9654452081e2d0d28a43/CHANGELOG.md#L982)
 
 最终回归使用 Bun 1.3.10 和 Node.js 22.22.2。核心 652 项通过，2 项需要配置外部 MCP 的测试跳过。桌面 Bun 1,762 项、Node 249 项全部通过。桌面类型与协议检查、直连运行时和渲染器生产构建均通过。另行复跑手动回顾及既有三项迁移的生产 Electron 验收，均通过。
+
+## Stop 结束交接到后台的命令
+
+Claude Code 2.1.345 的发行记录修复了 Send now 之后的 Stop。使用 REA 6.5.0 检查 macOS ARM64 原生包及其中的中断协议。两版官方 CLI 的回环实验都选择了直接结束原轮次；后台分支的产品依据来自发行说明。Moss 的桌面夹具实际走到了后台分支，修复前在 Stop 确认 1.2 秒后放行仍可写文件。[官方记录](https://github.com/anthropics/claude-code/blob/60c5be488794b0b88473ba56ddf8653690572753/CHANGELOG.md#L35)
+
+Bash 和 PowerShell 在队列交接使前台命令转入后台时标记实际任务。完整 Stop 查看当前会话的运行任务，对符合条件的命令调用已有的进程树终止逻辑。评审核对了首次注册与原地转后台、已完成任务、显式后台命令、重复 Stop 和不同会话。Stop 把等候的旧输入转为草稿；在 IPC 结束前新提交的输入可以在解锁后继续发送。
+
+验收使用生产 Electron 挂起接管后的模型请求，确认原 shell 的 PID 存活，再点击 Stop，等待 PID 退出并检查原命令无法写出完成文件。同一套用例也覆盖不按 Stop 时后台命令正常完成，以及 Stop 之后的下一次输入。PowerShell 使用同一任务终止通路，本次真机进程验证平台为 macOS Bash。

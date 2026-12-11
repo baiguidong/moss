@@ -251,6 +251,31 @@ async function testQueueNow() {
   await until(async () => !(await detail()).busy, 'idle after attached input');
   console.log('PASS Electron: a real Bash process continues in background and a dropped file reaches the next model request');
 
+  // A full Stop also owns the shell explicitly moved by this handoff.
+  const pidFile = path.join(workspace, 'stop-shell-pid');
+  const stoppedMarker = path.join(workspace, 'stopped-shell-wrote');
+  pendingTool = { name: 'Bash', input: { command: 'echo $$ > stop-shell-pid; for i in {1..150}; do test -e stop-release && break; sleep 0.2; done; test -e stop-release && touch stopped-shell-wrote', description: '等待 Stop 回归测试' } };
+  await send('启动需要停止的本地命令');
+  await until(() => exists(pidFile), 'shell waiting before handoff');
+  const pid = Number(await fs.readFile(pidFile, 'utf8'));
+  assert.ok(Number.isInteger(pid) && pid > 1);
+  const replacement = '在接管后停止当前工作';
+  holdRequest = body => body.stream && tail(body).includes(replacement);
+  await queue(replacement);
+  await button('立即发送').click();
+  await until(() => requests.some(body => tail(body).includes(replacement)), 'new turn received');
+  process.kill(pid, 0);
+  await button('停止').click();
+  await until(async () => !(await detail()).busy, 'full Stop acknowledged');
+  await until(() => {
+    try { process.kill(pid, 0); return false; }
+    catch (error) { if (error.code === 'ESRCH') return true; throw error; }
+  }, 'handed-off shell exited');
+  await fs.writeFile(path.join(workspace, 'stop-release'), '');
+  assert.equal(await exists(stoppedMarker), false);
+  holdRequest = () => false;
+  console.log('PASS Electron: Stop terminates the shell moved by Send now');
+
   nextInputTokens = 1800000;
   await send('记录本轮上下文使用量');
   await until(() => requests.some(body => tail(body).includes('记录本轮上下文使用量')), 'token usage setup');

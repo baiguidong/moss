@@ -28,6 +28,7 @@ import { getDefaultAppState } from './state/AppStateStore.js'
 import { getSessionEffortConfiguration, isEffortLevel, type EffortLevel } from './utils/effort.js'
 export { getSessionEffortConfiguration } from './utils/effort.js'
 import { createStore } from './state/store.js'
+import { killHandedOffShells } from './tasks/LocalShellTask/killShellTasks.js'
 import { stopTask as stopBackgroundTask } from './tasks/stopTask.js'
 import { killAllRunningAgentTasks } from './tasks/LocalAgentTask/LocalAgentTask.js'
 import { QueryEngine } from './QueryEngine.js'
@@ -2034,6 +2035,10 @@ export class ClaudeSession {
       this.#abortController = null
     }
     this.#interruptEngine()
+    const store = this.#store
+    if (store) runWithSessionIdContext(asSessionId(this.sessionId), this.#opts.projectDir,
+      () => killHandedOffShells(store.getState(), update => store.setState(update)),
+      this.#opts.taskScope, this.#opts.environment, this.#opts.runtime)
   }
 
   /** Host-only normal completion; does not create a user-interruption record. */

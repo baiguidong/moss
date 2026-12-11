@@ -67,3 +67,21 @@ test('handoff backgrounds only a registered foreground agent, including a late r
   expect(state.tasks.other.isBackgrounded).toBe(false)
   expect(state.tasks.completed.isBackgrounded).toBe(false)
 })
+
+test('full Stop kills only live handed-off shells in this session, once', async () => {
+  const { killHandedOffShells } = await import('../tasks/LocalShellTask/killShellTasks')
+  const killed: string[] = []
+  function shell(queuedHandoff: boolean, status = 'running') {
+    const id = crypto.randomUUID()
+    return { id, type: 'local_bash', isBackgrounded: true, queuedHandoff, status,
+      shellCommand: { kill: () => killed.push(id), cleanup() {} } }
+  }
+  const handedOff = shell(true), explicit = shell(false), finished = shell(true, 'completed'), otherSession = shell(true)
+  let state = { tasks: Object.fromEntries([handedOff, explicit, finished].map(task => [task.id, task])) } as unknown as import('../state/AppState').AppState
+  const stop = () => killHandedOffShells(state, update => { state = update(state) })
+  stop()
+  stop()
+  expect(killed).toEqual([handedOff.id])
+  expect(state.tasks[explicit.id]?.status).toBe('running')
+  expect(otherSession.status).toBe('running')
+})

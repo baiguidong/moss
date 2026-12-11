@@ -696,8 +696,9 @@ async function* runPowerShellCommand({
   const resultPromise = shellCommand.result;
 
   // Helper to spawn a background task and return its ID
-  async function spawnBackgroundTask(): Promise<string> {
+  async function spawnBackgroundTask(queuedHandoff?: boolean): Promise<string> {
     const handle = await spawnShellTask({
+      queuedHandoff,
       command,
       description: description || command,
       shellCommand,
@@ -714,13 +715,13 @@ async function* runPowerShellCommand({
   }
 
   // Helper to start backgrounding with logging
-  function startBackgrounding(eventName: string, backgroundFn?: (shellId: string) => void): void {
+  function startBackgrounding(eventName: string, backgroundFn?: (shellId: string) => void, queuedHandoff?: boolean): void {
     // If a foreground task is already registered (via registerForeground in the
     // progress loop), background it in-place instead of re-spawning. Re-spawning
     // would overwrite tasks[taskId], emit a duplicate task_started SDK event,
     // and leak the first cleanup callback.
     if (foregroundTaskId) {
-      if (!backgroundExistingForegroundTask(foregroundTaskId, shellCommand, description || command, setAppState, toolUseId)) {
+      if (!backgroundExistingForegroundTask(foregroundTaskId, shellCommand, description || command, setAppState, toolUseId, queuedHandoff)) {
         return;
       }
       backgroundShellId = foregroundTaskId;
@@ -733,7 +734,7 @@ async function* runPowerShellCommand({
 
     // No foreground task registered — spawn a new background task
     // Note: spawn is essentially synchronous despite being async
-    void spawnBackgroundTask().then(shellId => {
+    void spawnBackgroundTask(queuedHandoff).then(shellId => {
       backgroundShellId = shellId;
 
       // Wake the generator's Promise.race so it sees backgroundShellId.
@@ -786,8 +787,8 @@ async function* runPowerShellCommand({
   let foregroundTaskId: string | undefined = undefined;
   if (queuedHandoffSignal && !isBackgroundTasksDisabled) {
     const detach = onQueuedHandoff(queuedHandoffSignal, () => {
-      if (shellCommand.status === 'running') {
-        startBackgrounding('tengu_powershell_command_interrupt_backgrounded', () => resolveProgress?.());
+      if (!abortController.signal.aborted && shellCommand.status === 'running') {
+        startBackgrounding('tengu_powershell_command_interrupt_backgrounded', () => resolveProgress?.(), true);
       }
     });
     void resultPromise.then(detach, detach);

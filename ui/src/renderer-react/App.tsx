@@ -2734,6 +2734,7 @@ export default function App() {
       await window.agentDesktop.abort({ sessionId, terminateSession: !hadQueuedMessages });
     } finally {
       stoppingSessions.current.delete(sessionId);
+      flushQueuedMessagesRef.current(sessionId);
     }
   }, [activeSessionId, updateQueue, updateQuestionRequests]);
 
@@ -2783,7 +2784,9 @@ export default function App() {
       else immediateQueues.current.delete(sessionId);
       if (!removedSessionIdsRef.current.has(sessionId)) {
         void window.agentDesktop.getSession({ sessionId }).then(current => {
-          if (!current.busy && epoch === (queueEpochs.current.get(sessionId) ?? 0)) flushQueuedMessagesRef.current(sessionId);
+          // Stop has already converted older entries to drafts. A user may
+          // have queued fresh input while the interrupted IPC was settling.
+          if (!current.busy) flushQueuedMessagesRef.current(sessionId);
         }).catch(() => {});
       }
     }
