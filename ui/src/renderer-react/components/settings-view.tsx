@@ -614,12 +614,25 @@ function BackgroundUpdateSetting() {
     return () => { mounted = false; off(); };
   }, []);
   if (enabled === undefined) return null;
-  return <SettingsGroup><SettingsRow title="自动下载增量更新" description={error || '新版准备好后，可在待处理中重启更新，或下次打开时自动切换。'}>
-    <Toggle label="自动下载增量更新" checked={enabled} onCheckedChange={async checked => {
-      const result = await window.agentDesktop.update.setBackground({ enabled: checked });
-      setError(result.success ? '' : result.msg || '无法保存更新设置');
-    }} />
-  </SettingsRow></SettingsGroup>;
+  return (
+    <SettingsGroup>
+      <SettingsRow
+        title="自动下载增量更新"
+        description={error || '新版准备好后，可在待处理中重启更新，或下次打开时自动切换。'}
+        inline
+      >
+        <Toggle
+          label="自动下载增量更新"
+          trackClassName={GREEN_TOGGLE_TRACK}
+          checked={enabled}
+          onCheckedChange={async checked => {
+            const result = await window.agentDesktop.update.setBackground({ enabled: checked });
+            setError(result.success ? '' : result.msg || '无法保存更新设置');
+          }}
+        />
+      </SettingsRow>
+    </SettingsGroup>
+  );
 }
 
 function Toggle({ checked, onCheckedChange, label, disabled = false, trackClassName }: ToggleProps) {
