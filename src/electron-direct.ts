@@ -35,6 +35,7 @@ import { QueryEngine } from './QueryEngine.js'
 import { assembleToolPool, getAllBaseTools } from './tools.js'
 import { TEAMMATE_MESSAGE_TAG } from './constants/xml.js'
 import { MossMailTool } from './tools/MossMailTool/MossMailTool.js'
+import { SuggestSessionTool } from './tools/MossTool/SuggestSessionTool.js'
 import { createProjectMemoryTool, createProjectResultTool, type ProjectMemoryProvider, type ProjectResultProvider } from './tools/ProjectMemoryTool/ProjectMemoryTool.js'
 import { createProjectCreationTool, type ProjectCreationProvider } from './tools/ProjectCreationTool/ProjectCreationTool.js'
 import { createProjectResourceTool, type ProjectResourceProvider } from './tools/ProjectCreationTool/ProjectResourceTool.js'
@@ -504,6 +505,7 @@ export interface ClaudeSessionOptions {
   /** Additive host instructions that are not passed to subagents. */
   mainSessionSystemPrompt?: string
   /** The host implements result previews; CLI/headless callers leave this off. */
+  suggestionsEnabled?: boolean
   presentationEnabled?: boolean
   /** 权限模式：与 Claude Code 的五档权限语义保持一致。 */
   permissionMode?: PermissionMode
@@ -572,6 +574,7 @@ export interface ClaudeSessionOptions {
 }
 
 type ResolvedClaudeSessionOptions = {
+  suggestionsEnabled: boolean
   plainConversation: boolean
   runtime: SessionRuntime
   cwd: string
@@ -937,6 +940,7 @@ export class ClaudeSession {
       effort: opts.effort,
       coordinatorMode: opts.coordinatorMode ?? false,
       onAppEvent: opts.onAppEvent,
+      suggestionsEnabled: opts.suggestionsEnabled === true,
       agentMailEnabled: opts.agentMailEnabled === true,
       projectMemory: opts.projectMemory,
       projectResult: opts.projectResult,
@@ -1246,6 +1250,7 @@ export class ClaudeSession {
           ? assembled
           : applyChatToolFilter(assembled)
         const dynamicTools = [
+          ...(this.#opts.suggestionsEnabled ? [SuggestSessionTool] : []),
           ...(this.#opts.agentMailEnabled ? [MossMailTool] : []),
           ...(this.#opts.projectMemory ? [createProjectMemoryTool(this.#opts.projectMemory)] : []),
           ...(this.#opts.projectResult ? [createProjectResultTool(this.#opts.projectResult)] : []),

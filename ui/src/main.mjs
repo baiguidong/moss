@@ -44,6 +44,7 @@ import { createProjectId, normalizeOptionalProjectId, normalizeProjectId, normal
 import { normalizeProjectIcon } from '../../shared/project-icon.mjs';
 import { normalizeStringList } from './shared/string-list.mjs';
 import { createModelCatalogStore } from './model-catalog-store.mjs';
+import { findSessionSuggestion, suggestionSessionId } from './session-suggestion.mjs';
 import { runInKeyedQueue } from './shared/keyed-queue.mjs';
 import { readJsonFile, readJsonFileAsync, writeTextFileAtomicAsync, writeJsonFileAtomicAsync } from './shared/json-files.mjs';
 import { normalizeSessionKind, normalizeOriginChannel, normalizeToolDisplayMode } from './shared/session-normalization.mjs';
@@ -3245,6 +3246,7 @@ async function buildClaudeSessionConfig(cwd, sessionRecord, runtimeSystemPrompt,
       : [customSystemPrompt, projectCreationPrompt].filter(Boolean).join('\n\n') || undefined,
     effort: sessionRecord?.effort ?? null,
     appendSystemPrompt: sessionRecord?.appTestRunId ? undefined : appendSystemPrompt || undefined,
+    suggestionsEnabled: supportsSessionSuggestions(sessionRecord),
     presentationEnabled: sessionRecord?.sessionKind === 'chat' && sessionRecord?.agentMode !== 'remote-direct' && !sessionRecord?.isSubAgent && !sessionRecord?.appTestRunId,
     maxTurns: desktopSettings.maxTurns,
     thinkingConfig: buildThinkingConfig(desktopSettings),
@@ -5690,6 +5692,7 @@ function disposeSessionRuntime(sessionRecord) {
 
 
 function createSessionRecord({
+  id = randomUUID(),
   workspace,
   isSubAgent = false,
   title,
@@ -5718,7 +5721,6 @@ function createSessionRecord({
 } = {}) {
   if (requestedAgentMode === 'remote-direct') throw new Error('服务端会话已退役，请从左上角连接我的云电脑。');
   const now = Date.now();
-  const id = randomUUID();
   const parentRecord = parentSessionId ? (sessions.get(parentSessionId) || subAgentSessions.get(parentSessionId)) : null;
   const storageRootSessionId = parentRecord?.storageRootSessionId || parentRecord?.id || id;
   const sessionDir = getLocalSessionDir(id, storageRootSessionId);
@@ -10171,6 +10173,7 @@ async function createDesktopSession(payload = {}, internal = {}) {
     agentMode: payload.agentMode,
     projectCreationMode: payload.projectCreationMode === true,
     sourceSessionId: internal.sourceSessionId,
+    id: internal.id,
   });
   if (sessionRecord.projectId) {
     await linkSessionToProject(sessionRecord.projectId, sessionRecord);
@@ -10189,6 +10192,45 @@ async function createDesktopSession(payload = {}, internal = {}) {
     },
   };
 }
+function supportsSessionSuggestions(record) {
+  return !isWebHost && record?.sessionKind === 'chat' && record.agentMode === 'local'
+    && record.workModeId !== 'conversation' && !record.isSubAgent && !record.appTestRunId
+    && !record.projectCreationMode && !record.channelRuntimePolicy && !isAppScopedSession(record);
+}
+
+const suggestionStarts = new Map();
+ipcMain.handle('agent:start-suggested-session', (event, { sessionId, toolUseId }) => {
+  assertUpdateWorkAllowed();
+  const source = getSessionRecord(sessionId);
+  if (!supportsSessionSuggestions(source)) throw new Error('此会话不支持后续任务。');
+  const id = suggestionSessionId(sessionId, toolUseId);
+  return runInKeyedQueue(suggestionStarts, id, async () => {
+    const suggestion = findSessionSuggestion(source.history, toolUseId);
+    if (!suggestion) throw new Error('未找到已完成的任务建议。');
+    if (!sessions.has(id)) {
+      await createDesktopSession({
+        title: suggestion.title, workspace: source.workspace, projectId: source.projectId,
+        workModeId: source.workModeId, model: source.modelOverride, agentMode: 'local',
+        permissionMode: getHostPermissionMode(source.permissionMode), assistant_name: source.assistantName,
+        skillIds: source.skillIds, connectorIds: source.connectorIds, appIds: source.appIds, appServiceIds: source.appServiceIds,
+        mode: source.isCoordinatorMode ? 'boss' : 'chat',
+      }, { id });
+    }
+    const target = getSessionRecord(id);
+    if (!target.history.some(entry => entry.type === 'user' && entry.clientMessageId === id)) {
+      await new Promise((resolve, reject) => {
+        sendAgentPrompt(event, { sessionId: id, clientMessageId: id, prompt: suggestion.prompt }, {
+          sourceChannel: 'suggestion', onAccepted: resolve,
+        }).then(() => {
+          if (target.history.some(entry => entry.clientMessageId === id)) resolve();
+          else reject(new Error('首条消息未发送，请重试。'));
+        }, reject);
+      });
+    }
+    return { sessionId: id };
+  });
+});
+
 ipcMain.handle('agent:create-session', (_event, payload = {}) => createDesktopSession(payload));
 
 ipcMain.handle('agent:set-connector-auth-status', async (_event, payload = {}) => {
@@ -11741,7 +11783,7 @@ async function sendAgentPromptNow(event, {
     throw new Error('Prompt is required.');
   }
 
-  if (!sessionRecord.projectCreationMode && trimmedPrompt.startsWith('!') && sessionRecord.agentMode !== 'remote-direct') {
+  if (sourceChannel !== 'suggestion' && !sessionRecord.projectCreationMode && trimmedPrompt.startsWith('!') && sessionRecord.agentMode !== 'remote-direct') {
     if (sourceChannel !== 'desktop') {
       throw new Error('Direct shell commands are disabled for external chat sessions.');
     }
@@ -12006,7 +12048,10 @@ function sendAgentPrompt(event, payload, options = {}) {
       return await runInKeyedQueue(sessionSendQueues, sessionId, () => {
         controllerSignal.throwIfAborted();
         assertUpdateWorkAllowed();
-        return sendAgentPromptNow(event, payload, { ...options, controllerSignal, onAccepted });
+        return sendAgentPromptNow(event, payload, { ...options, controllerSignal, onAccepted() {
+          onAccepted();
+          options.onAccepted?.();
+        } });
       });
     } catch (error) {
       if (isExpectedControllerCancellation(error, controllerSignal)) {

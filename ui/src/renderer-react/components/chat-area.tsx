@@ -3069,7 +3069,7 @@ export function ChatArea({
         <div className="relative min-h-0 flex-1">
         <div className={`absolute inset-0 flex min-h-0 flex-col ${appWorkbench.open ? 'invisible pointer-events-none' : ''}`} inert={appWorkbench.open} aria-hidden={appWorkbench.open}>
         <PendingToolDraftContext.Provider value={pendingDraftTools}>
-        <ToolDisplaySettingsProvider key={sessionId} sessionId={sessionId} stoppedShellTools={stoppedShellTools} toolDisplayMode={toolDisplayMode}>
+        <ToolDisplaySettingsProvider onOpenSession={onOpenChildSession} key={sessionId} sessionId={sessionId} stoppedShellTools={stoppedShellTools} toolDisplayMode={toolDisplayMode}>
           <MessageListPane
             key={sessionId || "default"}
             ref={virtualListRef}

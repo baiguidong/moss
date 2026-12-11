@@ -18,6 +18,7 @@ const workspace = path.join(root, 'workspace');
 await fs.mkdir(workspace);
 const report = process.env.MOSS_ACCEPTANCE_OUTPUT;
 const recapMode = process.argv.includes('--recap');
+const suggestionMode = process.argv.includes('--suggest-session');
 const queueMode = process.argv.includes('--queue-now');
 const selectionMode = process.argv.includes('--reply-selection');
 const findMode = process.argv.includes('--session-find');
@@ -39,7 +40,7 @@ const model = createServer(async (req, res) => {
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw || '{}');
-  if ((recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
+  if ((suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
   const held = holdRequest(body);
   if (held === true) return;
   if (held) await held;
@@ -111,6 +112,58 @@ async function capture(name) {
   await fs.mkdir(report, { recursive: true });
   await page.screenshot({ animations: 'disabled', path: path.join(report, name + '.png') });
 }
+async function testSuggestedSession() {
+  const create = async p => (await page.evaluate(p => window.agentDesktop.createSession(p),p)).summary;
+  const sessions = () => page.evaluate(() => window.agentDesktop.listSessions());
+  const source = await create({workspace, title:'建议来源', permissionMode:'default'});
+  await create({workspace,title:'对照权限',permissionMode:'bypassPermissions'});
+  await openSession(source.title);
+  const count = (await sessions()).length;
+  const prompt = '检查 docs/changes.md 并列出需要补充的示例';
+  pendingTool = {name:'suggestSession',input:{title:'补充变更示例',prompt}};
+  await page.evaluate(p => window.agentDesktop.send(p),{sessionId:source.id,prompt:'CURRENT_ONLY_SENTINEL'});
+  const card = page.getByRole('region',{name:'建议的后续任务'});
+  await card.getByText(prompt).waitFor();
+  assert.equal((await sessions()).length,count);
+  await capture('02-建议的后续任务');
+  const toolUseId = await card.getAttribute('data-tool-use-id');
+  const first = requests.length;
+  const start = card.getByRole('button',{name:'在新会话开始'});
+  // Two click events arriving before React has painted the disabled button.
+  await start.evaluate(el=>{el.click();el.click();});
+  await page.getByText(prompt,{exact:true}).first().waitFor();
+  for(let n=0;n<300 && requests.length===first;n++) await page.waitForTimeout(50);
+  const target = (await sessions()).find(x=>x.title==='补充变更示例');
+  assert.ok(target);
+  assert.equal(target.permissionMode,source.permissionMode);
+  assert.equal(target.workspace,source.workspace);
+  assert.equal((await sessions()).length,count+1);
+  assert.equal(requests.slice(first).filter(r=>JSON.stringify(r.messages).includes(prompt)).length,1);
+  assert.ok(!JSON.stringify(requests.slice(first).map(r=>r.messages)).includes('CURRENT_ONLY_SENTINEL'));
+  await openSession(source.title);
+  await card.getByRole('button',{name:'已启动会话'}).waitFor();
+  const replay=await page.evaluate(p=>window.agentDesktop.startSuggestedSession(p),{sessionId:source.id,toolUseId});
+  assert.equal(replay.sessionId,target.id);assert.equal((await sessions()).length,count+1);
+  assert.equal(requests.length,first+1);
+  const project = await page.evaluate(workspace=>window.agentDesktop.createProject({name:'建议项目',workspaces:[workspace],mode:'chat'}),workspace);
+  const projectSource = await create({projectId:project.id, workspace, title:'项目建议来源', permissionMode:'default'});
+  await create({projectId:project.id, workspace, title:'项目对照会话',permissionMode:'bypassPermissions'});
+  pendingTool={name:'suggestSession',input:{title:'项目后续检查',prompt:'独立验证项目文档'}};
+  await page.evaluate(p=>window.agentDesktop.send(p),{sessionId:projectSource.id,prompt:'项目内建议'});
+  const call=await page.evaluate(async id=>(await window.agentDesktop.getSession({sessionId:id})).history
+    .flatMap(e=>Array.isArray(e.message?.content)?e.message.content:[]).find(b=>b.name==='suggestSession').id,projectSource.id);
+  const payload={sessionId:projectSource.id,toolUseId:call};
+  const startProject=()=>page.evaluate(p=>window.agentDesktop.startSuggestedSession(p),payload);
+  await fs.rename(workspace,workspace+'-offline');
+  try { await assert.rejects(startProject(),/工作目录/); } finally {await fs.rename(workspace+'-offline',workspace);}
+  const [projectTarget,again]=await Promise.all([startProject(),startProject()]);
+  assert.equal(projectTarget.sessionId,again.sessionId);
+  const created=await page.evaluate(id=>window.agentDesktop.getSession({sessionId:id}),projectTarget.sessionId);
+  assert.equal(created.projectId,project.id);assert.equal(created.permissionMode,projectSource.permissionMode);
+  assert.equal(created.history.filter(e=>e.type==='user' && e.clientMessageId===projectTarget.sessionId).length,1);
+  console.log('PASS Electron explicit suggestion, inherited project/mode/workspace, isolated initial request, failed start retry, concurrent starts and reload');
+}
+
 async function testFailurePreview() {
   const session = (await page.evaluate(p => window.agentDesktop.createSession(p), {
     workspace, title: '失败输出验收', permissionMode: 'bypassPermissions',
@@ -728,6 +781,7 @@ async function runPreviousMigrations() {
 try {
   await launch();
   if (process.argv.includes('--failure-preview')) await testFailurePreview();
+  else if (suggestionMode) await testSuggestedSession();
   else if (recapMode) await testRecap();
   else if (formMode) await testMcpForm();
   else if (findMode) await testSessionFind();

@@ -51,6 +51,7 @@ import type {
   ToolUseRenderMessage,
 } from "@/lib/agent-transcript";
 
+import { SuggestedSessionCard } from "./suggested-session-card";
 import { failedCommandPreview } from "./failed-command-preview";
 
 const OUTPUT_PREVIEW_LINES = 4;
@@ -343,6 +344,12 @@ type ToolCallBlockProps = {
 
 export function ToolCallBlock(props: ToolCallBlockProps) {
   const { sessionId } = useToolDisplaySettings();
+  if (sessionId && props.toolCall.toolName === "suggestSession" && props.result && !props.result.isError && props.toolCall.status !== "error") {
+    const { title, prompt } = getInputRecord(props.toolCall);
+    if (typeof title === "string" && typeof prompt === "string" && prompt.trim()) {
+      return <SuggestedSessionCard sessionId={sessionId} toolUseId={props.toolCall.toolUseId} title={title} prompt={prompt.trim()} />;
+    }
+  }
   // Do not stringify image bytes through generic tool text/diff processing.
   if (props.toolCall.toolName === 'image_gen') return <ImageGenerationCard toolCall={props.toolCall} result={props.result} sessionId={sessionId} />;
   return <StandardToolCallBlock {...props} />;
