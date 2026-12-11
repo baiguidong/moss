@@ -18,6 +18,7 @@ const workspace = path.join(root, 'workspace');
 await fs.mkdir(workspace);
 const report = process.env.MOSS_ACCEPTANCE_OUTPUT;
 const recapMode = process.argv.includes('--recap');
+const filterMode = process.argv.includes('--session-filter');
 const planReviewMode = process.argv.includes('--plan-review');
 const reviewText = '检查本地文件\n核对范围\n检查本地文件';
 let planStage = '';
@@ -44,7 +45,7 @@ const model = createServer(async (req, res) => {
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw || '{}');
-  if ((planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
+  if ((filterMode || planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
   const held = holdRequest(body);
   if (held === true) return;
   if (held) await held;
@@ -134,6 +135,41 @@ async function capture(name) {
   await fs.mkdir(report, { recursive: true });
   await page.screenshot({ animations: 'disabled', path: path.join(report, name + '.png') });
 }
+async function testSessionFilter() {
+  const create = async title => (await page.evaluate(p=>window.agentDesktop.createSession(p),{workspace,title})).summary;
+  const [waiting,running,done,empty]=await Promise.all(['等待计划确认','运行样例','完成样例','空白样例'].map(create));
+  const send=(sessionId,prompt,mode)=>page.evaluate(p=>window.agentDesktop.send(p),{sessionId,prompt,mode});
+  await send(done.id,'完成一轮对话');await send(waiting.id,'给我一个待确认计划','plan');
+  await openSession(done.title);
+  const sidebar=page.locator('[data-sidebar-shell]').first();
+  const title=s=>sidebar.getByText(s.title,{exact:true});
+  await sidebar.getByRole('button',{name:'打开“完成样例”的会话设置',exact:true}).click();
+  await page.getByRole('menuitem',{name:'置顶会话'}).click();
+  let release;
+  holdRequest=body=>body.stream&&JSON.stringify(body.messages?.at(-1)).includes('FILTER_HOLD')&&new Promise(r=>{release=r;});
+  const run=send(running.id,'FILTER_HOLD');
+  try {
+    for(let i=0;i<300&&!release;i++)await page.waitForTimeout(50);
+    assert.ok(release);
+    const filter=sidebar.getByRole('button',{name:'按会话状态筛选'});
+    const toggle=async label=>{await filter.click();await page.getByRole('menuitemcheckbox',{name:label}).click();await page.keyboard.press('Escape');await page.getByRole('menu').waitFor({state:'hidden'});};
+    const count=requests.length;
+    await toggle('等我处理');await title(waiting).waitFor();await title(running).waitFor({state:'hidden'});
+    await toggle('工作中');await title(running).waitFor();await title(done).waitFor({state:'hidden'});
+    await capture('04-会话状态筛选');
+    await sidebar.getByPlaceholder('搜索会话...').fill('运行');await title(waiting).waitFor({state:'hidden'});
+    assert.equal(requests.length,count);
+    release();await run;await sidebar.getByText('没有符合条件的会话').waitFor();
+    await sidebar.getByRole('button',{name:'清除筛选'}).click();
+    await title(empty).waitFor();
+    await toggle('已结束');await title(done).waitFor();await title(running).waitFor();await title(empty).waitFor({state:'hidden'});
+    await sidebar.getByRole('region',{name:'置顶会话'}).getByText(done.title).waitFor();
+    await page.evaluate(id=>window.agentDesktop.rejectPlan({sessionId:id}),waiting.id);
+    await title(waiting).waitFor();
+  } finally { holdRequest=()=>false;release?.();await run; }
+  console.log('PASS Electron live multi-status filter, waiting/working/finished/empty, title search, pin and clear');
+}
+
 async function testPlanReview() {
   const create=async (title,permissionMode)=>(await page.evaluate(p=>window.agentDesktop.createSession(p),{workspace,title,permissionMode})).summary;
   const card=page.getByRole('region',{name:'计划评审'});
@@ -863,6 +899,7 @@ async function runPreviousMigrations() {
 try {
   await launch();
   if (process.argv.includes('--failure-preview')) await testFailurePreview();
+  else if (filterMode) await testSessionFilter();
   else if (planReviewMode) await testPlanReview();
   else if (suggestionMode) await testSuggestedSession();
   else if (recapMode) await testRecap();

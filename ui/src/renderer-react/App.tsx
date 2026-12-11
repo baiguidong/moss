@@ -178,7 +178,7 @@ function loadPanelLayout(sidebar: typeof DESKTOP_SIDEBAR_WIDTH): LayoutState {
 }
 
 function toSidebarSessions(summaries: SessionSummary[], pinnedIds: Set<string>) {
-  return summaries.map(({ messageCount: _messageCount, ...session }) => ({
+  return summaries.map(session => ({
     ...session,
     preview: formatSidebarPreview(session.preview),
     time: formatRelativeTime(session.updatedAt),
@@ -1864,7 +1864,7 @@ export default function App() {
       return {
         ...session,
         title: displaySessionTitle(session),
-        ...(pendingCount > 0 ? { preview: `等待你处理 ${pendingCount}` } : {}),
+        ...(pendingCount > 0 ? { waitingForInput: true, preview: `等待你处理 ${pendingCount}` } : {}),
       };
     }),
     [baseSidebarSessions, questionRequests],
