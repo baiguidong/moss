@@ -30,6 +30,7 @@ import { validateProjectWorkspace, prepareProjectWorkspaces } from './project-wo
 import { DEFAULT_PROJECT_PERMISSION_MODE } from './shared/project-instructions.mjs';
 import { createProjectStore } from './project-store.mjs';
 import { createSessionPaths, normalizeSessionDirName } from './session-paths.mjs';
+import { createSessionBookmarks } from './session-bookmarks.mjs';
 import { createSessionPersistence } from './session-persistence.mjs';
 import { createSessionHistoryService } from './session-history-service.mjs';
 import { cleanAppStorage } from './storage-apps.mjs';
@@ -936,6 +937,7 @@ let agentMailStatus = {
 };
 const workModes = createWorkModeStore(sessionDb);
 const sessionStatements = prepareSessionStatements(sessionDb);
+const sessionBookmarks = createSessionBookmarks(sessionDb);
 const sessionArchives = createSessionArchives({
   db: sessionDb,
   getRecords: () => [...sessions.values(), ...subAgentSessions.values()],
@@ -10170,6 +10172,7 @@ async function finalizeForkedSessionRecord(sessionRecord, sourceSession, history
   sessionRecord.preview = deriveSessionPreview(history);
   sessionRecord.updatedAt = Date.now();
   schedulePersistSession(sessionRecord, true);
+  if (sourceSession.agentMode !== 'remote-direct') sessionBookmarks.copy(sourceSession.id, sessionRecord.id, history);
   await refreshSessionModelResources(sessionRecord);
   emitSessionMeta(sessionRecord);
   return {
@@ -10289,7 +10292,7 @@ ipcMain.handle('agent:fork-session', async (_event, { sessionId } = {}) => {
       forked.underlyingSessionId = forkSessionId;
       forked.historyLoadedFromSource = true;
       const history = await loadDisplayHistoryFromLocalTranscript(forked);
-      return finalizeForkedSessionRecord(
+      return await finalizeForkedSessionRecord(
         forked,
         sourceSession,
         Array.isArray(history) ? history : rewriteAppReferences(structuredClone(sourceSession.history)),
@@ -10435,6 +10438,14 @@ async function ensureRuntimeForTurnRewind(sessionRecord) {
   return sessionRecord.runtime;
 }
 
+ipcMain.handle('agent:get-bookmarks', (_event, { sessionId }) => sessionBookmarks.list(getSessionRecord(sessionId).id));
+ipcMain.handle('agent:set-bookmark', async (_event, { sessionId, messageId, saved }) => {
+  const record = getSessionRecord(sessionId);
+  if (record.agentMode === 'remote-direct' || record.isSubAgent) throw new Error('此会话不支持回答书签');
+  const history = saved ? await loadSessionHistoryFromSource(record) : [];
+  sessionBookmarks.set(getSessionRecord(sessionId).id, messageId, saved, history);
+  emitToRenderer('agent:bookmarks-changed', { sessionId });
+});
 ipcMain.handle('agent:get-session-changes', async (_event, { sessionId, filePath } = {}) => {
   await interruptedSessionRecoveryPromise;
   const record = getSessionRecord(sessionId);

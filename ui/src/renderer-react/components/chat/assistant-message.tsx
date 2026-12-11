@@ -8,6 +8,7 @@ import { MarkdownRenderer } from "@/components/markdown/markdown-renderer";
 import type { AssistantTextRenderMessage } from "@/lib/agent-transcript";
 import { AssistantOutputFiles, type TurnChangeProps } from "@/components/chat/assistant-output-files";
 import type { AssistantOutputFile } from "@/lib/assistant-output-files";
+import { SaveAnswer } from './answer-bookmarks';
 import { useSpeechSynthesis } from "@/lib/speech-synthesis";
 
 function shouldUseDocumentLayout(content: string, attachmentCount: number) {
@@ -44,9 +45,10 @@ export function AssistantReplyFooter({ message, actions, showCopyButton = true, 
     {(!message.streaming && outputFiles.length > 0 || turnChange) && (
       <AssistantOutputFiles files={outputFiles} messageId={message.id} sessionId={sessionId} workspace={workspace} remote={remote} turnChange={turnChange} />
     )}
-    {(actions || copy || canRead) && (
+    {(actions || copy || canRead || (!message.streaming && message.sourceMessageIds?.length)) ? (
       <div className="assistant-message-actions flex min-h-7 items-center gap-1">
         {actions}
+        <SaveAnswer message={message} />
         {canRead && <ReadAloudButton active={speech.messageId === message.id} onClick={() => speech.messageId === message.id ? speech.stop() : speech.speak(message.id, message.content)} />}
         {copy && <MessageActionBar copyText={message.content} copyLabel="复制回复" align="start" className="min-h-7" />}
         {copy && message.timestamp && Number.isFinite(message.timestamp.getTime()) && (
@@ -56,7 +58,7 @@ export function AssistantReplyFooter({ message, actions, showCopyButton = true, 
           </time>
         )}
       </div>
-    )}
+    ) : null}
   </>;
 }
 

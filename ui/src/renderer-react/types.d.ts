@@ -1580,6 +1580,9 @@ declare global {
       setSessionEffort: (payload: { sessionId: string; effort: EffortLevel | null }) => Promise<SessionEffortConfiguration>;
       setSessionModel: (payload: { sessionId: string; model: string | null }) => Promise<SessionDetail>;
       listSessionTasks: (payload: { sessionId: string }) => Promise<{ tasks: SessionTask[] }>;
+      getBookmarks: (payload: { sessionId: string }) => Promise<{ messageId: string; addedAt: number }[]>;
+      setBookmark: (payload: { sessionId: string; messageId: string; saved: boolean }) => Promise<void>;
+      onBookmarksChanged: (callback: (payload: { sessionId: string }) => void) => () => void;
       getSessionChanges: (payload: { sessionId: string; filePath?: string }) => Promise<SessionChanges>;
       getTurnChanges: (payload: { sessionId: string }) => Promise<TurnChangesPayload>;
       getObservationDiff: (payload: { sessionId: string; observationId: string; filePath: string }) => Promise<TurnFileChange>;

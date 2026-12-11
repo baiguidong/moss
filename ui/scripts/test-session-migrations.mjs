@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
+import { DatabaseSync } from 'node:sqlite';
 import { createServer } from 'node:http';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -78,6 +79,35 @@ try {
   await capture('会话改动总览');
   await dialog.getByRole('button', { name: '关闭', exact: true }).click();
   console.log('PASS Electron workspace edit, session overview, net counts and file diff');
+  const bookmark = () => page.getByRole('button', { name: '收藏回答', exact: true }).last();
+  const panel = () => page.getByRole('dialog', { name: '回答书签' });
+  const db = new DatabaseSync(path.join(home, 'moss.db'));
+  try {
+    db.exec("CREATE TRIGGER test_bookmark_failure BEFORE INSERT ON session_bookmarks BEGIN SELECT RAISE(ABORT, '书签写入测试失败'); END");
+    await bookmark().click();
+    await page.getByRole('alert').filter({ hasText: '书签读写失败' }).waitFor();
+    db.exec('DROP TRIGGER test_bookmark_failure');
+    await bookmark().click();
+    await page.getByRole('button', { name: '取消收藏回答' }).last().waitFor();
+  } finally { db.close(); }
+  const currentTitle = await page.evaluate(async id => (await window.agentDesktop.getSession({sessionId:id})).title, summary.id);
+  await browser.close(); await target.close(); await launch(); await openSession(currentTitle);
+  await page.getByRole('button', { name: '回答书签', exact:true }).click();
+  await panel().getByRole('button', { name: new RegExp(answer) }).waitFor();
+  await capture('回答书签');
+  await panel().getByRole('button', { name: new RegExp(answer) }).click();
+  await page.getByRole('dialog', { name: '回答书签' }).waitFor({state:'hidden'});
+  await page.locator('[data-chat-message-list][class*="shadow-[inset"]').filter({ hasText: answer }).waitFor();
+  const plain = await page.evaluate(() => window.agentDesktop.createSession({ title:'轻量书签验收', workModeId:'conversation' }));
+  await openSession(plain.summary.title);
+  await page.evaluate(id => window.agentDesktop.send({ sessionId:id, prompt:'给出一条结论' }), plain.summary.id);
+  await bookmark().click();
+  await page.getByRole('button', { name:'取消收藏回答' }).waitFor();
+  await page.getByRole('button', { name:'回答书签', exact:true }).click();
+  await panel().getByRole('button', { name:'移除书签' }).click();
+  await panel().getByText('还没有收藏的回答。').waitFor();
+  assert.equal((await page.evaluate(id => window.agentDesktop.getBookmarks({sessionId:id}), summary.id)).length,1);
+  console.log('PASS Electron answer bookmarks: failed write, restart, jump, plain chat and independent removal');
 } catch (error) {
   console.error('Fixture:', root, await page?.locator('body').innerText().catch(() => ''));
   throw error;

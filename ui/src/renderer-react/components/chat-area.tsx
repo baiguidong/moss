@@ -88,6 +88,7 @@ import { FilePreview } from "@/components/file-preview";
 import { PermissionModeSelector } from "@/components/permission-mode-selector";
 import { SessionTerminalActions } from "./session-terminal-actions";
 import { SessionEffortSelector } from "@/components/session-effort-selector";
+import { AnswerBookmarksButton, AnswerBookmarksProvider } from "./chat/answer-bookmarks";
 import { SessionChangesButton } from "./chat/session-changes";
 import { SessionDialog } from "./session-dialog";
 import { ModelSelector, ContextUsageDialog, OutlineDialog, type SessionOutlineEntry, type SessionUsageSummary } from "@/components/session-command-launcher";
@@ -2957,6 +2958,7 @@ export function ChatArea({
   }
 
   return (
+    <AnswerBookmarksProvider sessionId={sessionAgentMode === "local" && !onReturnToParentSession ? sessionId : undefined} messages={messages}>
     <div className="@container/chat-pane relative flex h-full w-full min-h-0 min-w-0 flex-col overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(58,191,129,0.08),transparent_22%),var(--background)]">
       <SessionTabBar
         key={`toolbar:${sessionId}`}
@@ -2990,7 +2992,12 @@ export function ChatArea({
         onTogglePin={onTogglePin}
         childSessions={childSessions}
         onReturnToParentSession={onReturnToParentSession}
-        sessionActions={sessionId && !plainConversation && !onReturnToParentSession && sessionAgentMode === 'local' && <SessionChangesButton key={sessionId} sessionId={sessionId} busy={loading} />}
+        sessionActions={<><AnswerBookmarksButton key={sessionId} onJump={id => {
+          appWorkbench.close();
+          setAgentTeamsOpen(false);
+          setCoordinatorWorkersOpen(false);
+          requestAnimationFrame(() => virtualListRef.current?.scrollToMessage(id));
+        }} />{sessionId && !plainConversation && !onReturnToParentSession && sessionAgentMode === 'local' && <SessionChangesButton key={sessionId} sessionId={sessionId} busy={loading} />}</>}
         appWorkbenchAction={<AppWorkbenchButton entries={appWorkbench.entries} entry={appWorkbench.entry} open={appWorkbench.open} onClick={() => {
           if (appWorkbench.open) appWorkbench.close();
           else { setAgentTeamsOpen(false); setCoordinatorWorkersOpen(false); appWorkbench.show(); }
@@ -3121,5 +3128,6 @@ export function ChatArea({
       <OutlineDialog open={outlineOpen} outline={outline} onJump={handleJumpToOutlineItem} onClose={() => setOutlineOpen(false)} />
       {sessionId && onInteraction && <SideQuestionPanel key={`side-question:${sessionId}`} sessionId={sessionId} items={interactions} open={sideOpen} onClose={() => setSideOpen(false)} onSend={prompt => onInteraction('side_question', prompt)} readOnlyReason={readOnlyReason} />}
     </div>
+    </AnswerBookmarksProvider>
   );
 }
