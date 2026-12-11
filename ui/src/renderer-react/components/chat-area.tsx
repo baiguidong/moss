@@ -66,6 +66,7 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { Textarea } from "@/components/ui/textarea";
+import { appendReplyQuote } from './chat/reply-selection';
 import { MessageListPane, type VirtualMessageListHandle } from "@/components/chat/message-list";
 import { ForkSessionButton } from "@/components/chat/fork-session-button";
 import { ShareSessionButton } from "@/components/chat/share-session-button";
@@ -2757,6 +2758,8 @@ export function ChatArea({
   const openRecap = sessionId && sessionAgentMode === 'local' && !onReturnToParentSession && !readOnlyReason
     ? () => recapRef.current?.open() : undefined;
   const recapHead = messages.findLast(message => message.type === 'user_text')?.id;
+  const composerRegion = React.useRef<HTMLDivElement>(null);
+  const sideDraft = React.useRef<{ appendQuote: (quote: string) => void }>(null);
   const [sideOpen, setSideOpen] = React.useState(false);
   const [commandNotice, setCommandNotice] = React.useState<{ title: string; message: string } | null>(null);
   React.useEffect(() => { setSideOpen(false); setOutlineOpen(false); }, [sessionId]);
@@ -3067,6 +3070,13 @@ export function ChatArea({
           <MessageListPane
             key={sessionId || "default"}
             ref={virtualListRef}
+            replyActions={sessionId && sessionAgentMode === 'local' && !onReturnToParentSession && !readOnlyReason && !conversationRequest ? {
+              quote: quote => {
+                onChange(appendReplyQuote(value, quote));
+                composerRegion.current?.querySelector<HTMLTextAreaElement>('[data-session-composer-input]')?.focus();
+              },
+              ask: onInteraction && !plainConversation ? quote => { sideDraft.current?.appendQuote(quote); setSideOpen(true); } : undefined,
+            } : undefined}
             className="flex-1"
             messages={messages}
             sessionId={sessionId}
@@ -3093,7 +3103,7 @@ export function ChatArea({
       {appWorkbench.open && conversationRequest && <div className="max-h-[45%] shrink-0 overflow-y-auto px-4 py-2" aria-label="会话待处理请求">{conversationRequest}</div>}
 
       {!showAgentTeamsWorkbench && !showCoordinatorWorkers ? (
-        <div className="shrink-0 min-w-0 bg-background/94 py-3 backdrop-blur">
+        <div ref={composerRegion} className="shrink-0 min-w-0 bg-background/94 py-3 backdrop-blur">
           <div className={cn(
             "mx-auto w-full min-w-0",
             MAIN_CHAT_CONTENT_CLASS_NAME,
@@ -3154,7 +3164,7 @@ export function ChatArea({
       ) : null}
       </AppConversationFlow>
       <OutlineDialog open={outlineOpen} outline={outline} onJump={handleJumpToOutlineItem} onClose={() => setOutlineOpen(false)} />
-      {sessionId && onInteraction && <SideQuestionPanel key={`side-question:${sessionId}`} sessionId={sessionId} items={interactions} open={sideOpen} onClose={() => setSideOpen(false)} onSend={prompt => onInteraction('side_question', prompt)} readOnlyReason={readOnlyReason} />}
+      {sessionId && onInteraction && <SideQuestionPanel draftHandle={sideDraft} key={`side-question:${sessionId}`} sessionId={sessionId} items={interactions} open={sideOpen} onClose={() => setSideOpen(false)} onSend={prompt => onInteraction('side_question', prompt)} readOnlyReason={readOnlyReason} />}
     </div>
     </AnswerBookmarksProvider>
   );

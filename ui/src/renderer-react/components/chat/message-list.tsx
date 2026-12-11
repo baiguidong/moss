@@ -2,6 +2,7 @@
 
 import { mossIconUrl } from '@/lib/moss-icon';
 import * as React from "react";
+import { readReplySelection, ReplyActionButtons, ReplySelectionToolbar, type ReplyDraftActions } from './reply-selection';
 import { CompactionDetails, CompactionMarker } from "./compaction-details";
 import { CompactionNavigator } from "./compaction-navigator";
 import { AppAuthoringOperations } from "@/components/app-authoring-operations";
@@ -465,18 +466,20 @@ type MessageContextMenuState = {
   y: number;
   messageText: string;
   selectionText: string;
+  quote?: string;
 };
 
 function MessageContextMenu({
-  state,
+  state, actions,
   onClose,
 }: {
   state: MessageContextMenuState;
+  actions?: ReplyDraftActions;
   onClose: () => void;
 }) {
   const selection = state.selectionText;
   const x = Math.min(state.x, window.innerWidth - 180);
-  const y = Math.min(state.y, window.innerHeight - 96);
+  const y = Math.min(state.y, window.innerHeight - (state.quote ? 155 : 96));
   const copy = (text: string) => {
     if (text) void copyToClipboard(text);
     onClose();
@@ -498,6 +501,7 @@ function MessageContextMenu({
           if (e.button === 0) e.preventDefault();
         }}
       >
+        {actions && state.quote && <div className="flex flex-col"><ReplyActionButtons actions={actions} quote={state.quote} onClose={onClose} /></div>}
         <button
           type="button"
           disabled={!selection}
@@ -596,6 +600,7 @@ export const VirtualMessageList = React.forwardRef<
     contentClassName?: string;
     sessionId?: string;
     agentMode?: 'local' | 'remote-direct';
+    replyActions?: ReplyDraftActions;
     latestMessageActions?: React.ReactNode;
     sessionShareAction?: React.ReactNode;
     onInspectCompaction?: (record: CompactionRecord) => void;
@@ -616,6 +621,7 @@ export const VirtualMessageList = React.forwardRef<
     contentClassName,
     sessionId,
     agentMode,
+    replyActions: draftActions,
     latestMessageActions,
     sessionShareAction,
     onInspectCompaction,
@@ -818,7 +824,7 @@ export const VirtualMessageList = React.forwardRef<
   return (
     <WorkspacePathProvider workspace={workspace || ""}>
       {contextMenu && (
-        <MessageContextMenu state={contextMenu} onClose={() => setContextMenu(null)} />
+        <MessageContextMenu actions={draftActions} state={contextMenu} onClose={() => setContextMenu(null)} />
       )}
       <Virtuoso<RenderItem, VirtualListContext>
         ref={virtuosoRef}
@@ -879,6 +885,7 @@ export const VirtualMessageList = React.forwardRef<
           );
           return (
           <div
+            data-reply-selectable={item.kind === "message" && item.message.type === "assistant_text" || undefined}
             data-chat-message-list
             className={cn(
               "mx-auto w-full min-w-0 rounded-lg py-0.5 transition-[background-color,box-shadow] duration-300",
@@ -892,7 +899,7 @@ export const VirtualMessageList = React.forwardRef<
               const messageText = extractItemCopyText(item);
               if (!selection && !messageText) return;
               e.preventDefault();
-              setContextMenu({ x: e.clientX, y: e.clientY, messageText, selectionText: selection });
+              setContextMenu({ x: e.clientX, y: e.clientY, messageText, selectionText: selection, quote: draftActions && readReplySelection(e.currentTarget)?.quote });
             }}
           >
             {renderedMessage}
@@ -938,10 +945,12 @@ export const MessageListPane = React.forwardRef<
     contentClassName?: string;
     sessionId?: string;
     agentMode?: 'local' | 'remote-direct';
+    replyActions?: ReplyDraftActions;
     latestMessageActions?: React.ReactNode;
     sessionShareAction?: React.ReactNode;
   }
 >(function MessageListPane({ className, ...listProps }, ref) {
+  const pane = React.useRef<HTMLDivElement>(null);
   const innerRef = React.useRef<VirtualMessageListHandle>(null);
   React.useImperativeHandle(
     ref,
@@ -969,8 +978,9 @@ export const MessageListPane = React.forwardRef<
   );
 
   return (
-    <div className={cn("group/message-pane relative flex min-h-0 min-w-0 flex-col", className)}>
+    <div ref={pane} className={cn("group/message-pane relative flex min-h-0 min-w-0 flex-col", className)}>
       <div className="relative min-h-0 flex-1">
+      {listProps.replyActions && <ReplySelectionToolbar pane={pane} actions={listProps.replyActions} />}
       <VirtualMessageList
         ref={innerRef}
         onAtTopChange={setAtTop}

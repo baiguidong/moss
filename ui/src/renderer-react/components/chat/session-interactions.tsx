@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { appendReplyQuote } from './reply-selection';
 import { Send } from 'lucide-react';
 import { SessionDialog } from '../session-dialog';
 import { MarkdownRenderer } from '../markdown/markdown-renderer';
@@ -24,11 +25,13 @@ export function SessionInteractions({ sessionId, items, busy, onRestore }: { ses
 }
 
 /** Kept mounted while closed so a side draft never replaces the main composer. */
-export function SideQuestionPanel({ sessionId, items, open, onClose, onSend, readOnlyReason }: {
+export function SideQuestionPanel({ draftHandle, sessionId, items, open, onClose, onSend, readOnlyReason }: {
+  draftHandle?: React.Ref<{ appendQuote: (quote: string) => void }>;
   sessionId: string; items: SessionInteraction[]; open: boolean; onClose: () => void;
   onSend: (prompt: string) => Promise<void>; readOnlyReason?: string | null;
 }) {
   const [draft, setDraft] = React.useState('');
+  React.useImperativeHandle(draftHandle, () => ({ appendQuote: quote => setDraft(previous => appendReplyQuote(previous, quote)) }), []);
   const [pending, setPending] = React.useState(false);
   const [error, setError] = React.useState('');
   const input = React.useRef<HTMLTextAreaElement>(null);

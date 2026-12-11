@@ -43,7 +43,7 @@ export function CodeViewer({
         <CopyButton text={code} label="复制代码" />
       </div>
 
-      <div className="max-h-[420px] overflow-auto bg-[var(--color-code-bg)] select-text">
+      <div data-code-language={language} className="max-h-[420px] overflow-auto bg-[var(--color-code-bg)] select-text">
         <SyntaxHighlighter
           language={language}
           style={mossSyntaxTheme}

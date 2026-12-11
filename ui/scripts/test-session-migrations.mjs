@@ -18,6 +18,7 @@ await fs.mkdir(workspace);
 const report = process.env.MOSS_ACCEPTANCE_OUTPUT;
 const recapMode = process.argv.includes('--recap');
 const queueMode = process.argv.includes('--queue-now');
+const selectionMode = process.argv.includes('--reply-selection');
 let pendingTool;
 let nextInputTokens = 1;
 const requests = [];
@@ -29,7 +30,7 @@ const model = createServer(async (req, res) => {
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw || '{}');
-  if ((recapMode || queueMode) && body.stream) requests.push(body);
+  if ((recapMode || queueMode || selectionMode) && body.stream) requests.push(body);
   const held = holdRequest(body);
   if (held === true) return;
   if (held) await held;
@@ -142,6 +143,81 @@ async function testRecap() {
   const detail = await page.evaluate(id => window.agentDesktop.getSession({ sessionId: id }), plain.id);
   assert.ok(!JSON.stringify(detail.history).includes('已将发布目标改为预览版'));
   console.log('PASS Electron manual recap: both modes and entry points, empty, 18 turns, corrected goal, current model, no tools, cache, restore, cancel, retry, draft and transcript isolation');
+}
+
+async function testReplySelection() {
+  const create = async payload => (await page.evaluate(p => window.agentDesktop.createSession(p), payload)).summary;
+  const session = await create({ workspace, title: '引用验收' });
+  await openSession(session.title);
+  await page.evaluate(id => window.agentDesktop.send({ sessionId: id, prompt: '请给出进展' }), session.id);
+  const main = page.locator('[data-session-composer-input]');
+  const side = page.getByRole('textbox', { name: '侧问内容' });
+  const reply = page.getByText(answer, { exact: true }).first();
+  const button = name => page.getByRole('button', { name, exact: true });
+  const select = async (menu = false) => {
+    await reply.scrollIntoViewIfNeeded();
+    const rect = await reply.evaluate(el => {
+      const r = document.createRange(); r.selectNodeContents(el);
+      return r.getBoundingClientRect().toJSON();
+    });
+    const y = rect.top + rect.height / 2;
+    await page.mouse.move(rect.left + 1, y); await page.mouse.down();
+    await page.mouse.move(rect.right - 1, y, { steps: 8 }); await page.mouse.up();
+    assert.equal(await page.evaluate(() => getSelection().toString()), answer);
+    if (menu) await page.mouse.click(rect.left + 3, y, { button: 'right' });
+  };
+  const busyPrompt = '保持主任务执行中';
+  let release;
+  holdRequest = body => body.stream && JSON.stringify(body.messages?.at(-1)).includes(busyPrompt)
+    && !release && new Promise(resolve => { release = resolve; });
+  await main.fill(busyPrompt); await main.press('Enter');
+  for (let i = 0; i < 500 && !release; i++) await new Promise(r => setTimeout(r, 30));
+  assert.ok(release);
+  await main.evaluate(el => {
+    const transfer = new DataTransfer();
+    transfer.items.add(new File(['content'], 'selection-fixture.txt', { type: 'text/plain' }));
+    el.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: transfer }));
+  });
+  const attachment = page.getByText('selection-fixture.txt', { exact: false }).first();
+  await attachment.waitFor();
+  const before = requests.length;
+  await main.fill('保留主草稿');
+  await select();
+  await capture('选中回答');
+  await button('引用').click();
+  const expected = '保留主草稿\n\n> ' + answer + '\n';
+  assert.equal(await main.inputValue(), expected);
+  await select(true);
+  await button('复制选中内容').waitFor();
+  await button('侧问选区').click();
+  assert.equal(await side.inputValue(), '> ' + answer + '\n');
+  await side.fill('保留侧问草稿');
+  await button('收起侧问').click();
+  await select();
+  await button('侧问选区').click();
+  assert.equal(await side.inputValue(), '保留侧问草稿\n\n> ' + answer + '\n');
+  assert.equal(await main.inputValue(), expected);
+  assert.equal(requests.length, before);
+  await capture('选区侧问草稿');
+  await button('发送侧问').click();
+  await page.getByText('已回答', { exact: true }).waitFor();
+  assert.equal(requests.length, before + 1);
+  assert.ok(JSON.stringify(requests.at(-1).messages).includes('保留侧问草稿'));
+  await button('收起侧问').click();
+  assert.equal(await main.inputValue(), expected);
+  await attachment.waitFor();
+  assert.ok(await page.evaluate(async id => (await window.agentDesktop.getSession({ sessionId: id })).busy, session.id));
+  holdRequest = () => false; release();
+  const plain = await create({ title: '轻量引用', workModeId: 'conversation' });
+  await openSession(plain.title);
+  assert.equal(await main.inputValue(), '');
+  await page.evaluate(id => window.agentDesktop.send({ sessionId: id, prompt: '新的会话' }), plain.id);
+  await select();
+  await button('引用').waitFor();
+  assert.equal(await button('侧问选区').count(), 0);
+  await page.keyboard.press('Escape');
+  await button('引用').waitFor({ state: 'hidden' });
+  console.log('PASS Electron reply selection: real drag, first click, context menu, existing drafts, explicit side submission, session isolation and conversation mode');
 }
 
 async function testQueueNow() {
@@ -450,6 +526,7 @@ async function runPreviousMigrations() {
 try {
   await launch();
   if (recapMode) await testRecap();
+  else if (selectionMode) await testReplySelection();
   else if (queueMode) await testQueueNow();
   else await runPreviousMigrations();
 } catch (error) {
