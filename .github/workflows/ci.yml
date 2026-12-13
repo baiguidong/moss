@@ -87,6 +87,49 @@ jobs:
           CGO_ENABLED=0 go -C services/moss-server test -c -o "$RUNNER_TEMP/schema.test"
           sh server/scripts/test-go-mysql.sh "$RUNNER_TEMP/schema.test"
 
+  mobile-web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Go for hostd
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.25.x'
+          cache-dependency-path: services/hostd/go.sum
+
+      - name: Setup Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: Install WebUI build and test dependencies
+        run: |
+          bun install --frozen-lockfile
+          bun install --frozen-lockfile --cwd ui
+
+      - name: Mobile WebUI touch and capability regressions
+        working-directory: ui
+        run: |
+          ./node_modules/.bin/playwright install --with-deps --only-shell chromium webkit
+          xvfb-run -a bun run test:mobile
+
+      - name: Upload mobile failure report and traces
+        if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: mobile-webui-regression
+          path: output/mobile-regression/
+          if-no-files-found: ignore
+          retention-days: 7
+
   package-macos-arm64:
     runs-on: macos-latest
     needs: quality

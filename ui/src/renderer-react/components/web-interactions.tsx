@@ -18,26 +18,35 @@ export function WebInteractions() {
     return () => { active = false; window.agentDesktop.ipcOff('web:interactions-changed', handler); window.removeEventListener('moss:reconnected', refresh); };
   }, []);
   const respond = (id: string, result: any) => window.agentDesktop.ipcInvoke('web:interactions-respond', { id, result });
-  const open = async (item: any) => {
+  const open = async (item: any, screenshot?: File) => {
     setBusy(item.id); setError('');
     try {
       if (item.kind === 'screen') {
         const current = { id: item.id, canceled: false, stream: undefined as MediaStream | undefined }; capture.current = current;
-        const stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
-        current.stream = stream;
+        let image: ImageBitmap | undefined;
+        let video: HTMLVideoElement | undefined;
         try {
+          if (screenshot) image = await createImageBitmap(screenshot);
+          else {
+            current.stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+            if (current.canceled) return;
+            video = document.createElement('video'); video.srcObject = current.stream; video.muted = true; await video.play();
+          }
           if (current.canceled) return;
-          const video = document.createElement('video'); video.srcObject = stream; video.muted = true; await video.play();
-          if (current.canceled) return;
-          const canvas = document.createElement('canvas'), ratio = Math.min(1, 4096 / Math.max(video.videoWidth, video.videoHeight));
-          canvas.width = Math.max(1, Math.round(video.videoWidth * ratio)); canvas.height = Math.max(1, Math.round(video.videoHeight * ratio));
-          canvas.getContext('2d')!.drawImage(video, 0, 0, canvas.width, canvas.height);
+          const width = image?.width ?? video!.videoWidth, height = image?.height ?? video!.videoHeight;
+          const canvas = document.createElement('canvas'), ratio = Math.min(1, 4096 / Math.max(width, height));
+          canvas.width = Math.max(1, Math.round(width * ratio)); canvas.height = Math.max(1, Math.round(height * ratio));
+          canvas.getContext('2d')!.drawImage(image ?? video!, 0, 0, canvas.width, canvas.height);
           const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('无法生成截图')), 'image/png'));
           if (current.canceled) return;
           const uploaded = await window.mossWeb!.uploadFile(new File([blob], 'screenshot.png', { type: 'image/png' }));
-          if (current.canceled) return;
-          await respond(item.id, [uploaded.path]); video.srcObject = null;
-        } finally { stream.getTracks().forEach(track => track.stop()); if (capture.current === current) capture.current = null; }
+          if (!current.canceled) await respond(item.id, [uploaded.path]);
+        } finally {
+          image?.close();
+          if (video) video.srcObject = null;
+          current.stream?.getTracks().forEach(track => track.stop());
+          if (capture.current === current) capture.current = null;
+        }
       } else if (item.kind === 'pick') {
         const files = await showWebFileBrowser({ ...item.input, uploadFile: window.mossWeb!.uploadFile });
         await respond(item.id, files?.map(item => item.path) || null);
@@ -60,7 +69,14 @@ export function WebInteractions() {
   const visible = items.filter(item => item.kind !== 'pick' || error);
   if (!visible.length) return null;
   return <aside className="fixed bottom-28 right-4 z-50 max-w-sm rounded border bg-background p-3 text-sm shadow" aria-label="待处理文件操作">
-    {visible.map(item => <div key={item.id} className="my-2"><p>{item.input.title || (item.kind === 'download' ? '下载到浏览器设备' : '打开链接')}</p>{(item.input.url || item.input.path) && <p className="break-all text-xs text-muted-foreground">{item.input.url || item.input.path}</p>}<button disabled={!!busy} className="mr-3 underline" onClick={() => void open(item)}>继续</button><button disabled={!!busy} onClick={() => void respond(item.id, null).catch(reason => setError(String(reason)))}>取消</button></div>)}
+    {visible.map(item => <div key={item.id} className="my-2"><p>{item.input.title || (item.kind === 'screen' ? '提供屏幕截图' : item.kind === 'download' ? '下载到浏览器设备' : '打开链接')}</p>{(item.input.url || item.input.path) && <p className="break-all text-xs text-muted-foreground">{item.input.url || item.input.path}</p>}{item.kind === 'screen' && !navigator.mediaDevices?.getDisplayMedia
+        ? <label className="relative mr-3 underline">选择系统截图<input aria-label="选择系统截图" type="file" accept="image/*" disabled={!!busy}
+            className="absolute inset-0 w-full opacity-0" onChange={event => {
+              const file = event.target.files?.[0];
+              event.target.value = '';
+              if (file) void open(item, file);
+            }} /></label>
+        : <button disabled={!!busy} className="mr-3 underline" onClick={() => void open(item)}>继续</button>}<button disabled={!!busy} onClick={() => void respond(item.id, null).catch(reason => setError(String(reason)))}>取消</button></div>)}
     {error && <p role="alert">{error}</p>}
   </aside>;
 }

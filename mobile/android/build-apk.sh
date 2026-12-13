@@ -22,7 +22,15 @@ cat > "$work/res/xml/network_security_config.xml" <<'XML'
 XML
 
 "$ANDROID_BUILD_TOOLS/aapt2" compile --dir "$work/res" -o "$work/resources.zip"
-"$ANDROID_BUILD_TOOLS/aapt2" link -I "$ANDROID_PLATFORM_JAR" --manifest "$root/mobile/android/AndroidManifest.xml" --java "$work/generated" -o "$work/base.apk" "$work/resources.zip"
+manifest="$root/mobile/android/AndroidManifest.xml"
+test_package=()
+if [[ ${MOSS_ANDROID_TEST_BUILD:-0} == 1 ]]; then
+  # Allow USB testing alongside a release-signed installation and its saved logins.
+  sed 's/android:label="Moss"/android:label="Moss 测试"/' "$manifest" > "$work/AndroidManifest.xml"
+  manifest="$work/AndroidManifest.xml"
+  test_package=(--rename-manifest-package ai.moss.cloudmobile.test)
+fi
+"$ANDROID_BUILD_TOOLS/aapt2" link ${test_package[@]+"${test_package[@]}"} -I "$ANDROID_PLATFORM_JAR" --manifest "$manifest" --java "$work/generated" -o "$work/base.apk" "$work/resources.zip"
 "${JAVA_HOME:+$JAVA_HOME/bin/}javac" --release 8 -cp "$ANDROID_PLATFORM_JAR" -d "$work/classes" \
   "$root/mobile/android/"*.java "$work/generated/ai/moss/cloudmobile/R.java"
 jar cf "$work/classes.jar" -C "$work/classes" .

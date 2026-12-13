@@ -38,6 +38,7 @@
     "build:mcp-app": "node scripts/build-mcp-app.mjs",
     "start:web": "node scripts/start-web.mjs",
     "build:web": "node scripts/build-hostd.mjs && node scripts/build-direct.mjs && node scripts/build-renderer.mjs",
+    "test:mobile": "bun run build:web && playwright test --config tests/mobile/playwright.config.mjs",
     "test:web": "node --test tests/web-*.test.mjs",
     "apps:bundle": "node scripts/prepare-builtin-apps.mjs",
     "test:creation-apps": "node scripts/test-creation-apps.mjs",
@@ -322,6 +323,7 @@
     "yauzl": "^3.2.1"
   },
   "devDependencies": {
+    "@playwright/test": "1.58.2",
     "@tailwindcss/postcss": "^4.2.0",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",

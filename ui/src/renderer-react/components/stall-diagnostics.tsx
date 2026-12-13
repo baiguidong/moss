@@ -1,3 +1,4 @@
+import { downloadBlob } from '@/lib/download-blob';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import type { StallRecord } from '@/types';
@@ -91,10 +92,7 @@ export function StallRecords() {
     try {
       const data = atob(await window.agentDesktop.diagnostics.export(visible.map(r => r.id)));
       const blob = new Blob([Uint8Array.from(data, c => c.charCodeAt(0))], { type: 'application/zip' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'moss-diagnostics-' + new Date().toISOString().replace(/[:.]/g, '-') + '.zip'; a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      downloadBlob(blob, 'moss-diagnostics-' + new Date().toISOString().replace(/[:.]/g, '-') + '.zip');
     } catch (reason) { setExportError(String(reason)); } finally { setBusy(false); }
   }
   const inputClass = 'h-8 rounded-md border border-border bg-background px-2 text-sm text-foreground mobile:h-10 mobile:min-w-0 mobile:w-full';

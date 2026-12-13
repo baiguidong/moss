@@ -40,7 +40,8 @@ type ReplyFooterProps = {
 export function AssistantReplyFooter({ message, actions, showCopyButton = true, outputFiles = [], sessionId, workspace, remote, turnChange }: ReplyFooterProps) {
   const copy = showCopyButton && Boolean(message.content.trim());
   const speech = useSpeechSynthesis();
-  const canRead = speech.supported && !message.streaming && Boolean(message.content.trim());
+  const mobile = typeof document !== 'undefined' && document.documentElement.classList.contains('moss-mobile');
+  const canRead = (speech.supported || mobile) && !message.streaming && Boolean(message.content.trim());
   return <>
     {(!message.streaming && outputFiles.length > 0 || turnChange) && (
       <AssistantOutputFiles files={outputFiles} messageId={message.id} sessionId={sessionId} workspace={workspace} remote={remote} turnChange={turnChange} />
@@ -59,6 +60,9 @@ export function AssistantReplyFooter({ message, actions, showCopyButton = true, 
         )}
       </div>
     ) : null}
+    {speech.failedMessageId === message.id && <p role="status" className="text-xs text-muted-foreground">
+      {speech.supported ? '朗读失败，请检查系统语音服务后重试。' : '当前浏览器不支持朗读，可复制回复后使用系统朗读。'}
+    </p>}
   </>;
 }
 

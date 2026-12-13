@@ -1,5 +1,6 @@
 "use client";
 
+import { downloadBlob } from '@/lib/download-blob';
 import * as React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { basicSetup, EditorView } from "codemirror";
@@ -27,12 +28,7 @@ function isJsonTreeValue(value: unknown): value is object | any[] {
 
 function downloadText(filename: string, text: string, type = "application/json") {
   const blob = new Blob([text], { type });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  link.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  downloadBlob(blob, filename);
 }
 
 function useIsDarkTheme() {

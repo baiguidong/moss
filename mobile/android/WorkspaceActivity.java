@@ -4,11 +4,13 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.net.http.SslError;
 import android.os.Binder;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.webkit.CookieManager;
 import android.webkit.SslErrorHandler;
 import android.webkit.ValueCallback;
@@ -25,6 +27,9 @@ import java.util.UUID;
 public final class WorkspaceActivity extends Activity {
   static final int RESTART_PROFILE = RESULT_FIRST_USER;
   private static final int PICK_FILES = 1;
+  private static final int SAVE_FILE = 2;
+  private WorkspaceBridge bridge;
+  private WorkspaceBridge choosingDownload;
   private static String processProfile;
   private WebView web;
   private URI server;
@@ -84,7 +89,14 @@ public final class WorkspaceActivity extends Activity {
           finish();
         }
       }
+      @Override public void onPageStarted(WebView view, String url, Bitmap favicon) {
+        closeBridge();
+      }
+      @Override public void onPageCommitVisible(WebView view, String url) {
+        connectWorkspace(view, url);
+      }
       @Override public void onPageFinished(WebView view, String url) {
+        connectWorkspace(view, url);
         if (isServer(Uri.parse(url))) CookieManager.getInstance().flush();
       }
     });
@@ -92,6 +104,15 @@ public final class WorkspaceActivity extends Activity {
       @Override public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
         completeFileSelection(null);
         fileSelection = callback;
+        String[] types = params.getAcceptTypes();
+        if (params.getMode() == FileChooserParams.MODE_OPEN && !params.isCaptureEnabled() &&
+            types.length == 1 && "image/*".equals(types[0])) {
+          Intent photos = Build.VERSION.SDK_INT >= 33
+            ? new Intent(MediaStore.ACTION_PICK_IMAGES).setType("image/*")
+            : new Intent(Intent.ACTION_PICK).setDataAndType(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "image/*");
+          try { startActivityForResult(photos, PICK_FILES); return true; }
+          catch (ActivityNotFoundException ignored) { /* Use the general document chooser below. */ }
+        }
         try { startActivityForResult(params.createIntent(), PICK_FILES); }
         catch (ActivityNotFoundException e) { completeFileSelection(null); }
         return true;
@@ -120,6 +141,31 @@ public final class WorkspaceActivity extends Activity {
     web.loadUrl(server + "/m");
   }
 
+  private void connectWorkspace(WebView view, String url) {
+    Uri page = Uri.parse(url);
+    if (bridge == null && url.equals(view.getUrl()) && isServer(page) &&
+        ("/m".equals(page.getPath()) || "/m/".equals(page.getPath()))) {
+      bridge = new WorkspaceBridge(this, view, Uri.parse(server.toString()));
+    }
+  }
+
+  private void closeBridge() {
+    if (bridge != null) bridge.close();
+    bridge = null;
+  }
+
+  void chooseDownload(WorkspaceBridge source, String name, String mime) {
+    if (choosingDownload != null) { source.download.selected(null); return; }
+    choosingDownload = source;
+    Intent create = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+      .setType(mime).putExtra(Intent.EXTRA_TITLE, name);
+    try { startActivityForResult(create, SAVE_FILE); }
+    catch (ActivityNotFoundException e) {
+      choosingDownload = null;
+      source.downloadReply(false, false);
+    }
+  }
+
   private boolean isServer(Uri url) {
     int port = url.getPort() < 0 ? 443 : url.getPort();
     return "https".equals(url.getScheme()) && server.getHost().equalsIgnoreCase(url.getHost())
@@ -128,6 +174,12 @@ public final class WorkspaceActivity extends Activity {
 
   @Override protected void onActivityResult(int request, int result, Intent data) {
     super.onActivityResult(request, result, data);
+    if (request == SAVE_FILE) {
+      if (bridge != null && bridge == choosingDownload) {
+        bridge.download.selected(result == RESULT_OK && data != null ? data.getData() : null);
+      }
+      choosingDownload = null;
+    }
     if (request == PICK_FILES) completeFileSelection(WebChromeClient.FileChooserParams.parseResult(result, data));
   }
 
@@ -151,6 +203,7 @@ public final class WorkspaceActivity extends Activity {
   }
   @Override protected void onDestroy() {
     completeFileSelection(null);
+    closeBridge();
     if (web != null) {
       ((android.view.ViewGroup) web.getParent()).removeView(web);
       web.destroy();

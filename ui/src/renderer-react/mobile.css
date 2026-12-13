@@ -215,3 +215,9 @@
 .moss-mobile .moss-settings .settings-detail { max-width: 42rem; padding: 14px 12px 24px; }
 .moss-mobile .moss-settings input:not([type="checkbox"]):not([type="range"]),
 .moss-mobile .moss-settings textarea, .moss-mobile .moss-settings select { min-width: 0; max-width: 100%; font-size: 16px; }
+
+@media (max-width: 480px) {
+  .moss-mobile [data-project-toolbar] { flex-wrap: wrap; }
+  /* Keep the back button, icon and title on the first line, with actions below. */
+  .moss-mobile [data-project-toolbar] h1 { flex-basis: calc(100% - 96px); }
+}

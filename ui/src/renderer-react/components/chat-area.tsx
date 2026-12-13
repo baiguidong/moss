@@ -1,3 +1,4 @@
+import { downloadBlob } from '@/lib/download-blob';
 import { getAppKind } from '@/lib/app-discovery';
 import { ResourceTooltip } from '@/components/resource-tooltip';
 import { ScreenCaptureButton } from '@/components/chat/screen-capture-button';
@@ -1179,7 +1180,8 @@ export function ComposerPanel({
   };
 
   const screenCaptureButton = (
-    <ScreenCaptureButton busy={screenCaptureBusy} disabled={Boolean(readOnlyReason)} onCapture={captureScreen} />
+    <ScreenCaptureButton busy={screenCaptureBusy} disabled={Boolean(readOnlyReason)} onCapture={captureScreen}
+      onPickImage={mobileComposer && window.mossWeb ? importFiles : undefined} />
   );
 
   const newSessionAddMenu = (
@@ -2809,12 +2811,7 @@ export function ChatArea({
     try {
       if (window.mossWeb) {
         const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const anchor = document.createElement('a');
-        anchor.href = url;
-        anchor.download = `${safeTitle}.txt`;
-        anchor.click();
-        URL.revokeObjectURL(url);
+        downloadBlob(blob, `${safeTitle}.txt`);
         setCommandNotice({ title: '会话已导出', message: `已下载 ${safeTitle}.txt` });
         return;
       }

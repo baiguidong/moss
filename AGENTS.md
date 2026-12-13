@@ -48,6 +48,7 @@ Use two-space indentation and ES modules. Use camelCase for functions and Pascal
 - Run `bun run test` for core, build-script, and protocol tests. To iterate on one module, run `bun test ./src/remote/createDirectConnectSession.test.ts`.
 - Run `go -C services/moss-server test -race ./...` for Go control-plane tests. The SQLite and MySQL migrations, built-in roles and permission definitions are maintained under `services/moss-server/schema/`.
 - Run `bun run --cwd ui test` for UI tests. The runner discovers `*.test.ts`, `*.test.tsx`, and `*.test.mjs` under `ui/tests/` and `ui/src/` and selects Bun or Node’s test runner. CI checks suite results without a coverage threshold.
+- 手机 WebUI 和 Android WebView 的本地测试、覆盖矩阵及真机验收见 [手机端适配回归](ui/docs/mobile-regression.md)。
 
 ## Commits and pull requests
 

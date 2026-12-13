@@ -1,7 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ai.moss.cloudmobile"
-  android:versionCode="4" android:versionName="0.1.2">
+  android:versionCode="5" android:versionName="0.1.3">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
   <uses-permission android:name="android.permission.INTERNET" />
+  <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>
   <application android:label="Moss" android:icon="@drawable/moss"
     android:theme="@style/MossTheme" android:allowBackup="false"
     android:usesCleartextTraffic="false" android:networkSecurityConfig="@xml/network_security_config">

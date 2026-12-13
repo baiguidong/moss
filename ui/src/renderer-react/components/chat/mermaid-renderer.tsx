@@ -1,5 +1,6 @@
 "use client";
 
+import { downloadBlob } from '@/lib/download-blob';
 import * as React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import mermaid from "mermaid";
@@ -237,12 +238,7 @@ async function downloadSvgAsPng(svg: string, filename = "mermaid-diagram.png") {
 
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
   if (!blob) throw new Error("Unable to export Mermaid image");
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  link.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  downloadBlob(blob, filename);
 }
 
 type MermaidRendererProps = {

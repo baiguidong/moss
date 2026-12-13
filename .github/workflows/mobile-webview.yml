@@ -1,0 +1,67 @@
+name: Android WebView checks
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 19 * * 1'
+  pull_request:
+    paths:
+      - 'mobile/android/**'
+      - 'ui/src/renderer-react/lib/speech-synthesis.ts'
+      - 'ui/src/renderer-react/lib/download-blob.ts'
+      - 'ui/src/renderer-react/components/chat/screen-capture-button.tsx'
+      - 'ui/src/renderer-react/components/web-file-browser.tsx'
+      - 'ui/src/renderer-react/web-bootstrap.ts'
+      - '.github/workflows/mobile-webview.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Prepare disposable API 35 device and JVM
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0' 'emulator' 'system-images;android-35;default;x86_64'
+          sudo chmod a+rw /dev/kvm
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n MossMobileTest -k 'system-images;android-35;default;x86_64'
+          "$ANDROID_HOME/emulator/emulator" @MossMobileTest -port 5554 -no-window -no-boot-anim -no-audio -no-snapshot -gpu software > "$RUNNER_TEMP/emulator.log" 2>&1 &
+
+      - name: Build and install the test-signed APK
+        env:
+          ANDROID_SERIAL: emulator-5554
+        run: |
+          export ANDROID_PLATFORM_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
+          export ANDROID_BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          export MOSS_ANDROID_KEYSTORE="$RUNNER_TEMP/test.p12"
+          export MOSS_ANDROID_KEYSTORE_PASSWORD_FILE="$RUNNER_TEMP/test-password"
+          echo 'test-only-password' > "$MOSS_ANDROID_KEYSTORE_PASSWORD_FILE"
+          "$JAVA_HOME/bin/keytool" -genkeypair -alias moss-mobile -keystore "$MOSS_ANDROID_KEYSTORE" -storepass:file "$MOSS_ANDROID_KEYSTORE_PASSWORD_FILE" -keyalg RSA -keysize 2048 -validity 2 -dname 'CN=Mobile test'
+          mobile/android/build-apk.sh "$RUNNER_TEMP/test.apk"
+          timeout 360 bash -c 'until [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" == 1 ]]; do sleep 2; done'
+          adb shell input keyevent 82
+          adb install "$RUNNER_TEMP/test.apk"
+          # AOSP ships without speech voices. Exercise the real engine on the disposable device.
+          curl -fsSL --retry 3 https://github.com/espeak-ng/espeak-ng/releases/download/1.52.0/espeak-1.52.0-signed.apk -o "$RUNNER_TEMP/espeak.apk"
+          echo "741b46abf84d843f9b0cce80136f60ffee9b9fe591601b9701aa2a9ff99c9ddf  $RUNNER_TEMP/espeak.apk" | sha256sum -c -
+          adb install "$RUNNER_TEMP/espeak.apk"
+          adb shell settings put secure tts_default_synth com.reecedunn.espeak
+          adb shell am start --user 0 -n com.reecedunn.espeak/.eSpeakActivity
+
+      - name: Test system picker, speech and authenticated download
+        run: python3 mobile/android/test-webview.py --serial emulator-5554 --gallery-roundtrip
+
+      - name: Upload API level, WebView version and device evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: android-webview-evidence
+          path: |
+            output/mobile-webview/
+            ${{ runner.temp }}/emulator.log
+          retention-days: 7

@@ -5,13 +5,15 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { cn } from '@/lib/utils';
 import { hiddenRegionShortcut } from '../../../shared/screen-capture-shortcuts.mjs';
 
-export function ScreenCaptureButton({ busy, disabled, onCapture }: {
+export function ScreenCaptureButton({ busy, disabled, onCapture, onPickImage }: {
   busy: boolean;
   disabled: boolean;
   onCapture: (hideMoss: boolean) => void;
+  onPickImage?: (files: File[]) => void;
 }) {
   const [open, setOpen] = React.useState(false);
   const trigger = React.useRef<HTMLButtonElement>(null);
+  const picker = React.useRef<HTMLInputElement>(null);
   const hideAction = React.useRef<HTMLButtonElement>(null);
   const closeTimer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const cancelClose = () => clearTimeout(closeTimer.current);
@@ -22,6 +24,19 @@ export function ScreenCaptureButton({ busy, disabled, onCapture }: {
     setOpen(false);
     onCapture(hideMoss);
   };
+  if (onPickImage && !navigator.mediaDevices?.getDisplayMedia) {
+    return <>
+      <ResourceTooltip title="添加截图" details={['先用手机系统截图，再从相册选择图片']}>
+        <button type="button" aria-label="添加截图" className="session-composer-icon screen-capture-icon"
+          disabled={disabled || busy} onClick={() => picker.current?.click()}><Scissors className="size-4" /></button>
+      </ResourceTooltip>
+      <input hidden ref={picker} type="file" accept="image/*" onChange={event => {
+        const files = Array.from(event.target.files || []);
+        event.target.value = '';
+        if (files.length) onPickImage(files);
+      }} />
+    </>;
+  }
   const button = <button ref={trigger} type="button" aria-label="截图" disabled={disabled || busy}
     className="session-composer-icon screen-capture-icon"
     onClick={event => { event.preventDefault(); capture(false); }}
