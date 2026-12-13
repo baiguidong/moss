@@ -179,6 +179,7 @@ export function PreviewViewer({ file, toolbarContainer, toolbarMenuItems, downlo
 }
 
 export function PreviewDrawer({
+  otherOpenPaths = [],
   visible,
   tabs,
   activePath,
@@ -196,6 +197,7 @@ export function PreviewDrawer({
   onReady,
   onError,
 }: {
+  otherOpenPaths?: string[];
   visible: boolean;
   tabs: WorkspacePreviewData[];
   activePath: string | null;
@@ -219,6 +221,22 @@ export function PreviewDrawer({
   );
   const document = usePreviewDocument(rawActiveFile, onUpdateTab);
   const activeFile = document.file;
+  const editorReport = JSON.stringify(visible ? [
+    ...tabs.flatMap(tab => {
+      const item = tab.path === activeFile?.path ? activeFile : tab;
+      const metadata = getPreviewMetadata(item);
+      return metadata.sessionId && !metadata.remote && !metadata.resourceUri && !item.path.startsWith('preview:')
+        ? [{sessionId:metadata.sessionId, path:item.path, visible:item.path === activeFile?.path, unsaved:!!metadata.dirty, diff:item.contentType === 'diff'}] : [];
+    }),
+    ...otherOpenPaths.map(path => ({sessionId:activeFile?.metadata?.sessionId, path, visible:false})),
+  ] : []);
+  React.useEffect(() => {
+    if (window.mossWeb) return;
+    void window.agentDesktop.ipcInvoke('preview:report-editors', JSON.parse(editorReport)).catch(() => {});
+  }, [editorReport]);
+  React.useEffect(() => () => {
+    if (!window.mossWeb) void window.agentDesktop.ipcInvoke('preview:report-editors', []).catch(() => {});
+  }, []);
   const compactOffice = !!activeFile && !getPreviewMetadata(activeFile).documentComparison && ['excel', 'word', 'ppt'].includes(activeFile.contentType);
   const updateTab = document.update;
   const [historyItems, setHistoryItems] = React.useState<PreviewSnapshotInfo[]>([]);

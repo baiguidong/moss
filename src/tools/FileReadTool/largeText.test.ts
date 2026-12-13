@@ -7,6 +7,7 @@ import type { ToolUseContext } from '../../Tool.js'
 import { createFileStateCacheWithSizeLimit } from '../../utils/fileStateCache.js'
 import { extractReadFilesFromMessages } from '../../utils/queryHelpers.js'
 import { runWithSessionApiOverrides } from '../../utils/sessionApiOverrides.js'
+import { NotebookEditTool } from '../NotebookEditTool/NotebookEditTool.js'
 import { FileReadTool, type Input } from './FileReadTool.js'
 
 let dir: string
@@ -54,6 +55,26 @@ test('default size error, bounded first page, exact continuation, explicit range
   expect(next.data).toMatchObject({ file: { content: lines.slice(page.numLines, page.numLines + 2).join('\n'), numLines: 2 } })
   expect((await read({ offset: 9999, limit: 8 })).data).toMatchObject({ file: { content: lines.slice(-2).join('\n'), numLines: 2 } })
   await expect(read({ limit: lines.length })).rejects.toThrow('Reduce limit')
+})
+
+test('notebook cell ranges keep original IDs, budget only the selected cells and preserve full-read requirements', async () => {
+  path = join(dir,'large.ipynb')
+  const notebook = (sources: string[]) => JSON.stringify({metadata:{},cells:sources.map(source=>({cell_type:'markdown',source}))})
+  await writeFile(path,notebook(['a','b','c','x'.repeat(5000)]))
+  ctx.fileReadingLimits = {maxSizeBytes:1000}
+  const { data } = await read({offset:2,limit:2})
+  expect(data).toMatchObject({type:'notebook',file:{startCell:2,totalCells:4,cells:[{cell_id:'cell-1',source:'b'},{cell_id:'cell-2',source:'c'}]}})
+  expect(JSON.stringify(FileReadTool.mapToolResultToToolResultBlockParam(data,'test'))).toContain('cells 2 to 3 of 4')
+  expect(ctx.readFileState.get(path)?.isPartialView).toBe(true)
+  const edit = (cell_id: string) => NotebookEditTool.validateInput({notebook_path:path,cell_id,edit_mode:'replace',new_source:'updated'},ctx)
+  expect((await edit('cell-1')).result).toBe(true)
+  expect((await edit('cell-0')).result).toBe(false)
+  await expect(read()).rejects.toThrow('It has 4 cells')
+  await expect(read({offset:4,limit:1})).rejects.toThrow('maximum allowed size')
+  await expect(read({offset:5})).rejects.toThrow('requested 5')
+  expect((await read({offset:1,limit:1})).data).toMatchObject({file:{cells:[{cell_id:'cell-0'}]}})
+  await writeFile(path,notebook([]))
+  expect((await read()).data).toMatchObject({file:{cells:[],totalCells:0}})
 })
 
 test('matches the measured first page of the official CLI fixture', async () => {

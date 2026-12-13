@@ -133,6 +133,7 @@ import { AppWorkbenchButton, AppConversationWorkbench, useAppConversationWorkben
 import { ComposerResourceSelectionArea } from "@/components/composer-resource-selection-area";
 import '@/components/composer-panel.css';
 import { HomeResourceShortcuts, type HomeShortcutOptions } from "@/components/home-resource-shortcuts";
+import { encodeFileMention, pendingFileMention } from "@/lib/file-mention";
 import { WorkspaceSelector } from "@/components/workspace-selector";
 import { SlashCommandMenu, SlashCommandSubMenu, getSlashCommandFilter, SLASH_COMMANDS, COMMANDS_WITH_ARGS } from "@/components/slash-command-menu";
 import {
@@ -846,8 +847,24 @@ export function ComposerPanel({
 
   const applyMention = React.useCallback((item: WorkspaceMentionItem) => {
     const isDir = item.type === "directory";
-    const insert = isDir ? `@${item.relativePath}/` : `@${item.relativePath} `;
-    onChange(value.replace(/(^|\s)@[^\s@]*$/, `$1${insert}`));
+    const field = textareaRef.current;
+    const caret = field?.selectionStart ?? value.length;
+    const mention = pendingFileMention(value, caret);
+    if (!mention) return;
+    const encoded = encodeFileMention(item.relativePath + (isDir ? "/" : ""));
+    if (!encoded) {
+      setAttachmentError("此文件名无法用 @ 引用，请使用附件选择文件。");
+      setMentionFilter(null);
+      return;
+    }
+    const insert = isDir ? encoded.replace(/"$/, "") : encoded + " ";
+    const suffix = value.slice(caret);
+    onChange(value.slice(0, mention.start) + insert + suffix);
+    requestAnimationFrame(() => {
+      if (!field?.isConnected) return;
+      field.focus();
+      field.setSelectionRange(mention.start + insert.length, mention.start + insert.length);
+    });
     setMentionIndex(0);
     setMentionFilter(isDir ? `${item.relativePath}/` : null);
   }, [onChange, value]);
@@ -1350,7 +1367,7 @@ export function ComposerPanel({
             const filter = getSlashCommandFilter(newValue, caret);
             setSlashCommandFilter(plainConversation && !(onRecap && filter && '/recap'.startsWith(filter.toLowerCase())) ? null : filter);
             if (plainConversation) return;
-            const mention = getFileMentionFilter(newValue, caret);
+            const mention = pendingFileMention(newValue, caret)?.query ?? null;
             setMentionFilter(mention);
             setMentionIndex(0);
           }}
@@ -1928,12 +1945,6 @@ type WorkspaceMentionItem = {
 };
 
 export type SkillMentionItem = InstalledSkillOption;
-
-function getFileMentionFilter(text: string, cursorPos: number): string | null {
-  const before = text.slice(0, cursorPos);
-  const match = before.match(/(?:^|\s)@([^\s@]*)$/);
-  return match ? match[1] : null;
-}
 
 const MENTION_TAB_LABELS: Record<ComposerMentionTab, string> = {
   files: '文件',

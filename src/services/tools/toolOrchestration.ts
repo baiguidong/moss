@@ -5,6 +5,10 @@ import type { AssistantMessage, Message } from '../../types/message.js'
 import { all } from '../../utils/generators.js'
 import { type MessageUpdateLazy, runToolUse } from './toolExecution.js'
 
+import { answeredQuestion, skippedAfterQuestion } from './questionPause.js'
+
+type RunBlock = (block: ToolUseBlock, context: ToolUseContext) => AsyncGenerator<MessageUpdateLazy, void>
+
 function getMaxToolUseConcurrency(): number {
   return (
     parseInt(process.env.CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY || '', 10) || 10
@@ -23,6 +27,21 @@ export async function* runTools(
   toolUseContext: ToolUseContext,
 ): AsyncGenerator<MessageUpdate, void> {
   let currentContext = toolUseContext
+  let firstAnsweredQuestion = Infinity
+  const runBlock: RunBlock = async function* (block, context) {
+    const assistant = assistantMessages.find(message =>
+      message.message.content.some(part => part.type === 'tool_use' && part.id === block.id))!
+    const index = toolUseMessages.indexOf(block)
+    if (!context.abortController.signal.aborted && index > firstAnsweredQuestion) {
+      yield { message: skippedAfterQuestion(block, assistant) }
+      return
+    }
+    for await (const update of runToolUse(block, assistant, canUseTool, context)) {
+      if (answeredQuestion(block, update.message)) firstAnsweredQuestion = Math.min(firstAnsweredQuestion, index)
+      yield update
+    }
+  }
+
   for (const { isConcurrencySafe, blocks } of partitionToolCalls(
     toolUseMessages,
     currentContext,
@@ -35,8 +54,7 @@ export async function* runTools(
       // Run read-only batch concurrently
       for await (const update of runToolsConcurrently(
         blocks,
-        assistantMessages,
-        canUseTool,
+        runBlock,
         currentContext,
       )) {
         if (update.contextModifier) {
@@ -65,8 +83,7 @@ export async function* runTools(
       // Run non-read-only batch serially
       for await (const update of runToolsSerially(
         blocks,
-        assistantMessages,
-        canUseTool,
+        runBlock,
         currentContext,
       )) {
         if (update.newContext) {
@@ -117,8 +134,7 @@ function partitionToolCalls(
 
 async function* runToolsSerially(
   toolUseMessages: ToolUseBlock[],
-  assistantMessages: AssistantMessage[],
-  canUseTool: CanUseToolFn,
+  runBlock: RunBlock,
   toolUseContext: ToolUseContext,
 ): AsyncGenerator<MessageUpdate, void> {
   let currentContext = toolUseContext
@@ -127,16 +143,7 @@ async function* runToolsSerially(
     toolUseContext.setInProgressToolUseIDs(prev =>
       new Set(prev).add(toolUse.id),
     )
-    for await (const update of runToolUse(
-      toolUse,
-      assistantMessages.find(_ =>
-        _.message.content.some(
-          _ => _.type === 'tool_use' && _.id === toolUse.id,
-        ),
-      )!,
-      canUseTool,
-      currentContext,
-    )) {
+    for await (const update of runBlock(toolUse, currentContext)) {
       if (update.contextModifier) {
         currentContext = update.contextModifier.modifyContext(currentContext)
       }
@@ -151,8 +158,7 @@ async function* runToolsSerially(
 
 async function* runToolsConcurrently(
   toolUseMessages: ToolUseBlock[],
-  assistantMessages: AssistantMessage[],
-  canUseTool: CanUseToolFn,
+  runBlock: RunBlock,
   toolUseContext: ToolUseContext,
 ): AsyncGenerator<MessageUpdateLazy, void> {
   yield* all(
@@ -160,16 +166,7 @@ async function* runToolsConcurrently(
       toolUseContext.setInProgressToolUseIDs(prev =>
         new Set(prev).add(toolUse.id),
       )
-      yield* runToolUse(
-        toolUse,
-        assistantMessages.find(_ =>
-          _.message.content.some(
-            _ => _.type === 'tool_use' && _.id === toolUse.id,
-          ),
-        )!,
-        canUseTool,
-        toolUseContext,
-      )
+      yield* runBlock(toolUse, toolUseContext)
       markToolUseAsComplete(toolUseContext, toolUse.id)
     }),
     getMaxToolUseConcurrency(),

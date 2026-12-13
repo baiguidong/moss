@@ -78,6 +78,7 @@ export function getInputString(
 }
 
 export function getToolKind(toolName: string, input?: unknown): ToolKind {
+  if (toolName === 'getOpenEditors' || toolName === 'getTerminalCommands') return 'other';
   const rawName = String(toolName || "").toLowerCase();
   const normalizedName = rawName.replace(/[^a-z0-9]/g, "");
   const record = isRecord(input) ? input : {};

@@ -1549,6 +1549,10 @@ export function SettingsView({
                           compact={false}
                         />
                       </SettingsRow>
+                      {!isWebUI() && <SettingsRow title="共享打开的文件" description="允许本地 Agent 查看本会话已打开的文件名和预览状态。" inline>
+                        <Toggle checked={settingsDraft.shareOpenEditors !== false} label="共享打开的文件"
+                          onCheckedChange={enabled => updateSetting('shareOpenEditors', enabled)} />
+                      </SettingsRow>}
                       <SettingsRow
                         title="草稿箱"
                         description="开启后，App 或 MCP 工具可以按工具设置先生成参数草稿，等待你确认后再执行。关闭后不会拦截工具调用，工具详情中的草稿确认设置也会暂时失效；重新开启后恢复原有设置。"

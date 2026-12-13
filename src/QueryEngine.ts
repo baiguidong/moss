@@ -759,6 +759,7 @@ export class QueryEngine {
       setResponseLength: () => {},
       updateFileHistoryState: processUserInputContext.updateFileHistoryState,
       updateAttributionState: processUserInputContext.updateAttributionState,
+      emitAppEvent: this.config.emitAppEvent,
       setSDKStatus,
     }
 

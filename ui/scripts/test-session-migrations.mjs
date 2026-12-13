@@ -17,6 +17,11 @@ const home = path.join(root, 'profile');
 const workspace = path.join(root, 'workspace');
 await fs.mkdir(workspace);
 const report = process.env.MOSS_ACCEPTANCE_OUTPUT;
+const terminalMode = process.argv.includes('--terminal-commands');
+const notebookMode = process.argv.includes('--notebook-range');
+const editorsMode = process.argv.includes('--open-editors');
+const questionMode = process.argv.includes('--question-replan');
+const mentionMode = process.argv.includes('--file-mentions');
 const recapMode = process.argv.includes('--recap');
 const stepMode = process.argv.includes('--conversation-step');
 const filterMode = process.argv.includes('--session-filter');
@@ -46,7 +51,7 @@ const model = createServer(async (req, res) => {
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw || '{}');
-  if ((stepMode || filterMode || planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
+  if ((terminalMode || notebookMode || editorsMode || questionMode || mentionMode || stepMode || filterMode || planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
   const held = holdRequest(body);
   if (held === true) return;
   if (held) await held;
@@ -89,16 +94,20 @@ const model = createServer(async (req, res) => {
   }
   const tool = formToolCall ?? (write ? { name: 'Write', input: write } : body.stream && pendingTool && body.tools?.some(t => t.name === pendingTool.name) ? pendingTool : undefined);
   if (tool === pendingTool) pendingTool = null;
-  const block = tool ? { type: 'tool_use', id: randomUUID(), name: tool.name, input: {} } : { type: 'text', text: '' };
+
   const message = { id: randomUUID(), type: 'message', role: 'assistant', model: body.model, content: [], usage: { input_tokens: nextInputTokens, output_tokens: 1 } };
   if (body.stream) nextInputTokens = 1;
   if (!body.stream) { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify({ ...message, content: [{ type: 'text', text: answer }], stop_reason: 'end_turn' })); return; }
   const response = recapMode && JSON.stringify(body.messages?.at(-1)).includes('会话回顾')
     ? '已将发布目标改为预览版，构建已验证。下一步等待审批后签名。' : modelAnswer ?? answer;
   const events = [
-    { type: 'message_start', message }, { type: 'content_block_start', index: 0, content_block: block },
-    { type: 'content_block_delta', index: 0, delta: tool ? { type: 'input_json_delta', partial_json: JSON.stringify(tool.input) } : { type: 'text_delta', text: response } },
-    { type: 'content_block_stop', index: 0 }, { type: 'message_delta', delta: { stop_reason: tool ? 'tool_use' : 'end_turn', stop_sequence: null }, usage: { output_tokens: 6 } },
+    { type: 'message_start', message },
+    ...[tool, ...(tool?.following ?? [])].flatMap((item, index) => [
+      { type: 'content_block_start', index, content_block: item ? {type:'tool_use', id:randomUUID(), name:item.name, input:{}} : {type:'text',text:''} },
+      { type: 'content_block_delta', index, delta: item ? {type:'input_json_delta',partial_json:JSON.stringify(item.input)} : {type:'text_delta',text:response} },
+      { type: 'content_block_stop', index },
+    ]),
+    { type: 'message_delta', delta: { stop_reason: tool ? 'tool_use' : 'end_turn', stop_sequence: null }, usage: { output_tokens: 6 } },
     { type: 'message_stop' },
   ];
   res.setHeader('Content-Type', 'text/event-stream');
@@ -110,7 +119,7 @@ async function launch() {
   const id = randomUUID();
   target = await launchTestInstance({ run: { id, directory: root, home }, executable: process.env.MOSS_TEST_ELECTRON || path.join(ui, 'node_modules/electron/dist/Electron.app/Contents/MacOS/Electron'),
     args: [ui], cwd: ui,
-    env: planReviewMode ? {...process.env, CLAUDE_CONFIG_DIR:path.join(root,"claude"), ENABLE_TOOL_SEARCH:"true"} : formMode ? { ...process.env, ENABLE_TOOL_SEARCH: 'true', MCP_ELICITATION_TIMEOUT: '12000' } : process.env,
+    env: terminalMode ? {...process.env,SHELL:'/bin/zsh'} : planReviewMode ? {...process.env, CLAUDE_CONFIG_DIR:path.join(root,"claude"), ENABLE_TOOL_SEARCH:"true"} : formMode ? { ...process.env, ENABLE_TOOL_SEARCH: 'true', MCP_ELICITATION_TIMEOUT: '12000' } : process.env,
     settings: { ...(formMode ? { mcp: { servers: { localform: { enabled: true, config: {
       type: 'stdio', command: process.execPath, args: [path.join(ui, 'tests/fixtures/mcp-form-server.mjs'), formLog, disconnectForm],
     } } } } } : {}), localModelEnabled: true, agentMode: 'local', language: 'chinese', model: 'test-model', apiKey: 'fixture', url: 'http://127.0.0.1:' + model.address().port + '/v1' },
@@ -690,6 +699,230 @@ async function testMcpForm() {
   console.log('PASS Electron MCP forms: real stdio tool completion, typed accept, required fields, multi-select validation, decline, duplicate and foreign responses, same RPC ID in two sessions, Stop, timeout, reconnect and hook short circuit');
 }
 
+async function testTerminalCommands() {
+  const create = async title => (await page.evaluate(p=>window.agentDesktop.createSession(p),{title,workspace,permissionMode:'bypassPermissions'})).summary;
+  const primary = await create('终端分享验收'), foreign = await create('隔离终端');
+  await openSession(primary.title);
+  const term = async session => {
+    const prior = new Set(browser.contexts().flatMap(c=>c.pages()));
+    await page.evaluate(id=>window.agentDesktop.ipcInvoke('terminal:open',{sessionId:id,action:'terminal'}),session.id);
+    let target;
+    for (let i=0;i<300 && !target;i++) {
+      target=browser.contexts().flatMap(c=>c.pages()).find(p=>!prior.has(p) && p.url().includes('window=terminal'));
+      if (!target) await page.waitForTimeout(50);
+    }
+    assert.ok(target,'missing terminal window');
+    await target.getByText('运行中',{exact:true}).waitFor();
+    await target.evaluate(() => {
+      window.shellEventTail = '';
+      window.mossTerminal.onData(({data})=>{ window.shellEventTail = (window.shellEventTail + data).slice(-8192); });
+    });
+    return target;
+  };
+  const command = async (target,line,marker) => {
+    const input = target.locator('.xterm-helper-textarea');
+    await input.pressSequentially(line); await input.press('Enter');
+    for (let i=0;i<400;i++) {
+      if (await fs.stat(path.join(workspace,marker)).then(()=>true,()=>false)) return;
+      await page.waitForTimeout(50);
+    }
+    throw new Error('Terminal command did not run: '+marker);
+  };
+  const a = await term(primary), b = await term(foreign);
+  await command(b,'print FOREIGN_OUTPUT; touch foreign-ran','foreign-ran');
+  await command(a,'print FAILED_TEST; touch failed-ran; false','failed-ran');
+  await a.waitForFunction(()=>window.shellEventTail.includes(';E;1\x07'));
+  await fs.writeFile(path.join(workspace,'later.txt'),'AFTER_APPROVAL_MARKER\n');
+  await command(a,'print RUNNING_BUILD; touch running; while [[ ! -f release ]]; do sleep 0.1; done; cat later.txt; touch done','running');
+  const ask = async () => {
+    pendingTool = {name:'getTerminalCommands',input:{}};
+    return page.evaluate(p=>window.agentDesktop.send(p),{sessionId:primary.id,prompt:'检查刚才的终端命令'});
+  };
+  const last = () => requests.at(-1).messages.flatMap(m=>Array.isArray(m.content)?m.content:[]).filter(b=>b.type==='tool_result').at(-1);
+  const review = page.getByText('分享近期终端命令和输出？',{exact:true});
+  const first = ask();
+  await review.waitFor();
+  const card = page.locator('section').filter({has:review}).last();
+  const frozen = await card.locator('pre').innerText();
+  const snapshot = JSON.parse(frozen);
+  assert.equal(snapshot.commands.length,2); assert.equal(snapshot.commands[0].running,true);
+  assert.equal(snapshot.commands[1].exitCode,1); assert.match(snapshot.commands[1].output,/FAILED_TEST/);
+  assert.doesNotMatch(frozen,/FOREIGN_OUTPUT|AFTER_APPROVAL_MARKER/);
+  await capture('05-终端分享审批');
+  await fs.writeFile(path.join(workspace,'release'),'');
+  for (let i=0;i<300 && !(await fs.stat(path.join(workspace,'done')).catch(()=>null));i++) await page.waitForTimeout(50);
+  await card.getByRole('button',{name:'分享一次',exact:true}).click(); await first;
+  const content = last().content;
+  assert.deepEqual(JSON.parse(typeof content === 'string' ? content : content[0].text),snapshot);
+  await page.getByText('近期终端命令 · 2 条',{exact:true}).last().click();
+  await page.getByText(/终端分享验收 · 退出码 1/).last().waitFor();
+  await capture('05-已分享的终端结果');
+  const second = ask(); await review.waitFor();
+  assert.match(await card.locator('pre').innerText(),/AFTER_APPROVAL_MARKER/);
+  await card.getByRole('button',{name:'拒绝',exact:true}).click(); await second;
+  assert.ok(last().is_error); assert.doesNotMatch(JSON.stringify(last()),/AFTER_APPROVAL_MARKER/);
+  const stale = ask(); await review.waitFor();
+  await a.close();
+  await card.getByRole('button',{name:'分享一次',exact:true}).click(); await stale;
+  assert.ok(last().is_error); assert.doesNotMatch(JSON.stringify(last()),/AFTER_APPROVAL_MARKER/);
+  await ask();
+  assert.match(JSON.stringify(last().content),/commands/);
+  assert.doesNotMatch(JSON.stringify(last().content),/FAILED_TEST|FOREIGN_OUTPUT|AFTER_APPROVAL_MARKER/);
+  console.log('PASS Electron two real zsh terminals, scoped command history, failed exit, running output, one-time frozen approval, denial and close');
+}
+
+async function testNotebookRange() {
+  const file = path.join(workspace,'analysis.ipynb');
+  const cells = Array.from({length:12},(_,i)=>({cell_type:'markdown',metadata:{},source:'MARK_CELL_' + (i+1) + '_ ' + (i===3 || i===4 ? 'brief' : 'x'.repeat(32000))}));
+  await fs.writeFile(file,JSON.stringify({metadata:{},nbformat:4,nbformat_minor:4,cells}));
+  const session = (await page.evaluate(p=>window.agentDesktop.createSession(p),{workspace,title:'Notebook 分段验收'})).summary;
+  await openSession(session.title);
+  const read = async args => {
+    pendingTool = {name:'Read',input:{file_path:file,...args}};
+    await page.evaluate(p=>window.agentDesktop.send(p),{sessionId:session.id,prompt:'读取 Notebook'});
+    const blocks = requests.at(-1).messages.flatMap(m=>Array.isArray(m.content)?m.content:[]).filter(b=>b.type==='tool_result');
+    return JSON.stringify(blocks.at(-1));
+  };
+  const selected = await read({offset:4,limit:2});
+  assert.deepEqual(selected.match(/MARK_CELL_\d+_/g),['MARK_CELL_4_','MARK_CELL_5_']);
+  assert.match(selected,/cells 4 to 5 of 12/);
+  await page.getByText(/第 4–5 个单元，共 12 个/).last().waitFor();
+  await capture('04-Notebook 单元范围');
+  assert.match(await read({}),/It has 12 cells/);
+  console.log('PASS Electron notebook range, exact model markers, visible position and uncached oversized full read');
+}
+
+async function testOpenEditors() {
+  const create = async title => (await page.evaluate(p => window.agentDesktop.createSession(p),{title,workspace})).summary;
+  const primary = await create('当前文件验收'), other = await create('其他会话文件');
+  await openSession(primary.title);
+  const open = async (session,name) => {
+    const filePath = path.join(workspace,name);
+    await fs.writeFile(filePath,'PRIVATE_BODY_' + name);
+    await page.evaluate(async ({sessionId,filePath}) => {
+      const file = await window.agentDesktop.preview.readFile({sessionId,filePath});
+      await window.agentDesktop.preview.open({file:{...file,contentType:'text',metadata:{...file.metadata,sessionId}}});
+    },{sessionId:session.id,filePath});
+  };
+  for (const name of ['foreign-a.txt','foreign-b.txt']) await open(other,name);
+  for (const name of ['alpha.txt','beta.txt']) await open(primary,name);
+  let preview;
+  for (let i=0; i<300 && !preview; i++) {
+    preview = browser.contexts().flatMap(ctx=>ctx.pages()).find(p=>p.url().includes('window=preview'));
+    if (!preview) await page.waitForTimeout(50);
+  }
+  assert.ok(preview);
+  await preview.waitForFunction(() => document.title.includes('beta.txt'));
+  await preview.getByRole('button',{name:'编辑',exact:true}).click();
+  await preview.locator('textarea:visible').last().fill('UNSAVED_PRIVATE_MARKER');
+  const ask = async (session) => {
+    pendingTool = {name:'getOpenEditors',input:{}};
+    await page.evaluate(p=>window.agentDesktop.send(p),{sessionId:session.id,prompt:'列出当前打开的文件'});
+    const blocks = requests.at(-1).messages.flatMap(m=>Array.isArray(m.content)?m.content:[]).filter(b=>b.type==='tool_result');
+    assert.ok(blocks.length, 'missing tool result');
+    return JSON.stringify(blocks.at(-1));
+  };
+  const result = await ask(primary);
+  assert.match(result,/alpha\.txt/); assert.match(result,/beta\.txt/);
+  assert.doesNotMatch(result,/foreign-|PRIVATE/);
+  await page.getByText(/beta\.txt · 当前 · 未保存/).last().waitFor();
+  await capture('03-打开的文件');
+  const foreign = await ask(other);
+  assert.match(foreign,/foreign-a/); assert.match(foreign,/foreign-b/); assert.doesNotMatch(foreign,/alpha|beta/);
+  await page.evaluate(()=>window.agentDesktop.updateSettings({shareOpenEditors:false}));
+  const disabled = await ask(primary);
+  assert.match(disabled,/未共享/); assert.doesNotMatch(disabled,/alpha|beta|foreign/);
+  await page.evaluate(()=>window.agentDesktop.updateSettings({shareOpenEditors:true}));
+  await preview.getByRole('button',{name:'查看',exact:true}).click();
+  await preview.getByRole('button',{name:'保存',exact:true}).click();
+  await preview.waitForFunction(() => {
+    const button = [...document.querySelectorAll('button')].find(el=>el.textContent.trim()==='保存');
+    return button?.disabled && !document.querySelector('[data-preview-header-row="tabs"]')?.textContent.includes('未保存');
+  });
+  assert.equal(await fs.readFile(path.join(workspace,'beta.txt'),'utf8'),'UNSAVED_PRIVATE_MARKER');
+  await Promise.all([
+    preview.waitForEvent('close'),
+    preview.getByRole('button',{name:'关闭预览窗口',exact:true}).click(),
+  ]);
+  const closed = await ask(primary);
+  assert.doesNotMatch(closed,/alpha|beta|PRIVATE/);
+  for (const name of ['alpha.txt','beta.txt']) {
+    await page.evaluate(p=>window.agentDesktop.presentation.open(p),{sessionId:primary.id,input:{items:[{path:path.join(workspace,name)}]}});
+    await page.locator('[data-preview-header-row]').first().waitFor();
+  }
+  const embedded = await ask(primary);
+  assert.match(embedded,/alpha.txt/); assert.match(embedded,/beta.txt/); assert.doesNotMatch(embedded,/foreign/);
+  console.log('PASS Electron embedded preview and local preview windows, active dirty tab, separate sessions, disabled sharing and close');
+}
+
+async function testQuestionReplan(streaming) {
+  await page.evaluate(value => window.agentDesktop.updateSettings({advanced:{moss_streaming_tool_execution:value}}), streaming);
+  const session = (await page.evaluate(p => window.agentDesktop.createSession(p), {
+    title:'回答后重新规划 ' + streaming, workspace, permissionMode:'bypassPermissions',
+  })).summary;
+  await openSession(session.title);
+  const marker = path.join(workspace, 'calls.txt');
+  await fs.rm(marker,{force:true});
+  await fs.writeFile(path.join(workspace,'parallel.txt'), 'PARALLEL_READ_OK');
+  const append = {name:'Bash',input:{command:'echo called >> calls.txt',description:'记录执行次数'}};
+  pendingTool = {name:'AskUserQuestion',input:{questions:[{header:'方向',question:'选择下一步？',multiSelect:false,
+    options:[{label:'A',description:'原计划'},{label:'B',description:'重新规划'}]}]},
+    following:[{name:'Read',input:{file_path:path.join(workspace,'parallel.txt')}},append]};
+  const field = page.locator('[data-session-composer-input]');
+  await field.fill('确认下一步'); await field.press('Enter');
+  await page.getByRole('radio',{name:'B',exact:true}).check();
+  await page.getByRole('button',{name:'提交',exact:true}).click();
+  await page.getByText(/已跳过，等待按回答重新决定/).first().waitFor();
+  await page.getByText(answer,{exact:true}).first().waitFor();
+  const results = requests.at(-1).messages.flatMap(m => Array.isArray(m.content) ? m.content.filter(c=>c.type==='tool_result') : []);
+  assert.equal(new Set(results.map(r=>r.tool_use_id)).size,3);
+  assert.equal(results.length,3);
+  assert.equal(results.filter(r=>r.is_error).length,1);
+  assert.match(JSON.stringify(results),/PARALLEL_READ_OK/);
+  assert.match(JSON.stringify(results),/B/);
+  await assert.rejects(fs.stat(marker), {code:'ENOENT'});
+  await openSession(session.title);
+  await page.getByText(/已跳过，等待按回答重新决定/).first().waitFor();
+  await capture('02-回答后重新规划');
+  pendingTool = append;
+  await page.evaluate(p=>window.agentDesktop.send(p),{sessionId:session.id,prompt:'按新计划执行一次'});
+  assert.equal(await fs.readFile(marker,'utf8'),'called\n');
+  console.log('PASS Electron answered question, parallel read, skipped side effect, restored history, explicit retry once');
+}
+
+async function testFileMentions() {
+  await fs.writeFile(path.join(workspace, 'budget'), 'WRONG_PREFIX_MARKER');
+  await fs.writeFile(path.join(workspace, 'budget 预算.txt'), 'RIGHT_FILE_MARKER');
+  const create = async title => (await page.evaluate(p => window.agentDesktop.createSession(p), { title, workspace })).summary;
+  for (const queued of [false, true]) {
+    const session = await create(queued ? '队列文件引用' : '句中文件引用');
+    await openSession(session.title);
+    const field = page.locator('[data-session-composer-input]');
+    let release;
+    if (queued) {
+      holdRequest = body => body.stream && !release && new Promise(r => { release = r; });
+      await field.fill('等待当前轮次'); await field.press('Enter');
+      for (let i=0; i<300 && !release; i++) await page.waitForTimeout(50);
+      assert.ok(release);
+    }
+    const before = requests.length;
+    try {
+      await field.fill('读取  保留后文');
+      await field.evaluate(el => el.setSelectionRange(3,3));
+      await field.pressSequentially('@bud');
+      await page.locator('button[data-active]').filter({hasText:'budget 预算.txt'}).click();
+      assert.equal(await field.inputValue(), '读取 @"budget 预算.txt"  保留后文');
+      if (queued) await page.getByRole('button',{name:'加入队列',exact:true}).click();
+      else { await capture('01-文件引用'); await field.press('Enter'); }
+    } finally { holdRequest = () => false; release?.(); }
+    for (let i=0; i<300 && requests.length===before; i++) await page.waitForTimeout(50);
+    const messages = JSON.stringify(requests.slice(before).map(body=>body.messages));
+    assert.ok(messages.includes('RIGHT_FILE_MARKER') && messages.includes('保留后文'));
+    assert.ok(!messages.includes('WRONG_PREFIX_MARKER'));
+  }
+  console.log('PASS Electron file picker, caret suffix, immediate and queued model input');
+}
+
 async function testQueueNow() {
   const { summary } = await page.evaluate(workspace => window.agentDesktop.createSession({
     title: '队列验收', workspace, permissionMode: 'bypassPermissions',
@@ -996,6 +1229,14 @@ async function runPreviousMigrations() {
 try {
   await launch();
   if (process.argv.includes('--failure-preview')) await testFailurePreview();
+  else if (terminalMode) await testTerminalCommands();
+  else if (notebookMode) await testNotebookRange();
+  else if (editorsMode) await testOpenEditors();
+  else if (questionMode) {
+    await testQuestionReplan(false);
+    await testQuestionReplan(true);
+  }
+  else if (mentionMode) await testFileMentions();
   else if (stepMode) await testConversationStep();
   else if (filterMode) await testSessionFilter();
   else if (planReviewMode) await testPlanReview();

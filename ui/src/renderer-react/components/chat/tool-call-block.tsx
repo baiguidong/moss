@@ -1,4 +1,5 @@
 import { mossIconUrl } from '@/lib/moss-icon';
+import { isQuestionPause } from '../../../../../shared/question-pause';
 import { toolSourceLabel } from '../../../../../shared/tool-source.mjs';
 import { ImageGenerationCard } from './image-generation-card';
 import { handleMarkdownLinkClick } from '@/lib/markdown-links';
@@ -344,6 +345,27 @@ type ToolCallBlockProps = {
 
 export function ToolCallBlock(props: ToolCallBlockProps) {
   const { sessionId } = useToolDisplaySettings();
+  if (props.toolCall.toolName === 'getTerminalCommands' && props.result && !props.result.isError) {
+    try {
+      const snapshot = JSON.parse(props.result.content);
+      if (Array.isArray(snapshot.commands)) return <details data-tool-use-id={props.toolCall.toolUseId} className="px-2 py-1 text-xs">
+        <summary>近期终端命令 · {snapshot.commands.length} 条</summary>
+        {snapshot.commands.map((item, i) => <div key={i} className="mt-2"><div>{item.terminal} · {item.running ? '运行中' : '退出码 ' + item.exitCode}</div>
+          <pre className="max-h-56 overflow-auto whitespace-pre-wrap">{item.command}{'\n'}{item.output}</pre></div>)}
+        {snapshot.unreadableTerminals > 0 && <p>有 {snapshot.unreadableTerminals} 个终端无法识别命令边界。</p>}
+      </details>;
+    } catch { /* Older transcripts can contain plain text. */ }
+  }
+  if (props.toolCall.toolName === 'getOpenEditors' && props.result && !props.result.isError) {
+    const data = props.result.structuredResult as { files?: {path:string;active:boolean;unsaved:boolean;diff:boolean}[] } | undefined;
+    if (Array.isArray(data?.files)) return <div data-tool-use-id={props.toolCall.toolUseId} className="space-y-1 px-2 py-1 text-xs">
+      <span className="font-medium">打开的文件 · {data.files.length}</span>
+      {data.files.map(file => <div key={file.path} className="break-all text-muted-foreground">{file.path}{file.active && ' · 当前'}{file.unsaved && ' · 未保存'}{file.diff && ' · 差异'}</div>)}
+    </div>;
+  }
+  if (isQuestionPause(props.result)) {
+    return <div data-tool-use-id={props.toolCall.toolUseId} className="px-2 py-1 text-xs text-muted-foreground">{props.toolCall.displayName || props.toolCall.toolName} · 已跳过，等待按回答重新决定</div>;
+  }
   if (sessionId && props.toolCall.toolName === "suggestSession" && props.result && !props.result.isError && props.toolCall.status !== "error") {
     const { title, prompt } = getInputRecord(props.toolCall);
     if (typeof title === "string" && typeof prompt === "string" && prompt.trim()) {
@@ -483,7 +505,10 @@ function StandardToolCallBlock({
     .filter(Boolean)
     .join("\n");
   const subject = buildSubject(toolCall, kind) || formatLocator(inlineDiff?.filePath) || "";
-  const headerSubject = normalizeToolHeaderSubject(subject, isRow);
+  const notebook = (result?.structuredResult as { type?:string; file?:{startCell?:number;totalCells?:number;cells?:unknown[]} } | undefined);
+  const range = notebook?.type === 'notebook' && notebook.file?.startCell && notebook.file.totalCells && notebook.file.cells?.length
+    ? ` · 第 ${notebook.file.startCell}–${notebook.file.startCell + notebook.file.cells.length - 1} 个单元，共 ${notebook.file.totalCells} 个` : '';
+  const headerSubject = normalizeToolHeaderSubject(subject + (range || ''), isRow);
   const sourceLabel = toolSourceLabel(toolCall.source);
   const rowResultSummary = awaitingDraft ? '等待确认草稿' : presentationResult ? presentationResultLabel(presentationResult) : executionState === "running"
     ? "执行中"

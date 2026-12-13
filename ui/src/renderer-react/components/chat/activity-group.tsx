@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { CircleX, Wrench } from "lucide-react";
+import { isQuestionPause } from '../../../../../shared/question-pause';
 import { cn } from "@/lib/utils";
 import { ThinkingBlock } from "@/components/chat/thinking-block";
 import { ToolCallBlock, formatToolDuration } from "@/components/chat/tool-call-block";
@@ -127,10 +128,12 @@ function activityBucket(step: ActivityStep): Omit<SummaryBucket, "count"> {
   };
 }
 
-export function buildActivitySummary(steps: ActivityStep[]) {
+export function buildActivitySummary(steps: ActivityStep[], results?: Map<string, ToolResultRenderMessage>) {
   const buckets = new Map<string, SummaryBucket>();
   for (const step of steps) {
-    const bucket = activityBucket(step);
+    const bucket = step.kind === "tool" && isQuestionPause(results?.get(step.toolCall.toolUseId))
+      ? {key:"paused", label:(count: number) => `${count} 项已跳过，等待按回答重新决定`}
+      : activityBucket(step);
     const existing = buckets.get(bucket.key);
     if (existing) existing.count += 1;
     else buckets.set(bucket.key, { ...bucket, count: 1 });
@@ -160,7 +163,8 @@ function countFailedTools(
 ): number {
   let count = 0;
   for (const toolCall of toolCalls) {
-    if (toolCall.status === "error" || resultMap.get(toolCall.toolUseId)?.isError) count += 1;
+    const result = resultMap.get(toolCall.toolUseId);
+    if (!isQuestionPause(result) && (toolCall.status === "error" || result?.isError)) count += 1;
     count += countFailedTools(
       childToolCallsByParent.get(toolCall.toolUseId) || [],
       resultMap,
@@ -332,7 +336,7 @@ export function ActivityGroup({
 
   const failedCount = countFailedTools(toolCalls, resultMap, childToolCallsByParent);
   const expanded = containsFocusedTool || (pinnedExpanded ?? isLive);
-  const summary = buildActivitySummary(steps);
+  const summary = buildActivitySummary(steps, resultMap);
   const duration = isLive ? "" : getActivityDuration(steps, resultMap);
 
   return (

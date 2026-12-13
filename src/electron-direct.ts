@@ -36,6 +36,8 @@ import { assembleToolPool, getAllBaseTools } from './tools.js'
 import { TEAMMATE_MESSAGE_TAG } from './constants/xml.js'
 import { MossMailTool } from './tools/MossMailTool/MossMailTool.js'
 import { getPlan } from './utils/plans.js'
+import { TerminalCommandsTool } from './tools/MossTool/TerminalCommandsTool.js'
+import { OpenEditorsTool } from './tools/MossTool/OpenEditorsTool.js'
 import { SuggestSessionTool } from './tools/MossTool/SuggestSessionTool.js'
 import { createProjectMemoryTool, createProjectResultTool, type ProjectMemoryProvider, type ProjectResultProvider } from './tools/ProjectMemoryTool/ProjectMemoryTool.js'
 import { createProjectCreationTool, type ProjectCreationProvider } from './tools/ProjectCreationTool/ProjectCreationTool.js'
@@ -506,6 +508,7 @@ export interface ClaudeSessionOptions {
   /** Additive host instructions that are not passed to subagents. */
   mainSessionSystemPrompt?: string
   /** The host implements result previews; CLI/headless callers leave this off. */
+  desktopContextEnabled?: boolean
   suggestionsEnabled?: boolean
   presentationEnabled?: boolean
   /** 权限模式：与 Claude Code 的五档权限语义保持一致。 */
@@ -575,6 +578,7 @@ export interface ClaudeSessionOptions {
 }
 
 type ResolvedClaudeSessionOptions = {
+  desktopContextEnabled: boolean
   suggestionsEnabled: boolean
   plainConversation: boolean
   runtime: SessionRuntime
@@ -941,6 +945,7 @@ export class ClaudeSession {
       effort: opts.effort,
       coordinatorMode: opts.coordinatorMode ?? false,
       onAppEvent: opts.onAppEvent,
+      desktopContextEnabled: opts.desktopContextEnabled === true,
       suggestionsEnabled: opts.suggestionsEnabled === true,
       agentMailEnabled: opts.agentMailEnabled === true,
       projectMemory: opts.projectMemory,
@@ -1258,6 +1263,7 @@ export class ClaudeSession {
           ? assembled
           : applyChatToolFilter(assembled)
         const dynamicTools = [
+          ...(this.#opts.desktopContextEnabled ? [OpenEditorsTool, TerminalCommandsTool] : []),
           ...(this.#opts.suggestionsEnabled ? [SuggestSessionTool] : []),
           ...(this.#opts.agentMailEnabled ? [MossMailTool] : []),
           ...(this.#opts.projectMemory ? [createProjectMemoryTool(this.#opts.projectMemory)] : []),

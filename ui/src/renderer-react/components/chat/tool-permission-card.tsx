@@ -73,6 +73,7 @@ function toolLabel(toolName: string, kind: ToolKind) {
 }
 
 function permissionTitle(toolName: string, kind: ToolKind, filePath: string) {
+  if (toolName === 'getTerminalCommands') return '分享近期终端命令和输出？';
   const label = toolLabel(toolName, kind);
   if ((kind === "edit" || kind === "write" || kind === "read") && filePath) {
     return `允许 Moss ${label} ${baseName(filePath)}?`;
@@ -222,7 +223,7 @@ export function ToolPermissionCard({ request, onSubmit, onReject }: Props) {
             className="inline-flex h-9 items-center gap-2 rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-55"
           >
             <Check className="h-4 w-4" />
-            {submittingLabel === primaryOption.label ? "处理中..." : "允许"}
+            {submittingLabel === primaryOption.label ? "处理中..." : toolName === 'getTerminalCommands' ? "分享一次" : "允许"}
           </button>
         ) : null}
         {rememberedOptions.map((option) => (

@@ -863,6 +863,7 @@ export type DesktopSettings = {
     model: string;
   };
   toolLoading: Record<string, 'always' | 'deferred'>;
+  shareOpenEditors?: boolean;
   toolCallDrafts?: {
     enabled: boolean;
   };
@@ -1258,7 +1259,7 @@ export type PresentationResource = {
   bindings?: Array<{ turnId?: string; sourceToolUseId?: string; role?: string }>;
   isResult?: boolean;
   id: string; kind: string; title: string; revision: string; view?: string;
-  source: { type: string; path?: string; workspacePath?: string; uri?: string; appId?: string; route?: string; tabId?: string; memberIds?: string[]; observationId?: string };
+  source: { type: string; path?: string; remote?: boolean; workspacePath?: string; uri?: string; appId?: string; route?: string; tabId?: string; memberIds?: string[]; observationId?: string };
   capabilities: { preview: boolean; edit: boolean; popout: boolean };
   location?: { line?: number; column?: number; page?: number; text?: string; occurrence?: number; sheet?: string; range?: string };
   sequence?: number;

@@ -13,6 +13,7 @@ import {
   TOOL_EXECUTION_COMPLETED,
   TOOL_EXECUTION_DISCARDED,
 } from '../../utils/abortController.js'
+import { answeredQuestion, skippedAfterQuestion } from './questionPause.js'
 import { runToolUse } from './toolExecution.js'
 
 type MessageUpdate = {
@@ -44,6 +45,7 @@ type TrackedTool = {
 export class StreamingToolExecutor {
   private tools: TrackedTool[] = []
   private toolUseContext: ToolUseContext
+  private firstAnsweredQuestion = Infinity
   private hasErrored = false
   private erroredToolDescription = ''
   // Child of toolUseContext.abortController. Fires when a Bash tool errors
@@ -303,6 +305,13 @@ export class StreamingToolExecutor {
         return
       }
 
+      if (this.tools.indexOf(tool) > this.firstAnsweredQuestion) {
+        tool.results = [skippedAfterQuestion(tool.block, tool.assistantMessage)]
+        tool.status = 'completed'
+        this.updateInterruptibleState()
+        return
+      }
+
       // Per-tool child controller. Lets siblingAbortController kill running
       // subprocesses (Bash spawns listen to this signal) when a Bash error
       // cascades. Permission-dialog rejection also aborts this controller
@@ -362,6 +371,9 @@ export class StreamingToolExecutor {
           break
         }
 
+        if (answeredQuestion(tool.block, update.message)) {
+          this.firstAnsweredQuestion = Math.min(this.firstAnsweredQuestion, this.tools.indexOf(tool))
+        }
         const isErrorResult =
           update.message.type === 'user' &&
           Array.isArray(update.message.message.content) &&
