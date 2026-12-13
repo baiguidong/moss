@@ -161,25 +161,35 @@ function getToolResultFromCell(cell: NotebookCellSource) {
 /**
  * Reads and parses a Jupyter notebook file into processed cell data
  */
-export async function readNotebook(
-  notebookPath: string,
-  cellId?: string,
-): Promise<NotebookCellSource[]> {
+async function loadNotebook(notebookPath: string) {
   const fullPath = expandPath(notebookPath)
   const buffer = await getFsImplementation().readFileBytes(fullPath)
   const content = buffer.toString('utf-8')
-  const notebook = jsonParse(content) as NotebookContent
-  const language = notebook.metadata.language_info?.name ?? 'python'
+  return jsonParse(content) as NotebookContent
+}
+
+export async function readNotebookRange(notebookPath: string, offset = 1, limit?: number) {
+  const notebook = await loadNotebook(notebookPath)
+  const totalCells = notebook.cells.length
+  if (offset < 1 || offset > Math.max(1, totalCells)) throw new Error(`Notebook has ${totalCells} cells. offset counts from 1; requested ${offset}.`)
+  const start = offset - 1
+  const selected = notebook.cells.slice(start, limit === undefined ? undefined : start + limit)
+  const language = notebook.metadata?.language_info?.name ?? 'python'
+  const cells = selected.map((cell, i) => processCell(cell, start + i, language, false))
+  return { cells, startCell: offset, totalCells }
+}
+
+export async function readNotebook(notebookPath: string, cellId?: string): Promise<NotebookCellSource[]> {
   if (cellId) {
+    const notebook = await loadNotebook(notebookPath)
+    const language = notebook.metadata?.language_info?.name ?? 'python'
     const cell = notebook.cells.find(c => c.id === cellId)
     if (!cell) {
       throw new Error(`Cell with ID "${cellId}" not found in notebook`)
     }
     return [processCell(cell, notebook.cells.indexOf(cell), language, true)]
   }
-  return notebook.cells.map((cell, index) =>
-    processCell(cell, index, language, false),
-  )
+  return (await readNotebookRange(notebookPath)).cells
 }
 
 /**

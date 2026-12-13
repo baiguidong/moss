@@ -54,7 +54,7 @@ import { createUserMessage } from '../../utils/messages.js'
 import { getCanonicalName, getMainLoopModel } from '../../utils/model/model.js'
 import {
   mapNotebookCellsToToolResult,
-  readNotebook,
+  readNotebookRange,
 } from '../../utils/notebook.js'
 import { expandPath } from '../../utils/path.js'
 import { extractPDFPages, getPDFPageCount, readPDF } from '../../utils/pdf.js'
@@ -229,10 +229,10 @@ const inputSchema = lazySchema(() =>
   z.strictObject({
     file_path: z.string().describe('The absolute path to the file to read'),
     offset: semanticNumber(z.number().int().nonnegative().optional()).describe(
-      'The line number to start reading from. Only provide if the file is too large to read at once',
+      'The line number or 1-based notebook cell to start reading from. Only provide if the file is too large to read at once',
     ),
     limit: semanticNumber(z.number().int().positive().optional()).describe(
-      'The number of lines to read. Only provide if the file is too large to read at once.',
+      'The number of lines or notebook cells to read. Only provide if the file is too large to read at once.',
     ),
     allow_large: z.boolean().optional().describe(
       'Read a text file or line range over the usual size limits, up to what fits in the current context. Use when the whole selection is needed.',
@@ -306,6 +306,8 @@ const outputSchema = lazySchema(() => {
       type: z.literal('notebook'),
       file: z.object({
         filePath: z.string().describe('The path to the notebook file'),
+        startCell: z.number().optional(),
+        totalCells: z.number().optional(),
         cells: z.array(z.any()).describe('Array of notebook cells'),
       }),
     }),
@@ -663,8 +665,14 @@ export const FileReadTool = buildTool({
           ],
         }
       }
-      case 'notebook':
-        return mapNotebookCellsToToolResult(data.file.cells, toolUseID)
+      case 'notebook': {
+        const { cells, startCell, totalCells } = data.file
+        const result = mapNotebookCellsToToolResult(cells, toolUseID)
+        if (startCell && totalCells !== undefined && cells.length < totalCells && Array.isArray(result.content)) {
+          result.content.push({type:'text', text:`\nThese are cells ${startCell} to ${startCell + cells.length - 1} of ${totalCells}.`})
+        }
+        return result
+      }
       case 'pdf':
         // Return PDF metadata only - the actual content is sent as a supplemental DocumentBlockParam
         return {
@@ -825,13 +833,14 @@ async function callInner(
 }> {
   // --- Notebook ---
   if (ext === 'ipynb') {
-    const cells = await readNotebook(resolvedFilePath)
+    const {cells, startCell, totalCells} = await readNotebookRange(resolvedFilePath, offset, limit)
     const cellsJson = jsonStringify(cells)
 
     const cellsJsonBytes = Buffer.byteLength(cellsJson)
     if (cellsJsonBytes > maxSizeBytes) {
       throw new Error(
         `Notebook content (${formatFileSize(cellsJsonBytes)}) exceeds maximum allowed size (${formatFileSize(maxSizeBytes)}). ` +
+          `It has ${totalCells} cells. Use offset for the first cell (counting from 1) and limit for the number of cells. ` +
           `Use ${BASH_TOOL_NAME} with jq to read specific portions:\n` +
           `  cat "${file_path}" | jq '.cells[:20]' # First 20 cells\n` +
           `  cat "${file_path}" | jq '.cells[100:120]' # Cells 100-120\n` +
@@ -846,6 +855,7 @@ async function callInner(
     const stats = await getFsImplementation().stat(resolvedFilePath)
     readFileState.set(fullFilePath, {
       content: cellsJson,
+      isPartialView: cells.length < totalCells,
       timestamp: Math.floor(stats.mtimeMs),
       offset,
       limit,
@@ -854,7 +864,7 @@ async function callInner(
 
     const data = {
       type: 'notebook' as const,
-      file: { filePath: file_path, cells },
+      file: { filePath: file_path, cells, startCell, totalCells },
     }
 
     logFileOperation({

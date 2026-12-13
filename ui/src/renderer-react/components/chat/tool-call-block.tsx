@@ -494,7 +494,10 @@ function StandardToolCallBlock({
     .filter(Boolean)
     .join("\n");
   const subject = buildSubject(toolCall, kind) || formatLocator(inlineDiff?.filePath) || "";
-  const headerSubject = normalizeToolHeaderSubject(subject, isRow);
+  const notebook = (result?.structuredResult as { type?:string; file?:{startCell?:number;totalCells?:number;cells?:unknown[]} } | undefined);
+  const range = notebook?.type === 'notebook' && notebook.file?.startCell && notebook.file.totalCells && notebook.file.cells?.length
+    ? ` · 第 ${notebook.file.startCell}–${notebook.file.startCell + notebook.file.cells.length - 1} 个单元，共 ${notebook.file.totalCells} 个` : '';
+  const headerSubject = normalizeToolHeaderSubject(subject + (range || ''), isRow);
   const sourceLabel = toolSourceLabel(toolCall.source);
   const rowResultSummary = awaitingDraft ? '等待确认草稿' : presentationResult ? presentationResultLabel(presentationResult) : executionState === "running"
     ? "执行中"

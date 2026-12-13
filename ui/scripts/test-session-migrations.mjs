@@ -17,6 +17,7 @@ const home = path.join(root, 'profile');
 const workspace = path.join(root, 'workspace');
 await fs.mkdir(workspace);
 const report = process.env.MOSS_ACCEPTANCE_OUTPUT;
+const notebookMode = process.argv.includes('--notebook-range');
 const editorsMode = process.argv.includes('--open-editors');
 const questionMode = process.argv.includes('--question-replan');
 const mentionMode = process.argv.includes('--file-mentions');
@@ -49,7 +50,7 @@ const model = createServer(async (req, res) => {
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw || '{}');
-  if ((editorsMode || questionMode || mentionMode || stepMode || filterMode || planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
+  if ((notebookMode || editorsMode || questionMode || mentionMode || stepMode || filterMode || planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
   const held = holdRequest(body);
   if (held === true) return;
   if (held) await held;
@@ -697,6 +698,27 @@ async function testMcpForm() {
   console.log('PASS Electron MCP forms: real stdio tool completion, typed accept, required fields, multi-select validation, decline, duplicate and foreign responses, same RPC ID in two sessions, Stop, timeout, reconnect and hook short circuit');
 }
 
+async function testNotebookRange() {
+  const file = path.join(workspace,'analysis.ipynb');
+  const cells = Array.from({length:12},(_,i)=>({cell_type:'markdown',metadata:{},source:'MARK_CELL_' + (i+1) + '_ ' + (i===3 || i===4 ? 'brief' : 'x'.repeat(32000))}));
+  await fs.writeFile(file,JSON.stringify({metadata:{},nbformat:4,nbformat_minor:4,cells}));
+  const session = (await page.evaluate(p=>window.agentDesktop.createSession(p),{workspace,title:'Notebook 分段验收'})).summary;
+  await openSession(session.title);
+  const read = async args => {
+    pendingTool = {name:'Read',input:{file_path:file,...args}};
+    await page.evaluate(p=>window.agentDesktop.send(p),{sessionId:session.id,prompt:'读取 Notebook'});
+    const blocks = requests.at(-1).messages.flatMap(m=>Array.isArray(m.content)?m.content:[]).filter(b=>b.type==='tool_result');
+    return JSON.stringify(blocks.at(-1));
+  };
+  const selected = await read({offset:4,limit:2});
+  assert.deepEqual(selected.match(/MARK_CELL_\d+_/g),['MARK_CELL_4_','MARK_CELL_5_']);
+  assert.match(selected,/cells 4 to 5 of 12/);
+  await page.getByText(/第 4–5 个单元，共 12 个/).last().waitFor();
+  await capture('04-Notebook 单元范围');
+  assert.match(await read({}),/It has 12 cells/);
+  console.log('PASS Electron notebook range, exact model markers, visible position and uncached oversized full read');
+}
+
 async function testOpenEditors() {
   const create = async title => (await page.evaluate(p => window.agentDesktop.createSession(p),{title,workspace})).summary;
   const primary = await create('当前文件验收'), other = await create('其他会话文件');
@@ -1134,6 +1156,7 @@ async function runPreviousMigrations() {
 try {
   await launch();
   if (process.argv.includes('--failure-preview')) await testFailurePreview();
+  else if (notebookMode) await testNotebookRange();
   else if (editorsMode) await testOpenEditors();
   else if (questionMode) {
     await testQuestionReplan(false);

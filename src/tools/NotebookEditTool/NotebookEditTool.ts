@@ -249,6 +249,14 @@ export const NotebookEditTool = buildTool({
         errorCode: 6,
       }
     }
+    if (readTimestamp.isPartialView) {
+      const matched = cell_id ? notebook.cells.findIndex(cell => cell.id === cell_id) : 0
+      const index = matched >= 0 ? matched : parseCellId(cell_id ?? '')
+      const start = (readTimestamp.offset ?? 1) - 1
+      if (index === undefined || index < start || index >= start + (readTimestamp.limit ?? notebook.cells.length)) {
+        return { result:false, message:'Read the target notebook cell before editing it.', errorCode:9 }
+      }
+    }
     if (!cell_id) {
       if (edit_mode !== 'insert') {
         return {
