@@ -17,6 +17,7 @@ const home = path.join(root, 'profile');
 const workspace = path.join(root, 'workspace');
 await fs.mkdir(workspace);
 const report = process.env.MOSS_ACCEPTANCE_OUTPUT;
+const editorsMode = process.argv.includes('--open-editors');
 const questionMode = process.argv.includes('--question-replan');
 const mentionMode = process.argv.includes('--file-mentions');
 const recapMode = process.argv.includes('--recap');
@@ -48,7 +49,7 @@ const model = createServer(async (req, res) => {
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw || '{}');
-  if ((questionMode || mentionMode || stepMode || filterMode || planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
+  if ((editorsMode || questionMode || mentionMode || stepMode || filterMode || planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
   const held = holdRequest(body);
   if (held === true) return;
   if (held) await held;
@@ -696,6 +697,69 @@ async function testMcpForm() {
   console.log('PASS Electron MCP forms: real stdio tool completion, typed accept, required fields, multi-select validation, decline, duplicate and foreign responses, same RPC ID in two sessions, Stop, timeout, reconnect and hook short circuit');
 }
 
+async function testOpenEditors() {
+  const create = async title => (await page.evaluate(p => window.agentDesktop.createSession(p),{title,workspace})).summary;
+  const primary = await create('当前文件验收'), other = await create('其他会话文件');
+  await openSession(primary.title);
+  const open = async (session,name) => {
+    const filePath = path.join(workspace,name);
+    await fs.writeFile(filePath,'PRIVATE_BODY_' + name);
+    await page.evaluate(async ({sessionId,filePath}) => {
+      const file = await window.agentDesktop.preview.readFile({sessionId,filePath});
+      await window.agentDesktop.preview.open({file:{...file,contentType:'text',metadata:{...file.metadata,sessionId}}});
+    },{sessionId:session.id,filePath});
+  };
+  for (const name of ['foreign-a.txt','foreign-b.txt']) await open(other,name);
+  for (const name of ['alpha.txt','beta.txt']) await open(primary,name);
+  let preview;
+  for (let i=0; i<300 && !preview; i++) {
+    preview = browser.contexts().flatMap(ctx=>ctx.pages()).find(p=>p.url().includes('window=preview'));
+    if (!preview) await page.waitForTimeout(50);
+  }
+  assert.ok(preview);
+  await preview.waitForFunction(() => document.title.includes('beta.txt'));
+  await preview.getByRole('button',{name:'编辑',exact:true}).click();
+  await preview.locator('textarea:visible').last().fill('UNSAVED_PRIVATE_MARKER');
+  const ask = async (session) => {
+    pendingTool = {name:'getOpenEditors',input:{}};
+    await page.evaluate(p=>window.agentDesktop.send(p),{sessionId:session.id,prompt:'列出当前打开的文件'});
+    const blocks = requests.at(-1).messages.flatMap(m=>Array.isArray(m.content)?m.content:[]).filter(b=>b.type==='tool_result');
+    assert.ok(blocks.length, 'missing tool result');
+    return JSON.stringify(blocks.at(-1));
+  };
+  const result = await ask(primary);
+  assert.match(result,/alpha\.txt/); assert.match(result,/beta\.txt/);
+  assert.doesNotMatch(result,/foreign-|PRIVATE/);
+  await page.getByText(/beta\.txt · 当前 · 未保存/).last().waitFor();
+  await capture('03-打开的文件');
+  const foreign = await ask(other);
+  assert.match(foreign,/foreign-a/); assert.match(foreign,/foreign-b/); assert.doesNotMatch(foreign,/alpha|beta/);
+  await page.evaluate(()=>window.agentDesktop.updateSettings({shareOpenEditors:false}));
+  const disabled = await ask(primary);
+  assert.match(disabled,/未共享/); assert.doesNotMatch(disabled,/alpha|beta|foreign/);
+  await page.evaluate(()=>window.agentDesktop.updateSettings({shareOpenEditors:true}));
+  await preview.getByRole('button',{name:'查看',exact:true}).click();
+  await preview.getByRole('button',{name:'保存',exact:true}).click();
+  await preview.waitForFunction(() => {
+    const button = [...document.querySelectorAll('button')].find(el=>el.textContent.trim()==='保存');
+    return button?.disabled && !document.querySelector('[data-preview-header-row="tabs"]')?.textContent.includes('未保存');
+  });
+  assert.equal(await fs.readFile(path.join(workspace,'beta.txt'),'utf8'),'UNSAVED_PRIVATE_MARKER');
+  await Promise.all([
+    preview.waitForEvent('close'),
+    preview.getByRole('button',{name:'关闭预览窗口',exact:true}).click(),
+  ]);
+  const closed = await ask(primary);
+  assert.doesNotMatch(closed,/alpha|beta|PRIVATE/);
+  for (const name of ['alpha.txt','beta.txt']) {
+    await page.evaluate(p=>window.agentDesktop.presentation.open(p),{sessionId:primary.id,input:{items:[{path:path.join(workspace,name)}]}});
+    await page.locator('[data-preview-header-row]').first().waitFor();
+  }
+  const embedded = await ask(primary);
+  assert.match(embedded,/alpha.txt/); assert.match(embedded,/beta.txt/); assert.doesNotMatch(embedded,/foreign/);
+  console.log('PASS Electron embedded preview and local preview windows, active dirty tab, separate sessions, disabled sharing and close');
+}
+
 async function testQuestionReplan(streaming) {
   await page.evaluate(value => window.agentDesktop.updateSettings({advanced:{moss_streaming_tool_execution:value}}), streaming);
   const session = (await page.evaluate(p => window.agentDesktop.createSession(p), {
@@ -1070,6 +1134,7 @@ async function runPreviousMigrations() {
 try {
   await launch();
   if (process.argv.includes('--failure-preview')) await testFailurePreview();
+  else if (editorsMode) await testOpenEditors();
   else if (questionMode) {
     await testQuestionReplan(false);
     await testQuestionReplan(true);

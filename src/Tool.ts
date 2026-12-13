@@ -322,7 +322,10 @@ export type ToolUseContext = {
 }
 
 /** App event types for MossTool */
+export type MossEditorInfo = { path: string; group: number; active: boolean; visible: boolean; unsaved: boolean; diff: boolean }
+
 export type MossAppEvent =
+  | { type: 'open_editors' }
   | { type: 'tool_call_review'; input: { kind: 'app' | 'mcp'; appId: string; contributionId?: string; serverName?: string; toolName: string; arguments: Record<string, unknown>; schema?: unknown; toolUseId: string }; signal: AbortSignal; execute: (input: Record<string, unknown>, reviewed: boolean, onDispatch?: () => Promise<void>) => Promise<unknown> }
   | { type: 'present'; input: Record<string, unknown>; presentationContext: { turnId: string; sessionId: string; epoch?: string; toolUseId: string; agentId?: string } }
   | { type: 'self_test'; input: { action: 'list' | 'start' | 'status' | 'record' | 'stop'; case_ids?: string[]; run_id?: string; case_id?: string; status?: 'passed' | 'failed' | 'blocked'; checks?: { index: number; passed: boolean; actual: string }[]; evidence?: string[]; notes?: string } }
@@ -410,6 +413,7 @@ export type MossAgentMailListOutboxInput = {
 export type MossAppEventResult =
   | {
       ok: true
+      editors?: MossEditorInfo[]
       presentationResult?: unknown
       app?: unknown
       apps?: unknown[]

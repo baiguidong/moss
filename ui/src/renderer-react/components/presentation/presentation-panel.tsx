@@ -202,6 +202,8 @@ function FileResource({ resource, snapshot, action, onReady, onError }: Renderer
     {error && <div role="status" className="px-3 py-2 text-xs text-amber-600">{error}</div>}
     {creation && !file.metadata?.documentComparison && !compactPresentation && <CreationStatus creation={creation} sessionId={snapshot.sessionId} source={typeof file.metadata?.resourceUri === 'string' ? file.metadata.resourceUri : file.path} onError={setError} />}
     <div className="min-h-0 flex-1"><PreviewDrawer
+      otherOpenPaths={snapshot.resources.filter(item => item.id !== resource.id && snapshot.state.openedIds.includes(item.id)
+        && item.kind === 'file' && item.source.type === 'file' && !item.source.remote && item.source.path).map(item => item.source.path!)}
       navigation={<ResourceNavigation resource={resource} snapshot={snapshot} action={action}/>}
       headerStatus={creation && compactPresentation ? <CreationStatus compact creation={creation} sessionId={snapshot.sessionId} source={typeof file.metadata?.resourceUri === 'string' ? file.metadata.resourceUri : file.path} onError={setError} /> : undefined}
       onPopout={() => void window.agentDesktop.presentation.popout({ sessionId: snapshot.sessionId, artifactId: resource.id }).catch(reason => setError(String(reason)))}

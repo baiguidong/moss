@@ -345,6 +345,13 @@ type ToolCallBlockProps = {
 
 export function ToolCallBlock(props: ToolCallBlockProps) {
   const { sessionId } = useToolDisplaySettings();
+  if (props.toolCall.toolName === 'getOpenEditors' && props.result && !props.result.isError) {
+    const data = props.result.structuredResult as { files?: {path:string;active:boolean;unsaved:boolean;diff:boolean}[] } | undefined;
+    if (Array.isArray(data?.files)) return <div data-tool-use-id={props.toolCall.toolUseId} className="space-y-1 px-2 py-1 text-xs">
+      <span className="font-medium">打开的文件 · {data.files.length}</span>
+      {data.files.map(file => <div key={file.path} className="break-all text-muted-foreground">{file.path}{file.active && ' · 当前'}{file.unsaved && ' · 未保存'}{file.diff && ' · 差异'}</div>)}
+    </div>;
+  }
   if (isQuestionPause(props.result)) {
     return <div data-tool-use-id={props.toolCall.toolUseId} className="px-2 py-1 text-xs text-muted-foreground">{props.toolCall.displayName || props.toolCall.toolName} · 已跳过，等待按回答重新决定</div>;
   }

@@ -351,6 +351,7 @@ import {
   normalizeMcpStore,
 } from './desktop-mcp-settings.mjs';
 import { registerFileSystemIpcHandlers } from './file-system-ipc.mjs';
+import { createOpenEditors } from './presentation/open-editors.mjs';
 import { createPreviewOwnership, registerPreviewOwnershipIpc } from './presentation/preview-ownership.mjs';
 import { createPresentationService } from './presentation/presentation-service.mjs';
 import { createPresentationResolver } from './presentation/resource-resolver.mjs';
@@ -661,6 +662,12 @@ const screenCapture = createScreenCaptureController({
 });
 let previewWindow = null;
 let previewWindowReady = false;
+const openEditors = createOpenEditors();
+ipcMain.handle('preview:report-editors', (event, rows) => {
+  if (isWebHost || ![mainWindow, previewWindow].some(win => win && !win.isDestroyed() && win.webContents === event.sender)
+    || event.senderFrame !== event.sender.mainFrame) return;
+  openEditors.update(event.sender, rows);
+});
 let revealPreviewWindowWhenReady = false;
 let pendingPreviewMessages = [];
 let browserViewManager = null;
@@ -3246,7 +3253,8 @@ async function buildClaudeSessionConfig(cwd, sessionRecord, runtimeSystemPrompt,
       : [customSystemPrompt, projectCreationPrompt].filter(Boolean).join('\n\n') || undefined,
     effort: sessionRecord?.effort ?? null,
     appendSystemPrompt: sessionRecord?.appTestRunId ? undefined : appendSystemPrompt || undefined,
-    suggestionsEnabled: supportsSessionSuggestions(sessionRecord),
+    desktopContextEnabled: supportsLocalDesktopContext(sessionRecord),
+    suggestionsEnabled: supportsLocalDesktopContext(sessionRecord),
     presentationEnabled: sessionRecord?.sessionKind === 'chat' && sessionRecord?.agentMode !== 'remote-direct' && !sessionRecord?.isSubAgent && !sessionRecord?.appTestRunId,
     maxTurns: desktopSettings.maxTurns,
     thinkingConfig: buildThinkingConfig(desktopSettings),
@@ -6601,6 +6609,13 @@ async function resolveAgentMailEventConnection(sessionRecord, activeMailTurn = n
 }
 
 async function handleMossHostEvent(event, sessionRecord) {
+  if (event?.type === 'open_editors') {
+    const workspace = sessionRecord?.workspace;
+    const enabled = () => !sessionRecord?.deleted && sessionRecord?.workspace === workspace && supportsLocalDesktopContext(sessionRecord) && desktopSettings.shareOpenEditors !== false;
+    if (!enabled()) return {ok:false,error:'当前会话未共享打开的文件。'};
+    const editors = await openEditors.list(sessionRecord, BrowserWindow.getFocusedWindow()?.webContents || mainWindow?.webContents);
+    return enabled() ? {ok:true,editors} : {ok:false,error:'当前会话未共享打开的文件。'};
+  }
   if (event?.type === 'tool_call_review') {
     try { return { ok: true, result: await reviewAppToolCall(event, sessionRecord) }; }
     catch (error) { return { ok: false, error: error instanceof Error ? error.message : String(error) }; }
@@ -10193,7 +10208,7 @@ async function createDesktopSession(payload = {}, internal = {}) {
     },
   };
 }
-function supportsSessionSuggestions(record) {
+function supportsLocalDesktopContext(record) {
   return !isWebHost && record?.sessionKind === 'chat' && record.agentMode === 'local'
     && record.workModeId !== 'conversation' && !record.isSubAgent && !record.appTestRunId
     && !record.projectCreationMode && !record.channelRuntimePolicy && !isAppScopedSession(record);
@@ -10203,7 +10218,7 @@ const suggestionStarts = new Map();
 ipcMain.handle('agent:start-suggested-session', (event, { sessionId, toolUseId }) => {
   assertUpdateWorkAllowed();
   const source = getSessionRecord(sessionId);
-  if (!supportsSessionSuggestions(source)) throw new Error('此会话不支持后续任务。');
+  if (!supportsLocalDesktopContext(source)) throw new Error('此会话不支持后续任务。');
   const id = suggestionSessionId(sessionId, toolUseId);
   return runInKeyedQueue(suggestionStarts, id, async () => {
     const suggestion = findSessionSuggestion(source.history, toolUseId);
