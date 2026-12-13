@@ -17,6 +17,7 @@ const home = path.join(root, 'profile');
 const workspace = path.join(root, 'workspace');
 await fs.mkdir(workspace);
 const report = process.env.MOSS_ACCEPTANCE_OUTPUT;
+const mentionMode = process.argv.includes('--file-mentions');
 const recapMode = process.argv.includes('--recap');
 const stepMode = process.argv.includes('--conversation-step');
 const filterMode = process.argv.includes('--session-filter');
@@ -46,7 +47,7 @@ const model = createServer(async (req, res) => {
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw || '{}');
-  if ((stepMode || filterMode || planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
+  if ((mentionMode || stepMode || filterMode || planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
   const held = holdRequest(body);
   if (held === true) return;
   if (held) await held;
@@ -690,6 +691,39 @@ async function testMcpForm() {
   console.log('PASS Electron MCP forms: real stdio tool completion, typed accept, required fields, multi-select validation, decline, duplicate and foreign responses, same RPC ID in two sessions, Stop, timeout, reconnect and hook short circuit');
 }
 
+async function testFileMentions() {
+  await fs.writeFile(path.join(workspace, 'budget'), 'WRONG_PREFIX_MARKER');
+  await fs.writeFile(path.join(workspace, 'budget 预算.txt'), 'RIGHT_FILE_MARKER');
+  const create = async title => (await page.evaluate(p => window.agentDesktop.createSession(p), { title, workspace })).summary;
+  for (const queued of [false, true]) {
+    const session = await create(queued ? '队列文件引用' : '句中文件引用');
+    await openSession(session.title);
+    const field = page.locator('[data-session-composer-input]');
+    let release;
+    if (queued) {
+      holdRequest = body => body.stream && !release && new Promise(r => { release = r; });
+      await field.fill('等待当前轮次'); await field.press('Enter');
+      for (let i=0; i<300 && !release; i++) await page.waitForTimeout(50);
+      assert.ok(release);
+    }
+    const before = requests.length;
+    try {
+      await field.fill('读取  保留后文');
+      await field.evaluate(el => el.setSelectionRange(3,3));
+      await field.pressSequentially('@bud');
+      await page.locator('button[data-active]').filter({hasText:'budget 预算.txt'}).click();
+      assert.equal(await field.inputValue(), '读取 @"budget 预算.txt"  保留后文');
+      if (queued) await page.getByRole('button',{name:'加入队列',exact:true}).click();
+      else { await capture('01-文件引用'); await field.press('Enter'); }
+    } finally { holdRequest = () => false; release?.(); }
+    for (let i=0; i<300 && requests.length===before; i++) await page.waitForTimeout(50);
+    const messages = JSON.stringify(requests.slice(before).map(body=>body.messages));
+    assert.ok(messages.includes('RIGHT_FILE_MARKER') && messages.includes('保留后文'));
+    assert.ok(!messages.includes('WRONG_PREFIX_MARKER'));
+  }
+  console.log('PASS Electron file picker, caret suffix, immediate and queued model input');
+}
+
 async function testQueueNow() {
   const { summary } = await page.evaluate(workspace => window.agentDesktop.createSession({
     title: '队列验收', workspace, permissionMode: 'bypassPermissions',
@@ -996,6 +1030,7 @@ async function runPreviousMigrations() {
 try {
   await launch();
   if (process.argv.includes('--failure-preview')) await testFailurePreview();
+  else if (mentionMode) await testFileMentions();
   else if (stepMode) await testConversationStep();
   else if (filterMode) await testSessionFilter();
   else if (planReviewMode) await testPlanReview();
