@@ -64,6 +64,29 @@ test('file pagination distinguishes shown, total, zero matches and a page beyond
   expect(GrepTool.inputSchema.safeParse({ pattern: 'x', offset: -1 }).success).toBe(false)
 })
 
+test('line anchors handle Windows and Unix input while explicit carriage returns search raw endings', async () => {
+  const root = await fixture()
+  await writeFile(join(root, 'unix.fixture'), 'header\nKEY=on\nlast')
+  await writeFile(join(root, 'win.fixture'), 'header\r\nKEY=on\r\nlast')
+  const input = { pattern: '^KEY=on$', glob: '*.fixture' }
+  for (const mode of ['content', 'count', 'files_with_matches']) {
+    const { text } = await grep(root, { ...input, output_mode: mode })
+    for (const name of ['unix.fixture', 'win.fixture']) {
+      const suffix = mode === 'content' ? ':2:KEY=on' : mode === 'count' ? ':1' : ''
+      expect(text).toContain(name + suffix)
+    }
+  }
+  for (const pattern of ['\\r$', '\\x0D$', '\\x{D}$', '\r']) {
+    const { text } = await grep(root, { ...input, pattern })
+    expect(text).toContain('win.fixture')
+    expect(text).not.toContain('unix.fixture')
+  }
+  for (const pattern of ['last$', 'KEY=on\\r?\\nlast']) {
+    expect((await grep(root, { ...input, pattern, multiline: true })).data.numFiles).toBe(2)
+  }
+  expect((await grep(root, { ...input, pattern: 'missing$' })).data.numFiles).toBe(0)
+})
+
 test('count mode preserves full totals across pagination and names matching lines vs occurrences', async () => {
   const root = await fixture()
   const lines = await grep(root, { pattern: 'needle', output_mode: 'count', head_limit: 1 })

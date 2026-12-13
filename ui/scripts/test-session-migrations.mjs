@@ -18,6 +18,7 @@ const workspace = path.join(root, 'workspace');
 await fs.mkdir(workspace);
 const report = process.env.MOSS_ACCEPTANCE_OUTPUT;
 const terminalMode = process.argv.includes('--terminal-commands');
+const grepMode = process.argv.includes('--grep-crlf');
 const notebookMode = process.argv.includes('--notebook-range');
 const editorsMode = process.argv.includes('--open-editors');
 const questionMode = process.argv.includes('--question-replan');
@@ -51,7 +52,7 @@ const model = createServer(async (req, res) => {
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw || '{}');
-  if ((terminalMode || notebookMode || editorsMode || questionMode || mentionMode || stepMode || filterMode || planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
+  if ((grepMode || terminalMode || notebookMode || editorsMode || questionMode || mentionMode || stepMode || filterMode || planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
   const held = holdRequest(body);
   if (held === true) return;
   if (held) await held;
@@ -771,6 +772,26 @@ async function testTerminalCommands() {
   console.log('PASS Electron two real zsh terminals, scoped command history, failed exit, running output, one-time frozen approval, denial and close');
 }
 
+async function testGrepLineEndings() {
+  for (const [name, ending] of [['unix', '\n'], ['win', '\r\n']]) {
+    await fs.writeFile(path.join(workspace, name + '.fixture'), ['header', 'KEY=on', 'last'].join(ending));
+  }
+  const session = (await page.evaluate(args => window.agentDesktop.createSession(args), {workspace, title:'跨平台文件搜索'})).summary;
+  await openSession(session.title);
+  for (const mode of ['content', 'count', 'files_with_matches']) {
+    pendingTool = {name:'Grep', input:{pattern:'^KEY=on$', path:workspace, glob:'*.fixture', output_mode:mode}};
+    await page.evaluate(args => window.agentDesktop.send(args), {sessionId:session.id, prompt:'检查配置 ' + mode});
+    const result = requests.at(-1).messages.flatMap(m => Array.isArray(m.content) ? m.content : [])
+      .filter(block => block.type === 'tool_result').at(-1);
+    assert.ok(result && !result.is_error);
+    for (const name of ['unix.fixture', 'win.fixture']) {
+      const suffix = mode === 'content' ? ':2:KEY=on' : mode === 'count' ? ':1' : '';
+      assert.ok(JSON.stringify(result.content).includes(name + suffix));
+    }
+  }
+  console.log('PASS Electron Grep returns both LF and CRLF files in content, count and file-list modes');
+}
+
 async function testNotebookRange() {
   const file = path.join(workspace,'analysis.ipynb');
   const cells = Array.from({length:12},(_,i)=>({cell_type:'markdown',metadata:{},source:'MARK_CELL_' + (i+1) + '_ ' + (i===3 || i===4 ? 'brief' : 'x'.repeat(32000))}));
@@ -1229,6 +1250,7 @@ async function runPreviousMigrations() {
 try {
   await launch();
   if (process.argv.includes('--failure-preview')) await testFailurePreview();
+  else if (grepMode) await testGrepLineEndings();
   else if (terminalMode) await testTerminalCommands();
   else if (notebookMode) await testNotebookRange();
   else if (editorsMode) await testOpenEditors();

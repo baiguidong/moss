@@ -347,6 +347,10 @@ export const GrepTool = buildTool({
   ) {
     const absolutePath = path ? expandPath(path) : getCwd()
     const args = ['--hidden', '--with-filename']
+    // CRLF is a line ending unless the expression explicitly searches for its CR byte.
+    const searchesCarriageReturn = pattern.includes('\r') ||
+      /(?:^|[^\\])(?:\\\\)*\\(?:r|x0[dD]|u000[dD]|U0000000[dD]|[xuU]\{0*[dD]\})/.test(pattern)
+    if (!searchesCarriageReturn) args.push('--crlf')
 
     // Exclude VCS directories to avoid noise from version control metadata
     for (const dir of VCS_DIRECTORIES_TO_EXCLUDE) {
