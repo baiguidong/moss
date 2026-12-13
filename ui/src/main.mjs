@@ -4802,8 +4802,8 @@ async function rejectPendingQuestionRequestsForProject(projectId, message) {
   )));
 }
 
-async function requestAskUserQuestion(sessionRecord, input, form) {
-  if (form?.signal.aborted) return { action: 'cancel' };
+async function requestAskUserQuestion(sessionRecord, input, form, signal = form?.signal) {
+  if (signal?.aborted) return form ? {action:'cancel'} : {behavior:'deny',message:'请求已取消。'};
   if (!isWebHost && (!mainWindow || mainWindow.isDestroyed())) {
     if (form) return { action: 'cancel' };
     return {
@@ -4832,10 +4832,10 @@ async function requestAskUserQuestion(sessionRecord, input, form) {
       ...payload,
       validateForm: form?.validate,
       projectId: sessionRecord.projectId || null,
-      resolve: result => { form?.signal.removeEventListener('abort', cancel); resolve(result); },
+      resolve: result => { signal?.removeEventListener('abort', cancel); resolve(result); },
     };
     pendingQuestionRequests.set(payload.requestId, pending);
-    form?.signal.addEventListener('abort', cancel, { once: true });
+    signal?.addEventListener('abort', cancel, { once: true });
     emitToRenderer('agent:question-request', payload);
     if (sessionRecord.projectId) {
       emitSessionMeta(sessionRecord);
@@ -6609,6 +6609,20 @@ async function resolveAgentMailEventConnection(sessionRecord, activeMailTurn = n
 }
 
 async function handleMossHostEvent(event, sessionRecord) {
+  if (event?.type === 'terminal_commands') {
+    const workspace = sessionRecord?.workspace;
+    const available = () => supportsLocalDesktopContext(sessionRecord) && !sessionRecord.deleted && sessionRecord.workspace === workspace && !event.signal.aborted;
+    if (!available() || !terminalManager) return {ok:false,error:'当前会话无法分享终端。'};
+    const snapshot = terminalManager.snapshot(sessionRecord,event.input);
+    if (!snapshot.hasCommands) return {ok:true,message:snapshot.text};
+    const question = '将这些终端命令和输出分享给本会话的 Agent？';
+    const decision = await requestAskUserQuestion(sessionRecord,{
+      questions:[{question,header:'分享终端',multiSelect:false,options:[{label:'分享一次',description:'仅分享下面这份记录。',preview:snapshot.text}]}],
+      metadata:{source:'session:tool-permission',toolName:'getTerminalCommands'},
+    }, undefined, event.signal);
+    return available() && snapshot.valid() && decision.behavior === 'allow' && decision.updatedInput?.answers?.[question] === '分享一次'
+      ? {ok:true,message:snapshot.text} : {ok:false,error:'未分享终端记录。'};
+  }
   if (event?.type === 'open_editors') {
     const workspace = sessionRecord?.workspace;
     const enabled = () => !sessionRecord?.deleted && sessionRecord?.workspace === workspace && supportsLocalDesktopContext(sessionRecord) && desktopSettings.shareOpenEditors !== false;

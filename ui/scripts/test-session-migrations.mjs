@@ -17,6 +17,7 @@ const home = path.join(root, 'profile');
 const workspace = path.join(root, 'workspace');
 await fs.mkdir(workspace);
 const report = process.env.MOSS_ACCEPTANCE_OUTPUT;
+const terminalMode = process.argv.includes('--terminal-commands');
 const notebookMode = process.argv.includes('--notebook-range');
 const editorsMode = process.argv.includes('--open-editors');
 const questionMode = process.argv.includes('--question-replan');
@@ -50,7 +51,7 @@ const model = createServer(async (req, res) => {
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw || '{}');
-  if ((notebookMode || editorsMode || questionMode || mentionMode || stepMode || filterMode || planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
+  if ((terminalMode || notebookMode || editorsMode || questionMode || mentionMode || stepMode || filterMode || planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
   const held = holdRequest(body);
   if (held === true) return;
   if (held) await held;
@@ -118,7 +119,7 @@ async function launch() {
   const id = randomUUID();
   target = await launchTestInstance({ run: { id, directory: root, home }, executable: process.env.MOSS_TEST_ELECTRON || path.join(ui, 'node_modules/electron/dist/Electron.app/Contents/MacOS/Electron'),
     args: [ui], cwd: ui,
-    env: planReviewMode ? {...process.env, CLAUDE_CONFIG_DIR:path.join(root,"claude"), ENABLE_TOOL_SEARCH:"true"} : formMode ? { ...process.env, ENABLE_TOOL_SEARCH: 'true', MCP_ELICITATION_TIMEOUT: '12000' } : process.env,
+    env: terminalMode ? {...process.env,SHELL:'/bin/zsh'} : planReviewMode ? {...process.env, CLAUDE_CONFIG_DIR:path.join(root,"claude"), ENABLE_TOOL_SEARCH:"true"} : formMode ? { ...process.env, ENABLE_TOOL_SEARCH: 'true', MCP_ELICITATION_TIMEOUT: '12000' } : process.env,
     settings: { ...(formMode ? { mcp: { servers: { localform: { enabled: true, config: {
       type: 'stdio', command: process.execPath, args: [path.join(ui, 'tests/fixtures/mcp-form-server.mjs'), formLog, disconnectForm],
     } } } } } : {}), localModelEnabled: true, agentMode: 'local', language: 'chinese', model: 'test-model', apiKey: 'fixture', url: 'http://127.0.0.1:' + model.address().port + '/v1' },
@@ -698,6 +699,78 @@ async function testMcpForm() {
   console.log('PASS Electron MCP forms: real stdio tool completion, typed accept, required fields, multi-select validation, decline, duplicate and foreign responses, same RPC ID in two sessions, Stop, timeout, reconnect and hook short circuit');
 }
 
+async function testTerminalCommands() {
+  const create = async title => (await page.evaluate(p=>window.agentDesktop.createSession(p),{title,workspace,permissionMode:'bypassPermissions'})).summary;
+  const primary = await create('终端分享验收'), foreign = await create('隔离终端');
+  await openSession(primary.title);
+  const term = async session => {
+    const prior = new Set(browser.contexts().flatMap(c=>c.pages()));
+    await page.evaluate(id=>window.agentDesktop.ipcInvoke('terminal:open',{sessionId:id,action:'terminal'}),session.id);
+    let target;
+    for (let i=0;i<300 && !target;i++) {
+      target=browser.contexts().flatMap(c=>c.pages()).find(p=>!prior.has(p) && p.url().includes('window=terminal'));
+      if (!target) await page.waitForTimeout(50);
+    }
+    assert.ok(target,'missing terminal window');
+    await target.getByText('运行中',{exact:true}).waitFor();
+    await target.evaluate(() => {
+      window.shellEventTail = '';
+      window.mossTerminal.onData(({data})=>{ window.shellEventTail = (window.shellEventTail + data).slice(-8192); });
+    });
+    return target;
+  };
+  const command = async (target,line,marker) => {
+    const input = target.locator('.xterm-helper-textarea');
+    await input.pressSequentially(line); await input.press('Enter');
+    for (let i=0;i<400;i++) {
+      if (await fs.stat(path.join(workspace,marker)).then(()=>true,()=>false)) return;
+      await page.waitForTimeout(50);
+    }
+    throw new Error('Terminal command did not run: '+marker);
+  };
+  const a = await term(primary), b = await term(foreign);
+  await command(b,'print FOREIGN_OUTPUT; touch foreign-ran','foreign-ran');
+  await command(a,'print FAILED_TEST; touch failed-ran; false','failed-ran');
+  await a.waitForFunction(()=>window.shellEventTail.includes(';E;1\x07'));
+  await fs.writeFile(path.join(workspace,'later.txt'),'AFTER_APPROVAL_MARKER\n');
+  await command(a,'print RUNNING_BUILD; touch running; while [[ ! -f release ]]; do sleep 0.1; done; cat later.txt; touch done','running');
+  const ask = async () => {
+    pendingTool = {name:'getTerminalCommands',input:{}};
+    return page.evaluate(p=>window.agentDesktop.send(p),{sessionId:primary.id,prompt:'检查刚才的终端命令'});
+  };
+  const last = () => requests.at(-1).messages.flatMap(m=>Array.isArray(m.content)?m.content:[]).filter(b=>b.type==='tool_result').at(-1);
+  const review = page.getByText('分享近期终端命令和输出？',{exact:true});
+  const first = ask();
+  await review.waitFor();
+  const card = page.locator('section').filter({has:review}).last();
+  const frozen = await card.locator('pre').innerText();
+  const snapshot = JSON.parse(frozen);
+  assert.equal(snapshot.commands.length,2); assert.equal(snapshot.commands[0].running,true);
+  assert.equal(snapshot.commands[1].exitCode,1); assert.match(snapshot.commands[1].output,/FAILED_TEST/);
+  assert.doesNotMatch(frozen,/FOREIGN_OUTPUT|AFTER_APPROVAL_MARKER/);
+  await capture('05-终端分享审批');
+  await fs.writeFile(path.join(workspace,'release'),'');
+  for (let i=0;i<300 && !(await fs.stat(path.join(workspace,'done')).catch(()=>null));i++) await page.waitForTimeout(50);
+  await card.getByRole('button',{name:'分享一次',exact:true}).click(); await first;
+  const content = last().content;
+  assert.deepEqual(JSON.parse(typeof content === 'string' ? content : content[0].text),snapshot);
+  await page.getByText('近期终端命令 · 2 条',{exact:true}).last().click();
+  await page.getByText(/终端分享验收 · 退出码 1/).last().waitFor();
+  await capture('05-已分享的终端结果');
+  const second = ask(); await review.waitFor();
+  assert.match(await card.locator('pre').innerText(),/AFTER_APPROVAL_MARKER/);
+  await card.getByRole('button',{name:'拒绝',exact:true}).click(); await second;
+  assert.ok(last().is_error); assert.doesNotMatch(JSON.stringify(last()),/AFTER_APPROVAL_MARKER/);
+  const stale = ask(); await review.waitFor();
+  await a.close();
+  await card.getByRole('button',{name:'分享一次',exact:true}).click(); await stale;
+  assert.ok(last().is_error); assert.doesNotMatch(JSON.stringify(last()),/AFTER_APPROVAL_MARKER/);
+  await ask();
+  assert.match(JSON.stringify(last().content),/commands/);
+  assert.doesNotMatch(JSON.stringify(last().content),/FAILED_TEST|FOREIGN_OUTPUT|AFTER_APPROVAL_MARKER/);
+  console.log('PASS Electron two real zsh terminals, scoped command history, failed exit, running output, one-time frozen approval, denial and close');
+}
+
 async function testNotebookRange() {
   const file = path.join(workspace,'analysis.ipynb');
   const cells = Array.from({length:12},(_,i)=>({cell_type:'markdown',metadata:{},source:'MARK_CELL_' + (i+1) + '_ ' + (i===3 || i===4 ? 'brief' : 'x'.repeat(32000))}));
@@ -1156,6 +1229,7 @@ async function runPreviousMigrations() {
 try {
   await launch();
   if (process.argv.includes('--failure-preview')) await testFailurePreview();
+  else if (terminalMode) await testTerminalCommands();
   else if (notebookMode) await testNotebookRange();
   else if (editorsMode) await testOpenEditors();
   else if (questionMode) {

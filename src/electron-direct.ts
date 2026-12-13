@@ -36,6 +36,7 @@ import { assembleToolPool, getAllBaseTools } from './tools.js'
 import { TEAMMATE_MESSAGE_TAG } from './constants/xml.js'
 import { MossMailTool } from './tools/MossMailTool/MossMailTool.js'
 import { getPlan } from './utils/plans.js'
+import { TerminalCommandsTool } from './tools/MossTool/TerminalCommandsTool.js'
 import { OpenEditorsTool } from './tools/MossTool/OpenEditorsTool.js'
 import { SuggestSessionTool } from './tools/MossTool/SuggestSessionTool.js'
 import { createProjectMemoryTool, createProjectResultTool, type ProjectMemoryProvider, type ProjectResultProvider } from './tools/ProjectMemoryTool/ProjectMemoryTool.js'
@@ -1262,7 +1263,7 @@ export class ClaudeSession {
           ? assembled
           : applyChatToolFilter(assembled)
         const dynamicTools = [
-          ...(this.#opts.desktopContextEnabled ? [OpenEditorsTool] : []),
+          ...(this.#opts.desktopContextEnabled ? [OpenEditorsTool, TerminalCommandsTool] : []),
           ...(this.#opts.suggestionsEnabled ? [SuggestSessionTool] : []),
           ...(this.#opts.agentMailEnabled ? [MossMailTool] : []),
           ...(this.#opts.projectMemory ? [createProjectMemoryTool(this.#opts.projectMemory)] : []),

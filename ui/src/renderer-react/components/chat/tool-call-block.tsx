@@ -345,6 +345,17 @@ type ToolCallBlockProps = {
 
 export function ToolCallBlock(props: ToolCallBlockProps) {
   const { sessionId } = useToolDisplaySettings();
+  if (props.toolCall.toolName === 'getTerminalCommands' && props.result && !props.result.isError) {
+    try {
+      const snapshot = JSON.parse(props.result.content);
+      if (Array.isArray(snapshot.commands)) return <details data-tool-use-id={props.toolCall.toolUseId} className="px-2 py-1 text-xs">
+        <summary>近期终端命令 · {snapshot.commands.length} 条</summary>
+        {snapshot.commands.map((item, i) => <div key={i} className="mt-2"><div>{item.terminal} · {item.running ? '运行中' : '退出码 ' + item.exitCode}</div>
+          <pre className="max-h-56 overflow-auto whitespace-pre-wrap">{item.command}{'\n'}{item.output}</pre></div>)}
+        {snapshot.unreadableTerminals > 0 && <p>有 {snapshot.unreadableTerminals} 个终端无法识别命令边界。</p>}
+      </details>;
+    } catch { /* Older transcripts can contain plain text. */ }
+  }
   if (props.toolCall.toolName === 'getOpenEditors' && props.result && !props.result.isError) {
     const data = props.result.structuredResult as { files?: {path:string;active:boolean;unsaved:boolean;diff:boolean}[] } | undefined;
     if (Array.isArray(data?.files)) return <div data-tool-use-id={props.toolCall.toolUseId} className="space-y-1 px-2 py-1 text-xs">

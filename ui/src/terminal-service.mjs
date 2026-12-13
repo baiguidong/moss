@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { startTerminalConnection, terminalApps } from './apps/app-terminal.mjs';
 import path from 'node:path';
+import { boundTerminalHistory, createTerminalCommandHistory, terminalSnapshot } from './terminal-command-history.mjs';
 import { prepareTerminalShell } from './terminal-shell.mjs';
 
 const ACTION_TITLES = { terminal: '终端', new: '新会话', resume: '跟随会话', claude: 'Claude Code', codex: 'Codex', opencode: 'OpenCode' };
@@ -93,7 +94,7 @@ export function buildTerminalLaunch({
       ...(cliArgs.length ? [cliArgs.map(quoteShell).join(' ')] : []),
     ].join('\n');
   }
-  return { shell, args, cwd, env: terminalEnv, startup, extensions, title: `${ACTION_TITLES[action]} · ${session.title || 'Moss'}` };
+  return { shell, args, cwd, env: terminalEnv, startup, extensions, ...(action === 'terminal' && session.id ? {terminalSessionId:session.id} : {}), title: `${ACTION_TITLES[action]} · ${session.title || 'Moss'}` };
 }
 
 export function createTerminalManager({ loadPty = () => import('node-pty') } = {}) {
@@ -106,6 +107,7 @@ export function createTerminalManager({ loadPty = () => import('node-pty') } = {
   }
 
   function stopEntry(entry) {
+    entry.history = null;
     entry.requestId = null;
     const pty = entry.pty;
     entry.pty = null;
@@ -139,7 +141,13 @@ export function createTerminalManager({ loadPty = () => import('node-pty') } = {
         for (const extension of entry.launch.extensions || []) connections.push(await startTerminalConnection(extension));
         if (entry.requestId !== requestId || owner.isDestroyed()) { closeConnections(); return null; }
         const env = Object.assign({}, entry.launch.env, ...connections.map(item => item.env));
-        prepared = prepareTerminalShell({ ...entry.launch, env });
+        const { launch } = entry;
+        if (launch.terminalSessionId && path.basename(launch.shell) === 'zsh' && launch.startup) {
+          entry.history = createTerminalCommandHistory(launch.cwd, () => {
+            boundTerminalHistory([...windows.values()].filter(item => item.launch.terminalSessionId === launch.terminalSessionId));
+          });
+        }
+        prepared = prepareTerminalShell({ ...launch, env, startup:entry.history ? launch.startup + '\n' + entry.history.startup : launch.startup });
       } catch (error) { closeConnections(); throw error; }
       const { shell, args, cwd, env, title } = prepared;
       entry.cleanup = () => { closeConnections(); prepared.cleanup?.(); };
@@ -157,11 +165,16 @@ export function createTerminalManager({ loadPty = () => import('node-pty') } = {
         if (entry.pty === pty && !owner.isDestroyed()) owner.send(channel, { requestId, ...payload });
       };
       entry.subscriptions = [
-        pty.onData((data) => send('terminal:data', { data })),
+        pty.onData(data => {
+          if (entry.pty !== pty) return;
+          entry.history?.data(data);
+          send('terminal:data', {data});
+        }),
         pty.onExit(({ exitCode }) => {
           send('terminal:exit', { exitCode });
           if (entry.pty === pty) {
             entry.pty = null;
+            entry.history = null;
             entry.cleanup?.();
             entry.cleanup = null;
           }
@@ -171,7 +184,10 @@ export function createTerminalManager({ loadPty = () => import('node-pty') } = {
     },
     write(owner, { requestId, data } = {}) {
       const entry = getEntry(owner);
-      if (entry.requestId === requestId && typeof data === 'string') entry.pty?.write(data);
+      if (entry.requestId === requestId && typeof data === 'string') {
+        entry.history?.input();
+        entry.pty?.write(data);
+      }
     },
     resize(owner, { requestId, cols, rows } = {}) {
       const entry = getEntry(owner);
@@ -180,6 +196,10 @@ export function createTerminalManager({ loadPty = () => import('node-pty') } = {
     stop(owner, { requestId } = {}) {
       const entry = getEntry(owner);
       if (entry.requestId === requestId) stopEntry(entry);
+    },
+    snapshot(session, options) {
+      const entries = [...windows.values()].filter(entry => entry.pty && entry.launch.terminalSessionId === session.id && entry.launch.cwd === session.workspace);
+      return terminalSnapshot(entries, options);
     },
     dispose() {
       for (const entry of windows.values()) stopEntry(entry);
