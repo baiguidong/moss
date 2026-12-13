@@ -1,5 +1,6 @@
 "use client";
 
+import { isQuestionPause } from '../../../../../shared/question-pause';
 import * as React from "react";
 import { ChevronDown, Wrench } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -64,10 +65,10 @@ export function getExplorationSummary(
   return summary;
 }
 
-export function groupToolCallsForDisplay(toolCalls: ToolUseRenderMessage[]): ToolCallDisplayRun[] {
+export function groupToolCallsForDisplay(toolCalls: ToolUseRenderMessage[], results?: Map<string, ToolResultRenderMessage>): ToolCallDisplayRun[] {
   const runs: ToolCallDisplayRun[] = [];
   for (const toolCall of toolCalls) {
-    const kind = isExplorationToolCall(toolCall) ? "exploration" : "tools";
+    const kind = !isQuestionPause(results?.get(toolCall.toolUseId)) && isExplorationToolCall(toolCall) ? "exploration" : "tools";
     const current = runs.at(-1);
     if (current?.kind === kind) current.toolCalls.push(toolCall);
     else runs.push({ kind, toolCalls: [toolCall] });
@@ -277,7 +278,7 @@ export function ToolCallGroup({
   embedded = false,
   focusedToolUseId,
 }: Props) {
-  const runs = groupToolCallsForDisplay(toolCalls);
+  const runs = groupToolCallsForDisplay(toolCalls, resultMap);
 
   return (
     <div

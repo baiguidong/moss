@@ -1,4 +1,5 @@
 import { mossIconUrl } from '@/lib/moss-icon';
+import { isQuestionPause } from '../../../../../shared/question-pause';
 import { toolSourceLabel } from '../../../../../shared/tool-source.mjs';
 import { ImageGenerationCard } from './image-generation-card';
 import { handleMarkdownLinkClick } from '@/lib/markdown-links';
@@ -344,6 +345,9 @@ type ToolCallBlockProps = {
 
 export function ToolCallBlock(props: ToolCallBlockProps) {
   const { sessionId } = useToolDisplaySettings();
+  if (isQuestionPause(props.result)) {
+    return <div data-tool-use-id={props.toolCall.toolUseId} className="px-2 py-1 text-xs text-muted-foreground">{props.toolCall.displayName || props.toolCall.toolName} · 已跳过，等待按回答重新决定</div>;
+  }
   if (sessionId && props.toolCall.toolName === "suggestSession" && props.result && !props.result.isError && props.toolCall.status !== "error") {
     const { title, prompt } = getInputRecord(props.toolCall);
     if (typeof title === "string" && typeof prompt === "string" && prompt.trim()) {

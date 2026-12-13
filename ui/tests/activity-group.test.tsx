@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import React from 'react';
+import { QUESTION_PAUSE_RESULT } from '../../shared/question-pause';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import {
@@ -64,6 +65,22 @@ describe('merged activity group', () => {
     expect(markup).not.toContain('data-tool-call-chrome="row"');
     expect(markup).not.toContain('读取了 5 个文件');
     expect(markup).not.toContain('3 项失败');
+  });
+
+  it('reports a skipped command separately from completed operations and failures', () => {
+    const messages = buildMainChatRenderMessagesFromHistory([
+      {type:'user',uuid:'turn',prompt:'确认下一步'},
+      {type:'assistant',message:{content:['Read','Bash'].map(name=>({type:'tool_use',id:name,name,input:{}}))}},
+      {type:'user',message:{content:[{type:'tool_result',tool_use_id:'Read',content:'done'}]}},
+      {type:'user',tool_use_result:QUESTION_PAUSE_RESULT,message:{content:[{type:'tool_result',tool_use_id:'Bash',is_error:true,content:QUESTION_PAUSE_RESULT}]}},
+    ]);
+    const model = buildRenderModel(messages);
+    const group = model.renderItems.find(item=>item.kind==='tool_group')!;
+    if (group.kind !== 'tool_group') throw new Error('Missing group');
+    const markup = renderToStaticMarkup(<ActivityGroup {...group} resultMap={model.resultMap} childToolCallsByParent={model.childToolCallsByParent}/>);
+    expect(markup).toContain('1 项已跳过');
+    expect(markup).not.toContain('项失败');
+    expect(markup).not.toContain('执行了一条命令');
   });
 
   it('summarizes thinking and repeated tools in first-seen order', () => {

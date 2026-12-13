@@ -17,6 +17,7 @@ const home = path.join(root, 'profile');
 const workspace = path.join(root, 'workspace');
 await fs.mkdir(workspace);
 const report = process.env.MOSS_ACCEPTANCE_OUTPUT;
+const questionMode = process.argv.includes('--question-replan');
 const mentionMode = process.argv.includes('--file-mentions');
 const recapMode = process.argv.includes('--recap');
 const stepMode = process.argv.includes('--conversation-step');
@@ -47,7 +48,7 @@ const model = createServer(async (req, res) => {
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw || '{}');
-  if ((mentionMode || stepMode || filterMode || planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
+  if ((questionMode || mentionMode || stepMode || filterMode || planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
   const held = holdRequest(body);
   if (held === true) return;
   if (held) await held;
@@ -90,16 +91,20 @@ const model = createServer(async (req, res) => {
   }
   const tool = formToolCall ?? (write ? { name: 'Write', input: write } : body.stream && pendingTool && body.tools?.some(t => t.name === pendingTool.name) ? pendingTool : undefined);
   if (tool === pendingTool) pendingTool = null;
-  const block = tool ? { type: 'tool_use', id: randomUUID(), name: tool.name, input: {} } : { type: 'text', text: '' };
+
   const message = { id: randomUUID(), type: 'message', role: 'assistant', model: body.model, content: [], usage: { input_tokens: nextInputTokens, output_tokens: 1 } };
   if (body.stream) nextInputTokens = 1;
   if (!body.stream) { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify({ ...message, content: [{ type: 'text', text: answer }], stop_reason: 'end_turn' })); return; }
   const response = recapMode && JSON.stringify(body.messages?.at(-1)).includes('会话回顾')
     ? '已将发布目标改为预览版，构建已验证。下一步等待审批后签名。' : modelAnswer ?? answer;
   const events = [
-    { type: 'message_start', message }, { type: 'content_block_start', index: 0, content_block: block },
-    { type: 'content_block_delta', index: 0, delta: tool ? { type: 'input_json_delta', partial_json: JSON.stringify(tool.input) } : { type: 'text_delta', text: response } },
-    { type: 'content_block_stop', index: 0 }, { type: 'message_delta', delta: { stop_reason: tool ? 'tool_use' : 'end_turn', stop_sequence: null }, usage: { output_tokens: 6 } },
+    { type: 'message_start', message },
+    ...[tool, ...(tool?.following ?? [])].flatMap((item, index) => [
+      { type: 'content_block_start', index, content_block: item ? {type:'tool_use', id:randomUUID(), name:item.name, input:{}} : {type:'text',text:''} },
+      { type: 'content_block_delta', index, delta: item ? {type:'input_json_delta',partial_json:JSON.stringify(item.input)} : {type:'text_delta',text:response} },
+      { type: 'content_block_stop', index },
+    ]),
+    { type: 'message_delta', delta: { stop_reason: tool ? 'tool_use' : 'end_turn', stop_sequence: null }, usage: { output_tokens: 6 } },
     { type: 'message_stop' },
   ];
   res.setHeader('Content-Type', 'text/event-stream');
@@ -691,6 +696,41 @@ async function testMcpForm() {
   console.log('PASS Electron MCP forms: real stdio tool completion, typed accept, required fields, multi-select validation, decline, duplicate and foreign responses, same RPC ID in two sessions, Stop, timeout, reconnect and hook short circuit');
 }
 
+async function testQuestionReplan(streaming) {
+  await page.evaluate(value => window.agentDesktop.updateSettings({advanced:{moss_streaming_tool_execution:value}}), streaming);
+  const session = (await page.evaluate(p => window.agentDesktop.createSession(p), {
+    title:'回答后重新规划 ' + streaming, workspace, permissionMode:'bypassPermissions',
+  })).summary;
+  await openSession(session.title);
+  const marker = path.join(workspace, 'calls.txt');
+  await fs.rm(marker,{force:true});
+  await fs.writeFile(path.join(workspace,'parallel.txt'), 'PARALLEL_READ_OK');
+  const append = {name:'Bash',input:{command:'echo called >> calls.txt',description:'记录执行次数'}};
+  pendingTool = {name:'AskUserQuestion',input:{questions:[{header:'方向',question:'选择下一步？',multiSelect:false,
+    options:[{label:'A',description:'原计划'},{label:'B',description:'重新规划'}]}]},
+    following:[{name:'Read',input:{file_path:path.join(workspace,'parallel.txt')}},append]};
+  const field = page.locator('[data-session-composer-input]');
+  await field.fill('确认下一步'); await field.press('Enter');
+  await page.getByRole('radio',{name:'B',exact:true}).check();
+  await page.getByRole('button',{name:'提交',exact:true}).click();
+  await page.getByText(/已跳过，等待按回答重新决定/).first().waitFor();
+  await page.getByText(answer,{exact:true}).first().waitFor();
+  const results = requests.at(-1).messages.flatMap(m => Array.isArray(m.content) ? m.content.filter(c=>c.type==='tool_result') : []);
+  assert.equal(new Set(results.map(r=>r.tool_use_id)).size,3);
+  assert.equal(results.length,3);
+  assert.equal(results.filter(r=>r.is_error).length,1);
+  assert.match(JSON.stringify(results),/PARALLEL_READ_OK/);
+  assert.match(JSON.stringify(results),/B/);
+  await assert.rejects(fs.stat(marker), {code:'ENOENT'});
+  await openSession(session.title);
+  await page.getByText(/已跳过，等待按回答重新决定/).first().waitFor();
+  await capture('02-回答后重新规划');
+  pendingTool = append;
+  await page.evaluate(p=>window.agentDesktop.send(p),{sessionId:session.id,prompt:'按新计划执行一次'});
+  assert.equal(await fs.readFile(marker,'utf8'),'called\n');
+  console.log('PASS Electron answered question, parallel read, skipped side effect, restored history, explicit retry once');
+}
+
 async function testFileMentions() {
   await fs.writeFile(path.join(workspace, 'budget'), 'WRONG_PREFIX_MARKER');
   await fs.writeFile(path.join(workspace, 'budget 预算.txt'), 'RIGHT_FILE_MARKER');
@@ -1030,6 +1070,10 @@ async function runPreviousMigrations() {
 try {
   await launch();
   if (process.argv.includes('--failure-preview')) await testFailurePreview();
+  else if (questionMode) {
+    await testQuestionReplan(false);
+    await testQuestionReplan(true);
+  }
   else if (mentionMode) await testFileMentions();
   else if (stepMode) await testConversationStep();
   else if (filterMode) await testSessionFilter();
