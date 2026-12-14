@@ -21,7 +21,7 @@ import { windowsPathToPosixPath } from '../windowsPaths.js'
 import type { ShellProvider } from './shellProvider.js'
 
 /**
- * Returns a shell command to disable extended glob patterns for security.
+ * Disables extended glob patterns and keeps leading equals signs literal in zsh.
  * Extended globs (bash extglob, zsh EXTENDED_GLOB) can be exploited via
  * malicious filenames that expand after our security validation.
  *
@@ -32,20 +32,24 @@ import type { ShellProvider } from './shellProvider.js'
  *
  * When no shell prefix is set, we use the appropriate command for the detected shell.
  */
-function getDisableExtglobCommand(shellPath: string): string | null {
+function getShellOptionsCommand(shellPath: string): string | null {
+  const bash = shellPath.includes('bash')
+  const zsh = shellPath.includes('zsh')
+  const bashOptions = '\\builtin shopt -u extglob'
+  const zshOptions = '\\builtin setopt NO_EXTENDED_GLOB NO_EQUALS'
   // When CLAUDE_CODE_SHELL_PREFIX is set, the wrapper may use a different shell
   // than shellPath, so we include both bash and zsh commands
-  if (process.env.CLAUDE_CODE_SHELL_PREFIX) {
+  if (process.env.CLAUDE_CODE_SHELL_PREFIX || (bash && zsh)) {
     // Redirect both stdout and stderr because zsh's command_not_found_handler
     // writes to stdout instead of stderr
-    return '{ shopt -u extglob || setopt NO_EXTENDED_GLOB; } >/dev/null 2>&1 || true'
+    return `{ ${bashOptions} || ${zshOptions}; } >/dev/null 2>&1 || true`
   }
 
   // No shell prefix - use shell-specific command
-  if (shellPath.includes('bash')) {
-    return 'shopt -u extglob 2>/dev/null || true'
-  } else if (shellPath.includes('zsh')) {
-    return 'setopt NO_EXTENDED_GLOB 2>/dev/null || true'
+  if (bash) {
+    return `${bashOptions} 2>/dev/null || true`
+  } else if (zsh) {
+    return `${zshOptions} 2>/dev/null || true`
   }
   // Unknown shell - do nothing, we don't know the right command
   return null
@@ -169,9 +173,9 @@ export async function createBashShellProvider(
       }
 
       // Disable extended glob patterns for security (after sourcing user config to override)
-      const disableExtglobCmd = getDisableExtglobCommand(shellPath)
-      if (disableExtglobCmd) {
-        commandParts.push(disableExtglobCmd)
+      const shellOptions = getShellOptionsCommand(shellPath)
+      if (shellOptions) {
+        commandParts.push(shellOptions)
       }
 
       // When sourcing a file with aliases, they won't be expanded in the same command line
