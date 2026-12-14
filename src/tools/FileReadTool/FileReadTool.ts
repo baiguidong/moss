@@ -698,25 +698,24 @@ export const FileReadTool = buildTool({
       case 'text': {
         let content: string
 
-        if (data.file.content || data.file.truncatedByTokenCap) {
-          content =
-            memoryFileFreshnessPrefix(data) +
-            formatFileLines(data.file) +
-            (data.file.encodingIssue === 'oddUtf16'
-              ? '\n\n[This UTF-16LE file has an odd number of bytes. Its final byte is not shown. Edit will refuse it until its length is fixed; Write can replace it.]'
-              : '') +
-            (data.file.encodingIssue === 'invalidUtf8'
-              ? '\n\n[This file is not valid UTF-8. Undecodable bytes appear as U+FFFD. Edit and Write will refuse it. Preserve its encoding or ask before converting it.]'
-              : '') +
-            (shouldIncludeFileReadMitigation()
-              ? CYBER_RISK_MITIGATION_REMINDER
-              : '')
+        const { file } = data
+        if (file.content || file.truncatedByTokenCap) {
+          content = memoryFileFreshnessPrefix(data) + formatFileLines(file)
+        } else if (file.numLines > 0 && file.totalLines > 1) {
+          content = memoryFileFreshnessPrefix(data) + String(file.startLine)
+        } else if (file.numLines > 0 || file.totalLines === 0) {
+          content = '<system-reminder>Warning: the file exists but the contents are empty.</system-reminder>'
         } else {
-          // Determine the appropriate warning message
-          content =
-            data.file.totalLines === 0
-              ? '<system-reminder>Warning: the file exists but the contents are empty.</system-reminder>'
-              : `<system-reminder>Warning: the file exists but is shorter than the provided offset (${data.file.startLine}). The file has ${data.file.totalLines} lines.</system-reminder>`
+          content = `<system-reminder>Warning: the file exists but is shorter than the provided offset (${file.startLine}). The file has ${file.totalLines} lines.</system-reminder>`
+        }
+
+        if (file.encodingIssue === 'oddUtf16') {
+          content += '\n\n[This UTF-16LE file has an odd number of bytes. Its final byte is not shown. Edit will refuse it until its length is fixed; Write can replace it.]'
+        } else if (file.encodingIssue === 'invalidUtf8') {
+          content += '\n\n[This file is not valid UTF-8. Undecodable bytes appear as U+FFFD. Edit and Write will refuse it. Preserve its encoding or ask before converting it.]'
+        }
+        if ((file.content || file.truncatedByTokenCap) && shouldIncludeFileReadMitigation()) {
+          content += CYBER_RISK_MITIGATION_REMINDER
         }
 
         if (data.file.truncatedByTokenCap) {

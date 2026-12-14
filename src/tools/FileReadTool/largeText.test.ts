@@ -57,6 +57,28 @@ test('default size error, bounded first page, exact continuation, explicit range
   await expect(read({ limit: lines.length })).rejects.toThrow('Reduce limit')
 })
 
+for (const allow_large of [false, true]) {
+  test(`Read distinguishes an empty file, a selected blank line and EOF (allow_large=${allow_large})`, async () => {
+    const emptyWarning = '<system-reminder>Warning: the file exists but the contents are empty.</system-reminder>'
+    async function result(bytes: string | Buffer, offset: number, limit?: number) {
+      await writeFile(path, bytes)
+      ctx.readFileState.clear()
+      const { data } = await read({ allow_large, offset, limit })
+      return FileReadTool.mapToolResultToToolResultBlockParam(data, 'id').content
+    }
+    expect(await result('', 1)).toBe(emptyWarning)
+    expect(await result('\uFEFF', 1)).toBe(emptyWarning)
+    expect(await result('', 2)).toContain('shorter than the provided offset (2). The file has 1 lines.')
+    expect(await result('first\r\n', 2)).toBe('2')
+    expect(await result('\n', 1, 1)).toBe('1')
+    expect(await result('a\n\nb', 2, 1)).toBe('2')
+    expect(await result('a', 2)).toContain('shorter than the provided offset (2)')
+    const odd = await result(Buffer.from([0xff, 0xfe, 0x41]), 1)
+    expect(odd).toContain(emptyWarning)
+    expect(odd).toContain('odd number of bytes')
+  })
+}
+
 test('notebook cell ranges keep original IDs, budget only the selected cells and preserve full-read requirements', async () => {
   path = join(dir,'large.ipynb')
   const notebook = (sources: string[]) => JSON.stringify({metadata:{},cells:sources.map(source=>({cell_type:'markdown',source}))})
