@@ -194,6 +194,20 @@ it('skips already visited candidates across repeated breaks at the same timestam
   })
 })
 
+it('reconnects a cyclic parent to an earlier turn without repeating a message', () => {
+  const root = transcriptEntry(0)
+  const prior = transcriptEntry(100, root.uuid)
+  const turn = transcriptEntry(200)
+  const leaf = transcriptEntry(300, turn.uuid)
+  for (const parentUuid of [turn.uuid, leaf.uuid]) {
+    const broken = { ...turn, parentUuid }
+    const messages = [root, prior, broken, leaf]
+    expect(restoreChain(messages, leaf)).toEqual({ chain: messages, incomplete: false })
+  }
+  const isolated = { ...turn, parentUuid: turn.uuid }
+  expect(restoreChain([isolated], isolated)).toEqual({ chain: [isolated], incomplete: true })
+})
+
 it('keeps timestamp candidates when prefiltering a large transcript encounters a missing parent', async () => {
   const sessionId = randomUUID()
   const file = join(baseDir, sessionId + '.jsonl')

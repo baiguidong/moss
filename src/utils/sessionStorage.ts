@@ -1964,24 +1964,21 @@ export function buildConversationChain(
   let reachedSummary = false
   while (currentMsg) {
     reachedSummary ||= isCompactBoundaryMessage(currentMsg)
-    if (seen.has(currentMsg.uuid)) {
-      logError(
-        new Error(
-          `Cycle detected in parentUuid chain at message ${currentMsg.uuid}. Returning partial transcript.`,
-        ),
-      )
-      if (!reachedSummary) onIncomplete?.()
-      logEvent('tengu_chain_parent_cycle', {})
-      break
-    }
     seen.add(currentMsg.uuid)
     transcript.push(currentMsg)
     if (!currentMsg.parentUuid) break
     let parent: TranscriptMessage | undefined = messages.get(currentMsg.parentUuid)
-    if (!parent) {
+    if (!parent || seen.has(parent.uuid)) {
+      const cycle = parent !== undefined
       timeIndexes ??= new Map()
       parent = findTimestampParent(timeIndexes, messages, currentMsg, seen)
-      if (!parent && !reachedSummary) onIncomplete?.()
+      if (!parent) {
+        if (cycle) {
+          logError(new Error(`Cycle detected in parentUuid chain at message ${currentMsg.parentUuid}. Returning partial transcript.`))
+          logEvent('tengu_chain_parent_cycle', {})
+        }
+        if (!reachedSummary) onIncomplete?.()
+      }
     }
     currentMsg = parent
   }
@@ -3326,7 +3323,7 @@ function walkChainBeforeParse(buf: Buffer): Buffer {
   let chainBytes = 0
   let slot: number | undefined = leafSlot
   while (slot !== undefined) {
-    if (seen.has(slot)) break
+    if (seen.has(slot)) return buf
     seen.add(slot)
     chain.add(msgIdx[slot]!)
     chainBytes += msgIdx[slot + 1]! - msgIdx[slot]!
