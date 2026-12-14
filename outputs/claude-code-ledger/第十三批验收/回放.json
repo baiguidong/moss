@@ -1,0 +1,5518 @@
+{
+  "source": {
+    "commit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+    "sha256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+    "releases": 218,
+    "entries": 10182,
+    "issues": 10157
+  },
+  "officialPackages": {
+    "91": "sha512-RvSjgk4yKfwjByUK+r6LXHU0aXLse0omlWhBefiFJhCyNAB8sc3NHc3N7+7CPaBLC/s3MHf3AQHSYqi6V8ltuA==",
+    "101": "sha512-abVVCKMDKl9jHzgoUhhBVAQY2fKVdLt13ag5EEDlybRUCRL+rEAZfBxOdQnKZbzH1AUW5VwqiELeMHFauO51DQ==",
+    "108": "sha512-MSYnRJQNwPSlJrQZrbhyGGcvbVwJMkYqaH3VD3M4n4/3pH73spulZrCo1hZWxl5VaJRIJpc62AkEDGk0jlVjzA=="
+  },
+  "static": {
+    "91": {
+      "ranges": [
+        {
+          "name": "walk",
+          "offset": 11439744,
+          "length": 375,
+          "sha256": "e95a5f5401687db3e15c6e0de2484303bfa235ffa8da5821773ceaab943dda6e"
+        },
+        {
+          "name": "fallback",
+          "offset": 11440119,
+          "length": 261,
+          "sha256": "58f9aa763d0100b308ebf937e12bcb4db486373ec88439f5c81a91d5516093a4"
+        }
+      ],
+      "rea": "ev_b19e6aa75af24d61024c9c6ddb3084b048c26b085e07d4a3b294081ebcec8301"
+    },
+    "101": {
+      "ranges": [
+        {
+          "name": "walk",
+          "offset": 11719650,
+          "length": 375,
+          "sha256": "cdfc9c29addc75eaf93ced2139deb4f8cc5377f0d5cbc5e05127cad5f0a0c244"
+        },
+        {
+          "name": "fallback",
+          "offset": 11720025,
+          "length": 303,
+          "sha256": "63df1975f60a4f9f105caebec51d2d3229be362a6e046e71b27c1720292c48ad"
+        }
+      ],
+      "rea": "ev_97b804312d291a57d694b7fd6e649aa6a60fcc5a6396b4a73f0fd31dd0fbccaa"
+    },
+    "108": {
+      "ranges": [
+        {
+          "name": "walk",
+          "offset": 11635355,
+          "length": 390,
+          "sha256": "a8cc2d1e8b67043587ca6a5d2a992c685a18818f3cf5f48cbea0bb69b39a44ce"
+        },
+        {
+          "name": "fallback",
+          "offset": 11635745,
+          "length": 303,
+          "sha256": "5eac2065446a0378f12b1c5c1c16d192c48f612dcb2cbc7e8e0bbe167d1d52bd"
+        }
+      ],
+      "rea": "ev_03f6017b1c7c8a3b5d1b499f58196551401d9305cfce48f2037e9502fa450b1e"
+    },
+    "333 chain": {
+      "ranges": [
+        {
+          "name": "walk",
+          "offset": 326208732,
+          "length": 518,
+          "sha256": "3a024e1d46ed02433a10a7b262f56f3fc5817ffdcd39d18a1bdf0f76e26d3911"
+        },
+        {
+          "name": "fallback",
+          "offset": 320980387,
+          "length": 915,
+          "sha256": "3e21bc5eb26a15db853e4969c9a5973eb87e14bd98ea32c37b532ae2b1d07ef7"
+        }
+      ],
+      "rea": "ev_3d3e79c67b9fc93dc7d7ed4f089b081e72fa1ea6547a710abb6384532cfb2a31"
+    },
+    "333 skip": {
+      "ranges": [
+        {
+          "name": "reader",
+          "offset": 326263326,
+          "length": 13333,
+          "sha256": "dab5b8f27ed4a2d01ba0b36daa3da4455bff794eb44bbfb3b2290f647293939d"
+        },
+        {
+          "name": "oldreader",
+          "offset": 326258890,
+          "length": 2281,
+          "sha256": "f395f354bdf21f14f185b5381283678a70c6c1b88b19a97586919d4f2c862962"
+        }
+      ],
+      "rea": "ev_a8ff9595563d8d464c40c8fab4c05f8c951ca5340a09730bfa5d7813edb58247"
+    },
+    "101 and 333 anchors": {
+      "ranges": [
+        {
+          "name": "101",
+          "offset": 11732794,
+          "length": 3350,
+          "sha256": "eee6e3cc7215b7bdf05859b2d2993b498a5842a52a12751cbf746833f63fb444"
+        },
+        {
+          "name": "333",
+          "offset": 326288753,
+          "length": 13751,
+          "sha256": "0bf964770fd80813da16271d1162ab6d5508037a281ef24a13fc1999d89aa98a"
+        }
+      ],
+      "rea": "ev_2dae5f257f145a1d185b713f4f0ca33cdd0400a6ec3dd155778fef749aff29b3"
+    },
+    "333 timestamp selection": {
+      "ranges": [
+        {
+          "name": "latest",
+          "offset": 326208538,
+          "length": 194,
+          "sha256": "3ef9fc6deb5da0adc874557e9c42ac8e51a9df2bd364710090abdc22fe01a3b7"
+        },
+        {
+          "name": "byId",
+          "offset": 326314712,
+          "length": 2545,
+          "sha256": "7941278a0b2d7a7590396fc2da44762d710ab4f7446ddad64d7b2e8ef5ab6ec4"
+        },
+        {
+          "name": "fallback",
+          "offset": 326328500,
+          "length": 103,
+          "sha256": "5f57fc551ef98ea8d44513e0499c55300857fbd61b88f4afce432014c4fd9562"
+        }
+      ],
+      "rea": "ev_6f13b7fcb463fc77ce862210958d7b783ab9e2ab92d7c011c7c0a909f8f186f1"
+    }
+  },
+  "differential": [
+    {
+      "checks": 1200,
+      "seed": 337,
+      "phase": "gap"
+    },
+    {
+      "checks": 1200,
+      "seed": 337,
+      "phase": "self"
+    }
+  ],
+  "runs": {
+    "91 links": {
+      "capture": "ev_66802b863e5bde236f5a81426a4d23937177f2d246dfcbac8d18227689af59a5",
+      "result": {
+        "healthy": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "boundary": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "too-old": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "side": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "tie": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "unparseable": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "loop-two": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "future": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "latest-self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "by-id": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-boundary": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-too-old": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-side": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_SIDE",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-snapshot": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-tie": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_FIRST_TIE",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-future": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-bad-time": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "101 links": {
+      "capture": "ev_1a92e7c1d5b1cc71e2878f7824388eb0488ebc2da7a7c037e4838fdf0f82b562",
+      "result": {
+        "healthy": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "boundary": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "too-old": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "side": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "tie": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "unparseable": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "loop-two": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "future": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "latest-self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "by-id": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-boundary": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-too-old": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-side": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-snapshot": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-tie": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_FIRST_TIE",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-future": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-bad-time": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "108 links": {
+      "capture": "ev_41f48b803470eb3750833ffbfbbca2727f14209dca066f0e1f87befcce4b4e22",
+      "result": {
+        "healthy": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "boundary": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "too-old": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "side": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "tie": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_FIRST_TIE",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "unparseable": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "loop-two": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "future": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "latest-self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "by-id": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-boundary": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-too-old": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-side": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-snapshot": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-tie": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_FIRST_TIE",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-future": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-bad-time": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "333 links": {
+      "capture": "ev_2550d8021b5839e7395a40cb7a80d4c707c84798635e5a69361274df4435aec9",
+      "result": {
+        "healthy": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "boundary": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "too-old": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "side": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "tie": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_FIRST_TIE",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "unparseable": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "loop-two": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "future": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "latest-self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "by-id": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-boundary": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-too-old": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-side": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-snapshot": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-tie": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_FIRST_TIE",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-future": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-bad-time": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "346 links": {
+      "capture": "ev_86d5053b507da5bc7651c2a46f305ee21f100ef447ad854e03a36321a6390f80",
+      "result": {
+        "healthy": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "boundary": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "too-old": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "side": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "tie": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_FIRST_TIE",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "unparseable": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "loop-two": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "future": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "latest-self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "by-id": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-boundary": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-too-old": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-side": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-snapshot": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-tie": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_FIRST_TIE",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-future": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-bad-time": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "Moss before": {
+      "capture": "ev_1859eeeec3a56bd33c58dfd6db4155a4a77a7d1e65ecda876b2b34dc08ccf299",
+      "result": {
+        "healthy": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "boundary": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "too-old": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "side": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "tie": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "unparseable": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "loop-two": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "future": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "latest-self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "by-id": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-boundary": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-too-old": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-side": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-snapshot": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-tie": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-future": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-bad-time": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "Moss gaps": {
+      "capture": "ev_9bd3fff8facd9f06842bfa52c40e3dcca8c041348c4071a81b63e69c56e1399f",
+      "result": {
+        "healthy": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "boundary": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "too-old": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "side": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "tie": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "unparseable": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "loop-two": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "future": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "latest-self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "by-id": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-boundary": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-too-old": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-side": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-snapshot": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-tie": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_FIRST_TIE",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-future": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-bad-time": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "Moss cycles": {
+      "capture": "ev_c64bc3b0b966233300596b9f642156a09a29fb42e3d5d5cb421b3fa9f723755a",
+      "result": {
+        "healthy": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "boundary": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "too-old": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "side": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "tie": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_FIRST_TIE",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "unparseable": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "loop-two": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "future": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "latest-self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "by-id": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-boundary": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-too-old": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-side": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-snapshot": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-tie": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_FIRST_TIE",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-future": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-bad-time": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "Moss anchors": {
+      "capture": "ev_3fba057e493060becef523e3eada3934d768d5bea01a709be62a66d0f00a00a9",
+      "result": {
+        "healthy": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "boundary": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "too-old": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "side": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "tie": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_FIRST_TIE",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "unparseable": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "loop-two": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "future": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "latest-self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "by-id": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-boundary": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-too-old": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-side": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-snapshot": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-tie": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_FIRST_TIE",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-future": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing-bad-time": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "346 large links": {
+      "capture": "ev_e0fd43a2427aa6a31d53fb6c8978c8ad8d1acc85b71aef4a2398c4dcaed99ab0",
+      "result": {
+        "healthy": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "too-old": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "latest-self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "loop-two": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "by-id": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "Moss large links": {
+      "capture": "ev_18b71a88b428a4f5ed8e719055d802edb7fb3cf96773e955e12a919ed012c8d8",
+      "result": {
+        "healthy": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "too-old": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "latest-self": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "loop-two": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "by-id": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "91 branch": {
+      "capture": "ev_09e62d61a17ac02e5bb1cf7741d2871cc00964884fdb88736af52562521723d3",
+      "result": {
+        "later-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "write-order": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "tie-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "metadata-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "side-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "snapshot-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "loop-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-side-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-metadata-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "checkpoint": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "checkpoint-empty": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-cycle": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-order": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "101 branch": {
+      "capture": "ev_7dd09e77430349a311c4ff8d936db7a003f8c2b74225b9594acdd1818c6e47e5",
+      "result": {
+        "later-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "write-order": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "tie-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "metadata-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "side-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "snapshot-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "loop-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-side-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-metadata-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "checkpoint": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "checkpoint-empty": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-cycle": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-order": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "333 branch": {
+      "capture": "ev_df6a90ff2ead629e764784cee39fe6fc19192efd7a27df7e52119acf9c61a255",
+      "result": {
+        "later-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "write-order": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "tie-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "metadata-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "side-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "snapshot-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "loop-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-side-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-metadata-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "checkpoint": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "checkpoint-empty": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-cycle": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-order": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "346 branch": {
+      "capture": "ev_74b5a6fd4e687cd13dbf23a0b3b530f19ebc687acafd9ba49b386788a8d1426b",
+      "result": {
+        "later-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "write-order": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "tie-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "metadata-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "side-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "snapshot-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "loop-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-side-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-metadata-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "checkpoint": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "checkpoint-empty": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-cycle": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-order": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "Moss branch before": {
+      "capture": "ev_76e540ef2e57f5b413f0e03e26a3843147ffc016953234be457151ee535002d3",
+      "result": {
+        "later-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "write-order": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "tie-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "metadata-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "side-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "snapshot-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "loop-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-side-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-metadata-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "checkpoint": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "checkpoint-empty": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-cycle": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-order": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "Moss branch": {
+      "capture": "ev_3148a003b7e5409e8bcc2b5baeb7effe57670961873c11b032ba558fb4793a33",
+      "result": {
+        "later-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "write-order": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "tie-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "metadata-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "side-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "snapshot-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "loop-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-side-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-metadata-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "checkpoint": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "checkpoint-empty": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-cycle": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-order": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "346 large branch": {
+      "capture": "ev_c3242de52177a594fd8f07fb2ca73a69e40613d9b6344d7fd1c70711e323b8ca",
+      "result": {
+        "later-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "write-order": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "tie-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "metadata-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "side-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "snapshot-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "loop-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-side-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-metadata-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "checkpoint": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "checkpoint-empty": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-cycle": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-order": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "Moss large branch": {
+      "capture": "ev_ee4ff8341f1ccad4e4425b536fabc335e18906d7d24146716d66a45ad5464d70",
+      "result": {
+        "later-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "write-order": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "tie-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "metadata-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "side-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "snapshot-tail": {
+          "exit": 1,
+          "sent": [],
+          "error": "Failed to resume session: No valid conversation chain found in JSONL file\n"
+        },
+        "cycle-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "loop-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-side-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "cycle-metadata-tail": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "checkpoint": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "checkpoint-empty": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-cycle": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-order": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-branch": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "319 invalid timestamps": {
+      "capture": "ev_79923010821c6ce6d048a2eb176516a8aab7e3ae339da0d924eb77ce1ec8c394",
+      "result": {
+        "file-invalid": {
+          "exit": 1,
+          "sent": [],
+          "error": "No conversation found with session ID: cfde2e83-21ff-4227-bedf-7bfd1883add0\n"
+        },
+        "file-absent": {
+          "exit": 1,
+          "sent": [],
+          "error": "No conversation found with session ID: 0123d5b8-a401-4627-8a26-2a52d7db68b9\n"
+        },
+        "file-invalid-chain": {
+          "exit": 1,
+          "sent": [],
+          "error": "No conversation found with session ID: dd9b86fa-f4d6-4662-a279-afdb68226bd1\n"
+        },
+        "file-valid-root": {
+          "exit": 1,
+          "sent": [],
+          "error": "No conversation found with session ID: b0ee81e1-aded-477a-8ab1-404715a28b90\n"
+        },
+        "id-invalid": {
+          "exit": 1,
+          "sent": [],
+          "error": "No conversation found with session ID: ba10bf5b-3335-4e97-9ffd-3eaf6273317b\n"
+        },
+        "id-empty": {
+          "exit": 1,
+          "sent": [],
+          "error": "No conversation found with session ID: 51a2414a-a8fe-424d-8e3c-f7d0c47dff81\n"
+        },
+        "continue-invalid": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-empty": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-valid-root": {
+          "exit": 1,
+          "sent": [],
+          "error": "No conversation found with session ID: bb1dd8d1-4ce6-4965-9cf4-3a9e2a522706\n"
+        },
+        "continue-valid-root": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "Moss invalid timestamps before": {
+      "capture": "ev_7e1fa10156845e179bd2242803888dc6a022eb20827947fb03c18417d21a8f41",
+      "result": {
+        "file-invalid": {
+          "exit": 1,
+          "sent": [],
+          "error": "Failed to resume session: No valid conversation chain found in JSONL file\n"
+        },
+        "file-absent": {
+          "exit": 1,
+          "sent": [],
+          "error": "Failed to resume session: No valid conversation chain found in JSONL file\n"
+        },
+        "file-invalid-chain": {
+          "exit": 1,
+          "sent": [],
+          "error": "Failed to resume session: No valid conversation chain found in JSONL file\n"
+        },
+        "file-valid-root": {
+          "exit": 1,
+          "sent": [],
+          "error": "Failed to resume session: No valid conversation chain found in JSONL file\n"
+        },
+        "id-invalid": {
+          "exit": 1,
+          "sent": [],
+          "error": "No conversation found with session ID: c9749cc1-ec70-43ad-9fe0-df2dd7d8384b\n"
+        },
+        "id-empty": {
+          "exit": 1,
+          "sent": [],
+          "error": "No conversation found with session ID: f8fc01e7-82a7-41ba-a632-6ed09f9dd569\n"
+        },
+        "continue-invalid": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-empty": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-valid-root": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-valid-root": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "333 timestamps": {
+      "capture": "ev_57e827d29d218926b7c0be361b3bec308420d7f785022e71359be57e17b14e5c",
+      "result": {
+        "file-invalid": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-absent": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-invalid-chain": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-valid-root": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-invalid": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-empty": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-invalid": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-empty": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-valid-root": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-valid-root": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-compact": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-compact": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-compact": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-snapshot": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-snapshot": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-snapshot": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-mixed": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-mixed": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-metadata": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-metadata": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "346 timestamps": {
+      "capture": "ev_541d095e0e5ed872ca2eb3188d9369d80139fcb0559c3386fbe7720232c0ed9d",
+      "result": {
+        "file-invalid": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-absent": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-invalid-chain": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-valid-root": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-invalid": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-empty": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-invalid": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-empty": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-valid-root": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-valid-root": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-compact": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-compact": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-compact": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-snapshot": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-snapshot": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-snapshot": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-mixed": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-mixed": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-metadata": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-metadata": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "Moss timestamps before": {
+      "capture": "ev_841de90bb192d672724766728456b551ef987818fd59aead608718c03d5a1fd5",
+      "result": {
+        "file-invalid": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-absent": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-invalid-chain": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-valid-root": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-invalid": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-empty": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-invalid": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-empty": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-valid-root": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-valid-root": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-compact": {
+          "exit": 1,
+          "sent": [],
+          "error": "Failed to resume session: No valid conversation chain found in JSONL file\n"
+        },
+        "id-compact": {
+          "exit": 1,
+          "sent": [],
+          "error": "No conversation found with session ID: 707e2a4c-bbe5-487d-96fc-d5b957a484d5\n"
+        },
+        "continue-compact": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-snapshot": {
+          "exit": 1,
+          "sent": [],
+          "error": "Failed to resume session: No valid conversation chain found in JSONL file\n"
+        },
+        "id-snapshot": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-snapshot": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-mixed": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-mixed": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-metadata": {
+          "exit": 1,
+          "sent": [],
+          "error": "Failed to resume session: No valid conversation chain found in JSONL file\n"
+        },
+        "id-metadata": {
+          "exit": 1,
+          "sent": [],
+          "error": "No conversation found with session ID: 2e9d1872-7fbd-491e-9fc2-4b3d8face596\n"
+        }
+      }
+    },
+    "Moss timestamps": {
+      "capture": "ev_9c8c30307fa54c0760f77ec0b8f606929f21fc836e8915a41b6dfb9a76c9fedb",
+      "result": {
+        "file-invalid": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-absent": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-invalid-chain": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-valid-root": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-invalid": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-empty": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-invalid": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-empty": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-valid-root": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-valid-root": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-compact": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-compact": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-compact": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-snapshot": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-snapshot": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "continue-snapshot": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-mixed": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-mixed": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "file-metadata": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "id-metadata": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "Desktop before": {
+      "capture": "ev_fd1eb88e9431808a179fc341502a27571996463feea4dabbd201ff2d1e19369f",
+      "result": {
+        "healthy": {
+          "partialNotice": false,
+          "rootVisible": true,
+          "modelHistory": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "missing": {
+          "partialNotice": true,
+          "rootVisible": true,
+          "modelHistory": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "self": {
+          "partialNotice": true,
+          "rootVisible": true,
+          "modelHistory": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "too-old": {
+          "partialNotice": true,
+          "rootVisible": true,
+          "modelHistory": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        }
+      }
+    },
+    "Desktop gaps": {
+      "capture": "ev_d45985517bfa2b39cba9eeec460fe201813665f77c3afb4a6c527f7f72d7787f",
+      "result": {
+        "healthy": {
+          "partialNotice": false,
+          "rootVisible": true,
+          "modelHistory": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "missing": {
+          "partialNotice": false,
+          "rootVisible": true,
+          "modelHistory": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "self": {
+          "partialNotice": true,
+          "rootVisible": true,
+          "modelHistory": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "too-old": {
+          "partialNotice": true,
+          "rootVisible": true,
+          "modelHistory": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        }
+      }
+    },
+    "Desktop large gaps": {
+      "capture": "ev_6d75504a6e0bc13d45ed60ec7477b88140535e9e21891714d8f29613202f8a9f",
+      "result": {
+        "healthy": {
+          "partialNotice": false,
+          "rootVisible": true,
+          "modelHistory": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "missing": {
+          "partialNotice": false,
+          "rootVisible": true,
+          "modelHistory": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "self": {
+          "partialNotice": true,
+          "rootVisible": true,
+          "modelHistory": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "too-old": {
+          "partialNotice": true,
+          "rootVisible": true,
+          "modelHistory": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        }
+      }
+    },
+    "Desktop cycles": {
+      "capture": "ev_4cef8ec6b9e2927ac9313efa91bc3061a0d41acce9a3764460186a63b2ca654c",
+      "result": {
+        "healthy": {
+          "partialNotice": false,
+          "rootVisible": true,
+          "modelHistory": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "missing": {
+          "partialNotice": false,
+          "rootVisible": true,
+          "modelHistory": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "self": {
+          "partialNotice": false,
+          "rootVisible": true,
+          "modelHistory": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "too-old": {
+          "partialNotice": true,
+          "rootVisible": true,
+          "modelHistory": [
+            [
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        }
+      }
+    },
+    "Desktop branch before": {
+      "capture": "ev_a728dfab12a0562924733679e3a77e448dc2b0489bf4bee3a1a8946d37e35a79",
+      "result": {
+        "later-branch": {
+          "partialNotice": false,
+          "modelHistory": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "tie-branch": {
+          "partialNotice": false,
+          "modelHistory": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "cycle-tail": {
+          "partialNotice": false,
+          "modelHistory": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "loop-tail": {
+          "partialNotice": false,
+          "modelHistory": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        }
+      }
+    },
+    "Desktop branch": {
+      "capture": "ev_609226bd5ab2b0017e87e4b7f1689ed43d9945c16318c3b06a67030858050cc1",
+      "result": {
+        "later-branch": {
+          "partialNotice": false,
+          "modelHistory": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "tie-branch": {
+          "partialNotice": false,
+          "modelHistory": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "cycle-tail": {
+          "partialNotice": false,
+          "modelHistory": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "loop-tail": {
+          "partialNotice": false,
+          "modelHistory": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_CYCLE",
+              "MOSS_LINK_END",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        }
+      }
+    },
+    "Desktop timestamps": {
+      "capture": "ev_a38934649c38fdc5337c2a4b486345547551135dc1238eb9630f6e245e194619",
+      "result": {
+        "healthy": {
+          "partialNotice": false,
+          "modelHistory": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "compact": {
+          "partialNotice": false,
+          "modelHistory": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "snapshot": {
+          "partialNotice": false,
+          "modelHistory": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        },
+        "metadata": {
+          "partialNotice": false,
+          "modelHistory": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "scope": [
+    {
+      "id": "CC-144-3bfd2e7ab0",
+      "version": "2.1.144",
+      "lines": [
+        9595
+      ],
+      "official": "Renamed \"extra usage\" to \"usage credits\" across CLI copy; `/extra-usage` is now `/usage-credits` (old name still works)",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-161-210c5dc33b",
+      "version": "2.1.161",
+      "lines": [
+        9278
+      ],
+      "official": "Fixed `/usage-credits` starting a re-login for Team and Enterprise admins instead of pointing to the organization's usage settings page",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-174-5c2c04117a",
+      "version": "2.1.174",
+      "lines": [
+        9089
+      ],
+      "official": "Fixed the \"Fable 5 is now consuming usage credits\" banner incorrectly showing for enterprise accounts with usage-based billing",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-207-657ac08740",
+      "version": "2.1.207",
+      "lines": [
+        8586
+      ],
+      "official": "Fixed `/usage-credits` amount inputs silently stripping malformed values (e.g. a pasted timestamp) to digits; malformed amounts are now rejected with an error, and amounts over $1,000 require a typed confirmation",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-208-5a5ad6344b",
+      "version": "2.1.208",
+      "lines": [
+        8531
+      ],
+      "official": "Fixed `/upgrade` showing a login flow instead of the upgrade URL when the browser fails to open",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-211-65c7781910",
+      "version": "2.1.211",
+      "lines": [
+        8465
+      ],
+      "official": "Changed `/usage-credits` to ask for confirmation before sending a request to organization admins",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-219-5f1e8648f7",
+      "version": "2.1.219",
+      "lines": [
+        8205
+      ],
+      "official": "Fixed the Fable model row showing \"Requires usage credits\" for plans that include it, when a stale cache had baked the label in",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-221-485057f755",
+      "version": "2.1.221",
+      "lines": [
+        8186
+      ],
+      "official": "Changed fast mode to report on the stream when usage credits run out mid-session, instead of failing silently",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-222-501692dbda",
+      "version": "2.1.222",
+      "lines": [
+        8129
+      ],
+      "official": "Fixed `/usage-credits` on Team and Enterprise showing \"you've already sent a usage credit request\" for members whose earlier request was dismissed, blocking them from sending a new one",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-248-a39e135898",
+      "version": "2.1.248",
+      "lines": [
+        7464
+      ],
+      "official": "Added `/usage-credits` for Enterprise organizations billed through AWS Marketplace, self-serve Enterprise, and Enterprise trials, so members can request a higher usage limit from their admin",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-248-e5c800c955",
+      "version": "2.1.248",
+      "lines": [
+        7496
+      ],
+      "official": "Fixed rate-limit, usage, and fast-mode messages telling you to run `/usage-credits` when that command isn't available for your organization (e.g. hidden with `DISABLE_EXTRA_USAGE_COMMAND`)",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-251-7ce9abbc91",
+      "version": "2.1.251",
+      "lines": [
+        7411
+      ],
+      "official": "Fixed `/usage-credits` for Team and Enterprise members whose admin set the org's usage-credit limit to $0: it now offers to ask the admin instead of saying a cap was reached",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-251-f19fe69d3e",
+      "version": "2.1.251",
+      "lines": [
+        7421
+      ],
+      "official": "Fixed `claude --bg --model fable` on Max plans stopping to ask for usage credits while the interactive session on the same account still had Fable allowance",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-268-e870309ee0",
+      "version": "2.1.268",
+      "lines": [
+        6921
+      ],
+      "official": "Improved the \"Usage credits required for 1M context\" message to say that usage credits turned on mid-session take effect after restarting Claude Code",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-282-6a739e9abc",
+      "version": "2.1.282",
+      "lines": [
+        5911
+      ],
+      "official": "Fixed `/model` with a full Fable model id stopping at an API error instead of opening the usage-credits prompt when the plan needs usage credits that aren't turned on yet",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-284-f389930bf5",
+      "version": "2.1.284",
+      "lines": [
+        5713
+      ],
+      "official": "Fixed repeated calls to the plan-usage endpoint after it rate-limits or rejects your login: `/usage`, `/extra-usage` and IDE usage views now back off instead of re-asking",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-284-6dee3c8c9c",
+      "version": "2.1.284",
+      "lines": [
+        5739
+      ],
+      "official": "Fixed usage-limit warnings suggesting `/upgrade` to users already on the highest Max plan; the warnings and `/upgrade` itself now point at `/usage-credits` when it is available",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-288-d731f6e75e",
+      "version": "2.1.288",
+      "lines": [
+        5334
+      ],
+      "official": "Improved the `/usage-credits` message shown to Team and Enterprise members whose organization has turned off usage credit requests",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-295-7680c20b49",
+      "version": "2.1.295",
+      "lines": [
+        4839
+      ],
+      "official": "Improved headless `rate_limit_event` usage-limit warnings to say whether the account has extra usage turned on",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-300-c2b0822198",
+      "version": "2.1.300",
+      "lines": [
+        4435
+      ],
+      "official": "[VSCode] Fixed fast mode staying on after usage credits ran out, which made each request be refused and re-sent; it now turns off until you turn it back on, with an error notice",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-302-415708ec8c",
+      "version": "2.1.302",
+      "lines": [
+        4266
+      ],
+      "official": "Fixed prompt suggestions spending usage credits on models your plan pays for only with credits: they are now skipped after a reply billed to credits",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-314-1c492619ff",
+      "version": "2.1.314",
+      "lines": [
+        3736
+      ],
+      "official": "Fixed `/upgrade` opening the browser and starting a new login for plans billed through the App Store or Google Play; it now says where to change the plan",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-318-8cbfde7fa1",
+      "version": "2.1.318",
+      "lines": [
+        3480
+      ],
+      "official": "Fixed the \"Now using usage credits\" notice reappearing about every 30 seconds while a background subagent is running",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-321-a2bf541fcb",
+      "version": "2.1.321",
+      "lines": [
+        3200
+      ],
+      "official": "Fixed the \"Draws from usage credits\" note showing after a switch to Fable on Enterprise seats whose plan includes Fable",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-323-71b08e3ba5",
+      "version": "2.1.323",
+      "lines": [
+        2898
+      ],
+      "official": "Added an options menu (stop, switch to usage credits, upgrade) when a model needs usage credits that are turned off or used up",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-323-497c11db75",
+      "version": "2.1.323",
+      "lines": [
+        3034
+      ],
+      "official": "Fixed the \"Now using usage credits\" notice repeating or not showing past the weekly Fable limit when Claude Code made a quick side request on a smaller model, such as naming the session",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-323-c4ef7f9d94",
+      "version": "2.1.323",
+      "lines": [
+        3150
+      ],
+      "official": "[VSCode] Fixed the Fable usage warning in the VS Code and JetBrains panels naming usage credits when they're off or used up",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-326-d0f4dd8ee2",
+      "version": "2.1.326",
+      "lines": [
+        2435
+      ],
+      "official": "Fixed the automatic session recap being sent after a reply billed to usage credits; `/recap` still works",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-326-49c674facd",
+      "version": "2.1.326",
+      "lines": [
+        2558
+      ],
+      "official": "Fixed `/usage-credits` saying \"Request sent to your admin\" when the request was refused; people who have billing access themselves are now pointed to the usage settings page",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-328-987d3373b3",
+      "version": "2.1.328",
+      "lines": [
+        2081
+      ],
+      "official": "Fixed the error shown when usage credits run out mid-response, which named a rate limit",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-329-6878327384",
+      "version": "2.1.329",
+      "lines": [
+        1936
+      ],
+      "official": "Fixed `/usage-credits` asking Pro and Max users to log in again after opening the browser, and the link disappearing after 8 seconds if the browser doesn't open and a task stops for usage credits",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-329-0009d0eb1a",
+      "version": "2.1.329",
+      "lines": [
+        1937
+      ],
+      "official": "Fixed `/usage` saying usage credits are off when they had run out or reached the monthly limit, and `/model` not telling Pro and Max users when that limit blocks a model that runs on usage credits",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-329-92467cc1a2",
+      "version": "2.1.329",
+      "lines": [
+        1976
+      ],
+      "official": "Fixed `/passes` showing the wrong number of passes after a server error, and offering usage credits for sharing when no guest passes are left",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-331-24da040cae",
+      "version": "2.1.331",
+      "lines": [
+        1724
+      ],
+      "official": "[VSCode] Fixed the spend limit message telling Team and Enterprise members to run `/usage-credits`, which can't send a request to their admin from the panel",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-336-f605983876",
+      "version": "2.1.336",
+      "lines": [
+        732
+      ],
+      "official": "[VSCode] Fixed a closed 5-hour or weekly limit warning coming back in every new session while usage credits are off",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-336-d8b623770f",
+      "version": "2.1.336",
+      "lines": [
+        755
+      ],
+      "official": "[VSCode] Fixed `/btw` using usage credits before you agreed to it after a resume",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-339-19b59d01ad",
+      "version": "2.1.339",
+      "lines": [
+        394
+      ],
+      "official": "Fixed usage limit warnings that came too early on phones, and that never came in the terminal for Team and Enterprise members whose usage credits won't cover them",
+      "entryPoint": "官方订阅和用量"
+    },
+    {
+      "id": "CC-345-b72e280a96",
+      "version": "2.1.345",
+      "lines": [
+        93
+      ],
+      "official": "Added a notice for subscribers that fast mode draws from usage credits: at startup when it's on, and in `/fast`",
+      "entryPoint": "官方订阅和用量"
+    }
+  ]
+}
