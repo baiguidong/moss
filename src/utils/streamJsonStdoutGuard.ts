@@ -50,6 +50,7 @@ export function installStreamJsonStdoutGuard(): void {
     return
   }
   installed = true
+  const decoder = new TextDecoder('utf-8')
 
   originalWrite = process.stdout.write.bind(
     process.stdout,
@@ -61,7 +62,7 @@ export function installStreamJsonStdoutGuard(): void {
     cb?: (err?: Error | null) => void,
   ): boolean {
     const text =
-      typeof chunk === 'string' ? chunk : Buffer.from(chunk).toString('utf-8')
+      typeof chunk === 'string' ? chunk : decoder.decode(chunk, { stream: true })
 
     buffer += text
     let newlineIdx: number
@@ -90,6 +91,7 @@ export function installStreamJsonStdoutGuard(): void {
   registerCleanup(async () => {
     // Flush any partial line left in the buffer at shutdown. If it's a JSON
     // fragment it won't parse — divert it rather than drop it silently.
+    buffer += decoder.decode()
     if (buffer.length > 0) {
       if (originalWrite && isJsonLine(buffer)) {
         originalWrite(buffer + '\n')
