@@ -67,12 +67,39 @@ function addScopeToServers(
   return scopedServers
 }
 
+function isJsonObject(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+}
+
+// Editing the document must preserve fields and variable references that the
+// runtime's validated, expanded view of the server list does not contain.
+async function readProjectMcpDocument(): Promise<{
+  document: Record<string, unknown>
+  servers: Record<string, unknown>
+}> {
+  let text: string
+  try {
+    const bytes = await getFsImplementation().readFileBytes(join(getCwd(), '.mcp.json'), 2 * 1024 * 1024)
+    text = bytes.toString('utf8')
+  } catch (error) {
+    if (getErrnoCode(error) === 'ENOENT') return { document: {}, servers: {} }
+    throw error
+  }
+  if (!text.trim()) return { document: {}, servers: {} }
+  const document = safeParseJSON(text, false)
+  if (isJsonObject(document)) {
+    const { mcpServers = {} } = document
+    if (isJsonObject(mcpServers)) return { document, servers: mcpServers }
+  }
+  throw new Error('.mcp.json is malformed (not valid JSON, or mcpServers is not an object)')
+}
+
 /**
  * Internal utility: Write MCP config to .mcp.json file.
  * Preserves file permissions and flushes to disk before rename.
  * Uses the original path for rename (does not follow symlinks).
  */
-async function writeMcpjsonFile(config: McpJsonConfig): Promise<void> {
+async function writeMcpjsonFile(config: Record<string, unknown>): Promise<void> {
   const mcpJsonPath = join(getCwd(), '.mcp.json')
 
   // Read existing file permissions to preserve them
@@ -502,13 +529,6 @@ export async function addMcpConfig(
 
   // Check if server already exists in the target scope
   switch (scope) {
-    case 'project': {
-      const { servers } = getProjectMcpConfigsFromCwd()
-      if (servers[name]) {
-        throw new Error(`MCP server ${name} already exists in .mcp.json`)
-      }
-      break
-    }
     case 'user': {
       const globalConfig = getGlobalConfig()
       if (globalConfig.mcpServers?.[name]) {
@@ -532,21 +552,12 @@ export async function addMcpConfig(
   // Add based on scope
   switch (scope) {
     case 'project': {
-      const { servers: existingServers } = getProjectMcpConfigsFromCwd()
-
-      const mcpServers: Record<string, McpServerConfig> = {}
-      for (const [serverName, serverConfig] of Object.entries(
-        existingServers,
-      )) {
-        const { scope: _, ...configWithoutScope } = serverConfig
-        mcpServers[serverName] = configWithoutScope
+      const { document, servers } = await readProjectMcpDocument()
+      if (Object.hasOwn(servers, name)) {
+        throw new Error(`MCP server ${name} already exists in .mcp.json`)
       }
-      mcpServers[name] = validatedConfig
-      const mcpConfig = { mcpServers }
-
-      // Write back to .mcp.json
       try {
-        await writeMcpjsonFile(mcpConfig)
+        await writeMcpjsonFile({ ...document, mcpServers: { ...servers, [name]: validatedConfig } })
       } catch (error) {
         throw new Error(`Failed to write to .mcp.json: ${error}`)
       }
@@ -592,25 +603,13 @@ export async function removeMcpConfig(
 ): Promise<void> {
   switch (scope) {
     case 'project': {
-      const { servers: existingServers } = getProjectMcpConfigsFromCwd()
-
-      if (!existingServers[name]) {
+      const { document, servers } = await readProjectMcpDocument()
+      if (!Object.hasOwn(servers, name)) {
         throw new Error(`No MCP server found with name: ${name} in .mcp.json`)
       }
-
-      // Strip scope information when writing back to .mcp.json
-      const mcpServers: Record<string, McpServerConfig> = {}
-      for (const [serverName, serverConfig] of Object.entries(
-        existingServers,
-      )) {
-        if (serverName !== name) {
-          const { scope: _, ...configWithoutScope } = serverConfig
-          mcpServers[serverName] = configWithoutScope
-        }
-      }
-      const mcpConfig = { mcpServers }
+      const { [name]: removed, ...mcpServers } = servers
       try {
-        await writeMcpjsonFile(mcpConfig)
+        await writeMcpjsonFile({ ...document, mcpServers })
       } catch (error) {
         throw new Error(`Failed to remove from .mcp.json: ${error}`)
       }
@@ -655,8 +654,7 @@ export async function removeMcpConfig(
 
 /**
  * Get MCP configs from current directory only (no parent traversal).
- * Used by addMcpConfig and removeMcpConfig to modify the local .mcp.json file.
- * Exported for testing purposes.
+ * Returns the runtime view with expanded variables and validated entries.
  *
  * @returns Servers with scope information and any validation errors from current directory's .mcp.json
  */
