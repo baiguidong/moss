@@ -564,6 +564,7 @@ function wouldLoseAuthState(fresh: {
 export function saveGlobalConfig(
   updater: (currentConfig: GlobalConfig) => GlobalConfig,
 ): void {
+  if (invalidConfigAtExit !== undefined && invalidConfigAtExit === getGlobalMossFile()) return
   if (process.env.NODE_ENV === 'test') {
     const config = updater(TEST_GLOBAL_CONFIG_FOR_TESTING)
     // Skip if no changes (same reference returned)
@@ -1024,6 +1025,8 @@ function saveConfigWithLock<A extends object>(
 
 // Flag to track if config reading is allowed
 let configReadingAllowed = false
+// Stop shutdown callbacks from overwriting a global config rejected at startup.
+let invalidConfigAtExit: string | undefined
 
 export function enableConfigs(): void {
   if (configReadingAllowed) {
@@ -1055,6 +1058,60 @@ export function enableConfigs(): void {
  */
 function getConfigBackupDir(): string {
   return join(getMossConfigHomeDir(), 'backups')
+}
+
+function reportCorruptConfigBackup(file: string): void {
+  const fs = getFsImplementation()
+  // Try to backup the corrupted config file (only if not already backed up)
+  const fileBase = basename(file)
+  const corruptedBackupDir = getConfigBackupDir()
+
+  // Ensure backup directory exists
+  try {
+    fs.mkdirSync(corruptedBackupDir)
+  } catch (mkdirErr) {
+    const mkdirCode = getErrnoCode(mkdirErr)
+    if (mkdirCode !== 'EEXIST') {
+      throw mkdirErr
+    }
+  }
+
+  const existingCorruptedBackups = fs
+    .readdirStringSync(corruptedBackupDir)
+    .filter(f => f.startsWith(`${fileBase}.corrupted.`))
+
+  const currentContent = fs.readFileSync(file, { encoding: 'utf-8' })
+  for (const backup of existingCorruptedBackups) {
+    try {
+      if (fs.readFileSync(join(corruptedBackupDir, backup), { encoding: 'utf-8' }) === currentContent) {
+        process.stderr.write('The corrupted file has already been backed up.\n')
+        return
+      }
+    } catch {
+      // A previous copy may have disappeared since the listing.
+    }
+  }
+  const backupPath = join(corruptedBackupDir, `${fileBase}.corrupted.${Date.now()}`)
+  try {
+    fs.copyFileSync(file, backupPath)
+    logForDebugging(`Corrupted config backed up to: ${backupPath}`, { level: 'error' })
+    process.stderr.write(`The corrupted file has been backed up to: ${backupPath}\n`)
+  } catch (error) {
+    logForDebugging(`Could not back up corrupted config: ${error}`, { level: 'error' })
+  }
+}
+
+export function preserveInvalidConfigOnExit(error: ConfigParseError): string {
+  if (error.filePath !== getGlobalMossFile()) return ''
+  invalidConfigAtExit = error.filePath
+  try {
+    reportCorruptConfigBackup(error.filePath)
+  } catch (backupError) {
+    logForDebugging(`Could not back up corrupted config: ${backupError}`, { level: 'error' })
+  }
+  if (error.backupPath) return ''
+  const missing = error.backupPath === null ? 'No backup of this file was found.\n' : ''
+  return missing + `Fix the JSON in ${error.filePath}, or move the file aside to start with default settings.\n`
 }
 
 function configRestoreAdvice(file: string, backup: string): string {
@@ -1113,8 +1170,8 @@ function getConfig<A>(
 
     // Re-throw ConfigParseError if throwOnInvalid is true
     if (error instanceof ConfigParseError && throwOnInvalid) {
-      const backupPath = findConfigBackup(file, getConfigBackupDir())
-      if (backupPath) process.stderr.write(configRestoreAdvice(file, backupPath))
+      error.backupPath = findConfigBackup(file, getConfigBackupDir())
+      if (error.backupPath) process.stderr.write(configRestoreAdvice(file, error.backupPath))
       throw error
     }
 
@@ -1155,72 +1212,8 @@ function getConfig<A>(
         `\nClaude configuration file at ${file} is corrupted: ${error.message}\n`,
       )
 
-      // Try to backup the corrupted config file (only if not already backed up)
-      const fileBase = basename(file)
-      const corruptedBackupDir = getConfigBackupDir()
-
-      // Ensure backup directory exists
-      try {
-        fs.mkdirSync(corruptedBackupDir)
-      } catch (mkdirErr) {
-        const mkdirCode = getErrnoCode(mkdirErr)
-        if (mkdirCode !== 'EEXIST') {
-          throw mkdirErr
-        }
-      }
-
-      const existingCorruptedBackups = fs
-        .readdirStringSync(corruptedBackupDir)
-        .filter(f => f.startsWith(`${fileBase}.corrupted.`))
-
-      let corruptedBackupPath: string | undefined
-      let alreadyBackedUp = false
-
-      // Check if current corrupted content matches any existing backup
-      const currentContent = fs.readFileSync(file, { encoding: 'utf-8' })
-      for (const backup of existingCorruptedBackups) {
-        try {
-          const backupContent = fs.readFileSync(
-            join(corruptedBackupDir, backup),
-            { encoding: 'utf-8' },
-          )
-          if (currentContent === backupContent) {
-            alreadyBackedUp = true
-            break
-          }
-        } catch {
-          // Ignore read errors on backups
-        }
-      }
-
-      if (!alreadyBackedUp) {
-        corruptedBackupPath = join(
-          corruptedBackupDir,
-          `${fileBase}.corrupted.${Date.now()}`,
-        )
-        try {
-          fs.copyFileSync(file, corruptedBackupPath)
-          logForDebugging(
-            `Corrupted config backed up to: ${corruptedBackupPath}`,
-            {
-              level: 'error',
-            },
-          )
-        } catch {
-          // Ignore backup errors
-        }
-      }
-
-      // Notify user about corrupted config and available backup
+      reportCorruptConfigBackup(file)
       const backupPath = findConfigBackup(file, getConfigBackupDir())
-      if (corruptedBackupPath) {
-        process.stderr.write(
-          `The corrupted file has been backed up to: ${corruptedBackupPath}\n`,
-        )
-      } else if (alreadyBackedUp) {
-        process.stderr.write(`The corrupted file has already been backed up.\n`)
-      }
-
       if (backupPath) {
         process.stderr.write(configRestoreAdvice(file, backupPath))
       } else {
@@ -1273,6 +1266,7 @@ export function getCurrentProjectConfig(): ProjectConfig {
 export function saveCurrentProjectConfig(
   updater: (currentConfig: ProjectConfig) => ProjectConfig,
 ): void {
+  if (invalidConfigAtExit !== undefined && invalidConfigAtExit === getGlobalMossFile()) return
   if (process.env.NODE_ENV === 'test') {
     const config = updater(TEST_PROJECT_CONFIG_FOR_TESTING)
     // Skip if no changes (same reference returned)

@@ -37,6 +37,7 @@ export function isAbortError(e: unknown): boolean {
  * Includes the file path and the default configuration that should be used
  */
 export class ConfigParseError extends Error {
+  backupPath?: string | null
   filePath: string
   defaultConfig: unknown
 

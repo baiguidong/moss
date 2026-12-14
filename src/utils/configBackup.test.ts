@@ -83,3 +83,22 @@ test('startup accepts a blank global config only when there is no backup to reco
   expect(recoverable.exit).not.toBe(0)
   expect(recoverable.stderr).toContain('moss.json.backup.200')
 })
+
+test('shutdown after invalid startup configuration preserves the file through both kinds of config save', async () => {
+  const source = '{"projects":{"unfinished"'
+  writeFileSync(file, source)
+  const child = Bun.spawn([process.execPath, '-e', `
+    import { mock } from 'bun:test'
+    mock.module('color-diff-napi', () => ({ ColorDiff: {}, ColorFile: {}, getSyntaxTheme: () => ({}) }))
+    const { enableConfigs, preserveInvalidConfigOnExit, saveGlobalConfig, saveCurrentProjectConfig } = await import('./src/utils/config.ts')
+    try { enableConfigs() } catch (error) {
+      process.stderr.write(preserveInvalidConfigOnExit(error))
+      saveGlobalConfig(config => ({ ...config, numStartups: 77 }))
+      saveCurrentProjectConfig(config => ({ ...config, hasTrustDialogAccepted: true }))
+      process.exitCode = 1
+    }
+  `], { env: { ...process.env, NODE_ENV: 'production', MOSS_CONFIG_DIR: root }, stderr: 'pipe', stdout: 'ignore' })
+  expect(await child.exited).toBe(1)
+  expect(await new Response(child.stderr).text()).toContain('move the file aside')
+  expect(await Bun.file(file).text()).toBe(source)
+})

@@ -6,7 +6,7 @@ import { getIsNonInteractiveSession } from 'src/bootstrap/state.js'
 import { shutdownLspServerManager } from '../services/lsp/manager.js'
 import { applyExtraCACertsFromConfig } from '../utils/caCertsConfig.js'
 import { registerCleanup } from '../utils/cleanupRegistry.js'
-import { enableConfigs, recordFirstStartTime } from '../utils/config.js'
+import { enableConfigs, preserveInvalidConfigOnExit, recordFirstStartTime } from '../utils/config.js'
 import { logForDebugging } from '../utils/debug.js'
 import { detectCurrentRepository } from '../utils/detectRepository.js'
 import { logForDiagnosticsNoPII } from '../utils/diagLogs.js'
@@ -14,7 +14,7 @@ import { initJetBrainsDetection } from '../utils/envDynamic.js'
 import { ConfigParseError } from '../utils/errors.js'
 // showInvalidConfigDialog is dynamically imported in the error path to avoid loading React at init
 import {
-  gracefulShutdownSync,
+  gracefulShutdown,
   setupGracefulShutdown,
 } from '../utils/gracefulShutdown.js'
 import {
@@ -131,10 +131,9 @@ export const init = memoize(async (): Promise<void> => {
       // The dialog breaks JSON consumers (e.g. desktop marketplace plugin
       // manager running `plugin marketplace list --json` in a VM sandbox).
       if (getIsNonInteractiveSession()) {
-        process.stderr.write(
-          `Configuration error in ${error.filePath}: ${error.message}\n`,
-        )
-        gracefulShutdownSync(1)
+        const advice = preserveInvalidConfigOnExit(error)
+        process.stderr.write(`Configuration error in ${error.filePath}: ${error.message}\n${advice}`)
+        await gracefulShutdown(1)
         return
       }
 
