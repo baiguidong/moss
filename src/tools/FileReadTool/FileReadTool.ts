@@ -243,6 +243,10 @@ const inputSchema = lazySchema(() =>
       .describe(
         `Page range for PDF files (e.g., "1-5", "3", "10-20"). Only applicable to PDF files. Maximum ${PDF_MAX_PAGES_PER_READ} pages per request.`,
       ),
+  }).overwrite(input => {
+    // Normalize the parsed execution input before page validation and hooks.
+    if (input.pages?.trim() === '') delete input.pages
+    return input
   }),
 )
 type InputSchema = ReturnType<typeof inputSchema>

@@ -16,6 +16,7 @@ import {
   type ToolUseContext,
 } from '../Tool.js'
 import { getTools } from '../tools.js'
+import { FILE_READ_TOOL_NAME } from '../tools/FileReadTool/prompt.js'
 import { createAbortController } from '../utils/abortController.js'
 import { createFileStateCacheWithSizeLimit } from '../utils/fileStateCache.js'
 import { logError } from '../utils/log.js'
@@ -133,13 +134,17 @@ export async function startMCPServer(
         updateAttributionState: () => {},
       }
 
-      // TODO: validate input types with zod
       try {
         if (!tool.isEnabled()) {
           throw new Error(`Tool ${name} is not enabled`)
         }
+        // Read uses its schema to normalize optional arguments before validation.
+        const input =
+          tool.name === FILE_READ_TOOL_NAME
+            ? tool.inputSchema.parse(args)
+            : (args ?? {})
         const validationResult = await tool.validateInput?.(
-          (args as never) ?? {},
+          input as never,
           toolUseContext,
         )
         if (validationResult && !validationResult.result) {
@@ -148,7 +153,7 @@ export async function startMCPServer(
           )
         }
         const finalResult = await tool.call(
-          (args ?? {}) as never,
+          input as never,
           toolUseContext,
           hasPermissionsToUseTool,
           createAssistantMessage({
