@@ -1,0 +1,1137 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 1632,
+      "id": "CC-181-548e8afe39",
+      "version": "2.1.181",
+      "official": "Fixed Write/Edit producing 0-byte or truncated files on network drives and cloud-synced folders",
+      "lines": [
+        8987
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 3064,
+      "id": "CC-251-59880cb0c3",
+      "version": "2.1.251",
+      "official": "[VSCode] Fixed the sign-in screen's \"Bedrock, Foundry, or Vertex\" button opening the docs at the top of the page instead of the third-party provider setup section",
+      "lines": [
+        7450
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3336,
+      "id": "CC-261-9d3e06a386",
+      "version": "2.1.261",
+      "official": "[VSCode] Fixed the sign-in screen appearing despite the Disable Login Prompt setting when Claude Code reports no login or a request fails for lack of one",
+      "lines": [
+        7141
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3813,
+      "id": "CC-274-1d15dee541",
+      "version": "2.1.274",
+      "official": "[VSCode] Fixed sign-ins and sign-outs made in a terminal not showing until a reload after `CLAUDE_CONFIG_DIR` changed in the Environment Variables setting",
+      "lines": [
+        6555
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4317,
+      "id": "CC-282-e910f6fec7",
+      "version": "2.1.282",
+      "official": "[VSCode] Fixed an editor tab's sign-in screen hanging silently after the extension host restarts; it now shows the \"stopped responding\" notice too",
+      "lines": [
+        5967
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4480,
+      "id": "CC-284-106bb4b2d9",
+      "version": "2.1.284",
+      "official": "[VSCode] Fixed sign-in waiting up to a minute for the Python extension after a window reload",
+      "lines": [
+        5776
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4613,
+      "id": "CC-285-a85b5353e1",
+      "version": "2.1.285",
+      "official": "[VSCode] Fixed sign-in staying on the authorization-code step after going back and choosing the same sign-in method again",
+      "lines": [
+        5681
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6326,
+      "id": "CC-317-71ce021074",
+      "version": "2.1.317",
+      "official": "[VSCode] Fixed the sign-in screen opening when a request is blocked for its region or network",
+      "lines": [
+        3627
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6402,
+      "id": "CC-318-31a1b2929a",
+      "version": "2.1.318",
+      "official": "[VSCode] Fixed a window whose sign-in the organization's settings refuse starting a new Claude Code process in the background every minute",
+      "lines": [
+        3536
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7857,
+      "id": "CC-329-63ce0ee165",
+      "version": "2.1.329",
+      "official": "[VSCode] Fixed being signed out of Claude Code in every window and terminal when the sign-in server took 10 to 30 seconds to answer the extension's token refresh",
+      "lines": [
+        2039
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8134,
+      "id": "CC-331-f27e7fa9a7",
+      "version": "2.1.331",
+      "official": "[VSCode] Improved the sign-in screen to say when it opened because a request was refused",
+      "lines": [
+        1764
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8279,
+      "id": "CC-332-8e7a54483a",
+      "version": "2.1.332",
+      "official": "[VSCode] Fixed a sign-in that failed with no error message returning to the sign-in screen with nothing shown, and an authentication error still looking current after you signed in again in that tab",
+      "lines": [
+        1626
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8487,
+      "id": "CC-333-73fe7838ff",
+      "version": "2.1.333",
+      "official": "[VSCode] Fixed \"Sign in again\" opening the sign-in screen while the logout was still running, which could remove a new sign-in",
+      "lines": [
+        1415
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8501,
+      "id": "CC-333-a128c7b7ff",
+      "version": "2.1.333",
+      "official": "[VSCode] Fixed the sign-in screen's start error blinking, showing twice and staying after the sign-in, and made its errors announced to screen readers",
+      "lines": [
+        1429
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8695,
+      "id": "CC-334-97e2806c15",
+      "version": "2.1.334",
+      "official": "[VSCode] Fixed the sign-in screen briefly appearing over a working sign-in after a settings change",
+      "lines": [
+        1079
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8965,
+      "id": "CC-336-1a592de3c4",
+      "version": "2.1.336",
+      "official": "[VSCode] Added a \"Try again\" button to the sign-in screen's error box, which checks again whether Claude Code starts and who is signed in",
+      "lines": [
+        713
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8968,
+      "id": "CC-336-1d57c74d0f",
+      "version": "2.1.336",
+      "official": "[VSCode] Added a \"Sign in again\" link to the error shown after your organization's sign-in has ended",
+      "lines": [
+        716
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9037,
+      "id": "CC-336-75b0b24b99",
+      "version": "2.1.336",
+      "official": "[VSCode] Changed the panel to wait for Claude Code's sign-in check: with an API key the sign-in screen no longer shows first; signed out, the chat view shows until the check answers",
+      "lines": [
+        786
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9151,
+      "id": "CC-337-25a9295806",
+      "version": "2.1.337",
+      "official": "[VSCode] Fixed errors about a missing sign-in to your organization's gateway suggesting `/login`, which doesn't start it in the panel, and added \"Try again\" when organization settings can't load",
+      "lines": [
+        600
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1298,
+      "id": "CC-154-7f17ff2151",
+      "version": "2.1.154",
+      "official": "`claude agents`: `/logout` now signs you out instead of being sent to a background session",
+      "lines": [
+        9381
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1758,
+      "id": "CC-193-3e99bcaf1e",
+      "version": "2.1.193",
+      "official": "Fixed `/model` and other client-data-gated UI showing stale/empty state immediately after `/login`",
+      "lines": [
+        8853
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2498,
+      "id": "CC-229-d8618a7ca7",
+      "version": "2.1.229",
+      "official": "Fixed `/model` rejecting Sonnet/Opus 1M for claude.ai subscribers using a custom `ANTHROPIC_BASE_URL` gateway",
+      "lines": [
+        7996
+      ],
+      "status": "范围外"
+    }
+  ],
+  "reference": {
+    "sha256": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12",
+    "ranges": [
+      {
+        "name": "save",
+        "offset": 315201927,
+        "length": 4149,
+        "sha256": "2ccc38b0493ccd4b326ebf8ee80f1702fad80d605485262f409e3e14fce80d6b"
+      },
+      {
+        "name": "errors",
+        "offset": 314643012,
+        "length": 179,
+        "sha256": "c87a3b0256b7424d5526fecd428e5208a2b715cfa26dcdb57f577287f71de84e"
+      },
+      {
+        "name": "options",
+        "offset": 315196491,
+        "length": 217,
+        "sha256": "f88757926057b0aec455834f956c8d0480ec4158186bb89cef640a39637240fc"
+      },
+      {
+        "name": "ignore",
+        "offset": 314649074,
+        "length": 89,
+        "sha256": "b002b25adbd95d85b8a4b24b6209d0552e75a95308a8d8974b3f5087097c6c77"
+      },
+      {
+        "name": "recover",
+        "offset": 315188485,
+        "length": 287,
+        "sha256": "f9947abb8f66436b6b1c00dd614a3095fb6cfce93e709626a33a86118e5578e1"
+      },
+      {
+        "name": "copy",
+        "offset": 315190680,
+        "length": 1069,
+        "sha256": "d719e777d9e5ba1f5fb9ef27e92e4d3d22f4d7685e7481279efa670371d09570"
+      },
+      {
+        "name": "mismatch",
+        "offset": 315192117,
+        "length": 184,
+        "sha256": "eafebda883c8248647e5b10814a1a522d13acf2a905b203845b6c80f34700428"
+      },
+      {
+        "name": "restore",
+        "offset": 315192671,
+        "length": 623,
+        "sha256": "e3f7acef137311a018bd154b10419899f931a4b3d5526db5472238ea600cc55a"
+      },
+      {
+        "name": "limits",
+        "offset": 314646428,
+        "length": 102,
+        "sha256": "9df143e3417d22a8017eccb4671311bd8fb347a7ee6dd924be6e37a0b8cc3adf"
+      },
+      {
+        "name": "replace",
+        "offset": 314648318,
+        "length": 192,
+        "sha256": "a003152cbb31010eac1c5cae4c930989ee0545ee037f133543f4a870117cbd04"
+      }
+    ]
+  },
+  "staticAnalysis": "ev_387dd9e386e643c32f124a17b860d70a24e45d0ae4887a04d264f13071aef344",
+  "sessions": {
+    "333": {
+      "rea": "ev_9254525a5e9a78578e8e2a243f45c5b934f3cf887c70b45091e2ada8f6ffdd96",
+      "results": {
+        "rename-ENOSPC": {
+          "error": "ENOSPC",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-ENOSPC": {
+          "error": "ENOSPC",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-ENOSPC-create": {
+          "error": "ENOSPC",
+          "content": null,
+          "temps": []
+        },
+        "rename-EIO": {
+          "error": "EIO",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EIO": {
+          "error": "EIO",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EIO-create": {
+          "error": "EIO",
+          "content": null,
+          "temps": []
+        },
+        "rename-EDQUOT": {
+          "error": "EDQUOT",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EDQUOT": {
+          "error": "EDQUOT",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EDQUOT-create": {
+          "error": "EDQUOT",
+          "content": null,
+          "temps": []
+        },
+        "rename-EFBIG": {
+          "error": "EFBIG",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EFBIG": {
+          "error": "EFBIG",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EFBIG-create": {
+          "error": "EFBIG",
+          "content": null,
+          "temps": []
+        },
+        "rename-EINVAL": {
+          "error": "EINVAL",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EINVAL": {
+          "error": "EINVAL",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EINVAL-create": {
+          "error": "EINVAL",
+          "content": null,
+          "temps": []
+        },
+        "rename-EACCES": {
+          "error": "EACCES",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EACCES": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EACCES-create": {
+          "error": "EACCES",
+          "content": null,
+          "temps": []
+        },
+        "rename-EPERM": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EPERM": {
+          "error": "EPERM",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EPERM-create": {
+          "error": "EPERM",
+          "content": null,
+          "temps": []
+        },
+        "rename-EBUSY": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EBUSY": {
+          "error": "EBUSY",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EBUSY-create": {
+          "error": "EBUSY",
+          "content": null,
+          "temps": []
+        },
+        "rename-EEXIST": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EEXIST": {
+          "error": "EEXIST",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EEXIST-create": {
+          "error": "EEXIST",
+          "content": null,
+          "temps": []
+        },
+        "rename-EXDEV": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EXDEV": {
+          "error": "EXDEV",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EXDEV-create": {
+          "error": "EXDEV",
+          "content": null,
+          "temps": []
+        },
+        "rename-ENOENT": {
+          "error": "ENOENT",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-ENOENT": {
+          "error": "ENOENT",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-ENOENT-create": {
+          "error": "ENOENT",
+          "content": null,
+          "temps": []
+        },
+        "rename-EROFS": {
+          "error": "EROFS",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EROFS": {
+          "error": "EROFS",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EROFS-create": {
+          "error": "EROFS",
+          "content": null,
+          "temps": []
+        },
+        "interrupted-EBUSY": {
+          "error": "EIO",
+          "content": "original-file",
+          "temps": []
+        },
+        "torn-EBUSY": {
+          "error": "EIO",
+          "content": "third-party",
+          "temps": [
+            "new value"
+          ]
+        },
+        "replaced-EBUSY": {
+          "error": "EIO",
+          "content": "third-party",
+          "temps": [
+            "new value"
+          ]
+        },
+        "interrupted-EBUSY-create": {
+          "error": "EIO",
+          "content": null,
+          "temps": []
+        }
+      }
+    },
+    "before": {
+      "rea": "ev_b08716bc91ec68427e44b4553a2e5f347639fb889aa7c969837acbb4193a9a1c",
+      "results": {
+        "rename-ENOSPC": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-ENOSPC": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-ENOSPC-create": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "rename-EIO": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EIO": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EIO-create": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "rename-EDQUOT": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EDQUOT": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EDQUOT-create": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "rename-EFBIG": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EFBIG": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EFBIG-create": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "rename-EINVAL": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EINVAL": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EINVAL-create": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "rename-EACCES": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EACCES": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EACCES-create": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "rename-EPERM": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EPERM": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EPERM-create": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "rename-EBUSY": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EBUSY": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EBUSY-create": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "rename-EEXIST": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EEXIST": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EEXIST-create": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "rename-EXDEV": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EXDEV": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EXDEV-create": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "rename-ENOENT": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-ENOENT": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-ENOENT-create": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "rename-EROFS": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EROFS": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EROFS-create": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "interrupted-EBUSY": {
+          "error": "EIO",
+          "content": "new",
+          "temps": []
+        },
+        "torn-EBUSY": {
+          "error": "EIO",
+          "content": "third-party",
+          "temps": []
+        },
+        "replaced-EBUSY": {
+          "error": "EIO",
+          "content": "third-party",
+          "temps": []
+        },
+        "interrupted-EBUSY-create": {
+          "error": "EIO",
+          "content": "new",
+          "temps": []
+        }
+      }
+    },
+    "guard": {
+      "rea": "ev_a0be370b937c5e0a353606dd4f82ac5234726e46e6caf411d552238c60b32f15",
+      "results": {
+        "rename-ENOSPC": {
+          "error": "ENOSPC",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-ENOSPC": {
+          "error": "ENOSPC",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-ENOSPC-create": {
+          "error": "ENOSPC",
+          "content": null,
+          "temps": []
+        },
+        "rename-EIO": {
+          "error": "EIO",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EIO": {
+          "error": "EIO",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EIO-create": {
+          "error": "EIO",
+          "content": null,
+          "temps": []
+        },
+        "rename-EDQUOT": {
+          "error": "EDQUOT",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EDQUOT": {
+          "error": "EDQUOT",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EDQUOT-create": {
+          "error": "EDQUOT",
+          "content": null,
+          "temps": []
+        },
+        "rename-EFBIG": {
+          "error": "EFBIG",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EFBIG": {
+          "error": "EFBIG",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EFBIG-create": {
+          "error": "EFBIG",
+          "content": null,
+          "temps": []
+        },
+        "rename-EINVAL": {
+          "error": "EINVAL",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EINVAL": {
+          "error": "EINVAL",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EINVAL-create": {
+          "error": "EINVAL",
+          "content": null,
+          "temps": []
+        },
+        "rename-EACCES": {
+          "error": "EACCES",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EACCES": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EACCES-create": {
+          "error": "EACCES",
+          "content": null,
+          "temps": []
+        },
+        "rename-EPERM": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EPERM": {
+          "error": "EPERM",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EPERM-create": {
+          "error": "EPERM",
+          "content": null,
+          "temps": []
+        },
+        "rename-EBUSY": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EBUSY": {
+          "error": "EBUSY",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EBUSY-create": {
+          "error": "EBUSY",
+          "content": null,
+          "temps": []
+        },
+        "rename-EEXIST": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EEXIST": {
+          "error": "EEXIST",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EEXIST-create": {
+          "error": "EEXIST",
+          "content": null,
+          "temps": []
+        },
+        "rename-EXDEV": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EXDEV": {
+          "error": "EXDEV",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EXDEV-create": {
+          "error": "EXDEV",
+          "content": null,
+          "temps": []
+        },
+        "rename-ENOENT": {
+          "error": "ENOENT",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-ENOENT": {
+          "error": "ENOENT",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-ENOENT-create": {
+          "error": "ENOENT",
+          "content": null,
+          "temps": []
+        },
+        "rename-EROFS": {
+          "error": "EROFS",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EROFS": {
+          "error": "EROFS",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EROFS-create": {
+          "error": "EROFS",
+          "content": null,
+          "temps": []
+        },
+        "interrupted-EBUSY": {
+          "error": "EIO",
+          "content": "new",
+          "temps": []
+        },
+        "torn-EBUSY": {
+          "error": "EIO",
+          "content": "third-party",
+          "temps": []
+        },
+        "replaced-EBUSY": {
+          "error": "EIO",
+          "content": "third-party",
+          "temps": []
+        },
+        "interrupted-EBUSY-create": {
+          "error": "EIO",
+          "content": "new",
+          "temps": []
+        }
+      }
+    },
+    "recover": {
+      "rea": "ev_19c90602173cea112e0fae4a7e01260350a2efa963c2865afb561ee0ca7a66e6",
+      "results": {
+        "rename-ENOSPC": {
+          "error": "ENOSPC",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-ENOSPC": {
+          "error": "ENOSPC",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-ENOSPC-create": {
+          "error": "ENOSPC",
+          "content": null,
+          "temps": []
+        },
+        "rename-EIO": {
+          "error": "EIO",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EIO": {
+          "error": "EIO",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EIO-create": {
+          "error": "EIO",
+          "content": null,
+          "temps": []
+        },
+        "rename-EDQUOT": {
+          "error": "EDQUOT",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EDQUOT": {
+          "error": "EDQUOT",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EDQUOT-create": {
+          "error": "EDQUOT",
+          "content": null,
+          "temps": []
+        },
+        "rename-EFBIG": {
+          "error": "EFBIG",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EFBIG": {
+          "error": "EFBIG",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EFBIG-create": {
+          "error": "EFBIG",
+          "content": null,
+          "temps": []
+        },
+        "rename-EINVAL": {
+          "error": "EINVAL",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EINVAL": {
+          "error": "EINVAL",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EINVAL-create": {
+          "error": "EINVAL",
+          "content": null,
+          "temps": []
+        },
+        "rename-EACCES": {
+          "error": "EACCES",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EACCES": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EACCES-create": {
+          "error": "EACCES",
+          "content": null,
+          "temps": []
+        },
+        "rename-EPERM": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EPERM": {
+          "error": "EPERM",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EPERM-create": {
+          "error": "EPERM",
+          "content": null,
+          "temps": []
+        },
+        "rename-EBUSY": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EBUSY": {
+          "error": "EBUSY",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EBUSY-create": {
+          "error": "EBUSY",
+          "content": null,
+          "temps": []
+        },
+        "rename-EEXIST": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EEXIST": {
+          "error": "EEXIST",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EEXIST-create": {
+          "error": "EEXIST",
+          "content": null,
+          "temps": []
+        },
+        "rename-EXDEV": {
+          "error": null,
+          "content": "new value",
+          "temps": []
+        },
+        "temp-EXDEV": {
+          "error": "EXDEV",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EXDEV-create": {
+          "error": "EXDEV",
+          "content": null,
+          "temps": []
+        },
+        "rename-ENOENT": {
+          "error": "ENOENT",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-ENOENT": {
+          "error": "ENOENT",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-ENOENT-create": {
+          "error": "ENOENT",
+          "content": null,
+          "temps": []
+        },
+        "rename-EROFS": {
+          "error": "EROFS",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EROFS": {
+          "error": "EROFS",
+          "content": "original-file",
+          "temps": []
+        },
+        "temp-EROFS-create": {
+          "error": "EROFS",
+          "content": null,
+          "temps": []
+        },
+        "interrupted-EBUSY": {
+          "error": "EIO",
+          "content": "original-file",
+          "temps": []
+        },
+        "torn-EBUSY": {
+          "error": "EIO",
+          "content": "third-party",
+          "temps": [
+            "new value"
+          ]
+        },
+        "replaced-EBUSY": {
+          "error": "EIO",
+          "content": "third-party",
+          "temps": [
+            "new value"
+          ]
+        },
+        "interrupted-EBUSY-create": {
+          "error": "EIO",
+          "content": null,
+          "temps": []
+        }
+      }
+    }
+  },
+  "prior": "第三十七批验收",
+  "platformsPending": [
+    "Windows",
+    "Linux",
+    "真实网络挂载"
+  ],
+  "pendingRows": [
+    567,
+    1889,
+    3682,
+    5755,
+    6197,
+    6339,
+    9509,
+    3851
+  ]
+}
