@@ -1,0 +1,1765 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 160,
+      "id": "CC-92-0418747c30",
+      "version": "2.1.92",
+      "official": "Fixed accidental feedback survey submissions from auto-pilot keypresses and consecutive-prompt digit collisions",
+      "lines": [
+        10704
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 268,
+      "id": "CC-98-dbc3022eb1",
+      "version": "2.1.98",
+      "official": "Fixed feedback survey rendering when dismissed",
+      "lines": [
+        10593
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 352,
+      "id": "CC-105-ed81a5095a",
+      "version": "2.1.105",
+      "official": "Fixed feedback survey shortcut keys firing when typed at the end of a longer prompt",
+      "lines": [
+        10490
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 452,
+      "id": "CC-111-ad2654adfe",
+      "version": "2.1.111",
+      "official": "Fixed feedback surveys appearing back-to-back after dismissing one",
+      "lines": [
+        10386
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1006,
+      "id": "CC-141-c6eae5788a",
+      "version": "2.1.141",
+      "official": "Fixed pressing Enter after typing a feedback survey rating digit submitting it as a chat message instead of the rating",
+      "lines": [
+        9740
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1140,
+      "id": "CC-144-bb8c4b9bf4",
+      "version": "2.1.144",
+      "official": "The post-survey follow-up hint now appears after every non-dismiss survey response with context-aware copy, making it easier to share more detail via /feedback.",
+      "lines": [
+        9640
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1615,
+      "id": "CC-179-5f0891dedf",
+      "version": "2.1.179",
+      "official": "Fixed the feedback survey capturing a single-digit reply as a session rating immediately after a turn completes",
+      "lines": [
+        9021
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4010,
+      "id": "CC-280-6d614f01ff",
+      "version": "2.1.280",
+      "official": "Fixed the session feedback survey showing no hover highlight on light and ANSI themes",
+      "lines": [
+        6187
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6234,
+      "id": "CC-316-327ed99e0b",
+      "version": "2.1.316",
+      "official": "Fixed the Enterprise survey card taking a typed 1 or 0 after a short pause; a typed answer now needs Enter",
+      "lines": [
+        3671
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6535,
+      "id": "CC-319-0fb4dc1c25",
+      "version": "2.1.319",
+      "official": "[VSCode] Fixed a click on the survey or \"Report a problem\" buttons sending the unfinished prompt",
+      "lines": [
+        3444
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8684,
+      "id": "CC-334-15c07e18c3",
+      "version": "2.1.334",
+      "official": "Changed the survey's question on sharing the session transcript: Yes is now y then Tab",
+      "lines": [
+        1065
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9142,
+      "id": "CC-337-42586d424e",
+      "version": "2.1.337",
+      "official": "[VSCode] Fixed the session survey losing a typed note, and thanking you for it, when sending fails",
+      "lines": [
+        591
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 146,
+      "id": "CC-91-da85d13bdf",
+      "version": "2.1.91",
+      "official": "`/feedback` now explains why it's unavailable instead of disappearing from the slash menu",
+      "lines": [
+        10727
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 380,
+      "id": "CC-108-0bee46c85e",
+      "version": "2.1.108",
+      "official": "Fixed `/feedback` retry: pressing Enter to resubmit after a failure now works without first editing the description",
+      "lines": [
+        10450
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 977,
+      "id": "CC-141-cf63fbe24b",
+      "version": "2.1.141",
+      "official": "`/feedback` can now include recent sessions (last 24 hours or 7 days) for issues spanning more than the current session",
+      "lines": [
+        9711
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1220,
+      "id": "CC-149-e5cf4a5174",
+      "version": "2.1.149",
+      "official": "Improved `/feedback` reports to include the conversation that happened before context compaction, making issues from earlier in long sessions easier to triage",
+      "lines": [
+        9524
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2517,
+      "id": "CC-229-cf3646d759",
+      "version": "2.1.229",
+      "official": "[VSCode] \"Report a problem\" and `/bug` now open the built-in feedback dialog instead of a retired survey link",
+      "lines": [
+        8015
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2555,
+      "id": "CC-232-bb58173dd1",
+      "version": "2.1.232",
+      "official": "`/feedback` and `/bug` now open immediately when invoked while Claude is responding, instead of waiting for the turn to finish",
+      "lines": [
+        7964
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2913,
+      "id": "CC-247-9642f69b09",
+      "version": "2.1.247",
+      "official": "Added the `SendFeedback` tool: when something goes wrong in a session, Claude can draft a feedback report for you to review and send from `/feedback` (turn off with the `feedbackDrafts` setting)",
+      "lines": [
+        7511
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3038,
+      "id": "CC-251-32bd04ba7e",
+      "version": "2.1.251",
+      "official": "Fixed disabled `/bug` and `/share` reporting that `/feedback` was disabled; tips, `/help`, and refusal messages no longer suggest `/feedback` when an org policy or env var turns it off",
+      "lines": [
+        7424
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3475,
+      "id": "CC-268-ca2f48300e",
+      "version": "2.1.268",
+      "official": "Fixed the `/bug` and `/feedback` description field showing no cursor when the terminal's native cursor is enabled",
+      "lines": [
+        6899
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3729,
+      "id": "CC-273-bca77e399c",
+      "version": "2.1.273",
+      "official": "Changed `/bug` and `/feedback` reports to include only model-behavior params (model, system prompt, tools) from the last API request, omitting request metadata and `CLAUDE_CODE_EXTRA_BODY` fields",
+      "lines": [
+        6630
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4252,
+      "id": "CC-282-22b000417c",
+      "version": "2.1.282",
+      "official": "Added a scrollbar to the `/feedback` drafts list in fullscreen mode; it appears while the mouse is over the list",
+      "lines": [
+        5902
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4741,
+      "id": "CC-287-8067825db1",
+      "version": "2.1.287",
+      "official": "Fixed /feedback and /bug: the pre-filled GitHub issue no longer includes your recent error messages, and the confirmation screen now lists them as part of the report",
+      "lines": [
+        5403
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5114,
+      "id": "CC-292-24968c7040",
+      "version": "2.1.292",
+      "official": "Fixed `/bug`, `/share` and `/feedback <text>` starting over after Ctrl+O or Ctrl+Z while a report was being sent, and closing as cancelled after it had been sent",
+      "lines": [
+        4972
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5928,
+      "id": "CC-309-29effa3c61",
+      "version": "2.1.309",
+      "official": "Fixed feedback saying \"try again later\" when your organization does not accept feedback; it now shows the server's reason and where to report a bug",
+      "lines": [
+        4011
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5969,
+      "id": "CC-309-a3961a99ba",
+      "version": "2.1.309",
+      "official": "[VSCode] Fixed the feedback error showing only an HTTP status when your organization does not accept feedback",
+      "lines": [
+        4052
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6019,
+      "id": "CC-311-f7f7b67de4",
+      "version": "2.1.311",
+      "official": "Fixed the feedback draft card showing its 1/2/0 and Esc shortcuts while the prompt has text, when those keys act on the prompt instead of the card",
+      "lines": [
+        3894
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6436,
+      "id": "CC-319-c9d0d19c90",
+      "version": "2.1.319",
+      "official": "Fixed Claude drafting feedback on third-party gateways, where it can't be sent",
+      "lines": [
+        3345
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6788,
+      "id": "CC-323-f474374a5c",
+      "version": "2.1.323",
+      "official": "Fixed a timed-out feedback send being reported as too large; it now says the request timed out",
+      "lines": [
+        3016
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7107,
+      "id": "CC-326-66adb377a7",
+      "version": "2.1.326",
+      "official": "Fixed `/feedback` and `/bug` sending the report when you typed a space on the confirmation screen, and losing the typed report after Ctrl+O or Ctrl+Z",
+      "lines": [
+        2424
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8960,
+      "id": "CC-336-ac6e90798b",
+      "version": "2.1.336",
+      "official": "Changed Claude-drafted feedback to be offered less often for mistakes that cost you nothing",
+      "lines": [
+        708
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9073,
+      "id": "CC-337-9a43431d09",
+      "version": "2.1.337",
+      "official": "Fixed `/feedback`, `/bug` and `/share` staying on \"Submitting report…\" and losing what you typed when the report couldn't be built",
+      "lines": [
+        522
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9079,
+      "id": "CC-337-9ecf0aaf1e",
+      "version": "2.1.337",
+      "official": "Fixed `/feedback` ignoring clicks on its answers, offering to send a transcript that is too large, and not saying when one you chose was left out",
+      "lines": [
+        528
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 211,
+      "id": "CC-97-18d0d5830b",
+      "version": "2.1.97",
+      "official": "Fixed rate-limit upgrade options disappearing after context compaction",
+      "lines": [
+        10627
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 262,
+      "id": "CC-98-adb6670644",
+      "version": "2.1.98",
+      "official": "Fixed rate-limit upsell text being hidden after message remounts",
+      "lines": [
+        10586
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1518,
+      "id": "CC-170-700f097fa9",
+      "version": "2.1.170",
+      "official": "Introducing Claude Fable 5: a Mythos-class model that we’ve made safe for general use. Fable’s capabilities exceed those of any model we’ve ever made generally available. Update to version 2.1.170 for access. https://www.anthropic.com/news/claude-fable-5-mythos-5",
+      "lines": [
+        9140
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1806,
+      "id": "CC-197-6651498a90",
+      "version": "2.1.197",
+      "official": "Introducing Claude Sonnet 5: now the default model in Claude Code, with a native 1M-token context window and promotional pricing of $2/$10 per Mtok through August 31. Update to version 2.1.197 for access. https://www.anthropic.com/news/claude-sonnet-5",
+      "lines": [
+        8798
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2317,
+      "id": "CC-219-5ac13a387b",
+      "version": "2.1.219",
+      "official": "Added Claude Opus 5 (`claude-opus-5`), now the default Opus model — 1M context, fast mode at $10/$50 per Mtok",
+      "lines": [
+        8197
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3070,
+      "id": "CC-257-c816084fe0",
+      "version": "2.1.257",
+      "official": "Added Claude Fable 5.1 (`claude-fable-5-1`), now the default Fable model — 1M context, $10/$50 per Mtok with $0.25/Mtok cache reads",
+      "lines": [
+        7267
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3990,
+      "id": "CC-280-cf32d5f2c5",
+      "version": "2.1.280",
+      "official": "Added Claude Opus 5.5 (`claude-opus-5-5`), now the default Opus model — 1M context, $4/$20 per Mtok with $0.20/Mtok cache reads",
+      "lines": [
+        6167
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4402,
+      "id": "CC-284-b3fddc4d0d",
+      "version": "2.1.284",
+      "official": "Added Claude Sonnet 5.5 (`claude-sonnet-5-5`), now the default Sonnet model on the Anthropic API — 1M context, $2/$10 per Mtok with $0.20/Mtok cache reads",
+      "lines": [
+        5698
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5165,
+      "id": "CC-293-f65146b157",
+      "version": "2.1.293",
+      "official": "Added Claude Haiku 5.5 (`claude-haiku-5-5`), now the default Haiku model on the Anthropic API — 1M context, $0.10/$0.50 per Mtok ($0.50/$2.50 for prompts over 100K)",
+      "lines": [
+        4885
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6546,
+      "id": "CC-321-02d08a9454",
+      "version": "2.1.321",
+      "official": "Added Claude Fable 5.2 (`claude-fable-5-2`), now the default Fable model — 1M context, $8/$40 per Mtok with $0.20/Mtok cache reads",
+      "lines": [
+        3194
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8848,
+      "id": "CC-335-ace3ef830f",
+      "version": "2.1.335",
+      "official": "[VSCode] Fixed the Cloud tab: sessions with several repositories missing when the open folder isn't their first repository, and archived sessions looking live; they now appear under Archived sessions",
+      "lines": [
+        905
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5435,
+      "id": "CC-299-5d9ec7fc43",
+      "version": "2.1.299",
+      "official": "Fixed Edit and Retry in Cowork and claude.ai cloud sessions failing on a message stopped while its `UserPromptSubmit` or mod `prompt.submit` hooks were still running (regression in 2.1.296)",
+      "lines": [
+        4482
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6462,
+      "id": "CC-319-ade3d86680",
+      "version": "2.1.319",
+      "official": "Fixed WebFetch describing claude.ai shared-chat links as empty pages; it now says shared chats can't be read and to paste the conversation instead",
+      "lines": [
+        3371
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 525,
+      "id": "CC-117-dbac8565a5",
+      "version": "2.1.117",
+      "official": "Faster startup when both local and claude.ai MCP servers are configured (concurrent connect now default)",
+      "lines": [
+        10251
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 646,
+      "id": "CC-120-4a03282b7b",
+      "version": "2.1.120",
+      "official": "Fixed `DISABLE_TELEMETRY` / `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` not suppressing usage metrics telemetry for API and enterprise users",
+      "lines": [
+        10144
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 137,
+      "id": "CC-91-ecb09b9dc8",
+      "version": "2.1.91",
+      "official": "Added MCP tool result persistence override via `_meta[\"anthropic/maxResultSizeChars\"]` annotation (up to 500K), allowing larger results like DB schemas to pass through without truncation",
+      "lines": [
+        10718
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 263,
+      "id": "CC-98-53f8a5522e",
+      "version": "2.1.98",
+      "official": "Fixed MCP tools with `_meta[\"anthropic/maxResultSizeChars\"]` not bypassing the token-based persist layer",
+      "lines": [
+        10587
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 83,
+      "id": "CC-89-9c077de9c5",
+      "version": "2.1.89",
+      "official": "Fixed MCP tool errors truncating to only the first content block when the server returns multi-element error content",
+      "lines": [
+        10773
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "mcpResultSize": {
+    "offsets": [
+      {
+        "version": 91,
+        "branch": "declaredSize",
+        "offset": 6968374,
+        "bytes": 100,
+        "sha256": "320c3273e5a5338c7114e2bbd8fd9b8099dc679728ba51de02c359ac118829b0",
+        "prefix": "const shape={",
+        "suffix": "}"
+      },
+      {
+        "version": 91,
+        "branch": "cap",
+        "offset": 6533939,
+        "bytes": 10,
+        "sha256": "434cec3246a9fdf084760a0499f83ccccde2412db7a30833f9a2e1626aec671a",
+        "prefix": "let ",
+        "suffix": ""
+      },
+      {
+        "version": 91,
+        "branch": "valid",
+        "offset": 6967598,
+        "bytes": 90,
+        "sha256": "adfcd27f21757f5c8cb39199241e64be516a5a48be3262ab32c5e5d7ad03ca0c",
+        "prefix": "function select(Y){let ",
+        "suffix": "}"
+      },
+      {
+        "version": 91,
+        "branch": "threshold",
+        "offset": 6817138,
+        "bytes": 156,
+        "sha256": "c4a9b1c06636cfa7dab462b402fc917ce69db596254515213fdf5de9b23d1be3",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "version": 97,
+        "branch": "declaredSize",
+        "offset": 6964496,
+        "bytes": 100,
+        "sha256": "661c41e6d12b33bdf029da6413f878c4f6e30c0556efe8de3aa373118cd428cc",
+        "prefix": "const shape={",
+        "suffix": "}"
+      },
+      {
+        "version": 97,
+        "branch": "cap",
+        "offset": 6534340,
+        "bytes": 10,
+        "sha256": "aa8165bd025bcd704fe3c973f5393d69a1cdfbe03fdee7fc5b67eaba0926b96c",
+        "prefix": "let ",
+        "suffix": ""
+      },
+      {
+        "version": 97,
+        "branch": "valid",
+        "offset": 6963720,
+        "bytes": 90,
+        "sha256": "72b30fa72fc7dd0ec9672feb3699205c43e8ebb996e058b6ac8dbc1ad93f38ba",
+        "prefix": "function select(Y){let ",
+        "suffix": "}"
+      },
+      {
+        "version": 97,
+        "branch": "threshold",
+        "offset": 6812360,
+        "bytes": 156,
+        "sha256": "3eaa4a384be2b46b23e36241b95c19100f79cb87f6d84ced37fa785917f065d8",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "version": 97,
+        "branch": "tokenCheck",
+        "offset": 6943412,
+        "bytes": 150,
+        "sha256": "df41eb4acdb9990ffdf3b9e9ce9f55c698e5965993d27db7be9d755ec8f59727",
+        "prefix": "",
+        "suffix": "}"
+      },
+      {
+        "version": 98,
+        "branch": "declaredSize",
+        "offset": 6976143,
+        "bytes": 100,
+        "sha256": "daebf9a6d0a3b629da89f419eba0113a5eef0bf18755113e445f288e29a92b9a",
+        "prefix": "const shape={",
+        "suffix": "}"
+      },
+      {
+        "version": 98,
+        "branch": "cap",
+        "offset": 6545761,
+        "bytes": 10,
+        "sha256": "48a27d133dcfb0fac93ad0b835b19976076636395c3fc6f011f37f3ba293b8af",
+        "prefix": "let ",
+        "suffix": ""
+      },
+      {
+        "version": 98,
+        "branch": "valid",
+        "offset": 6975367,
+        "bytes": 90,
+        "sha256": "1d2393502ec328f2a0900c0408ff7c2dc4dc58a14745e7d298424248b0e58a27",
+        "prefix": "function select(Y){let ",
+        "suffix": "}"
+      },
+      {
+        "version": 98,
+        "branch": "threshold",
+        "offset": 6824423,
+        "bytes": 156,
+        "sha256": "3845e972a0537cb5384ad91d91e302ea38d5d38cebda28c3cb36c34f31f2a8be",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "version": 98,
+        "branch": "tokenCheck",
+        "offset": 6954978,
+        "bytes": 154,
+        "sha256": "70ce0a27b77816997e2545388b48c5344bc1d17c6b483fd54a1cb120f66f5d55",
+        "prefix": "",
+        "suffix": "}"
+      },
+      {
+        "version": 333,
+        "branch": "declaredSize",
+        "offset": 372682542,
+        "bytes": 103,
+        "sha256": "1f1df38b02f2ee3009556f2fff0fe4f5f92fbd3fa1d17405470c60dc8c44c7b2",
+        "prefix": "const shape={",
+        "suffix": "}"
+      },
+      {
+        "version": 333,
+        "branch": "cap",
+        "offset": 315452819,
+        "bytes": 10,
+        "sha256": "c4a7a7067bb8d0612bc5956d3edd577aa7efaed886eeb5feed001a19c0096b7b",
+        "prefix": "let ",
+        "suffix": ""
+      }
+    ],
+    "static": "ev_3aafb762e6fd383ced6f9ddb2cf439b6e59bb81521ce755e527b35b0a21f8c7c",
+    "runs": {
+      "plain90": {
+        "subject": "90",
+        "rea": "ev_0c049d512b868a90d474e9294f5e541151f24498de4c89c8864fd4bc42b6f023",
+        "calls": [
+          "default",
+          "raised",
+          "smaller",
+          "zero",
+          "string",
+          "negative",
+          "overcap"
+        ],
+        "tokenRequests": [
+          "default",
+          "raised",
+          "zero",
+          "string",
+          "negative",
+          "overcap"
+        ],
+        "results": {
+          "default": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "raised": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "smaller": {
+            "inline": true,
+            "saved": false,
+            "error": false,
+            "imgs": []
+          },
+          "zero": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "string": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "negative": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "overcap": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          }
+        }
+      },
+      "plain91": {
+        "subject": "91",
+        "rea": "ev_dedb502472fe5415c855e55bbd1dc12919dbfa7123de84b8e022c699c14aa2f0",
+        "calls": [
+          "default",
+          "raised",
+          "smaller",
+          "zero",
+          "string",
+          "negative",
+          "overcap"
+        ],
+        "tokenRequests": [
+          "default",
+          "raised",
+          "zero",
+          "string",
+          "negative",
+          "overcap"
+        ],
+        "results": {
+          "default": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "raised": {
+            "inline": true,
+            "saved": false,
+            "error": false,
+            "imgs": []
+          },
+          "smaller": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "zero": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "string": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "negative": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "overcap": {
+            "inline": true,
+            "saved": false,
+            "error": false,
+            "imgs": []
+          }
+        }
+      },
+      "plain346": {
+        "subject": "346",
+        "rea": "ev_58ea2488fd8063564bca839c7b3a5e53e2de0e782704db6e375b30909a00449f",
+        "calls": [
+          "default",
+          "raised",
+          "smaller",
+          "zero",
+          "string",
+          "negative",
+          "overcap"
+        ],
+        "tokenRequests": [],
+        "results": {
+          "default": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "raised": {
+            "inline": true,
+            "saved": false,
+            "error": false,
+            "imgs": []
+          },
+          "smaller": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "zero": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "string": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "negative": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "overcap": {
+            "inline": true,
+            "saved": false,
+            "error": false,
+            "imgs": []
+          }
+        }
+      },
+      "plainMossBefore": {
+        "subject": "moss",
+        "rea": "ev_aed6cfa77ee0feeb6a844731f27bb5173cd6d7bd7306a007e25aa0949d188d06",
+        "calls": [
+          "default",
+          "raised",
+          "smaller",
+          "zero",
+          "string",
+          "negative",
+          "overcap"
+        ],
+        "tokenRequests": [
+          "default",
+          "raised",
+          "zero",
+          "string",
+          "negative",
+          "overcap"
+        ],
+        "results": {
+          "default": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "raised": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "smaller": {
+            "inline": true,
+            "saved": false,
+            "error": false,
+            "imgs": []
+          },
+          "zero": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "string": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "negative": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "overcap": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          }
+        }
+      },
+      "plainMoss": {
+        "subject": "moss",
+        "rea": "ev_76ad988988a7207e8095233d93985a0f075d1c37b9c98efdcaaf637271bba6a3",
+        "calls": [
+          "default",
+          "raised",
+          "smaller",
+          "zero",
+          "string",
+          "negative",
+          "overcap"
+        ],
+        "tokenRequests": [
+          "default",
+          "raised",
+          "zero",
+          "string",
+          "negative",
+          "overcap"
+        ],
+        "results": {
+          "default": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "raised": {
+            "inline": true,
+            "saved": false,
+            "error": false,
+            "imgs": []
+          },
+          "smaller": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "zero": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "string": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "negative": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "overcap": {
+            "inline": true,
+            "saved": false,
+            "error": false,
+            "imgs": []
+          }
+        }
+      },
+      "plainDesktop": {
+        "subject": "desktop",
+        "rea": "ev_23fe4e5be73debfae7527a5317d3b09583d0cb09e0dd97e5c4cd71e5b7320fdd",
+        "calls": [
+          "default",
+          "raised",
+          "smaller",
+          "zero",
+          "string",
+          "negative",
+          "overcap"
+        ],
+        "tokenRequests": [
+          "default",
+          "raised",
+          "zero",
+          "string",
+          "negative",
+          "overcap"
+        ],
+        "results": {
+          "default": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "raised": {
+            "inline": true,
+            "saved": false,
+            "error": false,
+            "imgs": []
+          },
+          "smaller": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "zero": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "string": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "negative": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "overcap": {
+            "inline": true,
+            "saved": false,
+            "error": false,
+            "imgs": []
+          }
+        }
+      },
+      "tokens91": {
+        "subject": "91",
+        "rea": "ev_4dee5dffc0aa5c4b6ff1d4133c1e46514f473229f4755a5b74ce2a304ffb3e7d",
+        "calls": [
+          "default",
+          "raised",
+          "smaller"
+        ],
+        "tokenRequests": [
+          "default",
+          "raised",
+          "smaller"
+        ],
+        "results": {
+          "default": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "raised": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "smaller": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          }
+        }
+      },
+      "tokens97": {
+        "subject": "97",
+        "rea": "ev_9bdcc179176b78e1e0a9ba47e4eb745755d1c4fdf2f9f306f2e2977736e764c9",
+        "calls": [
+          "default",
+          "raised",
+          "smaller"
+        ],
+        "tokenRequests": [
+          "default"
+        ],
+        "results": {
+          "default": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "raised": {
+            "inline": true,
+            "saved": false,
+            "error": false,
+            "imgs": []
+          },
+          "smaller": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          }
+        }
+      },
+      "tokens98": {
+        "subject": "98",
+        "rea": "ev_329e7e3259401d5df26173da633a34981b021876d930ab550eb74a4576663202",
+        "calls": [
+          "default",
+          "raised",
+          "smaller"
+        ],
+        "tokenRequests": [
+          "default"
+        ],
+        "results": {
+          "default": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "raised": {
+            "inline": true,
+            "saved": false,
+            "error": false,
+            "imgs": []
+          },
+          "smaller": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          }
+        }
+      },
+      "tokens346": {
+        "subject": "346",
+        "rea": "ev_49e54ca813d55c9a55eca3cc3e5b274ce59a710227a0dfb62ed66615386e595e",
+        "calls": [
+          "default",
+          "raised",
+          "smaller"
+        ],
+        "tokenRequests": [],
+        "results": {
+          "default": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "raised": {
+            "inline": true,
+            "saved": false,
+            "error": false,
+            "imgs": []
+          },
+          "smaller": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          }
+        }
+      },
+      "tokensAfterCharOnly": {
+        "subject": "moss",
+        "rea": "ev_dbf4d9b8d025fa07ecba73dc0cebb312d8a84eab4580d87b4c2034ffc84f3f5b",
+        "calls": [
+          "default",
+          "raised",
+          "smaller"
+        ],
+        "tokenRequests": [
+          "default",
+          "raised",
+          "smaller"
+        ],
+        "results": {
+          "default": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "raised": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "smaller": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          }
+        }
+      },
+      "images98": {
+        "subject": "98",
+        "rea": "ev_e33fb5efe450b8b8a708aba8439ef00682e490b5789aa72cd42d80cada49621e",
+        "calls": [
+          "default",
+          "raised",
+          "smaller"
+        ],
+        "tokenRequests": [
+          "default",
+          "default",
+          "raised",
+          "raised",
+          "smaller",
+          "smaller"
+        ],
+        "results": {
+          "default": {
+            "inline": false,
+            "saved": false,
+            "error": false,
+            "imgs": [
+              "c0acc74ec94b2a57448900876e26f0e54481954438c0215b1bedfecb65b787dd"
+            ]
+          },
+          "raised": {
+            "inline": false,
+            "saved": false,
+            "error": false,
+            "imgs": [
+              "c0acc74ec94b2a57448900876e26f0e54481954438c0215b1bedfecb65b787dd"
+            ]
+          },
+          "smaller": {
+            "inline": false,
+            "saved": false,
+            "error": false,
+            "imgs": [
+              "c0acc74ec94b2a57448900876e26f0e54481954438c0215b1bedfecb65b787dd"
+            ]
+          }
+        }
+      },
+      "images346": {
+        "subject": "346",
+        "rea": "ev_3d31517343f771b4cc3dd63374ca4d75825b413ec6ada6f2f5e26c2781deac85",
+        "calls": [
+          "default",
+          "raised",
+          "smaller"
+        ],
+        "tokenRequests": [],
+        "results": {
+          "default": {
+            "inline": false,
+            "saved": false,
+            "error": false,
+            "imgs": [
+              "c0acc74ec94b2a57448900876e26f0e54481954438c0215b1bedfecb65b787dd"
+            ]
+          },
+          "raised": {
+            "inline": false,
+            "saved": false,
+            "error": false,
+            "imgs": [
+              "c0acc74ec94b2a57448900876e26f0e54481954438c0215b1bedfecb65b787dd"
+            ]
+          },
+          "smaller": {
+            "inline": false,
+            "saved": false,
+            "error": false,
+            "imgs": [
+              "c0acc74ec94b2a57448900876e26f0e54481954438c0215b1bedfecb65b787dd"
+            ]
+          }
+        }
+      },
+      "moss-tokens": {
+        "subject": "moss",
+        "rea": "ev_e14e6bf66ba30d2eab5a18268605f408e8f15258d64dd93f3bc78c56a80e9be1",
+        "calls": [
+          "default",
+          "raised",
+          "smaller"
+        ],
+        "tokenRequests": [
+          "default"
+        ],
+        "results": {
+          "default": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "raised": {
+            "inline": true,
+            "saved": false,
+            "error": false,
+            "imgs": []
+          },
+          "smaller": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          }
+        }
+      },
+      "desktop-tokens": {
+        "subject": "desktop",
+        "rea": "ev_83b8fa7a71c3049fbda45fc90a57bbea602f44fc09f0fed0666329189d49e6e7",
+        "calls": [
+          "default",
+          "raised",
+          "smaller"
+        ],
+        "tokenRequests": [
+          "default"
+        ],
+        "results": {
+          "default": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          },
+          "raised": {
+            "inline": true,
+            "saved": false,
+            "error": false,
+            "imgs": []
+          },
+          "smaller": {
+            "inline": false,
+            "saved": true,
+            "error": false,
+            "imgs": []
+          }
+        }
+      },
+      "moss-images": {
+        "subject": "moss",
+        "rea": "ev_e73bd5e9756f5cb1e8b34b921b0baaa09455c6253fcb0f3ae6dc7f9fe39fbd32",
+        "calls": [
+          "default",
+          "raised",
+          "smaller"
+        ],
+        "tokenRequests": [
+          "default",
+          "default",
+          "raised",
+          "raised",
+          "smaller",
+          "smaller"
+        ],
+        "results": {
+          "default": {
+            "inline": false,
+            "saved": false,
+            "error": false,
+            "imgs": [
+              "c0acc74ec94b2a57448900876e26f0e54481954438c0215b1bedfecb65b787dd"
+            ]
+          },
+          "raised": {
+            "inline": false,
+            "saved": false,
+            "error": false,
+            "imgs": [
+              "c0acc74ec94b2a57448900876e26f0e54481954438c0215b1bedfecb65b787dd"
+            ]
+          },
+          "smaller": {
+            "inline": false,
+            "saved": false,
+            "error": false,
+            "imgs": [
+              "c0acc74ec94b2a57448900876e26f0e54481954438c0215b1bedfecb65b787dd"
+            ]
+          }
+        }
+      },
+      "desktop-images": {
+        "subject": "desktop",
+        "rea": "ev_b0c66eb5c60c3455aedca63e7d6e4af0e74b39551a7f382ebe1eb7549b3af06a",
+        "calls": [
+          "default",
+          "raised",
+          "smaller"
+        ],
+        "tokenRequests": [
+          "default",
+          "default",
+          "raised",
+          "raised",
+          "smaller",
+          "smaller"
+        ],
+        "results": {
+          "default": {
+            "inline": false,
+            "saved": false,
+            "error": false,
+            "imgs": [
+              "c0acc74ec94b2a57448900876e26f0e54481954438c0215b1bedfecb65b787dd"
+            ]
+          },
+          "raised": {
+            "inline": false,
+            "saved": false,
+            "error": false,
+            "imgs": [
+              "c0acc74ec94b2a57448900876e26f0e54481954438c0215b1bedfecb65b787dd"
+            ]
+          },
+          "smaller": {
+            "inline": false,
+            "saved": false,
+            "error": false,
+            "imgs": [
+              "c0acc74ec94b2a57448900876e26f0e54481954438c0215b1bedfecb65b787dd"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "mcpErrors": {
+    "offsets": [
+      {
+        "version": 88,
+        "offset": 6958904,
+        "bytes": 190,
+        "sha256": "7b892307c3f8c9a99df2fe9cc7f4d2a882d63b67da6f36600bff5395f94aab9e"
+      },
+      {
+        "version": 89,
+        "offset": 6933828,
+        "bytes": 241,
+        "sha256": "83dca3fc6de9c01383989d0746a5d83b51e940b102ceb6c8f61c563ce10bb4b8"
+      },
+      {
+        "version": 98,
+        "offset": 6959009,
+        "bytes": 241,
+        "sha256": "1bc4454b4546dc365fbd3faa94cbd6d5267b1a417136d80872a68c82267d3287"
+      },
+      {
+        "version": 333,
+        "offset": 372739443,
+        "bytes": 608,
+        "sha256": "6e9382382761364ff4551d71a426bb723b9b0133504bfa8879b1c20f230a7697"
+      }
+    ],
+    "static": "ev_7789e2e83cb5891c00c10b118f04e4f5bc6b67473f98c42c7dc68c0e6913c3ba",
+    "runs": {
+      "88": {
+        "rea": "ev_356389dd8f2f8eb16c44fc38039fcc0ae7fc73cc73a014859e6b78959e52d348",
+        "results": {
+          "link": {
+            "text": "Unknown error",
+            "error": true
+          },
+          "text_link": {
+            "text": "opening",
+            "error": true
+          },
+          "multi": {
+            "text": "first reason",
+            "error": true
+          },
+          "after_resource": {
+            "text": "Unknown error",
+            "error": true
+          },
+          "mixed": {
+            "text": "before",
+            "error": true
+          },
+          "empty_text": {
+            "text": "A",
+            "error": true
+          },
+          "blank": {
+            "text": "Command failed with no output",
+            "error": true
+          },
+          "only_resource": {
+            "text": "Unknown error",
+            "error": true
+          },
+          "empty": {
+            "text": "Unknown error",
+            "error": true
+          },
+          "success": {
+            "text": "ordinary result",
+            "error": false
+          }
+        }
+      },
+      "89": {
+        "rea": "ev_514f5c98960ebf2806b75998f73ad700ff4919028f5ec363f674b1e26d111198",
+        "results": {
+          "link": {
+            "text": "Unknown error",
+            "error": true
+          },
+          "text_link": {
+            "text": "opening\nending",
+            "error": true
+          },
+          "multi": {
+            "text": "first reason\n另外一个原因\nthird detail",
+            "error": true
+          },
+          "after_resource": {
+            "text": "real reason",
+            "error": true
+          },
+          "mixed": {
+            "text": "before\nafter",
+            "error": true
+          },
+          "empty_text": {
+            "text": "A\n\nB",
+            "error": true
+          },
+          "blank": {
+            "text": "Command failed with no output",
+            "error": true
+          },
+          "only_resource": {
+            "text": "Unknown error",
+            "error": true
+          },
+          "empty": {
+            "text": "Unknown error",
+            "error": true
+          },
+          "success": {
+            "text": "ordinary result",
+            "error": false
+          }
+        }
+      },
+      "346": {
+        "rea": "ev_10b73d3cf714ebf605cc2c010fe8a8967ff29af08564079c1c16daad342bbceb",
+        "results": {
+          "link": {
+            "text": "[Resource link: fixture] file:///fixture.txt",
+            "error": true
+          },
+          "text_link": {
+            "text": "opening\n[Resource link: fixture] file:///fixture.txt (reference)\nending",
+            "error": true
+          },
+          "multi": {
+            "text": "first reason\n另外一个原因\nthird detail",
+            "error": true
+          },
+          "after_resource": {
+            "text": "real reason",
+            "error": true
+          },
+          "mixed": {
+            "text": "before\nafter",
+            "error": true
+          },
+          "empty_text": {
+            "text": "A\n\nB",
+            "error": true
+          },
+          "blank": {
+            "text": "Command failed with no output",
+            "error": true
+          },
+          "only_resource": {
+            "text": "Unknown error",
+            "error": true
+          },
+          "empty": {
+            "text": "Unknown error",
+            "error": true
+          },
+          "success": {
+            "text": "ordinary result",
+            "error": false
+          }
+        }
+      },
+      "before": {
+        "rea": "ev_83f0814ad50c87a12dd62a91da9696f75cdf2977a13c1b02e614ecb0ebd9bd16",
+        "results": {
+          "link": {
+            "text": "Unknown error",
+            "error": true
+          },
+          "text_link": {
+            "text": "opening",
+            "error": true
+          },
+          "multi": {
+            "text": "first reason",
+            "error": true
+          },
+          "after_resource": {
+            "text": "Unknown error",
+            "error": true
+          },
+          "mixed": {
+            "text": "before",
+            "error": true
+          },
+          "empty_text": {
+            "text": "A",
+            "error": true
+          },
+          "blank": {
+            "text": "Command failed with no output",
+            "error": true
+          },
+          "only_resource": {
+            "text": "Unknown error",
+            "error": true
+          },
+          "empty": {
+            "text": "Unknown error",
+            "error": true
+          },
+          "success": {
+            "text": "ordinary result",
+            "error": false
+          }
+        }
+      },
+      "Moss": {
+        "rea": "ev_33086567d3e8d5a2aad87d1dd81d5b896cab7ca7ad3ae9fb478f10c61409d86b",
+        "results": {
+          "link": {
+            "text": "[Resource link: fixture] file:///fixture.txt",
+            "error": true
+          },
+          "text_link": {
+            "text": "opening\n[Resource link: fixture] file:///fixture.txt (reference)\nending",
+            "error": true
+          },
+          "multi": {
+            "text": "first reason\n另外一个原因\nthird detail",
+            "error": true
+          },
+          "after_resource": {
+            "text": "real reason",
+            "error": true
+          },
+          "mixed": {
+            "text": "before\nafter",
+            "error": true
+          },
+          "empty_text": {
+            "text": "A\n\nB",
+            "error": true
+          },
+          "blank": {
+            "text": "Command failed with no output",
+            "error": true
+          },
+          "only_resource": {
+            "text": "Unknown error",
+            "error": true
+          },
+          "empty": {
+            "text": "Unknown error",
+            "error": true
+          },
+          "success": {
+            "text": "ordinary result",
+            "error": false
+          }
+        }
+      },
+      "desktop": {
+        "rea": "ev_f006066f92aba17ed0b2237982910684f43669421ee3ad7bdd0bf44723eac1e5",
+        "results": {
+          "link": {
+            "text": "[Resource link: fixture] file:///fixture.txt",
+            "error": true
+          },
+          "text_link": {
+            "text": "opening\n[Resource link: fixture] file:///fixture.txt (reference)\nending",
+            "error": true
+          },
+          "multi": {
+            "text": "first reason\n另外一个原因\nthird detail",
+            "error": true
+          },
+          "after_resource": {
+            "text": "real reason",
+            "error": true
+          },
+          "mixed": {
+            "text": "before\nafter",
+            "error": true
+          },
+          "empty_text": {
+            "text": "A\n\nB",
+            "error": true
+          },
+          "blank": {
+            "text": "Command failed with no output",
+            "error": true
+          },
+          "only_resource": {
+            "text": "Unknown error",
+            "error": true
+          },
+          "empty": {
+            "text": "Unknown error",
+            "error": true
+          },
+          "success": {
+            "text": "ordinary result",
+            "error": false
+          }
+        }
+      }
+    }
+  },
+  "remainingMixed": [
+    671,
+    835,
+    858,
+    1632,
+    2357,
+    2746,
+    4642,
+    5484,
+    5837,
+    6555,
+    8500,
+    9207
+  ]
+}
