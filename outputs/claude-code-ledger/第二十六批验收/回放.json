@@ -1,0 +1,1119 @@
+{
+  "officialChangelogCommit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 5783,
+      "id": "CC-304-d620db7705",
+      "version": "2.1.304",
+      "official": "Fixed `/privacy-settings` offering choices that may not apply to you after a network or server error",
+      "lines": [
+        4190
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5927,
+      "id": "CC-309-d3055800b2",
+      "version": "2.1.309",
+      "official": "Fixed `/privacy-settings` showing an out-of-date \"Help improve our AI models\" value; it now also says when the setting can't be fetched",
+      "lines": [
+        4010
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7133,
+      "id": "CC-326-241079813a",
+      "version": "2.1.326",
+      "official": "Fixed your OFF answer to the updated terms being replaced when keys were typed while it was saving, at startup and in `/privacy-settings`",
+      "lines": [
+        2450
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7134,
+      "id": "CC-326-1695efc824",
+      "version": "2.1.326",
+      "official": "Fixed the `/privacy-settings` toggle sometimes saving the opposite of what the screen showed on a quick double press, changing your setting on keys pressed after Esc, and not saying when a save failed",
+      "lines": [
+        2451
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7135,
+      "id": "CC-326-d0ac6ca26e",
+      "version": "2.1.326",
+      "official": "Fixed `/privacy-settings` saving your choice on the wrong account after signing in to a different account in another terminal",
+      "lines": [
+        2452
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7136,
+      "id": "CC-326-90240f344a",
+      "version": "2.1.326",
+      "official": "Fixed `/privacy-settings` saying \"set to true\" when you picked OFF right after ON",
+      "lines": [
+        2453
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6172,
+      "id": "CC-314-048b04f2a2",
+      "version": "2.1.314",
+      "official": "Improved the `/design-sync` upload prompt to show the folder, the project and the files it will upload or delete",
+      "lines": [
+        3769
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6307,
+      "id": "CC-317-5f4d397a98",
+      "version": "2.1.317",
+      "official": "Improved `/design-sync` to say up front when your design system has moved to Claude, and stop before building instead of failing at upload",
+      "lines": [
+        3608
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7956,
+      "id": "CC-330-7133c40aff",
+      "version": "2.1.330",
+      "official": "Fixed `/design-sync` deleting a file it had just uploaded when Claude Design stored that file under a changed name",
+      "lines": [
+        1865
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7983,
+      "id": "CC-330-7b16298ae2",
+      "version": "2.1.330",
+      "official": "Changed `/design-sync`'s fallback build of the reference Storybook to use only a Storybook installed in the project",
+      "lines": [
+        1892
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8586,
+      "id": "CC-334-318f5649f7",
+      "version": "2.1.334",
+      "official": "Fixed `/design-sync` showing no component previews for Storybooks that use CSF factories (`preview.meta`, `meta.story`)",
+      "lines": [
+        961
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8589,
+      "id": "CC-334-1b272691cb",
+      "version": "2.1.334",
+      "official": "Fixed `/design-sync` refusing to run in a signed-in session after a Claude Code process of this version or later ran on the same machine with an API key",
+      "lines": [
+        964
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8604,
+      "id": "CC-334-a2b57f085c",
+      "version": "2.1.334",
+      "official": "Fixed `/design-sync` stopping with \"still connecting\" when run as the first prompt (`claude /design-sync`): it now waits up to 10 seconds for the connection",
+      "lines": [
+        979
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8605,
+      "id": "CC-334-535569c11d",
+      "version": "2.1.334",
+      "official": "Fixed `/design-sync` refusing to publish large design systems to Claude: it now takes up to 4,080 files, up from 1,024",
+      "lines": [
+        980
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8685,
+      "id": "CC-334-5fbdd33583",
+      "version": "2.1.334",
+      "official": "Changed `/design-sync` to say why when a session can't publish your design system to Claude, and to publish with telemetry off too",
+      "lines": [
+        1066
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8810,
+      "id": "CC-335-b3acfb4478",
+      "version": "2.1.335",
+      "official": "Fixed `/design-sync` stopping with \"no design system\" on a large design system that someone outside your organization can edit",
+      "lines": [
+        866
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 874,
+      "id": "CC-136-4aafa86bca",
+      "version": "2.1.136",
+      "official": "Fixed `/usage` weekly reset showing time of day instead of the calendar date",
+      "lines": [
+        9866
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6093,
+      "id": "CC-312-03db893406",
+      "version": "2.1.312",
+      "official": "Changed usage limit messages to call the 5-hour window the \"5-hour limit\" instead of the \"session limit\"",
+      "lines": [
+        3840
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6100,
+      "id": "CC-312-63490e9dfa",
+      "version": "2.1.312",
+      "official": "[VSCode] Changed usage limit resets to show a clock time (\"Resets at 3:10 PM\") and to say \"5-hour limit\"",
+      "lines": [
+        3847
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1292,
+      "id": "CC-154-178056ed80",
+      "version": "2.1.154",
+      "official": "Fast mode on Opus 4.8 is now available at a fraction of its previous cost: 2x the standard rate for 2.5x the speed",
+      "lines": [
+        9375
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1332,
+      "id": "CC-154-4775032ebe",
+      "version": "2.1.154",
+      "official": "Fixed the /model picker not showing fast mode pricing on the Default option for API (pay-as-you-go) users when fast mode is on",
+      "lines": [
+        9415
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3618,
+      "id": "CC-271-fdf0a9d373",
+      "version": "2.1.271",
+      "official": "Fixed `/fast off` answering \"Fast mode unavailable\" instead of turning fast mode off when the organization has fast mode disabled",
+      "lines": [
+        6676
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3769,
+      "id": "CC-274-bbb8c5202f",
+      "version": "2.1.274",
+      "official": "Fixed `/fast on` in non-interactive sessions reporting on and then turning off under an organization's managed fast mode policy; it now says the organization has disabled it",
+      "lines": [
+        6511
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4704,
+      "id": "CC-287-8d10e34457",
+      "version": "2.1.287",
+      "official": "Fixed fast mode staying off in remote sessions owned by an agent with no user account, even when the organization allows it",
+      "lines": [
+        5366
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5644,
+      "id": "CC-300-60417ae8c5",
+      "version": "2.1.300",
+      "official": "Changed Claude Desktop's Code tab to apply managed settings when `forceLoginGatewayUrl` names an Anthropic-operated gateway that serves the session's hostname; that gateway must be reachable at start",
+      "lines": [
+        4424
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5646,
+      "id": "CC-300-164f10d503",
+      "version": "2.1.300",
+      "official": "Changed large requests to api.anthropic.com to use gzip compression even when telemetry is disabled; set `CLAUDE_CODE_GZIP_REQUEST_BODIES=0` to turn it off",
+      "lines": [
+        4426
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8251,
+      "id": "CC-332-aea0b79fb1",
+      "version": "2.1.332",
+      "official": "Changed Claude Desktop's Code tab on Anthropic's API to ignore default, side-request, alias and subagent model ids not starting with `claude` in your own settings beside a gateway address",
+      "lines": [
+        1598
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8252,
+      "id": "CC-332-fc751fad6a",
+      "version": "2.1.332",
+      "official": "Changed Claude Desktop's Code tab on Anthropic's API to ignore a `CLAUDE_CODE_AUTO_COMPACT_WINDOW` under 200K in your own settings beside a gateway address; use `/autocompact` instead",
+      "lines": [
+        1599
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6893,
+      "id": "CC-323-5b73ae408e",
+      "version": "2.1.323",
+      "official": "Changed `/stickers` to say that the sticker pack is all claimed for now, instead of opening a page in the browser",
+      "lines": [
+        3121
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4698,
+      "id": "CC-287-2b008e8195",
+      "version": "2.1.287",
+      "official": "Added You should know, a built-in mod where a side agent watches your back and flags things you or Claude might miss. Turn it on with `/plugin enable cc-plugin-you-should-know@builtin` (for first-party sessions with telemetry on)",
+      "lines": [
+        5360
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2887,
+      "id": "CC-246-d940a9d197",
+      "version": "2.1.246",
+      "official": "Fixed the Write tool reporting \"Out of memory\" or freezing for a long time after overwriting a very large existing file, even though the file had been written",
+      "lines": [
+        7582
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 2022,
+      "id": "CC-208-40a21f1318",
+      "version": "2.1.208",
+      "official": "Fixed truncated stream-json/JSON output and missing result message when piping large responses from `claude -p`",
+      "lines": [
+        8524
+      ],
+      "status": "已复现待修"
+    },
+    {
+      "row": 2192,
+      "id": "CC-214-49769c55c2",
+      "version": "2.1.214",
+      "official": "Fixed stream-json output truncation at exit for slow-reading SDK/pipeline consumers; the exit drain now scales with queued bytes instead of a flat 2s cap",
+      "lines": [
+        8351
+      ],
+      "status": "已复现待修"
+    }
+  ],
+  "write": {
+    "ranges": [
+      {
+        "version": "280",
+        "scope": "write280",
+        "offset": 178021892,
+        "bytes": 986,
+        "sha256": "ffadf4b9292ba1bde9278cee7acc0e989651500ef050273252fc165eaaf829f2"
+      },
+      {
+        "version": "280",
+        "scope": "limit",
+        "offset": 178005509,
+        "bytes": 12,
+        "sha256": "cd5af9f95b952727f4bc8fede1aa373fb3bbb39282a6a6640cf61c697724c77b"
+      },
+      {
+        "version": "280",
+        "scope": "lines280",
+        "offset": 177950031,
+        "bytes": 353,
+        "sha256": "d0c4819e3d081280cd5fc030294b4d1a3f2f5f45f8b2632aac14e657a5f7046a"
+      },
+      {
+        "version": "333",
+        "scope": "write333",
+        "offset": 327243745,
+        "bytes": 1985,
+        "sha256": "0df3a7098c6451950ebd503e985e7b4869cfdcbfb84763619559de6a033641e3"
+      }
+    ],
+    "staticEvidence": "ev_3e1e3051cbd71bb46c24b640511d07528efcafed6ff28170efba6faa94f39dc4",
+    "cases": {
+      "280-reference": {
+        "capture": "ev_a94c5bdd6451916c7cd8cc8c212df886de74168cee415255ff9d41357302c5ff",
+        "exit": 0,
+        "ack": true,
+        "toolResults": [
+          {
+            "type": "update",
+            "oldLength": 128,
+            "hunks": 1,
+            "file": "0.txt"
+          },
+          {
+            "type": "update",
+            "oldLength": 10485760,
+            "hunks": 1,
+            "file": "1.txt"
+          },
+          {
+            "type": "update",
+            "oldLength": null,
+            "hunks": 0,
+            "file": "2.txt"
+          }
+        ],
+        "saved": [
+          true,
+          true,
+          true
+        ],
+        "stderr": ""
+      },
+      "333-reference": {
+        "capture": "ev_2ca4e07238aa80bcca196eb21f2a10792620258fefd342f14a51e6ce695da043",
+        "exit": 0,
+        "ack": true,
+        "toolResults": [
+          {
+            "type": "update",
+            "oldLength": 128,
+            "hunks": 1,
+            "file": "0.txt"
+          },
+          {
+            "type": "update",
+            "oldLength": 10485760,
+            "hunks": 1,
+            "file": "1.txt"
+          },
+          {
+            "type": "update",
+            "oldLength": null,
+            "hunks": 0,
+            "file": "2.txt"
+          }
+        ],
+        "saved": [
+          true,
+          true,
+          true
+        ],
+        "stderr": ""
+      },
+      "346-reference": {
+        "capture": "ev_3bb17d67acc2d492aa3cba82cdf946466dc17631695b8b2d66f073a138f7ccec",
+        "exit": 0,
+        "ack": true,
+        "toolResults": [
+          {
+            "type": "update",
+            "oldLength": 128,
+            "hunks": 1,
+            "file": "0.txt"
+          },
+          {
+            "type": "update",
+            "oldLength": 10485760,
+            "hunks": 1,
+            "file": "1.txt"
+          },
+          {
+            "type": "update",
+            "oldLength": null,
+            "hunks": 0,
+            "file": "2.txt"
+          }
+        ],
+        "saved": [
+          true,
+          true,
+          true
+        ],
+        "stderr": ""
+      },
+      "moss-before": {
+        "capture": "ev_4fec1c35d2fed2c2e9af960dc79ff9b7f0f5fb022edffcbef79eb3fde76376b7",
+        "exit": 0,
+        "ack": false,
+        "toolResults": [
+          {
+            "type": "update",
+            "oldLength": 128,
+            "hunks": 1,
+            "file": "0.txt"
+          }
+        ],
+        "saved": [
+          true,
+          true,
+          true
+        ],
+        "stderr": ""
+      },
+      "moss-singlebefore": {
+        "capture": "ev_8fd2b46ca042cb0692576c9c6e6bc9f8ed03616c61e106e05aa9f7f4efc6da5b",
+        "exit": 0,
+        "ack": false,
+        "eventTypes": [
+          [
+            "system",
+            "init"
+          ],
+          [
+            "assistant",
+            null
+          ],
+          [
+            "user",
+            null
+          ],
+          [
+            "assistant",
+            null
+          ]
+        ],
+        "badSizes": [
+          491520
+        ],
+        "stdoutBytes": 494898,
+        "toolResults": [],
+        "saved": [
+          true
+        ],
+        "stderr": ""
+      },
+      "moss-fileafter": {
+        "capture": "ev_ed8c973068a7a2f780c37cc5480af5bffaf7c44af355dffcdd79474015c1e0b0",
+        "exit": 0,
+        "ack": true,
+        "eventTypes": [
+          [
+            "system",
+            "init"
+          ],
+          [
+            "assistant",
+            null
+          ],
+          [
+            "user",
+            null
+          ],
+          [
+            "assistant",
+            null
+          ],
+          [
+            "user",
+            null
+          ],
+          [
+            "assistant",
+            null
+          ],
+          [
+            "user",
+            null
+          ],
+          [
+            "assistant",
+            null
+          ],
+          [
+            "user",
+            null
+          ],
+          [
+            "assistant",
+            null
+          ],
+          [
+            "user",
+            null
+          ],
+          [
+            "assistant",
+            null
+          ],
+          [
+            "user",
+            null
+          ],
+          [
+            "assistant",
+            null
+          ],
+          [
+            "result",
+            "success"
+          ]
+        ],
+        "badSizes": [],
+        "stdoutBytes": 20983929,
+        "toolResults": [
+          {
+            "type": "update",
+            "oldLength": 128,
+            "hunks": 1,
+            "file": "0.txt"
+          },
+          {
+            "type": "update",
+            "oldLength": 10485760,
+            "hunks": 1,
+            "file": "1.txt"
+          },
+          {
+            "type": "update",
+            "oldLength": null,
+            "hunks": 0,
+            "file": "2.txt"
+          }
+        ],
+        "saved": [
+          true,
+          true,
+          true
+        ],
+        "stderr": ""
+      },
+      "moss-singleafter": {
+        "capture": "ev_c74d6694cbb4ec269a872a65f1b82bc9f45251fb875b464ec1be6b1a6569caeb",
+        "exit": 0,
+        "ack": true,
+        "eventTypes": [
+          [
+            "system",
+            "init"
+          ],
+          [
+            "assistant",
+            null
+          ],
+          [
+            "user",
+            null
+          ],
+          [
+            "assistant",
+            null
+          ],
+          [
+            "user",
+            null
+          ],
+          [
+            "assistant",
+            null
+          ],
+          [
+            "result",
+            "success"
+          ]
+        ],
+        "badSizes": [],
+        "stdoutBytes": 5547,
+        "toolResults": [
+          {
+            "type": "update",
+            "oldLength": null,
+            "hunks": 0,
+            "file": "0.txt"
+          }
+        ],
+        "saved": [
+          true
+        ],
+        "stderr": ""
+      },
+      "desktop-singleafter": {
+        "capture": "ev_d6ac4af9f1a43e3e6a6530be80c3df1471a52617caed3ce22fc95da4d5218a5b",
+        "exit": 0,
+        "ui": {
+          "ack": true,
+          "historyAck": true,
+          "toolRows": [
+            "Read and update the fixture files.",
+            "读取了一个文件，写入文件 1 次"
+          ],
+          "errorRow": [
+            "读取了一个文件，写入文件 1 次"
+          ],
+          "end": "本地修复核验\n改动\nmoss\n测试实例\n新会话\n项目\n插件\n更多\n普通会话\n(1)\n本地修复核验\n个人中心\nRead and update the fixture files.\n读取了一个文件，写入文件 1 次\n907ms\n▸\n\nDIFF_RECEIPT\n\n01:40\nclaude-sonnet-4-6\n发送"
+        },
+        "saved": [
+          true
+        ],
+        "stderr": ""
+      }
+    }
+  },
+  "stdoutBaseline": {
+    "208-reference": {
+      "capture": "ev_43cc3c8962fc395fe019ca570302d0181fb610f6588757cbc216b1f468a524fa",
+      "cases": {
+        "stream-json-fast": {
+          "exit": 0,
+          "bytes": 3002788,
+          "frames": [
+            "system",
+            "assistant",
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": false,
+          "seconds": 2.86,
+          "stderr": ""
+        },
+        "stream-json-delayed": {
+          "exit": 0,
+          "bytes": 81920,
+          "frames": [
+            "system",
+            "system",
+            "system",
+            "system"
+          ],
+          "bad": 1,
+          "resultMatches": false,
+          "endsWithNewline": false,
+          "consumerPaused": true,
+          "seconds": 7.61,
+          "stderr": ""
+        },
+        "stream-json-file": {
+          "exit": 0,
+          "bytes": 3003301,
+          "frames": [
+            "system",
+            "system",
+            "system",
+            "assistant",
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": false,
+          "seconds": 2.07,
+          "stderr": ""
+        },
+        "json-fast": {
+          "exit": 0,
+          "bytes": 1501016,
+          "frames": [
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": false,
+          "seconds": 1.97,
+          "stderr": ""
+        },
+        "json-delayed": {
+          "exit": 0,
+          "bytes": 81920,
+          "frames": [],
+          "bad": 1,
+          "resultMatches": false,
+          "endsWithNewline": false,
+          "consumerPaused": true,
+          "seconds": 5.64,
+          "stderr": ""
+        },
+        "json-file": {
+          "exit": 0,
+          "bytes": 1500984,
+          "frames": [
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": false,
+          "seconds": 0.38,
+          "stderr": ""
+        }
+      }
+    },
+    "280-reference": {
+      "capture": "ev_8272e0d0779b34c1997db1ee8493243193afd29702006c2f18d3d85475e65a18",
+      "cases": {
+        "stream-json-fast": {
+          "exit": 0,
+          "bytes": 3003757,
+          "frames": [
+            "system",
+            "assistant",
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": false,
+          "seconds": 1.74,
+          "stderr": ""
+        },
+        "stream-json-delayed": {
+          "exit": 0,
+          "bytes": 3003753,
+          "frames": [
+            "system",
+            "assistant",
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": true,
+          "seconds": 4.13,
+          "stderr": ""
+        },
+        "stream-json-file": {
+          "exit": 0,
+          "bytes": 3003753,
+          "frames": [
+            "system",
+            "assistant",
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": false,
+          "seconds": 0.72,
+          "stderr": ""
+        },
+        "json-fast": {
+          "exit": 0,
+          "bytes": 1501539,
+          "frames": [
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": false,
+          "seconds": 0.64,
+          "stderr": ""
+        },
+        "json-delayed": {
+          "exit": 0,
+          "bytes": 1501542,
+          "frames": [
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": true,
+          "seconds": 4.18,
+          "stderr": ""
+        },
+        "json-file": {
+          "exit": 0,
+          "bytes": 1501543,
+          "frames": [
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": false,
+          "seconds": 1.01,
+          "stderr": ""
+        }
+      }
+    },
+    "333-reference": {
+      "capture": "ev_13eac6682040e42a0c2a202909b5c040bceceddb942ac3a03b86da713871bf9a",
+      "cases": {
+        "stream-json-fast": {
+          "exit": 0,
+          "bytes": 3005538,
+          "frames": [
+            "system",
+            "assistant",
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": false,
+          "seconds": 1.25,
+          "stderr": ""
+        },
+        "stream-json-delayed": {
+          "exit": 0,
+          "bytes": 3005538,
+          "frames": [
+            "system",
+            "assistant",
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": true,
+          "seconds": 4.18,
+          "stderr": ""
+        },
+        "stream-json-file": {
+          "exit": 0,
+          "bytes": 3005534,
+          "frames": [
+            "system",
+            "assistant",
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": false,
+          "seconds": 0.36,
+          "stderr": ""
+        },
+        "json-fast": {
+          "exit": 0,
+          "bytes": 1501661,
+          "frames": [
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": false,
+          "seconds": 0.56,
+          "stderr": ""
+        },
+        "json-delayed": {
+          "exit": 0,
+          "bytes": 1501662,
+          "frames": [
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": true,
+          "seconds": 4.21,
+          "stderr": ""
+        },
+        "json-file": {
+          "exit": 0,
+          "bytes": 1501663,
+          "frames": [
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": false,
+          "seconds": 1.22,
+          "stderr": ""
+        }
+      }
+    },
+    "346-reference": {
+      "capture": "ev_061c701b96cacd4d283a3f4784157129f58840aa484fcd3396eaf6ff78c576fd",
+      "cases": {
+        "stream-json-fast": {
+          "exit": 0,
+          "bytes": 3005655,
+          "frames": [
+            "system",
+            "assistant",
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": false,
+          "seconds": 2.03,
+          "stderr": ""
+        },
+        "stream-json-delayed": {
+          "exit": 0,
+          "bytes": 3005651,
+          "frames": [
+            "system",
+            "assistant",
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": true,
+          "seconds": 3.82,
+          "stderr": ""
+        },
+        "stream-json-file": {
+          "exit": 0,
+          "bytes": 3005651,
+          "frames": [
+            "system",
+            "assistant",
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": false,
+          "seconds": 0.33,
+          "stderr": ""
+        },
+        "json-fast": {
+          "exit": 0,
+          "bytes": 1501657,
+          "frames": [
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": false,
+          "seconds": 0.37,
+          "stderr": ""
+        },
+        "json-delayed": {
+          "exit": 0,
+          "bytes": 1501660,
+          "frames": [
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": true,
+          "seconds": 3.9,
+          "stderr": ""
+        },
+        "json-file": {
+          "exit": 0,
+          "bytes": 1501659,
+          "frames": [
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": false,
+          "seconds": 0.65,
+          "stderr": ""
+        }
+      }
+    },
+    "moss-before": {
+      "capture": "ev_ecf1ed8243b8ab3ade5ffba709b9643e91678dee909524052e60640aeec390ff",
+      "cases": {
+        "stream-json-fast": {
+          "exit": 0,
+          "bytes": 131873,
+          "frames": [
+            "system"
+          ],
+          "bad": 1,
+          "resultMatches": false,
+          "endsWithNewline": false,
+          "consumerPaused": false,
+          "seconds": 1.17,
+          "stderr": ""
+        },
+        "stream-json-delayed": {
+          "exit": 0,
+          "bytes": 81920,
+          "frames": [
+            "system"
+          ],
+          "bad": 1,
+          "resultMatches": false,
+          "endsWithNewline": false,
+          "consumerPaused": true,
+          "seconds": 4.71,
+          "stderr": ""
+        },
+        "stream-json-file": {
+          "exit": 0,
+          "bytes": 3002356,
+          "frames": [
+            "system",
+            "assistant",
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": false,
+          "seconds": 1.27,
+          "stderr": ""
+        },
+        "json-fast": {
+          "exit": 0,
+          "bytes": 81920,
+          "frames": [],
+          "bad": 1,
+          "resultMatches": false,
+          "endsWithNewline": false,
+          "consumerPaused": false,
+          "seconds": 1.13,
+          "stderr": ""
+        },
+        "json-delayed": {
+          "exit": 0,
+          "bytes": 81920,
+          "frames": [],
+          "bad": 1,
+          "resultMatches": false,
+          "endsWithNewline": false,
+          "consumerPaused": true,
+          "seconds": 5.51,
+          "stderr": ""
+        },
+        "json-file": {
+          "exit": 0,
+          "bytes": 1500874,
+          "frames": [
+            "result"
+          ],
+          "bad": 0,
+          "resultMatches": true,
+          "endsWithNewline": true,
+          "consumerPaused": false,
+          "seconds": 0.65,
+          "stderr": ""
+        }
+      }
+    }
+  }
+}
