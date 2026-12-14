@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { getEmptyToolPermissionContext, type ToolUseContext } from '../Tool.js'
 import { FileReadTool, registerFileReadListener } from '../tools/FileReadTool/FileReadTool.js'
 import { FileWriteTool } from '../tools/FileWriteTool/FileWriteTool.js'
+import * as tokenEstimation from '../services/tokenEstimation.js'
 import { generateFileAttachment, getChangedFiles } from './attachments.js'
 import { getFileModificationTime } from './file.js'
 import { createFileStateCacheWithSizeLimit } from './fileStateCache.js'
@@ -152,6 +153,7 @@ test('oversized text mentions carry the size without marking the file read', asy
 })
 
 test('an unpublished first page cannot make the next file mention appear already read', async () => {
+  using counter = spyOn(tokenEstimation, 'countTokensWithAPI').mockResolvedValue(null)
   const content = 'first page\n'.repeat(300)
   await save(content)
   context.fileReadingLimits = { maxTokens: 4 }
