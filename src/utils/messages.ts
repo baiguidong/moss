@@ -2964,6 +2964,21 @@ Read the team config to discover your teammates' names. Check the task list peri
       }
       break
     }
+    case 'at_mention_reference': {
+      const path = attachment.mentions[0]
+        .replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+        .replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, c => `&#${c.charCodeAt(0)};`)
+      return wrapMessagesInSystemReminder([
+        createUserMessage({
+          content:
+            `The user @-mentioned ${path} (${formatFileSize(attachment.fileSize)}). ` +
+            'Its contents were not attached because the file is too large to read all at once. ' +
+            'Read it in portions with the offset and limit parameters, starting with a few hundred lines, or search for specific content instead of reading the whole file. ' +
+            `Only if you genuinely need all of it, call ${FILE_READ_TOOL_NAME} with allow_large: true, which reads it whole when it still fits in your context.`,
+          isMeta: true,
+        }),
+      ])
+    }
     case 'compact_file_reference': {
       return wrapMessagesInSystemReminder([
         createUserMessage({

@@ -134,3 +134,19 @@ test('finishing an attachment read cannot restore a discarded session baseline',
     unsubscribe()
   }
 })
+
+test('oversized text mentions carry the size without marking the file read', async () => {
+  const bytes = 310_000
+  await save('a'.repeat(bytes))
+  expect(await mention()).toMatchObject({
+    type: 'at_mention_reference', unread: 'too_large', mentions: [file], fileSize: bytes,
+  })
+  expect(context.readFileState.has(file)).toBe(false)
+  permissions = { ...permissions, alwaysDenyRules: { session: ['Read(//**/draft.txt)'] } }
+  expect(await mention()).toBeNull()
+  for (const name of ['archive.whl', 'notebook.IPYNB', 'photo.png', 'LICENSE']) {
+    file = join(directory, name)
+    await save('a'.repeat(bytes))
+    expect(await mention()).toBeNull()
+  }
+})

@@ -20,7 +20,8 @@ import { FileTooLargeError, readFileInRange } from './readFileInRange.js'
 import { expandPath } from './path.js'
 import { countCharInString } from './stringUtils.js'
 import { count, uniq } from './array.js'
-import { getFsImplementation } from './fsOperations.js'
+import { getFsImplementation, getPathsForPermissionCheck } from './fsOperations.js'
+import { hasBinaryExtension } from '../constants/files.js'
 import { readdir, stat } from 'fs/promises'
 import type { IDESelection } from '../hooks/useIdeSelection.js'
 import { TASK_CREATE_TOOL_NAME } from '../tools/TaskCreateTool/constants.js'
@@ -99,10 +100,7 @@ import {
 import { getDefaultFileReadingLimits } from 'src/tools/FileReadTool/limits.js'
 import { cacheKeys, createFileStateCacheWithSizeLimit } from './fileStateCache.js'
 import { createAbortController } from './abortController.js'
-import {
-  getFileModificationTimeAsync,
-  isFileWithinReadSizeLimit,
-} from './file.js'
+import { getFileModificationTimeAsync } from './file.js'
 import type { AgentDefinition } from '../tools/AgentTool/loadAgentsDir.js'
 import { filterAgentsByMcpRequirements } from '../tools/AgentTool/loadAgentsDir.js'
 import { AGENT_TOOL_NAME } from '../tools/AgentTool/constants.js'
@@ -225,6 +223,14 @@ export type FileAttachment = {
    */
   truncated?: boolean
   /** Path relative to CWD at creation time, for stable display */
+  displayPath: string
+}
+
+type OversizedMentionAttachment = {
+  type: 'at_mention_reference'
+  mentions: [string]
+  unread: 'too_large'
+  fileSize: number
   displayPath: string
 }
 
@@ -368,6 +374,7 @@ export type Attachment =
   | FileAttachment
   | CompactFileReferenceAttachment
   | PDFReferenceAttachment
+  | OversizedMentionAttachment
   | AlreadyReadFileAttachment
   /**
    * An at-mentioned file was edited
@@ -2404,6 +2411,30 @@ export async function tryGetPDFReference(
   return null
 }
 
+// These formats are also excluded from text mentions by the upstream attachment reader.
+const nonTextMentionExtensions = new Set([
+  '.apk', '.avif', '.dmg', '.docm', '.dotm', '.dotx', '.feather', '.heif',
+  '.ipynb', '.lz4', '.npy', '.npz', '.numbers', '.pickle', '.potm', '.potx',
+  '.ppsm', '.ppsx', '.pptm', '.whl', '.xlsb', '.xltm', '.xltx', '.zst',
+])
+
+function oversizedMention(
+  filename: string,
+  fileSize: number,
+  permissions: ToolPermissionContext,
+): OversizedMentionAttachment | null {
+  const ext = parse(filename).ext.toLowerCase()
+  if (!ext || hasBinaryExtension(filename) || nonTextMentionExtensions.has(ext)) return null
+  if (getPathsForPermissionCheck(filename).some(path => isFileReadDenied(path, permissions))) return null
+  return {
+    type: 'at_mention_reference',
+    mentions: [filename],
+    unread: 'too_large',
+    fileSize,
+    displayPath: relative(getCwd(), filename),
+  }
+}
+
 export async function generateFileAttachment(
   filename: string,
   toolUseContext: ToolUseContext,
@@ -2418,6 +2449,7 @@ export async function generateFileAttachment(
   | FileAttachment
   | CompactFileReferenceAttachment
   | PDFReferenceAttachment
+  | OversizedMentionAttachment
   | AlreadyReadFileAttachment
   | null
 > {
@@ -2429,26 +2461,18 @@ export async function generateFileAttachment(
     return null
   }
 
-  // Check file size before attempting to read (skip for PDFs — they have their own size/page handling below)
-  if (
-    mode === 'at-mention' &&
-    !isFileWithinReadSizeLimit(
-      filename,
-      getDefaultFileReadingLimits().maxSizeBytes,
-    )
-  ) {
-    const ext = parse(filename).ext.toLowerCase()
-    if (!isPDFExtension(ext)) {
-      try {
-        const stats = await getFsImplementation().stat(filename)
+  if (mode === 'at-mention' && !isPDFExtension(parse(filename).ext.toLowerCase())) {
+    try {
+      const stats = await getFsImplementation().stat(filename)
+      if (stats.size > getDefaultFileReadingLimits().maxSizeBytes) {
         logEvent('tengu_attachment_file_too_large', {
           size_bytes: stats.size,
           mode,
         } as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS)
-        return null
-      } catch {
-        // If we can't stat the file, proceed with normal reading (will fail later if file doesn't exist)
+        return stats.isFile() ? oversizedMention(filename, stats.size, appState.toolPermissionContext) : null
       }
+    } catch {
+      // The read below handles missing or inaccessible files.
     }
   }
 

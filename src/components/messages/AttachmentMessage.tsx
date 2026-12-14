@@ -134,6 +134,7 @@ export function AttachmentMessage({
           {attachment.content.type === 'text' ? `${attachment.content.file.numLines}${attachment.truncated ? '+' : ''} lines` : formatFileSize(attachment.content.file.originalSize)}
           )
         </Line>;
+    case 'at_mention_reference':
     case 'compact_file_reference':
       return <Line>
           Referenced file <Text bold>{attachment.displayPath}</Text>
