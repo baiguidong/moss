@@ -114,3 +114,23 @@ test('deleting a Markdown cell reports its stored type even if the input says co
   expect(result.data.cell_type).toBe('markdown')
   expect(JSON.parse(await readFile(path, 'utf8')).cells).toEqual([])
 })
+
+test('execution protects the first cell when a replace or delete has no cell ID', async () => {
+  const original = notebook()
+  await writeFile(path, original)
+  const message = createAssistantMessage({ content: [] })
+  // Network paths can reach execution without the usual file preflight.
+  for (const edit_mode of [undefined, 'replace', 'delete'] as const) {
+    await expect(NotebookEditTool.call(
+      { notebook_path: path, edit_mode, new_source: 'updated' },
+      context, hasPermissionsToUseTool, message,
+    )).rejects.toThrow('Cell ID must be specified when not inserting a new cell.')
+    expect(await readFile(path, 'utf8')).toBe(original)
+  }
+  await NotebookEditTool.call(
+    { notebook_path: path, edit_mode: 'insert', cell_type: 'markdown', new_source: 'new cell' },
+    context, hasPermissionsToUseTool, message,
+  )
+  const saved = JSON.parse(await readFile(path, 'utf8'))
+  expect(saved.cells.map((cell: { source: string }) => cell.source)).toEqual(['new cell', 'prior'])
+})
