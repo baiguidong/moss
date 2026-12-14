@@ -1,4 +1,4 @@
-import { dirname, relative, sep, isAbsolute } from 'node:path'
+import { dirname, resolve, relative, sep, isAbsolute } from 'node:path'
 import { splitGrepGlobs } from '../../utils/glob.js'
 import { z } from 'zod/v4'
 import type { ValidationResult } from '../../Tool.js'
@@ -23,6 +23,7 @@ import { ripGrep } from '../../utils/ripgrep.js'
 import { semanticBoolean } from '../../utils/semanticBoolean.js'
 import { semanticNumber } from '../../utils/semanticNumber.js'
 import { plural } from '../../utils/stringUtils.js'
+import { sortedGrepResults } from './sortedResults.js'
 import { GREP_TOOL_NAME, getDescription } from './prompt.js'
 import {
   getToolUseSummary,
@@ -380,8 +381,9 @@ export const GrepTool = buildTool({
     }
     if (only_matching && output_mode !== 'files_with_matches') args.push('-o')
 
-    // Add line numbers if requested
-    if (show_line_numbers && output_mode === 'content') {
+    // Use numbered records to distinguish match and context separators, even when hiding numbers.
+    if (output_mode !== 'files_with_matches') args.push('--null')
+    if (output_mode === 'content') {
       args.push('-n')
     }
 
@@ -449,42 +451,24 @@ export const GrepTool = buildTool({
     // If ripgrep times out, it throws RipgrepTimeoutError which propagates up
     // so Claude knows the search didn't complete (rather than thinking there were no matches)
     const target = relative(globRoot, absolutePath)
-    const lines = await ripGrep(args, target ? '.' + sep + target : '.', abortController.signal, globRoot)
-    // Keep the absolute paths used by the result formatters and stat calls. Only
-    // prefix the filename; normalizing the entire line could alter matched text.
-    const rootPrefix = globRoot.endsWith(sep) ? globRoot : globRoot + sep
-    const results = lines.map(line => line === '--' ? line :
-      rootPrefix + (line.startsWith('.' + sep) ? line.slice(2) : line))
-
+    const results = await ripGrep(
+      args, target ? '.' + sep + target : '.', abortController.signal, globRoot,
+      output_mode === 'files_with_matches' ? undefined :
+        stdout => sortedGrepResults(stdout, globRoot, output_mode === 'count', show_line_numbers),
+    )
     if (output_mode === 'content') {
-      // For content mode, results are the actual content lines
-      // Convert absolute paths to relative paths to save tokens
-
-      // Apply head_limit first — relativize is per-line work, so
-      // avoid processing lines that will be discarded (broad patterns can
-      // return 10k+ lines with head_limit keeping only ~30-100).
       const { items: limitedResults, appliedLimit } = applyHeadLimit(
         results,
         head_limit,
         offset,
       )
 
-      const finalLines = limitedResults.map(line => {
-        // Lines have format: /absolute/path:line_content or /absolute/path:num:content
-        const colonIndex = line.indexOf(':')
-        if (colonIndex > 0) {
-          const filePath = line.substring(0, colonIndex)
-          const rest = line.substring(colonIndex)
-          return toRelativePath(filePath) + rest
-        }
-        return line
-      })
       const output = {
         mode: 'content' as const,
         numFiles: 0, // Not applicable for content mode
         filenames: [],
-        content: finalLines.join('\n'),
-        numLines: finalLines.length,
+        content: limitedResults.join('\n'),
+        numLines: limitedResults.length,
         totalLines: results.length,
         countIsComplete: true,
         contentTruncated: results.some(line => /\[Omitted long (?:matching|context) line\]/.test(line)),
@@ -496,8 +480,6 @@ export const GrepTool = buildTool({
     }
 
     if (output_mode === 'count') {
-      // For count mode, pass through raw ripgrep output (filename:count format)
-      // Apply head_limit first to avoid relativizing entries that will be discarded.
       const { items: limitedResults, appliedLimit } = applyHeadLimit(
         results,
         head_limit,
@@ -505,17 +487,6 @@ export const GrepTool = buildTool({
       )
 
       // Convert absolute paths to relative paths to save tokens
-      const finalCountLines = limitedResults.map(line => {
-        // Lines have format: /absolute/path:count
-        const colonIndex = line.lastIndexOf(':')
-        if (colonIndex > 0) {
-          const filePath = line.substring(0, colonIndex)
-          const count = line.substring(colonIndex)
-          return toRelativePath(filePath) + count
-        }
-        return line
-      })
-
       const sumCounts = (lines: string[]) => lines.reduce((sum, line) => {
         const colonIndex = line.lastIndexOf(':')
         const count = Number(line.substring(colonIndex + 1))
@@ -524,10 +495,10 @@ export const GrepTool = buildTool({
 
       const output = {
         mode: 'count' as const,
-        numFiles: finalCountLines.length,
+        numFiles: limitedResults.length,
         filenames: [],
-        content: finalCountLines.join('\n'),
-        numMatches: sumCounts(finalCountLines),
+        content: limitedResults.join('\n'),
+        numMatches: sumCounts(limitedResults),
         totalMatches: sumCounts(results),
         totalFiles: results.length,
         countUnit: only_matching || multiline ? 'occurrences' as const : 'matching_lines' as const,
@@ -543,7 +514,7 @@ export const GrepTool = buildTool({
     // Use allSettled so a single ENOENT (file deleted between ripgrep's scan
     // and this stat) does not reject the whole batch. Failed stats sort as mtime 0.
     const stats = await Promise.allSettled(
-      results.map(_ => getFsImplementation().stat(_)),
+      results.map(file => getFsImplementation().stat(resolve(globRoot, file))),
     )
     const sortedMatches = results
       // Sort by modification time
@@ -576,7 +547,7 @@ export const GrepTool = buildTool({
     )
 
     // Convert absolute paths to relative paths to save tokens
-    const relativeMatches = finalMatches.map(toRelativePath)
+    const relativeMatches = finalMatches.map(file => toRelativePath(resolve(globRoot, file)))
 
     const output = {
       mode: 'files_with_matches' as const,

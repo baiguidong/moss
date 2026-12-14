@@ -364,6 +364,7 @@ export async function ripGrep(
   target: string,
   abortSignal: AbortSignal,
   cwd?: string,
+  parseOutput?: (stdout: string) => string[],
 ): Promise<string[]> {
   abortSignal.throwIfAborted()
   await codesignRipgrepIfNecessary()
@@ -386,12 +387,11 @@ export async function ripGrep(
       }
       // Success case
       if (!error) {
-        resolve(
-          stdout
-            .split('\n')
-            .map(line => line.replace(/\r$/, ''))
-            .filter(Boolean),
-        )
+        try {
+          resolve(parseOutput ? parseOutput(stdout) : stdout.split('\n').map(line => line.replace(/\r$/, '')).filter(Boolean))
+        } catch (error) {
+          reject(error)
+        }
         return
       }
 

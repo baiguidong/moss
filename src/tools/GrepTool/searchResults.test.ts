@@ -141,3 +141,30 @@ test('rooted globs in a subdirectory still respect workspace read exclusions', a
       hasPermissionsToUseTool, createAssistantMessage({ content: [] })))
   expect(data.filenames).toEqual(['src/visible.ts'])
 })
+
+test('count and content paginate in path order, preserving lines, context and CRLF', async () => {
+  const root = await fixture()
+  const names = ['z-2.log', 'z-10.log', 'Alpha.log', 'b.log']
+  for (const name of names) await writeFile(join(root, name), 'before\r\nneedle\r\n')
+  for (const mode of ['count', 'content']) {
+    const pages: string[] = []
+    for (const offset of [0, 2]) {
+      const { data } = await grep(root, { pattern: 'needle', glob: '*.log', output_mode: mode, head_limit: 2, offset })
+      pages.push(...data.content!.split('\n'))
+    }
+    expect(pages).toEqual([...names].sort().map(n => n + (mode === 'count' ? ':1' : ':2:needle')))
+  }
+  const { data } = await grep(root, { pattern: 'needle', glob: '*.log', output_mode: 'content', '-n': false, '-B': 1 })
+  expect(data.content).toBe([...names].sort().map(n => n + '-before\n' + n + ':needle').join('\n--\n'))
+  await writeFile(join(root, 'hyphen.log'), '-\nneedle\n')
+  const literal = await grep(root, { pattern: 'needle', glob: 'hyphen.log', output_mode: 'content', '-n': false, '-B': 1 })
+  expect(literal.data.content).toBe('hyphen.log--\nhyphen.log:needle')
+})
+
+test('a late binary notice keeps earlier matches on the same page', async () => {
+  const root = await fixture()
+  await writeFile(join(root, 'late.data'), 'needle\n' + 'x'.repeat(140000) + '\0needle\n')
+  const { data } = await grep(root, { pattern: 'needle', glob: '*.data', output_mode: 'content' })
+  expect(data.content).toContain('late.data:1:needle')
+  expect(data.content).toContain('late.data:binary file matches')
+})
