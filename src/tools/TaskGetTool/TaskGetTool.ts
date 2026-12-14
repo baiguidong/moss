@@ -79,6 +79,9 @@ export const TaskGetTool = buildTool({
       }
     }
 
+    const blockers = await Promise.all(task.blockedBy.map(id => getTask(taskListId, id)))
+    const blockedBy = task.blockedBy.filter((_, index) => blockers[index]?.status !== 'completed')
+
     return {
       data: {
         task: {
@@ -88,7 +91,7 @@ export const TaskGetTool = buildTool({
           backgroundTaskId: task.backgroundTaskId,
           status: task.status,
           blocks: task.blocks,
-          blockedBy: task.blockedBy,
+          blockedBy,
         },
       },
     }
