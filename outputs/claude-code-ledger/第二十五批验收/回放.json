@@ -1,0 +1,1479 @@
+{
+  "officialChangelogCommit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "web": {
+    "row": 2159,
+    "id": "CC-212-b4a0ce07bf",
+    "version": "2.1.212",
+    "official": "Fixed web search and web fetch returning \"API Error\" text as search results or page content when the API was overloaded",
+    "lines": [
+      8416
+    ],
+    "cases": {
+      "280-apiref": {
+        "capture": "ev_82f395474c29750256226f680ec7580df14ab2d32b2ead055951c59db792de65",
+        "receipts": [
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": true,
+            "body": "API Error: 400 fixture failure"
+          },
+          {
+            "error": false,
+            "body": "Web search results for query: \"search-ok fixture\"\n\nFixture page reply\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+          },
+          {
+            "error": true,
+            "body": "API Error: 400 fixture failure"
+          },
+          {
+            "error": true,
+            "body": "API Error: 529 fixture overload. This is a server-side issue, usually temporary — try again in a moment. If it persists, check your inference gateway (127.0.0.1:62663)."
+          },
+          {
+            "error": true,
+            "body": "API Error: 529 fixture overload. This is a server-side issue, usually temporary — try again in a moment. If it persists, check your inference gateway (127.0.0.1:62663)."
+          }
+        ],
+        "modelFailures": [
+          "/fetch-error",
+          "/search-error",
+          "/fetch-overload",
+          "/search-overload"
+        ]
+      },
+      "333-apiref": {
+        "capture": "ev_97d6c7681525f17427e2d7bfb97ecfde4a04c6df21b89fce5adf9e1a04255315",
+        "receipts": [
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": true,
+            "body": "API Error: 400 fixture failure"
+          },
+          {
+            "error": false,
+            "body": "Web search results for query: \"search-ok fixture\"\n\nFixture page reply\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+          },
+          {
+            "error": true,
+            "body": "API Error: 400 fixture failure"
+          },
+          {
+            "error": true,
+            "body": "API Error: 529 fixture overload. This is a server-side issue, usually temporary — try again in a moment. If it persists, check your inference gateway (127.0.0.1:62665)."
+          },
+          {
+            "error": true,
+            "body": "API Error: 529 fixture overload. This is a server-side issue, usually temporary — try again in a moment. If it persists, check your inference gateway (127.0.0.1:62665)."
+          }
+        ],
+        "modelFailures": [
+          "/fetch-error",
+          "/fetch-error",
+          "/search-error",
+          "/search-error",
+          "/fetch-overload",
+          "/search-overload"
+        ]
+      },
+      "346-apiref": {
+        "capture": "ev_35ba9aa32b96e9889b5c769fbb3a3c5c3d658e23cdb82482dac63274a97dba0c",
+        "receipts": [
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": true,
+            "body": "API Error: 400 fixture failure"
+          },
+          {
+            "error": false,
+            "body": "Web search results for query: \"search-ok fixture\"\n\nFixture page reply\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+          },
+          {
+            "error": true,
+            "body": "API Error: 400 fixture failure"
+          },
+          {
+            "error": true,
+            "body": "API Error: 529 fixture overload. This is a server-side issue, usually temporary — try again in a moment. If it persists, check your inference gateway (127.0.0.1:62667)."
+          },
+          {
+            "error": true,
+            "body": "API Error: 529 fixture overload. This is a server-side issue, usually temporary — try again in a moment. If it persists, check your inference gateway (127.0.0.1:62667)."
+          }
+        ],
+        "modelFailures": [
+          "/fetch-error",
+          "/fetch-error",
+          "/search-error",
+          "/search-error",
+          "/fetch-overload",
+          "/search-overload"
+        ]
+      },
+      "moss-apiold": {
+        "capture": "ev_7023ae2b8381c0daa205b11ffe0c06ca2b14d7af41c7252d57f7cf9d1a49ee85",
+        "receipts": [
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "API Error: 400 fixture failure"
+          },
+          {
+            "error": false,
+            "body": "Web search results for query: \"search-ok fixture\"\n\nFixture page reply\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+          },
+          {
+            "error": false,
+            "body": "Web search results for query: \"search-error fixture\"\n\nAPI Error: 400 fixture failure\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+          },
+          {
+            "error": false,
+            "body": "API Error: 529 fixture overload"
+          },
+          {
+            "error": false,
+            "body": "Web search results for query: \"search-overload fixture\"\n\nAPI Error: 529 fixture overload\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+          }
+        ],
+        "modelFailures": [
+          "/fetch-error",
+          "/search-error",
+          "/fetch-overload",
+          "/search-overload"
+        ]
+      },
+      "moss-apireview": {
+        "capture": "ev_07be7d1f909e96bad29eee4ec47650d85e6071334b696e93659eec825a3c7b6e",
+        "receipts": [
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": true,
+            "body": "API Error: 400 fixture failure"
+          },
+          {
+            "error": false,
+            "body": "Web search results for query: \"search-ok fixture\"\n\nFixture page reply\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+          },
+          {
+            "error": true,
+            "body": "API Error: 400 fixture failure"
+          },
+          {
+            "error": true,
+            "body": "API Error: 529 fixture overload"
+          },
+          {
+            "error": false,
+            "body": "Web search results for query: \"search-overload fixture\"\n\nWeb search is not configured for this model endpoint.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+          }
+        ],
+        "modelFailures": [
+          "/fetch-error",
+          "/search-error",
+          "/fetch-overload"
+        ]
+      },
+      "moss-apinew": {
+        "capture": "ev_f2226777f248495674a883bffa781bc3da8d56f52bbbf4b1ed00e60faf8d7a17",
+        "receipts": [
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": true,
+            "body": "API Error: 400 fixture failure"
+          },
+          {
+            "error": false,
+            "body": "Web search results for query: \"search-ok fixture\"\n\nFixture page reply\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+          },
+          {
+            "error": true,
+            "body": "API Error: 400 fixture failure"
+          },
+          {
+            "error": true,
+            "body": "API Error: 529 fixture overload"
+          },
+          {
+            "error": true,
+            "body": "API Error: 529 fixture overload"
+          }
+        ],
+        "modelFailures": [
+          "/fetch-error",
+          "/search-error",
+          "/fetch-overload",
+          "/search-overload"
+        ]
+      },
+      "desktop-apinew": {
+        "capture": "ev_deacd03ad65619ac67fca01441545f31b7ce7f2b2481cf11e225f4cc990d4586",
+        "receipts": [
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": true,
+            "body": "API Error: 400 fixture failure"
+          },
+          {
+            "error": false,
+            "body": "Web search results for query: \"search-ok fixture\"\n\nFixture page reply\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+          },
+          {
+            "error": true,
+            "body": "API Error: 400 fixture failure"
+          },
+          {
+            "error": true,
+            "body": "API Error: 529 fixture overload"
+          },
+          {
+            "error": true,
+            "body": "API Error: 529 fixture overload"
+          }
+        ],
+        "modelFailures": [
+          "/fetch-error",
+          "/search-error",
+          "/fetch-overload",
+          "/search-overload"
+        ],
+        "desktop": {
+          "ack": true,
+          "historyAck": true,
+          "deadline": false,
+          "errorRow": [
+            "WebFetch 核验临时网页。",
+            "4 项失败"
+          ],
+          "end": "本地修复核验\n改动\nmoss\n测试实例\n新会话\n项目\n插件\n更多\n普通会话\n(1)\n本地修复核验\n个人中心\nWebFetch 核验临时网页。\n访问了 6 个网页\n4 项失败\n1.3s\n▸\n\nWEBFETCH_ACCEPTED\n\n01:26\nclaude-sonnet-4-6\n发送"
+        }
+      }
+    },
+    "staticEvidence": "ev_c2a9cfa7c9eaf5ea7798cc3a947d651aa40fe0d708328e9eced0a75ed0e691d9",
+    "ranges": [
+      {
+        "version": "280",
+        "offset": 178688656,
+        "bytes": 763,
+        "sha256": "3ced6d41326065c0f21a0edb3c7f0f09a9ecd213bc0274d429381eb09273f054",
+        "wrapper": null
+      },
+      {
+        "version": "280",
+        "offset": 184736776,
+        "bytes": 3483,
+        "sha256": "7b42ef5dea5c0fe70e0b6d0e29759ebe382bf895b53a52ed33c63a15eb9fb7e8",
+        "wrapper": "object literal"
+      },
+      {
+        "version": "280",
+        "marker": "web-search-side-query-api-error",
+        "offset": 184740009,
+        "bytes": 331,
+        "sha256": "9b787b67a323dbf694610e660a2ad133aa926ced5612ee5459967b274df605b5"
+      },
+      {
+        "version": "280",
+        "marker": "web-fetch-apply-api-error",
+        "offset": 178689074,
+        "bytes": 325,
+        "sha256": "f85c04f6f149ae9a9e8a3eb7bd905ce8ceb8cc10febf7b6811407c3a43505267"
+      },
+      {
+        "version": "333",
+        "marker": "web-search-side-query-api-error",
+        "offset": 335054127,
+        "bytes": 331,
+        "sha256": "0c4766f50e1b002cb9d80ac53b27047a5d30b7cac6e649d7712bd8227b970a4b"
+      },
+      {
+        "version": "333",
+        "marker": "web-fetch-apply-api-error",
+        "offset": 327898371,
+        "bytes": 325,
+        "sha256": "9f0c032ce215d87d04b26b224bef57290893fc89e0bd79b872347452854f2cdd"
+      }
+    ]
+  },
+  "codeMode": {
+    "referenceURL": "https://code.claude.com/docs/en/code-mode",
+    "documentationSHA256": "37ea6e2d05a57ded157c591fa886428b7dc9428a03b25c5ea04f588d904971fd",
+    "staticEvidence": "ev_a192b48a3338a9d6850ce31ab6d275858a4e80a3aaa5efe7fb843ddc84c25933",
+    "ranges": [
+      {
+        "version": "333",
+        "offset": 320777575,
+        "bytes": 2662,
+        "sha256": "2a23ba36094e8d2e3d3eeeaa2f678f113436211d1a6f9aa02772e88349b3eac6",
+        "wrapper": null
+      }
+    ],
+    "versions": {
+      "333": {
+        "capture": "ev_ecc545c21974b59a26257bcf8e31ead04c2a5a7e227755b5ab02e7eb374f8aa5",
+        "model": "claude-opus-5-5",
+        "provider": "local fixture gateway",
+        "cases": {
+          "0": {
+            "exit": 0,
+            "completed": true,
+            "initTools": [
+              "Task",
+              "Bash",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterWorktree",
+              "ExitWorktree",
+              "ListAgents",
+              "Monitor",
+              "NotebookEdit",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "SendMessage",
+              "Skill",
+              "TaskStop",
+              "ToolSearch",
+              "WebFetch",
+              "WebSearch",
+              "Workflow",
+              "Write"
+            ],
+            "requestTools": [
+              [
+                "Agent",
+                "Bash",
+                "DeferredToolPlaceholder",
+                "Edit",
+                "ListAgents",
+                "Read",
+                "ReportFindings",
+                "ScheduleWakeup",
+                "Skill",
+                "ToolSearch",
+                "Workflow",
+                "Write"
+              ]
+            ],
+            "notes": [],
+            "stderr": ""
+          },
+          "1": {
+            "exit": 0,
+            "completed": true,
+            "initTools": [
+              "Task",
+              "Bash",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterWorktree",
+              "ExitWorktree",
+              "ListAgents",
+              "Monitor",
+              "NotebookEdit",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "SendMessage",
+              "Skill",
+              "TaskStop",
+              "ToolSearch",
+              "WebFetch",
+              "WebSearch",
+              "Workflow",
+              "Write"
+            ],
+            "requestTools": [
+              [
+                "Agent",
+                "Bash",
+                "DeferredToolPlaceholder",
+                "Edit",
+                "ListAgents",
+                "Read",
+                "ReportFindings",
+                "ScheduleWakeup",
+                "Skill",
+                "ToolSearch",
+                "Workflow",
+                "Write"
+              ]
+            ],
+            "notes": [],
+            "stderr": ""
+          }
+        }
+      },
+      "346": {
+        "capture": "ev_4de97ed0b1681ec27a1565736598e8a00d4ddd41cc333ae5a4e7d2d881827e0f",
+        "model": "claude-opus-5-5",
+        "provider": "local fixture gateway",
+        "cases": {
+          "0": {
+            "exit": 0,
+            "completed": true,
+            "initTools": [
+              "Task",
+              "Bash",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterWorktree",
+              "ExitWorktree",
+              "ListAgents",
+              "Monitor",
+              "NotebookEdit",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "SendMessage",
+              "Skill",
+              "TaskStop",
+              "ToolSearch",
+              "WebFetch",
+              "WebSearch",
+              "Workflow",
+              "Write"
+            ],
+            "requestTools": [
+              [
+                "Agent",
+                "Bash",
+                "DeferredToolPlaceholder",
+                "Edit",
+                "ListAgents",
+                "Read",
+                "ReportFindings",
+                "ScheduleWakeup",
+                "Skill",
+                "ToolSearch",
+                "Workflow",
+                "Write"
+              ]
+            ],
+            "notes": [],
+            "stderr": ""
+          },
+          "1": {
+            "exit": 0,
+            "completed": true,
+            "initTools": [
+              "Task",
+              "Bash",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterWorktree",
+              "ExitWorktree",
+              "ListAgents",
+              "Monitor",
+              "NotebookEdit",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "SendMessage",
+              "Skill",
+              "TaskStop",
+              "ToolSearch",
+              "WebFetch",
+              "WebSearch",
+              "Workflow",
+              "Write"
+            ],
+            "requestTools": [
+              [
+                "Agent",
+                "Bash",
+                "DeferredToolPlaceholder",
+                "Edit",
+                "ListAgents",
+                "Read",
+                "ReportFindings",
+                "ScheduleWakeup",
+                "Skill",
+                "ToolSearch",
+                "Workflow",
+                "Write"
+              ]
+            ],
+            "notes": [],
+            "stderr": ""
+          }
+        }
+      },
+      "moss": {
+        "capture": "ev_1af275576ffa4be9cbd0cd871700a737355346c7bf0dbf719158f97e6ded9995",
+        "model": "claude-opus-5-5",
+        "provider": "local fixture gateway",
+        "cases": {
+          "0": {
+            "exit": 0,
+            "completed": true,
+            "initTools": [
+              "Task",
+              "AskUserQuestion",
+              "Bash",
+              "connector_cli_setup",
+              "connector_mcp_authenticate",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterPlanMode",
+              "EnterWorktree",
+              "ExitPlanMode",
+              "ExitWorktree",
+              "Glob",
+              "Grep",
+              "image_gen",
+              "Monitor",
+              "moss_browser_open",
+              "NotebookEdit",
+              "Read",
+              "Skill",
+              "TaskCreate",
+              "TaskGet",
+              "TaskList",
+              "TaskOutput",
+              "TaskStop",
+              "TaskUpdate",
+              "ToolSearch",
+              "WebFetch",
+              "WebSearch",
+              "Write"
+            ],
+            "requestTools": [
+              [
+                "Agent",
+                "AskUserQuestion",
+                "Bash",
+                "CronCreate",
+                "CronDelete",
+                "CronList",
+                "Edit",
+                "EnterPlanMode",
+                "EnterWorktree",
+                "ExitPlanMode",
+                "ExitWorktree",
+                "Glob",
+                "Grep",
+                "Monitor",
+                "NotebookEdit",
+                "Read",
+                "Skill",
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskOutput",
+                "TaskStop",
+                "TaskUpdate",
+                "ToolSearch",
+                "WebFetch",
+                "WebSearch",
+                "Write",
+                "image_gen",
+                "moss_browser_open"
+              ]
+            ],
+            "notes": [],
+            "stderr": ""
+          },
+          "1": {
+            "exit": 0,
+            "completed": true,
+            "initTools": [
+              "Task",
+              "AskUserQuestion",
+              "Bash",
+              "connector_cli_setup",
+              "connector_mcp_authenticate",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterPlanMode",
+              "EnterWorktree",
+              "ExitPlanMode",
+              "ExitWorktree",
+              "Glob",
+              "Grep",
+              "image_gen",
+              "Monitor",
+              "moss_browser_open",
+              "NotebookEdit",
+              "Read",
+              "Skill",
+              "TaskCreate",
+              "TaskGet",
+              "TaskList",
+              "TaskOutput",
+              "TaskStop",
+              "TaskUpdate",
+              "ToolSearch",
+              "WebFetch",
+              "WebSearch",
+              "Write"
+            ],
+            "requestTools": [
+              [
+                "Agent",
+                "AskUserQuestion",
+                "Bash",
+                "CronCreate",
+                "CronDelete",
+                "CronList",
+                "Edit",
+                "EnterPlanMode",
+                "EnterWorktree",
+                "ExitPlanMode",
+                "ExitWorktree",
+                "Glob",
+                "Grep",
+                "Monitor",
+                "NotebookEdit",
+                "Read",
+                "Skill",
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskOutput",
+                "TaskStop",
+                "TaskUpdate",
+                "ToolSearch",
+                "WebFetch",
+                "WebSearch",
+                "Write",
+                "image_gen",
+                "moss_browser_open"
+              ]
+            ],
+            "notes": [],
+            "stderr": ""
+          }
+        }
+      }
+    },
+    "registry": "src/tools.ts:getAllBaseTools",
+    "secondBatch": [
+      {
+        "row": 6665,
+        "id": "CC-323-f511293e3a",
+        "version": "2.1.323",
+        "official": "Added Code Mode, an experimental opt-in in which Claude writes JavaScript to call its tools; see https://code.claude.com/docs/en/code-mode to turn it on, or to turn it off for an organization",
+        "lines": [
+          2893
+        ]
+      },
+      {
+        "row": 6985,
+        "id": "CC-325-65235a4c45",
+        "version": "2.1.325",
+        "official": "Fixed words typed with a Yes at a permission dialog or plan approval not reaching Claude in Code Mode",
+        "lines": [
+          2808
+        ]
+      },
+      {
+        "row": 6986,
+        "id": "CC-325-c28f06c6af",
+        "version": "2.1.325",
+        "official": "Fixed Claude starting work by itself when you resumed a session that ended during a Code Mode script; it now waits for your next prompt",
+        "lines": [
+          2809
+        ]
+      },
+      {
+        "row": 7065,
+        "id": "CC-326-3308ca021b",
+        "version": "2.1.326",
+        "official": "Added support for turning on Code Mode while agent teams are enabled; if you already turned it on, sessions with teams on now start in Code Mode",
+        "lines": [
+          2381
+        ]
+      },
+      {
+        "row": 7137,
+        "id": "CC-326-8e4accc652",
+        "version": "2.1.326",
+        "official": "Fixed skills and slash commands failing to load in Code Mode under auto mode when an inline `!` command needs approval; Claude is now asked to run it",
+        "lines": [
+          2454
+        ]
+      },
+      {
+        "row": 7138,
+        "id": "CC-326-84417ba9d4",
+        "version": "2.1.326",
+        "official": "Fixed background subagents started in Code Mode failing when they preload a skill with an inline `!` command",
+        "lines": [
+          2455
+        ]
+      },
+      {
+        "row": 7139,
+        "id": "CC-326-2ea0588195",
+        "version": "2.1.326",
+        "official": "Fixed mods being unable to use Bash, Read and other tools through `$.tool.call` and `$.tool.check` in Code Mode",
+        "lines": [
+          2456
+        ]
+      },
+      {
+        "row": 7295,
+        "id": "CC-326-fb42813262",
+        "version": "2.1.326",
+        "official": "Improved permission checks in Code Mode; more sandboxed commands now ask or are refused",
+        "lines": [
+          2612
+        ]
+      },
+      {
+        "row": 7296,
+        "id": "CC-326-d6398f065c",
+        "version": "2.1.326",
+        "official": "Improved the messages shown when Code Mode can't be turned on, so they say what you can do",
+        "lines": [
+          2613
+        ]
+      },
+      {
+        "row": 7356,
+        "id": "CC-326-68406b8ce3",
+        "version": "2.1.326",
+        "official": "Changed Code Mode's `$` shell helper to refuse some values with an error; nothing runs",
+        "lines": [
+          2673
+        ]
+      },
+      {
+        "row": 7449,
+        "id": "CC-327-87040e34d2",
+        "version": "2.1.327",
+        "official": "Fixed a running Code Mode script in auto mode getting permission prompts and denials once Claude started a second script that auto mode also allowed",
+        "lines": [
+          2223
+        ]
+      },
+      {
+        "row": 7579,
+        "id": "CC-327-8ba209027f",
+        "version": "2.1.327",
+        "official": "Changed Code Mode to no longer refuse to start when an installed mod hooks tool calls; an administrator can still keep Code Mode off in managed settings",
+        "lines": [
+          2358
+        ]
+      },
+      {
+        "row": 7629,
+        "id": "CC-328-f95ea39120",
+        "version": "2.1.328",
+        "official": "Fixed Code Mode stopping a script when a permission prompt outside auto or bypass mode, a plan approval or a question stayed open for ten minutes",
+        "lines": [
+          2088
+        ]
+      },
+      {
+        "row": 7630,
+        "id": "CC-328-efeba7dd9d",
+        "version": "2.1.328",
+        "official": "Fixed Code Mode scripts in auto and bypass-permissions modes failing to call an MCP server that had connected while the previous script was running",
+        "lines": [
+          2089
+        ]
+      },
+      {
+        "row": 7631,
+        "id": "CC-328-1d7c86df94",
+        "version": "2.1.328",
+        "official": "Fixed Code Mode scripts not running in the background in auto or bypass permissions mode in a session chosen in the `claude --resume` picker",
+        "lines": [
+          2090
+        ]
+      },
+      {
+        "row": 7632,
+        "id": "CC-328-f87771db72",
+        "version": "2.1.328",
+        "official": "Fixed Code Mode losing a loaded skill, hook context or a note typed with a permission approval when resuming a session in which one reply ran several scripts",
+        "lines": [
+          2091
+        ]
+      },
+      {
+        "row": 7633,
+        "id": "CC-328-efd6f70241",
+        "version": "2.1.328",
+        "official": "Fixed Claude not being told that a Code Mode script was cut off when the session was resumed from the picker or in a mode that asks for permission",
+        "lines": [
+          2092
+        ]
+      },
+      {
+        "row": 7634,
+        "id": "CC-328-94fc563eb4",
+        "version": "2.1.328",
+        "official": "Fixed Code Mode silently using `undefined` for top-level variables that an earlier failed script never set",
+        "lines": [
+          2093
+        ]
+      },
+      {
+        "row": 7635,
+        "id": "CC-328-52ec823072",
+        "version": "2.1.328",
+        "official": "Fixed Code Mode scripts not being told when a failing command's long output was cut",
+        "lines": [
+          2094
+        ]
+      },
+      {
+        "row": 7636,
+        "id": "CC-328-034dd56a65",
+        "version": "2.1.328",
+        "official": "Fixed Code Mode refusing valid scripts that start with a `{` block",
+        "lines": [
+          2095
+        ]
+      },
+      {
+        "row": 7637,
+        "id": "CC-328-8e96e65333",
+        "version": "2.1.328",
+        "official": "Fixed Code Mode refusing scripts that use both a top-level `await` and a top-level `return`",
+        "lines": [
+          2096
+        ]
+      },
+      {
+        "row": 7638,
+        "id": "CC-328-8a822e1e04",
+        "version": "2.1.328",
+        "official": "Fixed an @-mentioned small file not being attached in Code Mode after a script had read or written it",
+        "lines": [
+          2097
+        ]
+      },
+      {
+        "row": 7639,
+        "id": "CC-328-ef3e7dbc86",
+        "version": "2.1.328",
+        "official": "Fixed Code Mode offering `write()` and `edit()` to read-only subagents that can't call them",
+        "lines": [
+          2098
+        ]
+      },
+      {
+        "row": 7640,
+        "id": "CC-328-bf098f88ab",
+        "version": "2.1.328",
+        "official": "Fixed Claude starting a turn by itself in Code Mode when Esc was followed by a command such as `/model`",
+        "lines": [
+          2099
+        ]
+      },
+      {
+        "row": 7641,
+        "id": "CC-328-407911f739",
+        "version": "2.1.328",
+        "official": "Fixed Claude in Code Mode not being told to run workflows only when you ask, or the workflow size you set in `/config`",
+        "lines": [
+          2100
+        ]
+      },
+      {
+        "row": 7706,
+        "id": "CC-328-c354b6fc37",
+        "version": "2.1.328",
+        "official": "Improved Code Mode's speed in auto and bypass-permissions modes by removing a 0.75 second pause after most scripts",
+        "lines": [
+          2165
+        ]
+      },
+      {
+        "row": 7707,
+        "id": "CC-328-b92752e676",
+        "version": "2.1.328",
+        "official": "Improved prompt caching for new Code Mode sessions that have MCP servers, and Claude is now told when a server is still connecting and when the list of servers changes",
+        "lines": [
+          2166
+        ]
+      },
+      {
+        "row": 7708,
+        "id": "CC-328-a674d84c4f",
+        "version": "2.1.328",
+        "official": "Improved Code Mode's token use with shorter tool descriptions",
+        "lines": [
+          2167
+        ]
+      },
+      {
+        "row": 7709,
+        "id": "CC-328-e53e8b1783",
+        "version": "2.1.328",
+        "official": "Improved Code Mode to show the command a script is running, and its output, while it runs",
+        "lines": [
+          2168
+        ]
+      },
+      {
+        "row": 7710,
+        "id": "CC-328-78270c0ce3",
+        "version": "2.1.328",
+        "official": "Improved Code Mode edits: an edit that changes nothing no longer stops a script, and Claude is told where a failed edit matches or comes closest",
+        "lines": [
+          2169
+        ]
+      },
+      {
+        "row": 7711,
+        "id": "CC-328-e6ea544c70",
+        "version": "2.1.328",
+        "official": "Improved Code Mode: Claude is now told which tool calls were still running when a script failed",
+        "lines": [
+          2170
+        ]
+      },
+      {
+        "row": 7712,
+        "id": "CC-328-c177160c3c",
+        "version": "2.1.328",
+        "official": "Improved how Claude starts dev servers in Code Mode's auto and bypass modes: Claude is told to run them as background tasks that show in `/tasks`",
+        "lines": [
+          2171
+        ]
+      },
+      {
+        "row": 7713,
+        "id": "CC-328-67e10f7f7d",
+        "version": "2.1.328",
+        "official": "Windows: Improved Code Mode by telling Claude that scripts' shell commands run in Git Bash and that PowerShell aliases run instead of functions with the same name",
+        "lines": [
+          2172
+        ]
+      },
+      {
+        "row": 7721,
+        "id": "CC-328-484b1510cb",
+        "version": "2.1.328",
+        "official": "Changed Code Mode to no longer run UserPromptSubmit hooks, managed ones included, on scripts' output; to redact that output, use a PostToolUse hook with `updatedToolOutput`",
+        "lines": [
+          2180
+        ]
+      },
+      {
+        "row": 7748,
+        "id": "CC-329-d2ecd2579c",
+        "version": "2.1.329",
+        "official": "Added support for turning on Code Mode while OpenTelemetry events and metrics are enabled; each tool call the code makes sends its events; tracing still keeps it off",
+        "lines": [
+          1930
+        ]
+      },
+      {
+        "row": 7766,
+        "id": "CC-329-b4a204cd95",
+        "version": "2.1.329",
+        "official": "Fixed Code Mode hiding a script's finished edits and the stopped command after Esc, and losing them on exit",
+        "lines": [
+          1948
+        ]
+      },
+      {
+        "row": 7767,
+        "id": "CC-329-45291300e9",
+        "version": "2.1.329",
+        "official": "Fixed a runaway loop in Code Mode filling the machine's memory; it is now stopped at a limit",
+        "lines": [
+          1949
+        ]
+      },
+      {
+        "row": 7801,
+        "id": "CC-329-629bb7e55a",
+        "version": "2.1.329",
+        "official": "Fixed Code Mode keeping in memory every large text file that code read, and memory growing each time a background subagent was woken",
+        "lines": [
+          1983
+        ]
+      },
+      {
+        "row": 7802,
+        "id": "CC-329-e799dad765",
+        "version": "2.1.329",
+        "official": "Fixed Code Mode stopping a script at its ten-minute limit while an MCP form, an MCP link prompt or a prompt that always asks was waiting for an answer",
+        "lines": [
+          1984
+        ]
+      },
+      {
+        "row": 7803,
+        "id": "CC-329-79bf7938e5",
+        "version": "2.1.329",
+        "official": "Fixed Code Mode scripts receiving a \"moved to the background\" message as data from most MCP calls over two minutes: the script now waits up to ten minutes, then gets an error",
+        "lines": [
+          1985
+        ]
+      },
+      {
+        "row": 7804,
+        "id": "CC-329-a7f040101e",
+        "version": "2.1.329",
+        "official": "Fixed mods that list only some tools silently turning Code Mode off; such a mod no longer keeps it off, so use managed settings for that",
+        "lines": [
+          1986
+        ]
+      },
+      {
+        "row": 7805,
+        "id": "CC-329-696cdddbaa",
+        "version": "2.1.329",
+        "official": "Fixed Code Mode ignoring an MCP tool's request to end the turn when the tool was called from a script that Claude waits for",
+        "lines": [
+          1987
+        ]
+      },
+      {
+        "row": 7806,
+        "id": "CC-329-0f2bc1977c",
+        "version": "2.1.329",
+        "official": "Fixed a Code Mode script's `let x;` keeping the value that an earlier script gave `x`",
+        "lines": [
+          1988
+        ]
+      },
+      {
+        "row": 7807,
+        "id": "CC-329-65b450bed9",
+        "version": "2.1.329",
+        "official": "Fixed a Code Mode script's call with no argument failing with a missing-parameter error on tools that need none",
+        "lines": [
+          1989
+        ]
+      },
+      {
+        "row": 7808,
+        "id": "CC-329-437e030888",
+        "version": "2.1.329",
+        "official": "Fixed Code Mode scripts losing access to tools through `tools` in sessions with more than 4,096 tools",
+        "lines": [
+          1990
+        ]
+      },
+      {
+        "row": 7834,
+        "id": "CC-329-7eca130ad0",
+        "version": "2.1.329",
+        "official": "Improved Code Mode: the terminal freezes for far less time after a script makes thousands of tool calls",
+        "lines": [
+          2016
+        ]
+      },
+      {
+        "row": 7835,
+        "id": "CC-329-b80100c85c",
+        "version": "2.1.329",
+        "official": "Improved Code Mode: after starting a subagent, Claude now gets the same guidance on waiting as outside Code Mode",
+        "lines": [
+          2017
+        ]
+      },
+      {
+        "row": 7848,
+        "id": "CC-329-55ec7a3d2d",
+        "version": "2.1.329",
+        "official": "Changed Code Mode so a PreToolUse hook that errors no longer refuses a script's tool call, as outside Code Mode; set `\"onFailure\": \"block\"` on a command, HTTP or MCP tool hook that must refuse",
+        "lines": [
+          2030
+        ]
+      },
+      {
+        "row": 7849,
+        "id": "CC-329-ba66c0eb19",
+        "version": "2.1.329",
+        "official": "Changed Code Mode to refuse a script's read of a line range over 256 MiB, which could use gigabytes of memory, and fixed reads of very long lines timing out",
+        "lines": [
+          2031
+        ]
+      },
+      {
+        "row": 7850,
+        "id": "CC-329-5cb10f9461",
+        "version": "2.1.329",
+        "official": "Changed Code Mode to also start when telemetry, nonessential traffic or feature flags are turned off; an administrator can keep it off in managed settings",
+        "lines": [
+          2032
+        ]
+      },
+      {
+        "row": 7851,
+        "id": "CC-329-70d4c55626",
+        "version": "2.1.329",
+        "official": "Changed Code Mode to run a script that declares its own `log`, `preview` or `sleep`, which it used to refuse",
+        "lines": [
+          2033
+        ]
+      },
+      {
+        "row": 7902,
+        "id": "CC-330-c7a7f9c5d9",
+        "version": "2.1.330",
+        "official": "Fixed a long pause in Code Mode after code that read hundreds of files in projects with path-scoped rules or Read deny rules",
+        "lines": [
+          1809
+        ]
+      },
+      {
+        "row": 7903,
+        "id": "CC-330-b5811d68a6",
+        "version": "2.1.330",
+        "official": "Fixed the built-in chart tool failing when Claude called it in Code Mode",
+        "lines": [
+          1810
+        ]
+      },
+      {
+        "row": 7904,
+        "id": "CC-330-f3b915ab50",
+        "version": "2.1.330",
+        "official": "Fixed Code Mode ignoring an MCP tool's request to end the turn from a script in auto and bypass permissions modes",
+        "lines": [
+          1811
+        ]
+      },
+      {
+        "row": 7905,
+        "id": "CC-330-0b2471f1a8",
+        "version": "2.1.330",
+        "official": "Fixed Code Mode in auto mode dropping earlier thinking and rewriting the prompt cache when a mod added a note after a script loaded a skill",
+        "lines": [
+          1812
+        ]
+      },
+      {
+        "row": 7906,
+        "id": "CC-330-d32f5214d0",
+        "version": "2.1.330",
+        "official": "Fixed Code Mode not restoring a file that a script had read after Esc and `/compact`",
+        "lines": [
+          1813
+        ]
+      },
+      {
+        "row": 7907,
+        "id": "CC-330-98a8d120ce",
+        "version": "2.1.330",
+        "official": "Fixed `/context` undercounting system tools in Code Mode before Claude's first reply",
+        "lines": [
+          1814
+        ]
+      },
+      {
+        "row": 7969,
+        "id": "CC-330-3eadb47337",
+        "version": "2.1.330",
+        "official": "Improved Code Mode: Claude is now told how to look at images and PDFs",
+        "lines": [
+          1878
+        ]
+      },
+      {
+        "row": 7970,
+        "id": "CC-330-895c7f56ba",
+        "version": "2.1.330",
+        "official": "Improved Code Mode: after Esc, \"Interrupted\" now shows under the stopped command in place of a red error",
+        "lines": [
+          1879
+        ]
+      },
+      {
+        "row": 7971,
+        "id": "CC-330-f51fba2519",
+        "version": "2.1.330",
+        "official": "Improved Code Mode: the terminal freezes for far less time after a subagent's script makes thousands of tool calls",
+        "lines": [
+          1880
+        ]
+      },
+      {
+        "row": 8013,
+        "id": "CC-331-2c892a8c2f",
+        "version": "2.1.331",
+        "official": "Added Code Mode support in terminal sessions on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude Platform on AWS",
+        "lines": [
+          1642
+        ]
+      },
+      {
+        "row": 8034,
+        "id": "CC-331-b47082557e",
+        "version": "2.1.331",
+        "official": "Fixed Code Mode sessions resumed with `--resume` or `--continue` in another permission mode losing thinking and the prompt cache; one begun in a mode that asks keeps that mode's limits on scripts",
+        "lines": [
+          1663
+        ]
+      },
+      {
+        "row": 8035,
+        "id": "CC-331-e5ac63e8ed",
+        "version": "2.1.331",
+        "official": "Fixed Code Mode sending a request about every second when a `!` or slash command was typed while a script was running",
+        "lines": [
+          1664
+        ]
+      },
+      {
+        "row": 8046,
+        "id": "CC-331-6b1412b904",
+        "version": "2.1.331",
+        "official": "Fixed Code Mode losing the middle of a long script output; Claude now gets a path to the uncut text (anthropics/claude-code#111373)",
+        "lines": [
+          1676
+        ]
+      },
+      {
+        "row": 8048,
+        "id": "CC-331-d1afe7479f",
+        "version": "2.1.331",
+        "official": "Fixed Code Mode with `--bare` not telling Claude what its scripts can call",
+        "lines": [
+          1678
+        ]
+      },
+      {
+        "row": 8061,
+        "id": "CC-331-46f6eb5b4f",
+        "version": "2.1.331",
+        "official": "Improved Code Mode tool search to show more of an MCP tool's description, with its limits, formats and defaults",
+        "lines": [
+          1691
+        ]
+      },
+      {
+        "row": 8202,
+        "id": "CC-332-77aad8a352",
+        "version": "2.1.332",
+        "official": "Fixed Code Mode leaving a message unanswered when it was typed during a command and Esc was pressed before Claude replied; the message now starts a new turn, which a second Esc stops",
+        "lines": [
+          1548
+        ]
+      },
+      {
+        "row": 8204,
+        "id": "CC-332-311724da18",
+        "version": "2.1.332",
+        "official": "Fixed Code Mode sometimes waiting for minutes on a command that had already been stopped",
+        "lines": [
+          1550
+        ]
+      },
+      {
+        "row": 8205,
+        "id": "CC-332-7b0731d070",
+        "version": "2.1.332",
+        "official": "Fixed a typed slash command's inline shell commands not running in Code Mode after a background script's output arrived",
+        "lines": [
+          1551
+        ]
+      },
+      {
+        "row": 8206,
+        "id": "CC-332-cb23cdf51a",
+        "version": "2.1.332",
+        "official": "Fixed Code Mode sessions in the Agent SDK and `claude -p` sometimes losing Claude's last reply on resume after being stopped while a script was running",
+        "lines": [
+          1552
+        ]
+      },
+      {
+        "row": 8218,
+        "id": "CC-332-e4a19bad9f",
+        "version": "2.1.332",
+        "official": "Fixed resuming a paused workflow in Code Mode waiting for minutes while other background work was running",
+        "lines": [
+          1565
+        ]
+      },
+      {
+        "row": 8219,
+        "id": "CC-332-5bf9e1fbbc",
+        "version": "2.1.332",
+        "official": "Fixed subagents in Code Mode failing again in 2.1.333 with \"Agent stalled\" and losing their command when a script ran for more than 10 minutes",
+        "lines": [
+          1566,
+          985
+        ]
+      },
+      {
+        "row": 8228,
+        "id": "CC-332-c30447dff2",
+        "version": "2.1.332",
+        "official": "Improved resuming a session in Code Mode: Claude is now told up front that its earlier script variables are gone",
+        "lines": [
+          1575
+        ]
+      },
+      {
+        "row": 8229,
+        "id": "CC-332-56918a4281",
+        "version": "2.1.332",
+        "official": "Improved Claude in Code Mode to confirm before discarding worktree changes, to read artifact files before publishing them, and to update an existing artifact instead of creating a second one",
+        "lines": [
+          1576
+        ]
+      },
+      {
+        "row": 8230,
+        "id": "CC-332-4ebc54fcbd",
+        "version": "2.1.332",
+        "official": "Improved Code Mode's tool search to show long MCP tool descriptions whole where they fit, as a cut description could lead to wrong calls",
+        "lines": [
+          1577
+        ]
+      },
+      {
+        "row": 8421,
+        "id": "CC-333-b390471ff1",
+        "version": "2.1.333",
+        "official": "Fixed high memory use in Code Mode when its code made many calls with large MCP results or command output, while it ran and after it ended",
+        "lines": [
+          1349
+        ]
+      },
+      {
+        "row": 8466,
+        "id": "CC-333-affaf07d71",
+        "version": "2.1.333",
+        "official": "Changed Code Mode to be available in sessions that have OpenTelemetry tracing on; each tool call that its code makes now gets its own spans",
+        "lines": [
+          1394
+        ]
+      },
+      {
+        "row": 8607,
+        "id": "CC-334-150db3c175",
+        "version": "2.1.334",
+        "official": "Fixed Code Mode drawing tool calls as empty rows, hiding a script's error, and calling a finished script lost after a resume, when a mod adds to or rewrites tool results",
+        "lines": [
+          982
+        ]
+      },
+      {
+        "row": 8608,
+        "id": "CC-334-e280291fbf",
+        "version": "2.1.334",
+        "official": "Fixed Code Mode counting a script's tool calls toward the context size, which caused early compaction, and sending an image or PDF again after the API rejected it",
+        "lines": [
+          983
+        ]
+      },
+      {
+        "row": 8609,
+        "id": "CC-334-b008c607c4",
+        "version": "2.1.334",
+        "official": "Fixed Code Mode freezing the terminal while checking a script's `rm` of many files, refusing a hook-allowed MCP skill, and showing an MCP call as called after you pressed Esc at its permission prompt",
+        "lines": [
+          984
+        ]
+      },
+      {
+        "row": 8610,
+        "id": "CC-334-92f9013aa7",
+        "version": "2.1.334",
+        "official": "Fixed some cases of Code Mode scripts overwriting an outside edit of a file after `/compact`",
+        "lines": [
+          986
+        ]
+      },
+      {
+        "row": 9128,
+        "id": "CC-337-985c7f21e9",
+        "version": "2.1.337",
+        "official": "Improved memory use in long fullscreen sessions where Code Mode scripts make many MCP calls",
+        "lines": [
+          577
+        ]
+      },
+      {
+        "row": 9170,
+        "id": "CC-339-3876e214b2",
+        "version": "2.1.339",
+        "official": "Added Remote Control, `/background` and `/fork` to Code Mode",
+        "lines": [
+          373
+        ]
+      },
+      {
+        "row": 9226,
+        "id": "CC-339-fec5b93c1a",
+        "version": "2.1.339",
+        "official": "Changed resuming a Code Mode session where Code Mode is off: it usually moves to the ordinary tools for good instead of being refused",
+        "lines": [
+          429
+        ]
+      },
+      {
+        "row": 9289,
+        "id": "CC-340-c3bbe08fd8",
+        "version": "2.1.340",
+        "official": "Fixed Code Mode sometimes closing questions and permission prompts before you could answer, and holding back your messages while a background agent was busy",
+        "lines": [
+          304
+        ]
+      },
+      {
+        "row": 9290,
+        "id": "CC-340-d4846d692a",
+        "version": "2.1.340",
+        "official": "Fixed Code Mode stopping when it took over 20 seconds to read or edit a file; it now waits up to 5 minutes",
+        "lines": [
+          305
+        ]
+      }
+    ],
+    "heldMixed": [
+      {
+        "row": 6984,
+        "official": "Fixed Code Mode scripts ignoring a worktree entered with `EnterWorktree`, writing `~` paths into the project, and leaving `/mcp` showing an MCP server as connected after its sign-in expired"
+      },
+      {
+        "row": 7464,
+        "official": "Fixed Claude Code on Linux sometimes returning to the shell while restarting itself at startup, such as after the first sign-in to a Claude apps gateway or when turning on Code Mode"
+      },
+      {
+        "row": 8201,
+        "official": "Fixed Code Mode silently skipping a tool call whose input has a list of over 4,096 items, and freezing on a very large typed array in a tool's input, which is now refused"
+      },
+      {
+        "row": 8203,
+        "official": "Fixed Code Mode not telling Claude when a slow command moved to the background and left its script with empty output, or of the time limit on background commands in `claude -p` and the Agent SDK"
+      }
+    ]
+  }
+}
