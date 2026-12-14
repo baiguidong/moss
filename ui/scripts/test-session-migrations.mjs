@@ -157,6 +157,30 @@ async function capture(name) {
   await fs.mkdir(report, { recursive: true });
   await page.screenshot({ animations: 'disabled', path: path.join(report, name + '.png') });
 }
+async function testSavingOff(off) {
+  const { summary } = await page.evaluate(workspace => window.agentDesktop.createSession({
+    workspace, title: '本地记录检查',
+  }), workspace);
+  await openSession(summary.title);
+  const warning = page.getByRole('alert').filter({ hasText: 'CLAUDE_CODE_SKIP_PROMPT_HISTORY' });
+  const prompt = '检查本次会话保存';
+  await page.evaluate(payload => window.agentDesktop.send(payload), { sessionId: summary.id, prompt });
+  await page.getByText(answer, { exact: true }).first().waitFor();
+  await page.waitForFunction(async id => !(await window.agentDesktop.getSession({ sessionId: id })).busy, summary.id);
+  const detail = await page.evaluate(id => window.agentDesktop.getSession({ sessionId: id }), summary.id);
+  assert.equal(detail.transcriptSavingOff, off);
+  assert.equal(await warning.count(), off ? 1 : 0);
+  assert.equal(await page.getByRole('button', { name: '重试保存' }).count(), 0);
+  assert.ok(detail.sessionId);
+  const transcript = createDesktopDataPaths(home).sessionTranscriptPath(summary.id, detail.sessionId);
+  const stored = await fs.readFile(transcript, 'utf8').catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    return '';
+  });
+  assert.equal(stored.includes(prompt), !off);
+  await capture(off ? '会话保存关闭' : '会话保存正常');
+  console.log('PASS Electron transcript warning and actual transcript, saving off:', off);
+}
 async function testSessionFilter() {
   const create = async title => (await page.evaluate(p=>window.agentDesktop.createSession(p),{workspace,title})).summary;
   const [waiting,running,done,empty]=await Promise.all(['等待计划确认','运行样例','完成样例','空白样例'].map(create));
@@ -1397,6 +1421,8 @@ async function runPreviousMigrations() {
 try {
   await launch();
   if (process.argv.includes('--failure-preview')) await testFailurePreview();
+  else if (process.argv.includes('--saving-off')) await testSavingOff(true);
+  else if (process.argv.includes('--saving-on')) await testSavingOff(false);
   else if (recoveryMode) await testReplyRecovery();
   else if (grepMode) await testGrepLineEndings();
   else if (terminalMode) await testTerminalCommands();

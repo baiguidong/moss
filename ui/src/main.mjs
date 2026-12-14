@@ -31,7 +31,7 @@ import { DEFAULT_PROJECT_PERMISSION_MODE } from './shared/project-instructions.m
 import { createProjectStore } from './project-store.mjs';
 import { createSessionPaths, normalizeSessionDirName } from './session-paths.mjs';
 import { createSessionBookmarks } from './session-bookmarks.mjs';
-import { createSessionSaveNotices } from './session-save-notices.mjs';
+import { createSessionSaveNotices, isTranscriptSavingOff } from './session-save-notices.mjs';
 import { createSessionPersistence } from './session-persistence.mjs';
 import { createSessionHistoryService } from './session-history-service.mjs';
 import { cleanAppStorage } from './storage-apps.mjs';
@@ -3777,6 +3777,7 @@ function getSessionSummary(sessionRecord, storedApps) {
     preview: sessionRecord.preview,
     pendingPlanApproval: sessionRecord.pendingPlanApproval || null,
     saveNotice: [sessionRecord.desktopSaveNotice, sessionRecord.transcriptSaveNotice].filter(Boolean).join(' ') || null,
+    transcriptSavingOff: isTranscriptSavingOff(sessionRecord),
     incompleteHistory: Boolean(sessionRecord.incompleteHistory),
     resumeReadOnlyReason: sessionRecord.resumeReadOnlyReason || (
       projectArchived

@@ -1,3 +1,9 @@
+// Match shouldSkipPersistence in the local Agent. Desktop history is separate.
+export function isTranscriptSavingOff(record, env = process.env) {
+  return record.agentMode !== 'remote-direct' &&
+    /^(1|true|yes|on)$/i.test(env.CLAUDE_CODE_SKIP_PROMPT_HISTORY?.trim() ?? '');
+}
+
 function saveProblem(label, error) {
   const detail = error?.message || String(error);
   if (/ENOSPC|EDQUOT|disk is full|SQLITE_FULL/i.test(detail)) return `${label}未保存。请释放磁盘空间后重试。`;

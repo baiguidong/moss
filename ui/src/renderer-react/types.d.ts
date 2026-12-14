@@ -120,6 +120,7 @@ export type SessionSummary = {
   preview: string;
   pendingPlanApproval?: PendingPlanApproval | null;
   saveNotice?: string | null;
+  transcriptSavingOff?: boolean;
   incompleteHistory?: boolean;
   resumeReadOnlyReason?: string | null;
   assistantName?: string | null;

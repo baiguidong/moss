@@ -2545,6 +2545,7 @@ export function ChatArea({
   busyStartedAt,
   readOnlyReason,
   saveNotice,
+  transcriptSavingOff,
   incompleteHistory,
   hasActiveSession,
   isProjectSession = false,
@@ -2649,6 +2650,7 @@ export function ChatArea({
   busyStartedAt?: number | null;
   readOnlyReason?: string | null;
   saveNotice?: string | null;
+  transcriptSavingOff?: boolean;
   incompleteHistory?: boolean;
   hasActiveSession: boolean;
   isProjectSession?: boolean;
@@ -3062,7 +3064,10 @@ export function ChatArea({
         }}
       />
 
-      {sessionId && (saveNotice || incompleteHistory) && <SessionHistoryNotices key={sessionId} sessionId={sessionId} saveNotice={saveNotice} incompleteHistory={incompleteHistory} />}
+      {sessionId && (saveNotice || transcriptSavingOff || incompleteHistory) && (
+        <SessionHistoryNotices key={sessionId} sessionId={sessionId} saveNotice={saveNotice}
+          transcriptSavingOff={transcriptSavingOff} incompleteHistory={incompleteHistory} />
+      )}
       <AppConversationFlow savedView={appWorkbench.workflowView} sessionId={sessionId} tasks={backgroundTasks || []} suspended={appWorkbench.open}>
       {showAgentTeamsWorkbench && agentTeams ? (
         <AgentTeamsWorkbench state={agentTeams} onClose={() => setAgentTeamsOpen(false)} />

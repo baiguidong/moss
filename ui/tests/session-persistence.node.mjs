@@ -6,12 +6,23 @@ import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { setTimeout as delay } from 'node:timers/promises';
 import { loadSessionStartupRows, prepareSessionStatements } from '../src/session-database.mjs';
-import { createSessionSaveNotices } from '../src/session-save-notices.mjs';
+import { createSessionSaveNotices, isTranscriptSavingOff } from '../src/session-save-notices.mjs';
 import { createSessionPersistence } from '../src/session-persistence.mjs';
 import { createSessionPaths } from '../src/session-paths.mjs';
 import { createDesktopDataPaths } from '../src/desktop-data-layout.mjs';
 import { createSessionSearchIndex } from '../src/session-search-index.mjs';
 import { createRemoteSessionDeletionStore } from '../src/remote-session-reconcile.mjs';
+
+test('only local Agent transcripts warn for a truthy inherited skip marker', () => {
+  for (const value of ['1', 'yes', 'ON', ' True ']) {
+    const env = { CLAUDE_CODE_SKIP_PROMPT_HISTORY: value };
+    assert.equal(isTranscriptSavingOff({ agentMode: 'local' }, env), true);
+    assert.equal(isTranscriptSavingOff({ agentMode: 'remote-direct' }, env), false);
+  }
+  for (const value of [undefined, '', '0', 'false', 'no', 'off', 'other']) {
+    assert.equal(isTranscriptSavingOff({}, { CLAUDE_CODE_SKIP_PROMPT_HISTORY: value }), false);
+  }
+});
 
 function fixture(t) {
   const root = mkdtempSync(path.join(tmpdir(), 'moss-session-persistence-'));
