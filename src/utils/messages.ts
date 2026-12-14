@@ -334,6 +334,11 @@ function baseCreateAssistantMessage({
   }
 }
 
+export function assistantTextBlocks(text: string): BetaContentBlock[] {
+  // Bedrock does not accept a citations field on synthetic text blocks.
+  return [{ type: 'text', text: text === '' ? NO_CONTENT_MESSAGE : text } as BetaContentBlock]
+}
+
 export function createAssistantMessage({
   content,
   usage,
@@ -344,15 +349,7 @@ export function createAssistantMessage({
   isVirtual?: true
 }): AssistantMessage {
   return baseCreateAssistantMessage({
-    content:
-      typeof content === 'string'
-        ? [
-            {
-              type: 'text' as const,
-              text: content === '' ? NO_CONTENT_MESSAGE : content,
-            } as BetaContentBlock, // NOTE: citations field is not supported in Bedrock API
-          ]
-        : content,
+    content: typeof content === 'string' ? assistantTextBlocks(content) : content,
     usage,
     isVirtual,
   })
@@ -370,12 +367,7 @@ export function createAssistantAPIErrorMessage({
   errorDetails?: string
 }): AssistantMessage {
   return baseCreateAssistantMessage({
-    content: [
-      {
-        type: 'text' as const,
-        text: content === '' ? NO_CONTENT_MESSAGE : content,
-      } as BetaContentBlock, // NOTE: citations field is not supported in Bedrock API
-    ],
+    content: assistantTextBlocks(content),
     isApiErrorMessage: true,
     apiError,
     error,
@@ -4085,35 +4077,23 @@ function filterTrailingThinkingFromLastAssistant(
   return result
 }
 
-/**
- * Check if an assistant message has only whitespace-only text content blocks.
- * Returns true if all content blocks are text blocks with only whitespace.
- * Returns false if there are any non-text blocks (like tool_use) or text with actual content.
- */
-function hasOnlyWhitespaceTextContent(
-  content: Array<{ type: string; text?: string }>,
-): boolean {
-  if (content.length === 0) {
-    return false
-  }
+function isPlaceholderText(text: string | undefined): boolean {
+  const trimmed = text?.trim()
+  return !trimmed || trimmed === NO_CONTENT_MESSAGE || trimmed === '[Empty text removed]'
+}
 
+function hasOnlyPlaceholderContent(content: BetaContentBlock[]): boolean {
+  let sawText = false
   for (const block of content) {
-    // If there's any non-text block (tool_use, thinking, etc.), the message is valid
-    if (block.type !== 'text') {
-      return false
-    }
-    // If there's a text block with non-whitespace content, the message is valid
-    if (block.text !== undefined && block.text.trim() !== '') {
-      return false
-    }
+    if (!sawText && isThinkingBlock(block)) continue
+    if (block.type !== 'text' || !isPlaceholderText(block.text)) return false
+    sawText = true
   }
-
-  // All blocks are text blocks with only whitespace
-  return true
+  return sawText
 }
 
 /**
- * Filter out assistant messages with only whitespace-only text content.
+ * Filter out standalone assistant messages containing only placeholder text.
  *
  * The API requires "text content blocks must contain non-whitespace text".
  * This can happen when the model outputs whitespace (like "\n\n") before a thinking block,
@@ -4133,34 +4113,32 @@ export function filterWhitespaceOnlyAssistantMessages(
 export function filterWhitespaceOnlyAssistantMessages(
   messages: Message[],
 ): Message[] {
-  let hasChanges = false
+  const isPlaceholder = (message: Message) =>
+    message.type === 'assistant' && Array.isArray(message.message.content) &&
+    hasOnlyPlaceholderContent(message.message.content)
+  if (!messages.some(isPlaceholder)) return messages
 
-  const filtered = messages.filter(message => {
-    if (message.type !== 'assistant') {
-      return true
+  // Streaming can split one API response across multiple history records.
+  const substantiveIds = new Set<string>()
+  for (const message of messages) {
+    if (message.type !== 'assistant' || !message.message.id) continue
+    const blocks = message.message.content
+    if (Array.isArray(blocks) && blocks.some(block =>
+      !isThinkingBlock(block) && (block.type !== 'text' || !isPlaceholderText(block.text)),
+    )) {
+      substantiveIds.add(message.message.id)
     }
-
-    const content = message.message.content
-    // Keep messages with empty arrays (handled elsewhere) or that have real content
-    if (!Array.isArray(content) || content.length === 0) {
-      return true
-    }
-
-    if (hasOnlyWhitespaceTextContent(content)) {
-      hasChanges = true
-      logEvent('tengu_filtered_whitespace_only_assistant', {
-        messageUUID:
-          message.uuid as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
-      })
-      return false
-    }
-
-    return true
-  })
-
-  if (!hasChanges) {
-    return messages
   }
+  const filtered = messages.filter(message => {
+    if (message.type !== 'assistant' || substantiveIds.has(message.message.id) || !isPlaceholder(message)) {
+      return true
+    }
+    logEvent('tengu_filtered_whitespace_only_assistant', {
+      messageUUID: message.uuid as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
+    })
+    return false
+  })
+  if (filtered.length === messages.length) return messages
 
   // Removing assistant messages may leave adjacent user messages that need
   // merging (the API requires alternating user/assistant roles).

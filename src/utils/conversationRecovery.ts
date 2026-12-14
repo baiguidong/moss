@@ -22,6 +22,7 @@ import {
 } from './fileHistory.js'
 import { logError } from './log.js'
 import {
+  assistantTextBlocks,
   createAssistantMessage,
   createUserMessage,
   filterOrphanedThinkingOnlyMessages,
@@ -47,10 +48,10 @@ import {
 } from './sessionStorage.js'
 import type { ContentReplacementRecord } from './toolResultStorage.js'
 
-/**
- * Transforms legacy attachment types to current types for backward compatibility
- */
-function migrateLegacyAttachmentTypes(message: Message): Message {
+function migrateLegacyMessage(message: Message): Message {
+  if (message.type === 'assistant' && typeof message.message.content === 'string') {
+    return { ...message, message: { ...message.message, content: assistantTextBlocks(message.message.content) } }
+  }
   if (message.type !== 'attachment') {
     return message
   }
@@ -136,10 +137,7 @@ export function deserializeMessagesWithInterruptDetection(
   serializedMessages: Message[],
 ): DeserializeResult {
   try {
-    // Transform legacy attachment types before processing
-    const migratedMessages = serializedMessages.map(
-      migrateLegacyAttachmentTypes,
-    )
+    const migratedMessages = serializedMessages.map(migrateLegacyMessage)
 
     // Strip invalid permissionMode values from deserialized user messages.
     // The field is unvalidated JSON from disk and may contain modes from a different build.

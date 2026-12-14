@@ -20,7 +20,7 @@ import type {
 } from 'src/types/message.js'
 import type { DeepImmutable } from 'src/types/utils.js'
 import stripAnsi from 'strip-ansi'
-import { createAssistantMessage } from '../messages.js'
+import { assistantTextBlocks, createAssistantMessage } from '../messages.js'
 import { getPlan } from '../plans.js'
 import { toolSourceMetadata } from '../../../shared/tool-source.mjs'
 
@@ -34,7 +34,9 @@ export function toInternalMessages(
           {
             type: 'assistant',
             ...toolSourceMetadata(message),
-            message: message.message,
+            message: typeof message.message.content === 'string'
+              ? { ...message.message, content: assistantTextBlocks(message.message.content) }
+              : message.message,
             uuid: message.uuid,
             requestId: undefined,
             timestamp: new Date().toISOString(),
