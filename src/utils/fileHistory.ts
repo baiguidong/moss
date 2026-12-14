@@ -1,6 +1,6 @@
-import { createHash, type UUID } from 'crypto'
+import { createHash, randomUUID, type UUID } from 'crypto'
 import { diffLines } from 'diff'
-import type { Stats } from 'fs'
+import { renameSync, statSync, type Stats } from 'fs'
 import {
   chmod,
   copyFile,
@@ -20,6 +20,7 @@ import {
   getSessionEngineDir,
   getSessionId,
 } from 'src/bootstrap/state.js'
+import { FILE_UNEXPECTEDLY_MODIFIED_ERROR } from '../tools/FileEditTool/constants.js'
 import { logEvent } from 'src/services/analytics/index.js'
 import { notifyVscodeFileUpdated } from 'src/services/mcp/vscodeSdkMcp.js'
 import type { LogOption } from 'src/types/logs.js'
@@ -95,17 +96,24 @@ function fileHistoryEnabledSdk(): boolean {
  * This must be called before the file is actually added or edited, so we can save
  * its contents before the edit.
  */
-export async function fileHistoryTrackEdit(
-  updateFileHistoryState: (
-    updater: (prev: FileHistoryState) => FileHistoryState,
-  ) => void,
+export function fileHistoryTrackEdit(
+  updateFileHistoryState: (updater: (prev: FileHistoryState) => FileHistoryState) => void,
   filePath: string,
   messageId: UUID,
   canCreateFile = true,
 ): Promise<void> {
-  if (!fileHistoryEnabled()) {
-    return
-  }
+  return writeWithFileHistory(updateFileHistoryState, filePath, messageId, canCreateFile, () => {})
+}
+
+/** Call after content validation. Capture the preimage before attempting the actual write. */
+export async function writeWithFileHistory(
+  updateFileHistoryState: (updater: (prev: FileHistoryState) => FileHistoryState) => void,
+  filePath: string,
+  messageId: UUID,
+  canCreateFile: boolean,
+  write: () => void,
+): Promise<void> {
+  if (!fileHistoryEnabled()) return write()
 
   const trackingPath = maybeShortenFilePath(filePath)
 
@@ -117,94 +125,117 @@ export async function fileHistoryTrackEdit(
     captured = state
     return state
   })
-  if (!captured) return
+  if (!captured) return write()
   const mostRecent = captured.snapshots.at(-1)
   if (!mostRecent) {
     logError(new Error('FileHistory: Missing most recent snapshot'))
     logEvent('tengu_file_history_track_edit_failed', {})
-    return
+    return write()
   }
-  if (mostRecent.trackedFileBackups[trackingPath]) {
-    // Already tracked in the most recent snapshot; next makeSnapshot will
-    // re-check mtime and re-backup if changed. Do not touch v1 backup.
-    return
-  }
+  if (mostRecent.trackedFileBackups[trackingPath]) return write()
 
-  // Phase 2: async backup.
-  let backup: FileHistoryBackup
+  // Keep concurrent first edits from overwriting one another's v1 copy. The
+  // final identity check, publication and write run in the same JS turn.
+  const backupPath = resolveBackupPath(getBackupFileName(filePath, 1))
+  const pendingPath = backupPath + '.' + randomUUID() + '.tmp'
+  const readIdentity = () => statSync(filePath, { bigint: true, throwIfNoEntry: false })
+  const before = readIdentity()
+  let backup: FileHistoryBackup | undefined
+  let published = false
+  if (!before) {
+    if (canCreateFile) registerEdit({ backupFileName: null, version: 1, backupTime: new Date() })
+    return write()
+  }
   try {
-    backup = await createBackup(filePath, 1)
-  } catch (error) {
-    logError(error)
-    logEvent('tengu_file_history_track_edit_failed', {})
-    return
-  }
-  const isAddingFile = backup.backupFileName === null
-  // Only a tool that can create this file can give rewind ownership of its deletion.
-  if (isAddingFile && !canCreateFile) return
-
-  // Phase 3: commit. Re-check tracked (another trackEdit may have raced).
-  updateFileHistoryState((state: FileHistoryState) => {
     try {
-      const mostRecentSnapshot = state.snapshots.at(-1)
-      if (
-        !mostRecentSnapshot ||
-        mostRecentSnapshot.trackedFileBackups[trackingPath]
-      ) {
-        return state
-      }
-
-      // This file has not already been tracked in the most recent snapshot, so we
-      // need to retroactively track a backup there.
-      const updatedTrackedFiles = state.trackedFiles.has(trackingPath)
-        ? state.trackedFiles
-        : new Set(state.trackedFiles).add(trackingPath)
-
-      // Shallow-spread is sufficient: backup values are never mutated after
-      // insertion, so we only need fresh top-level + trackedFileBackups refs
-      // for React change detection. A deep clone would copy every existing
-      // backup's Date/string fields — O(n) cost to add one entry.
-      const updatedMostRecentSnapshot = {
-        ...mostRecentSnapshot,
-        trackedFileBackups: {
-          ...mostRecentSnapshot.trackedFileBackups,
-          [trackingPath]: backup,
-        },
-      }
-
-      const updatedState = {
-        ...state,
-        snapshots: (() => {
-          const copy = state.snapshots.slice()
-          copy[copy.length - 1] = updatedMostRecentSnapshot
-          return copy
-        })(),
-        trackedFiles: updatedTrackedFiles,
-      }
-      maybeDumpStateForDebug(updatedState)
-
-      // Record a snapshot update since it has changed.
-      void recordFileHistorySnapshot(
-        messageId,
-        updatedMostRecentSnapshot,
-        true, // isSnapshotUpdate
-      ).catch(error => {
-        logError(new Error(`FileHistory: Failed to record snapshot: ${error}`))
-      })
-
-      logEvent('tengu_file_history_track_edit_success', {
-        isNewFile: isAddingFile,
-        version: backup.version,
-      })
-      logForDebugging(`FileHistory: Tracked file modification for ${filePath}`)
-
-      return updatedState
+      backup = await createBackup(filePath, 1, pendingPath)
     } catch (error) {
       logError(error)
       logEvent('tengu_file_history_track_edit_failed', {})
-      return state
     }
-  })
+    const current = readIdentity()
+    if (
+      !current || before.dev !== current.dev || before.ino !== current.ino ||
+      before.size !== current.size || before.mtimeNs !== current.mtimeNs ||
+      before.ctimeNs !== current.ctimeNs || backup?.backupFileName === null
+    ) {
+      throw new Error(FILE_UNEXPECTEDLY_MODIFIED_ERROR)
+    }
+    if (backup) registerEdit(backup)
+    write()
+  } finally {
+    if (!published) await rm(pendingPath, { force: true }).catch(logError)
+  }
+
+  function registerEdit(backup: FileHistoryBackup): void {
+    // The state may have advanced while the backup was being copied.
+    updateFileHistoryState((state: FileHistoryState) => {
+      try {
+        const mostRecentSnapshot = state.snapshots.at(-1)
+        if (
+          !mostRecentSnapshot ||
+          mostRecentSnapshot.trackedFileBackups[trackingPath]
+        ) {
+          return state
+        }
+
+        if (backup.backupFileName !== null && !published) {
+          renameSync(pendingPath, backupPath)
+          published = true
+        }
+
+        // This file has not already been tracked in the most recent snapshot, so we
+        // need to retroactively track a backup there.
+        const updatedTrackedFiles = state.trackedFiles.has(trackingPath)
+          ? state.trackedFiles
+          : new Set(state.trackedFiles).add(trackingPath)
+
+        // Shallow-spread is sufficient: backup values are never mutated after
+        // insertion, so we only need fresh top-level + trackedFileBackups refs
+        // for React change detection. A deep clone would copy every existing
+        // backup's Date/string fields — O(n) cost to add one entry.
+        const updatedMostRecentSnapshot = {
+          ...mostRecentSnapshot,
+          trackedFileBackups: {
+            ...mostRecentSnapshot.trackedFileBackups,
+            [trackingPath]: backup,
+          },
+        }
+
+        const updatedState = {
+          ...state,
+          snapshots: (() => {
+            const copy = state.snapshots.slice()
+            copy[copy.length - 1] = updatedMostRecentSnapshot
+            return copy
+          })(),
+          trackedFiles: updatedTrackedFiles,
+        }
+        maybeDumpStateForDebug(updatedState)
+
+        // Record a snapshot update since it has changed.
+        void recordFileHistorySnapshot(
+          messageId,
+          updatedMostRecentSnapshot,
+          true, // isSnapshotUpdate
+        ).catch(error => {
+          logError(new Error(`FileHistory: Failed to record snapshot: ${error}`))
+        })
+
+        logEvent('tengu_file_history_track_edit_success', {
+          isNewFile: backup.backupFileName === null,
+          version: backup.version,
+        })
+        logForDebugging(`FileHistory: Tracked file modification for ${filePath}`)
+
+        return updatedState
+      } catch (error) {
+        logError(error)
+        logEvent('tengu_file_history_track_edit_failed', {})
+        return state
+      }
+    })
+  }
 }
 
 /**
@@ -856,13 +887,14 @@ function resolveBackupPath(backupFileName: string, sessionId?: string): string {
 async function createBackup(
   filePath: string | null,
   version: number,
+  pendingPath?: string,
 ): Promise<FileHistoryBackup> {
   if (filePath === null) {
     return { backupFileName: null, version, backupTime: new Date() }
   }
 
   const backupFileName = getBackupFileName(filePath, version)
-  const backupPath = resolveBackupPath(backupFileName)
+  const backupPath = pendingPath ?? resolveBackupPath(backupFileName)
 
   // Stat first: if the source is missing, record a null backup and skip the
   // copy. Separates "source missing" from "backup dir missing" cleanly —

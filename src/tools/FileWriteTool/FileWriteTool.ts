@@ -18,10 +18,7 @@ import { logForDebugging } from '../../utils/debug.js'
 import { countLinesChanged, getPatchForDisplay } from '../../utils/diff.js'
 import { isENOENT } from '../../utils/errors.js'
 import { getFileModificationTime, writeTextContent } from '../../utils/file.js'
-import {
-  fileHistoryEnabled,
-  fileHistoryTrackEdit,
-} from '../../utils/fileHistory.js'
+import { writeWithFileHistory } from '../../utils/fileHistory.js'
 import { logFileOperation } from '../../utils/fileOperationAnalytics.js'
 import { readFileSyncWithMetadata } from '../../utils/fileRead.js'
 import { getFsImplementation } from '../../utils/fsOperations.js'
@@ -245,20 +242,10 @@ export const FileWriteTool = buildTool({
     // write (lazy-mkdir-on-ENOENT would fire a spurious tengu_atomic_write_error
     // inside writeFileSyncAndFlush_DEPRECATED before ENOENT propagates back).
     await getFsImplementation().mkdir(dir)
-    if (fileHistoryEnabled()) {
-      // Backup captures pre-edit content — safe to call before the staleness
-      // check (idempotent v1 backup keyed on content hash; if staleness fails
-      // later we just have an unused backup, not corrupt state).
-      await fileHistoryTrackEdit(
-        updateFileHistoryState,
-        fullFilePath,
-        parentMessage.uuid,
-      )
-    }
 
     return withAutoMemoryWriteLock(fullFilePath, async () => {
       // Load current state and confirm no changes since last read.
-      // Please avoid async operations between here and writing to disk to preserve atomicity.
+      // Keep validation synchronous up to writeWithFileHistory, which rechecks after backup.
       let meta: ReturnType<typeof readFileSyncWithMetadata> | null
       try {
         meta = readFileSyncWithMetadata(fullFilePath, 'write')
@@ -298,7 +285,15 @@ export const FileWriteTool = buildTool({
       // overwriting a CRLF file or when binaries in cwd poisoned the repo sample.
       const preserveBOM = content.length > 0 && oldContent?.startsWith('\uFEFF') && !content.startsWith('\uFEFF')
       const encodedContent = preserveBOM ? '\uFEFF' + content : content
-      writeTextContent(fullFilePath, encodedContent, enc, 'LF')
+      await writeWithFileHistory(updateFileHistoryState, fullFilePath, parentMessage.uuid, true, () => {
+        writeTextContent(fullFilePath, encodedContent, enc, 'LF')
+        readFileState.set(fullFilePath, {
+          content,
+          timestamp: getFileModificationTime(fullFilePath),
+          offset: undefined,
+          limit: undefined,
+        })
+      })
 
       // Notify LSP servers about file modification (didChange) and save (didSave)
       const lspManager = getLspServerManager()
@@ -323,14 +318,6 @@ export const FileWriteTool = buildTool({
 
       // Notify VSCode about the file change for diff view
       notifyVscodeFileUpdated(fullFilePath, oldContent, content)
-
-      // Update read timestamp, to invalidate stale writes
-      readFileState.set(fullFilePath, {
-        content,
-        timestamp: getFileModificationTime(fullFilePath),
-        offset: undefined,
-        limit: undefined,
-      })
 
       // Log when writing to project instruction files.
       if (isInstructionFilename(basename(fullFilePath))) {

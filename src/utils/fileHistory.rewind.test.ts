@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, mock, test } from 'bun:test'
 import { createHash, randomUUID, type UUID } from 'crypto'
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'fs/promises'
+import { writeFileSync } from 'fs'
+import { mkdir, readdir, mkdtemp, readFile, rm, writeFile } from 'fs/promises'
 import { tmpdir } from 'os'
 import { join } from 'path'
 
@@ -15,7 +16,7 @@ import { asSessionId } from '../types/ids.js'
 import { runWithSessionIdContext } from './sessionIdContext.js'
 import type { FileHistoryState } from './fileHistory.js'
 
-const { fileHistoryRewind, fileHistoryTrackEdit } = await import('./fileHistory.js')
+const { fileHistoryRewind, fileHistoryTrackEdit, writeWithFileHistory } = await import('./fileHistory.js')
 
 const originalInteractive = getIsInteractive()
 let root = ''
@@ -56,6 +57,37 @@ describe('file history rewind', () => {
       expect(await fileHistoryRewind(update, messageId)).toEqual([created])
       expect(await readFile(restored, 'utf8')).toBe('user restored this file')
       expect(await Bun.file(created).exists()).toBe(false)
+    }, undefined, { MOSS_CONFIG_DIR: root, CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING: '1' })
+  })
+
+  test('rechecks the first backup before writing and keeps the backup on a write error', async () => {
+    const messageId = randomUUID()
+    const sessionId = asSessionId(randomUUID())
+    const file = join(root, 'first-write.txt')
+    const backups = join(root, 'file-history', sessionId)
+    let state: FileHistoryState = {
+      snapshots: [{ messageId, trackedFileBackups: {}, timestamp: new Date() }],
+      trackedFiles: new Set(),
+      snapshotSequence: 1,
+    }
+    const update = (fn: (prev: FileHistoryState) => FileHistoryState) => { state = fn(state) }
+    await writeFile(file, 'before')
+    await runWithSessionIdContext(sessionId, null, async () => {
+      const pending = writeWithFileHistory(update, file, messageId, false, () => {
+        writeFileSync(file, 'stale agent edit')
+      })
+      writeFileSync(file, 'user changed the file while the backup was in progress')
+      await expect(pending).rejects.toThrow('unexpectedly modified')
+      expect(state.trackedFiles.size).toBe(0)
+      expect(await readdir(backups)).toEqual([])
+      const original = await readFile(file, 'utf8')
+      await expect(writeWithFileHistory(update, file, messageId, false, () => {
+        throw new Error('write failed')
+      })).rejects.toThrow('write failed')
+      expect(state.trackedFiles.size).toBe(1)
+      await writeFile(file, 'later')
+      await fileHistoryRewind(update, messageId)
+      expect(await readFile(file, 'utf8')).toBe(original)
     }, undefined, { MOSS_CONFIG_DIR: root, CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING: '1' })
   })
 

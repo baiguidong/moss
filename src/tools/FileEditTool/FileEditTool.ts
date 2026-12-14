@@ -25,10 +25,7 @@ import {
   suggestPathUnderCwd,
   writeTextContent,
 } from '../../utils/file.js'
-import {
-  fileHistoryEnabled,
-  fileHistoryTrackEdit,
-} from '../../utils/fileHistory.js'
+import { writeWithFileHistory } from '../../utils/fileHistory.js'
 import { logFileOperation } from '../../utils/fileOperationAnalytics.js'
 import {
   type LineEndingType,
@@ -406,21 +403,10 @@ export const FileEditTool = buildTool({
     // These awaits must stay OUTSIDE the critical section below — a yield between
     // the staleness check and writeTextContent lets concurrent edits interleave.
     await fs.mkdir(dirname(absoluteFilePath))
-    if (fileHistoryEnabled()) {
-      // Backup captures pre-edit content — safe to call before the staleness
-      // check (idempotent v1 backup keyed on content hash; if staleness fails
-      // later we just have an unused backup, not corrupt state).
-      await fileHistoryTrackEdit(
-        updateFileHistoryState,
-        absoluteFilePath,
-        parentMessage.uuid,
-        old_string === '',
-      )
-    }
 
     return withAutoMemoryWriteLock(absoluteFilePath, async () => {
       // 2. Load current state and confirm no changes since last read
-      // Please avoid async operations between here and writing to disk to preserve atomicity
+      // Keep validation synchronous up to writeWithFileHistory, which rechecks after backup.
       const {
         content: originalFileContents,
         fileExists,
@@ -467,7 +453,16 @@ export const FileEditTool = buildTool({
       }
 
       // 5. Write to disk
-      writeTextContent(absoluteFilePath, updatedFile, encoding, endings)
+      await writeWithFileHistory(updateFileHistoryState, absoluteFilePath, parentMessage.uuid, old_string === '', () => {
+        writeTextContent(absoluteFilePath, updatedFile, encoding, endings)
+        readFileState.set(absoluteFilePath, {
+          content: updatedFile,
+          ...(contentNotInModelContext && { contentNotInModelContext }),
+          timestamp: getFileModificationTime(absoluteFilePath),
+          offset: undefined,
+          limit: undefined,
+        })
+      })
 
       // Notify LSP servers about file modification (didChange) and save (didSave)
       const lspManager = getLspServerManager()
@@ -498,15 +493,6 @@ export const FileEditTool = buildTool({
         originalFileContents,
         updatedFile,
       )
-
-      // 6. Update read timestamp, to invalidate stale writes
-      readFileState.set(absoluteFilePath, {
-        content: updatedFile,
-        ...(contentNotInModelContext && { contentNotInModelContext }),
-        timestamp: getFileModificationTime(absoluteFilePath),
-        offset: undefined,
-        limit: undefined,
-      })
 
       // 7. Log events
       if (isInstructionFilename(basename(absoluteFilePath))) {

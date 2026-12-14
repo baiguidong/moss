@@ -1,9 +1,6 @@
 import { feature } from 'bun:bundle'
 import { extname, isAbsolute, resolve } from 'path'
-import {
-  fileHistoryEnabled,
-  fileHistoryTrackEdit,
-} from 'src/utils/fileHistory.js'
+import { writeWithFileHistory } from 'src/utils/fileHistory.js'
 import { z } from 'zod/v4'
 import { buildTool, type ToolDef, type ToolUseContext } from '../../Tool.js'
 import type { NotebookCell, NotebookContent } from '../../types/notebook.js'
@@ -310,15 +307,6 @@ export const NotebookEditTool = buildTool({
       ? notebook_path
       : resolve(getCwd(), notebook_path)
 
-    if (fileHistoryEnabled()) {
-      await fileHistoryTrackEdit(
-        updateFileHistoryState,
-        fullPath,
-        parentMessage.uuid,
-        false,
-      )
-    }
-
     try {
       // readFileSyncWithMetadata gives content + encoding + line endings in
       // one safeResolvePath + readFileSync pass, replacing the previous
@@ -446,13 +434,14 @@ export const NotebookEditTool = buildTool({
       const bom = content.startsWith('\uFEFF') ? '\uFEFF' : ''
       const finalNewline = content.endsWith('\n') ? '\n' : ''
       const updatedContent = bom + jsonStringify(notebook, null, IPYNB_INDENT) + finalNewline
-      writeTextContent(fullPath, updatedContent, encoding, lineEndings)
-      // Track the post-write contents and timestamp for subsequent edits.
-      readFileState.set(fullPath, {
-        content: updatedContent,
-        timestamp: getFileModificationTime(fullPath),
-        offset: undefined,
-        limit: undefined,
+      await writeWithFileHistory(updateFileHistoryState, fullPath, parentMessage.uuid, false, () => {
+        writeTextContent(fullPath, updatedContent, encoding, lineEndings)
+        readFileState.set(fullPath, {
+          content: updatedContent,
+          timestamp: getFileModificationTime(fullPath),
+          offset: undefined,
+          limit: undefined,
+        })
       })
       const data = {
         new_source,
