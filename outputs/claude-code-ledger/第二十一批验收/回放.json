@@ -1,0 +1,1490 @@
+{
+  "officialChangelogCommit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+  "officialChangelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "scope": [
+    {
+      "row": 152,
+      "id": "CC-92-733814939a",
+      "version": "2.1.92",
+      "entry": "官方订阅与用量",
+      "official": "Added per-model and cache-hit breakdown to `/cost` for subscription users",
+      "sourceLines": [
+        10696
+      ]
+    },
+    {
+      "row": 374,
+      "id": "CC-108-7413a71a52",
+      "version": "2.1.108",
+      "entry": "官方订阅与用量",
+      "official": "Fixed subscribers who set `DISABLE_TELEMETRY` falling back to 5-minute prompt cache TTL instead of 1 hour",
+      "sourceLines": [
+        10444
+      ]
+    },
+    {
+      "row": 1516,
+      "id": "CC-169-4c9345e364",
+      "version": "2.1.169",
+      "entry": "官方订阅与用量",
+      "official": "Promo credit claims for Apple/Google-billed subscribers without a payment method now explain where to add one",
+      "sourceLines": [
+        9173
+      ]
+    },
+    {
+      "row": 1701,
+      "id": "CC-186-ac3e001537",
+      "version": "2.1.186",
+      "entry": "官方订阅与用量",
+      "official": "Fixed session cost not showing for usage-based Enterprise and Team subscribers",
+      "sourceLines": [
+        8939
+      ]
+    },
+    {
+      "row": 2532,
+      "id": "CC-232-92c54c5144",
+      "version": "2.1.232",
+      "entry": "官方订阅与用量",
+      "official": "Fable 5 is offered as an advisor in `/advisor` again for organizations with Fable access, with usage-credits consent set up through `/model fable`",
+      "sourceLines": [
+        7941
+      ]
+    },
+    {
+      "row": 2674,
+      "id": "CC-236-9552e11c87",
+      "version": "2.1.236",
+      "entry": "官方订阅与用量",
+      "official": "Fixed spinner tips never appearing, with a repeated background error, when the cached guest-pass reward in `~/.claude.json` was malformed",
+      "sourceLines": [
+        7809
+      ]
+    },
+    {
+      "row": 2683,
+      "id": "CC-236-51aa770b2b",
+      "version": "2.1.236",
+      "entry": "官方订阅与用量",
+      "official": "`/usage` now shows the usage-credits spend row for Team and Enterprise members, and shows a capped row at 0% before anything is spent",
+      "sourceLines": [
+        7820
+      ]
+    },
+    {
+      "row": 3462,
+      "id": "CC-268-cee5e4ac63",
+      "version": "2.1.268",
+      "entry": "官方订阅与用量",
+      "official": "Fixed long-context 429s on Fable models showing the usage-credits consent prompt instead of the 1M-context message on Pro and Team plans",
+      "sourceLines": [
+        6886
+      ]
+    },
+    {
+      "row": 5687,
+      "id": "CC-301-6815550877",
+      "version": "2.1.301",
+      "entry": "官方订阅与用量",
+      "official": "Fixed a case where switching to a model with a smaller context window could spend usage credits on a summary by the previous model without asking first",
+      "sourceLines": [
+        4333
+      ]
+    },
+    {
+      "row": 6327,
+      "id": "CC-317-fddc156c7e",
+      "version": "2.1.317",
+      "entry": "官方订阅与用量",
+      "official": "[VSCode] Fixed the Account panel showing the plan name with a lower-cased second word",
+      "sourceLines": [
+        3628
+      ]
+    },
+    {
+      "row": 7408,
+      "id": "CC-326-99c32b1b51",
+      "version": "2.1.326",
+      "entry": "官方订阅与用量",
+      "official": "Changed `/usage` in fullscreen mode to show plan limit bars before session cost for subscribers; `/cost` still starts with cost",
+      "sourceLines": [
+        2725
+      ]
+    },
+    {
+      "row": 7420,
+      "id": "CC-326-dddf765c29",
+      "version": "2.1.326",
+      "entry": "官方订阅与用量",
+      "official": "[VSCode] Fixed the usage-limit banner's \"Request more\" button for Team and Enterprise members coming back after each press without sending anything, after you signed in again during a session",
+      "sourceLines": [
+        2737
+      ]
+    },
+    {
+      "row": 8191,
+      "id": "CC-332-0658c1645f",
+      "version": "2.1.332",
+      "entry": "官方订阅与用量",
+      "official": "Fixed idle compaction being skipped for subscribers still well under their weekly limit",
+      "sourceLines": [
+        1535
+      ]
+    },
+    {
+      "row": 1712,
+      "id": "CC-187-acc2b8ef10",
+      "version": "2.1.187",
+      "entry": "Anthropic 组织策略",
+      "official": "Added org-configured model restrictions to the model picker, `--model`, `/model`, and `ANTHROPIC_MODEL`, with a \"restricted by your organization's settings\" message when a restricted model is selected",
+      "sourceLines": [
+        8893
+      ]
+    },
+    {
+      "row": 1735,
+      "id": "CC-191-f58c83370c",
+      "version": "2.1.191",
+      "entry": "Anthropic 组织策略",
+      "official": "Fixed `/voice` showing a generic \"not available\" message when disabled by an organization's policy — it now explains the restriction",
+      "sourceLines": [
+        8868
+      ]
+    },
+    {
+      "row": 1779,
+      "id": "CC-196-7cd422dabf",
+      "version": "2.1.196",
+      "entry": "Anthropic 组织策略",
+      "official": "Added support for organization default models — admins set it in the org console; it shows as \"Org default\" (or \"Role default\") in `/model` when you haven't picked one yourself",
+      "sourceLines": [
+        8802
+      ]
+    },
+    {
+      "row": 2775,
+      "id": "CC-239-cab5a8f914",
+      "version": "2.1.239",
+      "entry": "Anthropic 组织策略",
+      "official": "Fixed a request rejected by an organization policy check being re-sent before the rejection was shown",
+      "sourceLines": [
+        7729
+      ]
+    },
+    {
+      "row": 3265,
+      "id": "CC-260-d2f260b5e7",
+      "version": "2.1.260",
+      "entry": "Anthropic 组织策略",
+      "official": "Changed Claude in Chrome to follow your organization's Claude in Chrome admin setting; when an admin turns it off, `--chrome`, `/chrome` and the browser tools are unavailable",
+      "sourceLines": [
+        7206
+      ]
+    },
+    {
+      "row": 3278,
+      "id": "CC-261-484cdfc0b9",
+      "version": "2.1.261",
+      "entry": "Anthropic 组织策略",
+      "official": "Added an \"Organization policy\" line to `/status` and `claude doctor` that says why your organization's policy could not be loaded, such as a proxy not passing the endpoint through",
+      "sourceLines": [
+        7083
+      ]
+    },
+    {
+      "row": 3461,
+      "id": "CC-268-603109af00",
+      "version": "2.1.268",
+      "entry": "Anthropic 组织策略",
+      "official": "Fixed a running session silently switching to the organization's default model when another Claude Code process refreshed a stale model-access entry",
+      "sourceLines": [
+        6885
+      ]
+    },
+    {
+      "row": 3554,
+      "id": "CC-269-19efbd2b9a",
+      "version": "2.1.269",
+      "entry": "Anthropic 组织策略",
+      "official": "Fixed organization policy limits not loading for the session when another Claude Code process refreshed the login at the same moment",
+      "sourceLines": [
+        6797
+      ]
+    },
+    {
+      "row": 3613,
+      "id": "CC-271-2858377642",
+      "version": "2.1.271",
+      "entry": "Anthropic 组织策略",
+      "official": "Fixed a cached organization policy being reused after switching accounts, organizations, or API keys, and the policy not refreshing until the hourly check when the credential changes mid-session",
+      "sourceLines": [
+        6671
+      ]
+    },
+    {
+      "row": 3614,
+      "id": "CC-271-96ebf00038",
+      "version": "2.1.271",
+      "entry": "Anthropic 组织策略",
+      "official": "Fixed the tool and command lists not updating when the organization policy finishes loading after startup or changes mid-session",
+      "sourceLines": [
+        6672
+      ]
+    },
+    {
+      "row": 3616,
+      "id": "CC-271-f0708068a2",
+      "version": "2.1.271",
+      "entry": "Anthropic 组织策略",
+      "official": "Fixed org policy being fetched through, and rejected by, third-party local proxies set via `ANTHROPIC_UNIX_SOCKET`; they are again treated like other custom gateways, including for Remote Control",
+      "sourceLines": [
+        6674
+      ]
+    },
+    {
+      "row": 3972,
+      "id": "CC-277-09b290fce2",
+      "version": "2.1.277",
+      "entry": "Anthropic 组织策略",
+      "official": "Changed Fable to always appear in `/model` on the Anthropic API; it is greyed out only when your organization's settings disable it",
+      "sourceLines": [
+        6351
+      ]
+    },
+    {
+      "row": 4263,
+      "id": "CC-282-6e2a0edf54",
+      "version": "2.1.282",
+      "entry": "Anthropic 组织策略",
+      "official": "Fixed sessions started while another Claude Code window was refreshing the sign-in (common with several VS Code windows) not retrying their organization policy fetch",
+      "sourceLines": [
+        5913
+      ]
+    },
+    {
+      "row": 4518,
+      "id": "CC-285-b53a538eec",
+      "version": "2.1.285",
+      "entry": "Anthropic 组织策略",
+      "official": "Fixed sessions that authenticate with `ANTHROPIC_AUTH_TOKEN` against the Anthropic API never loading the organization's policy",
+      "sourceLines": [
+        5586
+      ]
+    },
+    {
+      "row": 4578,
+      "id": "CC-285-0759ca32b8",
+      "version": "2.1.285",
+      "entry": "Anthropic 组织策略",
+      "official": "Changed Team and Enterprise sessions, and sessions whose sign-in plan Claude Code can't determine, to withhold WebFetch until the organization policy loads if it couldn't be loaded at startup",
+      "sourceLines": [
+        5646
+      ]
+    },
+    {
+      "row": 5204,
+      "id": "CC-293-eb49c9a92d",
+      "version": "2.1.293",
+      "entry": "Anthropic 组织策略",
+      "official": "Improved startup for Team and Enterprise organizations: policy and managed settings are fetched earlier, and a stalled request is retried after 3 seconds",
+      "sourceLines": [
+        4924
+      ]
+    },
+    {
+      "row": 5765,
+      "id": "CC-304-c4129c3dfd",
+      "version": "2.1.304",
+      "entry": "Anthropic 组织策略",
+      "official": "Fixed the organization policy not refreshing until the hourly check after approving an `ANTHROPIC_API_KEY` at startup or switching \"Use custom API key\" in `/config`",
+      "sourceLines": [
+        4172
+      ]
+    },
+    {
+      "row": 6076,
+      "id": "CC-312-58843584aa",
+      "version": "2.1.312",
+      "entry": "Anthropic 组织策略",
+      "official": "Fixed managed settings and organization policy not being fetched for the rest of the session after signing in from the VS Code extension",
+      "sourceLines": [
+        3823
+      ]
+    },
+    {
+      "row": 6243,
+      "id": "CC-316-0529881e8f",
+      "version": "2.1.316",
+      "entry": "Anthropic 组织策略",
+      "official": "Changed server-managed settings for Team and Enterprise logins: settings fetched from Anthropic's API now apply without an approval prompt, and a stored copy that doesn't verify is refused",
+      "sourceLines": [
+        3680
+      ]
+    },
+    {
+      "row": 6253,
+      "id": "CC-317-267c40cd22",
+      "version": "2.1.317",
+      "entry": "Anthropic 组织策略",
+      "official": "Added a notice in Claude Desktop's Code tab when your organization's remote managed settings haven't loaded for the session, and another once they do",
+      "sourceLines": [
+        3554
+      ]
+    },
+    {
+      "row": 6650,
+      "id": "CC-321-501b8d1dd8",
+      "version": "2.1.321",
+      "entry": "Anthropic 组织策略",
+      "official": "Changed Claude in Chrome tools that an app running Claude Code provides, such as the Claude desktop app's Code tab, to follow your organization's Claude in Chrome policy",
+      "sourceLines": [
+        3298
+      ]
+    },
+    {
+      "row": 6785,
+      "id": "CC-323-22edfc9375",
+      "version": "2.1.323",
+      "entry": "Anthropic 组织策略",
+      "official": "Fixed an interactive `--chrome` session giving no reason for starting without Claude in Chrome when your organization's policy turns it off: a line now says so",
+      "sourceLines": [
+        3013
+      ]
+    },
+    {
+      "row": 6867,
+      "id": "CC-323-8653cf501e",
+      "version": "2.1.323",
+      "entry": "Anthropic 组织策略",
+      "official": "Changed organization settings and policy requests to no longer use a proxy set only by `ALL_PROXY`; set `HTTPS_PROXY` if your network needs a proxy for them",
+      "sourceLines": [
+        3095
+      ]
+    },
+    {
+      "row": 6930,
+      "id": "CC-325-db48c79384",
+      "version": "2.1.325",
+      "entry": "Anthropic 组织策略",
+      "official": "Added a line under the error shown when your organization's policy blocks a request, saying how to continue: run `/rewind` and change the message, or run `/clear`",
+      "sourceLines": [
+        2753
+      ]
+    },
+    {
+      "row": 7217,
+      "id": "CC-326-19492ec3d3",
+      "version": "2.1.326",
+      "entry": "Anthropic 组织策略",
+      "official": "Fixed Claude saying that an administrator can turn on Claude in Chrome when your organization's policy disables it, in apps that provide its tools such as Claude Desktop's Code tab",
+      "sourceLines": [
+        2534
+      ]
+    },
+    {
+      "row": 7354,
+      "id": "CC-326-c17fb85637",
+      "version": "2.1.326",
+      "entry": "Anthropic 组织策略",
+      "official": "Changed terminal and VS Code sessions with no mode set to start in auto mode, not Manual mode, when your organization's policy hasn't loaded",
+      "sourceLines": [
+        2671
+      ]
+    },
+    {
+      "row": 7759,
+      "id": "CC-329-1361a1db76",
+      "version": "2.1.329",
+      "entry": "Anthropic 组织策略",
+      "official": "Fixed choosing Default in `/model` replacing your saved model with your organization's default when the Default row already showed your saved model",
+      "sourceLines": [
+        1941
+      ]
+    },
+    {
+      "row": 8824,
+      "id": "CC-335-fc488ebac4",
+      "version": "2.1.335",
+      "entry": "Anthropic 组织策略",
+      "official": "Changed Claude Code in an organization managed in Anthropic's Enterprise Admin Console to stop local MCP servers when \"Allow local MCP servers\" is off, unless an admin's allowlist names them",
+      "sourceLines": [
+        880
+      ]
+    },
+    {
+      "row": 8948,
+      "id": "CC-336-19e300499f",
+      "version": "2.1.336",
+      "entry": "Anthropic 组织策略",
+      "official": "Fixed `claude -p` from the sandboxed Bash tool being refused or delayed for an organization managed in Anthropic's Enterprise Admin Console whose settings run commands",
+      "sourceLines": [
+        696
+      ]
+    },
+    {
+      "row": 8959,
+      "id": "CC-336-f4b2c825ed",
+      "version": "2.1.336",
+      "entry": "Anthropic 组织策略",
+      "official": "Changed managed hooks, managed MCP servers and credential helpers to no longer get an `ANTHROPIC_BASE_URL` that an Enterprise Admin Console organization sets",
+      "sourceLines": [
+        707
+      ]
+    },
+    {
+      "row": 317,
+      "id": "CC-101-34c6acb9d2",
+      "version": "2.1.101",
+      "entry": "官方模型账户登录",
+      "official": "Fixed `/login` OAuth URL rendering with padding that prevented clean mouse selection",
+      "sourceLines": [
+        10541
+      ]
+    },
+    {
+      "row": 373,
+      "id": "CC-108-a63067bfc0",
+      "version": "2.1.108",
+      "entry": "官方模型账户登录",
+      "official": "Fixed paste not working in the `/login` code prompt (regression in 2.1.105)",
+      "sourceLines": [
+        10443
+      ]
+    },
+    {
+      "row": 535,
+      "id": "CC-117-cbf8885c2b",
+      "version": "2.1.117",
+      "entry": "官方模型账户登录",
+      "official": "Fixed Plain-CLI OAuth sessions dying with \"Please run /login\" when the access token expires mid-session — the token is now refreshed reactively on 401",
+      "sourceLines": [
+        10261
+      ]
+    },
+    {
+      "row": 538,
+      "id": "CC-117-f830c913c5",
+      "version": "2.1.117",
+      "entry": "官方模型账户登录",
+      "official": "Fixed `/login` having no effect when launched with `CLAUDE_CODE_OAUTH_TOKEN` env var and that token expires",
+      "sourceLines": [
+        10264
+      ]
+    },
+    {
+      "row": 570,
+      "id": "CC-118-575cf11666",
+      "version": "2.1.118",
+      "entry": "官方模型账户登录",
+      "official": "Fixed `/login` having no effect in a session launched with `CLAUDE_CODE_OAUTH_TOKEN` — the env token is now cleared so disk credentials take effect",
+      "sourceLines": [
+        10231
+      ]
+    },
+    {
+      "row": 688,
+      "id": "CC-121-563658e7fe",
+      "version": "2.1.121",
+      "entry": "官方模型账户登录",
+      "official": "Fixed `/usage` returning \"rate limited\" after a stale OAuth token — now refreshes automatically",
+      "sourceLines": [
+        10122
+      ]
+    },
+    {
+      "row": 716,
+      "id": "CC-126-c87c6c333e",
+      "version": "2.1.126",
+      "entry": "官方模型账户登录",
+      "official": "`claude auth login` now accepts the OAuth code pasted into the terminal when the browser callback can't reach localhost (WSL2, SSH, containers)",
+      "sourceLines": [
+        10032
+      ]
+    },
+    {
+      "row": 927,
+      "id": "CC-139-08c3421772",
+      "version": "2.1.139",
+      "entry": "官方模型账户登录",
+      "official": "Fixed a deadlock where expired credentials and the `forceRemoteSettingsRefresh` policy setting blocked `claude auth login`/`logout`/`status` with no way to recover",
+      "sourceLines": [
+        9804
+      ]
+    },
+    {
+      "row": 1599,
+      "id": "CC-178-35f3725f00",
+      "version": "2.1.178",
+      "entry": "官方模型账户登录",
+      "official": "Fixed Claude in Chrome silently failing to connect when the OAuth token belongs to a different account than the Claude Code login",
+      "sourceLines": [
+        9041
+      ]
+    },
+    {
+      "row": 1736,
+      "id": "CC-191-a00dd3f49a",
+      "version": "2.1.191",
+      "entry": "官方模型账户登录",
+      "official": "Fixed `/login` URL opening truncated in Windows Terminal when it wraps across lines",
+      "sourceLines": [
+        8869
+      ]
+    },
+    {
+      "row": 1837,
+      "id": "CC-198-7f6205d2a1",
+      "version": "2.1.198",
+      "entry": "官方模型账户登录",
+      "official": "`/login` now opens the sign-in dialog from the `claude agents` view instead of saying it isn't available",
+      "sourceLines": [
+        8792
+      ]
+    },
+    {
+      "row": 2514,
+      "id": "CC-229-07d168ce78",
+      "version": "2.1.229",
+      "entry": "官方模型账户登录",
+      "official": "Updated `/login` to repeat the `CLAUDE_CODE_OAUTH_TOKEN` override warning after a successful login",
+      "sourceLines": [
+        8012
+      ]
+    },
+    {
+      "row": 2615,
+      "id": "CC-234-cd73dc0fe6",
+      "version": "2.1.234",
+      "entry": "官方模型账户登录",
+      "official": "Fixed: after `/login` while `CLAUDE_CODE_OAUTH_TOKEN` is set, the stale-token reminder no longer leaks into Claude's automatically resumed turn — it now appears only to you",
+      "sourceLines": [
+        7878
+      ]
+    },
+    {
+      "row": 2838,
+      "id": "CC-243-113f5dcfce",
+      "version": "2.1.243",
+      "entry": "官方模型账户登录",
+      "official": "Improved `/login` over SSH: the sign-in URL appears immediately, pressing `c` reports how the URL was copied instead of always claiming success, and a hint explains how to select text in fullscreen",
+      "sourceLines": [
+        7662
+      ]
+    },
+    {
+      "row": 3447,
+      "id": "CC-268-8147ee21da",
+      "version": "2.1.268",
+      "entry": "官方模型账户登录",
+      "official": "Added `configDirectory` to the output of `claude auth status --json`",
+      "sourceLines": [
+        6871
+      ]
+    },
+    {
+      "row": 4629,
+      "id": "CC-286-cec5540724",
+      "version": "2.1.286",
+      "entry": "官方模型账户登录",
+      "official": "Fixed macOS sessions still showing \"Not logged in\" or \"Login expired\" after `/login` succeeds in another Claude Code window when a leftover `~/.claude/.credentials.json` exists",
+      "sourceLines": [
+        5475
+      ]
+    },
+    {
+      "row": 4833,
+      "id": "CC-288-6f780b3288",
+      "version": "2.1.288",
+      "entry": "官方模型账户登录",
+      "official": "Fixed `/login` reporting \"Login successful\" when credentials could not be saved to secure storage; it now shows the failure, and offers a retry when the new login didn't take effect (anthropics/claude-code#73861)",
+      "sourceLines": [
+        5301
+      ]
+    },
+    {
+      "row": 4858,
+      "id": "CC-288-40568e2395",
+      "version": "2.1.288",
+      "entry": "官方模型账户登录",
+      "official": "Fixed `/login` in a `--bare` session running a sign-in the session never reads, which could replace your saved login; it now says which credentials work",
+      "sourceLines": [
+        5326
+      ]
+    },
+    {
+      "row": 4886,
+      "id": "CC-289-4a91769d6e",
+      "version": "2.1.289",
+      "entry": "官方模型账户登录",
+      "official": "[VSCode] Reverted a 2.1.288 change to `claude auth status` that may have made sign-outs more frequent",
+      "sourceLines": [
+        5240
+      ]
+    },
+    {
+      "row": 5025,
+      "id": "CC-290-efa5de8ef4",
+      "version": "2.1.290",
+      "entry": "官方模型账户登录",
+      "official": "Fixed first launch asking to pick a login method again after `claude auth login` or with a credentials file already in the config directory",
+      "sourceLines": [
+        5160
+      ]
+    },
+    {
+      "row": 5028,
+      "id": "CC-290-1dafd577c6",
+      "version": "2.1.290",
+      "entry": "官方模型账户登录",
+      "official": "Fixed macOS `/login` reporting success when the keychain refused the new login and kept an old one it could not remove",
+      "sourceLines": [
+        5163
+      ]
+    },
+    {
+      "row": 6261,
+      "id": "CC-317-e86784ee39",
+      "version": "2.1.317",
+      "entry": "官方模型账户登录",
+      "official": "Fixed `claude auth status` exiting before a slow token refresh was saved, which could sign you out on the next run",
+      "sourceLines": [
+        3562
+      ]
+    },
+    {
+      "row": 6452,
+      "id": "CC-319-eefb774ece",
+      "version": "2.1.319",
+      "entry": "官方模型账户登录",
+      "official": "Fixed a ~0.5s hang after pressing Enter on the `/login` success screen: the dialog now dismisses immediately and the post-login refresh runs in the background",
+      "sourceLines": [
+        3361
+      ]
+    },
+    {
+      "row": 6705,
+      "id": "CC-323-c0ca813adb",
+      "version": "2.1.323",
+      "entry": "官方模型账户登录",
+      "official": "macOS: Fixed \"Not logged in · Please run /login\" coming back right after a successful `/login` or a token refresh when the keychain was slow to answer",
+      "sourceLines": [
+        2933
+      ]
+    },
+    {
+      "row": 6959,
+      "id": "CC-325-47eea3e17f",
+      "version": "2.1.325",
+      "entry": "官方模型账户登录",
+      "official": "Fixed `claude auth status` and other short commands leaving a lock behind on a Console profile, which made the next session hang for about a minute",
+      "sourceLines": [
+        2782
+      ]
+    },
+    {
+      "row": 7017,
+      "id": "CC-325-5d7f5e3293",
+      "version": "2.1.325",
+      "entry": "官方模型账户登录",
+      "official": "Improved the `claude --desktop` sign-in error to name the API key, provider or setting that stops a Claude account sign-in from working",
+      "sourceLines": [
+        2840
+      ]
+    },
+    {
+      "row": 7039,
+      "id": "CC-325-1c5580d145",
+      "version": "2.1.325",
+      "entry": "官方模型账户登录",
+      "official": "Changed `/login` to ask for permission to change your privacy settings",
+      "sourceLines": [
+        2862
+      ]
+    },
+    {
+      "row": 7123,
+      "id": "CC-326-c5676383e9",
+      "version": "2.1.326",
+      "entry": "官方模型账户登录",
+      "official": "Fixed `claude auth logout` leaving credentials behind, and token refresh failing, when only a Console profile's credentials are on a drive that rejects folder timestamps",
+      "sourceLines": [
+        2440
+      ]
+    },
+    {
+      "row": 7127,
+      "id": "CC-326-9f4f41752e",
+      "version": "2.1.326",
+      "entry": "官方模型账户登录",
+      "official": "Fixed `claude auth login` not showing a pasted sign-in code, so a wrong paste couldn't be seen or corrected before Enter",
+      "sourceLines": [
+        2444
+      ]
+    },
+    {
+      "row": 7301,
+      "id": "CC-326-7d02bf5592",
+      "version": "2.1.326",
+      "entry": "官方模型账户登录",
+      "official": "Improved `/logout` and `claude auth logout` in the terminal to retry revoking the login, and to say where to revoke it if the server doesn't confirm",
+      "sourceLines": [
+        2618
+      ]
+    },
+    {
+      "row": 7330,
+      "id": "CC-326-a345e31e3b",
+      "version": "2.1.326",
+      "entry": "官方模型账户登录",
+      "official": "Improved the `/login` screen: the code goes in a proper text field, a rejected code says why under it, and pasting in a short window scrolls the field into view",
+      "sourceLines": [
+        2647
+      ]
+    },
+    {
+      "row": 9071,
+      "id": "CC-337-34eda0d824",
+      "version": "2.1.337",
+      "entry": "官方模型账户登录",
+      "official": "Fixed a case of `claude auth login` losing the new sign-in after a slow token renewal",
+      "sourceLines": [
+        520
+      ]
+    },
+    {
+      "row": 9478,
+      "id": "CC-345-ca29a9182c",
+      "version": "2.1.345",
+      "entry": "官方模型账户登录",
+      "official": "Changed `claude login` and `claude logout` to point you to `claude auth login` and `claude auth logout`, instead of starting a session",
+      "sourceLines": [
+        152
+      ]
+    },
+    {
+      "row": 5653,
+      "id": "CC-300-9fd446597f",
+      "version": "2.1.300",
+      "entry": "官方托管会话与远程控制命令",
+      "official": "Removed the `--sandbox` and `--no-sandbox` flags from `claude remote-control`, which had no effect; passing either now exits with an error. Set `sandbox.enabled` in settings to sandbox sessions",
+      "sourceLines": [
+        4433
+      ]
+    },
+    {
+      "row": 6238,
+      "id": "CC-316-eadf27fa48",
+      "version": "2.1.316",
+      "entry": "官方托管会话与远程控制命令",
+      "official": "Improved `/code-review` started from the Code tab in Claude Desktop or on the web: cloud and `claude remote-control` sessions now show the findings card, not a plain-text list",
+      "sourceLines": [
+        3675
+      ]
+    },
+    {
+      "row": 6547,
+      "id": "CC-321-2318ba852f",
+      "version": "2.1.321",
+      "entry": "官方托管会话与远程控制命令",
+      "official": "Added `--settings <file>` to `claude remote-control`, which applies a settings file to every session it starts; if the file changes, no new session starts until you restart `claude remote-control`",
+      "sourceLines": [
+        3195
+      ]
+    },
+    {
+      "row": 2850,
+      "id": "CC-243-b44fe6fda2",
+      "version": "2.1.243",
+      "entry": "官方服务文档和遥测",
+      "official": "[VSCode] Improved attribution of the extension's own usage telemetry to your organization when you are signed in with a Claude account, so its data-handling settings apply",
+      "sourceLines": [
+        7674
+      ]
+    },
+    {
+      "row": 4303,
+      "id": "CC-282-fa77119d1b",
+      "version": "2.1.282",
+      "entry": "官方服务文档和遥测",
+      "official": "Updated the `claude-api` skill: pre-output refusal billing now links to the How refusals are billed docs, mid-stream refusals bill at normal rates, and pre-output refusals count against rate limits",
+      "sourceLines": [
+        5953
+      ]
+    }
+  ],
+  "modelTimeout": {
+    "row": 300,
+    "id": "CC-101-a3345b516b",
+    "version": "2.1.101",
+    "official": "Fixed a hardcoded 5-minute request timeout that aborted slow backends (local LLMs, extended thinking, slow gateways) regardless of `API_TIMEOUT_MS`",
+    "sourceLines": [
+      10524
+    ],
+    "commit": "d7b4c2ca",
+    "static": "ev_4160580bffc9822bf86b1843953eab09f927fe80d2c41cc74a2837c8d723f397",
+    "ranges": [
+      {
+        "version": "2.1.101",
+        "feature": "bun-model-fetch",
+        "offset": 2051584,
+        "bytes": 321,
+        "sha256": "2c0b7478531fd2cc1a920f4c86fc59eac41b1ef6cf318d2b1da4b96908171c66"
+      },
+      {
+        "version": "2.1.101",
+        "feature": "nonstream-timeout",
+        "offset": 11909015,
+        "bytes": 135,
+        "sha256": "65ceecca2144e049e4ae999fba8d68b5a798bcf158f3bf8e19bfc5ecd2f3a660"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "model-fetch-options",
+        "offset": 316310438,
+        "bytes": 804,
+        "sha256": "57f8bee17e6bbdffa9367f9f51b5565845886f3361d2f99556b7597133afde2b"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "raise-idle",
+        "offset": 320285099,
+        "bytes": 91,
+        "sha256": "2251df748bfb118b193472bbf626b38c990a072dbb66a4b9109e4a4c11809e6a"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "watchdog-policy",
+        "offset": 320324571,
+        "bytes": 57,
+        "sha256": "5496ab1bd6dbb7898969400df38df93b05d30d1bef400f32b3b6573a59adbd0b"
+      }
+    ],
+    "observations": {
+      "moss-long": {
+        "exit": 1,
+        "elapsed": 302.72,
+        "received": false,
+        "requests": [
+          {
+            "stream": true,
+            "at": 1.26
+          },
+          {
+            "stream": false,
+            "at": 1.3
+          }
+        ],
+        "rea": "ev_d0d7a9f04ef73e68c2f0af69fa9ac2609ffc735b1d6f57ac0a26b9164839f476"
+      },
+      "346-long": {
+        "exit": 0,
+        "elapsed": 308.04,
+        "received": true,
+        "requests": [
+          {
+            "stream": true,
+            "at": 1.99
+          },
+          {
+            "stream": false,
+            "at": 2.01
+          }
+        ],
+        "rea": "ev_357ce8c36b16f54d1ea25e68114c147a33fb53532c9c93664a84b7daf9a75150"
+      },
+      "101-long-active": {
+        "exit": 1,
+        "elapsed": 302.25,
+        "received": false,
+        "requests": [
+          {
+            "stream": true,
+            "at": 0.89
+          },
+          {
+            "stream": false,
+            "at": 0.92
+          }
+        ]
+      },
+      "101bun-long-active": {
+        "exit": 0,
+        "elapsed": 307.62,
+        "received": true,
+        "requests": [
+          {
+            "stream": true,
+            "at": 1.54
+          },
+          {
+            "stream": false,
+            "at": 1.55,
+            "serverWaitWall": 306.04,
+            "serverWaitMonotonic": 306.04
+          }
+        ]
+      },
+      "346-long-active": {
+        "exit": 0,
+        "elapsed": 307.33,
+        "received": true,
+        "requests": [
+          {
+            "stream": true,
+            "at": 1.13
+          },
+          {
+            "stream": false,
+            "at": 1.13,
+            "serverWaitWall": 306.18,
+            "serverWaitMonotonic": 306.18
+          }
+        ]
+      },
+      "moss-long-active": {
+        "exit": 0,
+        "elapsed": 307.02,
+        "received": true,
+        "requests": [
+          {
+            "stream": true,
+            "at": 0.9
+          },
+          {
+            "stream": false,
+            "at": 0.9,
+            "serverWaitWall": 306.04,
+            "serverWaitMonotonic": 306.04
+          }
+        ]
+      },
+      "mossbun-long-active": {
+        "exit": 0,
+        "elapsed": 307.36,
+        "received": true,
+        "requests": [
+          {
+            "stream": true,
+            "at": 1.31
+          },
+          {
+            "stream": false,
+            "at": 1.32,
+            "serverWaitWall": 306.01,
+            "serverWaitMonotonic": 306.01
+          }
+        ]
+      },
+      "desktop-long-active": {
+        "exit": 0,
+        "elapsed": 341.31,
+        "requests": [
+          {
+            "stream": true,
+            "at": 32.12
+          },
+          {
+            "stream": false,
+            "at": 32.12,
+            "serverWaitWall": 306.02,
+            "serverWaitMonotonic": 306.02
+          }
+        ],
+        "ui": {
+          "reply": true,
+          "error": false,
+          "sent": true,
+          "display": [
+            "FixtureReplyDone"
+          ]
+        }
+      },
+      "346-short": {
+        "exit": 1,
+        "elapsed": 1.11,
+        "received": false,
+        "requests": [
+          {
+            "stream": true,
+            "at": 0.33
+          },
+          {
+            "stream": false,
+            "at": 0.35
+          }
+        ],
+        "rea": "ev_f102747f68b565a8c4182b081534702cb9d3d7e690b90a3c84aebb3f3c35adf1"
+      },
+      "moss-short-fixed": {
+        "exit": 1,
+        "elapsed": 5.7,
+        "received": false,
+        "requests": [
+          {
+            "stream": true,
+            "at": 4.79
+          },
+          {
+            "stream": false,
+            "at": 4.89
+          }
+        ],
+        "rea": "ev_f101835230b5004441d28ea462f09a8c73a61e43d34c27d62fd00d98cc3c28bc"
+      },
+      "101-scaled-direct": {
+        "exit": 1,
+        "elapsed": 1.66,
+        "received": false,
+        "requests": [
+          {
+            "stream": true,
+            "at": 0.83
+          },
+          {
+            "stream": false,
+            "at": 0.87
+          }
+        ],
+        "trace": [
+          {
+            "headers": null,
+            "body": null
+          },
+          {
+            "headers": null,
+            "body": null
+          }
+        ],
+        "rea": "ev_143b48fd5f57286571ae4eadbedcaf45210ccaa6bbc7dabb54421daf92f64d12"
+      },
+      "moss-scaled-direct": {
+        "exit": 0,
+        "elapsed": 2.61,
+        "received": true,
+        "requests": [
+          {
+            "stream": true,
+            "at": 0.84
+          },
+          {
+            "stream": false,
+            "at": 0.85
+          }
+        ],
+        "trace": [
+          {
+            "headers": 345000,
+            "body": null
+          },
+          {
+            "headers": 345000,
+            "body": null
+          }
+        ],
+        "rea": "ev_962914567d0aba7c117ad220b92294d7a1b82f20dc1356546e639da0fd7376d0"
+      },
+      "moss-scaled-proxy": {
+        "exit": 0,
+        "elapsed": 2.62,
+        "received": true,
+        "requests": [
+          {
+            "stream": true,
+            "at": 0.85
+          },
+          {
+            "stream": false,
+            "at": 0.86
+          }
+        ],
+        "trace": [
+          {
+            "headers": 345000,
+            "body": null
+          },
+          {
+            "headers": 345000,
+            "body": null
+          }
+        ],
+        "rea": "ev_9f8502b47199abb9c0524c0946931c92829ae6669fbf3d4540a3bd38292025d2"
+      }
+    }
+  },
+  "projectConfig": {
+    "row": 1636,
+    "id": "CC-181-c36dba7e81",
+    "version": "2.1.181",
+    "official": "Fixed startup crash (`TypeError: Cannot read properties of null`) when `.claude.json` contains corrupted null project entries",
+    "sourceLines": [
+      8991
+    ],
+    "commit": "9f501eaf",
+    "static": {
+      "181": "ev_b280aadec0e79195e30f434c65595d437a3505993164675bf6523dbef84ead36",
+      "333": "ev_2a952bb1dffa13f4376afd1f2894fd1b7bd9398b701cfd37b54d94329f87e06e"
+    },
+    "ranges": [
+      {
+        "version": "2.1.333",
+        "offset": 318561835,
+        "bytes": 406,
+        "sha256": "abd2745f61898a7dd8b6b2e9c4136b24ac56b6abb0088cfed9a5fde4c4b216f7"
+      },
+      {
+        "version": "2.1.181",
+        "offset": 205482744,
+        "bytes": 213,
+        "sha256": "b25299d1667bb0becc439829f416863d115ace6aea5e5de2b8658f099a67d4d6"
+      }
+    ],
+    "capture": {
+      "181-before": "ev_9edd9498a68663c1e5c43e7c8a1469fe4632d73134977503fc011c511f1a2dc5",
+      "333-before": "ev_f70580aa31b9010bee526c3499afb338c3bd682a9d465c5781ba98f632f831ee",
+      "346-before": "ev_b12845f60f5eb69ce7d39dcde19db5156887f5529c9461fc15809b6d62f49b85",
+      "moss-before": "ev_65c9f6954d6d41f210194d526821072d7b91e2f807dd17e6261e527df1cd3c07",
+      "moss-after": "ev_a8d11c642f02178c858235496b7425bb4a4cb89e9cd7b24b325a0fa47ebff925"
+    },
+    "samples": {
+      "control-print": {
+        "exit": 0,
+        "modelCalls": 1,
+        "persistedServer": false,
+        "other": {
+          "allowedTools": [],
+          "hasTrustDialogAccepted": true
+        },
+        "bad": {
+          "allowedTools": []
+        },
+        "active": {
+          "allowedTools": []
+        },
+        "nullError": false,
+        "stderr": ""
+      },
+      "control-add": {
+        "exit": 0,
+        "modelCalls": 0,
+        "persistedServer": true,
+        "other": {
+          "allowedTools": [],
+          "hasTrustDialogAccepted": true
+        },
+        "bad": {
+          "allowedTools": []
+        },
+        "active": {
+          "allowedTools": []
+        },
+        "nullError": false,
+        "stderr": ""
+      },
+      "null-print": {
+        "exit": 0,
+        "modelCalls": 1,
+        "persistedServer": false,
+        "other": {
+          "allowedTools": [],
+          "hasTrustDialogAccepted": true
+        },
+        "bad": null,
+        "active": null,
+        "nullError": false,
+        "stderr": ""
+      },
+      "null-add": {
+        "exit": 0,
+        "modelCalls": 0,
+        "persistedServer": true,
+        "other": {
+          "allowedTools": [],
+          "hasTrustDialogAccepted": true
+        },
+        "bad": null,
+        "active": null,
+        "nullError": false,
+        "stderr": ""
+      },
+      "false-print": {
+        "exit": 0,
+        "modelCalls": 1,
+        "persistedServer": false,
+        "other": {
+          "allowedTools": [],
+          "hasTrustDialogAccepted": true
+        },
+        "bad": false,
+        "active": false,
+        "nullError": false,
+        "stderr": ""
+      },
+      "false-add": {
+        "exit": 0,
+        "modelCalls": 0,
+        "persistedServer": true,
+        "other": {
+          "allowedTools": [],
+          "hasTrustDialogAccepted": true
+        },
+        "bad": false,
+        "active": false,
+        "nullError": false,
+        "stderr": ""
+      },
+      "number-print": {
+        "exit": 0,
+        "modelCalls": 1,
+        "persistedServer": false,
+        "other": {
+          "allowedTools": [],
+          "hasTrustDialogAccepted": true
+        },
+        "bad": 7,
+        "active": 7,
+        "nullError": false,
+        "stderr": ""
+      },
+      "number-add": {
+        "exit": 0,
+        "modelCalls": 0,
+        "persistedServer": true,
+        "other": {
+          "allowedTools": [],
+          "hasTrustDialogAccepted": true
+        },
+        "bad": 7,
+        "active": 7,
+        "nullError": false,
+        "stderr": ""
+      },
+      "string-print": {
+        "exit": 0,
+        "modelCalls": 1,
+        "persistedServer": false,
+        "other": {
+          "allowedTools": [],
+          "hasTrustDialogAccepted": true
+        },
+        "bad": "bad",
+        "active": "bad",
+        "nullError": false,
+        "stderr": ""
+      },
+      "string-add": {
+        "exit": 0,
+        "modelCalls": 0,
+        "persistedServer": true,
+        "other": {
+          "allowedTools": [],
+          "hasTrustDialogAccepted": true
+        },
+        "bad": "bad",
+        "active": "bad",
+        "nullError": false,
+        "stderr": ""
+      },
+      "array-print": {
+        "exit": 0,
+        "modelCalls": 1,
+        "persistedServer": false,
+        "other": {
+          "allowedTools": [],
+          "hasTrustDialogAccepted": true
+        },
+        "bad": [],
+        "active": [],
+        "nullError": false,
+        "stderr": ""
+      },
+      "array-add": {
+        "exit": 0,
+        "modelCalls": 0,
+        "persistedServer": true,
+        "other": {
+          "allowedTools": [],
+          "hasTrustDialogAccepted": true
+        },
+        "bad": [],
+        "active": [],
+        "nullError": false,
+        "stderr": ""
+      },
+      "legacy-print": {
+        "exit": 0,
+        "modelCalls": 1,
+        "persistedServer": false,
+        "other": {
+          "allowedTools": [],
+          "hasTrustDialogAccepted": true
+        },
+        "bad": {
+          "allowedTools": []
+        },
+        "active": {
+          "allowedTools": []
+        },
+        "nullError": false,
+        "stderr": ""
+      },
+      "legacy-add": {
+        "exit": 0,
+        "modelCalls": 0,
+        "persistedServer": true,
+        "other": {
+          "allowedTools": [],
+          "hasTrustDialogAccepted": true
+        },
+        "bad": {
+          "allowedTools": []
+        },
+        "active": {
+          "allowedTools": []
+        },
+        "nullError": false,
+        "stderr": ""
+      }
+    },
+    "baselineFailures": {
+      "null-print": {
+        "exit": 1,
+        "modelCalls": 0,
+        "persistedServer": false,
+        "nullError": true
+      },
+      "null-add": {
+        "exit": 1,
+        "modelCalls": 0,
+        "persistedServer": false,
+        "nullError": true
+      }
+    },
+    "desktop": {
+      "capture": "ev_7296c6bfc8e12e40d0913cb84e98c6feb98613290af2114c64e245a9370fefdd",
+      "visibleReply": [
+        "FixtureReplyDone"
+      ],
+      "intactNullProjects": 2,
+      "requests": [
+        {
+          "stream": true,
+          "at": 30.68
+        },
+        {
+          "stream": false,
+          "at": 30.69
+        }
+      ]
+    }
+  },
+  "corruptTranscript": {
+    "row": 680,
+    "id": "CC-121-2c315e33df",
+    "version": "2.1.121",
+    "official": "Fixed `--resume` failing on large sessions when a transcript line was corrupted by an unclean shutdown — the corrupt line is now skipped",
+    "sourceLines": [
+      10114
+    ],
+    "commit": "",
+    "capture": {
+      "122": "ev_06b6a2a9655ec837e99ab61a49fb4ce550e33dcc16914f7e5cfaae7ba84814b3",
+      "333": "ev_fa5098039d9c119a300f876bee3fb5f82912f6b550ca865496904c380688e572",
+      "346": "ev_4bab0fb59fe93487e81e6430fc41580d6a9718fa4fbc48e3cda586996ddb8cf9",
+      "moss": "ev_19e7fd431c38fd457a0e426d4eb58fe45d14786331e41fbaba548d0bb8730a91"
+    },
+    "samples": {
+      "small-middle": {
+        "exit": 0,
+        "sent": [
+          [
+            "MOSS_LINK_ROOT",
+            "MOSS_LINK_REPLY",
+            "MOSS_LINK_CYCLE",
+            "MOSS_LINK_END",
+            "MOSS_LINK_NEW"
+          ]
+        ],
+        "error": ""
+      },
+      "large-middle": {
+        "exit": 0,
+        "sent": [
+          [
+            "MOSS_LINK_ROOT",
+            "MOSS_LINK_REPLY",
+            "MOSS_LINK_CYCLE",
+            "MOSS_LINK_END",
+            "MOSS_LINK_NEW"
+          ]
+        ],
+        "error": ""
+      },
+      "large-leading": {
+        "exit": 0,
+        "sent": [
+          [
+            "MOSS_LINK_ROOT",
+            "MOSS_LINK_REPLY",
+            "MOSS_LINK_CYCLE",
+            "MOSS_LINK_END",
+            "MOSS_LINK_NEW"
+          ]
+        ],
+        "error": ""
+      },
+      "large-tail": {
+        "exit": 0,
+        "sent": [
+          [
+            "MOSS_LINK_ROOT",
+            "MOSS_LINK_REPLY",
+            "MOSS_LINK_CYCLE",
+            "MOSS_LINK_END",
+            "MOSS_LINK_NEW"
+          ]
+        ],
+        "error": ""
+      },
+      "large-torn-middle": {
+        "exit": 0,
+        "sent": [
+          [
+            "MOSS_LINK_ROOT",
+            "MOSS_LINK_REPLY",
+            "MOSS_LINK_CYCLE",
+            "MOSS_LINK_END",
+            "MOSS_LINK_NEW"
+          ]
+        ],
+        "error": ""
+      },
+      "large-crlf": {
+        "exit": 0,
+        "sent": [
+          [
+            "MOSS_LINK_ROOT",
+            "MOSS_LINK_REPLY",
+            "MOSS_LINK_CYCLE",
+            "MOSS_LINK_END",
+            "MOSS_LINK_NEW"
+          ]
+        ],
+        "error": ""
+      },
+      "large-clean": {
+        "exit": 0,
+        "sent": [
+          [
+            "MOSS_LINK_ROOT",
+            "MOSS_LINK_REPLY",
+            "MOSS_LINK_CYCLE",
+            "MOSS_LINK_END",
+            "MOSS_LINK_NEW"
+          ]
+        ],
+        "error": ""
+      }
+    }
+  }
+}
