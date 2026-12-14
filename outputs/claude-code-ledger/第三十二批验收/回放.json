@@ -1,0 +1,1183 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 5109,
+      "id": "CC-292-bbf95bcc4b",
+      "version": "2.1.292",
+      "official": "Fixed @-mentioned text files over 256KB being left out silently: Claude is now told the file's size and to read it in portions",
+      "lines": [
+        4967
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 8192,
+      "id": "CC-332-b896ecb293",
+      "version": "2.1.332",
+      "official": "Fixed an @-mentioned text file with an extension being silently dropped when even its first 2,000 lines exceed the read limit; Claude is now told its size and how to read it",
+      "lines": [
+        1536
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 1307,
+      "id": "CC-154-c36e8793b1",
+      "version": "2.1.154",
+      "official": "Added Claude Opus 4.8 support and 4.7 → 4.8 migration guidance to the `/claude-api` skill",
+      "lines": [
+        9390
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2339,
+      "id": "CC-219-460ffab1d5",
+      "version": "2.1.219",
+      "official": "Updated the claude-api skill to default to Claude Opus 5, with a migration path from Opus 4.8",
+      "lines": [
+        8219
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2734,
+      "id": "CC-239-246268708d",
+      "version": "2.1.239",
+      "official": "Added `/claude-api upgrade` to migrate Python projects from `anthropic` 0.x to 1.x, and updated the skill's Python reference for 1.x (timeouts use `anthropic.Timeout`, not `httpx.Timeout`)",
+      "lines": [
+        7688
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3261,
+      "id": "CC-260-b91a4709e1",
+      "version": "2.1.260",
+      "official": "Updated the bundled `claude-api` skill so its Go, Java, and C# samples use current-generation model IDs, and clarified that cheaper worker or sub-agent models should be current-generation too",
+      "lines": [
+        7202
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3373,
+      "id": "CC-265-5b2790b22b",
+      "version": "2.1.265",
+      "official": "Fixed the `claude-api` skill's error-code reference: model access failures return 404 and unavailable beta headers return 400, not 403",
+      "lines": [
+        7054
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5863,
+      "id": "CC-307-af1372d1f0",
+      "version": "2.1.307",
+      "official": "Added `/claude-api api-version` to move Claude API code to API version `2026-10-21`",
+      "lines": [
+        4073
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8823,
+      "id": "CC-335-f9b1c81c92",
+      "version": "2.1.335",
+      "official": "Updated the `/claude-api` skill with the SDKs' error codes and stream errors, simplified its retry guidance, and fixed its rate limit header names and C# exception classes",
+      "lines": [
+        879
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8947,
+      "id": "CC-336-c02a6d8994",
+      "version": "2.1.336",
+      "official": "Fixed the `/claude-api` skill to say that a request failing the history-editing check might or might not return a 400, instead of tying it to the account's creation date",
+      "lines": [
+        694
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2916,
+      "id": "CC-247-10d987b3a1",
+      "version": "2.1.247",
+      "official": "Added `/claude-api cost-optimize` to profile an existing project's Claude API spend and work through cost levers (caching, token hygiene, batch, effort, model choice) one measured change at a time",
+      "lines": [
+        7514
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2917,
+      "id": "CC-247-edc0638b88",
+      "version": "2.1.247",
+      "official": "Updated the `/claude-api` skill with Admin API coverage (organization members, invites, workspaces, API keys, rate limit reports, workload identity federation, CMEK)",
+      "lines": [
+        7515
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3863,
+      "id": "CC-275-c23e229c82",
+      "version": "2.1.275",
+      "official": "Fixed four dead documentation URLs (Pricing, Computer Use, Skills, CLI) in the bundled claude-api skill's live-sources table",
+      "lines": [
+        6418
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5692,
+      "id": "CC-301-60dd4f2c27",
+      "version": "2.1.301",
+      "official": "Fixed the /claude-api skill saying CMEK external-key endpoints aren't available on Claude Platform on AWS",
+      "lines": [
+        4339
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5819,
+      "id": "CC-304-7a91c474d0",
+      "version": "2.1.304",
+      "official": "Updated the /claude-api skill to use the `ant` CLI on Claude Platform on AWS instead of falling back to the SDK or curl",
+      "lines": [
+        4226
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5951,
+      "id": "CC-309-1e68e09ab5",
+      "version": "2.1.309",
+      "official": "Improved the /claude-api skill to check the live docs before saying a feature is unsupported",
+      "lines": [
+        4034
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5669,
+      "id": "CC-301-5586a8f1a9",
+      "version": "2.1.301",
+      "official": "Added OpenTelemetry tracing guidance to the `claude-api` skill, including setting up trace destinations with the `ant` CLI",
+      "lines": [
+        4315
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5932,
+      "id": "CC-309-c2dc2e6d84",
+      "version": "2.1.309",
+      "official": "Fixed the /claude-api skill saying that `ant beta:worker poll --on-work` passes trace context to the command",
+      "lines": [
+        4015
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5933,
+      "id": "CC-309-ef89ad5b3b",
+      "version": "2.1.309",
+      "official": "Fixed the /claude-api skill's C# tracing setup missing spans from the cloud platform clients",
+      "lines": [
+        4016
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5934,
+      "id": "CC-309-5d883d04b3",
+      "version": "2.1.309",
+      "official": "Fixed the /claude-api skill saying that API spans for requests to Claude Platform on AWS can't join the caller's trace",
+      "lines": [
+        4017
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5950,
+      "id": "CC-309-46b39c2cd9",
+      "version": "2.1.309",
+      "official": "Improved the /claude-api skill to offer API tracing alongside SDK tracing when asked to add OpenTelemetry",
+      "lines": [
+        4033
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5954,
+      "id": "CC-309-9a698825ae",
+      "version": "2.1.309",
+      "official": "Updated the /claude-api skill: service account keys and Workload Identity Federation tokens can now manage OpenTelemetry destinations",
+      "lines": [
+        4037
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6183,
+      "id": "CC-314-e47a07b0ad",
+      "version": "2.1.314",
+      "official": "Updated the `/claude-api` skill: its Datadog setup for API tracing now sends the `dd-llmobs-enabled: true` header, as the Console does, and its `ant` install instructions drop the outdated macOS `xattr` step",
+      "lines": [
+        3780
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 147,
+      "id": "CC-91-c2d746ef07",
+      "version": "2.1.91",
+      "official": "Improved `/claude-api` skill guidance for agent design patterns including tool surface decisions, context management, and caching strategy",
+      "lines": [
+        10728
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2344,
+      "id": "CC-221-83a9f5992f",
+      "version": "2.1.221",
+      "official": "Added a `prompt-audit` subcommand to the `claude-api` skill for auditing prompts and tool descriptions for patterns written for older models",
+      "lines": [
+        8154
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8755,
+      "id": "CC-335-efd3f3a221",
+      "version": "2.1.335",
+      "official": "Added `/claude-api harness-audit` to find agent harness code written for older models (loop limits, sub-agents, context management, injected reminders, session-start code) and propose fixes as a diff",
+      "lines": [
+        810
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8816,
+      "id": "CC-335-961b07e00b",
+      "version": "2.1.335",
+      "official": "Improved `/claude-api prompt-audit`: it now flags broad ask-first rules, always-delegate instructions and \"treat earlier answers as done\" lines, and keeps stop-early guidance the model needs",
+      "lines": [
+        872
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4455,
+      "id": "CC-284-bb568451ec",
+      "version": "2.1.284",
+      "official": "Improved `/claude-api`: `hillclimb` no longer spends rounds on prompt rewordings too small for the eval to measure, and an extra page you ask for beside `report.html` is built as one local file that loads nothing from the network",
+      "lines": [
+        5751
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4553,
+      "id": "CC-285-a3634e5726",
+      "version": "2.1.285",
+      "official": "Fixed the `/claude-api` eval runner scaffold and report builder writing through a symlink or hard link planted at an output file",
+      "lines": [
+        5621
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4554,
+      "id": "CC-285-cba2774a72",
+      "version": "2.1.285",
+      "official": "Fixed the `/claude-api` eval runner scaffold counting responses cut off at `max_tokens` in the score averages; they are now marked truncated and counted separately",
+      "lines": [
+        5622
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6411,
+      "id": "CC-319-2275b11c5b",
+      "version": "2.1.319",
+      "official": "Added `/claude-api latency-optimize` to find where your Claude API code makes people wait and try faster settings against your eval",
+      "lines": [
+        3320
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2628,
+      "id": "CC-234-ac023b9509",
+      "version": "2.1.234",
+      "official": "Reduced the context cost of loading the built-in `claude-api` skill from ~200k+ tokens to ~25k by loading reference docs on demand",
+      "lines": [
+        7891
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3674,
+      "id": "CC-271-42b31dd231",
+      "version": "2.1.271",
+      "official": "Updated the bundled `claude-api` skill to enable `eager_input_streaming` on streaming custom tools, and to start deliverable-shaped Managed Agents work with `user.define_outcome`",
+      "lines": [
+        6732
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 169,
+      "id": "CC-92-06a5df3fd4",
+      "version": "2.1.92",
+      "official": "Removed `/vim` command (toggle vim mode via `/config` → Editor mode)",
+      "lines": [
+        10713
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 274,
+      "id": "CC-98-fa5f38ff6a",
+      "version": "2.1.98",
+      "official": "Improved Vim mode: `j`/`k` in NORMAL mode now navigate history and select the footer pill at the input boundary",
+      "lines": [
+        10602
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 549,
+      "id": "CC-118-a09e5a17ae",
+      "version": "2.1.118",
+      "official": "Added vim visual mode (`v`) and visual-line mode (`V`) with selection, operators, and visual feedback",
+      "lines": [
+        10210
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1231,
+      "id": "CC-152-f003f75cd4",
+      "version": "2.1.152",
+      "official": "Vim mode: `/` in NORMAL mode now opens reverse history search (like Ctrl+R), matching bash/zsh vi-mode",
+      "lines": [
+        9469
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1668,
+      "id": "CC-183-68e07ada2b",
+      "version": "2.1.183",
+      "official": "Fixed the terminal cursor being stranded above the prompt after navigating history in vim mode with the native cursor enabled",
+      "lines": [
+        8964
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1749,
+      "id": "CC-191-5e9c13eb9c",
+      "version": "2.1.191",
+      "official": "Improved vim mode prompt-history search (NORMAL `/`) to hint how to reach slash commands",
+      "lines": [
+        8882
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2013,
+      "id": "CC-208-39c6c58a88",
+      "version": "2.1.208",
+      "official": "Added `vimInsertModeRemaps` setting: map two-key insert-mode sequences like `jj` to Escape in vim mode",
+      "lines": [
+        8515
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2655,
+      "id": "CC-235-093bffbc74",
+      "version": "2.1.235",
+      "official": "Vim mode: NORMAL mode and cursor position are now preserved when toggling the detailed transcript (ctrl+o) or closing a panel",
+      "lines": [
+        7845
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 593,
+      "id": "CC-119-9b68ed8ed5",
+      "version": "2.1.119",
+      "official": "Vim mode: Esc in INSERT no longer pulls a queued message back into the input; press Esc again to interrupt",
+      "lines": [
+        10166
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 997,
+      "id": "CC-141-1888888839",
+      "version": "2.1.141",
+      "official": "Fixed Ctrl+C not interrupting a running turn while in vim INSERT/VISUAL mode",
+      "lines": [
+        9731
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2823,
+      "id": "CC-243-277ba0da84",
+      "version": "2.1.243",
+      "official": "Fixed Ctrl+[ not leaving vim INSERT mode in terminals that encode modified keys (modifyOtherKeys / kitty protocol)",
+      "lines": [
+        7647
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5689,
+      "id": "CC-301-fe5642aaa2",
+      "version": "2.1.301",
+      "official": "Fixed vim mode sometimes staying in INSERT after Escape on a slow or busy machine",
+      "lines": [
+        4335
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5690,
+      "id": "CC-301-58eddfdacb",
+      "version": "2.1.301",
+      "official": "Fixed Esc discarding a typed AskUserQuestion answer in vim mode: the free-text field now supports vim NORMAL mode, and Esc cancels only from NORMAL",
+      "lines": [
+        4336
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 772,
+      "id": "CC-128-fd333c34f7",
+      "version": "2.1.128",
+      "official": "Fixed vim mode: `Space` in NORMAL mode now moves the cursor right, matching standard vi/vim behavior",
+      "lines": [
+        10016
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 820,
+      "id": "CC-132-9be7ab0822",
+      "version": "2.1.132",
+      "official": "Fixed vim operators corrupting text containing decomposed (NFD) accented characters",
+      "lines": [
+        9932
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1389,
+      "id": "CC-160-8a17fd8eba",
+      "version": "2.1.160",
+      "official": "Fixed vim mode `p` pasting on the line below instead of at the cursor when the register was yanked with `v$`",
+      "lines": [
+        9315
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1609,
+      "id": "CC-178-b6f777819c",
+      "version": "2.1.178",
+      "official": "Fixed vim mode undo: `u` now steps through NORMAL/VISUAL-mode commands one at a time instead of merging commands in quick succession into a single undo step",
+      "lines": [
+        9051
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2121,
+      "id": "CC-211-953c106ec1",
+      "version": "2.1.211",
+      "official": "Changed Vim mode `s` and `S` (substitute char/line) to work in NORMAL mode, matching vim behavior",
+      "lines": [
+        8466
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2360,
+      "id": "CC-221-33c8cf4a01",
+      "version": "2.1.221",
+      "official": "Fixed Vim mode: the yank register now survives dialogs, history search, and the transcript view instead of being silently emptied",
+      "lines": [
+        8170
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3840,
+      "id": "CC-275-e24c65ca46",
+      "version": "2.1.275",
+      "official": "Fixed vim mode placing the cursor one character right after a dot-repeated \"!\" or a fast-typed \"i!\" switched a non-empty prompt into shell mode",
+      "lines": [
+        6395
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4170,
+      "id": "CC-281-8173c8736f",
+      "version": "2.1.281",
+      "official": "Fixed vim mode: `dj`/`dk`/`dG`/`dgg` and their `c`/`y` forms acting on part of a line; `1G` going to the last line; `d0`/`c0`/`y0` doing nothing; the cursor being off by one after `.` repeats an insert; and `o`/`p` on a `!`-prefixed line switching to shell mode",
+      "lines": [
+        6067
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4171,
+      "id": "CC-281-9f3df40bbc",
+      "version": "2.1.281",
+      "official": "Fixed vim mode `cw` on a space, an empty line, a word's last letter or a one-letter word also changing the next word; word motions stopping inside words in Hindi, Bengali and other scripts; and `.`, `p` or `P` that inserts text starting with `!` switching to shell mode, losing text or editing the wrong character",
+      "lines": [
+        6068
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4294,
+      "id": "CC-282-819e8925c9",
+      "version": "2.1.282",
+      "official": "Fixed vim mode `>>` indenting empty lines, `r` with a count longer than the line changing text, `2J` joining one line too many, and a count on the last line (`2dd`, `2>>`) shifting or deleting it",
+      "lines": [
+        5944
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4295,
+      "id": "CC-282-9cf36f1456",
+      "version": "2.1.282",
+      "official": "Fixed vim mode cursor placement: after `dd`, `dj`, `dG` or a whole-line `p`/`P` it lands on the first non-blank, `yy` no longer moves it, and Esc after an emoji no longer leaves it inside the emoji",
+      "lines": [
+        5945
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4296,
+      "id": "CC-282-92eb99ba9d",
+      "version": "2.1.282",
+      "official": "Fixed vim mode ignoring a count typed before `.` when repeating `x`, `s`, `p`, `d` or `c`, and whole-line `p`/`P`, `o`, `O`, `J`, `>>` and `<<` acting on the wrong line when a line above wraps",
+      "lines": [
+        5946
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4297,
+      "id": "CC-282-9895ef025b",
+      "version": "2.1.282",
+      "official": "Fixed vim mode leaving the cursor past the end of a prompt recalled from history or pulled back from the queue in normal mode, so `x` did nothing",
+      "lines": [
+        5947
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4361,
+      "id": "CC-283-a2e78d65c0",
+      "version": "2.1.283",
+      "official": "Fixed vim mode `.` dropping a Shift+Enter newline, leaving the cursor inside an accented letter, and repeating an older change after `3J` or Visual-mode `J` on the last line",
+      "lines": [
+        5844
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4362,
+      "id": "CC-283-505fbd4eb8",
+      "version": "2.1.283",
+      "official": "Fixed vim mode cursor placement: recalling a prompt over 10,000 characters in normal mode no longer leaves the cursor past the end, and `V` then `p` now lands on the first non-blank",
+      "lines": [
+        5845
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4363,
+      "id": "CC-283-596ced9bf7",
+      "version": "2.1.283",
+      "official": "Fixed vim mode `J` joining lines with different spacing than Vim (such as a space before `)` or after a tab), and `3J` or Visual-mode `J` on the last line not moving the cursor as Vim does",
+      "lines": [
+        5846
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4431,
+      "id": "CC-284-f55b988e0d",
+      "version": "2.1.284",
+      "official": "Fixed vim mode `.` not repeating text typed very fast (for example over ssh or in tmux) or pasted without bracketed paste, and leaving the prompt in INSERT mode after repeating a change with nothing typed (such as `cw` then Esc)",
+      "lines": [
+        5727
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4432,
+      "id": "CC-284-d32afaa2ff",
+      "version": "2.1.284",
+      "official": "Fixed vim mode leaving the cursor on an image placeholder's opening bracket after `dd` on the last line or `yy` at the end of the prompt, where `r` or `x` would break or delete the image",
+      "lines": [
+        5728
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4539,
+      "id": "CC-285-7d89128d25",
+      "version": "2.1.285",
+      "official": "Fixed vim mode: after editing in the external editor (Ctrl+G), `x` or `r` in NORMAL mode no longer breaks a pasted-text placeholder at the end of the prompt",
+      "lines": [
+        5607
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5117,
+      "id": "CC-292-fe2555e1f9",
+      "version": "2.1.292",
+      "official": "Fixed vim mode leaving the cursor past the end of a line, j/k losing their column on shorter lines, and `f`/`t`/`F`/`T`/`;`/`,` jumping to, or deleting up to, a match on another line of the prompt",
+      "lines": [
+        4975
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5199,
+      "id": "CC-293-2deccf5d2b",
+      "version": "2.1.293",
+      "official": "Fixed vim mode `>>` and `<<` on a line of only spaces leaving the cursor past the end of the line, where a following `x` deleted nothing",
+      "lines": [
+        4919
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5200,
+      "id": "CC-293-20ca843adc",
+      "version": "2.1.293",
+      "official": "Fixed vim mode: after deleting whole lines in Visual mode (`V` then `d`) the cursor lands on the first non-blank, and `.` after it acts on the cursor's line",
+      "lines": [
+        4920
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5268,
+      "id": "CC-295-fda442567d",
+      "version": "2.1.295",
+      "official": "Fixed vim mode's `~` moving the cursor past the last character of a line, so `x` after it did nothing, and `3~` running on into the next line",
+      "lines": [
+        4787
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5670,
+      "id": "CC-301-827152780d",
+      "version": "2.1.301",
+      "official": "Added the `%` motion to vim mode: jump to the matching bracket, alone or with d/c/y",
+      "lines": [
+        4316
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6087,
+      "id": "CC-312-01b90d1110",
+      "version": "2.1.312",
+      "official": "Fixed vim mode `d`, `c` and `y` with a `gj` or `gk` count larger than the lines left deleting or copying text; like Vim, they now only move the cursor",
+      "lines": [
+        3834
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6150,
+      "id": "CC-314-06622d0719",
+      "version": "2.1.314",
+      "official": "Fixed vim mode `dw`, `dW`, `yw` and `yW` carrying on past the end of the line, and made `w` and `W` stop on empty lines",
+      "lines": [
+        3747
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6154,
+      "id": "CC-314-d18108c1e1",
+      "version": "2.1.314",
+      "official": "Fixed vim mode `p` over a character selection ignoring whether the yanked text was whole lines",
+      "lines": [
+        3751
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6155,
+      "id": "CC-314-ca28394de1",
+      "version": "2.1.314",
+      "official": "Fixed vim mode `aw` and `iw` taking the line break at the end of a line",
+      "lines": [
+        3752
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8616,
+      "id": "CC-334-de68b53a3b",
+      "version": "2.1.334",
+      "official": "Fixed Vim mode's `p`, `x`, `s`, `r`, `~`, text objects and Visual-mode edits breaking an image or pasted-text placeholder, which dropped its content from the prompt",
+      "lines": [
+        992
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8617,
+      "id": "CC-334-17baf3966c",
+      "version": "2.1.334",
+      "official": "Fixed Vim mode keys acting unlike Vim: `b` skipping empty lines, `db` joining lines, `dF` taking an extra character, `ci\"` at escaped quotes, `;` after `t`, and arrow keys after `r` or `f`",
+      "lines": [
+        993
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8920,
+      "id": "CC-336-8a2eb4fb16",
+      "version": "2.1.336",
+      "official": "Fixed vim mode's ciw and ciW doing nothing on an empty prompt, so the text typed next ran as vim commands",
+      "lines": [
+        667
+      ],
+      "status": "待迁移（第二批）"
+    }
+  ],
+  "largeMentions": {
+    "ranges": [
+      {
+        "version": 292,
+        "branch": "mention",
+        "offset": 194686515,
+        "bytes": 3722,
+        "sha256": "ba7131db836204f35cd2dcc14ae36a7e7d7231e86f8cc005f68cbeddd9624a0d"
+      },
+      {
+        "version": 292,
+        "branch": "attach",
+        "offset": 194707422,
+        "bytes": 3606,
+        "sha256": "54e22cf7cbd7453d0f12f2bb48f407b7af32f96f9aff233daee3899c7811a201"
+      },
+      {
+        "version": 292,
+        "branch": "render",
+        "offset": 195452859,
+        "bytes": 1049,
+        "sha256": "73112d503ff2ed93bfb983b902e6328ec5959775e848afcd97275abdf77c07c6"
+      },
+      {
+        "version": 333,
+        "branch": "mention",
+        "offset": 331225524,
+        "bytes": 4168,
+        "sha256": "41fb09c7901d844b4aa2e628e830790f18b485f4ade08548e314c8beb7a31e47"
+      },
+      {
+        "version": 333,
+        "branch": "attach",
+        "offset": 331250598,
+        "bytes": 3863,
+        "sha256": "d89e75097eb2ed4671efd19eeeac637bc2fcde30ea3d5f462e8611a96fd47875"
+      },
+      {
+        "version": 333,
+        "branch": "render",
+        "offset": 331966797,
+        "bytes": 3171,
+        "sha256": "9fa89ce4e2ffd850eda59b08bcdf6c678a4fadcf3d40bf17790fea548e7bc09f"
+      },
+      {
+        "version": 333,
+        "branch": "extensions",
+        "offset": 324926835,
+        "bytes": 999,
+        "sha256": "41d4cee6be95ddae877886973b1e0693c6e93a47eca5f23733ab27f05fc1e1db"
+      }
+    ],
+    "static": "ev_1b907a354205ef314fb8ebd2d6fa6f3afca8980358cda675ae9006a587f3e15e",
+    "sizes": {
+      "big.txt": 340010,
+      "dense.txt": 220150,
+      "brief.txt": 10,
+      "secret.txt": 340010,
+      "raw.png": 340010,
+      "noext": 340010
+    },
+    "cases": {
+      "291-reference": {
+        "rea": "ev_29d550c8d2a5a3a669b0be66fd8eaf6aa107f2e9c885aec6883a2434e6bcd3d2",
+        "observed": {
+          "notices": [],
+          "receipt": true,
+          "dense": false,
+          "large": false
+        },
+        "visible": null
+      },
+      "292-reference": {
+        "rea": "ev_aae0372dee07e82f9c0c119ea8db7531864c8d5be56c6190e8386c1b3b1ee6da",
+        "observed": {
+          "notices": [
+            "<system-reminder>\nThe user @-mentioned /private$WORK/big.txt (332KB). Its contents were not attached because the file is too large to read all at once, and a Read call with no limit parameter will fail. Read it in portions with the offset and limit parameters, starting with a few hundred lines, or search for specific content instead of reading the whole file.\n</system-reminder>"
+          ],
+          "receipt": true,
+          "dense": false,
+          "large": false
+        },
+        "visible": null
+      },
+      "317-reference": {
+        "rea": "ev_af166b7f409bd292fdde5b5ae546c54878391e4bc8f99fe9ca238ddeb8015b60",
+        "observed": {
+          "notices": [
+            "<system-reminder>\nThe user @-mentioned /private$WORK/big.txt (332KB). Its contents were not attached because the file is too large to read all at once. Read it in portions with the offset and limit parameters, starting with a few hundred lines, or search for specific content instead of reading the whole file. Only if you genuinely need all of it, call Read with allow_large: true, which reads it whole when it still fits in your context.\n</system-reminder>"
+          ],
+          "receipt": true,
+          "dense": false,
+          "large": false
+        },
+        "visible": null
+      },
+      "332-reference": {
+        "rea": "ev_80034390c72049e91642e5c1b63715d16afc719c325252ba31efb80d55cdd9e5",
+        "observed": {
+          "notices": [
+            "<system-reminder>\nThe user @-mentioned /private$WORK/big.txt (332KB). Its contents were not attached because the file is too large to read all at once. Read it in portions with the offset and limit parameters, starting with a few hundred lines, or search for specific content instead of reading the whole file. Only if you genuinely need all of it, call Read with allow_large: true, which reads it whole when it still fits in your context.\n</system-reminder>",
+            "<system-reminder>\nThe user @-mentioned /private$WORK/dense.txt (215KB). Its contents were not attached because the file is too large to read all at once. Read it in portions with the offset and limit parameters, starting with a few hundred lines, or search for specific content instead of reading the whole file. Only if you genuinely need all of it, call Read with allow_large: true, which reads it whole when it still fits in your context.\n</system-reminder>"
+          ],
+          "receipt": true,
+          "dense": false,
+          "large": false
+        },
+        "visible": null
+      },
+      "333-reference": {
+        "rea": "ev_2b884fa780ae7a757e5a966c6c26f6d72a549693a276160734dea097027b8273",
+        "observed": {
+          "notices": [
+            "<system-reminder>\nThe user @-mentioned /private$WORK/big.txt (332KB). Its contents were not attached because the file is too large to read all at once. Read it in portions with the offset and limit parameters, starting with a few hundred lines, or search for specific content instead of reading the whole file. Only if you genuinely need all of it, call Read with allow_large: true, which reads it whole when it still fits in your context.\n</system-reminder>",
+            "<system-reminder>\nThe user @-mentioned /private$WORK/dense.txt (215KB). Its contents were not attached because the file is too large to read all at once. Read it in portions with the offset and limit parameters, starting with a few hundred lines, or search for specific content instead of reading the whole file. Only if you genuinely need all of it, call Read with allow_large: true, which reads it whole when it still fits in your context.\n</system-reminder>"
+          ],
+          "receipt": true,
+          "dense": false,
+          "large": false
+        },
+        "visible": null
+      },
+      "346-reference": {
+        "rea": "ev_cdfb6fd60e2008c671b378c0329fd25f45ff5b9f4bfb77586c6620a219cdb52d",
+        "observed": {
+          "notices": [
+            "<system-reminder>\nThe user @-mentioned /private$WORK/big.txt (332KB). Its contents were not attached because the file is too large to read all at once. Read it in portions with the offset and limit parameters, starting with a few hundred lines, or search for specific content instead of reading the whole file. Only if you genuinely need all of it, call Read with allow_large: true, which reads it whole when it still fits in your context.\n</system-reminder>",
+            "<system-reminder>\nThe user @-mentioned /private$WORK/dense.txt (215KB). Its contents were not attached because the file is too large to read all at once. Read it in portions with the offset and limit parameters, starting with a few hundred lines, or search for specific content instead of reading the whole file. Only if you genuinely need all of it, call Read with allow_large: true, which reads it whole when it still fits in your context.\n</system-reminder>"
+          ],
+          "receipt": true,
+          "dense": false,
+          "large": false
+        },
+        "visible": null
+      },
+      "moss-before": {
+        "rea": "ev_7ff2623a4a85e423a6c91d64c7fb50896d2d3933dc1948a61dde2ae0f2a6d361",
+        "observed": {
+          "notices": [],
+          "receipt": true,
+          "dense": true,
+          "large": false
+        },
+        "visible": null
+      },
+      "moss-size": {
+        "rea": "ev_78e056164224d41a81b8b23abf5f174f22fea24b12afffd351beb1b1c31061a5",
+        "observed": {
+          "notices": [
+            "<system-reminder>\nThe user @-mentioned /private$WORK/big.txt (332KB). Its contents were not attached because the file is too large to read all at once. Read it in portions with the offset and limit parameters, starting with a few hundred lines, or search for specific content instead of reading the whole file. Only if you genuinely need all of it, call Read with allow_large: true, which reads it whole when it still fits in your context.\n</system-reminder>"
+          ],
+          "receipt": true,
+          "dense": true,
+          "large": false
+        },
+        "visible": null
+      },
+      "desktop-size": {
+        "rea": "ev_581f3c2f69ef7426ba5bd71e300cc88de1eec8df44e8937a1b11c3b1de8cad79",
+        "observed": {
+          "notices": [
+            "<system-reminder>\nThe user @-mentioned /private$WORK/big.txt (332KB). Its contents were not attached because the file is too large to read all at once. Read it in portions with the offset and limit parameters, starting with a few hundred lines, or search for specific content instead of reading the whole file. Only if you genuinely need all of it, call Read with allow_large: true, which reads it whole when it still fits in your context.\n</system-reminder>"
+          ],
+          "receipt": true,
+          "dense": true,
+          "large": false
+        },
+        "visible": true
+      },
+      "moss-range": {
+        "rea": "ev_43cf45d36df128b1370c3ac75bdd967b56ef00e1d63dc07f4ac05fb743abc5fd",
+        "observed": {
+          "notices": [
+            "<system-reminder>\nThe user @-mentioned /private$WORK/big.txt (332KB). Its contents were not attached because the file is too large to read all at once. Read it in portions with the offset and limit parameters, starting with a few hundred lines, or search for specific content instead of reading the whole file. Only if you genuinely need all of it, call Read with allow_large: true, which reads it whole when it still fits in your context.\n</system-reminder>",
+            "<system-reminder>\nThe user @-mentioned /private$WORK/dense.txt (215KB). Its contents were not attached because the file is too large to read all at once. Read it in portions with the offset and limit parameters, starting with a few hundred lines, or search for specific content instead of reading the whole file. Only if you genuinely need all of it, call Read with allow_large: true, which reads it whole when it still fits in your context.\n</system-reminder>"
+          ],
+          "receipt": true,
+          "dense": false,
+          "large": false
+        },
+        "visible": null
+      },
+      "desktop-range": {
+        "rea": "ev_e86f6810b2afe4531bd6828dc5e1532c023727774bf089fabf64b502560e2a5a",
+        "observed": {
+          "notices": [
+            "<system-reminder>\nThe user @-mentioned /private$WORK/big.txt (332KB). Its contents were not attached because the file is too large to read all at once. Read it in portions with the offset and limit parameters, starting with a few hundred lines, or search for specific content instead of reading the whole file. Only if you genuinely need all of it, call Read with allow_large: true, which reads it whole when it still fits in your context.\n</system-reminder>",
+            "<system-reminder>\nThe user @-mentioned /private$WORK/dense.txt (215KB). Its contents were not attached because the file is too large to read all at once. Read it in portions with the offset and limit parameters, starting with a few hundred lines, or search for specific content instead of reading the whole file. Only if you genuinely need all of it, call Read with allow_large: true, which reads it whole when it still fits in your context.\n</system-reminder>"
+          ],
+          "receipt": true,
+          "dense": false,
+          "large": false
+        },
+        "visible": true
+      },
+      "346-one": {
+        "rea": "ev_9c5996c39720926e55992a76dd0e3f471c4872ffe897da69a6b0b89b87f8c5d2",
+        "observed": {
+          "notices": [
+            "<system-reminder>\nThe user @-mentioned /private$WORK/big.txt (332KB). Its contents were not attached because the file is too large to read all at once. Read it in portions with the offset and limit parameters, starting with a few hundred lines, or search for specific content instead of reading the whole file. Only if you genuinely need all of it, call Read with allow_large: true, which reads it whole when it still fits in your context.\n</system-reminder>"
+          ],
+          "receipt": false,
+          "dense": false,
+          "large": false
+        },
+        "visible": null
+      },
+      "346-bare": {
+        "rea": "ev_7a5f1863a9c8ab1b57f9285a7d26def61525644056b1759696da578b6f8c2db6",
+        "observed": {
+          "notices": [
+            "<system-reminder>\nThe user @-mentioned /private$WORK/big.txt (332KB). Its contents were not attached because the file is too large to read all at once. Read it in portions with the offset and limit parameters, starting with a few hundred lines, or search for specific content instead of reading the whole file. Only if you genuinely need all of it, call Read with allow_large: true, which reads it whole when it still fits in your context.\n</system-reminder>"
+          ],
+          "receipt": false,
+          "dense": false,
+          "large": false
+        },
+        "visible": null
+      },
+      "346-whole": {
+        "rea": "ev_62051648a9089524f3afbb41490dd3a6c9da1080fc8ca1c9a26df89bf6552e05",
+        "observed": {
+          "notices": [
+            "<system-reminder>\nThe user @-mentioned /private$WORK/big.txt (332KB). Its contents were not attached because the file is too large to read all at once. Read it in portions with the offset and limit parameters, starting with a few hundred lines, or search for specific content instead of reading the whole file. Only if you genuinely need all of it, call Read with allow_large: true, which reads it whole when it still fits in your context.\n</system-reminder>"
+          ],
+          "receipt": false,
+          "dense": false,
+          "large": false
+        },
+        "visible": null
+      },
+      "346-range": {
+        "rea": "ev_f0cf0a546dce08e5898a7f940d707ef4fb24b503403ac453b334a64561925a26",
+        "observed": {
+          "notices": [
+            "<system-reminder>\nThe user @-mentioned /private$WORK/big.txt (332KB). Its contents were not attached because the file is too large to read all at once. Read it in portions with the offset and limit parameters, starting with a few hundred lines, or search for specific content instead of reading the whole file. Only if you genuinely need all of it, call Read with allow_large: true, which reads it whole when it still fits in your context.\n</system-reminder>"
+          ],
+          "receipt": false,
+          "dense": false,
+          "large": false
+        },
+        "visible": null
+      }
+    }
+  },
+  "claudeApi": {
+    "runtime": {
+      "346": {
+        "rea": "ev_435382b15e7bc0667d3da17dba391d5387e7f52670d969922658d2ee541b0f72",
+        "skills": [
+          "deep-research",
+          "dataviz",
+          "update-config",
+          "verify",
+          "debug",
+          "code-review",
+          "simplify",
+          "batch",
+          "fewer-permission-prompts",
+          "doctor",
+          "loop",
+          "claude-api",
+          "workflow-authoring",
+          "run",
+          "run-skill-generator",
+          "plugin-authoring"
+        ]
+      },
+      "moss": {
+        "rea": "ev_26e56089e94a4e29c77bae7ff70ed0207ec30abc01dc4e81d8d2436d09766414",
+        "skills": [
+          "skill-creator",
+          "skill-installer",
+          "imagegen",
+          "update-config",
+          "verify",
+          "debug",
+          "skillify",
+          "remember",
+          "simplify",
+          "batch",
+          "loop"
+        ]
+      }
+    },
+    "outOfScope": {
+      "Claude API 模型价格、示例与版本迁移说明": [
+        1307,
+        2339,
+        2734,
+        3261,
+        3373,
+        5863,
+        8823,
+        8947
+      ],
+      "Claude API 账户、计费、平台端点与官方文档": [
+        2916,
+        2917,
+        3863,
+        5692,
+        5819,
+        5951
+      ],
+      "Claude API / ant 平台追踪说明": [
+        5669,
+        5932,
+        5933,
+        5934,
+        5950,
+        5954,
+        6183
+      ]
+    },
+    "secondBatch": {
+      "提示词或 Agent 设计检查": [
+        147,
+        2344,
+        8755,
+        8816
+      ],
+      "评估与性能脚手架": [
+        4455,
+        4553,
+        4554,
+        6411
+      ],
+      "技能内部的按需加载与自定义工具说明": [
+        2628,
+        3674
+      ]
+    },
+    "held": [
+      2842,
+      5877,
+      8913
+    ]
+  },
+  "vim": {
+    "secondBatch": {
+      "Vim 模式入口和历史导航": [
+        169,
+        274,
+        549,
+        1231,
+        1668,
+        1749,
+        2013,
+        2655
+      ],
+      "Vim 模式下的按键和退出时机": [
+        593,
+        997,
+        2823,
+        5689,
+        5690
+      ],
+      "Vim 命令与选区、寄存器及重复编辑": [
+        772,
+        820,
+        1389,
+        1609,
+        2121,
+        2360,
+        3840,
+        4170,
+        4171,
+        4294,
+        4295,
+        4296,
+        4297,
+        4361,
+        4362,
+        4363,
+        4431,
+        4432,
+        4539,
+        5117,
+        5199,
+        5200,
+        5268,
+        5670,
+        6087,
+        6150,
+        6154,
+        6155,
+        8616,
+        8617,
+        8920
+      ]
+    },
+    "held": [
+      500,
+      824,
+      858,
+      1394,
+      1477,
+      1865,
+      2226,
+      2728,
+      2741,
+      2772,
+      4241,
+      6025,
+      6066,
+      9189
+    ]
+  }
+}
