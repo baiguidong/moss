@@ -1,0 +1,1995 @@
+{
+  "source": {
+    "commit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+    "sha256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+    "releases": 218,
+    "entries": 10182,
+    "issues": 10157
+  },
+  "static": {
+    "ranges": [
+      {
+        "offset": 376782175,
+        "length": 3873,
+        "sha256": "e5df2728ff3347b22a612cc425450b5be966a73462f84b8fc7dfa30ed2fe79f3"
+      },
+      {
+        "offset": 315206377,
+        "length": 5781,
+        "sha256": "8b93824855b4e2aeffac86049af1c7b3725f3f03f5bda98eae32a10baa77c4df"
+      },
+      {
+        "offset": 355941966,
+        "length": 1607,
+        "sha256": "2b959b18d340f6624b446aa028ee10965d3427a167522ec8825d20f02c4618a6"
+      }
+    ],
+    "rea": "ev_828751e30a547348e63efc2d43f49e07094d35a62360b6efda53713726e5b219"
+  },
+  "runs": {
+    "333": {
+      "capture": "ev_0eac24ba7a69c24937d985e8c2dc7d1f96b4a9b978baa5d621ec24629ce951de",
+      "result": {
+        "directExistingPreserved": true,
+        "refusal": true,
+        "path report.md": true,
+        "path no-extension.txt": true,
+        "path home-out.log": true,
+        "path absolute.csv": true,
+        "path report.md nested": true,
+        "prompt": true,
+        "beforeDecision": true,
+        "defaultKeepsFile": true,
+        "confirmedReplacement": true,
+        "workFiles": [
+          "existing.txt",
+          "nested",
+          "nested/report.md",
+          "no-extension.txt",
+          "report.md"
+        ]
+      }
+    },
+    "346": {
+      "capture": "ev_49761a4661a5acac08aa02daab043436ca2cc93566ff7d72d8a5ebe0e5fa4076",
+      "result": {
+        "directExistingPreserved": true,
+        "refusal": true,
+        "path report.md": true,
+        "path no-extension.txt": true,
+        "path home-out.log": true,
+        "path absolute.csv": true,
+        "path report.md nested": true,
+        "prompt": true,
+        "beforeDecision": true,
+        "defaultKeepsFile": true,
+        "confirmedReplacement": true,
+        "workFiles": [
+          "existing.txt",
+          "nested",
+          "nested/report.md",
+          "no-extension.txt",
+          "report.md"
+        ]
+      }
+    },
+    "Moss before": {
+      "capture": "ev_84b99a913f2c4cae124ccc95298fc6a105c40f4627f5350776e55795cd3e605d",
+      "result": {
+        "directExistingPreserved": false,
+        "refusal": false,
+        "path report.md": false,
+        "path no-extension.txt": true,
+        "path home-out.log": false,
+        "path absolute.csv": false,
+        "path report.md nested": false,
+        "prompt": false,
+        "beforeDecision": false,
+        "workFiles": [
+          "existing.txt",
+          "no-extension.txt",
+          "report.txt"
+        ]
+      }
+    },
+    "Moss protect": {
+      "capture": "ev_5009e08fc31a1cd480f29fac90953dd4a6b02a2a48396510486a5b14222bd350",
+      "result": {
+        "directExistingPreserved": true,
+        "refusal": true,
+        "path report.md": false,
+        "path no-extension.txt": true,
+        "path home-out.log": false,
+        "path absolute.csv": false,
+        "path report.md nested": false,
+        "prompt": true,
+        "beforeDecision": true,
+        "defaultKeepsFile": true,
+        "confirmedReplacement": true,
+        "workFiles": [
+          "existing.txt",
+          "no-extension.txt",
+          "report.txt"
+        ]
+      }
+    },
+    "Desktop protect": {
+      "capture": "ev_8612851dcbc9d5725c077134078d59c551353e5ad432a7ad93e4d8a7b834a1b1",
+      "result": {
+        "directExistingPreserved": true,
+        "refusal": true,
+        "prompt": true,
+        "beforeDecision": true,
+        "defaultKeepsFile": true,
+        "confirmedReplacement": true
+      }
+    },
+    "Moss path": {
+      "capture": "ev_f1f56f72490155d9c06afd1e43700fc89071a2ee6a963c50f3bca340d77f9b42",
+      "result": {
+        "directExistingPreserved": true,
+        "refusal": true,
+        "path report.md": true,
+        "path no-extension.txt": true,
+        "path home-out.log": true,
+        "path absolute.csv": true,
+        "path report.md nested": true,
+        "prompt": true,
+        "beforeDecision": true,
+        "defaultKeepsFile": true,
+        "confirmedReplacement": true,
+        "workFiles": [
+          "existing.txt",
+          "nested",
+          "nested/report.md",
+          "no-extension.txt",
+          "report.md"
+        ]
+      }
+    },
+    "Desktop path": {
+      "capture": "ev_fdb28384b326f8e04e432cbc350035d27dba1ff0575f650f3014a72d8c187110",
+      "result": {
+        "path report.md": true,
+        "path no-extension.txt": true,
+        "path home-out.log": true,
+        "path absolute.csv": true,
+        "path report.md nested": true,
+        "directExistingPreserved": true,
+        "refusal": true,
+        "prompt": true,
+        "beforeDecision": true,
+        "defaultKeepsFile": true,
+        "confirmedReplacement": true
+      }
+    },
+    "333 blank": {
+      "capture": "ev_363eae3078473217aa6467051cf12ffb90d68a720581c26f49b8b9c0e0cba41c",
+      "result": {
+        "errorShown": true,
+        "emptyCreatesDotTxt": false,
+        "canCorrectEmptyInPlace": true
+      }
+    },
+    "346 blank": {
+      "capture": "ev_879cf7cc290f8c427f15c282dd3ab7fa9d33d3160f3abf2ef506c48a45d53357",
+      "result": {
+        "errorShown": true,
+        "emptyCreatesDotTxt": false,
+        "canCorrectEmptyInPlace": true
+      }
+    },
+    "Moss blank": {
+      "capture": "ev_084510ee0005cb407a6b9d42324e2e1ab72d5e8bc59319151c75ace3c182dc81",
+      "result": {
+        "errorShown": true,
+        "emptyCreatesDotTxt": false,
+        "canCorrectEmptyInPlace": true
+      }
+    },
+    "Desktop blank": {
+      "capture": "ev_9ed74f9a802dc8090c64deaf0775838755c216020d1ca78a7169a5c23df09a6a",
+      "result": {
+        "path report.md": true,
+        "path no-extension.txt": true,
+        "path home-out.log": true,
+        "path absolute.csv": true,
+        "path report.md nested": true,
+        "emptyCreatesDotTxt": false,
+        "canCorrectEmptyInPlace": true,
+        "directExistingPreserved": true,
+        "refusal": true,
+        "prompt": true,
+        "beforeDecision": true,
+        "defaultKeepsFile": true,
+        "confirmedReplacement": true
+      }
+    }
+  },
+  "scope": [
+    {
+      "id": "CC-92-bf8e9513a2",
+      "version": "2.1.92",
+      "lines": [
+        10710
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-98-3bdf88897b",
+      "version": "2.1.98",
+      "lines": [
+        10590
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-108-9f5fdac6a0",
+      "version": "2.1.108",
+      "lines": [
+        10449
+      ],
+      "entryPoint": "从云会话接续到本地"
+    },
+    {
+      "id": "CC-110-40671ce5a8",
+      "version": "2.1.110",
+      "lines": [
+        10394
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-110-2cc14fda72",
+      "version": "2.1.110",
+      "lines": [
+        10401
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-113-5f4faf0ff5",
+      "version": "2.1.113",
+      "lines": [
+        10317
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-120-9d5979c528",
+      "version": "2.1.120",
+      "lines": [
+        10137
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-121-2aaa383937",
+      "version": "2.1.121",
+      "lines": [
+        10101
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-121-88ec96eeeb",
+      "version": "2.1.121",
+      "lines": [
+        10118
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-122-13ef93dc1e",
+      "version": "2.1.122",
+      "lines": [
+        10070
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-126-a5da11c33e",
+      "version": "2.1.126",
+      "lines": [
+        10049
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-133-9a6cf07a53",
+      "version": "2.1.133",
+      "lines": [
+        9918
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-149-9ba4a288fa",
+      "version": "2.1.149",
+      "lines": [
+        9521
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-152-e9931622bc",
+      "version": "2.1.152",
+      "lines": [
+        9490
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-153-a051915c1e",
+      "version": "2.1.153",
+      "lines": [
+        9450
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-154-55af721e89",
+      "version": "2.1.154",
+      "lines": [
+        9389
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-161-b144d94029",
+      "version": "2.1.161",
+      "lines": [
+        9272
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-172-236d92cb67",
+      "version": "2.1.172",
+      "lines": [
+        9134
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-183-c12144ea60",
+      "version": "2.1.183",
+      "lines": [
+        8958
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-187-5e852cffae",
+      "version": "2.1.187",
+      "lines": [
+        8900
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-202-285ce7f3cc",
+      "version": "2.1.202",
+      "lines": [
+        8695
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-202-77b0483932",
+      "version": "2.1.202",
+      "lines": [
+        8696
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-203-3b28b163f0",
+      "version": "2.1.203",
+      "lines": [
+        8686
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-205-fd3fc5e77a",
+      "version": "2.1.205",
+      "lines": [
+        8634
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-211-d1232f5dab",
+      "version": "2.1.211",
+      "lines": [
+        8467
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-212-9de0e537d4",
+      "version": "2.1.212",
+      "lines": [
+        8404
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-218-1573ee046f",
+      "version": "2.1.218",
+      "lines": [
+        8242
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-219-3a88934663",
+      "version": "2.1.219",
+      "lines": [
+        8212
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-219-9169d36c01",
+      "version": "2.1.219",
+      "lines": [
+        8213
+      ],
+      "entryPoint": "从云会话接续到本地"
+    },
+    {
+      "id": "CC-222-6c7b6b1d21",
+      "version": "2.1.222",
+      "lines": [
+        8136
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-224-b7d2084d76",
+      "version": "2.1.224",
+      "lines": [
+        8089
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-224-0f86697854",
+      "version": "2.1.224",
+      "lines": [
+        8099
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-224-b1b1b3cfcd",
+      "version": "2.1.224",
+      "lines": [
+        8100
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-225-222559ad8c",
+      "version": "2.1.225",
+      "lines": [
+        8060
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-225-e1000f53b6",
+      "version": "2.1.225",
+      "lines": [
+        8066
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-225-3a6bd48d43",
+      "version": "2.1.225",
+      "lines": [
+        8067
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-228-fef0919c3d",
+      "version": "2.1.228",
+      "lines": [
+        8027
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-229-9eb6c54cc7",
+      "version": "2.1.229",
+      "lines": [
+        7986
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-229-a0a7c40444",
+      "version": "2.1.229",
+      "lines": [
+        7987
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-229-9221123e10",
+      "version": "2.1.229",
+      "lines": [
+        8008
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-229-60e27ee88c",
+      "version": "2.1.229",
+      "lines": [
+        8014
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-234-4aa51e6609",
+      "version": "2.1.234",
+      "lines": [
+        7877
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-236-031a54701e",
+      "version": "2.1.236",
+      "lines": [
+        7807
+      ],
+      "entryPoint": "官方云环境与日程"
+    },
+    {
+      "id": "CC-236-5db2c7f7c9",
+      "version": "2.1.236",
+      "lines": [
+        7808
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-236-702e54940c",
+      "version": "2.1.236",
+      "lines": [
+        7811
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-238-c34c65b935",
+      "version": "2.1.238",
+      "lines": [
+        7757
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-238-c8150c7982",
+      "version": "2.1.238",
+      "lines": [
+        7766
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-238-bdbb796a8e",
+      "version": "2.1.238",
+      "lines": [
+        7769
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-238-3d2bb38d72",
+      "version": "2.1.238",
+      "lines": [
+        7774
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-239-b3707bad0e",
+      "version": "2.1.239",
+      "lines": [
+        7724
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-243-7719e5f294",
+      "version": "2.1.243",
+      "lines": [
+        7621
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-243-ea105cc9fd",
+      "version": "2.1.243",
+      "lines": [
+        7651
+      ],
+      "entryPoint": "从云会话接续到本地"
+    },
+    {
+      "id": "CC-243-712c3b15f7",
+      "version": "2.1.243",
+      "lines": [
+        7672
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-246-0c7344ddf2",
+      "version": "2.1.246",
+      "lines": [
+        7597
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-247-4547d401eb",
+      "version": "2.1.247",
+      "lines": [
+        7531
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-248-b77474b444",
+      "version": "2.1.248",
+      "lines": [
+        7481
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-251-44d8188626",
+      "version": "2.1.251",
+      "lines": [
+        7382
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-251-ce5814dd1e",
+      "version": "2.1.251",
+      "lines": [
+        7403
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-251-85e39a8b2d",
+      "version": "2.1.251",
+      "lines": [
+        7410
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-251-0f0cab0a16",
+      "version": "2.1.251",
+      "lines": [
+        7429
+      ],
+      "entryPoint": "官方云环境与日程"
+    },
+    {
+      "id": "CC-257-980da41015",
+      "version": "2.1.257",
+      "lines": [
+        7287
+      ],
+      "entryPoint": "官方云环境与日程"
+    },
+    {
+      "id": "CC-257-f7356c886b",
+      "version": "2.1.257",
+      "lines": [
+        7296
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-257-04a98f5629",
+      "version": "2.1.257",
+      "lines": [
+        7367
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-260-707c9fdc53",
+      "version": "2.1.260",
+      "lines": [
+        7210
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-260-9c69a0cd17",
+      "version": "2.1.260",
+      "lines": [
+        7214
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-260-e3253ecc73",
+      "version": "2.1.260",
+      "lines": [
+        7218
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-261-888c8e9c49",
+      "version": "2.1.261",
+      "lines": [
+        7100
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-261-6c74f57c5f",
+      "version": "2.1.261",
+      "lines": [
+        7111
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-261-3ea21a75ae",
+      "version": "2.1.261",
+      "lines": [
+        7147
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-265-5b5b4f2c06",
+      "version": "2.1.265",
+      "lines": [
+        7051
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-265-63572899ae",
+      "version": "2.1.265",
+      "lines": [
+        7075
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-267-b66508d45d",
+      "version": "2.1.267",
+      "lines": [
+        6993
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-269-d04b153cd2",
+      "version": "2.1.269",
+      "lines": [
+        6836
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-271-1c20f176f1",
+      "version": "2.1.271",
+      "lines": [
+        6663
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-271-718345775d",
+      "version": "2.1.271",
+      "lines": [
+        6702
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-273-33b8b3c7b6",
+      "version": "2.1.273",
+      "lines": [
+        6594
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-273-15b8b5e95f",
+      "version": "2.1.273",
+      "lines": [
+        6600
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-273-b9378a836d",
+      "version": "2.1.273",
+      "lines": [
+        6620
+      ],
+      "entryPoint": "官方云环境与日程"
+    },
+    {
+      "id": "CC-274-0235885ce3",
+      "version": "2.1.274",
+      "lines": [
+        6499
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-274-2dfcca36ef",
+      "version": "2.1.274",
+      "lines": [
+        6509
+      ],
+      "entryPoint": "官方云环境与日程"
+    },
+    {
+      "id": "CC-274-7be14500e4",
+      "version": "2.1.274",
+      "lines": [
+        6546
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-275-3e9e35ad10",
+      "version": "2.1.275",
+      "lines": [
+        6413
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-275-756cd327ff",
+      "version": "2.1.275",
+      "lines": [
+        6444
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-275-326ea462d2",
+      "version": "2.1.275",
+      "lines": [
+        6456
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-280-97a24dfec8",
+      "version": "2.1.280",
+      "lines": [
+        6222
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-281-46b597682f",
+      "version": "2.1.281",
+      "lines": [
+        6034
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-281-35738c70f7",
+      "version": "2.1.281",
+      "lines": [
+        6040
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-281-24cac2a66b",
+      "version": "2.1.281",
+      "lines": [
+        6056
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-281-476fe55b35",
+      "version": "2.1.281",
+      "lines": [
+        6126
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-282-fcb789785d",
+      "version": "2.1.282",
+      "lines": [
+        5966
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-284-e6b2051aad",
+      "version": "2.1.284",
+      "lines": [
+        5729
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-284-52adcd7eab",
+      "version": "2.1.284",
+      "lines": [
+        5737
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-285-4375c51fce",
+      "version": "2.1.285",
+      "lines": [
+        5570
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-285-825682c94b",
+      "version": "2.1.285",
+      "lines": [
+        5651
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-285-87f3cca27b",
+      "version": "2.1.285",
+      "lines": [
+        5660
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-286-6488b26d14",
+      "version": "2.1.286",
+      "lines": [
+        5482
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-286-119d29346d",
+      "version": "2.1.286",
+      "lines": [
+        5483
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-287-62df73dfc9",
+      "version": "2.1.287",
+      "lines": [
+        5411
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-287-0ad8f9ee35",
+      "version": "2.1.287",
+      "lines": [
+        5416
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-288-62a7056060",
+      "version": "2.1.288",
+      "lines": [
+        5347
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-290-74a1b8c83f",
+      "version": "2.1.290",
+      "lines": [
+        5108
+      ],
+      "entryPoint": "从云会话接续到本地"
+    },
+    {
+      "id": "CC-290-af26abfe2c",
+      "version": "2.1.290",
+      "lines": [
+        5145
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-293-1153045240",
+      "version": "2.1.293",
+      "lines": [
+        4904
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-295-b959f5f365",
+      "version": "2.1.295",
+      "lines": [
+        4849
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-296-ef72d7243b",
+      "version": "2.1.296",
+      "lines": [
+        4663
+      ],
+      "entryPoint": "从云会话接续到本地"
+    },
+    {
+      "id": "CC-296-88cdc44c5f",
+      "version": "2.1.296",
+      "lines": [
+        4673
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-299-8d94b8282b",
+      "version": "2.1.299",
+      "lines": [
+        4495
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-299-d2b219a72f",
+      "version": "2.1.299",
+      "lines": [
+        4496
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-299-4bdc5c5271",
+      "version": "2.1.299",
+      "lines": [
+        4515
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-299-139aff9d66",
+      "version": "2.1.299",
+      "lines": [
+        4544
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-299-d4e33f6b11",
+      "version": "2.1.299",
+      "lines": [
+        4552
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-299-f02674c76a",
+      "version": "2.1.299",
+      "lines": [
+        4557
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-299-97cb432eb9",
+      "version": "2.1.299",
+      "lines": [
+        4572
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-299-86ffb5b26b",
+      "version": "2.1.299",
+      "lines": [
+        4587
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-299-6ab048b7c2",
+      "version": "2.1.299",
+      "lines": [
+        4588
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-299-c9f05013a1",
+      "version": "2.1.299",
+      "lines": [
+        4610
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-299-72e67c554c",
+      "version": "2.1.299",
+      "lines": [
+        4611
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-302-ad4f81b490",
+      "version": "2.1.302",
+      "lines": [
+        4250
+      ],
+      "entryPoint": "官方在线产品入口"
+    },
+    {
+      "id": "CC-307-24c4c71d46",
+      "version": "2.1.307",
+      "lines": [
+        4083
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-307-5613880086",
+      "version": "2.1.307",
+      "lines": [
+        4099
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-311-c9c97f64b4",
+      "version": "2.1.311",
+      "lines": [
+        3881
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-314-66aaa49b9d",
+      "version": "2.1.314",
+      "lines": [
+        3727
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-314-21d27b3728",
+      "version": "2.1.314",
+      "lines": [
+        3763
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-317-be00dbb79d",
+      "version": "2.1.317",
+      "lines": [
+        3551
+      ],
+      "entryPoint": "官方云环境与日程"
+    },
+    {
+      "id": "CC-317-136ffec124",
+      "version": "2.1.317",
+      "lines": [
+        3559
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-317-e1e6356714",
+      "version": "2.1.317",
+      "lines": [
+        3571
+      ],
+      "entryPoint": "官方云环境与日程"
+    },
+    {
+      "id": "CC-317-f731e34760",
+      "version": "2.1.317",
+      "lines": [
+        3584
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-317-1a5db5ae4d",
+      "version": "2.1.317",
+      "lines": [
+        3605
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-317-d53d8f1baa",
+      "version": "2.1.317",
+      "lines": [
+        3606
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-317-821e4112ab",
+      "version": "2.1.317",
+      "lines": [
+        3611
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-317-4555062334",
+      "version": "2.1.317",
+      "lines": [
+        3612
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-317-3cc998b2e4",
+      "version": "2.1.317",
+      "lines": [
+        3613
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-318-7785f12900",
+      "version": "2.1.318",
+      "lines": [
+        3489
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-319-b85e4cf5b3",
+      "version": "2.1.319",
+      "lines": [
+        3333
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-319-eddd163b30",
+      "version": "2.1.319",
+      "lines": [
+        3384
+      ],
+      "entryPoint": "官方在线产品入口"
+    },
+    {
+      "id": "CC-319-b893d8c20e",
+      "version": "2.1.319",
+      "lines": [
+        3385
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-319-6d136e7672",
+      "version": "2.1.319",
+      "lines": [
+        3395
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-319-725db4ff7c",
+      "version": "2.1.319",
+      "lines": [
+        3397
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-321-6f5d5f9e3a",
+      "version": "2.1.321",
+      "lines": [
+        3209
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-321-997bd76cb2",
+      "version": "2.1.321",
+      "lines": [
+        3233
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-321-9ab146230c",
+      "version": "2.1.321",
+      "lines": [
+        3234
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-321-5222567c29",
+      "version": "2.1.321",
+      "lines": [
+        3244
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-321-e0c6e5da91",
+      "version": "2.1.321",
+      "lines": [
+        3273
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-323-a5759e8c35",
+      "version": "2.1.323",
+      "lines": [
+        3002
+      ],
+      "entryPoint": "从云会话接续到本地"
+    },
+    {
+      "id": "CC-323-fe8e14f13c",
+      "version": "2.1.323",
+      "lines": [
+        3137
+      ],
+      "entryPoint": "官方云环境与日程"
+    },
+    {
+      "id": "CC-325-05f1ddc93b",
+      "version": "2.1.325",
+      "lines": [
+        2804
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-325-e702e284da",
+      "version": "2.1.325",
+      "lines": [
+        2816
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-325-6a5a6b0e9f",
+      "version": "2.1.325",
+      "lines": [
+        2829
+      ],
+      "entryPoint": "从云会话接续到本地"
+    },
+    {
+      "id": "CC-325-be2534bd23",
+      "version": "2.1.325",
+      "lines": [
+        2874
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-326-56909805ef",
+      "version": "2.1.326",
+      "lines": [
+        2476
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-326-87ed356e47",
+      "version": "2.1.326",
+      "lines": [
+        2477
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-326-61153799ac",
+      "version": "2.1.326",
+      "lines": [
+        2482
+      ],
+      "entryPoint": "从云会话接续到本地"
+    },
+    {
+      "id": "CC-326-55f85e0788",
+      "version": "2.1.326",
+      "lines": [
+        2634
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-326-2f5fe4be78",
+      "version": "2.1.326",
+      "lines": [
+        2704
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-326-b6896b2d60",
+      "version": "2.1.326",
+      "lines": [
+        2705
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-327-2461215682",
+      "version": "2.1.327",
+      "lines": [
+        2214
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-327-84ebf2387b",
+      "version": "2.1.327",
+      "lines": [
+        2217
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-327-cede21ffb6",
+      "version": "2.1.327",
+      "lines": [
+        2218
+      ],
+      "entryPoint": "从云会话接续到本地"
+    },
+    {
+      "id": "CC-327-c4cfe0c794",
+      "version": "2.1.327",
+      "lines": [
+        2230
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-327-2e51ead74a",
+      "version": "2.1.327",
+      "lines": [
+        2257
+      ],
+      "entryPoint": "官方云环境与日程"
+    },
+    {
+      "id": "CC-327-edfbcd4870",
+      "version": "2.1.327",
+      "lines": [
+        2267
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-327-909384c808",
+      "version": "2.1.327",
+      "lines": [
+        2277
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-327-21bbe1e958",
+      "version": "2.1.327",
+      "lines": [
+        2293
+      ],
+      "entryPoint": "从云会话接续到本地"
+    },
+    {
+      "id": "CC-328-36a82e8e38",
+      "version": "2.1.328",
+      "lines": [
+        2105
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-328-66764a99e2",
+      "version": "2.1.328",
+      "lines": [
+        2148
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-12e42f0002",
+      "version": "2.1.328",
+      "lines": [
+        2150
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-cdbed42a51",
+      "version": "2.1.328",
+      "lines": [
+        2155
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-ba4beef052",
+      "version": "2.1.328",
+      "lines": [
+        2156
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-653c11c281",
+      "version": "2.1.328",
+      "lines": [
+        2159
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-5fe3582209",
+      "version": "2.1.328",
+      "lines": [
+        2175
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-328-e7fa56dfc6",
+      "version": "2.1.328",
+      "lines": [
+        2178
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-b670c2cd31",
+      "version": "2.1.328",
+      "lines": [
+        2183
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-4785a3d50d",
+      "version": "2.1.328",
+      "lines": [
+        2198
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-329-f129685ad0",
+      "version": "2.1.329",
+      "lines": [
+        1981
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-329-80c8ff1c6f",
+      "version": "2.1.329",
+      "lines": [
+        1982
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-329-5e0cd714b4",
+      "version": "2.1.329",
+      "lines": [
+        2014
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-330-4326948021",
+      "version": "2.1.330",
+      "lines": [
+        1784
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-330-77b9ea4028",
+      "version": "2.1.330",
+      "lines": [
+        1787
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-330-de037a3f33",
+      "version": "2.1.330",
+      "lines": [
+        1788
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-330-865be4af8c",
+      "version": "2.1.330",
+      "lines": [
+        1805
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-330-7cbf8a51cd",
+      "version": "2.1.330",
+      "lines": [
+        1846
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-330-966d95220b",
+      "version": "2.1.330",
+      "lines": [
+        1850
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-330-0469b378cb",
+      "version": "2.1.330",
+      "lines": [
+        1853
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-330-89b469648e",
+      "version": "2.1.330",
+      "lines": [
+        1854
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-330-4518c2da0c",
+      "version": "2.1.330",
+      "lines": [
+        1855
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-330-d3162a6c9d",
+      "version": "2.1.330",
+      "lines": [
+        1856
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-330-145d534010",
+      "version": "2.1.330",
+      "lines": [
+        1859
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-330-88c366d9ad",
+      "version": "2.1.330",
+      "lines": [
+        1862
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-330-9311bf7098",
+      "version": "2.1.330",
+      "lines": [
+        1876
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-330-c720a6ea14",
+      "version": "2.1.330",
+      "lines": [
+        1883
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-330-c2edb11c7d",
+      "version": "2.1.330",
+      "lines": [
+        1884
+      ],
+      "entryPoint": "从云会话接续到本地"
+    },
+    {
+      "id": "CC-330-4a59d3982c",
+      "version": "2.1.330",
+      "lines": [
+        1890
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-331-7d510f8ed0",
+      "version": "2.1.331",
+      "lines": [
+        1659
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-331-77e6f3c799",
+      "version": "2.1.331",
+      "lines": [
+        1683
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-332-7001c610d0",
+      "version": "2.1.332",
+      "lines": [
+        1534
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-332-82fbea5991",
+      "version": "2.1.332",
+      "lines": [
+        1538
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-332-9614797a17",
+      "version": "2.1.332",
+      "lines": [
+        1606
+      ],
+      "entryPoint": "官方在线产品入口"
+    },
+    {
+      "id": "CC-333-fae6b0c710",
+      "version": "2.1.333",
+      "lines": [
+        1329
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-333-150dae2d77",
+      "version": "2.1.333",
+      "lines": [
+        1479
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-334-03a46c9808",
+      "version": "2.1.334",
+      "lines": [
+        965
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-334-6e2b8e07e5",
+      "version": "2.1.334",
+      "lines": [
+        1060
+      ],
+      "entryPoint": "官方云环境与日程"
+    },
+    {
+      "id": "CC-335-42148a7397",
+      "version": "2.1.335",
+      "lines": [
+        804
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-335-276722e7d0",
+      "version": "2.1.335",
+      "lines": [
+        818
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-335-07dee77dac",
+      "version": "2.1.335",
+      "lines": [
+        819
+      ],
+      "entryPoint": "官方云环境与日程"
+    },
+    {
+      "id": "CC-335-62689ec731",
+      "version": "2.1.335",
+      "lines": [
+        829
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-335-40c783a9da",
+      "version": "2.1.335",
+      "lines": [
+        848
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-335-e3c0fb8d63",
+      "version": "2.1.335",
+      "lines": [
+        856
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-336-d95e54f107",
+      "version": "2.1.336",
+      "lines": [
+        623
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-336-5335c88b24",
+      "version": "2.1.336",
+      "lines": [
+        644
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-336-e6a79ddeb9",
+      "version": "2.1.336",
+      "lines": [
+        663
+      ],
+      "entryPoint": "官方云环境与日程"
+    },
+    {
+      "id": "CC-337-01e747772c",
+      "version": "2.1.337",
+      "lines": [
+        510
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-337-9144e0a167",
+      "version": "2.1.337",
+      "lines": [
+        539
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-337-e4e95a3450",
+      "version": "2.1.337",
+      "lines": [
+        588
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-339-72dfed503b",
+      "version": "2.1.339",
+      "lines": [
+        374
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-339-185fa48bf5",
+      "version": "2.1.339",
+      "lines": [
+        405
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-339-c332f79155",
+      "version": "2.1.339",
+      "lines": [
+        424
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-339-d540698981",
+      "version": "2.1.339",
+      "lines": [
+        467
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-340-4f690892b7",
+      "version": "2.1.340",
+      "lines": [
+        302
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-340-4a0ce55a0b",
+      "version": "2.1.340",
+      "lines": [
+        331
+      ],
+      "entryPoint": "官方云环境与日程"
+    },
+    {
+      "id": "CC-341-6350d920e0",
+      "version": "2.1.341",
+      "lines": [
+        226
+      ],
+      "entryPoint": "从云会话接续到本地"
+    },
+    {
+      "id": "CC-341-3760f41d88",
+      "version": "2.1.341",
+      "lines": [
+        253
+      ],
+      "entryPoint": "claude.ai 账户连接器"
+    },
+    {
+      "id": "CC-345-0db2c13e7a",
+      "version": "2.1.345",
+      "lines": [
+        138
+      ],
+      "entryPoint": "官方 Remote Control"
+    }
+  ],
+  "scopeCounts": {
+    "claude.ai 账户连接器": 24,
+    "官方 Remote Control": 99,
+    "从云会话接续到本地": 12,
+    "官方自托管 Runner": 71,
+    "官方云环境与日程": 13,
+    "官方在线产品入口": 3
+  }
+}
