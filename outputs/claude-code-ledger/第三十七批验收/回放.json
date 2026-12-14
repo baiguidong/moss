@@ -1,0 +1,1486 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 1632,
+      "id": "CC-181-548e8afe39",
+      "version": "2.1.181",
+      "official": "Fixed Write/Edit producing 0-byte or truncated files on network drives and cloud-synced folders",
+      "lines": [
+        8987
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 6555,
+      "id": "CC-321-3b1b0b4258",
+      "version": "2.1.321",
+      "official": "Fixed `NotebookEdit` deleting or overwriting a notebook's first cell when the call named no cell, on network paths (UNC shares, WSL folders, `/net` mounts)",
+      "lines": [
+        3203
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 1623,
+      "id": "CC-181-da4eed409d",
+      "version": "2.1.181",
+      "official": "Added `CLAUDE_CLIENT_PRESENCE_FILE` environment variable: point it at a marker file to suppress mobile push notifications while you're at the machine",
+      "lines": [
+        8978
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2093,
+      "id": "CC-211-27d73f6c61",
+      "version": "2.1.211",
+      "official": "Fixed plugin MCP servers not reconnecting after an idle web session woke, leaving MCP calls failing until the next message",
+      "lines": [
+        8438
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8833,
+      "id": "CC-335-2c47aa6af0",
+      "version": "2.1.335",
+      "official": "Changed how `ssh.bitbucket.org` and `altssh.bitbucket.org` sources are sent: update self-hosted runners whose `--git-ssh-rewrite` lists only those hosts before users' CLIs do, or they clone over https",
+      "lines": [
+        889
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9521,
+      "id": "CC-346-b441690ef0",
+      "version": "2.1.346",
+      "official": "Fixed cloud and self-hosted sessions sometimes running an old message again after you press Stop, and Stop not ending a `/loop` that sets its own pace",
+      "lines": [
+        14
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1960,
+      "id": "CC-205-f0f2f94513",
+      "version": "2.1.205",
+      "official": "Fixed Cowork VM-mode local-agent sessions failing to start with \"Not logged in · Please run /login\" on CLI 2.1.203+",
+      "lines": [
+        8642
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 532,
+      "id": "CC-117-567b198e19",
+      "version": "2.1.117",
+      "official": "Native builds on macOS and Linux: the `Glob` and `Grep` tools are replaced by embedded `bfs` and `ugrep` available through the Bash tool — faster searches without a separate tool round-trip (Windows and npm-installed builds unchanged)",
+      "lines": [
+        10258
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 654,
+      "id": "CC-120-d8eda6a413",
+      "version": "2.1.120",
+      "official": "Fixed `find` in the Bash tool exhausting open file descriptors on large directory trees, causing host-wide crashes (macOS/Linux native builds)",
+      "lines": [
+        10152
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 692,
+      "id": "CC-121-e2a4b4aa95",
+      "version": "2.1.121",
+      "official": "Fixed embedded grep/find/rg shell wrappers failing when the running binary is deleted mid-session — now falls back to installed tools",
+      "lines": [
+        10126
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1419,
+      "id": "CC-162-5f2208049d",
+      "version": "2.1.162",
+      "official": "`--tools`: explicitly listing Grep/Glob now provides the dedicated search tools on native builds with embedded search (previously these names were silently ignored)",
+      "lines": [
+        9240
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1027,
+      "id": "CC-141-2fe038bc47",
+      "version": "2.1.141",
+      "official": "Fixed SDK \"Claude Code native binary not found\" on Linux when both glibc and musl platform packages are installed",
+      "lines": [
+        9761
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1327,
+      "id": "CC-154-9b9af5505c",
+      "version": "2.1.154",
+      "official": "Windows: Fixed update failures caused by `claude.exe` being in use showing a generic error instead of telling you to close other sessions and retry",
+      "lines": [
+        9410
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1514,
+      "id": "CC-169-9caf023f24",
+      "version": "2.1.169",
+      "official": "Auto-updater on Windows now stops retrying within a session once `claude.exe` is held by another process",
+      "lines": [
+        9171
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2264,
+      "id": "CC-217-ee122c9912",
+      "version": "2.1.217",
+      "official": "Fixed Windows auto-update failures that could leave `claude.exe` missing; failed updates now restore the preserved executable automatically",
+      "lines": [
+        8266
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2835,
+      "id": "CC-243-42bbbe4cf4",
+      "version": "2.1.243",
+      "official": "Improved native binary size: about 2 MB smaller by storing the bundled skill and prompt text more compactly",
+      "lines": [
+        7659
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2836,
+      "id": "CC-243-d1d7fc4473",
+      "version": "2.1.243",
+      "official": "Improved memory usage of native builds: code is now loaded on demand instead of keeping the whole bundle resident (roughly 40–70 MB less memory per session)",
+      "lines": [
+        7660
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3041,
+      "id": "CC-251-008c116470",
+      "version": "2.1.251",
+      "official": "Improved install size: the native binary is about 5 MB smaller",
+      "lines": [
+        7427
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4190,
+      "id": "CC-281-470d650f5f",
+      "version": "2.1.281",
+      "official": "Windows: Fixed a race in which Claude Code sessions updating at the same moment could delete each other's `claude.exe` backup, which could leave no `claude.exe` behind",
+      "lines": [
+        6087
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4848,
+      "id": "CC-288-69edc07c02",
+      "version": "2.1.288",
+      "official": "Fixed the npm auto-updater reporting success when the platform-native binary failed to download and only the placeholder `claude` stub was installed",
+      "lines": [
+        5316
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 67,
+      "id": "CC-89-bb638c7bb7",
+      "version": "2.1.89",
+      "official": "Added `CLAUDE_CODE_NO_FLICKER=1` environment variable to opt into flicker-free alt-screen rendering with virtualized scrollback",
+      "lines": [
+        10757
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 92,
+      "id": "CC-89-fce1eb0af6",
+      "version": "2.1.89",
+      "official": "Fixed collapsed search/read group badges duplicating in terminal scrollback during heavy parallel tool use",
+      "lines": [
+        10782
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 96,
+      "id": "CC-89-04c9794e20",
+      "version": "2.1.89",
+      "official": "Fixed rendering artifacts on main-screen terminals after layout shifts",
+      "lines": [
+        10786
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 186,
+      "id": "CC-94-48cbb1597f",
+      "version": "2.1.94",
+      "official": "Fixed an alt-screen rendering bug where content height changes mid-scroll could leave compounding ghost lines",
+      "lines": [
+        10681
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 318,
+      "id": "CC-101-a933707073",
+      "version": "2.1.101",
+      "official": "Fixed rendering issues: flicker in non-fullscreen mode when content above the visible area changed, terminal scrollback being wiped during long sessions in non-fullscreen mode, and mouse-scroll escape sequences occasionally leaking into the prompt as text",
+      "lines": [
+        10542
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 645,
+      "id": "CC-120-1829589fca",
+      "version": "2.1.120",
+      "official": "Fixed terminal scrollback duplication in non-fullscreen mode (resize, dialog dismiss, long sessions)",
+      "lines": [
+        10143
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 812,
+      "id": "CC-132-791b3b05cc",
+      "version": "2.1.132",
+      "official": "Added `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1` env var to opt out of the fullscreen alternate-screen renderer and keep the conversation in the terminal's native scrollback",
+      "lines": [
+        9924
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 894,
+      "id": "CC-136-71fa8fd80d",
+      "version": "2.1.136",
+      "official": "Fixed wide markdown tables leaving a stale bordered render in terminal scrollback while streaming",
+      "lines": [
+        9886
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3242,
+      "id": "CC-260-429df580a7",
+      "version": "2.1.260",
+      "official": "Fixed Ctrl+Z in fullscreen leaving the shell on the alternate screen, drawn over the paused interface",
+      "lines": [
+        7183
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8366,
+      "id": "CC-333-6371a814dd",
+      "version": "2.1.333",
+      "official": "Fixed lines going missing from terminal scrollback outside fullscreen mode in long sessions, and above a tall permission prompt on Windows or with reduced motion",
+      "lines": [
+        1293
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 875,
+      "id": "CC-136-67a4cfac19",
+      "version": "2.1.136",
+      "official": "Fixed welcome banner ellipsis causing column overflow on CJK terminals",
+      "lines": [
+        9867
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2153,
+      "id": "CC-212-394c9129d7",
+      "version": "2.1.212",
+      "official": "Fixed the welcome banner keeping its old panel widths after a combined width+height terminal resize in fullscreen mode",
+      "lines": [
+        8410
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 225,
+      "id": "CC-97-88efe28281",
+      "version": "2.1.97",
+      "official": "Fixed slow mouse-wheel scrolling in `NO_FLICKER` mode on Windows Terminal",
+      "lines": [
+        10641
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 945,
+      "id": "CC-139-7b43d6968b",
+      "version": "2.1.139",
+      "official": "Fixed scroll behavior in Windows Terminal and VS Code when attached to background sessions",
+      "lines": [
+        9822
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1074,
+      "id": "CC-143-7b9e40dc26",
+      "version": "2.1.143",
+      "official": "Fixed stale-fragment rendering when scrolling in attached background sessions on Windows Terminal",
+      "lines": [
+        9660
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1178,
+      "id": "CC-147-6901b65027",
+      "version": "2.1.147",
+      "official": "Fixed full-screen strobing in attached background sessions on Windows Terminal while Claude is streaming",
+      "lines": [
+        9549
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1613,
+      "id": "CC-179-86b15f09c1",
+      "version": "2.1.179",
+      "official": "Fixed mouse-wheel scrolling in WSL2 under Windows Terminal and VS Code (regression in 2.1.172)",
+      "lines": [
+        9019
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1669,
+      "id": "CC-183-503b91a658",
+      "version": "2.1.183",
+      "official": "Fixed fullscreen TUI corruption (statusline mid-screen, duplicated spinner rows, merged text) in Windows Terminal under heavy nested-subagent load",
+      "lines": [
+        8965
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4002,
+      "id": "CC-280-db76a75d82",
+      "version": "2.1.280",
+      "official": "Fixed the prompt line staying scrambled on Windows terminals after invisible characters were removed on Enter; the screen is now repainted so you review the exact text that will be sent",
+      "lines": [
+        6179
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 98,
+      "id": "CC-89-620e51caac",
+      "version": "2.1.89",
+      "official": "Fixed Shift+Enter submitting instead of inserting a newline on Windows Terminal Preview 1.25",
+      "lines": [
+        10788
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 826,
+      "id": "CC-132-cac7793a1f",
+      "version": "2.1.132",
+      "official": "Fixed `/terminal-setup` showing a contradictory error in Windows Terminal — Shift+Enter is natively supported there",
+      "lines": [
+        9938
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1383,
+      "id": "CC-160-d0f0034af3",
+      "version": "2.1.160",
+      "official": "Fixed valid `file:///C:/...` links being rewritten to a broken path on Windows terminals with hyperlink support",
+      "lines": [
+        9309
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4280,
+      "id": "CC-282-4e518f7b88",
+      "version": "2.1.282",
+      "official": "Fixed the send-now hint showing ctrl+enter on terminals that send it as a newline (Windows Terminal before 1.25); it now shows ctrl+x ctrl+s there",
+      "lines": [
+        5930
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 462,
+      "id": "CC-113-93ea151fcb",
+      "version": "2.1.113",
+      "official": "Long URLs in responses and bash output stay clickable when they wrap across lines (in terminals with OSC 8 hyperlinks)",
+      "lines": [
+        10315
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 757,
+      "id": "CC-128-32b84146cf",
+      "version": "2.1.128",
+      "official": "Fixed stray \"4;0;\" desktop notification on every `/exit` in Kitty and other terminals that interpret OSC 9 as a notification",
+      "lines": [
+        10001
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 766,
+      "id": "CC-128-f5e93087c9",
+      "version": "2.1.128",
+      "official": "Fixed markdown link labels being lost on terminals without OSC 8 hyperlink support — links now render as `label (url)` instead of just the URL",
+      "lines": [
+        10010
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 773,
+      "id": "CC-128-afefdf115b",
+      "version": "2.1.128",
+      "official": "Fixed terminal progress indicator (OSC 9;4) flickering off between tool calls — stays visible across the full turn",
+      "lines": [
+        10017
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 783,
+      "id": "CC-129-c0793491a4",
+      "version": "2.1.129",
+      "official": "Added `CLAUDE_CODE_FORCE_SYNC_OUTPUT=1` env var to force-enable synchronized output on terminals that auto-detection misses (e.g. Emacs `eat`)",
+      "lines": [
+        9960
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1477,
+      "id": "CC-166-2641458be5",
+      "version": "2.1.166",
+      "official": "Fixed flickering in JetBrains IDE terminals (IntelliJ, PyCharm, WebStorm, etc.) on 2026.1+ by enabling synchronized output",
+      "lines": [
+        9195
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5217,
+      "id": "CC-295-578e7da68e",
+      "version": "2.1.295",
+      "official": "Added Program Status Protocol (OSC 7501) support: terminals that implement it can show whether Claude Code is working, waiting on you, or done",
+      "lines": [
+        4735
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7251,
+      "id": "CC-326-5a66184a85",
+      "version": "2.1.326",
+      "official": "Fixed Program Status Protocol (OSC 7501) terminals showing a finished turn after idle compaction, or no status for background sessions opened with `claude agents`, `claude attach` or `--resume`",
+      "lines": [
+        2568
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7252,
+      "id": "CC-326-2811a1e912",
+      "version": "2.1.326",
+      "official": "Fixed terminals that support the Program Status Protocol (OSC 7501) not seeing Claude Code as waiting on you while the folder trust prompt is open (anthropics/claude-code#105801)",
+      "lines": [
+        2569
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7320,
+      "id": "CC-326-383c4da2ed",
+      "version": "2.1.326",
+      "official": "Improved Program Status Protocol (OSC 7501) reports: background commands, monitors and MCP tasks are listed, and a session waiting on them shows as working instead of done",
+      "lines": [
+        2637
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 601,
+      "id": "CC-119-4d558b5d72",
+      "version": "2.1.119",
+      "official": "Fixed multi-line paste losing newlines in terminals using kitty keyboard protocol sequences inside bracketed paste",
+      "lines": [
+        10174
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2921,
+      "id": "CC-247-fbc8696340",
+      "version": "2.1.247",
+      "official": "Fixed Ctrl keyboard shortcuts not firing under non-Latin (e.g. Cyrillic) keyboard layouts in kitty-protocol terminals",
+      "lines": [
+        7519
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3545,
+      "id": "CC-269-570a70d433",
+      "version": "2.1.269",
+      "official": "Fixed missing cursor in the permission-rule, auto-mode-rule, add-directory, session-rename and feedback-review text fields when the terminal's native cursor is enabled",
+      "lines": [
+        6788
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3575,
+      "id": "CC-269-2814764c07",
+      "version": "2.1.269",
+      "official": "Improved keyboard support over SSH and in unrecognized terminals: terminals that answer the kitty keyboard query (such as foot and Alacritty 0.16+) now get Shift+Enter and Ctrl+Shift shortcuts",
+      "lines": [
+        6818
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 824,
+      "id": "CC-132-92a35d6c08",
+      "version": "2.1.132",
+      "official": "Fixed scroll-wheel handling in JetBrains IDE 2025.2 terminals (spurious arrow keys, wrong-direction events, runaway acceleration)",
+      "lines": [
+        9936
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9189,
+      "id": "CC-339-295cae4866",
+      "version": "2.1.339",
+      "official": "Fixed a middle click pasting twice in fullscreen in the VS Code and JetBrains terminals on Linux",
+      "lines": [
+        392
+      ],
+      "status": "待迁移（第二批）"
+    }
+  ],
+  "networkWrite": {
+    "ranges": [
+      {
+        "version": 179,
+        "offset": 203430487,
+        "length": 127,
+        "sha256": "bdcb79489b309370fb87e5131bace3362b9dfce7e1bcb745597ade88dcb0dd4d",
+        "binary": {
+          "version": "2.1.179",
+          "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/-/claude-code-darwin-arm64-2.1.179.tgz",
+          "verifiedIntegrity": "sha512-OgeqVYNy1oUOigY94O1TNsi1HTOMxocZ9rphNH3oc6sCjFjRl8gV+3H1TCTdH5fXobAUAsyx36WoBoXO0MhBWA==",
+          "bytes": 66336831,
+          "binarySha256": "af2a2d0cb99b0e8b094bc5dbe114ed2d5b2d27ba440987ef6f2f209da9954253"
+        }
+      },
+      {
+        "version": 181,
+        "offset": 192637510,
+        "length": 448,
+        "sha256": "96ec31d38ee58a9d09894c1f2c6369e2732724193333d85b43105278d0aabda9",
+        "binary": {
+          "version": "2.1.181",
+          "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/-/claude-code-darwin-arm64-2.1.181.tgz",
+          "verifiedIntegrity": "sha512-nQlFIQyEIWQd7Pj4xET7+Kndm2kwp+kn9z9lbsS5CstMlYHs9ln9zpc/XYOYnsCcvwlSsVarYXQBREi6x/93ZA==",
+          "bytes": 64033770,
+          "binarySha256": "c4d833b04606cef9b6eab3ad255ed2e1448f87dea2bc00ff5acf77b57df6e94d"
+        }
+      }
+    ],
+    "static": "ev_ffa390a0b760dd89a5f00a2c6df36476a7b33d7d5951417fd6527a0076e68f90",
+    "functionRuns": {
+      "179": {
+        "rea": "ev_56967de3c1d75ad186c193336656ccb81efe77dc503df974af8a4eb2d21cce48",
+        "cases": [
+          {
+            "mode": "full",
+            "size": 20,
+            "bytes": "fffe2c7b004e4c880d000a003dd842de0d000a00",
+            "error": null,
+            "timestampMatches": false
+          },
+          {
+            "mode": "empty",
+            "size": 0,
+            "bytes": "",
+            "error": null,
+            "timestampMatches": false
+          },
+          {
+            "mode": "short",
+            "size": 18,
+            "bytes": "fffe2c7b004e4c880d000a003dd842de0d00",
+            "error": null,
+            "timestampMatches": false
+          },
+          {
+            "mode": "emptyInput",
+            "size": 0,
+            "bytes": "",
+            "error": null,
+            "timestampMatches": false
+          }
+        ]
+      },
+      "181": {
+        "rea": "ev_13ec648b54bedd7302a608f225a3d28423d06a0f53f35996d552f5037ab0c9e3",
+        "cases": [
+          {
+            "mode": "full",
+            "size": 20,
+            "bytes": "fffe2c7b004e4c880d000a003dd842de0d000a00",
+            "error": null,
+            "timestampMatches": true
+          },
+          {
+            "mode": "empty",
+            "size": 0,
+            "bytes": "",
+            "error": "Write verification failed: <file> is 0 bytes on disk, expected 20. The filesystem may have silently truncated the write (network drive / cloud sync).",
+            "timestampMatches": false
+          },
+          {
+            "mode": "short",
+            "size": 18,
+            "bytes": "fffe2c7b004e4c880d000a003dd842de0d00",
+            "error": "Write verification failed: <file> is 18 bytes on disk, expected 20. The filesystem may have silently truncated the write (network drive / cloud sync).",
+            "timestampMatches": false
+          },
+          {
+            "mode": "emptyInput",
+            "size": 0,
+            "bytes": "",
+            "error": null,
+            "timestampMatches": true
+          }
+        ]
+      }
+    },
+    "sessions": {
+      "181": {
+        "rea": "ev_ea737f8484cd08a2d9e378cf46a15654614a0b7911e56579d0ef4331bd72ff98",
+        "error": {
+          "create": false,
+          "empty": false,
+          "read_utf16": false,
+          "utf16": false,
+          "read_utf8": false,
+          "utf8": false
+        },
+        "hex": {
+          "create.txt": "e7acace4b880e8a18c0af09f99820a",
+          "empty.txt": "",
+          "utf16.txt": "fffe2c7b004e4c880d000a00b06587652c673dd842de0d000a00",
+          "utf8.txt": "6564697465640d0af09f99820d0a"
+        }
+      },
+      "346": {
+        "rea": "ev_dde5ad371f2b2fc1589570aac66523dae3966a726611a367740b389fa53e984d",
+        "error": {
+          "create": false,
+          "empty": false,
+          "read_utf16": false,
+          "utf16": false,
+          "read_utf8": false,
+          "utf8": false
+        },
+        "hex": {
+          "create.txt": "e7acace4b880e8a18c0af09f99820a",
+          "empty.txt": "",
+          "utf16.txt": "fffe2c7b004e4c880d000a00b06587652c673dd842de0d000a00",
+          "utf8.txt": "6564697465640d0af09f99820d0a"
+        }
+      },
+      "moss": {
+        "rea": "ev_92abb7a3ad88a5f76ba0f62a63542e5ad6f111539fed1c605d3673da94a3c551",
+        "error": {
+          "create": false,
+          "empty": false,
+          "read_utf16": false,
+          "utf16": false,
+          "read_utf8": false,
+          "utf8": false
+        },
+        "hex": {
+          "create.txt": "e7acace4b880e8a18c0af09f99820a",
+          "empty.txt": "",
+          "utf16.txt": "fffe2c7b004e4c880d000a00b06587652c673dd842de0d000a00",
+          "utf8.txt": "6564697465640d0af09f99820d0a"
+        }
+      },
+      "desktop": {
+        "rea": "ev_853be3351f00a0ffc1a45933bbcc32020c2109f166b2197afd6c2ef7f9adee08",
+        "error": {
+          "create": false,
+          "empty": false,
+          "read_utf16": false,
+          "utf16": false,
+          "read_utf8": false,
+          "utf8": false
+        },
+        "hex": {
+          "create.txt": "e7acace4b880e8a18c0af09f99820a",
+          "empty.txt": "",
+          "utf16.txt": "fffe2c7b004e4c880d000a00b06587652c673dd842de0d000a00",
+          "utf8.txt": "6564697465640d0af09f99820d0a"
+        }
+      },
+      "moss-fault-probe": {
+        "rea": "ev_b036be54c9be0a93e86604385228e2bde64e86e20a1761597d1ded9da8186e03",
+        "error": {
+          "create": true,
+          "empty": false,
+          "read_utf16": false,
+          "utf16": true,
+          "read_utf8": false,
+          "utf8": false
+        },
+        "hex": {
+          "create.txt": "",
+          "empty.txt": "",
+          "utf16.txt": "fffe",
+          "utf8.txt": "6564697465640d0af09f99820d0a"
+        }
+      },
+      "desktop-fault-probe": {
+        "rea": "ev_95794abedeba5bd4b053e42820c08ca4f62edad48c9ff4932cdc03f0db24c962",
+        "error": {
+          "create": false,
+          "empty": false,
+          "read_utf16": false,
+          "utf16": false,
+          "read_utf8": false,
+          "utf8": false
+        },
+        "hex": {
+          "create.txt": "e7acace4b880e8a18c0af09f99820a",
+          "empty.txt": "",
+          "utf16.txt": "fffe2c7b004e4c880d000a00b06587652c673dd842de0d000a00",
+          "utf8.txt": "6564697465640d0af09f99820d0a"
+        }
+      }
+    }
+  },
+  "notebook": {
+    "ranges": [
+      {
+        "version": 319,
+        "offset": 274270690,
+        "length": 131,
+        "sha256": "87e39783f316a855634ad61d52a81fe58dda9f875bf71815b212685625935fcf",
+        "prefix": "function pick(ot,s,y){",
+        "suffix": "return Rt}"
+      },
+      {
+        "version": 333,
+        "offset": 331014175,
+        "length": 422,
+        "sha256": "4a5f8c4a1554c0cfb6f9e1a9283aafc905b17b7a39dcc016c23bd672ef6baea3",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "static": "ev_7437cb75972fb86e7c491117a6dd8add925e1f73b2cbeb273c0937e08ae817ce",
+    "selector": {
+      "319": {
+        "rea": "ev_98d4c222253923b9a6dc3869afcc285ede9b19dd569b49b6c7312eb1ef643620",
+        "results": {
+          "default": 0,
+          "replace": 0,
+          "delete": 0,
+          "insert": 0,
+          "named": 1
+        }
+      },
+      "333": {
+        "rea": "ev_e2ae35be88a117cc4effd2146869d13f5a5980f0eeed8f6050421dcd84ac120c",
+        "results": {
+          "default": {
+            "message": "Cell ID must be specified when not inserting a new cell.",
+            "errorCode": 7
+          },
+          "replace": {
+            "message": "Cell ID must be specified when not inserting a new cell.",
+            "errorCode": 7
+          },
+          "delete": {
+            "message": "Cell ID must be specified when not inserting a new cell.",
+            "errorCode": 7
+          },
+          "insert": 0,
+          "named": 1
+        }
+      }
+    },
+    "sessions": {
+      "319": {
+        "rea": "ev_7de8c93ae21a92621c2b0970f1eada2f8d263327ebfda6b2d28e14b86c1ba361",
+        "errors": {
+          "read-default": false,
+          "default": true,
+          "read-replace": false,
+          "replace": true,
+          "read-delete": false,
+          "delete": true,
+          "read-insert": false,
+          "insert": false,
+          "read-named": false,
+          "named": false
+        },
+        "disk": {
+          "default": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": "7b226e62666f726d6174223a20342c20226e62666f726d61745f6d696e6f72223a20352c20226d65746164617461223a207b7d2c202263656c6c73223a205b7b226964223a20226669727374222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b226669727374225d7d2c207b226964223a20227365636f6e64222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b227365636f6e64225d7d5d7d0a"
+          },
+          "replace": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": "7b226e62666f726d6174223a20342c20226e62666f726d61745f6d696e6f72223a20352c20226d65746164617461223a207b7d2c202263656c6c73223a205b7b226964223a20226669727374222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b226669727374225d7d2c207b226964223a20227365636f6e64222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b227365636f6e64225d7d5d7d0a"
+          },
+          "delete": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": "7b226e62666f726d6174223a20342c20226e62666f726d61745f6d696e6f72223a20352c20226d65746164617461223a207b7d2c202263656c6c73223a205b7b226964223a20226669727374222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b226669727374225d7d2c207b226964223a20227365636f6e64222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b227365636f6e64225d7d5d7d0a"
+          },
+          "insert": {
+            "contents": [
+              [
+                "generated",
+                "updated"
+              ],
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": null
+          },
+          "named": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                "updated"
+              ]
+            ],
+            "bytes": null
+          }
+        }
+      },
+      "333": {
+        "rea": "ev_2a378c9fd120a74392ead50fedcb0ec9b11faa99b04502ab2ac42da1510e13cc",
+        "errors": {
+          "read-default": false,
+          "default": true,
+          "read-replace": false,
+          "replace": true,
+          "read-delete": false,
+          "delete": true,
+          "read-insert": false,
+          "insert": false,
+          "read-named": false,
+          "named": false
+        },
+        "disk": {
+          "default": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": "7b226e62666f726d6174223a20342c20226e62666f726d61745f6d696e6f72223a20352c20226d65746164617461223a207b7d2c202263656c6c73223a205b7b226964223a20226669727374222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b226669727374225d7d2c207b226964223a20227365636f6e64222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b227365636f6e64225d7d5d7d0a"
+          },
+          "replace": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": "7b226e62666f726d6174223a20342c20226e62666f726d61745f6d696e6f72223a20352c20226d65746164617461223a207b7d2c202263656c6c73223a205b7b226964223a20226669727374222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b226669727374225d7d2c207b226964223a20227365636f6e64222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b227365636f6e64225d7d5d7d0a"
+          },
+          "delete": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": "7b226e62666f726d6174223a20342c20226e62666f726d61745f6d696e6f72223a20352c20226d65746164617461223a207b7d2c202263656c6c73223a205b7b226964223a20226669727374222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b226669727374225d7d2c207b226964223a20227365636f6e64222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b227365636f6e64225d7d5d7d0a"
+          },
+          "insert": {
+            "contents": [
+              [
+                "generated",
+                "updated"
+              ],
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": null
+          },
+          "named": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                "updated"
+              ]
+            ],
+            "bytes": null
+          }
+        }
+      },
+      "346": {
+        "rea": "ev_ab3b21185776a96b40ec928d7c96f17a6cf3abab965937e36f70dacaae943082",
+        "errors": {
+          "read-default": false,
+          "default": true,
+          "read-replace": false,
+          "replace": true,
+          "read-delete": false,
+          "delete": true,
+          "read-insert": false,
+          "insert": false,
+          "read-named": false,
+          "named": false
+        },
+        "disk": {
+          "default": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": "7b226e62666f726d6174223a20342c20226e62666f726d61745f6d696e6f72223a20352c20226d65746164617461223a207b7d2c202263656c6c73223a205b7b226964223a20226669727374222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b226669727374225d7d2c207b226964223a20227365636f6e64222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b227365636f6e64225d7d5d7d0a"
+          },
+          "replace": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": "7b226e62666f726d6174223a20342c20226e62666f726d61745f6d696e6f72223a20352c20226d65746164617461223a207b7d2c202263656c6c73223a205b7b226964223a20226669727374222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b226669727374225d7d2c207b226964223a20227365636f6e64222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b227365636f6e64225d7d5d7d0a"
+          },
+          "delete": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": "7b226e62666f726d6174223a20342c20226e62666f726d61745f6d696e6f72223a20352c20226d65746164617461223a207b7d2c202263656c6c73223a205b7b226964223a20226669727374222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b226669727374225d7d2c207b226964223a20227365636f6e64222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b227365636f6e64225d7d5d7d0a"
+          },
+          "insert": {
+            "contents": [
+              [
+                "generated",
+                "updated"
+              ],
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": null
+          },
+          "named": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                "updated"
+              ]
+            ],
+            "bytes": null
+          }
+        }
+      },
+      "desktop": {
+        "rea": "ev_072dde83ed82c546b1362d8e4fd07e03ff3936e06cdce3aeec9b5c75f319d56f",
+        "errors": {
+          "read-default": false,
+          "default": true,
+          "read-replace": false,
+          "replace": true,
+          "read-delete": false,
+          "delete": true,
+          "read-insert": false,
+          "insert": false,
+          "read-named": false,
+          "named": false
+        },
+        "disk": {
+          "default": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": "7b226e62666f726d6174223a20342c20226e62666f726d61745f6d696e6f72223a20352c20226d65746164617461223a207b7d2c202263656c6c73223a205b7b226964223a20226669727374222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b226669727374225d7d2c207b226964223a20227365636f6e64222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b227365636f6e64225d7d5d7d0a"
+          },
+          "replace": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": "7b226e62666f726d6174223a20342c20226e62666f726d61745f6d696e6f72223a20352c20226d65746164617461223a207b7d2c202263656c6c73223a205b7b226964223a20226669727374222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b226669727374225d7d2c207b226964223a20227365636f6e64222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b227365636f6e64225d7d5d7d0a"
+          },
+          "delete": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": "7b226e62666f726d6174223a20342c20226e62666f726d61745f6d696e6f72223a20352c20226d65746164617461223a207b7d2c202263656c6c73223a205b7b226964223a20226669727374222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b226669727374225d7d2c207b226964223a20227365636f6e64222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b227365636f6e64225d7d5d7d0a"
+          },
+          "insert": {
+            "contents": [
+              [
+                "generated",
+                "updated"
+              ],
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": null
+          },
+          "named": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                "updated"
+              ]
+            ],
+            "bytes": null
+          }
+        }
+      },
+      "moss-normal": {
+        "rea": "ev_4aed2508c9205b05f3ef2e9ac7b92b02ba563770f3a74f5d09016d1dfcab9655",
+        "errors": {
+          "read-default": false,
+          "default": true,
+          "read-replace": false,
+          "replace": true,
+          "read-delete": false,
+          "delete": true,
+          "read-insert": false,
+          "insert": false,
+          "read-named": false,
+          "named": false
+        },
+        "disk": {
+          "default": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": "7b226e62666f726d6174223a20342c20226e62666f726d61745f6d696e6f72223a20352c20226d65746164617461223a207b7d2c202263656c6c73223a205b7b226964223a20226669727374222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b226669727374225d7d2c207b226964223a20227365636f6e64222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b227365636f6e64225d7d5d7d0a"
+          },
+          "replace": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": "7b226e62666f726d6174223a20342c20226e62666f726d61745f6d696e6f72223a20352c20226d65746164617461223a207b7d2c202263656c6c73223a205b7b226964223a20226669727374222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b226669727374225d7d2c207b226964223a20227365636f6e64222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b227365636f6e64225d7d5d7d0a"
+          },
+          "delete": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": "7b226e62666f726d6174223a20342c20226e62666f726d61745f6d696e6f72223a20352c20226d65746164617461223a207b7d2c202263656c6c73223a205b7b226964223a20226669727374222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b226669727374225d7d2c207b226964223a20227365636f6e64222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b227365636f6e64225d7d5d7d0a"
+          },
+          "insert": {
+            "contents": [
+              [
+                "generated",
+                "updated"
+              ],
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": null
+          },
+          "named": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                "updated"
+              ]
+            ],
+            "bytes": null
+          }
+        }
+      },
+      "moss-double-slash": {
+        "rea": "ev_4a0e1301f5ffc01a11695f19696c7b192fd89ddf7a0da7dda9a47fb9be2c6a23",
+        "errors": {
+          "read-default": false,
+          "default": true,
+          "read-replace": false,
+          "replace": true,
+          "read-delete": false,
+          "delete": true,
+          "read-insert": false,
+          "insert": true,
+          "read-named": false,
+          "named": true
+        },
+        "disk": {
+          "default": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": "7b226e62666f726d6174223a20342c20226e62666f726d61745f6d696e6f72223a20352c20226d65746164617461223a207b7d2c202263656c6c73223a205b7b226964223a20226669727374222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b226669727374225d7d2c207b226964223a20227365636f6e64222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b227365636f6e64225d7d5d7d0a"
+          },
+          "replace": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": "7b226e62666f726d6174223a20342c20226e62666f726d61745f6d696e6f72223a20352c20226d65746164617461223a207b7d2c202263656c6c73223a205b7b226964223a20226669727374222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b226669727374225d7d2c207b226964223a20227365636f6e64222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b227365636f6e64225d7d5d7d0a"
+          },
+          "delete": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": "7b226e62666f726d6174223a20342c20226e62666f726d61745f6d696e6f72223a20352c20226d65746164617461223a207b7d2c202263656c6c73223a205b7b226964223a20226669727374222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b226669727374225d7d2c207b226964223a20227365636f6e64222c202263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b227365636f6e64225d7d5d7d0a"
+          },
+          "insert": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": null
+          },
+          "named": {
+            "contents": [
+              [
+                "first",
+                [
+                  "first"
+                ]
+              ],
+              [
+                "second",
+                [
+                  "second"
+                ]
+              ]
+            ],
+            "bytes": null
+          }
+        }
+      }
+    }
+  },
+  "awaiting": [
+    "临时文件发布失败后的原地回退、备份和恢复",
+    "真实网络挂载及 Windows UNC / WSL"
+  ],
+  "sourcePaths": [
+    "ui/src/renderer-react/components/chat-area.tsx",
+    "ui/src/renderer-react/TerminalWindow.tsx",
+    "src/ink/renderer.ts",
+    "src/ink/terminal-querier.ts",
+    "package.json",
+    "ui/src/runtime/managed-runtimes.mjs"
+  ]
+}
