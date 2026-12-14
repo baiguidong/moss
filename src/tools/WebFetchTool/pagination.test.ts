@@ -218,3 +218,16 @@ test('HTML conversion limits the parser input in UTF-16 units and reports the fu
     expect(response).toMatchObject({ content: expected, bytes: data.length })
   }
 })
+
+test('table rows keep empty columns, inline breaks and literal pipes', async () => {
+  const html = '<table><tr><th>Key</th><th>Unit</th><th>Value</th></tr>'
+    + '<tr><td>a|b</td><td></td><td>first<br>second</td></tr>'
+    + '<tr><td></td><td>kg</td><td></td></tr><tr><td></td><td></td><td></td></tr></table>'
+  axios.defaults.adapter = async config => ({
+    config, status: 200, statusText: 'OK', headers: { 'content-type': 'text/html' }, data: Buffer.from(html),
+  })
+  const page = await getURLMarkdownContent(input.url, new AbortController())
+  expect(page).toMatchObject({
+    content: '| Key | Unit | Value |\n| a\\|b |  | first<br>second |\n|  | kg |  |',
+  })
+})

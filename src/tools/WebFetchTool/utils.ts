@@ -14,6 +14,7 @@ import { getSettings_DEPRECATED } from '../../utils/settings/settings.js'
 import { asSystemPrompt } from '../../utils/systemPromptType.js'
 import { isPreapprovedHost } from './preapproved.js'
 import { makeSecondaryModelPrompt } from './prompt.js'
+import { tableCellRule, tableRowRule } from './tableRules.js'
 
 // Custom error classes for domain blocking
 class DomainBlockedError extends Error {
@@ -102,6 +103,8 @@ function getTurndownService(): Promise<InstanceType<TurndownCtor>> {
   return (turndownServicePromise ??= import('turndown').then(m => {
     const Turndown = (m as unknown as { default: TurndownCtor }).default
     const converter = new Turndown()
+    converter.addRule('tableCell', tableCellRule)
+    converter.addRule('tableRow', tableRowRule)
     converter.remove(['style', 'script', 'noscript', 'iframe'])
     return converter
   }))
