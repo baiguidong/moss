@@ -80,7 +80,7 @@ const inputSchema = lazySchema(() =>
       .string()
       .optional()
       .describe(
-        'File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than include for standard file types.',
+        'File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than glob for standard file types.',
       ),
     head_limit: semanticNumber(z.number().int().nonnegative().optional()).describe(
       'Limit output to first N lines/entries, equivalent to "| head -N". Works across all output modes: content (limits output lines), files_with_matches (limits file paths), count (limits count entries). Defaults to 250 when unspecified. Pass 0 for unlimited (use sparingly — large result sets waste context).',
