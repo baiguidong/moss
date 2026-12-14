@@ -1,0 +1,824 @@
+{
+  "officialChangelogCommit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+  "officialChangelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "sourceRanges": [
+    {
+      "version": "2.1.280",
+      "logic": "deadline",
+      "offset": 178682657,
+      "bytes": 206,
+      "sha256": "d7668c165aa6eb8459a9986269766f7a904dd9fb625cdf5b468b56f9a8fb6b6d"
+    },
+    {
+      "version": "2.1.280",
+      "logic": "transfer",
+      "offset": 178684479,
+      "bytes": 1284,
+      "sha256": "1ee414eb8956bc66b13d9ab4944f004ae77c2d7853e5d55f56eb826570ab1a50"
+    },
+    {
+      "version": "2.1.280",
+      "logic": "cache",
+      "offset": 178682145,
+      "bytes": 297,
+      "sha256": "4c62a478ae5364a710dc512c57c4bb569635cb9d189ad793cfcd87725843a5a7"
+    },
+    {
+      "version": "2.1.280",
+      "logic": "ttl",
+      "offset": 176836372,
+      "bytes": 233,
+      "sha256": "6ee363f1992d3637cbf58f6f00ad1ab2835843616a8bd9e0a8a6f1a2bb1a92e5"
+    },
+    {
+      "version": "2.1.333",
+      "logic": "deadline",
+      "offset": 319761037,
+      "bytes": 202,
+      "sha256": "7e5b0c0df0838d26d379c9533a6df57dbb5bfa4a936a55cb4053cd00962b7952"
+    },
+    {
+      "version": "2.1.333",
+      "logic": "transfer",
+      "offset": 327888911,
+      "bytes": 1982,
+      "sha256": "a7408b0577e289eb2370c2b926042e488da963bee0a7d7f535e22d42626a84f8"
+    },
+    {
+      "version": "2.1.333",
+      "logic": "cache",
+      "offset": 327885191,
+      "bytes": 402,
+      "sha256": "220fbaf3b1328f1c1544eace0b3a9ac0e89203e5b59dc4f80182a97cb2707796"
+    },
+    {
+      "version": "2.1.333",
+      "logic": "ttl",
+      "offset": 319766697,
+      "bytes": 239,
+      "sha256": "a993b9e31dcac6b4252770edfe191fa8bf816967b9258c329f4963ea49904264"
+    },
+    {
+      "version": "2.1.333",
+      "logic": "official-domain-check",
+      "offset": 327887744,
+      "bytes": 756,
+      "sha256": "44bef718e1de1ca79fccb913c5b70200a7adac8c6a1969602e98c05f6bd3b5d6"
+    },
+    {
+      "version": "2.1.333",
+      "logic": "integer-settings",
+      "offset": 314439220,
+      "bytes": 373,
+      "sha256": "841673434b82cbd280b607cc06596d323573894d8bd60baf64d72a3f1f70445c"
+    }
+  ],
+  "staticEvidence": "ev_47ced2a94f01fe6cd55d682e45d48de4974e57931311229d244935a008b7198e",
+  "scope": [
+    {
+      "row": 4521,
+      "id": "CC-285-4798736781",
+      "version": "2.1.285",
+      "official": "Fixed WebFetch reporting a rate-limited domain safety check as a network or enterprise policy block",
+      "sourceLines": [
+        5589
+      ],
+      "commit": ""
+    },
+    {
+      "row": 4678,
+      "id": "CC-286-67513a7dca",
+      "version": "2.1.286",
+      "official": "Changed the WebFetch error for a rate-limited domain safety check to tell Claude not to retry it in a loop",
+      "sourceLines": [
+        5524
+      ],
+      "commit": ""
+    },
+    {
+      "row": 8893,
+      "id": "CC-336-50d77f5f8b",
+      "version": "2.1.336",
+      "official": "Fixed WebFetch reporting a domain as blocked when a proxy answered the domain safety check with its own page",
+      "sourceLines": [
+        640
+      ],
+      "commit": ""
+    }
+  ],
+  "items": [
+    {
+      "row": 3451,
+      "id": "CC-268-9ab6ed9d01",
+      "version": "2.1.268",
+      "official": "Fixed WebFetch hanging indefinitely on a server that keeps the response open without finishing; a fetch now fails after 300 seconds. Set `CLAUDE_CODE_WEBFETCH_DEADLINE_MS` to override the deadline (0 turns it off)",
+      "sourceLines": [
+        6875
+      ],
+      "commit": "990e5b1d",
+      "cases": {
+        "deadline": {
+          "280-reference": {
+            "capture": "ev_594f11ff25a871fa357a96e9ba9eb56ad4d6593a0faa0c8928d9349a4418be77",
+            "visits": [
+              "/fast",
+              "/slow",
+              "/chain1",
+              "/chain2"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": true,
+                "body": "Fetch did not complete within the 0.4s deadline"
+              },
+              {
+                "error": true,
+                "body": "Fetch did not complete within the 0.4s deadline"
+              }
+            ]
+          },
+          "333-reference": {
+            "capture": "ev_29cc504097b74cccdd9881f3e0567f83e4a7d89000a263cbcab4945d304fce9f",
+            "visits": [
+              "/fast",
+              "/slow",
+              "/chain1",
+              "/chain2"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": true,
+                "body": "Fetch did not complete within the 0.4s deadline"
+              },
+              {
+                "error": true,
+                "body": "Fetch did not complete within the 0.4s deadline"
+              }
+            ]
+          },
+          "346-reference": {
+            "capture": "ev_24b980c7125bd5567e3caab967426bdfb970c3ff4910ec4a75b3676603b30515",
+            "visits": [
+              "/fast",
+              "/slow",
+              "/chain1",
+              "/chain2"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": true,
+                "body": "Fetch did not complete within the 0.4s deadline"
+              },
+              {
+                "error": true,
+                "body": "Fetch did not complete within the 0.4s deadline"
+              }
+            ]
+          },
+          "moss-before": {
+            "capture": "ev_f2e6a375179fc7531c9634c92a50c82b62bdccc9f2a7aa4241e5732e51209a72",
+            "visits": [
+              "/fast",
+              "/slow",
+              "/chain1",
+              "/chain2"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          },
+          "moss-deadline": {
+            "capture": "ev_5f7f00e5e863ed014b2c505e9a80a2c28f872399c319fee15c94568447f006a5",
+            "visits": [
+              "/fast",
+              "/slow",
+              "/chain1",
+              "/chain2"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": true,
+                "body": "Fetch did not complete within the 0.4s deadline"
+              },
+              {
+                "error": true,
+                "body": "Fetch did not complete within the 0.4s deadline"
+              }
+            ]
+          },
+          "desktop": {
+            "capture": "ev_774e108bb8cf8b4a4861e220350a164b90e88215aaf99c121aac90eb21ad6e0b",
+            "visits": [
+              "/fast",
+              "/slow",
+              "/chain1",
+              "/chain2"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": true,
+                "body": "Fetch did not complete within the 0.4s deadline"
+              },
+              {
+                "error": true,
+                "body": "Fetch did not complete within the 0.4s deadline"
+              }
+            ],
+            "desktop": {
+              "ack": true,
+              "historyAck": true,
+              "deadline": true,
+              "errorRow": [
+                "WebFetch 核验临时网页。",
+                "2 项失败"
+              ],
+              "end": "本地修复核验\n改动\nmoss\n测试实例\n新会话\n项目\n插件\n更多\n普通会话\n(1)\n本地修复核验\n个人中心\nWebFetch 核验临时网页。\n访问了 3 个网页\n2 项失败\n1.6s\n▸\n\nWEBFETCH_ACCEPTED\n\n00:43\nclaude-sonnet-4-6\n发送"
+            }
+          }
+        },
+        "off": {
+          "280-reference": {
+            "capture": "ev_594f11ff25a871fa357a96e9ba9eb56ad4d6593a0faa0c8928d9349a4418be77",
+            "visits": [
+              "/slow",
+              "/chain1",
+              "/chain2"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          },
+          "333-reference": {
+            "capture": "ev_29cc504097b74cccdd9881f3e0567f83e4a7d89000a263cbcab4945d304fce9f",
+            "visits": [
+              "/slow",
+              "/chain1",
+              "/chain2"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          },
+          "346-reference": {
+            "capture": "ev_24b980c7125bd5567e3caab967426bdfb970c3ff4910ec4a75b3676603b30515",
+            "visits": [
+              "/slow",
+              "/chain1",
+              "/chain2"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          },
+          "moss-before": {
+            "capture": "ev_f2e6a375179fc7531c9634c92a50c82b62bdccc9f2a7aa4241e5732e51209a72",
+            "visits": [
+              "/slow",
+              "/chain1",
+              "/chain2"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          },
+          "moss-deadline": {
+            "capture": "ev_5f7f00e5e863ed014b2c505e9a80a2c28f872399c319fee15c94568447f006a5",
+            "visits": [
+              "/slow",
+              "/chain1",
+              "/chain2"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          }
+        },
+        "invalid": {
+          "280-reference": {
+            "capture": "ev_594f11ff25a871fa357a96e9ba9eb56ad4d6593a0faa0c8928d9349a4418be77",
+            "visits": [
+              "/slow"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          },
+          "333-reference": {
+            "capture": "ev_29cc504097b74cccdd9881f3e0567f83e4a7d89000a263cbcab4945d304fce9f",
+            "visits": [
+              "/slow"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          },
+          "346-reference": {
+            "capture": "ev_24b980c7125bd5567e3caab967426bdfb970c3ff4910ec4a75b3676603b30515",
+            "visits": [
+              "/slow"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          },
+          "moss-before": {
+            "capture": "ev_f2e6a375179fc7531c9634c92a50c82b62bdccc9f2a7aa4241e5732e51209a72",
+            "visits": [
+              "/slow"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          },
+          "moss-deadline": {
+            "capture": "ev_5f7f00e5e863ed014b2c505e9a80a2c28f872399c319fee15c94568447f006a5",
+            "visits": [
+              "/slow"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "row": 2573,
+      "id": "CC-233-1421f2bf2f",
+      "version": "2.1.233",
+      "official": "Added `CLAUDE_CODE_WEBFETCH_CACHE_TTL_MS` environment variable to configure the WebFetch session URL cache TTL (default unchanged: 15 minutes)",
+      "sourceLines": [
+        7910
+      ],
+      "commit": "fc45b5f4",
+      "cases": {
+        "ttl": {
+          "280-reference": {
+            "capture": "ev_594f11ff25a871fa357a96e9ba9eb56ad4d6593a0faa0c8928d9349a4418be77",
+            "visits": [
+              "/cache",
+              "/cache"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          },
+          "333-reference": {
+            "capture": "ev_29cc504097b74cccdd9881f3e0567f83e4a7d89000a263cbcab4945d304fce9f",
+            "visits": [
+              "/cache",
+              "/cache"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          },
+          "346-reference": {
+            "capture": "ev_24b980c7125bd5567e3caab967426bdfb970c3ff4910ec4a75b3676603b30515",
+            "visits": [
+              "/cache",
+              "/cache"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          },
+          "moss-before": {
+            "capture": "ev_f2e6a375179fc7531c9634c92a50c82b62bdccc9f2a7aa4241e5732e51209a72",
+            "visits": [
+              "/cache"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          },
+          "moss-ttl": {
+            "capture": "ev_e89e45eff0cd04ab30ce14c2856aeba62442bd36b1f98200f4e87f31d3db344c",
+            "visits": [
+              "/cache",
+              "/cache"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          },
+          "desktop": {
+            "capture": "ev_00b7f924d4804083cfa78a474b756ac323af0fbd3e749fe7e489fd8f2eba37f7",
+            "visits": [
+              "/cache",
+              "/cache"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ],
+            "desktop": {
+              "ack": true,
+              "historyAck": true,
+              "deadline": false,
+              "errorRow": [
+                "WebFetch 核验临时网页。"
+              ],
+              "end": "本地修复核验\n改动\nmoss\n测试实例\n新会话\n项目\n插件\n更多\n普通会话\n(1)\n本地修复核验\n个人中心\nWebFetch 核验临时网页。\n访问了 3 个网页\n1.5s\n▸\n\nWEBFETCH_ACCEPTED\n\n00:47\nclaude-sonnet-4-6\n发送"
+            }
+          }
+        },
+        "ttlzero": {
+          "280-reference": {
+            "capture": "ev_594f11ff25a871fa357a96e9ba9eb56ad4d6593a0faa0c8928d9349a4418be77",
+            "visits": [
+              "/cache"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          },
+          "333-reference": {
+            "capture": "ev_29cc504097b74cccdd9881f3e0567f83e4a7d89000a263cbcab4945d304fce9f",
+            "visits": [
+              "/cache"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          },
+          "346-reference": {
+            "capture": "ev_24b980c7125bd5567e3caab967426bdfb970c3ff4910ec4a75b3676603b30515",
+            "visits": [
+              "/cache"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          },
+          "moss-before": {
+            "capture": "ev_f2e6a375179fc7531c9634c92a50c82b62bdccc9f2a7aa4241e5732e51209a72",
+            "visits": [
+              "/cache"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          },
+          "moss-ttl": {
+            "capture": "ev_e89e45eff0cd04ab30ce14c2856aeba62442bd36b1f98200f4e87f31d3db344c",
+            "visits": [
+              "/cache"
+            ],
+            "receipts": [
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              },
+              {
+                "error": false,
+                "body": "Fixture page reply"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "row": 2743,
+      "id": "CC-239-f755b0444d",
+      "version": "2.1.239",
+      "official": "Fixed WebFetch retaining expired page content in memory for the whole session instead of the intended 15 minutes",
+      "sourceLines": [
+        7697
+      ],
+      "commit": "ab899f96",
+      "observations": {
+        "280-reference": {
+          "capture": "ev_c0dac55626a8035f547ca8a77ec3f78a9dd66e7181057b4295b003edffba9d45",
+          "samples": {
+            "first": {
+              "entries": 1,
+              "bytes": 2048
+            },
+            "second": {
+              "entries": 2,
+              "bytes": 4096
+            },
+            "afterFirstExpires": {
+              "entries": 1,
+              "bytes": 2048
+            },
+            "afterBothExpire": {
+              "entries": 0,
+              "bytes": 0
+            }
+          }
+        },
+        "333-reference": {
+          "capture": "ev_2187a61b0cba6c41b493f8e59199c705caa000ca26a42df8e4f252d8c113e77c",
+          "samples": {
+            "first": {
+              "entries": 1,
+              "bytes": 2048
+            },
+            "second": {
+              "entries": 2,
+              "bytes": 4096
+            },
+            "afterFirstExpires": {
+              "entries": 1,
+              "bytes": 2048
+            },
+            "afterBothExpire": {
+              "entries": 0,
+              "bytes": 0
+            }
+          }
+        },
+        "moss-before": {
+          "capture": "ev_075f9316b1a97a640d78607548a4c8876219ee27894a1f1088556677e75a288e",
+          "samples": {
+            "first": {
+              "entries": 1,
+              "bytes": 2048
+            },
+            "second": {
+              "entries": 2,
+              "bytes": 4096
+            },
+            "afterFirstExpires": {
+              "entries": 2,
+              "bytes": 4096
+            },
+            "afterBothExpire": {
+              "entries": 2,
+              "bytes": 4096
+            }
+          }
+        },
+        "moss-after": {
+          "capture": "ev_992c08dde579f61426ddcd816ab699a2103db1afef22ff5ddafa05d9289e4fb7",
+          "samples": {
+            "first": {
+              "entries": 1,
+              "bytes": 2048
+            },
+            "second": {
+              "entries": 2,
+              "bytes": 4096
+            },
+            "afterFirstExpires": {
+              "entries": 1,
+              "bytes": 2048
+            },
+            "afterBothExpire": {
+              "entries": 0,
+              "bytes": 0
+            }
+          }
+        }
+      },
+      "desktopAfter": {
+        "capture": "ev_a4d44207bfa2f31e504972e07a2f7f47ef705c0683a6612a3d74a6149509ca8f",
+        "visits": [
+          "/cache",
+          "/cache"
+        ],
+        "receipts": [
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          }
+        ],
+        "desktop": {
+          "ack": true,
+          "historyAck": true,
+          "deadline": false,
+          "errorRow": [
+            "WebFetch 核验临时网页。"
+          ],
+          "end": "本地修复核验\n改动\nmoss\n测试实例\n新会话\n项目\n插件\n更多\n普通会话\n(1)\n本地修复核验\n个人中心\nWebFetch 核验临时网页。\n访问了 3 个网页\n1.5s\n▸\n\nWEBFETCH_ACCEPTED\n\n00:53\nclaude-sonnet-4-6\n发送"
+        }
+      },
+      "cliAfter": {
+        "capture": "ev_de2d1bfbb5212649668776601334935d9a306aa0890947ee86e9515672deb37c",
+        "visits": [
+          "/cache",
+          "/cache"
+        ],
+        "receipts": [
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          }
+        ]
+      }
+    }
+  ]
+}
