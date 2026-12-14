@@ -28,6 +28,7 @@ import {
   type LineEndingType,
 } from './fileRead.js'
 import { fileReadCache } from './fileReadCache.js'
+import { writeInPlace } from './inPlaceWrite.js'
 import { getFsImplementation, safeResolvePath } from './fsOperations.js'
 import { logError } from './log.js'
 import { expandPath } from './path.js'
@@ -434,42 +435,32 @@ export function writeFileSyncAndFlush_DEPRECATED(
     const code = getErrnoCode(atomicError)
     if (!tempReady && code === 'EEXIST') throw atomicError
 
-    // Clean up temp file on error
-    try {
-      logForDebugging(`Cleaning up temp file: ${tempPath}`)
-      fs.unlinkSync(tempPath)
-    } catch (cleanupError) {
-      logForDebugging(`Failed to clean up temp file: ${cleanupError}`)
-    }
-
     // A disk or I/O failure must not trigger a second write that truncates the original.
     const canWriteInPlace = tempReady
       ? code !== undefined && inPlaceRenameErrors.has(code)
       : targetExists && (code === 'EACCES' || (code === 'EPERM' && targetPath === '/dev/null'))
-    if (!canWriteInPlace) throw atomicError
-
-    logForDebugging(`Falling back to non-atomic write for ${targetPath}`)
+    let preserveTemp = false
     try {
-      const fallbackOptions: {
-        encoding: BufferEncoding
-        flush: boolean
-        mode?: number
-      } = {
-        encoding: options.encoding,
-        flush: true,
-      }
-      // Only set mode for new files
-      if (!targetExists && options.mode !== undefined) {
-        fallbackOptions.mode = options.mode
-      }
-
-      fsWriteFileSync(targetPath, content, fallbackOptions)
-      logForDebugging(
-        `File ${targetPath} written successfully with non-atomic fallback`,
+      if (!canWriteInPlace) throw atomicError
+      writeInPlace(
+        targetPath,
+        Buffer.from(content, options.encoding),
+        targetExists,
+        options.mode,
+        tempReady ? tempPath : undefined,
       )
     } catch (fallbackError) {
-      logForDebugging(`Non-atomic write also failed: ${fallbackError}`)
+      preserveTemp = fallbackError instanceof Error &&
+        'preservedPath' in fallbackError && fallbackError.preservedPath === tempPath
       throw fallbackError
+    } finally {
+      if (!preserveTemp) {
+        try {
+          fs.unlinkSync(tempPath)
+        } catch (cleanupError) {
+          logForDebugging(`Failed to clean up temp file: ${cleanupError}`)
+        }
+      }
     }
   }
 }

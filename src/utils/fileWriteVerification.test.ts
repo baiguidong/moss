@@ -1,9 +1,65 @@
 import { expect, spyOn, test } from 'bun:test'
-import { mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, truncateSync, writeFileSync } from 'node:fs'
+import fs, {
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  statSync,
+  truncateSync,
+  writeFileSync,
+  writeSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { writeTextContent } from './file.js'
 import { getFsImplementation } from './fsOperations.js'
+
+test('interrupted in-place saves recover original bytes and preserve concurrent edits', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'moss-save-recovery-'))
+  const path = join(directory, 'target')
+  const original = Buffer.from('original text', 'utf16le')
+  const intended = 'a longer replacement'
+  const busy = Object.assign(new Error('busy'), { code: 'EBUSY' })
+  const failure = Object.assign(new Error('short write'), { code: 'EIO' })
+  const realWrite = fs.writeFileSync
+  try {
+    using rename = spyOn(getFsImplementation(), 'renameSync').mockImplementation(() => {
+      throw busy
+    })
+    for (const scenario of ['new', 'new-replaced', 'existing', 'overwritten', 'replaced']) {
+      if (!scenario.startsWith('new')) realWrite(path, original)
+      using write = spyOn(fs, 'writeFileSync').mockImplementation((to, data, options) => {
+        if (typeof to !== 'number' || !Buffer.isBuffer(data)) {
+          return realWrite(to, data, options)
+        }
+        writeSync(to, data.subarray(0, 7))
+        if (scenario === 'overwritten') realWrite(path, 'concurrent')
+        if (scenario.endsWith('replaced')) {
+          realWrite(path + '.other', 'concurrent')
+          renameSync(path + '.other', path)
+        }
+        throw failure
+      })
+      const save = () => writeTextContent(path, intended, 'utf16le', 'LF')
+      if (scenario === 'new' || scenario === 'existing') {
+        expect(save).toThrow(failure)
+        expect(readdirSync(directory)).toEqual(scenario === 'new' ? [] : ['target'])
+        if (scenario === 'existing') expect(readFileSync(path)).toEqual(original)
+      } else {
+        expect(save).toThrow('The new content was preserved at')
+        expect(readFileSync(path, 'utf8')).toBe('concurrent')
+        const files = readdirSync(directory).filter(name => name.startsWith('target.tmp.'))
+        expect(files).toHaveLength(1)
+        const savedPath = join(directory, files[0]!)
+        expect(readFileSync(savedPath, 'utf16le')).toBe(intended)
+        rmSync(savedPath)
+      }
+    }
+  } finally {
+    rmSync(directory, { recursive: true, force: true })
+  }
+})
 
 test('failed publication only falls back for supported rename errors', () => {
   const directory = mkdtempSync(join(tmpdir(), 'moss-rename-'))
