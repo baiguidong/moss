@@ -113,6 +113,7 @@ import {
 } from './utils/permissions/filesystem.js'
 /* eslint-enable @typescript-eslint/no-require-imports */
 import {
+  evictRewoundFileTracking,
   handleOrphanedPermission,
   handleDeferredPermission,
   isResultSuccessful,
@@ -1510,9 +1511,9 @@ export class QueryEngine {
     if (messageIndex < 0) {
       throw new Error('The selected user message was not found')
     }
-    const removedCount = this.mutableMessages.length - messageIndex
-    this.mutableMessages.splice(messageIndex)
-    return removedCount
+    const removed = this.mutableMessages.splice(messageIndex)
+    evictRewoundFileTracking(removed, this.readFileState, this.loadedNestedMemoryPaths, this.config.cwd)
+    return removed.length
   }
 
   getReadFileState(): FileStateCache {

@@ -80,6 +80,7 @@ import {
   DESCRIPTION,
   FILE_READ_TOOL_NAME,
   FILE_UNCHANGED_STUB,
+  IMAGE_EXTENSIONS,
   LINE_FORMAT_INSTRUCTION,
   OFFSET_INSTRUCTION_DEFAULT,
   OFFSET_INSTRUCTION_TARGETED,
@@ -174,9 +175,6 @@ export function registerFileReadListener(
 }
 
 export { MaxFileReadTokenExceededError } from './limits.js'
-
-// Common image extensions
-const IMAGE_EXTENSIONS = new Set(['png', 'jpg', 'jpeg', 'gif', 'webp'])
 
 /**
  * Detects if a file path is a session-related file for analytics logging.

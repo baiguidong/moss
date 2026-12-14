@@ -1,4 +1,5 @@
 import type { ToolUseBlock } from '@anthropic-ai/sdk/resources/index.mjs'
+import { extname } from 'node:path'
 import last from 'lodash-es/last.js'
 import { toolSourceMetadata } from '../../shared/tool-source.mjs'
 import {
@@ -15,7 +16,9 @@ import type { Input as FileReadInput } from '../tools/FileReadTool/FileReadTool.
 import {
   FILE_READ_TOOL_NAME,
   FILE_UNCHANGED_STUB,
+  IMAGE_EXTENSIONS,
 } from '../tools/FileReadTool/prompt.js'
+import { NOTEBOOK_EDIT_TOOL_NAME } from '../tools/NotebookEditTool/constants.js'
 import { FILE_WRITE_TOOL_NAME } from '../tools/FileWriteTool/prompt.js'
 import type { AssistantMessage, Message } from '../types/message.js'
 import type { OrphanedPermission } from '../types/textInputTypes.js'
@@ -393,6 +396,99 @@ export async function* handleDeferredPermission(
     processUserInputContext,
     { canUseTool, toolInput: record.toolInput },
   )
+}
+
+// The model loses the removed tool calls and attachments, even when a file
+// they mention also appeared earlier. Keep tracking unrelated retained files.
+export function evictRewoundFileTracking(
+  removed: readonly Message[],
+  cache: FileStateCache,
+  loadedNestedMemoryPaths: Set<string>,
+  cwd?: string,
+): void {
+  let remainingPaths = 10_000
+  let remainingChars = 4 * 1024 * 1024
+  let pastLimits = false
+
+  function forget(path: unknown, source: 'path' | 'read' | 'nested' | 'memory') {
+    if (typeof path !== 'string') return
+    if (path.length > 4096 || path.length > remainingChars || remainingPaths === 0) {
+      pastLimits = true
+      return
+    }
+    remainingPaths--
+    remainingChars -= path.length
+    if (source === 'read') {
+      const ext = extname(path).toLowerCase().slice(1)
+      if (ext === 'pdf' || IMAGE_EXTENSIONS.has(ext)) return
+    }
+    if (source === 'nested' || source === 'memory') {
+      cache.delete(path)
+      if (source === 'nested') loadedNestedMemoryPaths.delete(path)
+      return
+    }
+    try {
+      cache.delete(expandPath(path, cwd))
+    } catch {
+      // Malformed persisted paths do not prevent the rest of the rewind.
+    }
+  }
+
+  for (let i = removed.length - 1; i >= 0; i--) {
+    const message = removed[i]!
+    if (message.type === 'assistant' && Array.isArray(message.message.content)) {
+      const blocks = message.message.content
+      for (let j = blocks.length - 1; j >= 0; j--) {
+        const block = blocks[j]
+        if (block?.type !== 'tool_use' || !block.input || typeof block.input !== 'object') continue
+        const input = block.input as Record<string, unknown>
+        const host = typeof input._host === 'string' ? input._host.trim() : ''
+        if (host && host !== 'this-machine' && host !== 'container') continue
+        switch (block.name) {
+          case FILE_READ_TOOL_NAME:
+            forget(input.file_path, 'read')
+            break
+          case FILE_EDIT_TOOL_NAME:
+          case FILE_WRITE_TOOL_NAME:
+            forget(input.file_path, 'path')
+            break
+          case NOTEBOOK_EDIT_TOOL_NAME:
+            forget(input.notebook_path, 'path')
+            break
+        }
+      }
+    } else if (message.type === 'attachment') {
+      const attachment = message.attachment
+      switch (attachment.type) {
+        case 'file':
+          if (!['image', 'pdf', 'parts'].includes(attachment.content?.type)) {
+            forget(attachment.filename, 'path')
+          }
+          break
+        case 'edited_text_file':
+          forget(attachment.filename, 'path')
+          break
+        case 'nested_memory':
+          forget(attachment.path, 'nested')
+          break
+        case 'relevant_memories':
+          if (Array.isArray(attachment.memories) && attachment.fromTools === undefined) {
+            for (let j = attachment.memories.length - 1; j >= 0; j--) {
+              forget(attachment.memories[j]?.path, 'memory')
+            }
+          }
+          break
+      }
+    }
+  }
+  if (pastLimits) {
+    // The removed history exceeded the path budget. Only startup instructions
+    // can be assumed to remain in context independently of those messages.
+    for (const [path, state] of Array.from(cache.entries())) {
+      if (!state.startupMemorySeed) cache.delete(path)
+    }
+    loadedNestedMemoryPaths.clear()
+  }
 }
 
 // Create a function to extract read files from messages

@@ -8,6 +8,7 @@ export type FileState = {
   limit: number | undefined
   allowLarge?: boolean
   contentNotInModelContext?: boolean
+  startupMemorySeed?: boolean
   // A paginated Read or transformed instruction attachment only gave the
   // model a partial view. Edit/Write require an explicit, complete selection.
   isPartialView?: boolean

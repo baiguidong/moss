@@ -152,7 +152,7 @@ import type { PastedContent } from '../utils/config.js';
 import { copyPlanForFork, copyPlanForResume, getPlanSlug, setPlanSlug } from '../utils/plans.js';
 import { clearSessionMetadata, resetSessionFilePointer, adoptResumedSessionFile, removeTranscriptMessage, restoreSessionMetadata, getCurrentSessionTitle, isEphemeralToolProgress, isLoggableMessage, saveWorktreeState, getAgentTranscript } from '../utils/sessionStorage.js';
 import { deserializeMessages } from '../utils/conversationRecovery.js';
-import { extractReadFilesFromMessages, extractBashToolsFromMessages } from '../utils/queryHelpers.js';
+import { evictRewoundFileTracking, extractReadFilesFromMessages, extractBashToolsFromMessages } from '../utils/queryHelpers.js';
 import { resetMicrocompactState } from '../services/compact/microCompact.js';
 import { runPostCompactCleanup } from '../services/compact/postCompactCleanup.js';
 import { provisionContentReplacementState, reconstructContentReplacementState, type ContentReplacementRecord } from '../utils/toolResultStorage.js';
@@ -3131,6 +3131,7 @@ export function REPL({
       messagesRemoved: prev.length - messageIndex,
       rewindToMessageIndex: messageIndex
     });
+    evictRewoundFileTracking(prev.slice(messageIndex), readFileState.current, loadedNestedMemoryPathsRef.current);
     setMessages(prev.slice(0, messageIndex));
     // Careful, this has to happen after setMessages
     setConversationId(randomUUID());
@@ -3259,6 +3260,7 @@ export function REPL({
       // with isPartialView so Edit/Write require a real Read first while
       // getChangedFiles + nested_memory dedup still work.
       readFileState.current.set(file.path, {
+        startupMemorySeed: true,
         content: file.contentDiffersFromDisk ? file.rawContent ?? file.content : file.content,
         timestamp: Date.now(),
         offset: undefined,
