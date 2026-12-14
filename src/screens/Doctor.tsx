@@ -6,6 +6,7 @@ import { KeybindingWarnings } from 'src/components/KeybindingWarnings.js';
 import { McpParsingWarnings } from 'src/components/mcp/McpParsingWarnings.js';
 import { getModelMaxOutputTokens } from 'src/utils/context.js';
 import { getMossConfigHomeDir } from 'src/utils/envUtils.js';
+import type { ValidationError } from 'src/utils/settings/validation.js';
 import type { SettingSource } from 'src/utils/settings/constants.js';
 import { getOriginalCwd } from '../bootstrap/state.js';
 import type { CommandResultDisplay } from '../commands.js';
@@ -244,7 +245,7 @@ export function Doctor(t0) {
   }
   let t22;
   if ($[38] !== errorsExcludingMcp) {
-    t22 = errorsExcludingMcp.length > 0 && <Box flexDirection="column" marginTop={1} marginBottom={1}><Text bold={true}>Invalid Settings</Text><ValidationErrorsList errors={errorsExcludingMcp} /></Box>;
+    t22 = errorsExcludingMcp.length > 0 && <Box flexDirection="column" marginTop={1} marginBottom={1}><Text bold={true}>{errorsExcludingMcp.every((error: ValidationError) => error.severity === 'warning') ? 'Settings warnings' : 'Invalid Settings'}</Text><ValidationErrorsList errors={errorsExcludingMcp} /></Box>;
     $[38] = errorsExcludingMcp;
     $[39] = t22;
   } else {

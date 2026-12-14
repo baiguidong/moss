@@ -24,6 +24,7 @@ import { logForDiagnosticsNoPII } from '../../diagLogs.js'
 import { readFileSync } from '../../fileRead.js'
 import { getFsImplementation } from '../../fsOperations.js'
 import { safeParseJSON } from '../../json.js'
+import { clone } from '../../slowOperations.js'
 import { profileCheckpoint } from '../../startupProfiler.js'
 import {
   getManagedFilePath,
@@ -31,7 +32,7 @@ import {
 } from '../managedPath.js'
 import { type SettingsJson, SettingsSchema } from '../types.js'
 import {
-  filterInvalidPermissionRules,
+  filterSettingsForLoad,
   formatZodError,
   type ValidationError,
 } from '../validation.js'
@@ -184,18 +185,18 @@ export function parseCommandOutputAsSettings(
   stdout: string,
   sourcePath: string,
 ): { settings: SettingsJson; errors: ValidationError[] } {
-  const data = safeParseJSON(stdout, false)
+  const data = clone(safeParseJSON(stdout, false))
   if (!data || typeof data !== 'object') {
     return { settings: {}, errors: [] }
   }
 
-  const ruleWarnings = filterInvalidPermissionRules(data, sourcePath)
+  const warnings = filterSettingsForLoad(data, sourcePath)
   const parseResult = SettingsSchema().safeParse(data)
   if (!parseResult.success) {
     const errors = formatZodError(parseResult.error, sourcePath)
-    return { settings: {}, errors: [...ruleWarnings, ...errors] }
+    return { settings: {}, errors: [...warnings, ...errors] }
   }
-  return { settings: parseResult.data, errors: ruleWarnings }
+  return { settings: parseResult.data, errors: warnings }
 }
 
 /**
@@ -272,6 +273,13 @@ function consumeRawReadResult(raw: RawReadResult): {
   return { mdm: EMPTY_RESULT, hkcu: EMPTY_RESULT }
 }
 
+function hasSettingsContent(path: string): boolean {
+  const data = clone(safeParseJSON(readFileSync(path), false))
+  if (!data || typeof data !== 'object') return false
+  filterSettingsForLoad(data, path)
+  return Object.keys(data).length > 0
+}
+
 /**
  * Check if file-based managed settings (managed-settings.json or any
  * managed-settings.d/*.json) exist and have content. Cheap sync check
@@ -280,9 +288,7 @@ function consumeRawReadResult(raw: RawReadResult): {
 function hasManagedSettingsFile(): boolean {
   try {
     const filePath = join(getManagedFilePath(), 'managed-settings.json')
-    const content = readFileSync(filePath)
-    const data = safeParseJSON(content, false)
-    if (data && typeof data === 'object' && Object.keys(data).length > 0) {
+    if (hasSettingsContent(filePath)) {
       return true
     }
   } catch {
@@ -300,9 +306,7 @@ function hasManagedSettingsFile(): boolean {
         continue
       }
       try {
-        const content = readFileSync(join(dropInDir, d.name))
-        const data = safeParseJSON(content, false)
-        if (data && typeof data === 'object' && Object.keys(data).length > 0) {
+        if (hasSettingsContent(join(dropInDir, d.name))) {
           return true
         }
       } catch {

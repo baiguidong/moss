@@ -2,6 +2,7 @@ import type { ConfigScope } from 'src/services/mcp/types.js'
 import type { ZodError, ZodIssue } from 'zod/v4'
 import { jsonParse } from '../slowOperations.js'
 import { plural } from '../stringUtils.js'
+import { filterUnknownHookEvents } from './hookValidation.js'
 import { validatePermissionRule } from './permissionValidation.js'
 import { generateSettingsJSONSchema } from './schemaOutput.js'
 import type { SettingsJson } from './types.js'
@@ -52,6 +53,9 @@ export type ValidationError = {
   path: FieldPath
   /** Human-readable error message */
   message: string
+  severity?: 'warning' | 'fatal'
+  /** An unrecognized setting was skipped at read time and belongs to the file on disk. */
+  preserveOnWrite?: boolean
   /** Expected value or type */
   expected?: string
   /** The actual invalid value that was provided */
@@ -262,4 +266,8 @@ export function filterInvalidPermissionRules(
     })
   }
   return warnings
+}
+
+export function filterSettingsForLoad(data: unknown, file: string): ValidationError[] {
+  return [...filterInvalidPermissionRules(data, file), ...filterUnknownHookEvents(data, file)]
 }

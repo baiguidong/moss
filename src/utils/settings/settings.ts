@@ -44,7 +44,7 @@ import {
 } from './settingsCache.js'
 import { type SettingsJson, SettingsSchema } from './types.js'
 import {
-  filterInvalidPermissionRules,
+  filterSettingsForLoad,
   formatZodError,
   type SettingsWithErrors,
   type ValidationError,
@@ -208,20 +208,19 @@ function parseSettingsFileUncached(path: string): {
       return { settings: {}, errors: [] }
     }
 
-    const data = safeParseJSON(content, false)
+    const data = clone(safeParseJSON(content, false))
 
-    // Filter invalid permission rules before schema validation so one bad
-    // rule doesn't cause the entire settings file to be rejected.
-    const ruleWarnings = filterInvalidPermissionRules(data, path)
+    // Filter a private copy. The JSON parser caches the original document.
+    const warnings = filterSettingsForLoad(data, path)
 
     const result = SettingsSchema().safeParse(data)
 
     if (!result.success) {
       const errors = formatZodError(result.error, path)
-      return { settings: null, errors: [...ruleWarnings, ...errors] }
+      return { settings: null, errors: [...warnings, ...errors] }
     }
 
-    return { settings: result.data, errors: ruleWarnings }
+    return { settings: result.data, errors: warnings }
   } catch (error) {
     handleFileSystemError(error, path)
     return { settings: null, errors: [] }
@@ -424,9 +423,12 @@ export function updateSettingsForSource(
     // cache — mergeWith below mutates its target (including nested refs),
     // and mutating the cached object would leak unpersisted state if the
     // write fails before resetSettingsCache().
-    let existingSettings = getSettingsForSourceUncached(source)
+    const parsed = parseSettingsFileUncached(filePath)
+    let existingSettings = parsed.errors.some(issue => issue.preserveOnWrite)
+      ? null
+      : parsed.settings
 
-    // If validation failed, check if file exists with a JSON syntax error
+    // Merge into the raw document if validation discarded fields or failed.
     if (!existingSettings) {
       let content: string | null = null
       try {
@@ -449,9 +451,9 @@ export function updateSettingsForSource(
           }
         }
         if (rawData && typeof rawData === 'object') {
-          existingSettings = rawData as SettingsJson
+          existingSettings = clone(rawData) as SettingsJson
           logForDebugging(
-            `Using raw settings from ${filePath} due to validation failure`,
+            `Using raw settings from ${filePath} to preserve unparsed fields`,
           )
         }
       }

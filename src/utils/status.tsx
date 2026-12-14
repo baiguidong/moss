@@ -175,8 +175,9 @@ export async function buildInstallationHealthDiagnostics(): Promise<Diagnostic[]
   const {
     errors: validationErrors
   } = getSettingsWithAllErrors();
-  if (validationErrors.length > 0) {
-    const invalidFiles = Array.from(new Set(validationErrors.map(error => error.file)));
+  const blockingErrors = validationErrors.filter(error => error.severity !== 'warning');
+  if (blockingErrors.length > 0) {
+    const invalidFiles = Array.from(new Set(blockingErrors.map(error => error.file)));
     const fileList = invalidFiles.join(', ');
     items.push(`Found invalid settings files: ${fileList}. They will be ignored.`);
   }
