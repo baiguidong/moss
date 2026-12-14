@@ -1,0 +1,1371 @@
+{
+  "officialChangelogCommit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+  "officialChangelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "scope": [
+    {
+      "row": 1108,
+      "id": "CC-144-922347125c",
+      "version": "2.1.144",
+      "entry": "官方组织登录",
+      "official": "Fixed remote-session login failing with \"Can't access this organization\" for users with `forceLoginMethod` and `forceLoginOrgUUID` set",
+      "sourceLines": [
+        9608
+      ]
+    },
+    {
+      "row": 2168,
+      "id": "CC-212-f556913852",
+      "version": "2.1.212",
+      "entry": "官方组织登录",
+      "official": "Changed Enterprise `forceLoginMethod` to be enforced for VS Code extension, SDK, `setup-token`, and `install-github-app` logins, not just the terminal",
+      "sourceLines": [
+        8425
+      ]
+    },
+    {
+      "row": 2633,
+      "id": "CC-234-e45619d4e0",
+      "version": "2.1.234",
+      "entry": "官方组织登录",
+      "official": "`claude setup-token` now rejects unexpected extra arguments instead of silently ignoring them",
+      "sourceLines": [
+        7896
+      ]
+    },
+    {
+      "row": 4458,
+      "id": "CC-284-fd54810c09",
+      "version": "2.1.284",
+      "entry": "官方组织登录",
+      "official": "Improved the startup refusal when managed settings require a sign-in (`forceLoginMethod` or `forceLoginOrgUUID`) and an API key, token or `apiKeyHelper` is configured: it now names the credential in use, where it is set, and how to remove it",
+      "sourceLines": [
+        5754
+      ]
+    },
+    {
+      "row": 5416,
+      "id": "CC-299-247f88fd7d",
+      "version": "2.1.299",
+      "entry": "官方组织登录",
+      "official": "Added `$.session.identity()` for mods installed by managed settings: how the session is signed in, and its organization and email when managed `forceLoginOrgUUID` lists that organization",
+      "sourceLines": [
+        4463
+      ]
+    },
+    {
+      "row": 5489,
+      "id": "CC-299-0c5bcd1a52",
+      "version": "2.1.299",
+      "entry": "官方组织登录",
+      "official": "Fixed managed settings and organization policy not being fetched when the stored login's plan was changed locally on machines whose MDM or managed-settings file sets `forceLoginOrgUUID`",
+      "sourceLines": [
+        4536
+      ]
+    },
+    {
+      "row": 5508,
+      "id": "CC-299-2e4c682160",
+      "version": "2.1.299",
+      "entry": "官方组织登录",
+      "official": "Fixed `forceLoginOrgUUID` and `forceLoginMethod` from MDM or the managed-settings file being hidden or replaced by server-managed settings",
+      "sourceLines": [
+        4555
+      ]
+    },
+    {
+      "row": 5606,
+      "id": "CC-300-705e13384d",
+      "version": "2.1.300",
+      "entry": "官方组织登录",
+      "official": "Fixed a login refused by `forceLoginOrgUUID` leaving the refused organization's token stored, or live after `/login`",
+      "sourceLines": [
+        4386
+      ]
+    },
+    {
+      "row": 6849,
+      "id": "CC-323-8af51056e4",
+      "version": "2.1.323",
+      "entry": "官方组织登录",
+      "official": "Improved sign-in errors in `/login` and `claude setup-token` for a rejected, unreachable or timed-out request: they now say what happened and what to check",
+      "sourceLines": [
+        3077
+      ]
+    },
+    {
+      "row": 7126,
+      "id": "CC-326-e6c3f88715",
+      "version": "2.1.326",
+      "entry": "官方组织登录",
+      "official": "Fixed `forceLoginOrgUUID` and `forceRemoteSettingsRefresh` startup errors telling you to sign in again when a network block page (HTTP 403) was the cause",
+      "sourceLines": [
+        2443
+      ]
+    },
+    {
+      "row": 7128,
+      "id": "CC-326-af71b051f8",
+      "version": "2.1.326",
+      "entry": "官方组织登录",
+      "official": "Fixed `/login` and `claude setup-token` showing nothing after you submit a pasted code; they now show \"Finishing sign-in…\"",
+      "sourceLines": [
+        2445
+      ]
+    },
+    {
+      "row": 7452,
+      "id": "CC-327-7615b79bab",
+      "version": "2.1.327",
+      "entry": "官方组织登录",
+      "official": "Fixed a nested `claude` with its own token being refused by `forceLoginOrgUUID`: commands that don't get the session's token no longer get its `CLAUDE_CODE_OAUTH_SCOPES`; set it on any that need it",
+      "sourceLines": [
+        2226
+      ]
+    },
+    {
+      "row": 7936,
+      "id": "CC-330-172c70dd87",
+      "version": "2.1.330",
+      "entry": "官方组织登录",
+      "official": "Fixed startup under `forceLoginOrgUUID` being refused after one temporary server error or dropped connection",
+      "sourceLines": [
+        1845
+      ]
+    },
+    {
+      "row": 8768,
+      "id": "CC-335-447d382278",
+      "version": "2.1.335",
+      "entry": "官方组织登录",
+      "official": "Fixed `forceLoginOrgUUID` in managed settings refusing its own organization when the ID is written in capital letters",
+      "sourceLines": [
+        824
+      ]
+    },
+    {
+      "row": 9134,
+      "id": "CC-337-b3d94f4655",
+      "version": "2.1.337",
+      "entry": "官方组织登录",
+      "official": "Changed sign-in to an Enterprise Admin Console organization to keep the computer's managed allow rules and default mode, and its status line and MCP server list unless the console has its own",
+      "sourceLines": [
+        583
+      ]
+    },
+    {
+      "row": 4305,
+      "id": "CC-282-01b3f052ea",
+      "version": "2.1.282",
+      "entry": "官方服务权益",
+      "official": "Changed auto mode to use the server-side classifier by default on a direct Anthropic API connection when telemetry is off (`CLAUDE_CODE_AUTO_MODE_SERVER=0` opts out)",
+      "sourceLines": [
+        5955
+      ]
+    },
+    {
+      "row": 5745,
+      "id": "CC-302-4235007ae1",
+      "version": "2.1.302",
+      "entry": "官方服务权益",
+      "official": "Improved auto mode with the server-side classifier: a conversation too long for the safety check is now compacted, instead of every checked tool call being denied",
+      "sourceLines": [
+        4275
+      ]
+    },
+    {
+      "row": 7353,
+      "id": "CC-326-661ef1e759",
+      "version": "2.1.326",
+      "entry": "官方服务权益",
+      "official": "Changed terminal and VS Code sessions in organizations with the Claude Code + Cowork HIPAA configuration to start in auto mode by default; `disableAutoMode` turns it off",
+      "sourceLines": [
+        2670
+      ]
+    },
+    {
+      "row": 8929,
+      "id": "CC-336-d07cc52f0d",
+      "version": "2.1.336",
+      "entry": "官方服务权益",
+      "official": "Fixed `/passes` and the guest pass notice showing the wrong number of used and remaining passes, and the notice appearing with none left",
+      "sourceLines": [
+        676
+      ]
+    }
+  ],
+  "replay": {
+    "row": 4116,
+    "id": "CC-281-5294176e98",
+    "sourceLines": [
+      6013
+    ],
+    "commit": "eaee8483",
+    "staticVersion": "2.1.333",
+    "static": "ev_500815e17442f2d5e8042ed81d5ed5235d9f1bd59a0679de9bf97ce65f7cd0f7",
+    "ranges": {
+      "mapper": {
+        "offset": 333850737,
+        "bytes": 2471,
+        "sha256": "4db017321d17cee4c305af2b0cac0c84243d6eeca5ff0f860fd44c0b53edae54"
+      },
+      "blocks": {
+        "offset": 332043428,
+        "bytes": 55,
+        "sha256": "307202c1f1bbb9b2ca4d23566abfa6f74e1ee86a15f58263d275277be18b2fcf"
+      },
+      "incoming": {
+        "offset": 314595948,
+        "bytes": 203,
+        "sha256": "9687bc793312a235070195ec9436fb3581496bf5979f937cb13565be356a2a0a"
+      },
+      "substantive": {
+        "offset": 314149408,
+        "bytes": 163,
+        "sha256": "689818f497f85c5e58a94acacc23a42f4fc2b8e9326feb2ae868a25902301171"
+      },
+      "onlyPlaceholder": {
+        "offset": 332042276,
+        "bytes": 219,
+        "sha256": "7b36ce8b865fde1027631eec51d086b3c47b228f405295e1d9419ef98c814845"
+      },
+      "siblingIds": {
+        "offset": 332042690,
+        "bytes": 251,
+        "sha256": "65ede370e2e93be925008ca089e3fa9a1f5af29ee2d309d1bf62025e66cd2c68"
+      },
+      "prune": {
+        "offset": 332043483,
+        "bytes": 733,
+        "sha256": "d7f66a3ea30295ba4a7fc52779cc39bdd5054b3f14d5fee61b9261b0734eddb2"
+      },
+      "promote": {
+        "offset": 332043096,
+        "bytes": 332,
+        "sha256": "fec37de07172cc481167b18f89f1805b2b56797cec4b23493da3d68c214a3e32"
+      }
+    },
+    "observations": {
+      "333-expanded": {
+        "rea": "ev_669e3f2869b76c6f5da7f5cd5cfdf5f9a4d27d59d0ca3dfd777d40bd76179680",
+        "cases": {
+          "array": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "MOSS_LINK_REPLY"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "plain": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "MOSS_LINK_REPLY"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "empty": {
+            "exit": 0,
+            "sent": [
+              []
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "empty-block": {
+            "exit": 0,
+            "sent": [
+              []
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "spaces": {
+            "exit": 0,
+            "sent": [
+              []
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "placeholder": {
+            "exit": 0,
+            "sent": [
+              []
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "sentinel-block": {
+            "exit": 0,
+            "sent": [
+              []
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "sentinel-multi": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "(no content)"
+                  },
+                  {
+                    "type": "text",
+                    "text": "answer"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "array-empty": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "(no content)",
+                    "citations": []
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "multi": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "MOSS_LINK_REPLY"
+                  },
+                  {
+                    "type": "text",
+                    "text": "MOSS_LINK_END"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          }
+        }
+      },
+      "346-expanded": {
+        "rea": "ev_ad57bdf5262d9860cf7c09293c29206a735944d4b64c2dc0491c395431eb2a71",
+        "cases": {
+          "array": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "MOSS_LINK_REPLY"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "plain": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "MOSS_LINK_REPLY"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "empty": {
+            "exit": 0,
+            "sent": [
+              []
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "empty-block": {
+            "exit": 0,
+            "sent": [
+              []
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "spaces": {
+            "exit": 0,
+            "sent": [
+              []
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "placeholder": {
+            "exit": 0,
+            "sent": [
+              []
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "sentinel-block": {
+            "exit": 0,
+            "sent": [
+              []
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "sentinel-multi": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "(no content)"
+                  },
+                  {
+                    "type": "text",
+                    "text": "answer"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "array-empty": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "(no content)",
+                    "citations": []
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "multi": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "MOSS_LINK_REPLY"
+                  },
+                  {
+                    "type": "text",
+                    "text": "MOSS_LINK_END"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          }
+        }
+      },
+      "moss-baseline": {
+        "rea": "ev_6a1b0d5c0dbae4d3db26c78803b9ffa239f0a63fd6c2e8448f25975e542cfafd",
+        "cases": {
+          "array": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "MOSS_LINK_REPLY"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "plain": {
+            "exit": 1,
+            "sent": [],
+            "result": [
+              {
+                "is_error": true,
+                "subtype": "success",
+                "result": "message.message.content.map is not a function",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "empty": {
+            "exit": 1,
+            "sent": [],
+            "result": [
+              {
+                "is_error": true,
+                "subtype": "success",
+                "result": "message.message.content.map is not a function",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "multi": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "MOSS_LINK_REPLY"
+                  },
+                  {
+                    "type": "text",
+                    "text": "MOSS_LINK_END"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          }
+        }
+      },
+      "moss-expanded": {
+        "rea": "ev_05317de20b14fe2e34e4de5015661211848ae332ef15dddb8c67475c10d84f1c",
+        "cases": {
+          "array": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "MOSS_LINK_REPLY"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "plain": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "MOSS_LINK_REPLY"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "empty": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "(no content)"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "empty-block": {
+            "exit": 0,
+            "sent": [
+              []
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "spaces": {
+            "exit": 0,
+            "sent": [
+              []
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "placeholder": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "(no content)"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "sentinel-block": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "(no content)"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "sentinel-multi": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "(no content)"
+                  },
+                  {
+                    "type": "text",
+                    "text": "answer"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "array-empty": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "(no content)",
+                    "citations": []
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "multi": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "MOSS_LINK_REPLY"
+                  },
+                  {
+                    "type": "text",
+                    "text": "MOSS_LINK_END"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          }
+        }
+      },
+      "moss-accepted": {
+        "rea": "ev_f82c499776768d7766ac4317e37fe5db7ac87139d90878f9df9839af5387b545",
+        "cases": {
+          "array": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "MOSS_LINK_REPLY"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "plain": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "MOSS_LINK_REPLY"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "empty": {
+            "exit": 0,
+            "sent": [
+              []
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "empty-block": {
+            "exit": 0,
+            "sent": [
+              []
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "spaces": {
+            "exit": 0,
+            "sent": [
+              []
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "placeholder": {
+            "exit": 0,
+            "sent": [
+              []
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "sentinel-block": {
+            "exit": 0,
+            "sent": [
+              []
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "sentinel-multi": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "(no content)"
+                  },
+                  {
+                    "type": "text",
+                    "text": "answer"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "array-empty": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "(no content)",
+                    "citations": []
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          },
+          "multi": {
+            "exit": 0,
+            "sent": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "MOSS_LINK_REPLY"
+                  },
+                  {
+                    "type": "text",
+                    "text": "MOSS_LINK_END"
+                  }
+                ]
+              ]
+            ],
+            "result": [
+              {
+                "is_error": false,
+                "subtype": "success",
+                "result": "SETUP_FIXTURE_ACK",
+                "errors": null
+              }
+            ],
+            "stderr": ""
+          }
+        }
+      },
+      "333-resume": {
+        "rea": "ev_b84541f6859594400f47189cf4910af7da3e6001ae1724887d61c7f02f01fbc5",
+        "cases": {
+          "healthy": {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_CYCLE",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": ""
+          },
+          "string": {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_CYCLE",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": ""
+          },
+          "empty": {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_CYCLE",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": ""
+          }
+        }
+      },
+      "346-resume": {
+        "rea": "ev_9fb66b9e23b8410a33051fc2247101813e076d8ad991a925fd6d3d39d36f596a",
+        "cases": {
+          "healthy": {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_CYCLE",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": ""
+          },
+          "string": {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_CYCLE",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": ""
+          },
+          "empty": {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_CYCLE",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": ""
+          }
+        }
+      },
+      "moss-resume": {
+        "rea": "ev_64dd0d053793657bb715c1e951da205823d82b1b27a7a0e67864591c4a9e1c00",
+        "cases": {
+          "healthy": {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_CYCLE",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": ""
+          },
+          "string": {
+            "exit": 1,
+            "sent": [],
+            "error": ""
+          },
+          "empty": {
+            "exit": 1,
+            "sent": [],
+            "error": ""
+          }
+        }
+      },
+      "moss-accepted-resume": {
+        "rea": "ev_ac1ebb46e12fa46315ecfee250f0aafa53849632356310c7fda0f39015bd4964",
+        "cases": {
+          "healthy": {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_CYCLE",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": ""
+          },
+          "string": {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_CYCLE",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": ""
+          },
+          "empty": {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_CYCLE",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": ""
+          }
+        }
+      },
+      "desktop-before": {
+        "rea": "ev_950944c4640c2da3363b535dd174b251a0b530f08019dccef430f2dab535bfb6",
+        "cases": {
+          "healthy": {
+            "partialNotice": false,
+            "rootVisible": false,
+            "modelHistory": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_CYCLE",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ]
+          },
+          "plain": {
+            "modelHistory": []
+          },
+          "empty": {
+            "modelHistory": []
+          }
+        }
+      },
+      "desktop-after": {
+        "rea": "ev_bd27815423380e51be0421c85d59d7bb1e01741852772dfd85e4dd2e407e19c4",
+        "cases": {
+          "healthy": {
+            "partialNotice": false,
+            "rootVisible": false,
+            "modelHistory": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_CYCLE",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ]
+          },
+          "plain": {
+            "partialNotice": false,
+            "rootVisible": false,
+            "modelHistory": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_CYCLE",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ]
+          },
+          "empty": {
+            "partialNotice": false,
+            "rootVisible": false,
+            "modelHistory": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_CYCLE",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "desktopBefore": "Healthy session completed. Plain-text session displayed message.message.content.map is not a function. Baseline stopped there; the empty desktop session was not attempted."
+  }
+}
