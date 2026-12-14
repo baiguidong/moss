@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it, mock } from 'bun:test'
 import { randomUUID } from 'crypto'
-import { existsSync, mkdirSync, readFileSync, rmSync } from 'fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 
@@ -18,11 +18,13 @@ mock.module('color-diff-napi', () => ({
 
 import { runWithSessionIdContext } from '../sessionIdContext.js'
 import { asSessionId } from '../../types/ids.js'
+import type { TranscriptMessage } from '../../types/logs.js'
 import type { Message } from '../../types/message.js'
 
 const {
   buildConversationChain,
   flushSessionStorage,
+  loadTranscriptFile,
   recordTranscript,
   removeTranscriptMessage,
   resetProjectForTesting,
@@ -145,4 +147,64 @@ it('reports missing ancestry and cycles, and accepts a real root or a compressio
     expect(buildConversationChain(new Map(chain.map(m => [m.uuid, m])), chain[1]!, () => { warned = true })).toHaveLength(2)
     expect(warned).toBe(expected)
   }
+})
+
+function transcriptEntry(
+  time: number | string,
+  parentUuid: TranscriptMessage['parentUuid'] = null,
+  isSidechain = false,
+): TranscriptMessage {
+  return {
+    ...userMessage('turn'),
+    timestamp: typeof time === 'string' ? time : new Date(time).toISOString(),
+    isSidechain,
+    parentUuid,
+  } as TranscriptMessage
+}
+
+function restoreChain(messages: TranscriptMessage[], leaf: TranscriptMessage) {
+  let incomplete = false
+  const chain = buildConversationChain(new Map(messages.map(m => [m.uuid, m])), leaf, () => { incomplete = true })
+  return { chain, incomplete }
+}
+
+it('recovers a missing parent within five seconds on the same side of the transcript', () => {
+  const root = transcriptEntry(0)
+  const equalTime = transcriptEntry(0)
+  const side = transcriptEntry(4_800, null, true)
+  const snapshot = { ...transcriptEntry(4_900), type: 'system', subtype: 'file_snapshot' } as TranscriptMessage
+  const future = transcriptEntry(5_001)
+  const invalid = transcriptEntry('bad')
+  const leaf = transcriptEntry(5_000, randomUUID())
+  const messages = [root, equalTime, side, snapshot, future, invalid]
+  expect(restoreChain([...messages, leaf], leaf)).toEqual({ chain: [root, leaf], incomplete: false })
+  for (const time of [5_001, 'unknown']) {
+    const expired = transcriptEntry(time, randomUUID())
+    expect(restoreChain([root, expired], expired)).toEqual({ chain: [expired], incomplete: true })
+  }
+})
+
+it('skips already visited candidates across repeated breaks at the same timestamp', () => {
+  const older = transcriptEntry(0)
+  const turns = Array.from({ length: 12 }, () => transcriptEntry(100, randomUUID()))
+  const leaf = transcriptEntry(150, randomUUID())
+  expect(restoreChain([older, ...turns, leaf], leaf)).toEqual({
+    chain: [older, ...[...turns].reverse(), leaf],
+    incomplete: false,
+  })
+})
+
+it('keeps timestamp candidates when prefiltering a large transcript encounters a missing parent', async () => {
+  const sessionId = randomUUID()
+  const file = join(baseDir, sessionId + '.jsonl')
+  const root = transcriptEntry(0)
+  const reply = transcriptEntry(100, root.uuid)
+  const leaf = transcriptEntry(200, randomUUID())
+  const rows = [root, reply, leaf].map(({ parentUuid, isSidechain, ...message }) => ({
+    parentUuid, isSidechain, ...message, sessionId,
+  }))
+  const padding = 'x'.repeat(6 * 1024 * 1024)
+  writeFileSync(file, rows.map((row, i) => JSON.stringify(i === 0 ? { ...row, padding } : row)).join('\n') + '\n')
+  const { messages } = await loadTranscriptFile(file)
+  expect(buildConversationChain(messages, messages.get(leaf.uuid)!).map(m => m.uuid)).toEqual([root.uuid, reply.uuid, leaf.uuid])
 })

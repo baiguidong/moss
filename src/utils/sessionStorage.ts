@@ -1885,6 +1885,67 @@ function findLatestMessage<T extends { timestamp: string }>(
   return latest
 }
 
+type TranscriptTimeIndex = {
+  entries: Array<{ time: number; message: TranscriptMessage }>
+  previous: Int32Array
+}
+
+// Only built when a parent link breaks. Equal timestamps prefer the first
+// message written to the transcript, including when there are multiple gaps.
+function findTimestampParent(
+  indexes: Map<boolean, TranscriptTimeIndex>,
+  messages: Map<UUID, TranscriptMessage>,
+  current: TranscriptMessage,
+  seen: Set<UUID>,
+): TranscriptMessage | undefined {
+  const time = new Date(current.timestamp).getTime()
+  if (Number.isNaN(time)) return undefined
+  let index = indexes.get(current.isSidechain)
+  if (!index) {
+    const entries: TranscriptTimeIndex['entries'] = []
+    for (const message of messages.values()) {
+      if (message.isSidechain !== current.isSidechain || seen.has(message.uuid)) continue
+      if (message.type === 'system' && message.subtype === 'file_snapshot') continue
+      const candidateTime = new Date(message.timestamp).getTime()
+      if (!Number.isNaN(candidateTime)) entries.push({ time: candidateTime, message })
+    }
+    entries.reverse().sort((a, b) => a.time - b.time)
+    index = { entries, previous: Int32Array.from(entries.keys()) }
+    indexes.set(current.isSidechain, index)
+  }
+
+  const { entries, previous } = index
+  let low = 0
+  let high = entries.length
+  while (low < high) {
+    const mid = Math.floor((low + high) / 2)
+    if (entries[mid]!.time <= time) low = mid + 1
+    else high = mid
+  }
+  // Skip entries consumed since the index was built. Compress the path so
+  // repeated breaks at the same timestamp don't rescan the same messages.
+  let candidate = low - 1
+  while (candidate >= 0) {
+    const prior = previous[candidate]!
+    if (prior < candidate) {
+      candidate = prior
+    } else if (seen.has(entries[candidate]!.message.uuid)) {
+      previous[candidate] = candidate - 1
+      candidate--
+    } else {
+      break
+    }
+  }
+  let cursor = low - 1
+  while (cursor > candidate) {
+    const prior = previous[cursor]!
+    previous[cursor] = candidate
+    cursor = prior
+  }
+  const entry = entries[candidate]
+  return entry && time - entry.time <= 5_000 ? entry.message : undefined
+}
+
 /**
  * Builds a conversation chain from a leaf message to root
  * @param messages Map of all messages
@@ -1898,6 +1959,7 @@ export function buildConversationChain(
 ): TranscriptMessage[] {
   const transcript: TranscriptMessage[] = []
   const seen = new Set<UUID>()
+  let timeIndexes: Map<boolean, TranscriptTimeIndex> | undefined
   let currentMsg: TranscriptMessage | undefined = leafMessage
   let reachedSummary = false
   while (currentMsg) {
@@ -1914,8 +1976,13 @@ export function buildConversationChain(
     }
     seen.add(currentMsg.uuid)
     transcript.push(currentMsg)
-    const parent: TranscriptMessage | undefined = currentMsg.parentUuid ? messages.get(currentMsg.parentUuid) : undefined
-    if (currentMsg.parentUuid && !parent && !reachedSummary) onIncomplete?.()
+    if (!currentMsg.parentUuid) break
+    let parent: TranscriptMessage | undefined = messages.get(currentMsg.parentUuid)
+    if (!parent) {
+      timeIndexes ??= new Map()
+      parent = findTimestampParent(timeIndexes, messages, currentMsg, seen)
+      if (!parent && !reachedSummary) onIncomplete?.()
+    }
     currentMsg = parent
   }
   transcript.reverse()
@@ -3149,6 +3216,8 @@ function walkChainBeforeParse(buf: Buffer): Buffer {
   const TS_SUFFIX_LEN = TS_SUFFIX.length
   const PREFIX_LEN = PARENT_PREFIX.length
   const KEY_LEN = UUID_KEY.length
+  const NULL_PARENT = Buffer.from('null')
+  const invalidParentOffset = -2
 
   // Stride-3 flat index of transcript messages: [lineStart, lineEnd, parentStart].
   // parentStart is the byte offset of the parent uuid's first char, or -1 for null.
@@ -3169,8 +3238,10 @@ function walkChainBeforeParse(buf: Buffer): Buffer {
       buf.compare(PARENT_PREFIX, 0, PREFIX_LEN, pos, pos + PREFIX_LEN) === 0
     ) {
       // `{"parentUuid":null,` or `{"parentUuid":"<36 chars>",`
-      const parentStart =
-        buf[pos + PREFIX_LEN] === QUOTE ? pos + PREFIX_LEN + 1 : -1
+      const valueStart = pos + PREFIX_LEN
+      let parentStart = invalidParentOffset
+      if (buf[valueStart] === QUOTE) parentStart = valueStart + 1
+      else if (buf.subarray(valueStart, valueStart + NULL_PARENT.length).equals(NULL_PARENT)) parentStart = -1
       // The top-level uuid is immediately followed by `","timestamp":"` in
       // user/assistant/attachment entries (the create* helpers put them
       // adjacent; both always defined). But the suffix is NOT unique:
@@ -3245,9 +3316,9 @@ function walkChainBeforeParse(buf: Buffer): Buffer {
   if (leafSlot < 0) return buf
 
   // Walk parentUuid to root. Collect kept-message line starts and sum their
-  // byte lengths so we can decide whether the concat is worth it. A dangling
-  // parent (uuid not in file) is the normal termination for forked sessions
-  // and post-boundary chains -- same semantics as buildConversationChain.
+  // byte lengths so we can decide whether the concat is worth it. When a
+  // parent is missing or malformed, keep the buffer so the parsed chain walk
+  // can look for a timestamp predecessor or report the incomplete history.
   // Correctness against index poisoning rests on the timestamp suffix check
   // above: a nested `"uuid":"` match without the suffix never becomes uk.
   const seen = new Set<number>()
@@ -3260,9 +3331,11 @@ function walkChainBeforeParse(buf: Buffer): Buffer {
     chain.add(msgIdx[slot]!)
     chainBytes += msgIdx[slot + 1]! - msgIdx[slot]!
     const parentStart = msgIdx[slot + 2]!
+    if (parentStart === invalidParentOffset) return buf
     if (parentStart < 0) break
     const parent = buf.toString('latin1', parentStart, parentStart + UUID_LEN)
     slot = uuidToSlot.get(parent)
+    if (slot === undefined) return buf
   }
 
   // parseJSONL cost scales with bytes, not entry count. A session can have
