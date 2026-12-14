@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
-import { link, lstat, open, rename, unlink, writeFile } from 'node:fs/promises'
-import { dirname, join } from 'node:path'
-import { getCwd } from './cwd.js'
+import { link, lstat, mkdir, open, rename, unlink, writeFile } from 'node:fs/promises'
+import { dirname, extname, join } from 'node:path'
+import { expandPath } from './path.js'
 import { getErrnoCode, isENOENT } from './errors.js'
 
 export class ExportFileExistsError extends Error {
@@ -11,11 +11,11 @@ export class ExportFileExistsError extends Error {
 }
 
 export function getExportFilePath(filename: string): string {
-  const name = filename.endsWith('.txt') ? filename : filename.replace(/\.[^.]+$/, '') + '.txt'
-  return join(getCwd(), name)
+  return expandPath(extname(filename) ? filename : filename + '.txt')
 }
 
 export async function saveConversationExport(filepath: string, content: string, overwrite = false): Promise<void> {
+  await mkdir(dirname(filepath), { recursive: true })
   const existing = await lstat(filepath).catch(error => {
     if (!isENOENT(error)) throw error
     return undefined
