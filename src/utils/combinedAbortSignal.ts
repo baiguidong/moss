@@ -14,7 +14,7 @@ import { createAbortController } from './abortController.js'
  */
 export function createCombinedAbortSignal(
   signal: AbortSignal | undefined,
-  opts?: { signalB?: AbortSignal; timeoutMs?: number },
+  opts?: { signalB?: AbortSignal; timeoutMs?: number; refTimer?: boolean },
 ): { signal: AbortSignal; cleanup: () => void } {
   const { signalB, timeoutMs } = opts ?? {}
   const combined = createAbortController()
@@ -32,7 +32,7 @@ export function createCombinedAbortSignal(
 
   if (timeoutMs !== undefined) {
     timer = setTimeout(abortCombined, timeoutMs)
-    timer.unref?.()
+    if (!opts?.refTimer) timer.unref?.()
   }
   signal?.addEventListener('abort', abortCombined)
   signalB?.addEventListener('abort', abortCombined)

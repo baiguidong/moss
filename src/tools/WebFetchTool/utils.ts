@@ -1,6 +1,7 @@
 import axios, { type AxiosResponse } from 'axios'
 import { LRUCache } from 'lru-cache'
 import { queryFastModel } from '../../services/api/claude.js'
+import { createCombinedAbortSignal } from '../../utils/combinedAbortSignal.js'
 import { AbortError } from '../../utils/errors.js'
 import { getWebFetchUserAgent } from '../../utils/http.js'
 import { logError } from '../../utils/log.js'
@@ -109,6 +110,15 @@ const MAX_HTTP_CONTENT_LENGTH = 10 * 1024 * 1024
 // Timeout for the main HTTP fetch request (60 seconds).
 // Prevents hanging indefinitely on slow/unresponsive servers.
 const FETCH_TIMEOUT_MS = 60_000
+const DEFAULT_FETCH_DEADLINE_MS = 300_000
+const MAX_TIMER_MS = 2_147_483_647
+
+function getWebFetchDeadlineMs(): number {
+  const value = process.env.CLAUDE_CODE_WEBFETCH_DEADLINE_MS?.trim()
+  if (!value || !/^[+-]?\d+$/.test(value)) return DEFAULT_FETCH_DEADLINE_MS
+  const ms = Number(value)
+  return Number.isFinite(ms) && ms >= 0 ? Math.min(ms, MAX_TIMER_MS) : DEFAULT_FETCH_DEADLINE_MS
+}
 
 // Cap same-host redirect hops. Without this a malicious server can return
 // a redirect loop (/a → /b → /a …) and the per-request FETCH_TIMEOUT_MS
@@ -249,6 +259,32 @@ export async function getWithPermittedRedirects(
   redirectChecker: (originalUrl: string, redirectUrl: string) => boolean,
   depth = 0,
 ): Promise<AxiosResponse<ArrayBuffer> | RedirectInfo> {
+  const deadlineMs = getWebFetchDeadlineMs()
+  const deadline = createCombinedAbortSignal(signal, {
+    timeoutMs: deadlineMs || undefined,
+    refTimer: true,
+  })
+  try {
+    return await fetchFollowingRedirects(url, deadline.signal, redirectChecker, depth)
+  } catch (error) {
+    if (axios.isCancel(error) && deadline.signal.aborted && !signal.aborted) {
+      throw Object.assign(new Error(`Fetch did not complete within the ${deadlineMs / 1000}s deadline`), {
+        name: 'WebFetchTransportError',
+        code: 'EDEADLINE',
+      })
+    }
+    throw error
+  } finally {
+    deadline.cleanup()
+  }
+}
+
+async function fetchFollowingRedirects(
+  url: string,
+  signal: AbortSignal,
+  redirectChecker: (originalUrl: string, redirectUrl: string) => boolean,
+  depth: number,
+): Promise<AxiosResponse<ArrayBuffer> | RedirectInfo> {
   if (depth > MAX_REDIRECTS) {
     throw new Error(`Too many redirects (exceeded ${MAX_REDIRECTS})`)
   }
@@ -280,7 +316,7 @@ export async function getWithPermittedRedirects(
 
       if (redirectChecker(url, redirectUrl)) {
         // Recursively follow the permitted redirect
-        return getWithPermittedRedirects(
+        return fetchFollowingRedirects(
           redirectUrl,
           signal,
           redirectChecker,

@@ -1,5 +1,5 @@
 import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
-import axios, { AxiosError } from 'axios'
+import axios, { AxiosError, CanceledError } from 'axios'
 import { readFile, unlink } from 'node:fs/promises'
 import { WebFetchTool } from './WebFetchTool.js'
 import { clearWebFetchCache, getMarkdownPage, getURLMarkdownContent } from './utils.js'
@@ -77,6 +77,51 @@ test('cross-host redirects preserve the requested cursor for the next permission
   expect(data.result).toContain('https://example.org/page')
   expect(data.result).toContain('offset: 73')
   expect(calls).toBe(1)
+})
+
+test('WebFetch shares one deadline across redirect hops and preserves caller cancellation', async () => {
+  const previous = process.env.CLAUDE_CODE_WEBFETCH_DEADLINE_MS
+  const requests: AbortSignal[] = []
+  axios.defaults.adapter = async config => {
+    const signal = config.signal as AbortSignal
+    requests.push(signal)
+    if (config.url === input.url) {
+      throw new AxiosError('Redirect', undefined, config, undefined, {
+        config, status: 302, statusText: 'Found', headers: { location: '/delayed' }, data: '',
+      })
+    }
+    await new Promise<void>((resolve, reject) => {
+      const timer = setTimeout(resolve, 125)
+      signal.addEventListener('abort', () => {
+        clearTimeout(timer)
+        reject(new CanceledError())
+      }, { once: true })
+    })
+    return { config, status: 200, statusText: 'OK', headers: {}, data: Buffer.from('ok') }
+  }
+  try {
+    process.env.CLAUDE_CODE_WEBFETCH_DEADLINE_MS = '35'
+    await expect(getURLMarkdownContent(input.url, new AbortController())).rejects.toMatchObject({
+      code: 'EDEADLINE', message: 'Fetch did not complete within the 0.035s deadline',
+    })
+    expect(requests).toHaveLength(2)
+    expect(requests[0]).toBe(requests[1])
+
+    for (const override of [' +0 ', '-1', '5ms']) {
+      process.env.CLAUDE_CODE_WEBFETCH_DEADLINE_MS = override
+      clearWebFetchCache()
+      expect(await getURLMarkdownContent(input.url, new AbortController())).toMatchObject({ content: 'ok' })
+    }
+    clearWebFetchCache()
+    process.env.CLAUDE_CODE_WEBFETCH_DEADLINE_MS = '500'
+    const caller = new AbortController()
+    const pending = getURLMarkdownContent(input.url, caller)
+    setTimeout(() => caller.abort(), 10)
+    await expect(pending).rejects.toMatchObject({ code: 'ERR_CANCELED' })
+  } finally {
+    if (previous === undefined) delete process.env.CLAUDE_CODE_WEBFETCH_DEADLINE_MS
+    else process.env.CLAUDE_CODE_WEBFETCH_DEADLINE_MS = previous
+  }
 })
 
 test('a binary response retains the complete attachment on a continuation request', async () => {
