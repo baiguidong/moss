@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { ToolUseContext } from '../../Tool.js'
 import { createFileStateCacheWithSizeLimit } from '../../utils/fileStateCache.js'
+import { readNotebook } from '../../utils/notebook.js'
 import { NotebookEditTool } from './NotebookEditTool.js'
 
 let dir: string
@@ -40,4 +41,12 @@ test('converting notebook cells preserves metadata, drops type-specific fields a
   expect(JSON.parse(await readFile(path, 'utf8')).cells[0]).toStrictEqual({
     id: 'original', source: 'updated', metadata: { tags: ['retain'] }, cell_type: 'markdown',
   })
+})
+
+test('Read and NotebookEdit preserve UTF-8 BOM notebooks', async () => {
+  await writeFile(path, '\uFEFF' + notebook())
+  expect((await readNotebook(path))[0].source).toBe('prior')
+  await edit()
+  expect((await readFile(path)).subarray(0, 3)).toEqual(Buffer.from([0xef, 0xbb, 0xbf]))
+  expect((await readNotebook(path))[0].source).toBe('updated')
 })

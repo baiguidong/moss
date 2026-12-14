@@ -158,6 +158,10 @@ function getToolResultFromCell(cell: NotebookCellSource) {
   return [contentResult, ...(outputResults ?? [])]
 }
 
+export function stripNotebookBOM(content: string): string {
+  return content.startsWith('\uFEFF') ? content.slice(1) : content
+}
+
 /**
  * Reads and parses a Jupyter notebook file into processed cell data
  */
@@ -165,7 +169,7 @@ async function loadNotebook(notebookPath: string) {
   const fullPath = expandPath(notebookPath)
   const buffer = await getFsImplementation().readFileBytes(fullPath)
   const content = buffer.toString('utf-8')
-  return jsonParse(content) as NotebookContent
+  return jsonParse(stripNotebookBOM(content)) as NotebookContent
 }
 
 export async function readNotebookRange(notebookPath: string, offset = 1, limit?: number) {

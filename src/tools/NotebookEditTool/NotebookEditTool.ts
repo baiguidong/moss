@@ -13,7 +13,7 @@ import { getFileModificationTime, writeTextContent } from '../../utils/file.js'
 import { readFileSyncWithMetadata } from '../../utils/fileRead.js'
 import { safeParseJSON } from '../../utils/json.js'
 import { lazySchema } from '../../utils/lazySchema.js'
-import { parseCellId } from '../../utils/notebook.js'
+import { parseCellId, stripNotebookBOM } from '../../utils/notebook.js'
 import { checkWritePermissionForTool } from '../../utils/permissions/filesystem.js'
 import type { PermissionDecision } from '../../utils/permissions/PermissionResult.js'
 import { jsonParse, jsonStringify } from '../../utils/slowOperations.js'
@@ -243,7 +243,7 @@ export const NotebookEditTool = buildTool({
       }
       throw e
     }
-    const notebook = safeParseJSON(content) as NotebookContent | null
+    const notebook = safeParseJSON(stripNotebookBOM(content)) as NotebookContent | null
     if (!notebook) {
       return {
         result: false,
@@ -332,7 +332,7 @@ export const NotebookEditTool = buildTool({
       // any subsequent call() with the same file content.
       let notebook: NotebookContent
       try {
-        notebook = jsonParse(content) as NotebookContent
+        notebook = jsonParse(stripNotebookBOM(content)) as NotebookContent
       } catch {
         return {
           data: {
@@ -439,7 +439,8 @@ export const NotebookEditTool = buildTool({
       }
       // Write back to file
       const IPYNB_INDENT = 1
-      const updatedContent = jsonStringify(notebook, null, IPYNB_INDENT)
+      const bom = content.startsWith('\uFEFF') ? '\uFEFF' : ''
+      const updatedContent = bom + jsonStringify(notebook, null, IPYNB_INDENT)
       writeTextContent(fullPath, updatedContent, encoding, lineEndings)
       // Update readFileState with post-write mtime (matches FileEditTool/
       // FileWriteTool). offset:undefined breaks FileReadTool's dedup match —
