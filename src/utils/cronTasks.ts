@@ -64,6 +64,7 @@ export type CronTask = {
    * CLI uses it at runtime only; project-file tasks are implicitly durable.
    */
   durable?: boolean
+  plugin?: string
   ownerSessionId?: string
   desktopHostId?: string
   enabled?: boolean
@@ -107,7 +108,13 @@ export async function readCronTasks(dir?: string): Promise<CronTask[]> {
 export const CRON_FILE_UNREADABLE =
   'The scheduled tasks file (.moss/scheduled_tasks.json) could not be read as a list of tasks, so it was not changed. Check or repair that file, then try again.'
 
-async function readProjectCronTasks(dir?: string): Promise<CronTask[] | null> {
+function canPreserveSkippedEntry(value: unknown, depth = 1): boolean {
+  if (value === null || typeof value !== 'object') return true
+  if (depth > 16) return false
+  return Object.values(value).every(child => canPreserveSkippedEntry(child, depth + 1))
+}
+
+async function readProjectCronTasks(dir?: string, skipped?: unknown[]): Promise<CronTask[] | null> {
   const fs = getFsImplementation()
   let raw: string
   try {
@@ -126,6 +133,11 @@ async function readProjectCronTasks(dir?: string): Promise<CronTask[] | null> {
 
   const out: CronTask[] = []
   for (const t of file.tasks) {
+    const plugin: unknown = (t as { plugin?: unknown } | null)?.plugin
+    if (plugin !== undefined && (
+      typeof plugin !== 'string' || !plugin || plugin.length > 256 ||
+      /[\p{Cc}\u200E\u200F\u202A-\u202E\u2066-\u2069]/u.test(plugin)
+    )) continue
     if (
       !t ||
       typeof t.id !== 'string' ||
@@ -133,15 +145,15 @@ async function readProjectCronTasks(dir?: string): Promise<CronTask[] | null> {
       typeof t.prompt !== 'string' ||
       typeof t.createdAt !== 'number'
     ) {
-      logForDebugging(
-        `[ScheduledTasks] skipping malformed task: ${jsonStringify(t)}`,
-      )
+      logForDebugging('[ScheduledTasks] skipping malformed task')
+      if (skipped && canPreserveSkippedEntry(t)) skipped.push(t)
       continue
     }
     if (!parseCronExpression(t.cron)) {
       logForDebugging(
         `[ScheduledTasks] skipping task ${t.id} with invalid cron '${t.cron}'`,
       )
+      if (skipped && canPreserveSkippedEntry(t)) skipped.push(t)
       continue
     }
     out.push({
@@ -149,6 +161,7 @@ async function readProjectCronTasks(dir?: string): Promise<CronTask[] | null> {
       cron: t.cron,
       prompt: t.prompt,
       createdAt: t.createdAt,
+      ...(typeof plugin === 'string' ? { plugin } : {}),
       ...(typeof t.lastFiredAt === 'number'
         ? { lastFiredAt: t.lastFiredAt }
         : {}),
@@ -184,6 +197,7 @@ export function hasCronTasksSync(dir?: string): boolean {
 export async function writeCronTasks(
   tasks: CronTask[],
   dir?: string,
+  skipped: readonly unknown[] = [],
 ): Promise<void> {
   const root = dir ?? getProjectRoot()
   await mkdir(join(root, '.moss'), { recursive: true })
@@ -193,11 +207,16 @@ export async function writeCronTasks(
   const body: CronFile = {
     tasks: tasks.map(({ durable: _durable, ...rest }) => rest),
   }
-  await writeFile(
-    getCronFilePath(root),
-    jsonStringify(body, null, 2) + '\n',
-    'utf-8',
-  )
+  let serialized: string | undefined
+  if (skipped.length) {
+    const combined = { tasks: [...body.tasks, ...skipped] }
+    const maxBytes = 1024 * 1024
+    if (Buffer.byteLength(jsonStringify(combined)) < maxBytes) {
+      const pretty = jsonStringify(combined, null, 2) + '\n'
+      if (Buffer.byteLength(pretty) <= maxBytes) serialized = pretty
+    }
+  }
+  await writeFile(getCronFilePath(root), serialized ?? jsonStringify(body, null, 2) + '\n', 'utf-8')
 }
 
 /**
@@ -257,10 +276,11 @@ export async function addCronTask(
     return id
   }
   const root = getProjectRoot()
-  const tasks = await readProjectCronTasks(root)
+  const skipped: unknown[] = []
+  const tasks = await readProjectCronTasks(root, skipped)
   if (!tasks) throw new Error(CRON_FILE_UNREADABLE)
   tasks.push(task)
-  await writeCronTasks(tasks, root)
+  await writeCronTasks(tasks, root, skipped)
   // Also write to global file so apps can list all tasks
   await addCronTaskToGlobalFile(task)
   return id
@@ -305,11 +325,12 @@ export async function removeCronTasks(
   }
   const idSet = new Set(ids)
   const root = dir ?? getProjectRoot()
-  const tasks = await readProjectCronTasks(root)
+  const skipped: unknown[] = []
+  const tasks = await readProjectCronTasks(root, skipped)
   if (!tasks) throw new Error(CRON_FILE_UNREADABLE)
   const remaining = tasks.filter(t => !idSet.has(t.id))
   if (remaining.length === tasks.length) return
-  await writeCronTasks(remaining, root)
+  await writeCronTasks(remaining, root, skipped)
   // Also remove from global file so apps see accurate list
   await removeCronTasksFromGlobalFile(ids)
 }
@@ -332,7 +353,10 @@ export async function markCronTasksFired(
 ): Promise<void> {
   if (ids.length === 0) return
   const idSet = new Set(ids)
-  const tasks = await readCronTasks(dir)
+  const root = dir ?? getProjectRoot()
+  const skipped: unknown[] = []
+  const tasks = await readProjectCronTasks(root, skipped)
+  if (!tasks) return
   let changed = false
   for (const t of tasks) {
     if (idSet.has(t.id)) {
@@ -341,7 +365,7 @@ export async function markCronTasksFired(
     }
   }
   if (!changed) return
-  await writeCronTasks(tasks, dir)
+  await writeCronTasks(tasks, root, skipped)
 }
 
 /**

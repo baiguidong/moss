@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { asSessionId } from '../types/ids.js'
 import { runWithSessionIdContext, runWithSessionContextOverridesGenerator } from './sessionIdContext.js'
-import { addCronTask, getCronFilePath, listAllCronTasks, nextCronRunMs, removeCronTasks } from './cronTasks.js'
+import { addCronTask, getCronFilePath, listAllCronTasks, markCronTasksFired, nextCronRunMs, removeCronTasks } from './cronTasks.js'
 import { readCronTaskStore, updateCronTaskStore } from '../../shared/cron-task-store.mjs'
 import { CronListTool } from '../tools/ScheduleCronTool/CronListTool.js'
 import { CronCreateTool } from '../tools/ScheduleCronTool/CronCreateTool.js'
@@ -46,6 +46,21 @@ test('a durable cron edit preserves an unreadable project file and session tasks
     const durableId = await create(true)
     expect(JSON.parse(await readFile(file, 'utf8')).tasks.map((t: { id: string }) => t.id)).toEqual([durableId])
   }, { kind: 'session', sessionId: 'cron-repair' }, { MOSS_CONFIG_DIR: f.root }), f.root)
+})
+
+test('saving a project schedule keeps editable mistakes on disk without scheduling them', async () => {
+  const f = await setup()
+  const file = getCronFilePath(f.root)
+  await mkdir(join(f.root, '.moss'))
+  const task = { id: 'valid', cron: '0 9 * * *', prompt: 'reminder', createdAt: 1, plugin: 'reminders' }
+  const typo = { ...task, id: 'repair', cron: '0 nine * * *', note: 'keep' }
+  const skipped = [typo, null]
+  await writeFile(file, JSON.stringify({ tasks: [typo, task, null] }))
+  expect((await listAllCronTasks(f.root)).map(t => t.id)).toEqual(['valid'])
+  await markCronTasksFired(['valid'], 10, f.root)
+  expect(JSON.parse(await readFile(file, 'utf8')).tasks).toEqual([{ ...task, lastFiredAt: 10 }, ...skipped])
+  await f.scope('one', () => removeCronTasks(['valid'], f.root))
+  expect(JSON.parse(await readFile(file, 'utf8')).tasks).toEqual(skipped)
 })
 
 describe('desktop cron storage', () => {
