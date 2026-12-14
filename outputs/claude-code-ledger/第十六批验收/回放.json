@@ -1,0 +1,496 @@
+{
+  "source": {
+    "commit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+    "sha256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+    "entries": 10182,
+    "issues": 10157,
+    "releases": 218
+  },
+  "rewind": {
+    "id": "CC-260-68bcfaeaa7",
+    "commit": "9340f026",
+    "static": "ev_9625f8e0608a8f9a76d01a3e6ed0abf84f85d7032f436b4ec5bd3f3b600ed2fe",
+    "ranges": [
+      {
+        "version": "260",
+        "section": "collect",
+        "offset": 163230449,
+        "bytes": 1181,
+        "sha256": "2ae33c340d433115ab58682db7a10c26d3084d052a7e89dd97f35769ac5cdf9e"
+      },
+      {
+        "version": "260",
+        "section": "evict",
+        "offset": 179955596,
+        "bytes": 187,
+        "sha256": "b2bc2040966064d27e7a15497f4382c25c2e28bbcf5d3eaa3d2c29489125860b"
+      },
+      {
+        "version": "260",
+        "section": "rewind",
+        "offset": 180100202,
+        "bytes": 36,
+        "sha256": "9858483c3bf03cb8281669b126c1e690582a4dd76fd7229e081b652151d9b11d"
+      },
+      {
+        "version": "333",
+        "section": "collect",
+        "offset": 333920311,
+        "bytes": 1855,
+        "sha256": "17e451288f07216b1762042999c17df267cfb202df70e809793b65e304acc601"
+      },
+      {
+        "version": "333",
+        "section": "evict",
+        "offset": 353989831,
+        "bytes": 253,
+        "sha256": "015bae434bb000fa0e6ffa65ea66c55b1aea9093e38c2103c108a6534603b2a4"
+      },
+      {
+        "version": "333",
+        "section": "rewind",
+        "offset": 354320487,
+        "bytes": 36,
+        "sha256": "8a176e033e12f72018655d788bc6874cfa7f36f6e6585a031e66402946980853"
+      }
+    ],
+    "dist260": {
+      "version": "2.1.260",
+      "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/-/claude-code-darwin-arm64-2.1.260.tgz",
+      "verifiedIntegrity": "sha512-rhLCelO/hob3gj5qHEdDTWd+QQzr5JOT10VY86YdRFmLObm4+JSvDDVvkySlpyGThf+2iZDLrGJuSUfnTOwF5w==",
+      "bytes": 86819946,
+      "binarySha256": "3c269f66801028823e24a63ced9fdd3988cb86cf85fccd9f03f87e463b9d3e3c"
+    },
+    "runs": {
+      "260-official2": {
+        "rea": "ev_f66217779b8c48015ac72e92a308e0e0a1a7163f03fa4fec61e0ff1ea85aa866",
+        "firstRequestAfterRewind": {
+          "keptExternal": true,
+          "discardedExternal": false,
+          "keptTurn": true,
+          "oldTurn": false,
+          "toolResults": [
+            "keep-write",
+            "keep-read"
+          ]
+        },
+        "receipts": {
+          "keep-write": "File created successfully at: kept.txt (file state is current in your context — no need to Read it back)",
+          "keep-read": "1\tPLAIN_FIXTURE_CONTENT",
+          "drop-write": "File created successfully at: discarded.txt (file state is current in your context — no need to Read it back)",
+          "drop-read1": "Wasted call — file unchanged since your last Read. Refer to that earlier tool_result instead.",
+          "drop-read2": "Wasted call — file unchanged since your last Read. Refer to that earlier tool_result instead.",
+          "check-kept": "Wasted call — file unchanged since your last Read. Refer to that earlier tool_result instead.",
+          "check-discarded": "1\tEXTERNAL_DISCARDED"
+        }
+      },
+      "346-official2": {
+        "rea": "ev_595d614f78059718df57e581352f118eca241c9af90d3bfd70885648c82b75cd",
+        "firstRequestAfterRewind": {
+          "keptExternal": true,
+          "discardedExternal": false,
+          "keptTurn": true,
+          "oldTurn": false,
+          "toolResults": [
+            "keep-write",
+            "keep-read"
+          ]
+        },
+        "receipts": {
+          "keep-write": "File created successfully at: kept.txt (file state is current in your context — no need to Read it back)",
+          "keep-read": "1\tPLAIN_FIXTURE_CONTENT",
+          "drop-write": "File created successfully at: discarded.txt (file state is current in your context — no need to Read it back)",
+          "drop-read1": "1\tPLAIN_FIXTURE_CONTENT",
+          "drop-read2": "1\tPLAIN_FIXTURE_CONTENT",
+          "check-kept": "1\tEXTERNAL_KEPT",
+          "check-discarded": "1\tEXTERNAL_DISCARDED"
+        }
+      },
+      "moss-base2": {
+        "rea": "ev_e7c98eecc26e8f4e23af40dfb529f822ce44acfed5bdaa8c3058e6de7bd929e1",
+        "firstRequestAfterRewind": {
+          "keptExternal": true,
+          "discardedExternal": true,
+          "keptTurn": true,
+          "oldTurn": false,
+          "toolResults": [
+            "keep-write",
+            "keep-read"
+          ]
+        },
+        "receipts": {
+          "keep-write": "File created successfully at: kept.txt",
+          "keep-read": "1\tPLAIN_FIXTURE_CONTENT",
+          "drop-write": "File created successfully at: discarded.txt",
+          "drop-read1": "1\tPLAIN_FIXTURE_CONTENT",
+          "drop-read2": "1\tPLAIN_FIXTURE_CONTENT",
+          "check-kept": "1\tEXTERNAL_KEPT",
+          "check-discarded": "1\tEXTERNAL_DISCARDED"
+        }
+      },
+      "desktop-base4": {
+        "rea": "ev_9103eaf89f41245bc9666abfdc6731eb6495d6377df5608a333decd323639a8c",
+        "firstRequestAfterRewind": {
+          "keptExternal": true,
+          "discardedExternal": true,
+          "keptTurn": true,
+          "oldTurn": false,
+          "toolResults": [
+            "keep-write",
+            "keep-read"
+          ]
+        },
+        "receipts": {
+          "keep-write": "File created successfully at: kept.txt",
+          "keep-read": "1\tPLAIN_FIXTURE_CONTENT",
+          "drop-write": "File created successfully at: discarded.txt",
+          "drop-read1": "1\tPLAIN_FIXTURE_CONTENT",
+          "drop-read2": "1\tPLAIN_FIXTURE_CONTENT",
+          "check-kept": "1\tEXTERNAL_KEPT",
+          "check-discarded": "1\tEXTERNAL_DISCARDED"
+        }
+      },
+      "moss-fix2": {
+        "rea": "ev_4cc3f7ee6115015041489e4f85b5b40f17e2a3f78a8264d72cd5c8ebae721dc9",
+        "firstRequestAfterRewind": {
+          "keptExternal": true,
+          "discardedExternal": false,
+          "keptTurn": true,
+          "oldTurn": false,
+          "toolResults": [
+            "keep-write",
+            "keep-read"
+          ]
+        },
+        "receipts": {
+          "keep-write": "File created successfully at: kept.txt",
+          "keep-read": "1\tPLAIN_FIXTURE_CONTENT",
+          "drop-write": "File created successfully at: discarded.txt",
+          "drop-read1": "1\tPLAIN_FIXTURE_CONTENT",
+          "drop-read2": "1\tPLAIN_FIXTURE_CONTENT",
+          "check-kept": "1\tEXTERNAL_KEPT",
+          "check-discarded": "1\tEXTERNAL_DISCARDED"
+        }
+      },
+      "desktop-fix4": {
+        "rea": "ev_f240cd8680d1c44bb686ddcf415575382d7de5310921765bf9ba99e0962fe5fe",
+        "firstRequestAfterRewind": {
+          "keptExternal": true,
+          "discardedExternal": false,
+          "keptTurn": true,
+          "oldTurn": false,
+          "toolResults": [
+            "keep-write",
+            "keep-read"
+          ]
+        },
+        "receipts": {
+          "keep-write": "File created successfully at: kept.txt",
+          "keep-read": "1\tPLAIN_FIXTURE_CONTENT",
+          "drop-write": "File created successfully at: discarded.txt",
+          "drop-read1": "1\tPLAIN_FIXTURE_CONTENT",
+          "drop-read2": "1\tPLAIN_FIXTURE_CONTENT",
+          "check-kept": "1\tEXTERNAL_KEPT",
+          "check-discarded": "1\tEXTERNAL_DISCARDED"
+        }
+      }
+    }
+  },
+  "checkpoint": {
+    "id": "CC-260-11074f5c12",
+    "static": "ev_2737d59929dee3e0893f3506e8dcdfff79000dfdebbdc9f7a235d99f00814ab8",
+    "ranges": [
+      {
+        "version": "260",
+        "feature": "backup-path",
+        "offset": 162007389,
+        "bytes": 74,
+        "sha256": "72dafa39691a8d8281ffc5cfb9daf4813258e04907055dbc70d6334007fec6a5"
+      },
+      {
+        "version": "260",
+        "feature": "rewind-result",
+        "offset": 162002225,
+        "bytes": 1312,
+        "sha256": "bc783f5c94561b7d00652a9aebae8488a22e6e61a4c5445a6021a925034a1125"
+      },
+      {
+        "version": "333",
+        "feature": "rewind-result",
+        "offset": 327723575,
+        "bytes": 1386,
+        "sha256": "3863a8e7d8f489b7ba3d88f7c9ec28e75fe3d910129d3eda5fa3637149e65859"
+      },
+      {
+        "version": "333",
+        "feature": "missing file and backup",
+        "offset": 327730720,
+        "bytes": 389,
+        "sha256": "8383375abc2cdb82d50b1dab4c649177e1b23756ceb7565811787b7f3dc9044c"
+      }
+    ],
+    "runs": {
+      "260": {
+        "rea": "ev_958b39b154040ce26165349fed48e01d6a542e055d91fc99527c7aec9e7abfb5",
+        "cases": {
+          "complete": {
+            "exit": 0,
+            "message": "Files rewound to state at message [message]",
+            "after": {
+              "first.txt": "original first.txt\n",
+              "second.txt": "original second.txt\n"
+            }
+          },
+          "all-missing": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: No files were restored: 2 files failed (backup missing, or the file could not be updated)",
+            "after": {
+              "first.txt": "edited first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "mixed": {
+            "exit": 0,
+            "message": "Files rewound to state at message [message]",
+            "after": {
+              "first.txt": "original first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "both-absent": {
+            "exit": 0,
+            "message": "Files rewound to state at message [message]",
+            "after": {
+              "first.txt": null,
+              "second.txt": null
+            }
+          }
+        }
+      },
+      "333-official": {
+        "rea": "ev_9e7465cd71359e26e7e2ed056b629057b8af00bf125e83d040902778a346bc6a",
+        "cases": {
+          "complete": {
+            "exit": 0,
+            "message": "Files rewound to state at message [message]",
+            "after": {
+              "first.txt": "original first.txt\n",
+              "second.txt": "original second.txt\n"
+            }
+          },
+          "all-missing": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: No files were restored: 2 files failed (backup missing, or the file could not be updated)",
+            "after": {
+              "first.txt": "edited first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "mixed": {
+            "exit": 0,
+            "message": "Files rewound to state at message [message]",
+            "after": {
+              "first.txt": "original first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "both-absent": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: No files were restored: 2 files failed (backup missing, or the file could not be updated)",
+            "after": {
+              "first.txt": null,
+              "second.txt": null
+            }
+          }
+        }
+      },
+      "346": {
+        "rea": "ev_2c44bfdfab55f154526ad2a6aeb0dcbd47fe9fa45d31d0801b8eb1b95b678904",
+        "cases": {
+          "complete": {
+            "exit": 0,
+            "message": "Files rewound to state at message [message]",
+            "after": {
+              "first.txt": "original first.txt\n",
+              "second.txt": "original second.txt\n"
+            }
+          },
+          "all-missing": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: No files were restored: 2 files failed (backup missing, or the file could not be updated)",
+            "after": {
+              "first.txt": "edited first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "mixed": {
+            "exit": 0,
+            "message": "Files rewound to state at message [message]",
+            "after": {
+              "first.txt": "original first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "both-absent": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: No files were restored: 2 files failed (backup missing, or the file could not be updated)",
+            "after": {
+              "first.txt": null,
+              "second.txt": null
+            }
+          }
+        }
+      },
+      "moss": {
+        "rea": "ev_51e02b5214e24ff456ad74997c6f09d35522c99152729e3b24bea34b9b9cf78d",
+        "cases": {
+          "complete": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: File history backup not found: [fixture]/profile/config/projects/-private-var-folders-w--g9w8c0r5307c9vwn43kwc7hh0000gn-T-rewind-accept-439ymy7u-project/file-history/[session]/3791f45a20ef6a2b@v1",
+            "after": {
+              "first.txt": "edited first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "all-missing": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: File history backup not found: [fixture]/profile/config/projects/-private-var-folders-w--g9w8c0r5307c9vwn43kwc7hh0000gn-T-rewind-accept-439ymy7u-project/file-history/[session]/3791f45a20ef6a2b@v1",
+            "after": {
+              "first.txt": "edited first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "mixed": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: File history backup not found: [fixture]/profile/config/projects/-private-var-folders-w--g9w8c0r5307c9vwn43kwc7hh0000gn-T-rewind-accept-439ymy7u-project/file-history/[session]/3791f45a20ef6a2b@v1",
+            "after": {
+              "first.txt": "edited first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "both-absent": {
+            "exit": 0,
+            "message": "Files rewound to state at message [message]",
+            "after": {
+              "first.txt": null,
+              "second.txt": null
+            }
+          }
+        }
+      },
+      "desktop-both-absent-paths": {
+        "rea": "ev_a504187a1d47b0c7ad3fc02563d88b9f5ab95f35e4ecaba8f8d6ac3c31f329a0",
+        "cases": {
+          "original": false,
+          "error": "",
+          "retained": false,
+          "after": {
+            "first.txt": null,
+            "second.txt": null
+          }
+        }
+      }
+    }
+  },
+  "scope": [
+    {
+      "id": "CC-287-1a8f67d58f",
+      "version": "2.1.287",
+      "lines": [
+        5462
+      ],
+      "entryPoint": "托管 Code Review 的评论展示",
+      "official": "[Code Review] Fixed finding comments and their \"Why this was flagged\" text stopping mid-sentence; they now end on a complete sentence"
+    },
+    {
+      "id": "CC-341-75f5b51be5",
+      "version": "2.1.341",
+      "lines": [
+        288
+      ],
+      "entryPoint": "托管 Code Review 的评论展示",
+      "official": "[Code Review] Fixed placeholder names in angle brackets, such as an ID in a URL path, sometimes missing from review comments on GitHub"
+    },
+    {
+      "id": "CC-257-8bb9e48b93",
+      "version": "2.1.257",
+      "lines": [
+        7365
+      ],
+      "entryPoint": "第三方提供方下的官方登录与云功能",
+      "official": "[VSCode] Fixed third-party provider deployments (Bedrock, Vertex, and others) still showing claude.ai-only features (remote sessions, dictation, usage) and calling claude.ai with a leftover login"
+    },
+    {
+      "id": "CC-261-195baf3a6d",
+      "version": "2.1.261",
+      "lines": [
+        7140
+      ],
+      "entryPoint": "第三方提供方下的官方登录与云功能",
+      "official": "[VSCode] Fixed claude.ai-only features staying visible in a window's other Claude panels after one panel picked up a third-party provider from a settings file"
+    },
+    {
+      "id": "CC-271-ac2eaae4a1",
+      "version": "2.1.271",
+      "lines": [
+        6731
+      ],
+      "entryPoint": "第三方提供方下的官方登录与云功能",
+      "official": "Changed Claude apps gateway, Bedrock, Vertex AI, and Foundry sessions so that they no longer refresh a leftover claude.ai login that the session does not use"
+    },
+    {
+      "id": "CC-299-646c111249",
+      "version": "2.1.299",
+      "lines": [
+        4632
+      ],
+      "entryPoint": "官方登录与会话身份",
+      "official": "[VSCode] Fixed the mic button showing an internal error message when you are signed out of claude.ai; it now offers to sign you in"
+    },
+    {
+      "id": "CC-323-bce5f8e052",
+      "version": "2.1.323",
+      "lines": [
+        2937
+      ],
+      "entryPoint": "官方登录与会话身份",
+      "official": "Fixed the `claude -p` warning about an ended claude.ai login to say that `claude auth logout` also removes saved MCP server logins and plugin secrets"
+    },
+    {
+      "id": "CC-325-3494690fca",
+      "version": "2.1.325",
+      "lines": [
+        2783
+      ],
+      "entryPoint": "官方登录与会话身份",
+      "official": "Fixed background sessions started on your claude.ai login using (and billing) an API key or token from the shell that started the background service"
+    },
+    {
+      "id": "CC-326-a9241f4982",
+      "version": "2.1.326",
+      "lines": [
+        2714
+      ],
+      "entryPoint": "官方登录与会话身份",
+      "official": "Changed Claude's messages to a session on another machine to be refused when your session uses an API key, auth token, profile or workload identity beside a saved claude.ai login"
+    },
+    {
+      "id": "CC-346-c7721b100a",
+      "version": "2.1.346",
+      "lines": [
+        32
+      ],
+      "entryPoint": "官方登录与会话身份",
+      "official": "Fixed `claude plugin eval` in a terminal using an `ANTHROPIC_API_KEY` that you declined, instead of your claude.ai login"
+    },
+    {
+      "id": "CC-336-5b193248f0",
+      "version": "2.1.336",
+      "lines": [
+        627
+      ],
+      "entryPoint": "claude.ai 插件上传校验",
+      "official": "Added a `claude plugin validate` warning for a plugin with files in its `bin/` folder, which claude.ai refuses; `--strict` now fails on such a plugin"
+    }
+  ]
+}
