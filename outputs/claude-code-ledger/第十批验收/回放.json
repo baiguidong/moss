@@ -1,0 +1,3611 @@
+{
+  "source": {
+    "commit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+    "sha256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+    "releases": 218,
+    "entries": 10182,
+    "issues": 10157
+  },
+  "static": {
+    "extract": {
+      "binary": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12",
+      "ranges": [
+        {
+          "name": "read",
+          "offset": 325208488,
+          "length": 1619,
+          "sha256": "6cd2154afd6ca44b7b25960bc1c39762f4bc03fac56a1d9cdd0f0a1edb9856d3"
+        },
+        {
+          "name": "save",
+          "offset": 325210910,
+          "length": 733,
+          "sha256": "7e143cd218a7c9bb3686dd4dd3fddb5fe3e42b957585ddee5255f8c22a0ad6a9"
+        },
+        {
+          "name": "add",
+          "offset": 325211643,
+          "length": 572,
+          "sha256": "7b6a5e58bea6dc18253f419ec4467a6c57f45419f1a734ab93b278c7d08c2b5a"
+        },
+        {
+          "name": "delete",
+          "offset": 325212622,
+          "length": 306,
+          "sha256": "6998b56c5e9feff0ba1085ab2a70d0904b1592c9ff0f567b1aadeba0c136e83a"
+        },
+        {
+          "name": "depth",
+          "offset": 315259641,
+          "length": 310,
+          "sha256": "d8de1c80ae42a46a831e8de77b334a20c36411f8d3e7e93a1b118defaa448d85"
+        },
+        {
+          "name": "size",
+          "offset": 314029239,
+          "length": 292,
+          "sha256": "cb1d8a418cc0a786579e03a37132edb68ce8137635c726c5a67da5f3733eb279"
+        }
+      ]
+    },
+    "rea": "ev_701f4e6bd63ae4dab5174078fcbc8da214e67d4c24c378b8f1d68d97a0b54fe1"
+  },
+  "fileRuns": {
+    "319": {
+      "capture": "ev_ef83efa3a762ecf955cf327249619d24478f061280921b539e3bf415a0658509",
+      "error": {
+        "missing": false,
+        "blank": false,
+        "broken": false,
+        "shape": false,
+        "array": false,
+        "valid": false,
+        "mixed": false,
+        "list-broken": false,
+        "delete-broken": true
+      },
+      "disk": {
+        "missing": "{\n  \"tasks\": [\n    {\n      \"id\": \"19b4537b\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture missing\",\n      \"createdAt\": 1797240690669,\n      \"createdBySessionId\": \"8678136b-b0ee-4300-835e-6bb654eab254\",\n      \"createdByPid\": 61408,\n      \"createdInProject\": \"/private/var/folders/w_/g9w8c0r5307c9vwn43kwc7hh0000gn/T/official-pages-logic-gy2p560u/workspace\"\n    }\n  ]\n}\n",
+        "blank": "{\n  \"tasks\": [\n    {\n      \"id\": \"5a57a35b\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture blank\",\n      \"createdAt\": 1797240690773,\n      \"createdBySessionId\": \"8678136b-b0ee-4300-835e-6bb654eab254\",\n      \"createdByPid\": 61408,\n      \"createdInProject\": \"/private/var/folders/w_/g9w8c0r5307c9vwn43kwc7hh0000gn/T/official-pages-logic-gy2p560u/workspace\"\n    }\n  ]\n}\n",
+        "broken": "{\n  \"tasks\": [\n    {\n      \"id\": \"cf176789\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture broken\",\n      \"createdAt\": 1797240690803,\n      \"createdBySessionId\": \"8678136b-b0ee-4300-835e-6bb654eab254\",\n      \"createdByPid\": 61408,\n      \"createdInProject\": \"/private/var/folders/w_/g9w8c0r5307c9vwn43kwc7hh0000gn/T/official-pages-logic-gy2p560u/workspace\"\n    }\n  ]\n}\n",
+        "shape": "{\n  \"tasks\": [\n    {\n      \"id\": \"93324f70\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture shape\",\n      \"createdAt\": 1797240690874,\n      \"createdBySessionId\": \"8678136b-b0ee-4300-835e-6bb654eab254\",\n      \"createdByPid\": 61408,\n      \"createdInProject\": \"/private/var/folders/w_/g9w8c0r5307c9vwn43kwc7hh0000gn/T/official-pages-logic-gy2p560u/workspace\"\n    }\n  ]\n}\n",
+        "array": "{\n  \"tasks\": [\n    {\n      \"id\": \"ad1a99df\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture array\",\n      \"createdAt\": 1797240690927,\n      \"createdBySessionId\": \"8678136b-b0ee-4300-835e-6bb654eab254\",\n      \"createdByPid\": 61408,\n      \"createdInProject\": \"/private/var/folders/w_/g9w8c0r5307c9vwn43kwc7hh0000gn/T/official-pages-logic-gy2p560u/workspace\"\n    }\n  ]\n}\n",
+        "valid": "{\n  \"tasks\": [\n    {\n      \"id\": \"c0ffee00\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"original reminder\",\n      \"createdAt\": 1797190000000,\n      \"recurring\": true\n    },\n    {\n      \"id\": \"afe1cd5e\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture valid\",\n      \"createdAt\": 1797240690977,\n      \"createdBySessionId\": \"8678136b-b0ee-4300-835e-6bb654eab254\",\n      \"createdByPid\": 61408,\n      \"createdInProject\": \"/private/var/folders/w_/g9w8c0r5307c9vwn43kwc7hh0000gn/T/official-pages-logic-gy2p560u/workspace\"\n    }\n  ]\n}\n",
+        "mixed": "{\n  \"tasks\": [\n    {\n      \"id\": \"c0ffee00\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"original reminder\",\n      \"createdAt\": 1797190000000,\n      \"recurring\": true\n    },\n    {\n      \"id\": \"5bad3c2c\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture mixed\",\n      \"createdAt\": 1797240691028,\n      \"createdBySessionId\": \"8678136b-b0ee-4300-835e-6bb654eab254\",\n      \"createdByPid\": 61408,\n      \"createdInProject\": \"/private/var/folders/w_/g9w8c0r5307c9vwn43kwc7hh0000gn/T/official-pages-logic-gy2p560u/workspace\"\n    }\n  ]\n}\n",
+        "list-broken": "{\"tasks\":[",
+        "delete-broken": "{\"tasks\":["
+      }
+    },
+    "333": {
+      "capture": "ev_940ecbda7cf70f89d9ee5320c41dd93f361469c0c71e282996bcbc501fa1f597",
+      "error": {
+        "missing": false,
+        "blank": false,
+        "broken": true,
+        "shape": true,
+        "array": true,
+        "valid": false,
+        "mixed": false,
+        "list-broken": false,
+        "delete-broken": true
+      },
+      "disk": {
+        "missing": "{\n  \"tasks\": [\n    {\n      \"id\": \"4802ed02\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture missing\",\n      \"createdAt\": 1797240690655,\n      \"createdBySessionId\": \"1ef90e95-1c25-4ca3-9e60-920a4fed91c4\",\n      \"createdByPid\": 61405,\n      \"createdInProject\": \"/private/var/folders/w_/g9w8c0r5307c9vwn43kwc7hh0000gn/T/official-pages-logic-1obrgdc2/workspace\",\n      \"createdUnderSignIn\": \"none\"\n    }\n  ]\n}\n",
+        "blank": "{\n  \"tasks\": [\n    {\n      \"id\": \"f7b54531\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture blank\",\n      \"createdAt\": 1797240690732,\n      \"createdBySessionId\": \"1ef90e95-1c25-4ca3-9e60-920a4fed91c4\",\n      \"createdByPid\": 61405,\n      \"createdInProject\": \"/private/var/folders/w_/g9w8c0r5307c9vwn43kwc7hh0000gn/T/official-pages-logic-1obrgdc2/workspace\",\n      \"createdUnderSignIn\": \"none\"\n    }\n  ]\n}\n",
+        "broken": "{\"tasks\":[",
+        "shape": "{\"metadata\":\"keep\"}",
+        "array": "[]",
+        "valid": "{\n  \"tasks\": [\n    {\n      \"id\": \"c0ffee00\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"original reminder\",\n      \"createdAt\": 1797190000000,\n      \"recurring\": true\n    },\n    {\n      \"id\": \"a1f28f16\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture valid\",\n      \"createdAt\": 1797240690893,\n      \"createdBySessionId\": \"1ef90e95-1c25-4ca3-9e60-920a4fed91c4\",\n      \"createdByPid\": 61405,\n      \"createdInProject\": \"/private/var/folders/w_/g9w8c0r5307c9vwn43kwc7hh0000gn/T/official-pages-logic-1obrgdc2/workspace\",\n      \"createdUnderSignIn\": \"none\"\n    }\n  ]\n}\n",
+        "mixed": "{\n  \"tasks\": [\n    {\n      \"id\": \"c0ffee00\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"original reminder\",\n      \"createdAt\": 1797190000000,\n      \"recurring\": true\n    },\n    {\n      \"id\": \"d28575c1\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture mixed\",\n      \"createdAt\": 1797240690942,\n      \"createdBySessionId\": \"1ef90e95-1c25-4ca3-9e60-920a4fed91c4\",\n      \"createdByPid\": 61405,\n      \"createdInProject\": \"/private/var/folders/w_/g9w8c0r5307c9vwn43kwc7hh0000gn/T/official-pages-logic-1obrgdc2/workspace\",\n      \"createdUnderSignIn\": \"none\"\n    },\n    {\n      \"custom\": \"future entry\"\n    }\n  ]\n}\n",
+        "list-broken": "{\"tasks\":[",
+        "delete-broken": "{\"tasks\":["
+      }
+    },
+    "346": {
+      "capture": "ev_6e6214f22b60d721b9fc60106d7e2b299e9bf13902cf02c91318597e17bbb0cd",
+      "error": {
+        "missing": false,
+        "blank": false,
+        "broken": true,
+        "shape": true,
+        "array": true,
+        "valid": false,
+        "mixed": false,
+        "list-broken": false,
+        "delete-broken": true
+      },
+      "disk": {
+        "missing": "{\n  \"tasks\": [\n    {\n      \"id\": \"d8469537\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture missing\",\n      \"createdAt\": 1797240691352,\n      \"createdBySessionId\": \"f52f9833-94e3-400e-9467-978aae25da31\",\n      \"createdByPid\": 61403,\n      \"createdInProject\": \"/private/var/folders/w_/g9w8c0r5307c9vwn43kwc7hh0000gn/T/official-pages-logic-xtmkky_s/workspace\",\n      \"createdUnderSignIn\": \"none\"\n    }\n  ]\n}\n",
+        "blank": "{\n  \"tasks\": [\n    {\n      \"id\": \"01a6b7a5\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture blank\",\n      \"createdAt\": 1797240691385,\n      \"createdBySessionId\": \"f52f9833-94e3-400e-9467-978aae25da31\",\n      \"createdByPid\": 61403,\n      \"createdInProject\": \"/private/var/folders/w_/g9w8c0r5307c9vwn43kwc7hh0000gn/T/official-pages-logic-xtmkky_s/workspace\",\n      \"createdUnderSignIn\": \"none\"\n    }\n  ]\n}\n",
+        "broken": "{\"tasks\":[",
+        "shape": "{\"metadata\":\"keep\"}",
+        "array": "[]",
+        "valid": "{\n  \"tasks\": [\n    {\n      \"id\": \"c0ffee00\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"original reminder\",\n      \"createdAt\": 1797190000000,\n      \"recurring\": true\n    },\n    {\n      \"id\": \"3746421e\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture valid\",\n      \"createdAt\": 1797240691449,\n      \"createdBySessionId\": \"f52f9833-94e3-400e-9467-978aae25da31\",\n      \"createdByPid\": 61403,\n      \"createdInProject\": \"/private/var/folders/w_/g9w8c0r5307c9vwn43kwc7hh0000gn/T/official-pages-logic-xtmkky_s/workspace\",\n      \"createdUnderSignIn\": \"none\"\n    }\n  ]\n}\n",
+        "mixed": "{\n  \"tasks\": [\n    {\n      \"id\": \"c0ffee00\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"original reminder\",\n      \"createdAt\": 1797190000000,\n      \"recurring\": true\n    },\n    {\n      \"id\": \"f078b58f\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture mixed\",\n      \"createdAt\": 1797240691464,\n      \"createdBySessionId\": \"f52f9833-94e3-400e-9467-978aae25da31\",\n      \"createdByPid\": 61403,\n      \"createdInProject\": \"/private/var/folders/w_/g9w8c0r5307c9vwn43kwc7hh0000gn/T/official-pages-logic-xtmkky_s/workspace\",\n      \"createdUnderSignIn\": \"none\"\n    },\n    {\n      \"custom\": \"future entry\"\n    }\n  ]\n}\n",
+        "list-broken": "{\"tasks\":[",
+        "delete-broken": "{\"tasks\":["
+      }
+    },
+    "moss": {
+      "capture": "ev_a3773cebc79d44fedef46607b9ee50977227836704576733e15bc1331d63de51",
+      "error": {
+        "missing": false,
+        "blank": false,
+        "broken": true,
+        "shape": true,
+        "array": true,
+        "valid": false,
+        "mixed": false,
+        "list-broken": false,
+        "delete-broken": true
+      },
+      "disk": {
+        "missing": "{\n  \"tasks\": [\n    {\n      \"id\": \"58a1777a\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture missing\",\n      \"createdAt\": 1797241421035\n    }\n  ]\n}\n",
+        "blank": "{\n  \"tasks\": [\n    {\n      \"id\": \"7b71fb90\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture blank\",\n      \"createdAt\": 1797241421047\n    }\n  ]\n}\n",
+        "broken": "{\"tasks\":[",
+        "shape": "{\"metadata\":\"keep\"}",
+        "array": "[]",
+        "valid": "{\n  \"tasks\": [\n    {\n      \"id\": \"c0ffee00\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"original reminder\",\n      \"createdAt\": 1797190000000,\n      \"recurring\": true\n    },\n    {\n      \"id\": \"c7e30d72\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture valid\",\n      \"createdAt\": 1797241421118\n    }\n  ]\n}\n",
+        "mixed": "{\n  \"tasks\": [\n    {\n      \"id\": \"c0ffee00\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"original reminder\",\n      \"createdAt\": 1797190000000,\n      \"recurring\": true\n    },\n    {\n      \"id\": \"4a1fd5d3\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture mixed\",\n      \"createdAt\": 1797241421128\n    },\n    {\n      \"custom\": \"future entry\"\n    }\n  ]\n}\n",
+        "list-broken": "{\"tasks\":[",
+        "delete-broken": "{\"tasks\":["
+      }
+    },
+    "desktop": {
+      "capture": "ev_c28bc30e90a6ae8e4f094694d248e20633387ffd8cb8ef585957e6b5a6b24ab1",
+      "error": {
+        "missing": false,
+        "blank": true,
+        "broken": true,
+        "shape": true,
+        "array": true,
+        "valid": false,
+        "mixed": false,
+        "list-broken": true,
+        "delete-broken": true
+      },
+      "disk": {
+        "missing": "{\n  \"tasks\": [\n    {\n      \"id\": \"7fe81eb5\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture missing\",\n      \"createdAt\": 1797241082182,\n      \"durable\": true,\n      \"ownerSessionId\": \"ef3b5a77-8558-45ac-9c6c-113700192d7b\",\n      \"desktopHostId\": \"063a2416-9e78-4389-86e7-ba4bb3707e82\"\n    }\n  ]\n}\n",
+        "blank": "   \n",
+        "broken": "{\"tasks\":[",
+        "shape": "{\"metadata\":\"keep\"}",
+        "array": "[]",
+        "valid": "{\n  \"tasks\": [\n    {\n      \"id\": \"c0ffee00\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"original reminder\",\n      \"createdAt\": 1797190000000,\n      \"recurring\": true\n    },\n    {\n      \"id\": \"15a80d9d\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture valid\",\n      \"createdAt\": 1797241082253,\n      \"durable\": true,\n      \"ownerSessionId\": \"ef3b5a77-8558-45ac-9c6c-113700192d7b\",\n      \"desktopHostId\": \"063a2416-9e78-4389-86e7-ba4bb3707e82\"\n    }\n  ]\n}\n",
+        "mixed": "{\n  \"tasks\": [\n    {\n      \"id\": \"c0ffee00\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"original reminder\",\n      \"createdAt\": 1797190000000,\n      \"recurring\": true\n    },\n    {\n      \"custom\": \"future entry\"\n    },\n    {\n      \"id\": \"ca2ed338\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture mixed\",\n      \"createdAt\": 1797241082267,\n      \"durable\": true,\n      \"ownerSessionId\": \"ef3b5a77-8558-45ac-9c6c-113700192d7b\",\n      \"desktopHostId\": \"063a2416-9e78-4389-86e7-ba4bb3707e82\"\n    }\n  ]\n}\n",
+        "list-broken": "{\"tasks\":[",
+        "delete-broken": "{\"tasks\":["
+      }
+    },
+    "Moss CLI before": {
+      "capture": "ev_a74445436d9f91cf0ba1f9647f2e5a33bc62c1bc497003bc67441081b1bb275f",
+      "error": {
+        "missing": false,
+        "blank": false,
+        "broken": false,
+        "shape": false,
+        "array": false,
+        "valid": false,
+        "mixed": false,
+        "list-broken": false,
+        "delete-broken": true
+      },
+      "disk": {
+        "missing": "{\n  \"tasks\": [\n    {\n      \"id\": \"c3737567\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture missing\",\n      \"createdAt\": 1797240690698\n    }\n  ]\n}\n",
+        "blank": "{\n  \"tasks\": [\n    {\n      \"id\": \"296232de\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture blank\",\n      \"createdAt\": 1797240690759\n    }\n  ]\n}\n",
+        "broken": "{\n  \"tasks\": [\n    {\n      \"id\": \"7868bce6\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture broken\",\n      \"createdAt\": 1797240690773\n    }\n  ]\n}\n",
+        "shape": "{\n  \"tasks\": [\n    {\n      \"id\": \"91c3245e\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture shape\",\n      \"createdAt\": 1797240690791\n    }\n  ]\n}\n",
+        "array": "{\n  \"tasks\": [\n    {\n      \"id\": \"27a2af95\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture array\",\n      \"createdAt\": 1797240690826\n    }\n  ]\n}\n",
+        "valid": "{\n  \"tasks\": [\n    {\n      \"id\": \"c0ffee00\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"original reminder\",\n      \"createdAt\": 1797190000000,\n      \"recurring\": true\n    },\n    {\n      \"id\": \"51121115\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture valid\",\n      \"createdAt\": 1797240690852\n    }\n  ]\n}\n",
+        "mixed": "{\n  \"tasks\": [\n    {\n      \"id\": \"c0ffee00\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"original reminder\",\n      \"createdAt\": 1797190000000,\n      \"recurring\": true\n    },\n    {\n      \"id\": \"c9b5bb20\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture mixed\",\n      \"createdAt\": 1797240690869\n    }\n  ]\n}\n",
+        "list-broken": "{\"tasks\":[",
+        "delete-broken": "{\"tasks\":["
+      }
+    },
+    "Moss desktop before": {
+      "capture": "ev_8078e235e7bee117fd976e10b6b4883fadf7e5512ace9ae54d3c8301a1f4b4dc",
+      "error": {
+        "missing": false,
+        "blank": true,
+        "broken": true,
+        "shape": true,
+        "array": true,
+        "valid": false,
+        "mixed": false,
+        "list-broken": true,
+        "delete-broken": true
+      },
+      "disk": {
+        "missing": "{\n  \"tasks\": [\n    {\n      \"id\": \"8850c06e\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture missing\",\n      \"createdAt\": 1797240648491,\n      \"durable\": true,\n      \"ownerSessionId\": \"c1ea1f12-ae9f-41b2-9a64-2323992d852a\",\n      \"desktopHostId\": \"2f5383d9-ff1c-44a9-93a1-c124f9e06654\"\n    }\n  ]\n}\n",
+        "blank": "   \n",
+        "broken": "{\"tasks\":[",
+        "shape": "{\"metadata\":\"keep\"}",
+        "array": "[]",
+        "valid": "{\n  \"tasks\": [\n    {\n      \"id\": \"c0ffee00\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"original reminder\",\n      \"createdAt\": 1797190000000,\n      \"recurring\": true\n    },\n    {\n      \"id\": \"2f6624f2\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture valid\",\n      \"createdAt\": 1797240648533,\n      \"durable\": true,\n      \"ownerSessionId\": \"c1ea1f12-ae9f-41b2-9a64-2323992d852a\",\n      \"desktopHostId\": \"2f5383d9-ff1c-44a9-93a1-c124f9e06654\"\n    }\n  ]\n}\n",
+        "mixed": "{\n  \"tasks\": [\n    {\n      \"id\": \"c0ffee00\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"original reminder\",\n      \"createdAt\": 1797190000000,\n      \"recurring\": true,\n      \"durable\": true,\n      \"enabled\": false,\n      \"status\": \"failed\",\n      \"lastError\": \"旧任务缺少生命周期信息，请检查后重新启用。\",\n      \"nextRunAt\": null\n    },\n    {\n      \"custom\": \"future entry\",\n      \"durable\": true,\n      \"enabled\": false,\n      \"status\": \"failed\",\n      \"lastError\": \"旧任务缺少生命周期信息，请检查后重新启用。\",\n      \"nextRunAt\": null\n    },\n    {\n      \"id\": \"c1bcbf95\",\n      \"cron\": \"0 9 1 12 *\",\n      \"prompt\": \"fixture mixed\",\n      \"createdAt\": 1797240648560,\n      \"durable\": true,\n      \"ownerSessionId\": \"c1ea1f12-ae9f-41b2-9a64-2323992d852a\",\n      \"desktopHostId\": \"2f5383d9-ff1c-44a9-93a1-c124f9e06654\"\n    }\n  ]\n}\n",
+        "list-broken": "{\"tasks\":[",
+        "delete-broken": "{\"tasks\":["
+      }
+    }
+  },
+  "entriesRuns": {
+    "333": {
+      "capture": "ev_a849fc87905aec3ccc0854fc37adbc8f9c5bf00606f864e4fc332a89b7802e9c",
+      "error": {
+        "valid-plugin": false,
+        "typo": false,
+        "primitive": false,
+        "mixed-delete": false,
+        "depth": false,
+        "size": false,
+        "plugin-tag": false
+      },
+      "disk": {
+        "valid-plugin": [
+          "c0ffee00",
+          {
+            "id": "retained",
+            "cron": "0 9 1 12 *",
+            "prompt": "original reminder",
+            "createdAt": 1797190000000,
+            "recurring": true,
+            "plugin": "reminders"
+          },
+          "created"
+        ],
+        "typo": [
+          "c0ffee00",
+          "created",
+          {
+            "id": "invalid",
+            "cron": "bad schedule",
+            "prompt": "original reminder",
+            "createdAt": 1797190000000,
+            "recurring": true
+          }
+        ],
+        "primitive": [
+          "c0ffee00",
+          "created",
+          null,
+          "legacy"
+        ],
+        "mixed-delete": [
+          {
+            "id": "invalid",
+            "cron": "bad schedule",
+            "prompt": "original reminder",
+            "createdAt": 1797190000000,
+            "recurring": true
+          }
+        ],
+        "depth": [
+          "c0ffee00",
+          "created",
+          {
+            "nested": {
+              "nested": {
+                "nested": {
+                  "nested": {
+                    "nested": {
+                      "nested": {
+                        "nested": {
+                          "nested": {
+                            "nested": {
+                              "nested": {
+                                "nested": {
+                                  "nested": {
+                                    "nested": {
+                                      "nested": {
+                                        "nested": {
+                                          "nested": "marker"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "size": [
+          "c0ffee00",
+          "created"
+        ],
+        "plugin-tag": [
+          "c0ffee00",
+          "created"
+        ]
+      }
+    },
+    "346": {
+      "capture": "ev_ce1cc8de0e4aa482e54dc41e374a3146a629ab33f08de824660039e1542ce7b6",
+      "error": {
+        "valid-plugin": false,
+        "typo": false,
+        "primitive": false,
+        "mixed-delete": false,
+        "depth": false,
+        "size": false,
+        "plugin-tag": false
+      },
+      "disk": {
+        "valid-plugin": [
+          "c0ffee00",
+          {
+            "id": "retained",
+            "cron": "0 9 1 12 *",
+            "prompt": "original reminder",
+            "createdAt": 1797190000000,
+            "recurring": true,
+            "plugin": "reminders"
+          },
+          "created"
+        ],
+        "typo": [
+          "c0ffee00",
+          "created",
+          {
+            "id": "invalid",
+            "cron": "bad schedule",
+            "prompt": "original reminder",
+            "createdAt": 1797190000000,
+            "recurring": true
+          }
+        ],
+        "primitive": [
+          "c0ffee00",
+          "created",
+          null,
+          "legacy"
+        ],
+        "mixed-delete": [
+          {
+            "id": "invalid",
+            "cron": "bad schedule",
+            "prompt": "original reminder",
+            "createdAt": 1797190000000,
+            "recurring": true
+          }
+        ],
+        "depth": [
+          "c0ffee00",
+          "created",
+          {
+            "nested": {
+              "nested": {
+                "nested": {
+                  "nested": {
+                    "nested": {
+                      "nested": {
+                        "nested": {
+                          "nested": {
+                            "nested": {
+                              "nested": {
+                                "nested": {
+                                  "nested": {
+                                    "nested": {
+                                      "nested": {
+                                        "nested": {
+                                          "nested": "marker"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "size": [
+          "c0ffee00",
+          "created"
+        ],
+        "plugin-tag": [
+          "c0ffee00",
+          "created"
+        ]
+      }
+    },
+    "moss": {
+      "capture": "ev_2f1fcfdc52c3412c97f880b11979bc3ef20003f6a3bc2bf221819d25042596e9",
+      "error": {
+        "valid-plugin": false,
+        "typo": false,
+        "primitive": false,
+        "mixed-delete": false,
+        "depth": false,
+        "size": false,
+        "plugin-tag": false
+      },
+      "disk": {
+        "valid-plugin": [
+          "c0ffee00",
+          {
+            "id": "retained",
+            "cron": "0 9 1 12 *",
+            "prompt": "original reminder",
+            "createdAt": 1797190000000,
+            "plugin": "reminders",
+            "recurring": true
+          },
+          "created"
+        ],
+        "typo": [
+          "c0ffee00",
+          "created",
+          {
+            "id": "invalid",
+            "cron": "bad schedule",
+            "prompt": "original reminder",
+            "createdAt": 1797190000000,
+            "recurring": true
+          }
+        ],
+        "primitive": [
+          "c0ffee00",
+          "created",
+          null,
+          "legacy"
+        ],
+        "mixed-delete": [
+          {
+            "id": "invalid",
+            "cron": "bad schedule",
+            "prompt": "original reminder",
+            "createdAt": 1797190000000,
+            "recurring": true
+          }
+        ],
+        "depth": [
+          "c0ffee00",
+          "created",
+          {
+            "nested": {
+              "nested": {
+                "nested": {
+                  "nested": {
+                    "nested": {
+                      "nested": {
+                        "nested": {
+                          "nested": {
+                            "nested": {
+                              "nested": {
+                                "nested": {
+                                  "nested": {
+                                    "nested": {
+                                      "nested": {
+                                        "nested": {
+                                          "nested": "marker"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "size": [
+          "c0ffee00",
+          "created"
+        ],
+        "plugin-tag": [
+          "c0ffee00",
+          "created"
+        ]
+      }
+    },
+    "Moss CLI before": {
+      "capture": "ev_dc72df17beffdf4dfbad8022281ff9ecfffa2ac01cd6bf678411c85f002915c3",
+      "error": {
+        "typo": false,
+        "primitive": false,
+        "mixed-delete": false,
+        "depth": false,
+        "size": false,
+        "plugin-tag": false
+      },
+      "disk": {
+        "typo": [
+          "c0ffee00",
+          "created"
+        ],
+        "primitive": [
+          "c0ffee00",
+          "created"
+        ],
+        "mixed-delete": [],
+        "depth": [
+          "c0ffee00",
+          "created"
+        ],
+        "size": [
+          "c0ffee00",
+          "created"
+        ],
+        "plugin-tag": [
+          "c0ffee00",
+          "created"
+        ]
+      }
+    },
+    "Moss desktop before": {
+      "capture": "ev_8fc312b76eb62a99f475ad1721a2ff3cced33d30e6f8ee76fe632ddc1b6c2538",
+      "error": {
+        "typo": false,
+        "primitive": true,
+        "mixed-delete": true,
+        "depth": false,
+        "size": false,
+        "plugin-tag": false
+      },
+      "disk": {
+        "typo": [
+          "c0ffee00",
+          {
+            "id": "invalid",
+            "cron": "bad schedule",
+            "prompt": "original reminder",
+            "createdAt": 1797190000000,
+            "recurring": true
+          },
+          "created"
+        ],
+        "primitive": [
+          "c0ffee00",
+          null,
+          "legacy"
+        ],
+        "mixed-delete": [
+          "c0ffee00",
+          {
+            "id": "invalid",
+            "cron": "bad schedule",
+            "prompt": "original reminder",
+            "createdAt": 1797190000000,
+            "recurring": true
+          }
+        ],
+        "depth": [
+          "c0ffee00",
+          {
+            "nested": {
+              "nested": {
+                "nested": {
+                  "nested": {
+                    "nested": {
+                      "nested": {
+                        "nested": {
+                          "nested": {
+                            "nested": {
+                              "nested": {
+                                "nested": {
+                                  "nested": {
+                                    "nested": {
+                                      "nested": {
+                                        "nested": {
+                                          "nested": "marker"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "nested": {
+              "nested": {
+                "nested": {
+                  "nested": {
+                    "nested": {
+                      "nested": {
+                        "nested": {
+                          "nested": {
+                            "nested": {
+                              "nested": {
+                                "nested": {
+                                  "nested": {
+                                    "nested": {
+                                      "nested": {
+                                        "nested": {
+                                          "nested": {
+                                            "nested": "marker"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "created"
+        ],
+        "size": [
+          "c0ffee00",
+          "oversize",
+          "created"
+        ],
+        "plugin-tag": [
+          "c0ffee00",
+          {
+            "plugin": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+            "custom": "keep?"
+          },
+          "created"
+        ]
+      }
+    }
+  },
+  "ownedRuns": {
+    "333": {
+      "capture": "ev_6964681ac561149e7a1ff4a9cd2982c44282b74e7bded50d909a7bcd5781f8c9",
+      "error": {
+        "seed": false,
+        "list": false,
+        "add": false,
+        "delete": false
+      },
+      "listHasValid": true,
+      "listHasTypo": false,
+      "final": [
+        {
+          "prompt": "new reminder",
+          "cron": "0 9 1 12 *",
+          "note": null
+        },
+        null,
+        {
+          "prompt": "never execute",
+          "cron": "bad schedule",
+          "note": "repair me"
+        },
+        "legacy"
+      ]
+    },
+    "346": {
+      "capture": "ev_1c63748442af711d1c9824e4ccddaf8715ffcd8b9d7fa3b283fe8c4032745fda",
+      "error": {
+        "seed": false,
+        "list": false,
+        "add": false,
+        "delete": false
+      },
+      "listHasValid": true,
+      "listHasTypo": false,
+      "final": [
+        {
+          "prompt": "new reminder",
+          "cron": "0 9 1 12 *",
+          "note": null
+        },
+        null,
+        {
+          "prompt": "never execute",
+          "cron": "bad schedule",
+          "note": "repair me"
+        },
+        "legacy"
+      ]
+    },
+    "moss": {
+      "capture": "ev_0a41c6a004069fc9064f59b3818de2dad40513fb5aa62db114be75a12ffcf577",
+      "error": {
+        "seed": false,
+        "list": false,
+        "add": false,
+        "delete": false
+      },
+      "listHasValid": true,
+      "listHasTypo": false,
+      "final": [
+        {
+          "prompt": "new reminder",
+          "cron": "0 9 1 12 *",
+          "note": null
+        },
+        null,
+        {
+          "prompt": "never execute",
+          "cron": "bad schedule",
+          "note": "repair me"
+        },
+        "legacy"
+      ]
+    },
+    "desktop after": {
+      "capture": "ev_efd31f70a171a9df1ffe0a9bab28c5713487f4653315ab0aea9816cc0b0dea7b",
+      "error": {
+        "seed": false,
+        "list": false,
+        "add": false,
+        "delete": false
+      },
+      "listHasValid": true,
+      "listHasTypo": false,
+      "final": [
+        {
+          "prompt": "new reminder",
+          "cron": "0 9 1 12 *",
+          "note": null
+        },
+        null,
+        {
+          "prompt": "never execute",
+          "cron": "bad schedule",
+          "note": "repair me"
+        },
+        "legacy"
+      ]
+    },
+    "desktop before": {
+      "capture": "ev_456321519d19dc8fda997353fc155f761ca690b7e7562803031c1c9375940b26",
+      "observation": "创建初始任务成功，列表、再次创建和删除均返回 Cannot read properties of null (reading ownerSessionId)。原回执已在当次检查，此处保留观察记录。"
+    }
+  },
+  "scope": [
+    {
+      "id": "CC-92-349edcef6e",
+      "version": "2.1.92",
+      "lines": [
+        10698
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-113-33c9c1b415",
+      "version": "2.1.113",
+      "lines": [
+        10318
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-161-c8bfccbf42",
+      "version": "2.1.161",
+      "lines": [
+        9279
+      ],
+      "entryPoint": "官方云任务和环境"
+    },
+    {
+      "id": "CC-162-2b17d02030",
+      "version": "2.1.162",
+      "lines": [
+        9243
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-176-4240699743",
+      "version": "2.1.176",
+      "lines": [
+        9077
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-196-01d24803a4",
+      "version": "2.1.196",
+      "lines": [
+        8827
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-216-549050d0bc",
+      "version": "2.1.216",
+      "lines": [
+        8325
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-223-336dd6f53d",
+      "version": "2.1.223",
+      "lines": [
+        8107
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-229-d39de1f41e",
+      "version": "2.1.229",
+      "lines": [
+        7990
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-232-bb508bd370",
+      "version": "2.1.232",
+      "lines": [
+        7950
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-232-bf9c299f84",
+      "version": "2.1.232",
+      "lines": [
+        7968
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-232-89ea322f2c",
+      "version": "2.1.232",
+      "lines": [
+        7969
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-232-58946337a7",
+      "version": "2.1.232",
+      "lines": [
+        7971
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-233-1952d76417",
+      "version": "2.1.233",
+      "lines": [
+        7911
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-234-14759b4bf3",
+      "version": "2.1.234",
+      "lines": [
+        7883
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-235-fbcb2cd5da",
+      "version": "2.1.235",
+      "lines": [
+        7848
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-236-5ee6ddc95e",
+      "version": "2.1.236",
+      "lines": [
+        7823
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-239-8d88210d68",
+      "version": "2.1.239",
+      "lines": [
+        7689
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-239-2217ac46d1",
+      "version": "2.1.239",
+      "lines": [
+        7742
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-243-55b66f5641",
+      "version": "2.1.243",
+      "lines": [
+        7631
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-246-c70e51448d",
+      "version": "2.1.246",
+      "lines": [
+        7594
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-247-324c6351d2",
+      "version": "2.1.247",
+      "lines": [
+        7534
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-248-c1cedbfc20",
+      "version": "2.1.248",
+      "lines": [
+        7490
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-251-b0b67870dd",
+      "version": "2.1.251",
+      "lines": [
+        7401
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-251-fb7c3acad2",
+      "version": "2.1.251",
+      "lines": [
+        7425
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-251-59c3edbd71",
+      "version": "2.1.251",
+      "lines": [
+        7428
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-257-d04d864fc0",
+      "version": "2.1.257",
+      "lines": [
+        7332
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-259-a2b7c1692c",
+      "version": "2.1.259",
+      "lines": [
+        7240
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-261-dd3950c089",
+      "version": "2.1.261",
+      "lines": [
+        7090
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-265-38df5c4bc4",
+      "version": "2.1.265",
+      "lines": [
+        7057
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-267-5e50ac1487",
+      "version": "2.1.267",
+      "lines": [
+        6968
+      ],
+      "entryPoint": "官方云任务和环境"
+    },
+    {
+      "id": "CC-267-1b8ae21baf",
+      "version": "2.1.267",
+      "lines": [
+        7003
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-268-b4ce575ca7",
+      "version": "2.1.268",
+      "lines": [
+        6910
+      ],
+      "entryPoint": "官方云任务和环境"
+    },
+    {
+      "id": "CC-269-d19ce7b47b",
+      "version": "2.1.269",
+      "lines": [
+        6803
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-269-2803b99b50",
+      "version": "2.1.269",
+      "lines": [
+        6823
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-271-fe7de542a0",
+      "version": "2.1.271",
+      "lines": [
+        6675
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-271-b8d30d50b5",
+      "version": "2.1.271",
+      "lines": [
+        6717
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-273-51e95c9d6f",
+      "version": "2.1.273",
+      "lines": [
+        6621
+      ],
+      "entryPoint": "官方云任务和环境"
+    },
+    {
+      "id": "CC-273-18472db275",
+      "version": "2.1.273",
+      "lines": [
+        6622
+      ],
+      "entryPoint": "官方云任务和环境"
+    },
+    {
+      "id": "CC-273-6f74cd1610",
+      "version": "2.1.273",
+      "lines": [
+        6625
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-274-ad4ee602bf",
+      "version": "2.1.274",
+      "lines": [
+        6506
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-275-dcffa9229e",
+      "version": "2.1.275",
+      "lines": [
+        6394
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-280-6e8833ad9d",
+      "version": "2.1.280",
+      "lines": [
+        6220
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-280-84e55a7d3b",
+      "version": "2.1.280",
+      "lines": [
+        6221
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-280-56fa48f284",
+      "version": "2.1.280",
+      "lines": [
+        6224
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-280-9c5dc3ded5",
+      "version": "2.1.280",
+      "lines": [
+        6226
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-280-4b59230c2d",
+      "version": "2.1.280",
+      "lines": [
+        6249
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-281-bd87448b02",
+      "version": "2.1.281",
+      "lines": [
+        6030
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-283-1d9f71edd3",
+      "version": "2.1.283",
+      "lines": [
+        5833
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-283-2c8048f128",
+      "version": "2.1.283",
+      "lines": [
+        5873
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-283-eaad35d4e4",
+      "version": "2.1.283",
+      "lines": [
+        5874
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-285-721bad84d0",
+      "version": "2.1.285",
+      "lines": [
+        5568
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-285-505e921746",
+      "version": "2.1.285",
+      "lines": [
+        5581
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-285-3394d546dc",
+      "version": "2.1.285",
+      "lines": [
+        5585
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-285-71648f88be",
+      "version": "2.1.285",
+      "lines": [
+        5592
+      ],
+      "entryPoint": "官方云任务和环境"
+    },
+    {
+      "id": "CC-285-7658e22452",
+      "version": "2.1.285",
+      "lines": [
+        5615
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-286-f16e121254",
+      "version": "2.1.286",
+      "lines": [
+        5473
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-286-242641216c",
+      "version": "2.1.286",
+      "lines": [
+        5503
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-287-2b9f672cff",
+      "version": "2.1.287",
+      "lines": [
+        5365
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-287-9fde4b09e7",
+      "version": "2.1.287",
+      "lines": [
+        5405
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-287-fc127e843f",
+      "version": "2.1.287",
+      "lines": [
+        5409
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-287-9d993271fc",
+      "version": "2.1.287",
+      "lines": [
+        5427
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-287-989cb28c1e",
+      "version": "2.1.287",
+      "lines": [
+        5433
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-287-c669155a2f",
+      "version": "2.1.287",
+      "lines": [
+        5448
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-287-3d7837f9c1",
+      "version": "2.1.287",
+      "lines": [
+        5449
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-288-034043ca11",
+      "version": "2.1.288",
+      "lines": [
+        5268
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-288-d8dbb49c5b",
+      "version": "2.1.288",
+      "lines": [
+        5283
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-288-c1c82890a6",
+      "version": "2.1.288",
+      "lines": [
+        5306
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-288-7ca290fc86",
+      "version": "2.1.288",
+      "lines": [
+        5339
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-290-d37b61414c",
+      "version": "2.1.290",
+      "lines": [
+        5071
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-290-d3d6696786",
+      "version": "2.1.290",
+      "lines": [
+        5073
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-290-ca469dda09",
+      "version": "2.1.290",
+      "lines": [
+        5125
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-290-69562de22a",
+      "version": "2.1.290",
+      "lines": [
+        5135
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-290-8a1d00e9c9",
+      "version": "2.1.290",
+      "lines": [
+        5138
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-290-c40dc6da76",
+      "version": "2.1.290",
+      "lines": [
+        5175
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-290-965b2a6293",
+      "version": "2.1.290",
+      "lines": [
+        5204
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-290-0f968116f4",
+      "version": "2.1.290",
+      "lines": [
+        5206
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-291-e5184b395e",
+      "version": "2.1.291",
+      "lines": [
+        5039
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-292-473fa8b0e7",
+      "version": "2.1.292",
+      "lines": [
+        4973
+      ],
+      "entryPoint": "官方云任务和环境"
+    },
+    {
+      "id": "CC-292-73695403db",
+      "version": "2.1.292",
+      "lines": [
+        4983
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-292-fd252b227c",
+      "version": "2.1.292",
+      "lines": [
+        4984
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-292-347a6ef78b",
+      "version": "2.1.292",
+      "lines": [
+        4985
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-292-7f88e68877",
+      "version": "2.1.292",
+      "lines": [
+        4986
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-292-300d162599",
+      "version": "2.1.292",
+      "lines": [
+        5011
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-292-2ce9057623",
+      "version": "2.1.292",
+      "lines": [
+        5012
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-293-5d75a743ef",
+      "version": "2.1.293",
+      "lines": [
+        4902
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-293-701aba4a7f",
+      "version": "2.1.293",
+      "lines": [
+        4923
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-293-76ef071b60",
+      "version": "2.1.293",
+      "lines": [
+        4926
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-293-229f2a27e0",
+      "version": "2.1.293",
+      "lines": [
+        4932
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-295-242c40cdb4",
+      "version": "2.1.295",
+      "lines": [
+        4829
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-295-baa101d6e5",
+      "version": "2.1.295",
+      "lines": [
+        4862
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-295-dde212d0f7",
+      "version": "2.1.295",
+      "lines": [
+        4863
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-296-22a7d7ac9c",
+      "version": "2.1.296",
+      "lines": [
+        4680
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-296-7a9c9e90af",
+      "version": "2.1.296",
+      "lines": [
+        4688
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-296-a3678856c4",
+      "version": "2.1.296",
+      "lines": [
+        4705
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-299-176766f042",
+      "version": "2.1.299",
+      "lines": [
+        4476
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-299-30d55928b1",
+      "version": "2.1.299",
+      "lines": [
+        4479
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-299-061f3172d8",
+      "version": "2.1.299",
+      "lines": [
+        4484
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-299-778c5e22a0",
+      "version": "2.1.299",
+      "lines": [
+        4520
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-299-7baf281721",
+      "version": "2.1.299",
+      "lines": [
+        4547
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-299-c2f2651ea9",
+      "version": "2.1.299",
+      "lines": [
+        4585
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-299-ad11c0b023",
+      "version": "2.1.299",
+      "lines": [
+        4589
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-299-ba7fd5109d",
+      "version": "2.1.299",
+      "lines": [
+        4594
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-299-5e494e98ba",
+      "version": "2.1.299",
+      "lines": [
+        4595
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-299-efbd6df6be",
+      "version": "2.1.299",
+      "lines": [
+        4596
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-299-6c81fc58f8",
+      "version": "2.1.299",
+      "lines": [
+        4619
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-300-89fb25b18b",
+      "version": "2.1.300",
+      "lines": [
+        4376
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-300-16400e456f",
+      "version": "2.1.300",
+      "lines": [
+        4381
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-300-10ea4373cc",
+      "version": "2.1.300",
+      "lines": [
+        4415
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-300-f46aca966a",
+      "version": "2.1.300",
+      "lines": [
+        4416
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-300-c48fcdec40",
+      "version": "2.1.300",
+      "lines": [
+        4417
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-301-279ef52438",
+      "version": "2.1.301",
+      "lines": [
+        4349
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-301-409ee1231a",
+      "version": "2.1.301",
+      "lines": [
+        4350
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-301-f21b7828d2",
+      "version": "2.1.301",
+      "lines": [
+        4351
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-302-5bd5c09bef",
+      "version": "2.1.302",
+      "lines": [
+        4264
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-302-cde92b0d8b",
+      "version": "2.1.302",
+      "lines": [
+        4271
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-302-d82452cbd0",
+      "version": "2.1.302",
+      "lines": [
+        4272
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-304-f58504f44e",
+      "version": "2.1.304",
+      "lines": [
+        4217
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-305-6db58cfc80",
+      "version": "2.1.305",
+      "lines": [
+        4139
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-305-39259966f4",
+      "version": "2.1.305",
+      "lines": [
+        4140
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-305-56ac2d8748",
+      "version": "2.1.305",
+      "lines": [
+        4141
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-305-56a91402f5",
+      "version": "2.1.305",
+      "lines": [
+        4145
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-306-9e5a7ed276",
+      "version": "2.1.306",
+      "lines": [
+        4119
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-307-88812122df",
+      "version": "2.1.307",
+      "lines": [
+        4082
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-307-9ac8527633",
+      "version": "2.1.307",
+      "lines": [
+        4094
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-307-bd38b25509",
+      "version": "2.1.307",
+      "lines": [
+        4095
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-307-7f7f6097e6",
+      "version": "2.1.307",
+      "lines": [
+        4100
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-307-59f1bc8f97",
+      "version": "2.1.307",
+      "lines": [
+        4104
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-307-c9ff63ce43",
+      "version": "2.1.307",
+      "lines": [
+        4105
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-309-25c3e8bdc7",
+      "version": "2.1.309",
+      "lines": [
+        4029
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-309-2687a565c1",
+      "version": "2.1.309",
+      "lines": [
+        4035
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-310-5bca574e2d",
+      "version": "2.1.310",
+      "lines": [
+        3971
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-311-7607611a81",
+      "version": "2.1.311",
+      "lines": [
+        3882
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-311-b0604a49ef",
+      "version": "2.1.311",
+      "lines": [
+        3913
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-311-d70fe708ef",
+      "version": "2.1.311",
+      "lines": [
+        3915
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-312-3004d37f32",
+      "version": "2.1.312",
+      "lines": [
+        3837
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-312-4a9bfc904c",
+      "version": "2.1.312",
+      "lines": [
+        3841
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-314-9970722c7a",
+      "version": "2.1.314",
+      "lines": [
+        3741
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-314-315fd1223f",
+      "version": "2.1.314",
+      "lines": [
+        3742
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-314-2b2f0fb19b",
+      "version": "2.1.314",
+      "lines": [
+        3766
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-314-6640aeb7fb",
+      "version": "2.1.314",
+      "lines": [
+        3773
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-314-d32579c9e6",
+      "version": "2.1.314",
+      "lines": [
+        3779
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-316-161f227461",
+      "version": "2.1.316",
+      "lines": [
+        3660
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-316-1898894f22",
+      "version": "2.1.316",
+      "lines": [
+        3672
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-316-e6406bd780",
+      "version": "2.1.316",
+      "lines": [
+        3673
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-317-249174bd3b",
+      "version": "2.1.317",
+      "lines": [
+        3569
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-317-7e1e9c3b19",
+      "version": "2.1.317",
+      "lines": [
+        3574
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-317-d88082aba7",
+      "version": "2.1.317",
+      "lines": [
+        3622
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-317-69ddc27829",
+      "version": "2.1.317",
+      "lines": [
+        3623
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-317-de89551f1a",
+      "version": "2.1.317",
+      "lines": [
+        3624
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-318-4a38d0e279",
+      "version": "2.1.318",
+      "lines": [
+        3490
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-318-3354889d40",
+      "version": "2.1.318",
+      "lines": [
+        3491
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-318-1632562deb",
+      "version": "2.1.318",
+      "lines": [
+        3492
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-318-3ca6c939d9",
+      "version": "2.1.318",
+      "lines": [
+        3493
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-318-6a89d2a873",
+      "version": "2.1.318",
+      "lines": [
+        3498
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-318-efa49372f7",
+      "version": "2.1.318",
+      "lines": [
+        3531
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-318-132555120a",
+      "version": "2.1.318",
+      "lines": [
+        3532
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-318-49134677d8",
+      "version": "2.1.318",
+      "lines": [
+        3533
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-318-8e7f748594",
+      "version": "2.1.318",
+      "lines": [
+        3534
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-318-28c249df7c",
+      "version": "2.1.318",
+      "lines": [
+        3535
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-319-1f9fbf1fec",
+      "version": "2.1.319",
+      "lines": [
+        3331
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-319-4c9a4d10cb",
+      "version": "2.1.319",
+      "lines": [
+        3386
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-319-b65589340c",
+      "version": "2.1.319",
+      "lines": [
+        3387
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-319-5a17628531",
+      "version": "2.1.319",
+      "lines": [
+        3388
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-319-0ed7fab85b",
+      "version": "2.1.319",
+      "lines": [
+        3390
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-319-dd7565e6c6",
+      "version": "2.1.319",
+      "lines": [
+        3419
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-319-80971cea48",
+      "version": "2.1.319",
+      "lines": [
+        3432
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-319-74535cd845",
+      "version": "2.1.319",
+      "lines": [
+        3440
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-319-057f7f37db",
+      "version": "2.1.319",
+      "lines": [
+        3441
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-319-50b6d0ffd8",
+      "version": "2.1.319",
+      "lines": [
+        3442
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-319-7211e611c4",
+      "version": "2.1.319",
+      "lines": [
+        3445
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-321-8a7b89598c",
+      "version": "2.1.321",
+      "lines": [
+        3214
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-321-56e668c690",
+      "version": "2.1.321",
+      "lines": [
+        3237
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-321-6f2009bc80",
+      "version": "2.1.321",
+      "lines": [
+        3241
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-321-ad8d0c74b8",
+      "version": "2.1.321",
+      "lines": [
+        3262
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-321-07c6d15cdb",
+      "version": "2.1.321",
+      "lines": [
+        3266
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-321-99db6aae0a",
+      "version": "2.1.321",
+      "lines": [
+        3267
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-321-18ee9a6f21",
+      "version": "2.1.321",
+      "lines": [
+        3292
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-323-10b8f104fc",
+      "version": "2.1.323",
+      "lines": [
+        2964
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-323-d99dcf1c06",
+      "version": "2.1.323",
+      "lines": [
+        3040
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-323-e5ed566d84",
+      "version": "2.1.323",
+      "lines": [
+        3043
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-323-d5eb0ba894",
+      "version": "2.1.323",
+      "lines": [
+        3044
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-323-7e49f750c8",
+      "version": "2.1.323",
+      "lines": [
+        3045
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-323-e29e22edec",
+      "version": "2.1.323",
+      "lines": [
+        3046
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-323-34cf19c271",
+      "version": "2.1.323",
+      "lines": [
+        3047
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-323-5917ffb6d4",
+      "version": "2.1.323",
+      "lines": [
+        3048
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-323-2da4fef580",
+      "version": "2.1.323",
+      "lines": [
+        3067
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-323-22a25dcc1b",
+      "version": "2.1.323",
+      "lines": [
+        3070
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-323-60c2be2b3f",
+      "version": "2.1.323",
+      "lines": [
+        3071
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-323-4c1e583eb7",
+      "version": "2.1.323",
+      "lines": [
+        3072
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-323-9c89068227",
+      "version": "2.1.323",
+      "lines": [
+        3073
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-323-919bb81354",
+      "version": "2.1.323",
+      "lines": [
+        3074
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-323-a4cf881cb2",
+      "version": "2.1.323",
+      "lines": [
+        3076
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-323-864da90069",
+      "version": "2.1.323",
+      "lines": [
+        3101
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-323-9bc23ef2bc",
+      "version": "2.1.323",
+      "lines": [
+        3133
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-323-f6a3a64c3c",
+      "version": "2.1.323",
+      "lines": [
+        3138
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-325-6d1f2d6edd",
+      "version": "2.1.325",
+      "lines": [
+        2773
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-325-0be7c97e5e",
+      "version": "2.1.325",
+      "lines": [
+        2794
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-325-38fb4b7659",
+      "version": "2.1.325",
+      "lines": [
+        2806
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-325-5e42b7f52f",
+      "version": "2.1.325",
+      "lines": [
+        2821
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-325-0e12d429c4",
+      "version": "2.1.325",
+      "lines": [
+        2866
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-325-012d5901ca",
+      "version": "2.1.325",
+      "lines": [
+        2875
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-326-ec01d67fd4",
+      "version": "2.1.326",
+      "lines": [
+        2412
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-326-3b9e07aa6a",
+      "version": "2.1.326",
+      "lines": [
+        2463
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-326-0c8302c20a",
+      "version": "2.1.326",
+      "lines": [
+        2471
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-326-32ada321c2",
+      "version": "2.1.326",
+      "lines": [
+        2472
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-326-4990e20371",
+      "version": "2.1.326",
+      "lines": [
+        2473
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-326-f7d011b1fa",
+      "version": "2.1.326",
+      "lines": [
+        2481
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-326-9aeeab8322",
+      "version": "2.1.326",
+      "lines": [
+        2484
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-326-9f61b8a393",
+      "version": "2.1.326",
+      "lines": [
+        2617
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-326-4710aa950d",
+      "version": "2.1.326",
+      "lines": [
+        2635
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-326-ba3865b7d3",
+      "version": "2.1.326",
+      "lines": [
+        2717
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-326-3d27e2dd85",
+      "version": "2.1.326",
+      "lines": [
+        2718
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-326-85d7a0c00b",
+      "version": "2.1.326",
+      "lines": [
+        2719
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-327-305e0d9748",
+      "version": "2.1.327",
+      "lines": [
+        2213
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-327-434f2a7bfc",
+      "version": "2.1.327",
+      "lines": [
+        2242
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-327-806a2cbb47",
+      "version": "2.1.327",
+      "lines": [
+        2268
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-327-27da687733",
+      "version": "2.1.327",
+      "lines": [
+        2279
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-327-b75df801b9",
+      "version": "2.1.327",
+      "lines": [
+        2284
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-327-1813f8d0bd",
+      "version": "2.1.327",
+      "lines": [
+        2367
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-328-6e71ae216c",
+      "version": "2.1.328",
+      "lines": [
+        2065
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-69ee5f0d5a",
+      "version": "2.1.328",
+      "lines": [
+        2066
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-04c66c7da1",
+      "version": "2.1.328",
+      "lines": [
+        2067
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-572db104a7",
+      "version": "2.1.328",
+      "lines": [
+        2068
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-b8e982d42a",
+      "version": "2.1.328",
+      "lines": [
+        2069
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-1e7d9a2c1b",
+      "version": "2.1.328",
+      "lines": [
+        2070
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-58c5f3cf3a",
+      "version": "2.1.328",
+      "lines": [
+        2079
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-328-52deb6f76e",
+      "version": "2.1.328",
+      "lines": [
+        2103
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-328-c5bcc3193d",
+      "version": "2.1.328",
+      "lines": [
+        2106
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-328-ebd478b5d3",
+      "version": "2.1.328",
+      "lines": [
+        2109
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-328-f8c0010470",
+      "version": "2.1.328",
+      "lines": [
+        2146
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-dc8f68098f",
+      "version": "2.1.328",
+      "lines": [
+        2147
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-8bb77907fb",
+      "version": "2.1.328",
+      "lines": [
+        2149
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-f2824a5642",
+      "version": "2.1.328",
+      "lines": [
+        2151
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-a10f77b4da",
+      "version": "2.1.328",
+      "lines": [
+        2152
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-0ba31a73a2",
+      "version": "2.1.328",
+      "lines": [
+        2153
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-e9627b95c9",
+      "version": "2.1.328",
+      "lines": [
+        2154
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-b98e8d6302",
+      "version": "2.1.328",
+      "lines": [
+        2158
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-dc5d209adf",
+      "version": "2.1.328",
+      "lines": [
+        2195
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-8df8c47bcc",
+      "version": "2.1.328",
+      "lines": [
+        2196
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-328-c006687d75",
+      "version": "2.1.328",
+      "lines": [
+        2197
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-329-bfb999cc4f",
+      "version": "2.1.329",
+      "lines": [
+        1935
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-329-4661aa3892",
+      "version": "2.1.329",
+      "lines": [
+        1947
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-329-a134824eb2",
+      "version": "2.1.329",
+      "lines": [
+        1961
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-329-c2208fe342",
+      "version": "2.1.329",
+      "lines": [
+        1970
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-329-97f8c8e8ee",
+      "version": "2.1.329",
+      "lines": [
+        1972
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-329-3d297ab4b4",
+      "version": "2.1.329",
+      "lines": [
+        1979
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-329-39d4ee8048",
+      "version": "2.1.329",
+      "lines": [
+        2015
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-329-1ae2a0429a",
+      "version": "2.1.329",
+      "lines": [
+        2027
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-329-259cf70b0a",
+      "version": "2.1.329",
+      "lines": [
+        2028
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-329-250b3490c5",
+      "version": "2.1.329",
+      "lines": [
+        2029
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-330-a1177223e0",
+      "version": "2.1.330",
+      "lines": [
+        1783
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-330-890aa2fd75",
+      "version": "2.1.330",
+      "lines": [
+        1785
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-330-d3727331ce",
+      "version": "2.1.330",
+      "lines": [
+        1818
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-330-196aa2235e",
+      "version": "2.1.330",
+      "lines": [
+        1819
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-330-852ea6799d",
+      "version": "2.1.330",
+      "lines": [
+        1852
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-330-093bf25f2a",
+      "version": "2.1.330",
+      "lines": [
+        1857
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-330-96c3b3c802",
+      "version": "2.1.330",
+      "lines": [
+        1858
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-330-3751211664",
+      "version": "2.1.330",
+      "lines": [
+        1860
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-330-d925055a6b",
+      "version": "2.1.330",
+      "lines": [
+        1861
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-330-a8ea7fe5b1",
+      "version": "2.1.330",
+      "lines": [
+        1888
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-330-2ae6840d25",
+      "version": "2.1.330",
+      "lines": [
+        1889
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-332-98d38c03c9",
+      "version": "2.1.332",
+      "lines": [
+        1544
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-332-f70d0ca08f",
+      "version": "2.1.332",
+      "lines": [
+        1553
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-333-3ac8a72093",
+      "version": "2.1.333",
+      "lines": [
+        1223
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-333-c81b7ecff5",
+      "version": "2.1.333",
+      "lines": [
+        1292
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-333-c1bc37d310",
+      "version": "2.1.333",
+      "lines": [
+        1313
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-333-bf948e6609",
+      "version": "2.1.333",
+      "lines": [
+        1322
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-333-e6862f5bb1",
+      "version": "2.1.333",
+      "lines": [
+        1328
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-333-3b7aba9ab4",
+      "version": "2.1.333",
+      "lines": [
+        1334
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-333-9828df2188",
+      "version": "2.1.333",
+      "lines": [
+        1343
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-333-897f7c9069",
+      "version": "2.1.333",
+      "lines": [
+        1352
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-333-1b5e8373bc",
+      "version": "2.1.333",
+      "lines": [
+        1397
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-333-49e0e45c3a",
+      "version": "2.1.333",
+      "lines": [
+        1437
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-333-0a0b3ac98b",
+      "version": "2.1.333",
+      "lines": [
+        1483
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-334-f0d2eff4a0",
+      "version": "2.1.334",
+      "lines": [
+        935
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-334-d462c0d556",
+      "version": "2.1.334",
+      "lines": [
+        956
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-334-f332fe1ca8",
+      "version": "2.1.334",
+      "lines": [
+        962
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-334-69886dc602",
+      "version": "2.1.334",
+      "lines": [
+        971
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-334-f898ee77be",
+      "version": "2.1.334",
+      "lines": [
+        1010
+      ],
+      "entryPoint": "官方云任务和环境"
+    },
+    {
+      "id": "CC-334-72e957853c",
+      "version": "2.1.334",
+      "lines": [
+        1051
+      ],
+      "entryPoint": "官方云任务和环境"
+    },
+    {
+      "id": "CC-334-087db2e222",
+      "version": "2.1.334",
+      "lines": [
+        1052
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-334-dc4fd34d1d",
+      "version": "2.1.334",
+      "lines": [
+        1053
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-335-69986a4360",
+      "version": "2.1.335",
+      "lines": [
+        807
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-335-6f0056f4f5",
+      "version": "2.1.335",
+      "lines": [
+        817
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-335-362e2eccb0",
+      "version": "2.1.335",
+      "lines": [
+        845
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-335-365e03c119",
+      "version": "2.1.335",
+      "lines": [
+        885
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-336-73f3751569",
+      "version": "2.1.336",
+      "lines": [
+        653
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-336-521b0d4163",
+      "version": "2.1.336",
+      "lines": [
+        656
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-336-6f45dbf89f",
+      "version": "2.1.336",
+      "lines": [
+        664
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-336-6b7b857efb",
+      "version": "2.1.336",
+      "lines": [
+        675
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-336-4a6f8386b9",
+      "version": "2.1.336",
+      "lines": [
+        687
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-336-941e0d3e5b",
+      "version": "2.1.336",
+      "lines": [
+        730
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-337-fff28fa713",
+      "version": "2.1.337",
+      "lines": [
+        509
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-337-d32fb96a42",
+      "version": "2.1.337",
+      "lines": [
+        517
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-337-e5e96ce1fd",
+      "version": "2.1.337",
+      "lines": [
+        527
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-337-3250f188a2",
+      "version": "2.1.337",
+      "lines": [
+        549
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-337-8fc4a92f1c",
+      "version": "2.1.337",
+      "lines": [
+        578
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-337-d767146f2c",
+      "version": "2.1.337",
+      "lines": [
+        605
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-339-c1285ca419",
+      "version": "2.1.339",
+      "lines": [
+        378
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-339-18fc474276",
+      "version": "2.1.339",
+      "lines": [
+        406
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-339-d681275149",
+      "version": "2.1.339",
+      "lines": [
+        407
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-339-bebd5dc3bd",
+      "version": "2.1.339",
+      "lines": [
+        408
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-339-24a8e29dfe",
+      "version": "2.1.339",
+      "lines": [
+        413
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-339-207e22dd26",
+      "version": "2.1.339",
+      "lines": [
+        414
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-339-465df8dcd9",
+      "version": "2.1.339",
+      "lines": [
+        435
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-339-fafddec887",
+      "version": "2.1.339",
+      "lines": [
+        436
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-339-f04e1cb40d",
+      "version": "2.1.339",
+      "lines": [
+        437
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-339-608c19e134",
+      "version": "2.1.339",
+      "lines": [
+        438
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-339-ca218f8d58",
+      "version": "2.1.339",
+      "lines": [
+        439
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-339-98ef9444c8",
+      "version": "2.1.339",
+      "lines": [
+        466
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-340-26576dc7b4",
+      "version": "2.1.340",
+      "lines": [
+        315
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-340-ef5810945f",
+      "version": "2.1.340",
+      "lines": [
+        327
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-340-64990813bf",
+      "version": "2.1.340",
+      "lines": [
+        344
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-340-be19eba101",
+      "version": "2.1.340",
+      "lines": [
+        345
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-341-8441eedf6a",
+      "version": "2.1.341",
+      "lines": [
+        227
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-341-6588a555b5",
+      "version": "2.1.341",
+      "lines": [
+        228
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-341-0e7693b569",
+      "version": "2.1.341",
+      "lines": [
+        234
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-341-044ec8baf5",
+      "version": "2.1.341",
+      "lines": [
+        235
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-341-1100c52ce7",
+      "version": "2.1.341",
+      "lines": [
+        236
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-341-43f34f03a3",
+      "version": "2.1.341",
+      "lines": [
+        244
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-341-f2f7b5a4c6",
+      "version": "2.1.341",
+      "lines": [
+        260
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-341-b409a3d88e",
+      "version": "2.1.341",
+      "lines": [
+        261
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-341-e8a434323c",
+      "version": "2.1.341",
+      "lines": [
+        262
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-341-fd32c29f6b",
+      "version": "2.1.341",
+      "lines": [
+        263
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-341-324b065d7f",
+      "version": "2.1.341",
+      "lines": [
+        264
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-341-3ece612162",
+      "version": "2.1.341",
+      "lines": [
+        265
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-341-394a2bcacd",
+      "version": "2.1.341",
+      "lines": [
+        266
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-341-2b4bc1575b",
+      "version": "2.1.341",
+      "lines": [
+        267
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-345-6b78356262",
+      "version": "2.1.345",
+      "lines": [
+        139
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-345-28899c86a3",
+      "version": "2.1.345",
+      "lines": [
+        140
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-345-128ffd5f5b",
+      "version": "2.1.345",
+      "lines": [
+        163
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-345-6485c348af",
+      "version": "2.1.345",
+      "lines": [
+        164
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-345-cafd1aa7cb",
+      "version": "2.1.345",
+      "lines": [
+        165
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-345-6e766bf097",
+      "version": "2.1.345",
+      "lines": [
+        166
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-345-be595acce7",
+      "version": "2.1.345",
+      "lines": [
+        167
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-345-6986684309",
+      "version": "2.1.345",
+      "lines": [
+        168
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-345-ebe553aea0",
+      "version": "2.1.345",
+      "lines": [
+        169
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-345-0e3931d06f",
+      "version": "2.1.345",
+      "lines": [
+        170
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-345-5b02f5e72d",
+      "version": "2.1.345",
+      "lines": [
+        171
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-345-38b459cc22",
+      "version": "2.1.345",
+      "lines": [
+        172
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-345-acd23d7875",
+      "version": "2.1.345",
+      "lines": [
+        173
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-345-fb364745ed",
+      "version": "2.1.345",
+      "lines": [
+        174
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-345-c10dbc87b6",
+      "version": "2.1.345",
+      "lines": [
+        175
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-345-b857954bd7",
+      "version": "2.1.345",
+      "lines": [
+        176
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-346-20eee71be5",
+      "version": "2.1.346",
+      "lines": [
+        50
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-346-6358441918",
+      "version": "2.1.346",
+      "lines": [
+        55
+      ],
+      "entryPoint": "官方云会话"
+    },
+    {
+      "id": "CC-346-ac207051a6",
+      "version": "2.1.346",
+      "lines": [
+        67
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-346-36cd3984c7",
+      "version": "2.1.346",
+      "lines": [
+        68
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-346-ab46183ac4",
+      "version": "2.1.346",
+      "lines": [
+        69
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-346-9ae1733960",
+      "version": "2.1.346",
+      "lines": [
+        70
+      ],
+      "entryPoint": "官方自托管 Runner"
+    },
+    {
+      "id": "CC-346-bd6492bb22",
+      "version": "2.1.346",
+      "lines": [
+        71
+      ],
+      "entryPoint": "官方自托管 Runner"
+    }
+  ],
+  "scopeCounts": {
+    "官方 Remote Control": 47,
+    "官方云任务和环境": 9,
+    "官方云会话": 172,
+    "官方自托管 Runner": 124
+  }
+}
