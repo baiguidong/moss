@@ -39,7 +39,7 @@ import { BASH_TOOL_NAME } from '../../tools/BashTool/toolName.js'
 import { FILE_EDIT_TOOL_NAME } from '../../tools/FileEditTool/constants.js'
 import { FILE_READ_TOOL_NAME } from '../../tools/FileReadTool/prompt.js'
 import { FILE_WRITE_TOOL_NAME } from '../../tools/FileWriteTool/prompt.js'
-import { repairGrepCommandFlags } from '../../tools/GrepTool/commandFlags.js'
+import { repairGrepInput } from '../../tools/GrepTool/repairGrepInput.js'
 import { GREP_TOOL_NAME } from '../../tools/GrepTool/prompt.js'
 import { NOTEBOOK_EDIT_TOOL_NAME } from '../../tools/NotebookEditTool/constants.js'
 import {
@@ -672,14 +672,14 @@ async function checkPermissionsAndCallTool(
 
   // Validate input types with zod (surprisingly, the model is not great at generating valid input)
   let parsedInput = tool.inputSchema.safeParse(input)
-  let grepFlagNote: string | undefined
+  let grepRepairNote: string | undefined
   if (!parsedInput.success && tool.name === GREP_TOOL_NAME && input && typeof input === 'object') {
-    const repair = repairGrepCommandFlags(input)
+    const repair = repairGrepInput(input)
     if (repair) {
       const repaired = tool.inputSchema.safeParse(repair.input)
       if (repaired.success) {
         parsedInput = repaired
-        grepFlagNote = repair.note
+        grepRepairNote = repair.note
       }
     }
   }
@@ -1356,8 +1356,8 @@ async function checkPermissionsAndCallTool(
       result.data,
       toolUseID,
     )
-    if (grepFlagNote && typeof mappedToolResultBlock.content === 'string') {
-      mappedToolResultBlock.content += '\n\n' + grepFlagNote
+    if (grepRepairNote && typeof mappedToolResultBlock.content === 'string') {
+      mappedToolResultBlock.content += '\n\n' + grepRepairNote
     }
     const mappedContent = mappedToolResultBlock.content
     const toolResultSizeBytes = !mappedContent
