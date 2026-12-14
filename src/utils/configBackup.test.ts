@@ -61,3 +61,25 @@ test('keeps a nonblank copy reaching the read limit as a candidate without parsi
   const full = backup('200', '{"data":"' + 'a'.repeat(8 * 1024 * 1024) + '"}')
   expect(findConfigBackup(file, backups)).toBe(full)
 })
+
+test('startup accepts a blank global config only when there is no backup to recover', async () => {
+  const start = async () => {
+    const child = Bun.spawn([process.execPath, '-e', `
+      import { mock } from 'bun:test'
+      mock.module('color-diff-napi', () => ({ ColorDiff: {}, ColorFile: {}, getSyntaxTheme: () => ({}) }))
+      const { enableConfigs } = await import('./src/utils/config.ts')
+      enableConfigs()
+    `], { env: { ...process.env, MOSS_CONFIG_DIR: root }, stderr: 'pipe', stdout: 'ignore' })
+    const stderr = await new Response(child.stderr).text()
+    return { exit: await child.exited, stderr }
+  }
+  writeFileSync(file, ' \0\r\n')
+  backup('100', '{}')
+  const empty = await start()
+  expect(empty.exit).toBe(0)
+  expect(empty.stderr).toContain('starting with defaults')
+  backup('200', '{"numStartups":2}')
+  const recoverable = await start()
+  expect(recoverable.exit).not.toBe(0)
+  expect(recoverable.stderr).toContain('moss.json.backup.200')
+})

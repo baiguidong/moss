@@ -8,7 +8,7 @@ import { getAutoMemEntrypoint } from '../memdir/paths.js'
 import { logEvent } from '../services/analytics/index.js'
 import type { McpServerConfig } from '../services/mcp/types.js'
 import { getCwd } from '../utils/cwd.js'
-import { findConfigBackup } from './configBackup.js'
+import { blankConfigContent, findConfigBackup } from './configBackup.js'
 import { quote } from './bash/shellQuote.js'
 import { registerCleanup } from './cleanupRegistry.js'
 import { logForDebugging } from './debug.js'
@@ -1078,6 +1078,12 @@ function getConfig<A>(
     const fileContent = fs.readFileSync(file, {
       encoding: 'utf-8',
     })
+    if (blankConfigContent.test(fileContent) && findConfigBackup(file, getConfigBackupDir()) === null) {
+      if (throwOnInvalid) {
+        process.stderr.write(`Moss configuration file at ${file} was empty and no backup holds anything: starting with defaults.\n`)
+      }
+      return createDefault()
+    }
     try {
       // Strip BOM before parsing - PowerShell 5.x adds BOM to UTF-8 files
       const parsedConfig = jsonParse(stripBOM(fileContent))

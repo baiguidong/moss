@@ -4,7 +4,7 @@ import { getFsImplementation } from './fsOperations.js'
 import { safeParseJSON } from './json.js'
 
 const maxBackupBytes = 8 * 1024 * 1024
-const blankContent = /^[\s\0]*$/
+export const blankConfigContent = /^[\s\0]*$/
 const stateKeys = ['numStartups', 'hasCompletedOnboarding', 'mcpServers', 'projects']
 
 function missingPath(error: unknown): boolean {
@@ -30,7 +30,7 @@ function chooseBackup(newestFirst: string[]): string | undefined {
   let lastResort: string | undefined
   for (const path of newestFirst) {
     const text = readCandidate(path)
-    if (text !== undefined && blankContent.test(text)) continue
+    if (text !== undefined && blankConfigContent.test(text)) continue
     // A bounded prefix may stop in the middle of otherwise valid JSON.
     if (text !== undefined && Buffer.byteLength(text) >= maxBackupBytes) return path
     const config = safeParseJSON(text, false)
