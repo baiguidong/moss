@@ -1,0 +1,2114 @@
+{
+  "upstream": {
+    "2.1.332": {
+      "version": "2.1.332",
+      "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/-/claude-code-darwin-arm64-2.1.332.tgz",
+      "verifiedIntegrity": "sha512-L/F5mypyB7SK59cesiAqGv1bVNd+8xTn0LF5kV6EGL6UMhofVJMFlokhDRoxNzANNC5i/5JdzfJyDOKUbZObiA==",
+      "bytes": 174555309,
+      "binarySha256": "5b8214f8f082f3187420b27b4063b9b4f4d9412cd66ea436d6d1966ad582700f",
+      "ranges": {
+        "delete": {
+          "offset": 315814134,
+          "bytes": 888,
+          "sha256": "c098d455e67cc49529410884af3d1a1ebaea8e8d003693a84e49f61e9066512f"
+        },
+        "fileLock": {
+          "offset": 315816392,
+          "bytes": 156,
+          "sha256": "82f458f99d72b5ae2c68efec393d514f75a85372b472345b7e62e70ff75ed286"
+        },
+        "update": {
+          "offset": 315813766,
+          "bytes": 167,
+          "sha256": "61345aa5a4f299c1e41631bce7bda0e87a0d10bd7c43782bf8abb1ca12283194"
+        },
+        "merge": {
+          "offset": 315813559,
+          "bytes": 77,
+          "sha256": "bb0851d57e95325f5e1a6d4c037b4d93141c5405aefee3cba4f6a9de09c3e7cb"
+        }
+      }
+    },
+    "2.1.333": {
+      "version": "2.1.333",
+      "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/-/claude-code-darwin-arm64-2.1.333.tgz",
+      "verifiedIntegrity": "sha512-sMGTBVBBJXhUzyKtuIH5kOoUafns3PgJN8vZ++JEWqd9IGX4RnfD3yKocUMrS4un/YjeXikIZzfr5t2JruAl+Q==",
+      "bytes": 180498038,
+      "binarySha256": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12",
+      "ranges": {
+        "delete": {
+          "offset": 325146340,
+          "bytes": 810,
+          "sha256": "4be49d4403e9d90cbbf36205c024bf3dbae87984ef949911dcf49d38bea84b91"
+        },
+        "fileLock": {
+          "offset": 325148519,
+          "bytes": 154,
+          "sha256": "b5b65275799e756ae85405912ec4f65f2a9c6a0bb32c54dc0cb24d6a875b45e4"
+        },
+        "update": {
+          "offset": 325145802,
+          "bytes": 167,
+          "sha256": "a388a5a9b7c20e050d4b3ad1b1332c8647b3dce8494f7dee268c522a9f64ae6e"
+        },
+        "merge": {
+          "offset": 325145595,
+          "bytes": 77,
+          "sha256": "e16e9a523b187481b54d7987c2865c2d5421ccc2c33c580d6365c31bc4398d84"
+        },
+        "retry": {
+          "offset": 325151887,
+          "bytes": 334,
+          "sha256": "850f989c8b1965d34a0245ac1b212431d6c9c7f78c1e0f1e1796b03c497b4f28"
+        },
+        "policy": {
+          "offset": 325135491,
+          "bytes": 161,
+          "sha256": "2b5d4bc4fbe953245a63c64d544a44775470af2044dc901cfee015b9de689b78"
+        },
+        "existingUpdate": {
+          "offset": 325143760,
+          "bytes": 956,
+          "sha256": "71c0ab57490e69ae1ec62d403555acc1edcf61857f325e34603bf6d584a98e9a"
+        },
+        "writeDispatch": {
+          "offset": 314651748,
+          "bytes": 95,
+          "sha256": "1266202024009d63472c68d45c64f5f93adc4a2d679326203041c16a72cd3bc7"
+        },
+        "stagedWrite": {
+          "offset": 314651843,
+          "bytes": 2877,
+          "sha256": "0c1b935e0113f86e8641d76f5e926144636376eb921c9714643d95790ae77c42"
+        }
+      },
+      "taskCreateRange": {
+        "version": "2.1.333",
+        "start": 328981604,
+        "bytes": 2615,
+        "sha256": "c8d9dc00a2cb6d009926139e9f2036d24e7e1a6c2e4df72dbc92461aa09d3645"
+      }
+    },
+    "2.1.346": {
+      "binarySha256": "65f4f3b6c732e4207d2aec33a56242f7d56174de531c76ac7ac5af402dc62136"
+    }
+  },
+  "reaEvidenceIds": {
+    "static-atomic": "ev_532fc8c56f86b04be60c89a4aa95fae731d9b82b04482178dadc02160b48954d",
+    "332": "ev_1a8beb642706910aa96defc75674bcdbccdfb74389db3a03ce3868f49bf439f6",
+    "346": "ev_84ef85171bbf1f3704475b18dee94dfe02aeb0fc47bc1ed422054f675ff9444e",
+    "overlap-333": "ev_52f6be8365a4cbcbd40f81fdafd8f932c3e3217474d6d2572e032c7f17066a54",
+    "overlap-346": "ev_263fa4f241ca32e184aace4fc82e44cbcdcf97d04fccac33d3ab29128ccc34e1",
+    "timeout-346": "ev_80f853f21895994257ce54364b1735fdd865f58baad38db6d2edcad5d230a388",
+    "bulk-333": "ev_aa815a039c84c5bd4aa3b69aa4b09a31c9c9b80d4b27adc5b8a21bca6c4da5f0",
+    "bulk-346": "ev_0eb19f4666926e57ab3bd80e635627dbe351ffaafa0e62c433097936fcd68096",
+    "create-static": "ev_5c8770134dd6d3272734ac411b6397c62c4addf4ea99bef8e3065c79eda60ff0",
+    "repair-333": "ev_1cb998862000e9f118b55c023a6343e16ae08caff0024fc948872ed991619c6f",
+    "repair-346": "ev_8ad94e197e3ad1dab030ef59c1bc3ead313552260021713d4870a019c796d713",
+    "queuedlist-346": "ev_42f52226895ddf8120ffa23c278984e9385c2b217c040c04a8af29316e0c32f8",
+    "queuedtask-346": "ev_9afc5e38bacbbba2b828aa91c7f025df7c036f9c35e37c7fe5a3f55fd9579ca0",
+    "schema-346": "ev_56ba3c5b40d0420ce21a7c9584a14939ee79e6789562c77bb04fa1ee2817feaf"
+  },
+  "platform": "macOS arm64",
+  "testInputs": "isolated temporary task lists and a loopback model; native Electron and official CLI",
+  "base": "74665ff8",
+  "commits": [
+    "7f51a6d5",
+    "53d50b4e",
+    "4f5ee539"
+  ],
+  "before": {
+    "locks": {
+      "delList": {
+        "lastProbeMs": 2162,
+        "targetPresent": false
+      },
+      "delTask": {
+        "lastProbeMs": 2113,
+        "targetPresent": false
+      },
+      "delRef": {
+        "lastProbeMs": 2146,
+        "targetPresent": false
+      }
+    },
+    "survivor": {
+      "id": "4",
+      "subject": "changed while locked",
+      "description": "local task lock fixture",
+      "status": "pending",
+      "blocks": [],
+      "blockedBy": []
+    },
+    "successfulCreations": 1
+  },
+  "verified": {
+    "locks": {
+      "calls": 15,
+      "receipts": {
+        "create1": {
+          "error": false,
+          "text": "Task #1 created successfully: task 1"
+        },
+        "create2": {
+          "error": false,
+          "text": "Task #2 created successfully: task 2"
+        },
+        "create3": {
+          "error": false,
+          "text": "Task #3 created successfully: task 3"
+        },
+        "create4": {
+          "error": false,
+          "text": "Task #4 created successfully: task 4"
+        },
+        "create5": {
+          "error": false,
+          "text": "Task #5 created successfully: task 5"
+        },
+        "link": {
+          "error": false,
+          "text": "Updated task #4 blockedBy"
+        },
+        "mark": {
+          "error": false,
+          "text": "Updated task #1 status"
+        },
+        "blockers": {
+          "error": false,
+          "text": "Task #4: task 4\nStatus: pending\nDescription: local task lock fixture\nBlocked by: #2"
+        },
+        "delList": {
+          "error": false,
+          "text": "Updated task #5 deleted"
+        },
+        "delTask": {
+          "error": false,
+          "text": "Updated task #2 deleted"
+        },
+        "delRef": {
+          "error": false,
+          "text": "Updated task #1 deleted"
+        },
+        "after": {
+          "error": false,
+          "text": "Task #4: task 4\nStatus: pending\nDescription: local task lock fixture"
+        },
+        "missing": {
+          "error": false,
+          "text": "Task not found"
+        },
+        "next": {
+          "error": false,
+          "text": "Task #6 created successfully: next"
+        },
+        "final": {
+          "error": false,
+          "text": "#3 [pending] task 3\n#4 [pending] task 4\n#6 [pending] next"
+        }
+      },
+      "tools": {
+        "create1": {
+          "subject": "task 1",
+          "description": "local task lock fixture"
+        },
+        "create2": {
+          "subject": "task 2",
+          "description": "local task lock fixture"
+        },
+        "create3": {
+          "subject": "task 3",
+          "description": "local task lock fixture"
+        },
+        "create4": {
+          "subject": "task 4",
+          "description": "local task lock fixture"
+        },
+        "create5": {
+          "subject": "task 5",
+          "description": "local task lock fixture"
+        },
+        "link": {
+          "taskId": "4",
+          "addBlockedBy": [
+            "1",
+            "2"
+          ]
+        },
+        "mark": {
+          "taskId": "1",
+          "status": "completed"
+        },
+        "blockers": {
+          "taskId": "4"
+        },
+        "delList": {
+          "taskId": "5",
+          "status": "deleted"
+        },
+        "delTask": {
+          "taskId": "2",
+          "status": "deleted"
+        },
+        "delRef": {
+          "taskId": "1",
+          "status": "deleted"
+        },
+        "after": {
+          "taskId": "4"
+        },
+        "missing": {
+          "taskId": "2"
+        },
+        "next": {
+          "subject": "next",
+          "description": "must receive id 6"
+        },
+        "final": {}
+      },
+      "tasks": {
+        "3": {
+          "id": "3",
+          "subject": "task 3",
+          "description": "local task lock fixture",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        },
+        "4": {
+          "id": "4",
+          "subject": "task 4",
+          "description": "local task lock fixture",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        },
+        "6": {
+          "id": "6",
+          "subject": "next",
+          "description": "must receive id 6",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        }
+      },
+      "highWaterMark": "5",
+      "samplesOfficialThenDesktop": {
+        "delList": [
+          [
+            [
+              0,
+              true
+            ],
+            [
+              144,
+              true
+            ],
+            [
+              332,
+              true
+            ],
+            [
+              616,
+              true
+            ],
+            [
+              1167,
+              true
+            ],
+            [
+              2256,
+              true
+            ]
+          ],
+          [
+            [
+              0,
+              true
+            ],
+            [
+              155,
+              true
+            ],
+            [
+              310,
+              true
+            ],
+            [
+              621,
+              true
+            ],
+            [
+              1238,
+              true
+            ],
+            [
+              2464,
+              true
+            ]
+          ]
+        ],
+        "delTask": [
+          [
+            [
+              0,
+              true
+            ],
+            [
+              146,
+              true
+            ],
+            [
+              291,
+              true
+            ],
+            [
+              575,
+              true
+            ],
+            [
+              1137,
+              true
+            ],
+            [
+              2235,
+              true
+            ]
+          ],
+          [
+            [
+              0,
+              true
+            ],
+            [
+              155,
+              true
+            ],
+            [
+              311,
+              true
+            ],
+            [
+              621,
+              true
+            ],
+            [
+              1238,
+              true
+            ],
+            [
+              2472,
+              true
+            ]
+          ]
+        ],
+        "delRef": [
+          [
+            [
+              0,
+              true
+            ],
+            [
+              132,
+              false
+            ],
+            [
+              262,
+              false
+            ],
+            [
+              530,
+              false
+            ],
+            [
+              1060,
+              false
+            ],
+            [
+              2115,
+              false
+            ]
+          ],
+          [
+            [
+              0,
+              true
+            ],
+            [
+              154,
+              false
+            ],
+            [
+              311,
+              false
+            ],
+            [
+              622,
+              false
+            ],
+            [
+              1241,
+              false
+            ],
+            [
+              2470,
+              false
+            ]
+          ]
+        ]
+      }
+    },
+    "overlap": {
+      "calls": 15,
+      "receipts": {
+        "create1": {
+          "error": false,
+          "text": "Task #1 created successfully: task 1"
+        },
+        "create2": {
+          "error": false,
+          "text": "Task #2 created successfully: task 2"
+        },
+        "create3": {
+          "error": false,
+          "text": "Task #3 created successfully: task 3"
+        },
+        "create4": {
+          "error": false,
+          "text": "Task #4 created successfully: task 4"
+        },
+        "create5": {
+          "error": false,
+          "text": "Task #5 created successfully: task 5"
+        },
+        "link": {
+          "error": false,
+          "text": "Updated task #4 blockedBy"
+        },
+        "mark": {
+          "error": false,
+          "text": "Updated task #1 status"
+        },
+        "blockers": {
+          "error": false,
+          "text": "Task #4: task 4\nStatus: pending\nDescription: local task lock fixture\nBlocked by: #2"
+        },
+        "delList": {
+          "error": false,
+          "text": "Updated task #5 deleted"
+        },
+        "delTask": {
+          "error": false,
+          "text": "Updated task #2 deleted"
+        },
+        "delRef": {
+          "error": false,
+          "text": "Updated task #1 deleted"
+        },
+        "after": {
+          "error": false,
+          "text": "Task #4: changed while locked\nStatus: pending\nDescription: local task lock fixture\nBlocked by: #3"
+        },
+        "missing": {
+          "error": false,
+          "text": "Task not found"
+        },
+        "next": {
+          "error": false,
+          "text": "Task #12 created successfully: next"
+        },
+        "final": {
+          "error": false,
+          "text": "#3 [pending] task 3\n#4 [pending] changed while locked [blocked by #3]\n#12 [pending] next"
+        }
+      },
+      "tools": {
+        "create1": {
+          "subject": "task 1",
+          "description": "local task lock fixture"
+        },
+        "create2": {
+          "subject": "task 2",
+          "description": "local task lock fixture"
+        },
+        "create3": {
+          "subject": "task 3",
+          "description": "local task lock fixture"
+        },
+        "create4": {
+          "subject": "task 4",
+          "description": "local task lock fixture"
+        },
+        "create5": {
+          "subject": "task 5",
+          "description": "local task lock fixture"
+        },
+        "link": {
+          "taskId": "4",
+          "addBlockedBy": [
+            "1",
+            "2"
+          ]
+        },
+        "mark": {
+          "taskId": "1",
+          "status": "completed"
+        },
+        "blockers": {
+          "taskId": "4"
+        },
+        "delList": {
+          "taskId": "5",
+          "status": "deleted"
+        },
+        "delTask": {
+          "taskId": "2",
+          "status": "deleted"
+        },
+        "delRef": {
+          "taskId": "1",
+          "status": "deleted"
+        },
+        "after": {
+          "taskId": "4"
+        },
+        "missing": {
+          "taskId": "2"
+        },
+        "next": {
+          "subject": "next",
+          "description": "must receive id 6"
+        },
+        "final": {}
+      },
+      "tasks": {
+        "12": {
+          "id": "12",
+          "subject": "next",
+          "description": "must receive id 6",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        },
+        "3": {
+          "id": "3",
+          "subject": "task 3",
+          "description": "local task lock fixture",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        },
+        "4": {
+          "id": "4",
+          "subject": "changed while locked",
+          "description": "local task lock fixture",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": [
+            "3"
+          ]
+        }
+      },
+      "highWaterMark": "11",
+      "samplesOfficialThenDesktop": {
+        "delList": [
+          [
+            [
+              0,
+              true
+            ],
+            [
+              134,
+              true
+            ],
+            [
+              268,
+              true
+            ],
+            [
+              538,
+              true
+            ],
+            [
+              1096,
+              true
+            ],
+            [
+              2200,
+              true
+            ]
+          ],
+          [
+            [
+              0,
+              true
+            ],
+            [
+              155,
+              true
+            ],
+            [
+              309,
+              true
+            ],
+            [
+              619,
+              true
+            ],
+            [
+              1243,
+              true
+            ],
+            [
+              2476,
+              true
+            ]
+          ]
+        ],
+        "delTask": [
+          [
+            [
+              0,
+              true
+            ],
+            [
+              139,
+              true
+            ],
+            [
+              276,
+              true
+            ],
+            [
+              548,
+              true
+            ],
+            [
+              1090,
+              true
+            ],
+            [
+              2180,
+              true
+            ]
+          ],
+          [
+            [
+              0,
+              true
+            ],
+            [
+              153,
+              true
+            ],
+            [
+              310,
+              true
+            ],
+            [
+              618,
+              true
+            ],
+            [
+              1235,
+              true
+            ],
+            [
+              2462,
+              true
+            ]
+          ]
+        ],
+        "delRef": [
+          [
+            [
+              0,
+              true
+            ],
+            [
+              138,
+              false
+            ],
+            [
+              278,
+              false
+            ],
+            [
+              561,
+              false
+            ],
+            [
+              1103,
+              false
+            ],
+            [
+              2184,
+              false
+            ]
+          ],
+          [
+            [
+              0,
+              true
+            ],
+            [
+              153,
+              false
+            ],
+            [
+              310,
+              false
+            ],
+            [
+              622,
+              false
+            ],
+            [
+              1245,
+              false
+            ],
+            [
+              2475,
+              false
+            ]
+          ]
+        ]
+      }
+    },
+    "timeout": {
+      "calls": 15,
+      "receipts": {
+        "create1": {
+          "error": false,
+          "text": "Task #1 created successfully: task 1"
+        },
+        "create2": {
+          "error": false,
+          "text": "Task #2 created successfully: task 2"
+        },
+        "create3": {
+          "error": false,
+          "text": "Task #3 created successfully: task 3"
+        },
+        "create4": {
+          "error": false,
+          "text": "Task #4 created successfully: task 4"
+        },
+        "create5": {
+          "error": false,
+          "text": "Task #5 created successfully: task 5"
+        },
+        "link": {
+          "error": false,
+          "text": "Updated task #4 blockedBy"
+        },
+        "mark": {
+          "error": false,
+          "text": "Updated task #1 status"
+        },
+        "blockers": {
+          "error": false,
+          "text": "Task #4: task 4\nStatus: pending\nDescription: local task lock fixture\nBlocked by: #2"
+        },
+        "delList": {
+          "error": false,
+          "text": "Updated task #5 deleted"
+        },
+        "delTask": {
+          "error": false,
+          "text": "Updated task #2 deleted"
+        },
+        "delRef": {
+          "error": false,
+          "text": "Failed to delete task"
+        },
+        "after": {
+          "error": false,
+          "text": "Task #4: task 4\nStatus: pending\nDescription: local task lock fixture\nBlocked by: #1"
+        },
+        "missing": {
+          "error": false,
+          "text": "Task not found"
+        },
+        "next": {
+          "error": false,
+          "text": "Task #6 created successfully: next"
+        },
+        "final": {
+          "error": false,
+          "text": "#3 [pending] task 3\n#4 [pending] task 4 [blocked by #1]\n#6 [pending] next"
+        }
+      },
+      "tools": {
+        "create1": {
+          "subject": "task 1",
+          "description": "local task lock fixture"
+        },
+        "create2": {
+          "subject": "task 2",
+          "description": "local task lock fixture"
+        },
+        "create3": {
+          "subject": "task 3",
+          "description": "local task lock fixture"
+        },
+        "create4": {
+          "subject": "task 4",
+          "description": "local task lock fixture"
+        },
+        "create5": {
+          "subject": "task 5",
+          "description": "local task lock fixture"
+        },
+        "link": {
+          "taskId": "4",
+          "addBlockedBy": [
+            "1",
+            "2"
+          ]
+        },
+        "mark": {
+          "taskId": "1",
+          "status": "completed"
+        },
+        "blockers": {
+          "taskId": "4"
+        },
+        "delList": {
+          "taskId": "5",
+          "status": "deleted"
+        },
+        "delTask": {
+          "taskId": "2",
+          "status": "deleted"
+        },
+        "delRef": {
+          "taskId": "1",
+          "status": "deleted"
+        },
+        "after": {
+          "taskId": "4"
+        },
+        "missing": {
+          "taskId": "2"
+        },
+        "next": {
+          "subject": "next",
+          "description": "must receive id 6"
+        },
+        "final": {}
+      },
+      "tasks": {
+        "3": {
+          "id": "3",
+          "subject": "task 3",
+          "description": "local task lock fixture",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        },
+        "4": {
+          "id": "4",
+          "subject": "task 4",
+          "description": "local task lock fixture",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": [
+            "1"
+          ]
+        },
+        "6": {
+          "id": "6",
+          "subject": "next",
+          "description": "must receive id 6",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        }
+      },
+      "highWaterMark": "5",
+      "samplesOfficialThenDesktop": {
+        "delList": [
+          [
+            [
+              0,
+              true
+            ],
+            [
+              137,
+              true
+            ],
+            [
+              268,
+              true
+            ],
+            [
+              536,
+              true
+            ],
+            [
+              1093,
+              true
+            ],
+            [
+              2198,
+              true
+            ],
+            [
+              3299,
+              false
+            ],
+            [
+              5228,
+              false
+            ]
+          ],
+          [
+            [
+              0,
+              true
+            ],
+            [
+              157,
+              true
+            ],
+            [
+              311,
+              true
+            ],
+            [
+              620,
+              true
+            ],
+            [
+              1242,
+              true
+            ],
+            [
+              2475,
+              true
+            ],
+            [
+              3707,
+              false
+            ],
+            [
+              5863,
+              false
+            ]
+          ]
+        ],
+        "delTask": [
+          [
+            [
+              0,
+              true
+            ],
+            [
+              139,
+              true
+            ],
+            [
+              275,
+              true
+            ],
+            [
+              544,
+              true
+            ],
+            [
+              1086,
+              true
+            ],
+            [
+              2178,
+              true
+            ],
+            [
+              3276,
+              false
+            ],
+            [
+              5170,
+              false
+            ]
+          ],
+          [
+            [
+              0,
+              true
+            ],
+            [
+              155,
+              true
+            ],
+            [
+              305,
+              true
+            ],
+            [
+              617,
+              true
+            ],
+            [
+              1235,
+              true
+            ],
+            [
+              2474,
+              true
+            ],
+            [
+              3726,
+              false
+            ],
+            [
+              5888,
+              false
+            ]
+          ]
+        ],
+        "delRef": [
+          [
+            [
+              0,
+              true
+            ],
+            [
+              136,
+              false
+            ],
+            [
+              273,
+              false
+            ],
+            [
+              555,
+              false
+            ],
+            [
+              1092,
+              false
+            ],
+            [
+              2160,
+              false
+            ],
+            [
+              3243,
+              false
+            ],
+            [
+              5108,
+              false
+            ]
+          ],
+          [
+            [
+              0,
+              true
+            ],
+            [
+              157,
+              false
+            ],
+            [
+              311,
+              false
+            ],
+            [
+              620,
+              false
+            ],
+            [
+              1238,
+              false
+            ],
+            [
+              2471,
+              false
+            ],
+            [
+              3716,
+              false
+            ],
+            [
+              5886,
+              false
+            ]
+          ]
+        ]
+      }
+    },
+    "bulk": {
+      "calls": 30,
+      "receipts": {
+        "add1": {
+          "error": false,
+          "text": "Task #1 created successfully: fixture task 1"
+        },
+        "add2": {
+          "error": false,
+          "text": "Task #2 created successfully: fixture task 2"
+        },
+        "add3": {
+          "error": false,
+          "text": "Task #3 created successfully: fixture task 3"
+        },
+        "add4": {
+          "error": false,
+          "text": "Task #4 created successfully: fixture task 4"
+        },
+        "add5": {
+          "error": false,
+          "text": "Task #5 created successfully: fixture task 5"
+        },
+        "add6": {
+          "error": false,
+          "text": "Task #6 created successfully: fixture task 6"
+        },
+        "add7": {
+          "error": false,
+          "text": "Task #7 created successfully: fixture task 7"
+        },
+        "add8": {
+          "error": false,
+          "text": "Task #8 created successfully: fixture task 8"
+        },
+        "add9": {
+          "error": false,
+          "text": "Task #9 created successfully: fixture task 9"
+        },
+        "add10": {
+          "error": false,
+          "text": "Task #10 created successfully: fixture task 10"
+        },
+        "add11": {
+          "error": false,
+          "text": "Task #11 created successfully: fixture task 11"
+        },
+        "add12": {
+          "error": false,
+          "text": "Task #12 created successfully: fixture task 12"
+        },
+        "add13": {
+          "error": false,
+          "text": "Task #13 created successfully: fixture task 13"
+        },
+        "relate": {
+          "error": false,
+          "text": "Updated task #1 blockedBy"
+        },
+        "getBefore": {
+          "error": false,
+          "text": "Task #1: fixture task 1\nStatus: pending\nDescription: linked checklist\nBlocked by: #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13"
+        },
+        "remove4": {
+          "error": false,
+          "text": "Updated task #4 deleted"
+        },
+        "remove10": {
+          "error": false,
+          "text": "Updated task #10 deleted"
+        },
+        "remove3": {
+          "error": false,
+          "text": "Updated task #3 deleted"
+        },
+        "remove2": {
+          "error": false,
+          "text": "Updated task #2 deleted"
+        },
+        "remove5": {
+          "error": false,
+          "text": "Updated task #5 deleted"
+        },
+        "remove7": {
+          "error": false,
+          "text": "Updated task #7 deleted"
+        },
+        "remove6": {
+          "error": false,
+          "text": "Updated task #6 deleted"
+        },
+        "remove11": {
+          "error": false,
+          "text": "Updated task #11 deleted"
+        },
+        "remove9": {
+          "error": false,
+          "text": "Updated task #9 deleted"
+        },
+        "remove8": {
+          "error": false,
+          "text": "Updated task #8 deleted"
+        },
+        "remove12": {
+          "error": false,
+          "text": "Updated task #12 deleted"
+        },
+        "remove13": {
+          "error": false,
+          "text": "Updated task #13 deleted"
+        },
+        "after": {
+          "error": false,
+          "text": "Task #1: fixture task 1\nStatus: pending\nDescription: linked checklist"
+        },
+        "next": {
+          "error": false,
+          "text": "Task #14 created successfully: new task"
+        },
+        "final": {
+          "error": false,
+          "text": "#1 [pending] fixture task 1\n#14 [pending] new task"
+        }
+      },
+      "tools": {
+        "add1": {
+          "subject": "fixture task 1",
+          "description": "linked checklist"
+        },
+        "add2": {
+          "subject": "fixture task 2",
+          "description": "linked checklist"
+        },
+        "add3": {
+          "subject": "fixture task 3",
+          "description": "linked checklist"
+        },
+        "add4": {
+          "subject": "fixture task 4",
+          "description": "linked checklist"
+        },
+        "add5": {
+          "subject": "fixture task 5",
+          "description": "linked checklist"
+        },
+        "add6": {
+          "subject": "fixture task 6",
+          "description": "linked checklist"
+        },
+        "add7": {
+          "subject": "fixture task 7",
+          "description": "linked checklist"
+        },
+        "add8": {
+          "subject": "fixture task 8",
+          "description": "linked checklist"
+        },
+        "add9": {
+          "subject": "fixture task 9",
+          "description": "linked checklist"
+        },
+        "add10": {
+          "subject": "fixture task 10",
+          "description": "linked checklist"
+        },
+        "add11": {
+          "subject": "fixture task 11",
+          "description": "linked checklist"
+        },
+        "add12": {
+          "subject": "fixture task 12",
+          "description": "linked checklist"
+        },
+        "add13": {
+          "subject": "fixture task 13",
+          "description": "linked checklist"
+        },
+        "relate": {
+          "taskId": "1",
+          "addBlockedBy": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13"
+          ]
+        },
+        "getBefore": {
+          "taskId": "1"
+        },
+        "remove2": {
+          "taskId": "2",
+          "status": "deleted"
+        },
+        "remove3": {
+          "taskId": "3",
+          "status": "deleted"
+        },
+        "remove4": {
+          "taskId": "4",
+          "status": "deleted"
+        },
+        "remove5": {
+          "taskId": "5",
+          "status": "deleted"
+        },
+        "remove6": {
+          "taskId": "6",
+          "status": "deleted"
+        },
+        "remove7": {
+          "taskId": "7",
+          "status": "deleted"
+        },
+        "remove8": {
+          "taskId": "8",
+          "status": "deleted"
+        },
+        "remove9": {
+          "taskId": "9",
+          "status": "deleted"
+        },
+        "remove10": {
+          "taskId": "10",
+          "status": "deleted"
+        },
+        "remove11": {
+          "taskId": "11",
+          "status": "deleted"
+        },
+        "remove12": {
+          "taskId": "12",
+          "status": "deleted"
+        },
+        "remove13": {
+          "taskId": "13",
+          "status": "deleted"
+        },
+        "after": {
+          "taskId": "1"
+        },
+        "next": {
+          "subject": "new task",
+          "description": "after removal"
+        },
+        "final": {}
+      },
+      "tasks": {
+        "1": {
+          "id": "1",
+          "subject": "fixture task 1",
+          "description": "linked checklist",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        },
+        "14": {
+          "id": "14",
+          "subject": "new task",
+          "description": "after removal",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        }
+      },
+      "highWaterMark": "13",
+      "panel": "会话任务\n2 项\n0 进行中 · 2 待处理 · 0 已完成\nfixture task 1\n待处理\nnew task\n待处理"
+    },
+    "taskCreate": {
+      "attempts": 19,
+      "saved": 14,
+      "tasks": [
+        {
+          "id": "1",
+          "subject": "canonical",
+          "description": "explicit",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        },
+        {
+          "id": "2",
+          "subject": "title only",
+          "description": "title only",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        },
+        {
+          "id": "3",
+          "subject": "name only",
+          "description": "name only",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        },
+        {
+          "id": "4",
+          "subject": "subject only",
+          "description": "subject only",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        },
+        {
+          "id": "5",
+          "subject": "Description only.",
+          "description": "Description only.",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        },
+        {
+          "id": "6",
+          "subject": "🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词",
+          "description": "🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 end",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        },
+        {
+          "id": "7",
+          "subject": "One",
+          "description": " One\n\t two   three.   End. ",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        },
+        {
+          "id": "8",
+          "subject": "nested title",
+          "description": "nested desc",
+          "activeForm": "progress",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": [],
+          "metadata": {
+            "user": "ok"
+          }
+        },
+        {
+          "id": "9",
+          "subject": "a sentence describing the task",
+          "description": "a sentence describing the task",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        },
+        {
+          "id": "10",
+          "subject": "winner",
+          "description": "winner",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        },
+        {
+          "id": "11",
+          "subject": "real",
+          "description": "legit",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        },
+        {
+          "id": "12",
+          "subject": "upstream",
+          "description": "explicit",
+          "activeForm": "doing",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        },
+        {
+          "id": "13",
+          "subject": "local",
+          "description": "valid",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        },
+        {
+          "id": "14",
+          "subject": "outer",
+          "description": "outer",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        }
+      ],
+      "history": {
+        "canonical": {
+          "subject": "canonical",
+          "description": "explicit"
+        },
+        "title": {
+          "title": "title only"
+        },
+        "name": {
+          "name": "name only"
+        },
+        "subject": {
+          "subject": "subject only"
+        },
+        "description": {
+          "description": "Description only."
+        },
+        "unicode": {
+          "content": "🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 end"
+        },
+        "whitespace": {
+          "description": " One\n\t two   three.   End. "
+        },
+        "nested": {
+          "task": {
+            "title": "nested title",
+            "content": "nested desc",
+            "active_form": "progress",
+            "metadata": {
+              "user": "ok"
+            }
+          }
+        },
+        "wrap": {
+          "task": "a sentence describing the task"
+        },
+        "aliases": {
+          "title": "winner",
+          "name": "second choice",
+          "status": "completed",
+          "owner": "lead",
+          "priority": 99
+        },
+        "extra": {
+          "subject": "real",
+          "description": "legit",
+          "metadata": [],
+          "activeForm": 5,
+          "unknown": 3
+        },
+        "ambiguous": {
+          "subject": "",
+          "content": "description plus empty title",
+          "status": "completed"
+        },
+        "preserve": {
+          "subject": "upstream",
+          "title": "other",
+          "description": "explicit",
+          "activeForm": "doing",
+          "active_form": "also"
+        },
+        "bulk": {
+          "tasks": [
+            {
+              "subject": "bulk"
+            }
+          ]
+        },
+        "todos": {
+          "task": {
+            "todos": []
+          }
+        },
+        "agent": {
+          "prompt": "not a task title",
+          "subagent_type": "general-purpose"
+        },
+        "mixed": {
+          "prompt": "ignored",
+          "subject": "local",
+          "description": "valid"
+        },
+        "bad": {
+          "title": 5,
+          "description": null
+        },
+        "preferred": {
+          "subject": "outer",
+          "task": {
+            "subject": "inner"
+          }
+        },
+        "final": {}
+      },
+      "receipts": {
+        "canonical": {
+          "error": false,
+          "text": "Task #1 created successfully: canonical"
+        },
+        "title": {
+          "error": false,
+          "text": "Task #2 created successfully: title only"
+        },
+        "name": {
+          "error": false,
+          "text": "Task #3 created successfully: name only"
+        },
+        "subject": {
+          "error": false,
+          "text": "Task #4 created successfully: subject only"
+        },
+        "description": {
+          "error": false,
+          "text": "Task #5 created successfully: Description only."
+        },
+        "unicode": {
+          "error": false,
+          "text": "Task #6 created successfully: 🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词"
+        },
+        "whitespace": {
+          "error": false,
+          "text": "Task #7 created successfully: One"
+        },
+        "nested": {
+          "error": false,
+          "text": "Task #8 created successfully: nested title"
+        },
+        "wrap": {
+          "error": false,
+          "text": "Task #9 created successfully: a sentence describing the task"
+        },
+        "aliases": {
+          "error": false,
+          "text": "Task #10 created successfully: winner"
+        },
+        "extra": {
+          "error": false,
+          "text": "Task #11 created successfully: real"
+        },
+        "ambiguous": {
+          "error": true,
+          "text": "<tool_use_error>InputValidationError: TaskCreate failed due to the following issue:\nAn unexpected parameter `status` was provided</tool_use_error>"
+        },
+        "preserve": {
+          "error": false,
+          "text": "Task #12 created successfully: upstream"
+        },
+        "bulk": {
+          "error": true,
+          "text": "<tool_use_error>InputValidationError: TaskCreate creates ONE task per call and has no `tasks` or `todos` parameter. Call TaskCreate once per task, passing `subject` (a brief title) and `description` (what needs to be done) as top-level string parameters.\n\nTaskCreate failed due to the following issues:\nThe required parameter `subject` is missing\nThe required parameter `description` is missing\nAn unexpected parameter `tasks` was provided</tool_use_error>"
+        },
+        "todos": {
+          "error": true,
+          "text": "<tool_use_error>InputValidationError: TaskCreate creates ONE task per call and has no `tasks` or `todos` parameter. Call TaskCreate once per task, passing `subject` (a brief title) and `description` (what needs to be done) as top-level string parameters.\n\nTaskCreate failed due to the following issues:\nThe required parameter `subject` is missing\nThe required parameter `description` is missing\nAn unexpected parameter `task` was provided</tool_use_error>"
+        },
+        "agent": {
+          "error": true,
+          "text": "<tool_use_error>InputValidationError: This call used Agent-tool parameters (`prompt`/`subagent_type`). TaskCreate adds an item to the task list and takes `subject` and `description` string parameters. To delegate work to a subagent, use the Agent tool instead.\n\nTaskCreate failed due to the following issues:\nThe required parameter `subject` is missing\nThe required parameter `description` is missing\nAn unexpected parameter `prompt` was provided\nAn unexpected parameter `subagent_type` was provided</tool_use_error>"
+        },
+        "mixed": {
+          "error": false,
+          "text": "Task #13 created successfully: local"
+        },
+        "bad": {
+          "error": true,
+          "text": "<tool_use_error>InputValidationError: TaskCreate failed due to the following issues:\nThe required parameter `subject` is missing\nAn unexpected parameter `title` was provided\nThe parameter `description` type is expected as `string` but provided as `null`</tool_use_error>"
+        },
+        "preferred": {
+          "error": false,
+          "text": "Task #14 created successfully: outer"
+        },
+        "final": {
+          "error": false,
+          "text": "#1 [pending] canonical\n#2 [pending] title only\n#3 [pending] name only\n#4 [pending] subject only\n#5 [pending] Description only.\n#6 [pending] 🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词\n#7 [pending] One\n#8 [pending] nested title\n#9 [pending] a sentence describing the task\n#10 [pending] winner\n#11 [pending] real\n#12 [pending] upstream\n#13 [pending] local\n#14 [pending] outer"
+        }
+      },
+      "hooks": [
+        {
+          "event": "PreToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "canonical",
+            "description": "explicit"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "canonical",
+            "description": "explicit"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "title only",
+            "description": "title only"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "title only",
+            "description": "title only"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "name only",
+            "description": "name only"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "name only",
+            "description": "name only"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "subject only",
+            "description": "subject only"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "subject only",
+            "description": "subject only"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "Description only.",
+            "description": "Description only."
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "Description only.",
+            "description": "Description only."
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词",
+            "description": "🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 end"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词",
+            "description": "🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 词 end"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "One",
+            "description": " One\n\t two   three.   End. "
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "One",
+            "description": " One\n\t two   three.   End. "
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "nested title",
+            "description": "nested desc",
+            "activeForm": "progress",
+            "metadata": {
+              "user": "ok"
+            }
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "nested title",
+            "description": "nested desc",
+            "activeForm": "progress",
+            "metadata": {
+              "user": "ok"
+            }
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "a sentence describing the task",
+            "description": "a sentence describing the task"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "a sentence describing the task",
+            "description": "a sentence describing the task"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "winner",
+            "description": "winner"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "winner",
+            "description": "winner"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "real",
+            "description": "legit"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "real",
+            "description": "legit"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "upstream",
+            "description": "explicit",
+            "activeForm": "doing"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "upstream",
+            "description": "explicit",
+            "activeForm": "doing"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "local",
+            "description": "valid"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "local",
+            "description": "valid"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "outer",
+            "description": "outer"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "name": "TaskCreate",
+          "input": {
+            "subject": "outer",
+            "description": "outer"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "name": "TaskList",
+          "input": {}
+        },
+        {
+          "event": "PostToolUse",
+          "name": "TaskList",
+          "input": {}
+        }
+      ]
+    },
+    "queuedlist": {
+      "calls": 9,
+      "receipts": {
+        "add1": [
+          false,
+          "Task #1 created successfully: queued 1"
+        ],
+        "add2": [
+          false,
+          "Task #2 created successfully: queued 2"
+        ],
+        "add3": [
+          false,
+          "Task #3 created successfully: queued 3"
+        ],
+        "add4": [
+          false,
+          "Task #4 created successfully: queued 4"
+        ],
+        "remove2": [
+          false,
+          "Updated task #2 deleted"
+        ],
+        "remove4": [
+          false,
+          "Updated task #4 deleted"
+        ],
+        "remove3": [
+          false,
+          "Updated task #3 deleted"
+        ],
+        "next": [
+          false,
+          "Task #5 created successfully: next"
+        ],
+        "final": [
+          false,
+          "#1 [pending] queued 1\n#5 [pending] next"
+        ]
+      },
+      "unlinkMsOfficial": {
+        "2": 2757,
+        "3": 2757,
+        "4": 2757
+      },
+      "unlinkMsDesktop": {
+        "4": 2813,
+        "2": 2826,
+        "3": 2826
+      },
+      "remainingTasks": {
+        "1": {
+          "id": "1",
+          "subject": "queued 1",
+          "description": "lock contention",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        },
+        "5": {
+          "id": "5",
+          "subject": "next",
+          "description": "after contention",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        }
+      },
+      "highWaterMark": "4"
+    },
+    "queuedtask": {
+      "calls": 9,
+      "receipts": {
+        "add1": [
+          false,
+          "Task #1 created successfully: queued 1"
+        ],
+        "add2": [
+          false,
+          "Task #2 created successfully: queued 2"
+        ],
+        "add3": [
+          false,
+          "Task #3 created successfully: queued 3"
+        ],
+        "add4": [
+          false,
+          "Task #4 created successfully: queued 4"
+        ],
+        "remove2": [
+          false,
+          "Updated task #2 deleted"
+        ],
+        "remove4": [
+          false,
+          "Updated task #4 deleted"
+        ],
+        "remove3": [
+          false,
+          "Updated task #3 deleted"
+        ],
+        "next": [
+          false,
+          "Task #5 created successfully: next"
+        ],
+        "final": [
+          false,
+          "#1 [pending] queued 1\n#5 [pending] next"
+        ]
+      },
+      "unlinkMsOfficial": {
+        "3": 2756,
+        "2": 2846,
+        "4": 2919
+      },
+      "unlinkMsDesktop": {
+        "2": 2822,
+        "4": 2908,
+        "3": 2996
+      },
+      "remainingTasks": {
+        "1": {
+          "id": "1",
+          "subject": "queued 1",
+          "description": "lock contention",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        },
+        "5": {
+          "id": "5",
+          "subject": "next",
+          "description": "after contention",
+          "status": "pending",
+          "blocks": [],
+          "blockedBy": []
+        }
+      },
+      "highWaterMark": "4"
+    }
+  },
+  "schemaCheck": {
+    "officialTaskCreateSentInitially": false,
+    "mossTaskCreateSentInitially": true,
+    "officialErrors": {
+      "early": "<tool_use_error>InputValidationError: TaskCreate creates ONE task per call and has no `tasks` or `todos` parameter. Call TaskCreate once per task, passing `subject` (a brief title) and `description` (what needs to be done) as top-level string parameters.\n\nTaskCreate failed due to the following issues:\nThe required parameter `subject` is missing\nThe required parameter `description` is missing\nAn unexpected parameter `tasks` was provided\n\nThis tool's schema was not sent to the API — it was not in the discovered-tool set derived from message history. Without the schema in your prompt, typed parameters (arrays, numbers, booleans) get emitted as strings and the client-side parser rejects them. Load the tool first: call ToolSearch with query \"select:TaskCreate\", then retry this call. For reference, this tool's input schema is: {\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"subject\":{\"description\":\"A brief title for the task\",\"type\":\"string\"},\"description\":{\"description\":\"What needs to be done\",\"type\":\"string\"},\"activeForm\":{\"description\":\"Present continuous form shown in spinner when in_progress (e.g., \\\"Running tests\\\")\",\"type\":\"string\"},\"metadata\":{\"description\":\"Arbitrary metadata to attach to the task\",\"type\":\"object\",\"propertyNames\":{\"type\":\"string\"},\"additionalProperties\":{}}},\"required\":[\"subject\",\"description\"],\"additionalProperties\":false}</tool_use_error>",
+      "loaded": "<tool_use_error>InputValidationError: TaskCreate creates ONE task per call and has no `tasks` or `todos` parameter. Call TaskCreate once per task, passing `subject` (a brief title) and `description` (what needs to be done) as top-level string parameters.\n\nTaskCreate failed due to the following issues:\nThe required parameter `subject` is missing\nThe required parameter `description` is missing\nAn unexpected parameter `tasks` was provided</tool_use_error>"
+    },
+    "mossEarlyError": "<tool_use_error>InputValidationError: TaskCreate creates ONE task per call and has no `tasks` or `todos` parameter. Call TaskCreate once per task, passing `subject` (a brief title) and `description` (what needs to be done) as top-level string parameters.\n\nTaskCreate failed due to the following issues:\nThe required parameter `subject` is missing\nThe required parameter `description` is missing\nAn unexpected parameter `tasks` was provided</tool_use_error>"
+  }
+}
