@@ -46,6 +46,8 @@ import {
 } from './UI.js'
 
 const MAX_PREVIOUS_CONTENT_FOR_DIFF = 10 * 1024 * 1024
+const START_ONLY_ERROR =
+  'Nothing was written. Write could overwrite text you have not seen. Read the whole file in one call without offset or limit. If only a page is returned, retry Read with allow_large: true. If you cannot read it all, use Edit.'
 
 const inputSchema = lazySchema(() =>
   z.strictObject({
@@ -187,6 +189,9 @@ export const FileWriteTool = buildTool({
       throw e
     }
 
+    if (toolUseContext.readFileState.holdsOnlyStartOf?.(fullFilePath)) {
+      return { result: false, message: START_ONLY_ERROR, errorCode: 19 }
+    }
     const readTimestamp = toolUseContext.readFileState.get(fullFilePath)
     if (!readTimestamp || readTimestamp.isPartialView) {
       return {
@@ -260,6 +265,7 @@ export const FileWriteTool = buildTool({
       }
 
       if (meta !== null) {
+        if (readFileState.holdsOnlyStartOf?.(fullFilePath)) throw new Error(START_ONLY_ERROR)
         const lastWriteTime = getFileModificationTime(fullFilePath)
         const lastRead = readFileState.get(fullFilePath)
         if (!lastRead || lastWriteTime > lastRead.timestamp) {

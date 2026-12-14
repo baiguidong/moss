@@ -29,6 +29,27 @@ const DEFAULT_MAX_CACHE_SIZE_BYTES = 25 * 1024 * 1024
  */
 export class FileStateCache {
   private cache: LRUCache<string, FileState>
+  // A later ranged Read or LRU eviction must not erase this warning.
+  private startOnly = new Set<string>()
+
+  markStartOnly(key: string): void {
+    this.startOnly.add(normalize(key))
+  }
+
+  startOnlyPaths(): Iterable<string> {
+    return this.startOnly
+  }
+
+  holdsOnlyStartOf(key: string): boolean {
+    if (!this.startOnly.has(normalize(key))) return false
+    const read = this.get(key)
+    if (!read || read.isPartialView || read.contentNotInModelContext || (read.offset ?? 1) > 1) {
+      return true
+    }
+    if (read.limit === undefined) return false
+    // A range ending before the requested limit reached EOF.
+    return !read.content || read.content.split('\n').length >= read.limit
+  }
 
   constructor(maxEntries: number, maxSizeBytes: number) {
     this.cache = new LRUCache<string, FileState>({
@@ -57,6 +78,7 @@ export class FileStateCache {
 
   clear(): void {
     this.cache.clear()
+    this.startOnly.clear()
   }
 
   get size(): number {
@@ -122,6 +144,7 @@ export function cacheKeys(cache: FileStateCache): string[] {
 export function cloneFileStateCache(cache: FileStateCache): FileStateCache {
   const cloned = createFileStateCacheWithSizeLimit(cache.max, cache.maxSize)
   cloned.load(cache.dump())
+  for (const path of cache.startOnlyPaths()) cloned.markStartOnly(path)
   return cloned
 }
 
@@ -131,6 +154,7 @@ export function mergeFileStateCaches(
   second: FileStateCache,
 ): FileStateCache {
   const merged = cloneFileStateCache(first)
+  for (const path of second.startOnlyPaths()) merged.markStartOnly(path)
   for (const [filePath, fileState] of second.entries()) {
     const existing = merged.get(filePath)
     // Only override if the new entry is more recent
