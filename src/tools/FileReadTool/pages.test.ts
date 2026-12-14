@@ -83,3 +83,15 @@ test('Read drops nonpositive numeric limits before hooks and keeps its public po
     required: ['file_path'], properties: { limit: { type: 'integer', exclusiveMinimum: 0 } },
   })
 })
+
+test('Read ignores a model-supplied description without advertising it or accepting other keys', () => {
+  for (const description of ['', 'inspect file', 3, null, false, { text: 'note' }]) {
+    const raw = Object.freeze({ file_path: 'note.txt', description })
+    expect(FileReadTool.inputSchema.parse(raw)).toStrictEqual({ file_path: 'note.txt' })
+    expect(raw.description).toEqual(description)
+  }
+  const bad = FileReadTool.inputSchema.safeParse({ file_path: 'note.txt', description: 1, typo: true })
+  expect(bad.success).toBe(false)
+  if (!bad.success) expect(bad.error.issues).toMatchObject([{ code: 'unrecognized_keys', keys: ['typo'] }])
+  expect(zodToJsonSchema(FileReadTool.inputSchema).properties).not.toHaveProperty('description')
+})

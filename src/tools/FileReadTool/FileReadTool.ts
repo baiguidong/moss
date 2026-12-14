@@ -225,8 +225,8 @@ function detectSessionFileType(
   return null
 }
 
-const inputSchema = lazySchema(() =>
-  z.strictObject({
+const inputSchema = lazySchema(() => {
+  const schema = z.strictObject({
     file_path: z.string().describe('The absolute path to the file to read'),
     offset: semanticNumber(z.number().int().nonnegative().optional()).describe(
       'The line number or 1-based notebook cell to start reading from. Only provide if the file is too large to read at once',
@@ -255,8 +255,13 @@ const inputSchema = lazySchema(() =>
     if (input.limit === undefined) delete input.limit
     if (input.pages?.trim() === '') delete input.pages
     return input
-  }),
-)
+  })
+  return z.preprocess(input => {
+    if (!input || typeof input !== 'object' || !('description' in input)) return input
+    const { description: _description, ...rest } = input
+    return rest
+  }, schema)
+})
 type InputSchema = ReturnType<typeof inputSchema>
 
 export type Input = z.infer<InputSchema>
