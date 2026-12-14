@@ -1,0 +1,236 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 5915,
+      "id": "CC-309-4b23c43c98",
+      "version": "2.1.309",
+      "official": "Fixed sessions compacting repeatedly after reading files under a very large nested CLAUDE.md; a nested CLAUDE.md over the size limit now loads only its start",
+      "lines": [
+        3998
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 6077,
+      "id": "CC-312-0bc073215e",
+      "version": "2.1.312",
+      "official": "Fixed Claude overwriting a very large CLAUDE.md, rules file or @-included file in a subdirectory after seeing only its start; Write now asks Claude to read it all or edit in place",
+      "lines": [
+        3824
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sha256": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12",
+  "reference": {
+    "ranges": [
+      {
+        "name": "scale",
+        "offset": 318281255,
+        "length": 375,
+        "sha256": "9960257d771cf8c054c8db459f70a7174027f02aba097ef1a54716caafe35214"
+      },
+      {
+        "name": "limit",
+        "offset": 327190588,
+        "length": 150,
+        "sha256": "57abf3ab2e224fce842e4dc337cf5e7ca56fbebd272dc8b6b9237a0724a2bf1c"
+      },
+      {
+        "name": "trim",
+        "offset": 325713895,
+        "length": 502,
+        "sha256": "0bd4a984b48055d610e99b2e14e8904ec0cf12a772c2c87c053d8533e05bf93c"
+      },
+      {
+        "name": "nested",
+        "offset": 331216030,
+        "length": 1731,
+        "sha256": "c2b4a2c839aaa6c565716b7a9de6c529d910d156b29f51fbdfddb78ea9540d7f"
+      }
+    ],
+    "results": [
+      {
+        "name": "normal",
+        "type": "Project",
+        "loopModel": "fixture",
+        "tokens": 200000,
+        "chars": 120019,
+        "shown": 40104,
+        "last": "ly the start of this file is shown. For the rest, call Read on MOSS.md with offset=4001 and a limit.",
+        "partial": true,
+        "raw": true
+      },
+      {
+        "name": "full",
+        "type": "Project",
+        "loopModel": "fixture",
+        "tokens": 200000,
+        "chars": 40000,
+        "shown": 40000,
+        "last": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "partial": false,
+        "raw": true
+      },
+      {
+        "name": "long",
+        "type": "Local",
+        "loopModel": "fixture",
+        "tokens": 200000,
+        "chars": 40001,
+        "shown": 40103,
+        "last": " Only the start of this file is shown. For the rest, call Read on MOSS.md with offset=1 and a limit.",
+        "partial": true,
+        "raw": true
+      },
+      {
+        "name": "managed",
+        "type": "Managed",
+        "loopModel": "fixture",
+        "tokens": 200000,
+        "chars": 40001,
+        "shown": 40001,
+        "last": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "partial": false,
+        "raw": true
+      },
+      {
+        "name": "large",
+        "type": "Project",
+        "loopModel": "fixture",
+        "tokens": 1000000,
+        "chars": 151000,
+        "shown": 150103,
+        "last": " Only the start of this file is shown. For the rest, call Read on MOSS.md with offset=1 and a limit.",
+        "partial": true,
+        "raw": true
+      },
+      {
+        "name": "classic",
+        "type": "Project",
+        "loopModel": "claude-sonnet-4-6",
+        "tokens": 1000000,
+        "chars": 201000,
+        "shown": 200103,
+        "last": " Only the start of this file is shown. For the rest, call Read on MOSS.md with offset=1 and a limit.",
+        "partial": true,
+        "raw": true
+      }
+    ]
+  },
+  "guard": {
+    "ranges": [
+      {
+        "offset": 321260143,
+        "length": 210,
+        "sha256": "3fd5c4ce6b5e969fdad72a3ecec430d75696d59f5d54ae9f72db6b282e8f3a91"
+      },
+      {
+        "offset": 321261510,
+        "length": 169,
+        "sha256": "74e02179741056b5c033563a25a911fed00c47171c64b0783f4f3af9118d674a"
+      },
+      {
+        "offset": 327242167,
+        "length": 82,
+        "sha256": "2c424d2a7b584c985bfdf829666954c94fa4e47ca7b21d669133c87cf8c94140"
+      },
+      {
+        "offset": 327238632,
+        "length": 91,
+        "sha256": "8d2be700d763520cf65a7a7767e187e821777e19109db13a0771f33df2d9771c"
+      }
+    ],
+    "tests": 240,
+    "blocked": 210,
+    "matched": 240
+  },
+  "before": [
+    {
+      "name": "MOSS.md",
+      "bytes": 120019,
+      "shown": 120019,
+      "tail": true,
+      "partial": false,
+      "allowed": true,
+      "raw": true
+    },
+    {
+      "name": "rules.md",
+      "bytes": 120043,
+      "shown": 120019,
+      "tail": true,
+      "partial": true,
+      "allowed": false,
+      "raw": true
+    },
+    {
+      "name": "child.md",
+      "bytes": 120019,
+      "shown": 120019,
+      "tail": true,
+      "partial": false,
+      "allowed": true,
+      "raw": true
+    },
+    {
+      "name": "hidden.md",
+      "bytes": 120036,
+      "shown": 120019,
+      "tail": true,
+      "partial": true,
+      "allowed": false,
+      "raw": true
+    }
+  ],
+  "after": [
+    {
+      "name": "MOSS.md",
+      "bytes": 120019,
+      "shown": 40185,
+      "tail": false,
+      "partial": true,
+      "allowed": false,
+      "raw": true
+    },
+    {
+      "name": "rules.md",
+      "bytes": 120043,
+      "shown": 40186,
+      "tail": false,
+      "partial": true,
+      "allowed": false,
+      "raw": true
+    },
+    {
+      "name": "child.md",
+      "bytes": 120019,
+      "shown": 40186,
+      "tail": false,
+      "partial": true,
+      "allowed": false,
+      "raw": true
+    },
+    {
+      "name": "hidden.md",
+      "bytes": 120036,
+      "shown": 40187,
+      "tail": false,
+      "partial": true,
+      "allowed": false,
+      "raw": true
+    }
+  ],
+  "rea": {
+    "official": "ev_1db54fdb7d8bb8d6903e6116989a5c3a968d1eb80ff82d48f4dfb05b5038a430",
+    "guard": "ev_f20626654bb5bd569dc35cd189ceca9fd4de99ac735ff089606a1456320abbc2",
+    "moss": "ev_2a62f672195b41e8018b53b6a00672bd02692382bd1107b9978b2632f83e7eb9",
+    "after": "ev_4bad7ac9c496ae663232e466665290a8d3662af39f37ca6610a7409f4431fbd2"
+  },
+  "prior": "第四十批验收",
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
