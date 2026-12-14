@@ -33,3 +33,22 @@ test('edit preparation retains at most 16 Mi UTF-16 units and keeps recently acc
     await rm(dir, { recursive: true, force: true })
   }
 })
+
+test('edit preparation keeps the 24 most recently read small files', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'moss-small-edits-'))
+  fileReadCache.clear()
+  try {
+    const files = Array.from({ length: 25 }, (_, i) => join(dir, String(i)))
+    await Promise.all(files.map(file => writeFile(file, 'x')))
+    for (const file of files.slice(0, 24)) readFileSyncCached(file)
+    readFileSyncCached(files[0]!)
+    readFileSyncCached(files[24]!)
+    const stats = fileReadCache.getStats()
+    expect(stats.size).toBe(24)
+    expect(stats.entries).toContain(files[0]!)
+    expect(stats.entries).not.toContain(files[1]!)
+  } finally {
+    fileReadCache.clear()
+    await rm(dir, { recursive: true, force: true })
+  }
+})

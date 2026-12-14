@@ -14,7 +14,7 @@ type CachedFileData = {
  */
 class FileReadCache {
   private cache = new LRUCache<string, CachedFileData>({
-    max: 1000,
+    max: 24,
     maxSize: 16 * 1024 * 1024,
     sizeCalculation: file => Math.max(1, file.content.length),
   })
