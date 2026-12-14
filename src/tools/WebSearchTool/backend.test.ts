@@ -1,4 +1,7 @@
-import { afterEach, describe, expect, it } from 'bun:test'
+import { afterEach, describe, expect, it, spyOn } from 'bun:test'
+import * as api from '../../services/api/claude.js'
+import { createAssistantAPIErrorMessage, createAssistantMessage } from '../../utils/messages.js'
+import { WebSearchTool } from './WebSearchTool.js'
 import {
   getConfiguredWebSearchSettings,
   getWebSearchCandidates,
@@ -59,6 +62,38 @@ describe('WebSearch backend selection', () => {
     expect(resolved.nativeCapability).toBe('compatible')
     expect(getWebSearchCandidates('gpt-compatible-name', resolved)).toEqual(['native'])
   })
+})
+
+it('native search keeps partial results and reports a model error when no results arrived', async () => {
+  const context = {
+    abortController: new AbortController(),
+    getAppState: () => ({}),
+    options: { mainLoopModel: 'search-test', agentDefinitions: { activeAgents: [] } },
+  } as unknown as Parameters<typeof WebSearchTool.call>[1]
+  const parent = createAssistantMessage({ content: 'Search' })
+  const error = createAssistantAPIErrorMessage({ content: 'API Error: 400 fixture failure' })
+  const query = spyOn(api, 'queryModelWithStreaming')
+  const search = (mode: 'native' | 'auto') => runWithSessionApiOverrides({
+    webSearch: { mode, nativeCapability: 'supported' },
+  }, () => WebSearchTool.call(
+    { query: 'fixture' }, context, async () => { throw new Error('unexpected permission check') }, parent, undefined,
+  ))
+  try {
+    for (const mode of ['native', 'auto'] as const) {
+      query.mockImplementationOnce(async function* () { yield error })
+      await expect(search(mode)).rejects.toMatchObject({
+        message: 'API Error: 400 fixture failure',
+        telemetryMessage: 'web-search-side-query-api-error',
+      })
+    }
+    query.mockImplementationOnce(async function* () {
+      yield createAssistantMessage({ content: 'First result' })
+      yield error
+    })
+    expect((await search('auto')).data.results).toEqual(['First result'])
+  } finally {
+    query.mockRestore()
+  }
 })
 
 describe('external WebSearch providers', () => {

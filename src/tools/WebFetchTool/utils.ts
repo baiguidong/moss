@@ -542,6 +542,9 @@ export async function applyPromptToMarkdown(
   }
 
   const answer = extractTextContent(assistantMessage.message.content)
+  if (assistantMessage.isApiErrorMessage) {
+    throw new TelemetrySafeError_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS(answer, 'web-fetch-apply-api-error')
+  }
   if (!answer.trim()) {
     throw new TelemetrySafeError_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS(
       'The small, fast model that reads the content gave no answer. Trying again may work.',

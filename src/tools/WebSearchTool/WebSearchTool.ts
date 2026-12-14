@@ -12,9 +12,10 @@ import {
   type ToolDef,
   type ToolUseContext,
 } from '../../Tool.js'
+import { TelemetrySafeError_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS } from '../../utils/errors.js'
 import { lazySchema } from '../../utils/lazySchema.js'
 import { logError } from '../../utils/log.js'
-import { createUserMessage } from '../../utils/messages.js'
+import { createUserMessage, extractTextContent } from '../../utils/messages.js'
 import { getMainLoopModel, getSmallFastModel } from '../../utils/model/model.js'
 import { jsonParse, jsonStringify } from '../../utils/slowOperations.js'
 import { asSystemPrompt } from '../../utils/systemPromptType.js'
@@ -164,6 +165,8 @@ function makeOutputFromSearchResponse(
   }
 }
 
+const NATIVE_SEARCH_API_ERROR = 'web-search-side-query-api-error'
+
 async function callNativeWebSearch(
   input: Input,
   context: ToolUseContext,
@@ -205,6 +208,7 @@ async function callNativeWebSearch(
   })
 
   const allContentBlocks: BetaContentBlock[] = []
+  let apiError: string | null = null
   let currentToolUseId: string | null = null
   let currentToolUseJson = ''
   let progressCounter = 0
@@ -212,7 +216,11 @@ async function callNativeWebSearch(
 
   for await (const event of queryStream) {
     if (event.type === 'assistant') {
-      allContentBlocks.push(...event.message.content)
+      if (event.isApiErrorMessage) {
+        apiError = extractTextContent(event.message.content)
+      } else {
+        allContentBlocks.push(...event.message.content)
+      }
       continue
     }
     if (
@@ -261,13 +269,11 @@ async function callNativeWebSearch(
     }
   }
 
-  return {
-    data: makeOutputFromSearchResponse(
-      allContentBlocks,
-      query,
-      (performance.now() - startTime) / 1000,
-    ),
+  const data = makeOutputFromSearchResponse(allContentBlocks, query, (performance.now() - startTime) / 1000)
+  if (apiError !== null && data.results.length === 0) {
+    throw new TelemetrySafeError_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS(apiError, NATIVE_SEARCH_API_ERROR)
   }
+  return { data }
 }
 
 export const WebSearchTool = buildTool({
@@ -376,6 +382,10 @@ export const WebSearchTool = buildTool({
         })
         return { data }
       } catch (error) {
+        if (
+          error instanceof TelemetrySafeError_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS &&
+          error.telemetryMessage === NATIVE_SEARCH_API_ERROR
+        ) throw error
         const message = error instanceof Error ? error.message : String(error)
         failures.push(`${provider}: ${message}`)
         if (provider === 'native' && shouldFallbackFromNativeError(error)) {

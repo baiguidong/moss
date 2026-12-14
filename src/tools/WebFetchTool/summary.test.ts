@@ -1,6 +1,6 @@
 import { expect, spyOn, test } from 'bun:test'
 import * as api from '../../services/api/claude.js'
-import { createAssistantMessage } from '../../utils/messages.js'
+import { createAssistantAPIErrorMessage, createAssistantMessage } from '../../utils/messages.js'
 import { applyPromptToMarkdown } from './utils.js'
 
 test('the page reader requires a text answer and preserves the text of a successful reply', async () => {
@@ -22,6 +22,21 @@ test('the page reader requires a text answer and preserves the text of a success
     controller.abort()
     query.mockResolvedValueOnce(createAssistantMessage({ content: [] }))
     await expect(read(controller.signal)).rejects.toMatchObject({ name: 'AbortError' })
+  } finally {
+    query.mockRestore()
+  }
+})
+
+test('an API error from the page reader is a failed tool call', async () => {
+  const query = spyOn(api, 'queryFastModel').mockResolvedValueOnce(
+    createAssistantAPIErrorMessage({ content: 'API Error: fixture overload' }),
+  )
+  try {
+    const reading = applyPromptToMarkdown('Summarize', 'Page', new AbortController().signal, true, false)
+    await expect(reading).rejects.toMatchObject({
+      message: 'API Error: fixture overload',
+      telemetryMessage: 'web-fetch-apply-api-error',
+    })
   } finally {
     query.mockRestore()
   }
