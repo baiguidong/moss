@@ -312,30 +312,18 @@ export const TaskUpdateTool = buildTool({
       )
     }
 
-    // Add blocks if provided and not already present
-    if (addBlocks && addBlocks.length > 0) {
-      const newBlocks = addBlocks.filter(
-        id => !existingTask.blocks.includes(id),
-      )
-      for (const blockId of newBlocks) {
-        await blockTask(taskListId, taskId, blockId)
+    const missingDependencies = new Set<string>()
+    for (const [field, requested] of [['blocks', addBlocks], ['blockedBy', addBlockedBy]] as const) {
+      let added = false
+      for (const id of new Set(requested)) {
+        if (existingTask[field].includes(id)) continue
+        const linked = field === 'blocks'
+          ? await blockTask(taskListId, taskId, id)
+          : await blockTask(taskListId, id, taskId)
+        if (linked) added = true
+        else missingDependencies.add(id)
       }
-      if (newBlocks.length > 0) {
-        updatedFields.push('blocks')
-      }
-    }
-
-    // Add blockedBy if provided and not already present (reverse: the blocker blocks this task)
-    if (addBlockedBy && addBlockedBy.length > 0) {
-      const newBlockedBy = addBlockedBy.filter(
-        id => !existingTask.blockedBy.includes(id),
-      )
-      for (const blockerId of newBlockedBy) {
-        await blockTask(taskListId, blockerId, taskId)
-      }
-      if (newBlockedBy.length > 0) {
-        updatedFields.push('blockedBy')
-      }
+      if (added) updatedFields.push(field)
     }
 
     // Structural verification nudge: if the main-thread agent just closed
@@ -372,6 +360,9 @@ export const TaskUpdateTool = buildTool({
             ? { from: existingTask.status, to: updates.status }
             : undefined,
         verificationNudgeNeeded,
+        ...(missingDependencies.size > 0 && {
+          error: `No dependency added between #${taskId} and ${[...missingDependencies].map(id => '#' + id).join(', ')}: one of the tasks is missing or could not be read`,
+        }),
       },
     }
   },
@@ -396,6 +387,8 @@ export const TaskUpdateTool = buildTool({
     }
 
     let resultContent = `Updated task #${taskId} ${updatedFields.join(', ')}`
+
+    if (error) resultContent += '\n\n' + error
 
     // Add reminder for teammates when they complete a task (supports in-process teammates)
     if (
