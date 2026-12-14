@@ -39,3 +39,23 @@ test('project MCP edits preserve unrelated raw settings and refuse malformed fil
     await rm(dir, { recursive: true, force: true })
   }
 })
+
+test('adding a server refuses a flat plugin server list until its owner chooses a format', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'moss-flat-mcp-'))
+  const file = join(dir, '.mcp.json')
+  const server = { command: 'fixture', args: [] }
+  try {
+    await runWithCwdOverride(dir, async () => {
+      const flat = { note: 'keep', original: { command: 'original' } }
+      const text = JSON.stringify(flat)
+      await writeFile(file, text)
+      await expect(addMcpConfig('fixture', server, 'project')).rejects.toThrow('it lists servers at the top level')
+      expect(await readFile(file, 'utf8')).toBe(text)
+      await writeFile(file, JSON.stringify({ ...flat, mcpServers: {} }))
+      await addMcpConfig('fixture', server, 'project')
+      expect(JSON.parse(await readFile(file, 'utf8'))).toEqual({ ...flat, mcpServers: { fixture: server } })
+    })
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+})

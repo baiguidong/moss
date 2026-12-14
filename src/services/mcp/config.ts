@@ -556,6 +556,14 @@ export async function addMcpConfig(
       if (Object.hasOwn(servers, name)) {
         throw new Error(`MCP server ${name} already exists in .mcp.json`)
       }
+      if (
+        !Object.hasOwn(document, 'mcpServers') &&
+        Object.values(document).some(entry => McpServerConfigSchema().safeParse(entry).success)
+      ) {
+        throw new Error(
+          'Can\'t add to .mcp.json: it lists servers at the top level, and adding an "mcpServers" key would stop a plugin from loading them. Move them under "mcpServers", then try again. If they aren\'t servers, add "mcpServers": {} to the file instead.',
+        )
+      }
       try {
         await writeMcpjsonFile({ ...document, mcpServers: { ...servers, [name]: validatedConfig } })
       } catch (error) {
