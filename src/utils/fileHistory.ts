@@ -101,6 +101,7 @@ export async function fileHistoryTrackEdit(
   ) => void,
   filePath: string,
   messageId: UUID,
+  canCreateFile = true,
 ): Promise<void> {
   if (!fileHistoryEnabled()) {
     return
@@ -139,6 +140,8 @@ export async function fileHistoryTrackEdit(
     return
   }
   const isAddingFile = backup.backupFileName === null
+  // Only a tool that can create this file can give rewind ownership of its deletion.
+  if (isAddingFile && !canCreateFile) return
 
   // Phase 3: commit. Re-check tracked (another trackEdit may have raced).
   updateFileHistoryState((state: FileHistoryState) => {

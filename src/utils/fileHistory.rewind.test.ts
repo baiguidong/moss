@@ -13,8 +13,9 @@ mock.module('color-diff-napi', () => ({
 import { getIsInteractive, setIsInteractive } from '../bootstrap/state.js'
 import { asSessionId } from '../types/ids.js'
 import { runWithSessionIdContext } from './sessionIdContext.js'
+import type { FileHistoryState } from './fileHistory.js'
 
-const { fileHistoryRewind } = await import('./fileHistory.js')
+const { fileHistoryRewind, fileHistoryTrackEdit } = await import('./fileHistory.js')
 
 const originalInteractive = getIsInteractive()
 let root = ''
@@ -35,6 +36,29 @@ function backupName(filePath: string, version: number): string {
 }
 
 describe('file history rewind', () => {
+  test('keeps a file put back after a non-creating edit found it missing', async () => {
+    const messageId = randomUUID()
+    const restored = join(root, 'put-back.txt')
+    const created = join(root, 'new.txt')
+    let state: FileHistoryState = {
+      snapshots: [{ messageId, trackedFileBackups: {}, timestamp: new Date() }],
+      trackedFiles: new Set(),
+      snapshotSequence: 1,
+    }
+    const update = (updater: (prev: FileHistoryState) => FileHistoryState) => {
+      state = updater(state)
+    }
+    await runWithSessionIdContext(asSessionId(randomUUID()), null, async () => {
+      await fileHistoryTrackEdit(update, restored, messageId, false)
+      await fileHistoryTrackEdit(update, created, messageId, true)
+      await writeFile(restored, 'user restored this file')
+      await writeFile(created, 'agent created this file')
+      expect(await fileHistoryRewind(update, messageId)).toEqual([created])
+      expect(await readFile(restored, 'utf8')).toBe('user restored this file')
+      expect(await Bun.file(created).exists()).toBe(false)
+    }, undefined, { MOSS_CONFIG_DIR: root, CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING: '1' })
+  })
+
   test('restores every original file when a later backup cannot be applied', async () => {
     const configDir = join(root, 'config')
     const workspace = join(root, 'workspace')

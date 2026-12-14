@@ -414,6 +414,7 @@ export const FileEditTool = buildTool({
         updateFileHistoryState,
         absoluteFilePath,
         parentMessage.uuid,
+        old_string === '',
       )
     }
 

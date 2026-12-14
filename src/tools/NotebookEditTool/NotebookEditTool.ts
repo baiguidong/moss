@@ -315,6 +315,7 @@ export const NotebookEditTool = buildTool({
         updateFileHistoryState,
         fullPath,
         parentMessage.uuid,
+        false,
       )
     }
 
