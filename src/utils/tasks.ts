@@ -376,19 +376,23 @@ export async function getTask(
   }
 }
 
+type TaskPatch = Partial<Omit<Task, 'id'>>
+type TaskUpdate = TaskPatch | ((current: Task) => TaskPatch)
+
 // Internal: no lock. Callers already holding a lock on taskPath must use this
 // to avoid deadlock (claimTask, deleteTask cascade, etc.).
 async function updateTaskUnsafe(
   taskListId: string,
   taskId: string,
-  updates: Partial<Omit<Task, 'id'>>,
+  updates: TaskUpdate,
   matches?: (current: Task) => boolean,
 ): Promise<Task | null> {
   const existing = await getTask(taskListId, taskId)
   if (!existing || (matches && !matches(existing))) {
     return null
   }
-  const updated: Task = { ...existing, ...updates, id: taskId }
+  const patch = typeof updates === 'function' ? updates(existing) : updates
+  const updated: Task = { ...existing, ...patch, id: taskId }
   const path = getTaskPath(taskListId, taskId)
   await writeFile(path, jsonStringify(updated, null, 2))
   notifyTasksUpdated()
@@ -398,7 +402,7 @@ async function updateTaskUnsafe(
 export async function updateTask(
   taskListId: string,
   taskId: string,
-  updates: Partial<Omit<Task, 'id'>>,
+  updates: TaskUpdate,
   matches?: (current: Task) => boolean,
 ): Promise<Task | null> {
   const path = getTaskPath(taskListId, taskId)
@@ -449,16 +453,11 @@ export async function deleteTask(
     // Remove references to this task from other tasks
     const allTasks = await listTasks(taskListId)
     for (const task of allTasks) {
-      const newBlocks = task.blocks.filter(id => id !== taskId)
-      const newBlockedBy = task.blockedBy.filter(id => id !== taskId)
-      if (
-        newBlocks.length !== task.blocks.length ||
-        newBlockedBy.length !== task.blockedBy.length
-      ) {
-        await updateTask(taskListId, task.id, {
-          blocks: newBlocks,
-          blockedBy: newBlockedBy,
-        })
+      if (task.blocks.includes(taskId) || task.blockedBy.includes(taskId)) {
+        await updateTask(taskListId, task.id, current => ({
+          blocks: current.blocks.filter(id => id !== taskId),
+          blockedBy: current.blockedBy.filter(id => id !== taskId),
+        }))
       }
     }
 
