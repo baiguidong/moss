@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, mock, test } from 'bun:test'
+import { afterAll, beforeAll, describe, expect, mock, spyOn, test } from 'bun:test'
 import { createHash, randomUUID, type UUID } from 'crypto'
 import { writeFileSync } from 'fs'
 import { mkdir, readdir, mkdtemp, readFile, rm, writeFile } from 'fs/promises'
@@ -13,10 +13,11 @@ mock.module('color-diff-napi', () => ({
 
 import { getIsInteractive, getSessionId, getSessionEngineDir, setIsInteractive, switchSession } from '../bootstrap/state.js'
 import { asSessionId } from '../types/ids.js'
+import type { LogOption } from '../types/logs.js'
 import { runWithSessionIdContext } from './sessionIdContext.js'
 import type { FileHistoryState } from './fileHistory.js'
 
-const { fileHistoryRewind, fileHistoryTrackEdit, writeWithFileHistory } = await import('./fileHistory.js')
+const { copyFileHistoryForResume, fileHistoryRewind, fileHistoryTrackEdit, writeWithFileHistory } = await import('./fileHistory.js')
 
 const originalInteractive = getIsInteractive()
 let root = ''
@@ -37,6 +38,61 @@ function backupName(filePath: string, version: number): string {
 }
 
 describe('file history rewind', () => {
+  test('publishes complete backups once and refuses to rewind from a truncated copy', async () => {
+    const source = randomUUID()
+    const target = asSessionId(randomUUID())
+    const from = join(root, 'file-history', source)
+    const to = join(root, 'file-history', target)
+    const file = join(root, 'working.txt')
+    const good = backupName(file, 1)
+    const bad = backupName(file, 2)
+    const snapshot = (backupFileName: string) => ({
+      messageId: randomUUID(), timestamp: new Date(),
+      trackedFileBackups: { [file]: { backupFileName, version: 1, backupTime: new Date() } },
+    })
+    const first = snapshot(good)
+    const incomplete = snapshot(bad)
+    const last = snapshot(good)
+    const log = {
+      messages: [{ sessionId: source }],
+      fileHistorySnapshots: [first, incomplete, last],
+    } as LogOption
+    await mkdir(from, { recursive: true })
+    await writeFile(join(from, good), 'original')
+    await writeFile(join(from, bad), 'another version')
+    await writeFile(file, 'current')
+    const storage = await import('./sessionStorage.js')
+    const fs = await import('fs/promises')
+    const { copyFile, rename } = fs
+    const record = spyOn(storage, 'recordFileHistorySnapshot').mockResolvedValue(undefined)
+    const link = spyOn(fs, 'link').mockRejectedValue(Object.assign(new Error(), { code: 'EXDEV' }))
+    const copy = spyOn(fs, 'copyFile').mockImplementation(async (src, dest, flags) => {
+      if (src === join(from, bad)) return writeFile(dest, 'ano')
+      return copyFile(src, dest, flags)
+    })
+    const publish = spyOn(fs, 'rename')
+      .mockRejectedValueOnce(Object.assign(new Error(), { code: 'EBUSY' }))
+      .mockImplementation(rename)
+    try {
+      await runWithSessionIdContext(target, root, async () => {
+        await copyFileHistoryForResume(log)
+        expect(copy).toHaveBeenCalledTimes(2)
+        expect(publish).toHaveBeenCalledTimes(2)
+        expect(record.mock.calls.map(([id]) => id)).toEqual([first.messageId, last.messageId])
+        expect(await readdir(to)).toEqual([good])
+        expect(await readFile(join(to, good), 'utf8')).toBe('original')
+        const state = { snapshots: [incomplete], trackedFiles: new Set([file]), snapshotSequence: 1 }
+        await expect(fileHistoryRewind(fn => { fn(state) }, incomplete.messageId)).rejects.toThrow('backup not found')
+        expect(await readFile(file, 'utf8')).toBe('current')
+      }, undefined, { MOSS_CONFIG_DIR: root, CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING: '1' })
+    } finally {
+      publish.mockRestore()
+      copy.mockRestore()
+      link.mockRestore()
+      record.mockRestore()
+    }
+  })
+
   test('requires the saved copy of a missing file only if the file existed at the checkpoint', async () => {
     const messageId = randomUUID()
     const file = join(root, 'absent-at-rewind.txt')

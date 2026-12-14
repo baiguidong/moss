@@ -1,20 +1,24 @@
 import { createHash, randomUUID, type UUID } from 'crypto'
 import { diffLines } from 'diff'
-import { renameSync, statSync, type Stats } from 'fs'
+import { constants, renameSync, statSync, type Stats } from 'fs'
 import {
   chmod,
   copyFile,
   link,
   lstat,
+  lutimes,
   mkdtemp,
   mkdir,
   readFile,
+  rename,
   rm,
   stat,
   unlink,
 } from 'fs/promises'
 import { tmpdir } from 'os'
 import { dirname, isAbsolute, join, relative } from 'path'
+import { setTimeout as delay } from 'node:timers/promises'
+import pMap from 'p-map'
 import {
   getIsNonInteractiveSession,
   getOriginalCwd,
@@ -884,6 +888,8 @@ function resolveBackupPath(
   return join(engineDir ?? getMossConfigHomeDir(), 'file-history', sessionId, backupFileName)
 }
 
+const backupNamePattern = /^[0-9a-f]{16}(?:[0-9a-f]{48})?@v\d+$/
+
 async function resolveStoredBackupPath(
   backupFileName: string,
   sessionId: string = getSessionId(),
@@ -894,7 +900,7 @@ async function resolveStoredBackupPath(
   // an engine directory for its transcript, while earlier backups live in
   // the config directory under the same session ID.
   if (!sourceDir || getSessionEngineDirContext() != null) return scoped
-  if (!validateUuid(sessionId) || !/^[0-9a-f]{16}(?:[0-9a-f]{48})?@v\d+$/.test(backupFileName)) return scoped
+  if (!validateUuid(sessionId) || !backupNamePattern.test(backupFileName)) return scoped
   try {
     await stat(scoped)
     return scoped
@@ -1081,6 +1087,49 @@ export function fileHistoryRestoreStateFromLog(
   })
 }
 
+const retryableBackupRename = new Set(['EPERM', 'EBUSY', 'EACCES'])
+const backupRenameDelays = [100, 200, 400, 800]
+
+async function publishBackup(temp: string, destination: string): Promise<void> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await rename(temp, destination)
+      return
+    } catch (error) {
+      const code = getErrnoCode(error)
+      if (code === 'EEXIST') return
+      const wait = backupRenameDelays[attempt]
+      if (wait === undefined || !code || !retryableBackupRename.has(code)) throw error
+      await delay(wait)
+    }
+  }
+}
+
+async function migrateBackup(source: string, destination: string): Promise<void> {
+  const original = await lstat(source)
+  if (!original.isFile()) throw new Error('FileHistory: backup source is not a regular file')
+  try {
+    await link(source, destination)
+    return
+  } catch (error) {
+    if (getErrnoCode(error) === 'EEXIST') return
+    if (isENOENT(error)) throw error
+  }
+
+  // Rewind can see the destination immediately. Only publish a complete copy.
+  const temp = destination + '.' + randomUUID() + '.tmp'
+  try {
+    await copyFile(source, temp, constants.COPYFILE_EXCL)
+    if ((await lstat(temp)).size !== original.size) {
+      throw new Error('FileHistory: backup copy is incomplete')
+    }
+    await lutimes(temp, original.atime, original.mtime)
+    await publishBackup(temp, destination)
+  } finally {
+    await unlink(temp).catch(() => {})
+  }
+}
+
 /**
  * Copy file history snapshots for a given log option.
  */
@@ -1095,16 +1144,17 @@ export async function copyFileHistoryForResume(log: LogOption): Promise<void> {
   }
   const lastMessage = log.messages[log.messages.length - 1]
   const previousSessionId = lastMessage?.sessionId
-  if (!previousSessionId) {
+  if (!previousSessionId || !validateUuid(previousSessionId)) {
     logError(
       new Error(
-        `FileHistory: Failed to copy backups on restore (no previous session id)`,
+        `FileHistory: Failed to copy backups on restore (invalid previous session id)`,
       ),
     )
     return
   }
 
   const sessionId = getSessionId()
+  if (!validateUuid(sessionId)) return
   if (previousSessionId === sessionId) {
     logForDebugging(
       `FileHistory: No need to copy file history for resuming with same session id: ${sessionId}`,
@@ -1121,83 +1171,39 @@ export async function copyFileHistoryForResume(log: LogOption): Promise<void> {
     const newBackupDir = dirname(resolveBackupPath('__directory_probe__', sessionId))
     await mkdir(newBackupDir, { recursive: true })
 
-    // Migrate all backup files from the previous session to current session.
-    // Process all snapshots in parallel; within each snapshot, links also run in parallel.
-    let failedSnapshots = 0
-    await Promise.allSettled(
-      fileHistorySnapshots.map(async snapshot => {
-        const backupEntries = Object.values(snapshot.trackedFileBackups).filter(
-          (backup): backup is typeof backup & { backupFileName: string } =>
-            backup.backupFileName !== null,
-        )
-
-        const results = await Promise.allSettled(
-          backupEntries.map(async ({ backupFileName }) => {
-            const oldBackupPath = await resolveStoredBackupPath(
-              backupFileName,
-              previousSessionId,
-              sourceDir,
-            )
-            const newBackupPath = join(newBackupDir, backupFileName)
-
-            try {
-              await link(oldBackupPath, newBackupPath)
-            } catch (e: unknown) {
-              const code = getErrnoCode(e)
-              if (code === 'EEXIST') {
-                // Already migrated, skip
-                return
-              }
-              if (code === 'ENOENT') {
-                logError(
-                  new Error(
-                    `FileHistory: Failed to copy backup ${backupFileName} on restore (backup file does not exist in ${previousSessionId})`,
-                  ),
-                )
-                throw e
-              }
-              logError(
-                new Error(
-                  `FileHistory: Error hard linking backup file from previous session`,
-                ),
-              )
-              // Fallback to copy if hard link fails
-              try {
-                await copyFile(oldBackupPath, newBackupPath)
-              } catch (copyErr) {
-                logError(
-                  new Error(
-                    `FileHistory: Error copying over backup from previous session`,
-                  ),
-                )
-                throw copyErr
-              }
-            }
-
-            logForDebugging(
-              `FileHistory: Copied backup ${backupFileName} from session ${previousSessionId} to ${sessionId}`,
-            )
-          }),
-        )
-
-        const copyFailed = results.some(r => r.status === 'rejected')
-
-        // Record the snapshot only if we have successfully migrated the backup files
-        if (!copyFailed) {
-          void recordFileHistorySnapshot(
-            snapshot.messageId,
-            snapshot,
-            false, // isSnapshotUpdate
-          ).catch(_ => {
-            logError(
-              new Error(`FileHistory: Failed to record copy backup snapshot`),
-            )
-          })
-        } else {
-          failedSnapshots++
+    const snapshots = fileHistorySnapshots.flatMap(snapshot => {
+      const backups = snapshot?.trackedFileBackups
+      if (!backups || typeof backups !== 'object') return []
+      const entries = Object.values(backups)
+      if (entries.some(entry => !entry || typeof entry !== 'object')) return []
+      const names = entries.map(entry => entry.backupFileName).filter(name => name !== null)
+      return [{ snapshot, names }]
+    })
+    const names = new Set(snapshots.flatMap(item => item.names))
+    const migrated = new Set<string>()
+    await pMap(names, async name => {
+      try {
+        if (typeof name !== 'string' || !backupNamePattern.test(name)) {
+          throw new Error('Invalid file history backup name')
         }
-      }),
-    )
+        const source = await resolveStoredBackupPath(name, previousSessionId, sourceDir)
+        await migrateBackup(source, join(newBackupDir, name))
+        migrated.add(name)
+      } catch (error) {
+        logForDebugging(`FileHistory: failed to migrate backup ${name}: ${error}`, { level: 'error' })
+      }
+    }, { concurrency: 16 })
+
+    let failedSnapshots = 0
+    for (const { snapshot, names } of snapshots) {
+      if (!names.every(name => migrated.has(name))) {
+        failedSnapshots++
+        continue
+      }
+      void recordFileHistorySnapshot(snapshot.messageId, snapshot, false).catch(() => {
+        logError(new Error('FileHistory: Failed to record copy backup snapshot'))
+      })
+    }
 
     if (failedSnapshots > 0) {
       logEvent('tengu_file_history_resume_copy_failed', {
