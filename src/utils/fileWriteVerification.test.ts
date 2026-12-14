@@ -1,9 +1,36 @@
 import { expect, spyOn, test } from 'bun:test'
-import { mkdtempSync, readFileSync, renameSync, rmSync, statSync, truncateSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, truncateSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { writeTextContent } from './file.js'
 import { getFsImplementation } from './fsOperations.js'
+
+test('failed publication only falls back for supported rename errors', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'moss-rename-'))
+  const path = join(directory, 'file')
+  try {
+    for (const code of ['EIO', 'ENOSPC', 'EACCES', 'EROFS', 'ENOENT', 'EFBIG', 'EDQUOT']) {
+      writeFileSync(path, 'original')
+      const failure = Object.assign(new Error(code), { code })
+      using rename = spyOn(getFsImplementation(), 'renameSync').mockImplementation(() => {
+        throw failure
+      })
+      expect(() => writeTextContent(path, 'changed', 'utf8', 'LF')).toThrow(failure)
+      expect(readFileSync(path, 'utf8')).toBe('original')
+      expect(readdirSync(directory)).toEqual(['file'])
+    }
+    for (const code of ['EBUSY', 'EPERM', 'EEXIST', 'EXDEV']) {
+      using rename = spyOn(getFsImplementation(), 'renameSync').mockImplementation(() => {
+        throw Object.assign(new Error(code), { code })
+      })
+      writeTextContent(path, code, 'utf8', 'LF')
+      expect(readFileSync(path, 'utf8')).toBe(code)
+      expect(readdirSync(directory)).toEqual(['file'])
+    }
+  } finally {
+    rmSync(directory, { recursive: true, force: true })
+  }
+})
 
 test('text writes verify published byte length after encoding and line-ending conversion', () => {
   const directory = mkdtempSync(join(tmpdir(), 'moss-save-size-'))

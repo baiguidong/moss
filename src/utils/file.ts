@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto'
 import { chmodSync, writeFileSync as fsWriteFileSync } from 'fs'
 import { realpath, stat } from 'fs/promises'
 import { homedir } from 'os'
@@ -16,6 +17,7 @@ import { logEvent } from 'src/services/analytics/index.js'
 import { getCwd } from '../utils/cwd.js'
 import { logForDebugging } from './debug.js'
 import {
+  getErrnoCode,
   isENOENT,
   isFsInaccessible,
   TelemetrySafeError_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
@@ -332,6 +334,8 @@ export function readFileSyncCached(filePath: string): string {
   return content
 }
 
+const inPlaceRenameErrors = new Set(['EXDEV', 'EPERM', 'EEXIST', 'EBUSY'])
+
 /**
  * Writes to a file and flushes the file to disk
  * @param filePath The path to the file to write to
@@ -364,7 +368,8 @@ export function writeFileSyncAndFlush_DEPRECATED(
   }
 
   // Try atomic write first
-  const tempPath = `${targetPath}.tmp.${process.pid}.${Date.now()}`
+  const tempPath = `${targetPath}.tmp.${process.pid}.${randomBytes(6).toString('hex')}`
+  let tempReady = false
 
   // Check if target file exists and get its permissions (single stat, reused in both atomic and fallback paths)
   let targetMode: number | undefined
@@ -391,10 +396,12 @@ export function writeFileSyncAndFlush_DEPRECATED(
     const writeOptions: {
       encoding: BufferEncoding
       flush: boolean
+      flag: string
       mode?: number
     } = {
       encoding: options.encoding,
       flush: true,
+      flag: 'wx',
     }
     // Only set mode in writeFileSync for new files to ensure atomic permission setting
     if (!targetExists && options.mode !== undefined) {
@@ -415,6 +422,7 @@ export function writeFileSyncAndFlush_DEPRECATED(
     // Atomic rename (on POSIX systems, this is atomic)
     // On Windows, this will overwrite the destination if it exists
     logForDebugging(`Renaming ${tempPath} to ${targetPath}`)
+    tempReady = true
     fs.renameSync(tempPath, targetPath)
     logForDebugging(`File ${targetPath} written atomically`)
   } catch (atomicError) {
@@ -422,6 +430,9 @@ export function writeFileSyncAndFlush_DEPRECATED(
       level: 'error',
     })
     logEvent('tengu_atomic_write_error', {})
+
+    const code = getErrnoCode(atomicError)
+    if (!tempReady && code === 'EEXIST') throw atomicError
 
     // Clean up temp file on error
     try {
@@ -431,7 +442,12 @@ export function writeFileSyncAndFlush_DEPRECATED(
       logForDebugging(`Failed to clean up temp file: ${cleanupError}`)
     }
 
-    // Fallback to non-atomic write
+    // A disk or I/O failure must not trigger a second write that truncates the original.
+    const canWriteInPlace = tempReady
+      ? code !== undefined && inPlaceRenameErrors.has(code)
+      : targetExists && (code === 'EACCES' || (code === 'EPERM' && targetPath === '/dev/null'))
+    if (!canWriteInPlace) throw atomicError
+
     logForDebugging(`Falling back to non-atomic write for ${targetPath}`)
     try {
       const fallbackOptions: {
