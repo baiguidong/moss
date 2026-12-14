@@ -34,6 +34,7 @@ import {
   type LineEndingType,
   readFileSyncWithMetadata,
 } from '../../utils/fileRead.js'
+import type { FileState } from '../../utils/fileStateCache.js'
 import { formatFileSize } from '../../utils/format.js'
 import { getFsImplementation } from '../../utils/fsOperations.js'
 import { isInstructionFilename } from '../../utils/instructionFiles.js'
@@ -79,6 +80,19 @@ import {
 // can be larger on disk per character, but 1 GiB is a safe byte-level guard
 // that prevents OOM without being unnecessarily restrictive.
 const MAX_EDIT_FILE_SIZE = 1024 * 1024 * 1024 // 1 GiB (stat bytes)
+
+function coversCurrentFile(read: FileState, contents: string): boolean {
+  if (read.isPartialView || (read.offset ?? 1) > 1 || read.limit !== undefined) return false
+  // Read strips the encoding marker; previous Edit and Write entries may contain it.
+  return read.content === contents ||
+    (contents.startsWith('\uFEFF') && read.content === contents.slice(1))
+}
+
+function canApplyToChangedFile(contents: string, match: string | null, replaceAll: boolean): boolean {
+  if (!match) return false
+  const first = contents.indexOf(match)
+  return first !== -1 && (replaceAll || contents.indexOf(match, first + match.length) === -1)
+}
 
 export const FileEditTool = buildTool({
   name: FILE_EDIT_TOOL_NAME,
@@ -271,34 +285,13 @@ export const FileEditTool = buildTool({
       }
     }
 
-    // Check if file exists and get its last modified time
-    if (readTimestamp) {
-      const lastWriteTime = getFileModificationTime(fullFilePath)
-      if (lastWriteTime > readTimestamp.timestamp) {
-        // Timestamp indicates modification, but on Windows timestamps can change
-        // without content changes (cloud sync, antivirus, etc.). For full reads,
-        // compare content as a fallback to avoid false positives.
-        const isFullRead =
-          readTimestamp.offset === undefined &&
-          readTimestamp.limit === undefined
-        if (isFullRead && fileContent === readTimestamp.content) {
-          // Content unchanged, safe to proceed
-        } else {
-          return {
-            result: false,
-            behavior: 'ask',
-            message:
-              'File has been modified since read, either by the user or by a linter. Read it again before attempting to write it.',
-            errorCode: 7,
-          }
-        }
-      }
-    }
-
     const file = fileContent
-
-    // Use findActualString to handle quote normalization
     const actualOldString = findActualString(file, old_string)
+    if (getFileModificationTime(fullFilePath) > readTimestamp.timestamp &&
+        !coversCurrentFile(readTimestamp, file) &&
+        !canApplyToChangedFile(file, actualOldString, replace_all)) {
+      return { result: false, behavior: 'ask', message: FILE_UNEXPECTEDLY_MODIFIED_ERROR, errorCode: 7 }
+    }
     if (!actualOldString) {
       return {
         result: false,
@@ -434,28 +427,22 @@ export const FileEditTool = buildTool({
         lineEndings: endings,
       } = readFileForEdit(absoluteFilePath)
 
+      const match = findActualString(originalFileContents, old_string)
+      let staleRecovered = false
+      let contentNotInModelContext = false
       if (fileExists) {
-        const lastWriteTime = getFileModificationTime(absoluteFilePath)
         const lastRead = readFileState.get(absoluteFilePath)
-        if (!lastRead || lastWriteTime > lastRead.timestamp) {
-          // Timestamp indicates modification, but on Windows timestamps can change
-          // without content changes (cloud sync, antivirus, etc.). For full reads,
-          // compare content as a fallback to avoid false positives.
-          const isFullRead =
-            lastRead &&
-            lastRead.offset === undefined &&
-            lastRead.limit === undefined
-          const contentUnchanged =
-            isFullRead && originalFileContents === lastRead.content
-          if (!contentUnchanged) {
+        if (!lastRead || lastRead.isPartialView) throw new Error(FILE_UNEXPECTEDLY_MODIFIED_ERROR)
+        const matchesRead = coversCurrentFile(lastRead, originalFileContents)
+        contentNotInModelContext = Boolean(lastRead.contentNotInModelContext) || !matchesRead
+        if (!matchesRead && getFileModificationTime(absoluteFilePath) > lastRead.timestamp) {
+          if (!canApplyToChangedFile(originalFileContents, match, replace_all)) {
             throw new Error(FILE_UNEXPECTEDLY_MODIFIED_ERROR)
           }
+          staleRecovered = true
         }
       }
-
-      // 3. Use findActualString to handle quote normalization
-      const actualOldString =
-        findActualString(originalFileContents, old_string) || old_string
+      const actualOldString = match ?? old_string
 
       // Preserve curly quotes in new_string when the file uses them
       const actualNewString = preserveQuoteStyle(
@@ -472,6 +459,11 @@ export const FileEditTool = buildTool({
         newString: actualNewString,
         replaceAll: replace_all,
       })
+
+      if (staleRecovered) {
+        const invalid = validateInputForSettingsFileEdit(absoluteFilePath, originalFileContents, () => updatedFile)
+        if (invalid) throw new Error(invalid.message)
+      }
 
       // 5. Write to disk
       writeTextContent(absoluteFilePath, updatedFile, encoding, endings)
@@ -509,6 +501,7 @@ export const FileEditTool = buildTool({
       // 6. Update read timestamp, to invalidate stale writes
       readFileState.set(absoluteFilePath, {
         content: updatedFile,
+        ...(contentNotInModelContext && { contentNotInModelContext }),
         timestamp: getFileModificationTime(absoluteFilePath),
         offset: undefined,
         limit: undefined,
@@ -540,6 +533,8 @@ export const FileEditTool = buildTool({
         oldString: actualOldString,
         newString: new_string,
         originalFile: originalFileContents,
+        ...(staleRecovered && { staleRecovered }),
+        ...(contentNotInModelContext && { contentNotInModelContext }),
         structuredPatch: patch,
         userModified: userModified ?? false,
         replaceAll: replace_all,
@@ -556,18 +551,21 @@ export const FileEditTool = buildTool({
       ? '.  The user modified your proposed changes before accepting them. '
       : ''
 
+    const staleNote = data.staleRecovered
+      ? ' (note: the file had been modified on disk since you last read it — the edit applied cleanly, but the file contains other changes not in your context. Read it before edits that depend on surrounding content.)'
+      : ''
     if (replaceAll) {
       return {
         tool_use_id: toolUseID,
         type: 'tool_result',
-        content: `The file ${filePath} has been updated${modifiedNote}. All occurrences were successfully replaced.`,
+        content: `The file ${filePath} has been updated${modifiedNote}. All occurrences were successfully replaced.${staleNote}`,
       }
     }
 
     return {
       tool_use_id: toolUseID,
       type: 'tool_result',
-      content: `The file ${filePath} has been updated successfully${modifiedNote}.`,
+      content: `The file ${filePath} has been updated successfully${modifiedNote}.${staleNote}`,
     }
   },
 } satisfies ToolDef<ReturnType<typeof inputSchema>, FileEditOutput>)

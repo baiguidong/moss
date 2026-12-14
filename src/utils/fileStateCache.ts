@@ -7,6 +7,7 @@ export type FileState = {
   offset: number | undefined
   limit: number | undefined
   allowLarge?: boolean
+  contentNotInModelContext?: boolean
   // A paginated Read or transformed instruction attachment only gave the
   // model a partial view. Edit/Write require an explicit, complete selection.
   isPartialView?: boolean
