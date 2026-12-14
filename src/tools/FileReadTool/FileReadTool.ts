@@ -73,7 +73,8 @@ import { normalizeReadRange, readDecimal } from './readRangeInput.js'
 import { jsonStringify } from '../../utils/slowOperations.js'
 import { BASH_TOOL_NAME } from '../BashTool/toolName.js'
 import type { AssistantMessage } from '../../types/message.js'
-import { readLargeText } from './largeText.js'
+import { firstReadPage } from './firstReadPage.js'
+import { largeReadHint, readLargeText } from './largeText.js'
 import { getDefaultFileReadingLimits, MAX_IMAGE_READ_BYTES } from './limits.js'
 import {
   DESCRIPTION,
@@ -676,7 +677,10 @@ export const FileReadTool = buildTool({
           content += CYBER_RISK_MITIGATION_REMINDER
         }
 
-        if (data.file.truncatedByTokenCap) {
+        const pageNotice = firstPageNotices.get(data)
+        if (pageNotice) {
+          content += `\n\n<system-reminder>\n${pageNotice}\n</system-reminder>`
+        } else if (data.file.truncatedByTokenCap) {
           const { startLine, numLines, totalLines, truncatedFirstLine } = data.file
           const next = startLine + numLines
           const lineNote = truncatedFirstLine ? ' Only a prefix of the first line fit. Use a targeted search for the rest of that line.' : ''
@@ -722,6 +726,7 @@ function shouldIncludeFileReadMitigation(): boolean {
  * when the data object becomes unreachable after rendering.
  */
 const memoryFileMtimes = new WeakMap<object, number>()
+const firstPageNotices = new WeakMap<object, string>()
 
 function memoryFileFreshnessPrefix(data: object): string {
   const mtimeMs = memoryFileMtimes.get(data)
@@ -1009,16 +1014,33 @@ async function callInner(
       context.abortController.signal,
     )
 
-  const { content, lineCount, totalLines, totalBytes, readBytes, mtimeMs } = range
-  if (!allowLarge) await validateContentTokens(content, ext, maxTokens)
+  const { totalLines, totalBytes, readBytes, mtimeMs } = range
+  let { content, lineCount } = range
+  let pageNotice: string | undefined
+  if (!allowLarge) {
+    try {
+      await validateContentTokens(content, ext, maxTokens)
+    } catch (error) {
+      if (!(error instanceof MaxFileReadTokenExceededError) || offset > 1 || limit !== undefined || pages !== undefined) throw error
+      const page = firstReadPage(content, error.tokenCount, maxTokens)
+      const hint = largeReadHint(error.tokenCount, maxTokens, context, parentMessage)
+      const size = `${error.tokenCount} tokens, cap ${maxTokens}`
+      pageNotice = !page.byCharacters && page.count < totalLines
+        ? `[Truncated: PARTIAL view — ${fullFilePath}: showing lines 1-${page.count} of ${totalLines} total (${size}). Call Read with offset=${page.count + 1} limit=${page.count} for the next page, or Grep to find a specific section.${hint} Do NOT answer from this page alone if the answer may be further in the file.]`
+        : `[Truncated: PARTIAL view — ${fullFilePath}: showing the first ${page.content.length} of ${content.length} characters (${size}); this file has very long lines and cannot be paginated by line. Use Grep to find a specific section, or Read with offset/limit to page through it.${hint} Do NOT answer from this excerpt alone if the answer may be elsewhere in the file.]`
+      content = page.content
+      lineCount = page.count
+    }
+  }
+  const partial = pageNotice !== undefined || range.truncatedByBytes
 
   readFileState.set(fullFilePath, {
     content,
     timestamp: Math.floor(mtimeMs),
     offset,
-    limit,
+    limit: pageNotice ? lineCount : limit,
     ...(allowLarge && { allowLarge: true }),
-    ...(range.truncatedByBytes && { isPartialView: true }),
+    ...(partial && { isPartialView: true }),
   })
   context.nestedMemoryAttachmentTriggers?.add(fullFilePath)
 
@@ -1037,10 +1059,11 @@ async function callInner(
       startLine: lineOffset + 1,
       totalLines,
       ...(range.encodingIssue && { encodingIssue: range.encodingIssue }),
-      ...(range.truncatedByBytes && { truncatedByTokenCap: true as const }),
+      ...(partial && { truncatedByTokenCap: true as const }),
       ...(range.truncatedFirstLine && { truncatedFirstLine: true as const }),
     },
   }
+  if (pageNotice) firstPageNotices.set(data, pageNotice)
   if (isAutoMemFile(fullFilePath)) {
     memoryFileMtimes.set(data, mtimeMs)
   }

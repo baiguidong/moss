@@ -8,10 +8,7 @@ import { getTokenCountFromUsage, getTokenUsage, tokenCountWithEstimation } from 
 // Streamed tool calls from one assistant response share its id and file cache.
 const responseUsage = new WeakMap<ToolUseContext['readFileState'], { id: string; spent: number }>()
 
-export async function readLargeText(
-  path: string,
-  startLine: number,
-  limit: number | undefined,
+function largeReadCapacity(
   normalTokens: number,
   context: ToolUseContext,
   parent?: AssistantMessage,
@@ -22,7 +19,28 @@ export async function readLargeText(
   // The rendered result also carries the tool and continuation reminders.
   const available = getEffectiveContextWindowSize(model) - used - 256
   const expanded = Math.floor((getAutoCompactThreshold(model) - used) * 0.7)
-  const capacity = Math.min(available, Math.max(expanded, normalTokens), context.fileReadingLimits?.maxTokens ?? Infinity)
+  return Math.min(available, Math.max(expanded, normalTokens), context.fileReadingLimits?.maxTokens ?? Infinity)
+}
+
+export function largeReadHint(tokens: number, normalTokens: number, context: ToolUseContext, parent?: AssistantMessage) {
+  if (!parent) return ''
+  const turn = responseUsage.get(context.readFileState)
+  const spent = turn && turn.id === parent.message.id ? turn.spent : 0
+  if (largeReadCapacity(normalTokens, context, parent) - spent >= tokens) {
+    return ' To read it anyway, up to what still fits in your context, call Read again with allow_large: true — only if you genuinely need all of it or the user asked for the whole file.'
+  }
+  return ' Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room).'
+}
+
+export async function readLargeText(
+  path: string,
+  startLine: number,
+  limit: number | undefined,
+  normalTokens: number,
+  context: ToolUseContext,
+  parent?: AssistantMessage,
+) {
+  const capacity = largeReadCapacity(normalTokens, context, parent)
   const id = parent?.message.id
   let turn = responseUsage.get(context.readFileState)
   if (!id || turn?.id !== id) {
