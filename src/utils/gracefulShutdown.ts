@@ -38,6 +38,7 @@ import { runCleanupFunctions } from './cleanupRegistry.js'
 import { logForDebugging } from './debug.js'
 import { logForDiagnosticsNoPII } from './diagLogs.js'
 import { isEnvTruthy } from './envUtils.js'
+import { drainStdoutBeforeExit } from './process.js'
 import { getCurrentSessionTitle, sessionIdExists } from './sessionStorage.js'
 import { profileReport } from './startupProfiler.js'
 
@@ -344,10 +345,11 @@ export function gracefulShutdownSync(
   process.exitCode = exitCode
 
   pendingShutdown = gracefulShutdown(exitCode, reason, options)
-    .catch(error => {
+    .catch(async error => {
       logForDebugging(`Graceful shutdown failed: ${error}`, { level: 'error' })
       cleanupTerminalModes()
       printResumeHint()
+      await drainStdoutBeforeExit()
       forceExit(exitCode)
     })
     // Prevent unhandled rejection: forceExit re-throws in test mode,
@@ -415,7 +417,7 @@ export async function gracefulShutdown(
     code => {
       cleanupTerminalModes()
       printResumeHint()
-      forceExit(code)
+      void drainStdoutBeforeExit(500).then(() => forceExit(code)).catch(() => {})
     },
     Math.max(5000, sessionEndTimeoutMs + 3500),
     exitCode,
@@ -504,6 +506,7 @@ export async function gracefulShutdown(
     }
   }
 
+  await drainStdoutBeforeExit()
   forceExit(exitCode)
 }
 

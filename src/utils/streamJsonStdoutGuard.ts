@@ -57,20 +57,20 @@ export function installStreamJsonStdoutGuard(): void {
 
   process.stdout.write = function (
     chunk: string | Uint8Array,
-    encodingOrCb?: BufferEncoding | ((err?: Error) => void),
-    cb?: (err?: Error) => void,
+    encodingOrCb?: BufferEncoding | ((err?: Error | null) => void),
+    cb?: (err?: Error | null) => void,
   ): boolean {
     const text =
       typeof chunk === 'string' ? chunk : Buffer.from(chunk).toString('utf-8')
 
     buffer += text
     let newlineIdx: number
-    let wrote = true
+    let forwarded = ''
     while ((newlineIdx = buffer.indexOf('\n')) !== -1) {
       const line = buffer.slice(0, newlineIdx)
       buffer = buffer.slice(newlineIdx + 1)
       if (isJsonLine(line)) {
-        wrote = originalWrite!(line + '\n')
+        forwarded += line + '\n'
       } else {
         process.stderr.write(`${STDOUT_GUARD_MARKER} ${line}\n`)
         logForDebugging(
@@ -79,14 +79,12 @@ export function installStreamJsonStdoutGuard(): void {
       }
     }
 
-    // Fire the callback once buffering is done. We report success even when
-    // a line was diverted — the caller's intent (emit text) was honored,
-    // just on a different fd.
     const callback = typeof encodingOrCb === 'function' ? encodingOrCb : cb
+    if (forwarded) return originalWrite!(forwarded, callback)
     if (callback) {
       queueMicrotask(() => callback())
     }
-    return wrote
+    return true
   } as typeof process.stdout.write
 
   registerCleanup(async () => {

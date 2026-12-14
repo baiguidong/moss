@@ -687,7 +687,7 @@ export async function runHeadless(
     }
 
     // Rewind complete - exit successfully
-    process.stdout.write(
+    writeToStdout(
       `Files rewound to state at message ${options.rewindFiles}\n`,
     )
     gracefulShutdownSync(0)
@@ -3927,7 +3927,7 @@ function emitLoadError(
       uuid: randomUUID(),
       errors: [message],
     }
-    process.stdout.write(jsonStringify(errorResult) + '\n')
+    writeToStdout(jsonStringify(errorResult) + '\n')
   } else {
     process.stderr.write(message + '\n')
   }

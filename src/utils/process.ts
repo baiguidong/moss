@@ -1,3 +1,5 @@
+import { withTimeout } from './sleep.js'
+
 function handleEPIPE(
   stream: NodeJS.WriteStream,
 ): (err: NodeJS.ErrnoException) => void {
@@ -14,19 +16,50 @@ export function registerProcessOutputErrorHandlers(): void {
   process.stderr.on('error', handleEPIPE(process.stderr))
 }
 
-function writeOut(stream: NodeJS.WriteStream, data: string): void {
-  if (stream.destroyed) {
-    return
+function writeOut(stream: NodeJS.WriteStream, data: string, callback?: () => void): boolean {
+  if (stream.destroyed || stream.writableEnded) {
+    return false
   }
 
-  // Note: we don't handle backpressure (write() returning false).
-  //
-  // We should consider handling the callback to ensure we wait for data to flush.
-  stream.write(data /* callback to handle here */)
+  stream.write(data, callback)
+  return true
 }
 
+let stdoutUsed = false
+let stdoutEnd: Promise<void> | undefined
+let pendingStdoutBytes = 0
+let checkFlushed: (() => void) | undefined
+
 export function writeToStdout(data: string): void {
-  writeOut(process.stdout, data)
+  stdoutUsed = true
+  const bytes = Buffer.byteLength(data)
+  const accepted = writeOut(process.stdout, data, () => {
+    pendingStdoutBytes -= bytes
+    checkFlushed?.()
+  })
+  if (accepted) pendingStdoutBytes += bytes
+}
+
+export async function drainStdoutBeforeExit(timeoutMs = 2000): Promise<void> {
+  if (!stdoutEnd) {
+    const out = process.stdout
+    if (!stdoutUsed || out.isTTY || out.destroyed || out.writableEnded) return
+    // Some runtimes finish end() before the last pipe write's callback.
+    const flushed = new Promise<void>(resolve => {
+      const check = () => {
+        if (pendingStdoutBytes > 0 && !out.destroyed) return
+        checkFlushed = undefined
+        out.off('close', check)
+        resolve()
+      }
+      checkFlushed = check
+      out.once('close', check)
+      check()
+    })
+    const ended = new Promise<void>(resolve => out.end(resolve))
+    stdoutEnd = Promise.all([ended, flushed]).then(() => {})
+  }
+  await withTimeout(stdoutEnd, timeoutMs, 'stdout drain timeout (exit)').catch(() => {})
 }
 
 export function writeToStderr(data: string): void {
