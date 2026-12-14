@@ -1,0 +1,1997 @@
+{
+  "source": {
+    "commit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+    "sha256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+    "releases": 218,
+    "entries": 10182,
+    "issues": 10157
+  },
+  "static": {
+    "ranges": {
+      "offset": 330955040,
+      "length": 439,
+      "sha256": "f31d2d4e8936ad96d66548d057ebbb739f9aa672d8008fe8077089d70e5b8cf1"
+    },
+    "rea": "ev_93c4d72196f529d027cfbed40db4302fd3871ddbef3f6945dcbc374542443545"
+  },
+  "runs": {
+    "319": {
+      "capture": "ev_db7a31ef3c029f657957a6e36a0580d839aef624a9f0b575f8bb672eb4564c1e",
+      "cases": {
+        "version": [
+          "echo \"shell=${ZSH_VERSION:-bash}\"",
+          false,
+          "shell=5.9"
+        ],
+        "divider": [
+          "echo ====",
+          true,
+          "Exit code 1\n(eval):1: === not found"
+        ],
+        "literal": [
+          "echo =ls",
+          false,
+          "/bin/ls"
+        ],
+        "compare": [
+          "if [ a == b ]; then echo equal; else echo different; fi",
+          true,
+          "Exit code 1\n(eval):1: = not found"
+        ],
+        "quoted": [
+          "echo '=ls'",
+          false,
+          "=ls"
+        ]
+      }
+    },
+    "333": {
+      "capture": "ev_aa75ba81fac44ac4a2ddd29991dade1b04c8b1fd6363102abbacb84340e3bb58",
+      "cases": {
+        "version": [
+          "echo \"shell=${ZSH_VERSION:-bash}\"",
+          false,
+          "shell=5.9"
+        ],
+        "divider": [
+          "echo ====",
+          false,
+          "===="
+        ],
+        "literal": [
+          "echo =ls",
+          false,
+          "=ls"
+        ],
+        "compare": [
+          "if [ a == b ]; then echo equal; else echo different; fi",
+          false,
+          "different"
+        ],
+        "quoted": [
+          "echo '=ls'",
+          false,
+          "=ls"
+        ]
+      }
+    },
+    "346": {
+      "capture": "ev_d60291a4cc065e6f8ba62697cc871b1d922f6845a83f0bb6e6c1191b7c3f6818",
+      "cases": {
+        "version": [
+          "echo \"shell=${ZSH_VERSION:-bash}\"",
+          false,
+          "shell=5.9"
+        ],
+        "divider": [
+          "echo ====",
+          false,
+          "===="
+        ],
+        "literal": [
+          "echo =ls",
+          false,
+          "=ls"
+        ],
+        "compare": [
+          "if [ a == b ]; then echo equal; else echo different; fi",
+          false,
+          "different"
+        ],
+        "quoted": [
+          "echo '=ls'",
+          false,
+          "=ls"
+        ]
+      }
+    },
+    "Moss before": {
+      "capture": "ev_c5441663cf26e06fc312d0f8bf1f07f6a832b886f4d20e42cb6c686c3b39dadb",
+      "cases": {
+        "version": [
+          "echo \"shell=${ZSH_VERSION:-bash}\"",
+          false,
+          "shell=5.9"
+        ],
+        "divider": [
+          "echo ====",
+          true,
+          "Exit code 1\n(eval):1: === not found"
+        ],
+        "literal": [
+          "echo =ls",
+          false,
+          "/bin/ls"
+        ],
+        "compare": [
+          "if [ a == b ]; then echo equal; else echo different; fi",
+          true,
+          "Exit code 1\n(eval):1: = not found"
+        ],
+        "quoted": [
+          "echo '=ls'",
+          false,
+          "=ls"
+        ]
+      }
+    },
+    "Desktop before": {
+      "capture": "ev_3df95a6587b16561d72e460a41051c894c2163403792b47f57fa75f0c81e1d1b",
+      "cases": {
+        "version": [
+          "echo \"shell=${ZSH_VERSION:-bash}\"",
+          false,
+          "shell=5.9"
+        ],
+        "divider": [
+          "echo ====",
+          true,
+          "Exit code 1\n(eval):1: === not found"
+        ],
+        "literal": [
+          "echo =ls",
+          false,
+          "/bin/ls"
+        ],
+        "compare": [
+          "if [ a == b ]; then echo equal; else echo different; fi",
+          true,
+          "Exit code 1\n(eval):1: = not found"
+        ],
+        "quoted": [
+          "echo '=ls'",
+          false,
+          "=ls"
+        ]
+      }
+    },
+    "Moss": {
+      "capture": "ev_576e8f28df59aa32985cdaad7e1166a896c8b4351fd8212f2a91b2aeac600caa",
+      "cases": {
+        "version": [
+          "echo \"shell=${ZSH_VERSION:-bash}\"",
+          false,
+          "shell=5.9"
+        ],
+        "divider": [
+          "echo ====",
+          false,
+          "===="
+        ],
+        "literal": [
+          "echo =ls",
+          false,
+          "=ls"
+        ],
+        "compare": [
+          "if [ a == b ]; then echo equal; else echo different; fi",
+          false,
+          "different"
+        ],
+        "quoted": [
+          "echo '=ls'",
+          false,
+          "=ls"
+        ]
+      }
+    },
+    "Desktop": {
+      "capture": "ev_29783aafe08d90a30edb359f41b582e4346b63f124fadb2e3765f7f6184d0441",
+      "cases": {
+        "version": [
+          "echo \"shell=${ZSH_VERSION:-bash}\"",
+          false,
+          "shell=5.9"
+        ],
+        "divider": [
+          "echo ====",
+          false,
+          "===="
+        ],
+        "literal": [
+          "echo =ls",
+          false,
+          "=ls"
+        ],
+        "compare": [
+          "if [ a == b ]; then echo equal; else echo different; fi",
+          false,
+          "different"
+        ],
+        "quoted": [
+          "echo '=ls'",
+          false,
+          "=ls"
+        ]
+      }
+    },
+    "346 Bash": {
+      "capture": "ev_3c90c1cdb7305f6b942af2f3c7b8d04ddc2c4450ce0b0e1b7f21c57e67a5c73b",
+      "cases": {
+        "version": [
+          "echo \"shell=${ZSH_VERSION:-bash}\"",
+          false,
+          "shell=bash"
+        ],
+        "divider": [
+          "echo ====",
+          false,
+          "===="
+        ],
+        "literal": [
+          "echo =ls",
+          false,
+          "=ls"
+        ],
+        "compare": [
+          "if [ a == b ]; then echo equal; else echo different; fi",
+          false,
+          "different"
+        ],
+        "quoted": [
+          "echo '=ls'",
+          false,
+          "=ls"
+        ]
+      }
+    },
+    "Moss Bash": {
+      "capture": "ev_e0a9c38f56c76f6f6721db7e0e41454967579e218b13fd028f34872c02b4f2b9",
+      "cases": {
+        "version": [
+          "echo \"shell=${ZSH_VERSION:-bash}\"",
+          false,
+          "shell=bash"
+        ],
+        "divider": [
+          "echo ====",
+          false,
+          "===="
+        ],
+        "literal": [
+          "echo =ls",
+          false,
+          "=ls"
+        ],
+        "compare": [
+          "if [ a == b ]; then echo equal; else echo different; fi",
+          false,
+          "different"
+        ],
+        "quoted": [
+          "echo '=ls'",
+          false,
+          "=ls"
+        ]
+      }
+    },
+    "346 wrapper": {
+      "capture": "ev_d88a055c5baa9635764e70a5987fb51adb26f48d91476206a98514ff6fb17148",
+      "cases": {
+        "version": [
+          "echo \"shell=${ZSH_VERSION:-bash}\"",
+          false,
+          "shell=5.9"
+        ],
+        "divider": [
+          "echo ====",
+          false,
+          "===="
+        ],
+        "literal": [
+          "echo =ls",
+          false,
+          "=ls"
+        ],
+        "compare": [
+          "if [ a == b ]; then echo equal; else echo different; fi",
+          false,
+          "different"
+        ],
+        "quoted": [
+          "echo '=ls'",
+          false,
+          "=ls"
+        ]
+      }
+    },
+    "Moss wrapper": {
+      "capture": "ev_3677fb3cdaa71b1946d1c6fbaa1eb102473556010525ece0c85a125ba84ea3ac",
+      "cases": {
+        "version": [
+          "echo \"shell=${ZSH_VERSION:-bash}\"",
+          false,
+          "shell=5.9"
+        ],
+        "divider": [
+          "echo ====",
+          false,
+          "===="
+        ],
+        "literal": [
+          "echo =ls",
+          false,
+          "=ls"
+        ],
+        "compare": [
+          "if [ a == b ]; then echo equal; else echo different; fi",
+          false,
+          "different"
+        ],
+        "quoted": [
+          "echo '=ls'",
+          false,
+          "=ls"
+        ]
+      }
+    }
+  },
+  "scope": [
+    {
+      "id": "CC-259-3aa5be3f12",
+      "version": "2.1.259",
+      "lines": [
+        7237
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed Artifact publishing failing once with an \"unexpected parameter `note`\" error in conversations continued from an older version"
+    },
+    {
+      "id": "CC-260-c04a7d4bf2",
+      "version": "2.1.260",
+      "lines": [
+        7186
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed an extra browser tab opening when an artifact is published in a session you're driving from claude.ai, the desktop app, or mobile (Remote Control)"
+    },
+    {
+      "id": "CC-265-6d8a648f14",
+      "version": "2.1.265",
+      "lines": [
+        7042
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed artifact publish accepting connector tool names the connector doesn't expose; the publish is now refused when none of the declared tools exist, and warned when only some don't"
+    },
+    {
+      "id": "CC-265-eee26d9b31",
+      "version": "2.1.265",
+      "lines": [
+        7067
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved the Artifact tool's read of an artifact someone else wrote: the summary now treats the page as untrusted content and flags embedded instructions rather than relaying them"
+    },
+    {
+      "id": "CC-267-4964cb7edf",
+      "version": "2.1.267",
+      "lines": [
+        6979
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed artifact publishes cut off by a dropped connection mid-upload: they now retry once when Claude Code can tell the upload never completed, instead of reporting an unknown outcome"
+    },
+    {
+      "id": "CC-267-cc136ff179",
+      "version": "2.1.267",
+      "lines": [
+        6981
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed artifact publish failing with an unhelpful error when the page file isn't valid UTF-8 or contains a replacement character (U+FFFD); the error now names the line and column to fix"
+    },
+    {
+      "id": "CC-267-60fb6be4dc",
+      "version": "2.1.267",
+      "lines": [
+        7002
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved Artifact tool publish errors: when a publish is refused, the message now says why and what to do about it"
+    },
+    {
+      "id": "CC-268-212ce3396a",
+      "version": "2.1.268",
+      "lines": [
+        6873
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Added browser-tab icons for published artifacts, chosen by Claude to match each page"
+    },
+    {
+      "id": "CC-268-7053845726",
+      "version": "2.1.268",
+      "lines": [
+        6926
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed the artifact data-edit permission prompt in the terminal to a card that shows the document count and who can open the artifact"
+    },
+    {
+      "id": "CC-271-be3e46cc36",
+      "version": "2.1.271",
+      "lines": [
+        6699
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed artifacts attached with `/artifacts` disappearing from the session after `--resume`"
+    },
+    {
+      "id": "CC-271-9859b5c1d2",
+      "version": "2.1.271",
+      "lines": [
+        6700
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed background sessions (`claude --bg`, `claude agents`) not watching the artifacts they publish for republishes made elsewhere"
+    },
+    {
+      "id": "CC-271-51fefad63e",
+      "version": "2.1.271",
+      "lines": [
+        6720
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved Markdown files published as artifacts: they now render as styled document pages (title header, document typography, syntax-highlighted code)"
+    },
+    {
+      "id": "CC-271-dac3e006cc",
+      "version": "2.1.271",
+      "lines": [
+        6721
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved Artifact tool publish errors: a publish with no file now says to write the page to a file first, and an unsupported file type is reported before a missing favicon"
+    },
+    {
+      "id": "CC-271-344737fc04",
+      "version": "2.1.271",
+      "lines": [
+        6722
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved the Artifact tool's error when a page declares a capability its contract version lacks: it now lists every supported capability and notes when a newer contract version has it"
+    },
+    {
+      "id": "CC-271-f1930ba893",
+      "version": "2.1.271",
+      "lines": [
+        6723
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved artifact watching: a session can now watch up to 10 published artifacts at once for republishes made elsewhere, up from 5"
+    },
+    {
+      "id": "CC-273-e83286813e",
+      "version": "2.1.273",
+      "lines": [
+        6616
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved the Artifact tool's error when a publish includes a file type artifacts don't serve: Claude is told which types are served and what to do instead, and the terminal shows one plain line"
+    },
+    {
+      "id": "CC-273-314e3873bd",
+      "version": "2.1.273",
+      "lines": [
+        6617
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved the Artifact tool's page read to state the capabilities and database rules the artifact service holds for the page, for anyone who can publish to it"
+    },
+    {
+      "id": "CC-273-cfc1fc7917",
+      "version": "2.1.273",
+      "lines": [
+        6618
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved artifact database writes: an update can now remove a single field instead of rewriting the whole document"
+    },
+    {
+      "id": "CC-273-b1f796d34c",
+      "version": "2.1.273",
+      "lines": [
+        6619
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved artifact publishing: a publish whose connection drops after reaching claude.ai is now re-sent safely instead of failing or creating a duplicate version"
+    },
+    {
+      "id": "CC-274-f08b3502c1",
+      "version": "2.1.274",
+      "lines": [
+        6512
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed the Artifact tool asking you to approve an update to an artifact that it then refused because the session had not read the latest version"
+    },
+    {
+      "id": "CC-274-9e71f0ddd5",
+      "version": "2.1.274",
+      "lines": [
+        6534
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved Artifact tool errors: when you are not signed in to claude.ai the terminal now says so on the first attempt, and Claude is told to stop retrying a rejected call sooner"
+    },
+    {
+      "id": "CC-274-bebaccf5b5",
+      "version": "2.1.274",
+      "lines": [
+        6535
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved artifact publishing: a publish built on an older version is stopped before it is sent, with the newer page to merge"
+    },
+    {
+      "id": "CC-274-2eba694b06",
+      "version": "2.1.274",
+      "lines": [
+        6544
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed artifact watching in local sessions: a new version published elsewhere no longer starts a turn; Claude learns of it from a later Artifact tool result"
+    },
+    {
+      "id": "CC-275-b2dba67443",
+      "version": "2.1.275",
+      "lines": [
+        6416
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed Artifact updates failing with \"File not found\" after a session resumes on another machine or its scratchpad is cleared: the page's last published version is restored"
+    },
+    {
+      "id": "CC-275-28aaf457cd",
+      "version": "2.1.275",
+      "lines": [
+        6421
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved the Artifact tool's publish and read results: they now say who can open the page and what the owner's Share menu offers"
+    },
+    {
+      "id": "CC-275-76b520a30e",
+      "version": "2.1.275",
+      "lines": [
+        6422
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved artifact publish results: they name the tab icon sent, warn when the page contains a NUL byte, and retry a flaky fetch of the newer page to merge after a stale publish"
+    },
+    {
+      "id": "CC-275-4824b708de",
+      "version": "2.1.275",
+      "lines": [
+        6424
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved the Artifact tool's guidance so Claude updates a shared artifact in place when you were given edit access to it, instead of publishing a separate copy"
+    },
+    {
+      "id": "CC-275-7c153c9312",
+      "version": "2.1.275",
+      "lines": [
+        6431
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed the Artifact tool to ask for a one-word tab icon on a first publish instead of an emoji favicon"
+    },
+    {
+      "id": "CC-275-41b4753e41",
+      "version": "2.1.275",
+      "lines": [
+        6434
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed scheduled and Run now routine runs to save data to, and republish the page of, an artifact you can edit without asking; public artifacts, first publishes and deletes still ask"
+    },
+    {
+      "id": "CC-277-7a29b1a3cb",
+      "version": "2.1.277",
+      "lines": [
+        6337
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed rate-limited artifact publishes telling Claude to stop retrying; Claude is now told nothing was published and when to send the same publish again"
+    },
+    {
+      "id": "CC-277-f697f0dec6",
+      "version": "2.1.277",
+      "lines": [
+        6348
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved artifact link handling so Claude reads claude.ai artifact links with the Artifact tool instead of WebFetch when that tool is available"
+    },
+    {
+      "id": "CC-277-321a181c3f",
+      "version": "2.1.277",
+      "lines": [
+        6350
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved the Artifact tool's permission prompts: shorter sentences, pages and artifacts named by title or file name, and links listed after the text"
+    },
+    {
+      "id": "CC-280-b17aab4b2b",
+      "version": "2.1.280",
+      "lines": [
+        6217
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed the Artifact tool silently disappearing when your organization's policy can't be loaded (for example behind a web proxy); Claude now says what's blocking it"
+    },
+    {
+      "id": "CC-280-8a754e0184",
+      "version": "2.1.280",
+      "lines": [
+        6218
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed artifact republishes silently resetting stored database access rules or dropping the viewer profile scope when that capability was re-sent without them; they are now refused"
+    },
+    {
+      "id": "CC-280-11099d669c",
+      "version": "2.1.280",
+      "lines": [
+        6231
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved the Artifact tool so that when Claude cannot read an artifact link it was given, it tells the user before continuing"
+    },
+    {
+      "id": "CC-281-2bd2a763e9",
+      "version": "2.1.281",
+      "lines": [
+        6104
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved artifact publishing on slow connections: large page uploads are now sent compressed"
+    },
+    {
+      "id": "CC-281-e960a7fb25",
+      "version": "2.1.281",
+      "lines": [
+        6128
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed the session artifact links under the prompt into one footer pill (`⧉ name` or `⧉ N`) that opens `/artifacts`, which now lists this session's artifacts first"
+    },
+    {
+      "id": "CC-281-4dfec6ecd5",
+      "version": "2.1.281",
+      "lines": [
+        6129
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed the Artifact tool to let Claude load scripts from unpkg.com in artifact pages"
+    },
+    {
+      "id": "CC-282-436a8dfc48",
+      "version": "2.1.282",
+      "lines": [
+        5941
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed artifact publishes failing when Claude gave the version a label longer than 60 characters; the label is now shortened"
+    },
+    {
+      "id": "CC-282-5c382d6934",
+      "version": "2.1.282",
+      "lines": [
+        5952
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved `/artifacts`: titles line up in one column, details are dropped whole instead of cut mid-word, and the list supports PgUp/PgDn, Home/End, the mouse wheel and clicks"
+    },
+    {
+      "id": "CC-283-c24cb4b279",
+      "version": "2.1.283",
+      "lines": [
+        5858
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved artifact database reads: an ordered query that returns a full page now says it is one page and how to read the rest"
+    },
+    {
+      "id": "CC-283-f42fe4fba2",
+      "version": "2.1.283",
+      "lines": [
+        5862
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved startup for claude.ai accounts whose Artifact tool features aren't known yet, as on a first run: the prompt no longer waits up to 1.5 s to check them; the first message waits if needed"
+    },
+    {
+      "id": "CC-283-5f314b3d63",
+      "version": "2.1.283",
+      "lines": [
+        5872
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed artifact watching: a watch that was armed automatically (not one you asked for) now ends after 3.5 hours with no activity; publishing or watching the artifact again re-arms it"
+    },
+    {
+      "id": "CC-284-49d9d14e72",
+      "version": "2.1.284",
+      "lines": [
+        5744
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed artifact database write results telling Claude that every viewer sees a write to a viewer's private `data/users/` subtree, and added a \"view\" level to `as_level`"
+    },
+    {
+      "id": "CC-284-adf1df673d",
+      "version": "2.1.284",
+      "lines": [
+        5758
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved the Artifact tool so that when Claude is given a claude.ai chat or project link, an artifact from a chat, or an artifact id on its own, it asks for the right link or the content instead of stopping"
+    },
+    {
+      "id": "CC-284-f6577f968a",
+      "version": "2.1.284",
+      "lines": [
+        5766
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed `/artifacts` to show its filter tabs beside the title with one-word labels (All, Mine, Shared), using the same tab bar as `/config` and `/plugin`"
+    },
+    {
+      "id": "CC-284-20771f10f0",
+      "version": "2.1.284",
+      "lines": [
+        5767
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed artifact publishing to refuse a file on a network share (a `\\\\host\\share` path or a `/net` automount) unless it is on a mapped network drive added with `--add-dir`"
+    },
+    {
+      "id": "CC-285-ac17d55339",
+      "version": "2.1.285",
+      "lines": [
+        5593
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed dismissing a row (x) in `/artifacts` unlinking its file from the artifact, so publishing the same file again created a new artifact instead of updating it"
+    },
+    {
+      "id": "CC-285-780d2441b3",
+      "version": "2.1.285",
+      "lines": [
+        5594
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed Artifact tool publishes after a conversation rewind (Esc Esc) overwriting a file's newer content that Claude had read only in the rewound turns; the publish is now refused until Claude re-reads the file"
+    },
+    {
+      "id": "CC-285-5a8d0d3f3f",
+      "version": "2.1.285",
+      "lines": [
+        5595
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed an `Artifact` allow rule (\"don't ask again\") letting the Artifact tool publish a file outside the working directories without asking; add the file's folder with `--add-dir` for the rule to cover it"
+    },
+    {
+      "id": "CC-285-2d405841c4",
+      "version": "2.1.285",
+      "lines": [
+        5597
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed the Artifact tool so that publishing a page no longer lets Claude overwrite its source file without re-reading it when Claude's earlier read was cut short or the file had changed since"
+    },
+    {
+      "id": "CC-285-826e15740b",
+      "version": "2.1.285",
+      "lines": [
+        5598
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed auto mode skipping its classifier for Artifact tool asset uploads and reads of someone else's artifact when you had approved that artifact earlier in another permission mode"
+    },
+    {
+      "id": "CC-285-b43449091e",
+      "version": "2.1.285",
+      "lines": [
+        5601
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed the Artifact tool sometimes reporting a publish as a conflict with another session after retrying a temporary server error, when the first attempt had actually succeeded"
+    },
+    {
+      "id": "CC-285-cc32e4a3ed",
+      "version": "2.1.285",
+      "lines": [
+        5631
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved Artifact tool results: they now suggest publishing in the same step as writing or editing the page, which can save a round trip"
+    },
+    {
+      "id": "CC-285-0d03436acf",
+      "version": "2.1.285",
+      "lines": [
+        5636
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved Artifact tool publish results to use fewer tokens: the note on updating an artifact is shorter, and where to find your artifacts is no longer repeated after every publish"
+    },
+    {
+      "id": "CC-286-e2aeb4f6fd",
+      "version": "2.1.286",
+      "lines": [
+        5509
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved claude.ai artifact link reads: WebFetch now asks the same questions as the Artifact tool's read (no artifact prompt while the session's network access is on, one per artifact while it is off), and an auto-mode yes no longer counts where only you can answer"
+    },
+    {
+      "id": "CC-288-f5fef7ce91",
+      "version": "2.1.288",
+      "lines": [
+        5337
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved the error for an artifact database write refused at the database's size limit: it now states the limit and what frees space"
+    },
+    {
+      "id": "CC-289-49c7f98203",
+      "version": "2.1.289",
+      "lines": [
+        5262
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed published artifact pages freezing or crashing the reader's browser tab on short code blocks with many unclosed `<script>` tags"
+    },
+    {
+      "id": "CC-290-80e23f51c3",
+      "version": "2.1.290",
+      "lines": [
+        5190
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed `/artifacts`: opening an artifact in your browser now closes the list"
+    },
+    {
+      "id": "CC-292-beeb85908e",
+      "version": "2.1.292",
+      "lines": [
+        5010
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved the Artifact tool's listing: Claude now sees how many published artifacts you have and can list up to 200 at once instead of 50"
+    },
+    {
+      "id": "CC-292-03c7acedb7",
+      "version": "2.1.292",
+      "lines": [
+        5018
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed scheduled and Run now routine runs to publish a new artifact only you can see without asking for approval; artifacts that request connectors or other access still ask"
+    },
+    {
+      "id": "CC-293-75a380bc31",
+      "version": "2.1.293",
+      "lines": [
+        4899
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed the Artifact tool's transcript row briefly reading `Artifact(\"(unprintable path)\")` while a publish call was still streaming in"
+    },
+    {
+      "id": "CC-295-f00720645f",
+      "version": "2.1.295",
+      "lines": [
+        4853
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed the Artifact tool's permission prompts with telemetry disabled to the same five questions other installs get, instead of asking before each read of someone else's artifact and each data edit"
+    },
+    {
+      "id": "CC-295-bd7d3574c0",
+      "version": "2.1.295",
+      "lines": [
+        4854
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed scheduled and Run now routine runs in installs with telemetry disabled to publish new private artifacts, and update your own, without asking, as in other installs"
+    },
+    {
+      "id": "CC-296-b1c6bbf52c",
+      "version": "2.1.296",
+      "lines": [
+        4690
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed auto mode occasionally refusing one update to your own artifact, saying its sharing had changed when it had not"
+    },
+    {
+      "id": "CC-299-d72006ba09",
+      "version": "2.1.299",
+      "lines": [
+        4503
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed the Artifact tool advising a retry when a publish that requests connectors or other access was refused by the server or a proxy (HTTP 403); it now says so and what to tell the user"
+    },
+    {
+      "id": "CC-299-3f40c68ea7",
+      "version": "2.1.299",
+      "lines": [
+        4575
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed the Artifact tool reporting a spurious one-line difference against the live page, and refusing the publish, when a large page with a line break after `<head>` is published again unchanged"
+    },
+    {
+      "id": "CC-299-837b294247",
+      "version": "2.1.299",
+      "lines": [
+        4606
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved artifact watching: a local session can now watch up to 25 published artifacts at once, up from 10"
+    },
+    {
+      "id": "CC-300-195d5a3545",
+      "version": "2.1.300",
+      "lines": [
+        4388
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed the Artifact tool's verbose and ctrl+o line reading `Artifact(\"(unprintable path)\")` while a call's input arrives; its row now shows \"Waiting…\" and \"Running…\" as Bash's does"
+    },
+    {
+      "id": "CC-300-b1d9eda027",
+      "version": "2.1.300",
+      "lines": [
+        4421
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved artifact updates: Claude now applies a small change and republishes the artifact in one call, and makes larger edits and republishes within a single response"
+    },
+    {
+      "id": "CC-301-7b4998f775",
+      "version": "2.1.301",
+      "lines": [
+        4325
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed artifact updates being refused where a PreToolUse hook covers Edit or Write; Claude now edits the file and then republishes instead of changing it in the publish call"
+    },
+    {
+      "id": "CC-302-2238ac1aa1",
+      "version": "2.1.302",
+      "lines": [
+        4260
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed artifact publishes sometimes failing when Claude sent an empty list of edits, and Claude retrying an artifact update the wrong way after a newer version of the artifact turned it away"
+    },
+    {
+      "id": "CC-304-18c4a03ed3",
+      "version": "2.1.304",
+      "lines": [
+        4220
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed the `/artifacts` delete confirmation to show numbered choices: 1 or Enter keeps the artifact, 2 deletes it, and y, n and Esc still work"
+    },
+    {
+      "id": "CC-305-9ac5f73739",
+      "version": "2.1.305",
+      "lines": [
+        4148
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed the `/artifacts` delete confirmation to take 1 or Enter to keep, 2 to delete, and Esc to cancel; `y` and `n` no longer answer it"
+    },
+    {
+      "id": "CC-307-5ae99b4a99",
+      "version": "2.1.307",
+      "lines": [
+        4093
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed Artifact tool reads failing with a connection reset when the server had closed a reused connection"
+    },
+    {
+      "id": "CC-309-06204b9ea1",
+      "version": "2.1.309",
+      "lines": [
+        4021
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed artifact publishes and updates being refused for some ordinary pages, such as pages with certain minified scripts or artifacts Claude could not read first"
+    },
+    {
+      "id": "CC-309-a7695918dd",
+      "version": "2.1.309",
+      "lines": [
+        4022
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed Claude asking for permission on each artifact update for the rest of a turn after the conversation was compacted in that turn"
+    },
+    {
+      "id": "CC-316-1e426a92c8",
+      "version": "2.1.316",
+      "lines": [
+        3665
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed the Artifact tool showing `?` for artifact database access rules at the `self` level, and not quoting those rules back when it refuses a republish that would drop them"
+    },
+    {
+      "id": "CC-317-7cafcb58d3",
+      "version": "2.1.317",
+      "lines": [
+        3592
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed `/artifacts` and the Artifact tool's shared list showing no shared artifacts when you have 200 or more of your own"
+    },
+    {
+      "id": "CC-319-49a304df0e",
+      "version": "2.1.319",
+      "lines": [
+        3372
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed Artifact database calls being re-sent to artifacts without a database; errors now say whether republishing helps"
+    },
+    {
+      "id": "CC-319-a421bb1659",
+      "version": "2.1.319",
+      "lines": [
+        3373
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed a case where artifact database reads that save to a folder (`out_dir`) were refused"
+    },
+    {
+      "id": "CC-319-7eaeeba553",
+      "version": "2.1.319",
+      "lines": [
+        3414
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved the artifact database error when an update targets a document that does not exist, and when the service pauses repeated refused writes"
+    },
+    {
+      "id": "CC-319-0d2c191318",
+      "version": "2.1.319",
+      "lines": [
+        3434
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed artifact database saves of rows others may have written: each file gets a hidden marker file, and existing files without one, earlier versions' exports among them, are left alone and reported"
+    },
+    {
+      "id": "CC-321-a49d630dfe",
+      "version": "2.1.321",
+      "lines": [
+        3265
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed the Artifact tool telling Claude to add filters when an artifact's database collection is too large to sort; it now says to read the collection page by page and sort the results"
+    },
+    {
+      "id": "CC-321-672eec1f3c",
+      "version": "2.1.321",
+      "lines": [
+        3277
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved the messages shown when an artifact is in another organization: `/login` is offered only if it's one of yours, and Claude now says where a copy may be after an account move"
+    },
+    {
+      "id": "CC-323-ce2e012e9a",
+      "version": "2.1.323",
+      "lines": [
+        2900
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Added `.docx` support to Artifact tool asset uploads"
+    },
+    {
+      "id": "CC-323-6f4fa0295d",
+      "version": "2.1.323",
+      "lines": [
+        3000
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed the artifact preview sometimes opening a different artifact than the one Claude just published"
+    },
+    {
+      "id": "CC-323-bbd8a288e2",
+      "version": "2.1.323",
+      "lines": [
+        3102
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed artifact updates to ask first, even under an allow rule, when people outside your organization can see the artifact or Claude can't check who can"
+    },
+    {
+      "id": "CC-325-34d020ead7",
+      "version": "2.1.325",
+      "lines": [
+        2805
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed Claude asking for permission before reading your own artifact or its data"
+    },
+    {
+      "id": "CC-325-627ec79997",
+      "version": "2.1.325",
+      "lines": [
+        2822
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed some subagents changing an artifact that people outside your organization can see, or uploading files to it, without asking first when an allow rule is set or uploads were approved earlier"
+    },
+    {
+      "id": "CC-325-01a5d4219c",
+      "version": "2.1.325",
+      "lines": [
+        2823
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed some artifact publishes skipping the confirmation for pages that people outside your organization can see when \"don't ask again\" had been chosen for Artifact"
+    },
+    {
+      "id": "CC-325-03f78ec9e8",
+      "version": "2.1.325",
+      "lines": [
+        2824
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed auto mode judging only the first change to an artifact that people outside your organization can see; its yes now covers that change alone"
+    },
+    {
+      "id": "CC-326-4748cd7bf8",
+      "version": "2.1.326",
+      "lines": [
+        2483
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed artifact publishing refusing files in a background session's temporary folder"
+    },
+    {
+      "id": "CC-326-2affc441c0",
+      "version": "2.1.326",
+      "lines": [
+        2485
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed Claude calling a just-published artifact private when people with access to its folder can open it"
+    },
+    {
+      "id": "CC-326-e41718dbd7",
+      "version": "2.1.326",
+      "lines": [
+        2486
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed the terminal not showing an artifact's link after Claude publishes or updates it"
+    },
+    {
+      "id": "CC-326-245c904eb4",
+      "version": "2.1.326",
+      "lines": [
+        2742
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "[VSCode] Fixed the panel showing no \"Open artifact\" link after Claude publishes an artifact"
+    },
+    {
+      "id": "CC-327-fa7c9836bb",
+      "version": "2.1.327",
+      "lines": [
+        2256
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed artifact publishes failing with \"the source file changed between approval and publish\" when a synced or remote-backed folder had only changed the file's timestamp"
+    },
+    {
+      "id": "CC-327-4f6749a32e",
+      "version": "2.1.327",
+      "lines": [
+        2258
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed a new artifact being refused after an app built on the Agent SDK approved it, in organizations that require approval of each new artifact"
+    },
+    {
+      "id": "CC-327-7e9165bd02",
+      "version": "2.1.327",
+      "lines": [
+        2259
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed `/artifacts` showing part of your list, or \"No artifacts yet\", when a request for more of the list failed: it now tries again, then warns if it can't load the whole list"
+    },
+    {
+      "id": "CC-327-f28071b340",
+      "version": "2.1.327",
+      "lines": [
+        2329
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved the Artifact tool to read an uploaded file by the address the artifact's page shows; other forms still fail, most with a message that says to read uploads one per call, by id"
+    },
+    {
+      "id": "CC-327-2119a2cb1e",
+      "version": "2.1.327",
+      "lines": [
+        2330
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved the Artifact tool to ignore `prompt`, `limit` and `label` on some calls that do not use them instead of failing the call"
+    },
+    {
+      "id": "CC-327-b8927607f0",
+      "version": "2.1.327",
+      "lines": [
+        2351
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed artifact approval in organizations that require it for each new artifact: an artifact that only a plugin created or allowed can be refused"
+    },
+    {
+      "id": "CC-327-c6326ffb60",
+      "version": "2.1.327",
+      "lines": [
+        2352
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed sessions with nobody to ask to refuse a new artifact at once, with no permission prompt, in organizations that require approval of each one"
+    },
+    {
+      "id": "CC-327-f9dbe49e42",
+      "version": "2.1.327",
+      "lines": [
+        2353
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed the Artifact tool to refuse calls once settings turn Artifacts off, in sessions already running too"
+    },
+    {
+      "id": "CC-327-9fcf7b1898",
+      "version": "2.1.327",
+      "lines": [
+        2354
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed the Artifact publish prompt to stop offering \"don't ask again\" in subagents and after a background task result, someone else's message or a compaction"
+    },
+    {
+      "id": "CC-328-53bd9e3b36",
+      "version": "2.1.328",
+      "lines": [
+        2138
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed Claude calling an artifact private after reading one in a shared folder or publishing to another organization's, and saying only named people can open one when its folder's people can too"
+    },
+    {
+      "id": "CC-328-a22e62195a",
+      "version": "2.1.328",
+      "lines": [
+        2177
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved Claude's answers on who can open an artifact it published: Claude is now told to check the artifact again instead of repeating the last publish's answer"
+    },
+    {
+      "id": "CC-331-e5071eb6a5",
+      "version": "2.1.331",
+      "lines": [
+        1685
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed Claude misreading a pasted artifact invitation link; it now asks you to accept the invitation and paste the artifact's own link"
+    },
+    {
+      "id": "CC-331-da0631767f",
+      "version": "2.1.331",
+      "lines": [
+        1693
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved Claude's list of your artifacts: it now marks web pages, so Claude is less likely to try opening one with the Claude Docs connector"
+    },
+    {
+      "id": "CC-333-b571a36040",
+      "version": "2.1.333",
+      "lines": [
+        1380
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Improved Artifact tool asset uploads to accept files of up to 32 MiB, up from 20 MiB"
+    },
+    {
+      "id": "CC-335-439eaf7ce0",
+      "version": "2.1.335",
+      "lines": [
+        825
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed the Artifact tool blaming the owner's organization when Claude can't reach the stored data of an artifact shared from another organization"
+    },
+    {
+      "id": "CC-335-09e8e534d0",
+      "version": "2.1.335",
+      "lines": [
+        826
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed the Artifact tool dropping your edits to most pages' built-in styles or body tag on the next publish, after it restored the page's missing source file"
+    },
+    {
+      "id": "CC-336-0c100af0d9",
+      "version": "2.1.336",
+      "lines": [
+        629
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Added the time you last opened each artifact to the Artifact tool's list, so Claude can find what you opened recently"
+    },
+    {
+      "id": "CC-336-d7d3c8e742",
+      "version": "2.1.336",
+      "lines": [
+        641
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed a freeze of several seconds when Claude saved hundreds of artifact database documents to files"
+    },
+    {
+      "id": "CC-337-738d3f144d",
+      "version": "2.1.337",
+      "lines": [
+        501
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed more cases of Claude and artifact publish prompts calling an artifact private when other people can open it"
+    },
+    {
+      "id": "CC-337-ea85000d63",
+      "version": "2.1.337",
+      "lines": [
+        545
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed the Artifact tool's login error behind an LLM gateway telling people to unset the credential their session needs"
+    },
+    {
+      "id": "CC-337-96193f98f4",
+      "version": "2.1.337",
+      "lines": [
+        585
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed `allowedMcpServers` to no longer block Claude Code's own Artifacts server; `deniedMcpServers` and your organization's Artifacts setting still do"
+    },
+    {
+      "id": "CC-339-151d458046",
+      "version": "2.1.339",
+      "lines": [
+        401
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed artifact updates being refused when Claude sent edits to the page together with its other files"
+    },
+    {
+      "id": "CC-340-93db80d329",
+      "version": "2.1.340",
+      "lines": [
+        310
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed artifacts that couldn't be published after `/clear`, a rewind or a fork, couldn't be opened after switching accounts, or were wrongly reported as missing"
+    },
+    {
+      "id": "CC-149-602d69d0a2",
+      "version": "2.1.149",
+      "lines": [
+        9502
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Enterprise: added the `allowAllClaudeAiMcps` managed setting to load claude.ai cloud MCP connectors alongside `managed-mcp.json`"
+    },
+    {
+      "id": "CC-228-71eea17dfd",
+      "version": "2.1.228",
+      "lines": [
+        8032
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Hardened skills synced from claude.ai: they no longer shadow local commands or MCP prompts, their descriptions are sanitized and labeled, and on your machine their bodies don't run `!` commands or expand `@` files"
+    },
+    {
+      "id": "CC-246-2abebbff74",
+      "version": "2.1.246",
+      "lines": [
+        7606
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Changed OpenTelemetry plugin events for plugins synced from claude.ai: `plugin_id_hash` now reflects the plugin's real marketplace, and `enabled_via` is `admin-install` for admin-installed plugins"
+    },
+    {
+      "id": "CC-271-dd2e7113b6",
+      "version": "2.1.271",
+      "lines": [
+        6703
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Fixed skills synced from claude.ai staying on disk indefinitely after signing out; copies not refreshed within `cleanupPeriodDays` now move to the recoverable trash at the next launch"
+    },
+    {
+      "id": "CC-273-c8a56169b3",
+      "version": "2.1.273",
+      "lines": [
+        6596
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Fixed skills synced from claude.ai staying available after your organization turns Skills off; they now move to the recoverable trash"
+    },
+    {
+      "id": "CC-273-6882899efe",
+      "version": "2.1.273",
+      "lines": [
+        6629
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Changed sign-in with a Claude account to also request access to your claude.ai plugins"
+    },
+    {
+      "id": "CC-275-18496bad61",
+      "version": "2.1.275",
+      "lines": [
+        6386
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Added syncing of the skills and plugins enabled on your claude.ai account to terminal sessions signed in with it; opt out with `syncClaudeAiSkills: false` or `syncClaudeAiPlugins: false`"
+    },
+    {
+      "id": "CC-275-360f7db747",
+      "version": "2.1.275",
+      "lines": [
+        6426
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Improved the `ListPlugins` tool description so Claude knows it lists plugins enabled on your claude.ai account, not plugins installed locally with `/plugin`"
+    },
+    {
+      "id": "CC-281-db29f1e6be",
+      "version": "2.1.281",
+      "lines": [
+        6101
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Improved the `/` menu, `/skills`, `/context` and the `/plugin` Installed list to show skills synced from claude.ai by their short name when no other command uses it, not `anthropic-skills:<name>`"
+    },
+    {
+      "id": "CC-286-7c025f0be9",
+      "version": "2.1.286",
+      "lines": [
+        5492
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Fixed plugins enabled on claude.ai occasionally going missing from Claude Code for a session after a transient server error"
+    },
+    {
+      "id": "CC-293-23dd99b533",
+      "version": "2.1.293",
+      "lines": [
+        4895
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Fixed a claude.ai-synced skill's edited description sometimes not reaching the model until a new conversation or `/clear`"
+    },
+    {
+      "id": "CC-293-12adcbd7d7",
+      "version": "2.1.293",
+      "lines": [
+        4929
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Changed claude.ai skill syncing to check for changes about every 40 minutes, instead of every 10, while no session is in use"
+    },
+    {
+      "id": "CC-295-37bd9bb3d1",
+      "version": "2.1.295",
+      "lines": [
+        4827
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Fixed claude.ai-synced plugin hooks failing with \"Plugin directory does not exist\" in long-running sessions after another session synced a plugin update"
+    },
+    {
+      "id": "CC-296-48753f215a",
+      "version": "2.1.296",
+      "lines": [
+        4691
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Fixed skills synced from claude.ai never finishing their install, and being downloaded again at every sync, when several sessions share a config directory"
+    },
+    {
+      "id": "CC-296-d958f5f8cc",
+      "version": "2.1.296",
+      "lines": [
+        4692
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Fixed a plugin synced from claude.ai being disabled when the marketplace dependency it declares was also synced from claude.ai"
+    },
+    {
+      "id": "CC-299-35c4e1f376",
+      "version": "2.1.299",
+      "lines": [
+        4502
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Fixed a spurious \"synced[0] commands path not found\" plugin error at startup when another Claude Code process had just updated a claude.ai-synced plugin"
+    },
+    {
+      "id": "CC-309-f06fa6c3ff",
+      "version": "2.1.309",
+      "lines": [
+        4020
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Fixed plugins and skills synced from claude.ai being removed, sometimes mid-session, after a disk read error"
+    },
+    {
+      "id": "CC-311-5331c59597",
+      "version": "2.1.311",
+      "lines": [
+        3936
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Changed sessions that set `CLAUDE_CODE_SYNC_SKILLS` with feature-flag fetching off to reuse a claude.ai skills list up to 10 minutes old that another session on the machine fetched"
+    },
+    {
+      "id": "CC-317-86116a99f1",
+      "version": "2.1.317",
+      "lines": [
+        3570
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Fixed skills synced from claude.ai being lost or downloaded again every ten minutes when they can't be written to disk"
+    },
+    {
+      "id": "CC-323-a557350e8d",
+      "version": "2.1.323",
+      "lines": [
+        3083
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Improved Claude Desktop and cloud sessions for claude.ai accounts with more than 2,000 plugins turned on: a shorter wait at startup, and Claude can now say why plugins are missing"
+    },
+    {
+      "id": "CC-329-c4c12bb70b",
+      "version": "2.1.329",
+      "lines": [
+        1957
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Fixed another case of claude.ai-synced plugin hooks failing with \"Plugin directory does not exist\" while a session was still running on macOS"
+    },
+    {
+      "id": "CC-330-570677ab6e",
+      "version": "2.1.330",
+      "lines": [
+        1847
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Fixed the /mcp \"Connect on claude.ai\" check saying \"not connected\" when claude.ai has a connector at the server's URL without its query"
+    },
+    {
+      "id": "CC-334-e1b97d64cb",
+      "version": "2.1.334",
+      "lines": [
+        1030
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Fixed a plugin from a claude.ai-hosted marketplace refusing to update or download again in another project where it was enabled"
+    },
+    {
+      "id": "CC-341-f4f950a000",
+      "version": "2.1.341",
+      "lines": [
+        201
+      ],
+      "entryPoint": "账户插件与连接器",
+      "official": "Fixed plugins and skills from your claude.ai account not syncing when `DISABLE_TELEMETRY` or `DO_NOT_TRACK` is set, or when your editor's telemetry is off in VS Code"
+    },
+    {
+      "id": "CC-169-18ba5fbe13",
+      "version": "2.1.169",
+      "lines": [
+        9150
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Fixed a ~30-50ms UI stall at the start of each turn for macOS users logged in with claude.ai credentials"
+    },
+    {
+      "id": "CC-227-f6f55902c9",
+      "version": "2.1.227",
+      "lines": [
+        8042
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Fixed feature flags being evaluated without the user's subscription tier when a session started with an expired login token, which could wrongly prompt Max plan users to enable usage credits for Fable"
+    },
+    {
+      "id": "CC-234-b32845da86",
+      "version": "2.1.234",
+      "lines": [
+        7856
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Claude Code now continues your session automatically when a claude.ai usage limit resets; turn it off in `/config` (\"Continue automatically at usage limit\")"
+    },
+    {
+      "id": "CC-234-f572438ffd",
+      "version": "2.1.234",
+      "lines": [
+        7887
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Expired Anthropic profile credential now points you at `/login` when a claude.ai login would take precedence"
+    },
+    {
+      "id": "CC-259-c2c256677d",
+      "version": "2.1.259",
+      "lines": [
+        7234
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Fixed a background GitHub connection check that ran on every launch for claude.ai users; the result is now remembered across launches"
+    },
+    {
+      "id": "CC-260-54fffcbc45",
+      "version": "2.1.260",
+      "lines": [
+        7164
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Fixed managed settings not loading for claude.ai Enterprise/Team users who also had a leftover API key from an earlier `/login`"
+    },
+    {
+      "id": "CC-260-47deb9f1db",
+      "version": "2.1.260",
+      "lines": [
+        7165
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Fixed `/status` listing a signed-in claude.ai account and a configured API key as if both were in effect; the credential not in use is now marked"
+    },
+    {
+      "id": "CC-277-367e2adc16",
+      "version": "2.1.277",
+      "lines": [
+        6328
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Fixed the error after a revoked claude.ai login blaming an expired Anthropic profile; it now leads with `/login`"
+    },
+    {
+      "id": "CC-281-24d2a4397a",
+      "version": "2.1.281",
+      "lines": [
+        6037
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Fixed the \"Not logged in · Run /login\" footer and missing claude.ai connectors persisting in a session after logging in from another Claude Code process"
+    },
+    {
+      "id": "CC-284-70dcf77b01",
+      "version": "2.1.284",
+      "lines": [
+        5702
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Added `/rate-limit-options` to `/help` and the command menu for claude.ai subscribers, so the usage-limit notices that mention it point to a command you can find"
+    },
+    {
+      "id": "CC-286-8d46ef86ea",
+      "version": "2.1.286",
+      "lines": [
+        5480
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Fixed `claude auth status` reporting a Console sign-in's stored API key as `claude.ai`; it now reports `api_key`, and the VS Code extension treats that session as an API key session"
+    },
+    {
+      "id": "CC-287-08f235e61d",
+      "version": "2.1.287",
+      "lines": [
+        5372
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Fixed picking Fable in `/model` on a claude.ai login saving the current version's id, so your saved default now follows the newest Fable like Opus and Sonnet do"
+    },
+    {
+      "id": "CC-287-ef5d584f14",
+      "version": "2.1.287",
+      "lines": [
+        5400
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Fixed a revoked claude.ai login showing a generic `API Error: 401` instead of \"OAuth token revoked\"; in `-p` mode the error now starts with \"Failed to authenticate\""
+    },
+    {
+      "id": "CC-292-b514ec472e",
+      "version": "2.1.292",
+      "lines": [
+        5017
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Changed usage limit messages to write claude.ai settings links with https:// so terminals and apps can make them clickable"
+    },
+    {
+      "id": "CC-318-f96bbc91fe",
+      "version": "2.1.318",
+      "lines": [
+        3467
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Added the date a stored claude.ai sign-in ends to `claude auth status` (`loginExpiresAt`) and to `claude -p` JSON results (`credential_expires_at`)"
+    },
+    {
+      "id": "CC-318-fc6edd811f",
+      "version": "2.1.318",
+      "lines": [
+        3468
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Added a one-line stderr warning to `claude -p` text output, starting 10 days before a stored claude.ai sign-in ends"
+    },
+    {
+      "id": "CC-318-fd2c58f999",
+      "version": "2.1.318",
+      "lines": [
+        3509
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Fixed the sign-in failure when a stored claude.ai login reaches its time limit: it now says so, and in `claude -p` names `claude auth login` and `claude setup-token`"
+    },
+    {
+      "id": "CC-319-f7ccf03955",
+      "version": "2.1.319",
+      "lines": [
+        3328
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Added a warning when your claude.ai login ends and Claude Code continues on the sign-in from `ant auth login`, which bills usage to your Claude Console organization"
+    },
+    {
+      "id": "CC-323-80e5c4c62f",
+      "version": "2.1.323",
+      "lines": [
+        2926
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Fixed an expired claude.ai login showing \"Credit balance too low\" when a saved Console key or `ant auth login` profile without credit was used instead"
+    },
+    {
+      "id": "CC-323-e0807bde12",
+      "version": "2.1.323",
+      "lines": [
+        3145
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "[VSCode] Fixed the \"Buy usage credits on claude.ai\" button counting as agreement to pay for Fable while usage credits were off"
+    },
+    {
+      "id": "CC-330-eee409b89e",
+      "version": "2.1.330",
+      "lines": [
+        1867
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Improved the claude.ai sign-in link shown by /login, `claude auth login` and `claude setup-token`: it is now much shorter"
+    },
+    {
+      "id": "CC-331-d9152b9730",
+      "version": "2.1.331",
+      "lines": [
+        1699
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "[VSCode] Added a warning and a link to the revoke page when you log out and the request to revoke your claude.ai login isn't confirmed"
+    },
+    {
+      "id": "CC-332-09da1b4a13",
+      "version": "2.1.332",
+      "lines": [
+        1496
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Added your Cyber Verification Program access tier to the startup header, beside the model name when your tier applies to that model and you're signed in with a claude.ai account"
+    },
+    {
+      "id": "CC-332-5e7ae6cf7d",
+      "version": "2.1.332",
+      "lines": [
+        1497
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Fixed `claude auth login` reporting `Login successful.` when a claude.ai login could not be saved: it now exits 1 and says what to check, such as a leftover lock file or a full disk"
+    },
+    {
+      "id": "CC-333-26d5da1721",
+      "version": "2.1.333",
+      "lines": [
+        1389
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Improved `$.session.authorize()` in mods: a handle for a saved claude.ai sign-in now keeps working after the sign-in refreshes"
+    },
+    {
+      "id": "CC-333-be5fe36877",
+      "version": "2.1.333",
+      "lines": [
+        1395
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Changed `/team-onboarding` on Team and Enterprise plans to offer team sharing only in a session on your claude.ai login"
+    },
+    {
+      "id": "CC-335-a45716d531",
+      "version": "2.1.335",
+      "lines": [
+        815
+      ],
+      "entryPoint": "官方账户、订阅与用量",
+      "official": "Added `/access` to view the verification programs your claude.ai account is in, such as the Cyber Verification Program"
+    },
+    {
+      "id": "CC-116-3a52f2904b",
+      "version": "2.1.116",
+      "lines": [
+        10290
+      ],
+      "entryPoint": "官方分发服务",
+      "official": "Claude Code and installer now use `https://downloads.claude.ai/claude-code-releases` instead of `https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases`"
+    },
+    {
+      "id": "CC-246-c386e4e2b0",
+      "version": "2.1.246",
+      "lines": [
+        7585
+      ],
+      "entryPoint": "官方分发服务",
+      "official": "Fixed `curl -fsSL https://claude.ai/install.sh | bash` failing with \"Raw mode is not supported\" for some Team/Enterprise users with server-managed settings"
+    },
+    {
+      "id": "CC-172-2b48db235d",
+      "version": "2.1.172",
+      "lines": [
+        9133
+      ],
+      "entryPoint": "云代码评审",
+      "official": "`/code-review` now keeps the `ultra` option visible when you're not signed in to claude.ai, with an explanation that the cloud review requires a claude.ai account"
+    },
+    {
+      "id": "CC-218-46ef379aed",
+      "version": "2.1.218",
+      "lines": [
+        8231
+      ],
+      "entryPoint": "云代码评审",
+      "official": "Fixed `/code-review ultra` silently running a local review in non-interactive sessions — it now launches the cloud review"
+    },
+    {
+      "id": "CC-259-78ab77e06c",
+      "version": "2.1.259",
+      "lines": [
+        7249
+      ],
+      "entryPoint": "官方网页、移动端与云日程",
+      "official": "Fixed remote (claude.ai) sessions taking 60 seconds to start a turn after a browser-hosted MCP server's page had gone away"
+    },
+    {
+      "id": "CC-260-9e4dde4c22",
+      "version": "2.1.260",
+      "lines": [
+        7173
+      ],
+      "entryPoint": "官方网页、移动端与云日程",
+      "official": "Fixed Claude in Chrome tools failing with \"Not connected\" mid-task in cloud-hosted claude.ai sessions when a connector was added or removed"
+    },
+    {
+      "id": "CC-271-5bf9266f31",
+      "version": "2.1.271",
+      "lines": [
+        6725
+      ],
+      "entryPoint": "官方网页、移动端与云日程",
+      "official": "Improved `/mobile` to show a single QR code for claude.ai/mobile, which opens the right app store for your phone"
+    },
+    {
+      "id": "CC-317-9de4d0c5bf",
+      "version": "2.1.317",
+      "lines": [
+        3565
+      ],
+      "entryPoint": "官方网页、移动端与云日程",
+      "official": "Fixed the second of two simultaneous permission prompts showing no file path or command on claude.ai and the mobile apps"
+    },
+    {
+      "id": "CC-319-31f1dbab4d",
+      "version": "2.1.319",
+      "lines": [
+        3334
+      ],
+      "entryPoint": "官方网页、移动端与云日程",
+      "official": "Fixed a session's diff failing to load on claude.ai and the mobile apps when the folder Claude Code runs in has a file or folder named `HEAD`"
+    },
+    {
+      "id": "CC-329-21f0680c76",
+      "version": "2.1.329",
+      "lines": [
+        2006
+      ],
+      "entryPoint": "官方网页、移动端与云日程",
+      "official": "Fixed `/rename` and `UserPromptSubmit` hook titles in `claude remote-control` sessions not showing on claude.ai and mobile"
+    },
+    {
+      "id": "CC-332-fc30190342",
+      "version": "2.1.332",
+      "lines": [
+        1511
+      ],
+      "entryPoint": "官方网页、移动端与云日程",
+      "official": "Fixed tool calls that never ran being counted as done in a claude.ai chat's summary line after you declined a permission prompt in a session that had restarted"
+    },
+    {
+      "id": "CC-332-6ccdcfd699",
+      "version": "2.1.332",
+      "lines": [
+        1605
+      ],
+      "entryPoint": "官方网页、移动端与云日程",
+      "official": "Changed `/schedule`, permission prompts and `/loop`'s cloud offer to say \"cloud scheduled task\" instead of \"routine\" or \"cloud schedule\"; `/routines` still works"
+    }
+  ],
+  "scopeCounts": {
+    "claude.ai Artifacts": 119,
+    "账户插件与连接器": 24,
+    "官方账户、订阅与用量": 27,
+    "官方分发服务": 2,
+    "云代码评审": 2,
+    "官方网页、移动端与云日程": 8
+  }
+}
