@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test'
-import { mkdtemp, rm, access } from 'node:fs/promises'
+import { mkdtemp, rm, access, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { asSessionId } from '../types/ids.js'
@@ -8,6 +8,8 @@ import { addCronTask, getCronFilePath, listAllCronTasks, nextCronRunMs, removeCr
 import { readCronTaskStore, updateCronTaskStore } from '../../shared/cron-task-store.mjs'
 import { CronListTool } from '../tools/ScheduleCronTool/CronListTool.js'
 import { CronCreateTool } from '../tools/ScheduleCronTool/CronCreateTool.js'
+import { CronDeleteTool } from '../tools/ScheduleCronTool/CronDeleteTool.js'
+import { runWithCwdOverride } from './cwd.js'
 
 const roots: string[] = []
 afterEach(async () => { for (const root of roots.splice(0)) await rm(root, { recursive: true, force: true }) })
@@ -23,6 +25,28 @@ async function setup() {
   )
   return { root, file, scope }
 }
+
+test('a durable cron edit preserves an unreadable project file and session tasks still work', async () => {
+  const f = await setup()
+  await runWithCwdOverride(f.root, () => runWithSessionIdContext(asSessionId('cron-repair'), null, async () => {
+    const file = getCronFilePath()
+    await mkdir(join(f.root, '.moss'))
+    await writeFile(file, '{"tasks":[')
+    const create = (durable: boolean) => addCronTask('0 9 * * *', 'sample', false, durable)
+    await expect(create(true)).rejects.toThrow('could not be read as a list of tasks')
+    await expect(removeCronTasks(['unknown'])).rejects.toThrow('could not be read as a list of tasks')
+    expect(await CronDeleteTool.validateInput({ id: 'unknown' })).toMatchObject({ result: false, errorCode: 3 })
+    const id = await create(false)
+    expect((await listAllCronTasks()).map(t => t.id)).toContain(id)
+    expect(await CronDeleteTool.validateInput({ id })).toEqual({ result: true })
+    await removeCronTasks([id])
+    expect(await readFile(file, 'utf8')).toBe('{"tasks":[')
+
+    await writeFile(file, '   \n')
+    const durableId = await create(true)
+    expect(JSON.parse(await readFile(file, 'utf8')).tasks.map((t: { id: string }) => t.id)).toEqual([durableId])
+  }, { kind: 'session', sessionId: 'cron-repair' }, { MOSS_CONFIG_DIR: f.root }), f.root)
+})
 
 describe('desktop cron storage', () => {
   test('always persists desktop tasks with exact ownership, including legacy durable:false calls', async () => {

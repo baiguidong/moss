@@ -25,7 +25,7 @@ import {
 } from '../bootstrap/state.js'
 import { computeNextCronRun, parseCronExpression } from './cron.js'
 import { logForDebugging } from './debug.js'
-import { isFsInaccessible } from './errors.js'
+import { isENOENT, isFsInaccessible } from './errors.js'
 import { getMossConfigHomeDir } from './envUtils.js'
 import { getFsImplementation } from './fsOperations.js'
 import { safeParseJSON } from './json.js'
@@ -101,20 +101,28 @@ export function getCronFilePath(dir?: string): string {
  * blocks the whole file.
  */
 export async function readCronTasks(dir?: string): Promise<CronTask[]> {
+  return (await readProjectCronTasks(dir)) ?? []
+}
+
+export const CRON_FILE_UNREADABLE =
+  'The scheduled tasks file (.moss/scheduled_tasks.json) could not be read as a list of tasks, so it was not changed. Check or repair that file, then try again.'
+
+async function readProjectCronTasks(dir?: string): Promise<CronTask[] | null> {
   const fs = getFsImplementation()
   let raw: string
   try {
     raw = await fs.readFile(getCronFilePath(dir), { encoding: 'utf-8' })
   } catch (e: unknown) {
-    if (isFsInaccessible(e)) return []
-    logError(e)
-    return []
+    if (isENOENT(e)) return []
+    if (!isFsInaccessible(e)) logError(e)
+    return null
   }
 
+  if (!raw.trim()) return []
   const parsed = safeParseJSON(raw, false)
-  if (!parsed || typeof parsed !== 'object') return []
+  if (!parsed || typeof parsed !== 'object') return null
   const file = parsed as Partial<CronFile>
-  if (!Array.isArray(file.tasks)) return []
+  if (!Array.isArray(file.tasks)) return null
 
   const out: CronTask[] = []
   for (const t of file.tasks) {
@@ -248,9 +256,11 @@ export async function addCronTask(
     await addCronTaskToGlobalFile(task)
     return id
   }
-  const tasks = await readCronTasks()
+  const root = getProjectRoot()
+  const tasks = await readProjectCronTasks(root)
+  if (!tasks) throw new Error(CRON_FILE_UNREADABLE)
   tasks.push(task)
-  await writeCronTasks(tasks)
+  await writeCronTasks(tasks, root)
   // Also write to global file so apps can list all tasks
   await addCronTaskToGlobalFile(task)
   return id
@@ -294,10 +304,12 @@ export async function removeCronTasks(
     return
   }
   const idSet = new Set(ids)
-  const tasks = await readCronTasks(dir)
+  const root = dir ?? getProjectRoot()
+  const tasks = await readProjectCronTasks(root)
+  if (!tasks) throw new Error(CRON_FILE_UNREADABLE)
   const remaining = tasks.filter(t => !idSet.has(t.id))
   if (remaining.length === tasks.length) return
-  await writeCronTasks(remaining, dir)
+  await writeCronTasks(remaining, root)
   // Also remove from global file so apps see accurate list
   await removeCronTasksFromGlobalFile(ids)
 }
@@ -341,21 +353,29 @@ export async function markCronTasksFired(
  * have no session store to merge with.
  */
 export async function listAllCronTasks(dir?: string): Promise<CronTask[]> {
-  if (dir === undefined && getSessionRuntimeContext()?.cron) return getSessionRuntimeContext()!.cron!.list()
+  return (await listCronTasksWithFileStatus(dir)).tasks
+}
+
+export async function listCronTasksWithFileStatus(dir?: string): Promise<{
+  tasks: CronTask[]
+  unreadable: boolean
+}> {
+  const provider = dir === undefined ? getSessionRuntimeContext()?.cron : undefined
+  if (provider) return { tasks: await provider.list(), unreadable: false }
   const desktopHostId = dir === undefined ? getDesktopCronHostId() : undefined
   if (desktopHostId) {
     const ownerSessionId = getTaskScopeContext()?.sessionId
-    return (await readCronTaskStore<CronTask>(getGlobalCronFilePath()))
+    const tasks = (await readCronTaskStore<CronTask>(getGlobalCronFilePath()))
       .filter(task => task.ownerSessionId === ownerSessionId)
       .map(task => ({ ...task, durable: true }))
+    return { tasks, unreadable: false }
   }
-  const fileTasks = await readCronTasks(dir)
-  if (dir !== undefined) return fileTasks
-  const sessionTasks = getSessionCronTasks().map(t => ({
+  const fileTasks = await readProjectCronTasks(dir)
+  const sessionTasks = dir !== undefined ? [] : getSessionCronTasks().map(t => ({
     ...t,
     durable: false as const,
   }))
-  return [...fileTasks, ...sessionTasks]
+  return { tasks: [...(fileTasks ?? []), ...sessionTasks], unreadable: fileTasks === null }
 }
 
 /**

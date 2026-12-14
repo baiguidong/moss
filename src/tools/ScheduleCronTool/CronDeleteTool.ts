@@ -4,7 +4,8 @@ import type { ValidationResult } from '../../Tool.js'
 import { buildTool, type ToolDef } from '../../Tool.js'
 import {
   getCronFilePath,
-  listAllCronTasks,
+  CRON_FILE_UNREADABLE,
+  listCronTasksWithFileStatus,
   removeCronTasks,
 } from '../../utils/cronTasks.js'
 import { lazySchema } from '../../utils/lazySchema.js'
@@ -56,9 +57,10 @@ export const CronDeleteTool = buildTool({
     return getSessionRuntimeContext()?.cron ? '' : getCronFilePath()
   },
   async validateInput(input): Promise<ValidationResult> {
-    const tasks = await listAllCronTasks()
+    const { tasks, unreadable } = await listCronTasksWithFileStatus()
     const task = tasks.find(t => t.id === input.id)
     if (!task) {
+      if (unreadable) return { result: false, message: CRON_FILE_UNREADABLE, errorCode: 3 }
       return {
         result: false,
         message: `No scheduled job with id '${input.id}'`,
