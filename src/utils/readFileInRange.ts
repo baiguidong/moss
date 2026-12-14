@@ -32,7 +32,7 @@
 //
 // maxBytes behavior depends on options.truncateOnByteLimit:
 //   false (default): legacy semantics — throws FileTooLargeError if the FILE
-//     size (fast path) or total streamed bytes (streaming) exceed maxBytes.
+//     size exceeds maxBytes. Streams also enforce the limit as bytes arrive.
 //   true: caps SELECTED OUTPUT at maxBytes.  Stops at the last complete line
 //     that fits; sets truncatedByBytes in the result.  Never throws.
 // ---------------------------------------------------------------------------
@@ -97,15 +97,11 @@ export async function readFileInRange(
     )
   }
 
-  if (stats.isFile() && stats.size < FAST_PATH_MAX_SIZE && !options?.keepFirstLinePrefix) {
-    if (
-      !truncateOnByteLimit &&
-      maxBytes !== undefined &&
-      stats.size > maxBytes
-    ) {
-      throw new FileTooLargeError(stats.size, maxBytes)
-    }
+  if (stats.isFile() && !truncateOnByteLimit && maxBytes !== undefined && stats.size > maxBytes) {
+    throw new FileTooLargeError(stats.size, maxBytes)
+  }
 
+  if (stats.isFile() && stats.size < FAST_PATH_MAX_SIZE && !options?.keepFirstLinePrefix) {
     const bytes = await readFile(filePath, { signal })
     const encoding = textFileEncoding(bytes)
     const result = readFileInRangeFast(
