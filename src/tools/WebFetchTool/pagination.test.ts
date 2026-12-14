@@ -64,6 +64,33 @@ test('cache hits retain one page version, cache misses disclose refetch, EOF ski
   expect(calls).toBe(2)
 })
 
+test('WebFetch uses the configured cache lifetime for repeated reads and its tool description', async () => {
+  // Each host snapshots its URL cache lifetime on first use.
+  const child = Bun.spawn([process.execPath, '-e', `
+    import { strict as assert } from 'node:assert'
+    import axios from 'axios'
+    import { WebFetchTool } from './src/tools/WebFetchTool/WebFetchTool.ts'
+    import { getURLMarkdownContent } from './src/tools/WebFetchTool/utils.ts'
+    globalThis.MACRO = { VERSION: 'test' }
+    let requests = 0
+    axios.defaults.adapter = async config => ({
+      config, status: 200, statusText: 'OK', headers: {}, data: Buffer.from(String(++requests)),
+    })
+    const read = () => getURLMarkdownContent('https://example.org/page', new AbortController())
+    assert.match(await WebFetchTool.prompt({}), /cached for 1 minute per URL/)
+    assert.equal((await read()).content, '1')
+    assert.equal((await read()).fromCache, true)
+    process.env.CLAUDE_CODE_WEBFETCH_CACHE_TTL_MS = '900000'
+    await Bun.sleep(120)
+    assert.equal((await read()).content, '2')
+  `], {
+    env: { ...process.env, CLAUDE_CODE_WEBFETCH_CACHE_TTL_MS: ' +75 ' },
+    stdout: 'ignore', stderr: 'pipe',
+  })
+  const stderr = await new Response(child.stderr).text()
+  expect(await child.exited, stderr).toBe(0)
+})
+
 test('cross-host redirects preserve the requested cursor for the next permission check', async () => {
   let calls = 0
   axios.defaults.adapter = async config => {

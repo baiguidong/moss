@@ -55,26 +55,38 @@ type CacheEntry = {
   persistedSize?: number
 }
 
-// Cache with 15-minute TTL and 50MB size limit
-// LRUCache handles automatic expiration and eviction
-const CACHE_TTL_MS = 15 * 60 * 1000 // 15 minutes
+const DEFAULT_CACHE_TTL_MS = 15 * 60 * 1000
 const MAX_CACHE_SIZE_BYTES = 50 * 1024 * 1024 // 50MB
 
-const URL_CACHE = new LRUCache<string, CacheEntry>({
-  maxSize: MAX_CACHE_SIZE_BYTES,
-  ttl: CACHE_TTL_MS,
-})
+function readMilliseconds(value: string | undefined, minimum: number, fallback: number): number {
+  const text = value?.trim()
+  if (!text || !/^[+-]?\d+$/.test(text)) return fallback
+  const ms = Number(text)
+  return Number.isFinite(ms) && ms >= minimum ? Math.min(ms, Number.MAX_SAFE_INTEGER) : fallback
+}
 
-// Separate cache for preflight domain checks. URL_CACHE is URL-keyed, so this
+let urlCache: LRUCache<string, CacheEntry> | undefined
+function getUrlCache(): LRUCache<string, CacheEntry> {
+  return urlCache ??= new LRUCache<string, CacheEntry>({
+    maxSize: MAX_CACHE_SIZE_BYTES,
+    ttl: readMilliseconds(process.env.CLAUDE_CODE_WEBFETCH_CACHE_TTL_MS, 1, DEFAULT_CACHE_TTL_MS),
+  })
+}
+
+export function getWebFetchCacheMinutes(): number {
+  return Math.max(1, Math.round(getUrlCache().ttl / 60_000))
+}
+
+// Separate cache for preflight domain checks. Page content is URL-keyed, so this
 // hostname-keyed cache avoids repeating local allow decisions for the same
 // domain. Only 'allowed' is cached — blocked/failed re-check on next attempt.
 const DOMAIN_CHECK_CACHE = new LRUCache<string, true>({
   max: 128,
-  ttl: 5 * 60 * 1000, // 5 minutes — shorter than URL_CACHE TTL
+  ttl: 5 * 60 * 1000,
 })
 
 export function clearWebFetchCache(): void {
-  URL_CACHE.clear()
+  urlCache?.clear()
   DOMAIN_CHECK_CACHE.clear()
 }
 
@@ -114,10 +126,10 @@ const DEFAULT_FETCH_DEADLINE_MS = 300_000
 const MAX_TIMER_MS = 2_147_483_647
 
 function getWebFetchDeadlineMs(): number {
-  const value = process.env.CLAUDE_CODE_WEBFETCH_DEADLINE_MS?.trim()
-  if (!value || !/^[+-]?\d+$/.test(value)) return DEFAULT_FETCH_DEADLINE_MS
-  const ms = Number(value)
-  return Number.isFinite(ms) && ms >= 0 ? Math.min(ms, MAX_TIMER_MS) : DEFAULT_FETCH_DEADLINE_MS
+  return Math.min(
+    readMilliseconds(process.env.CLAUDE_CODE_WEBFETCH_DEADLINE_MS, 0, DEFAULT_FETCH_DEADLINE_MS),
+    MAX_TIMER_MS,
+  )
 }
 
 // Cap same-host redirect hops. Without this a malicious server can return
@@ -366,7 +378,8 @@ export async function getURLMarkdownContent(
   }
 
   // Check cache (LRUCache handles TTL automatically)
-  const cachedEntry = URL_CACHE.get(url)
+  const cache = getUrlCache()
+  const cachedEntry = cache.get(url)
   if (cachedEntry) {
     return { ...cachedEntry, fromCache: true }
   }
@@ -476,7 +489,7 @@ export async function getURLMarkdownContent(
     persistedSize,
   }
   // lru-cache requires positive integers; clamp to 1 for empty responses.
-  URL_CACHE.set(url, entry, { size: Math.max(1, contentBytes) })
+  cache.set(url, entry, { size: Math.max(1, contentBytes) })
   return { ...entry, fromCache: false }
 }
 

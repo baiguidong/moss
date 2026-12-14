@@ -1,6 +1,7 @@
 export const WEB_FETCH_TOOL_NAME = 'WebFetch'
 
-export const DESCRIPTION = `
+export function getWebFetchDescription(cacheMinutes: number): string {
+  return `
 - Fetches content from a specified URL and processes it using an AI model
 - Takes a URL and a prompt as input
 - Fetches the URL content, converts HTML to markdown
@@ -15,10 +16,11 @@ Usage notes:
   - The prompt should describe what information you want to extract from the page
   - This tool is read-only and does not modify any files
   - Long pages include the character offset for continuing with the same URL and prompt
-  - Includes a self-cleaning 15-minute cache for faster responses when repeatedly accessing the same URL
+  - Pages are cached for ${cacheMinutes} ${cacheMinutes === 1 ? 'minute' : 'minutes'} per URL. A repeat fetch during that time returns the same copy.
   - When a URL redirects to a different host, the tool will inform you and provide the redirect URL in a special format. You should then make a new WebFetch request with the redirect URL to fetch the content.
   - For GitHub URLs, prefer using the gh CLI via Bash instead (e.g., gh pr view, gh issue view, gh api).
 `
+}
 
 export function makeSecondaryModelPrompt(
   markdownContent: string,
