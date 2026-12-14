@@ -254,7 +254,7 @@ export const FileWriteTool = buildTool({
       // Please avoid async operations between here and writing to disk to preserve atomicity.
       let meta: ReturnType<typeof readFileSyncWithMetadata> | null
       try {
-        meta = readFileSyncWithMetadata(fullFilePath)
+        meta = readFileSyncWithMetadata(fullFilePath, 'write')
       } catch (e) {
         if (isENOENT(e)) {
           meta = null

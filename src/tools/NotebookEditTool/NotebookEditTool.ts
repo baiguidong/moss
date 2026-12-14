@@ -230,7 +230,7 @@ export const NotebookEditTool = buildTool({
 
     let content: string
     try {
-      content = readFileSyncWithMetadata(fullPath).content
+      content = readFileSyncWithMetadata(fullPath, 'edit').content
     } catch (e) {
       if (isENOENT(e)) {
         return {
@@ -322,7 +322,7 @@ export const NotebookEditTool = buildTool({
       // detectFileEncoding + readFile + detectLineEndings chain (each of
       // which redid safeResolvePath and/or a 4KB readSync).
       const { content, encoding, lineEndings } =
-        readFileSyncWithMetadata(fullPath)
+        readFileSyncWithMetadata(fullPath, 'edit')
       // Must use non-memoized jsonParse here: safeParseJSON caches by content
       // string and returns a shared object reference, but we mutate the
       // notebook in place below (cells.splice, targetCell.source = ...).

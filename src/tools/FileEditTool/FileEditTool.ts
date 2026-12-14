@@ -1,3 +1,4 @@
+import { assertWritableText, textFileEncoding } from '../../utils/textFileEncoding.js'
 import { basename, dirname, isAbsolute } from 'path'
 import { logEvent } from 'src/services/analytics/index.js'
 import { withAutoMemoryWriteLock } from '../../memdir/writeQueue.js'
@@ -193,12 +194,8 @@ export const FileEditTool = buildTool({
     let fileContent: string | null
     try {
       const fileBuffer = await fs.readFileBytes(fullFilePath)
-      const encoding: BufferEncoding =
-        fileBuffer.length >= 2 &&
-        fileBuffer[0] === 0xff &&
-        fileBuffer[1] === 0xfe
-          ? 'utf16le'
-          : 'utf8'
+      const encoding = textFileEncoding(fileBuffer)
+      assertWritableText(fileBuffer, encoding)
       fileContent = fileBuffer.toString(encoding).replaceAll('\r\n', '\n')
     } catch (e) {
       if (isENOENT(e)) {
@@ -585,7 +582,7 @@ function readFileForEdit(absoluteFilePath: string): {
 } {
   try {
     // eslint-disable-next-line custom-rules/no-sync-fs
-    const meta = readFileSyncWithMetadata(absoluteFilePath)
+    const meta = readFileSyncWithMetadata(absoluteFilePath, 'edit')
     return {
       content: meta.content,
       fileExists: true,

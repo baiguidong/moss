@@ -37,6 +37,7 @@
 //     that fits; sets truncatedByBytes in the result.  Never throws.
 // ---------------------------------------------------------------------------
 
+import { isUtf8 } from 'node:buffer'
 import { createReadStream, fstat } from 'fs'
 import { stat as fsStat, readFile } from 'fs/promises'
 import { utf8Prefix } from './boundedToolOutput.js'
@@ -46,6 +47,7 @@ const FAST_PATH_MAX_SIZE = 10 * 1024 * 1024 // 10 MB
 
 export type ReadFileRangeResult = {
   content: string
+  encodingIssue?: 'invalidUtf8'
   lineCount: number
   totalLines: number
   totalBytes: number
@@ -103,14 +105,16 @@ export async function readFileInRange(
       throw new FileTooLargeError(stats.size, maxBytes)
     }
 
-    const text = await readFile(filePath, { encoding: 'utf8', signal })
-    return readFileInRangeFast(
-      text,
+    const bytes = await readFile(filePath, { signal })
+    const result = readFileInRangeFast(
+      bytes.toString('utf8'),
       stats.mtimeMs,
       offset,
       maxLines,
       truncateOnByteLimit ? maxBytes : undefined,
     )
+    if (!isUtf8(bytes)) result.encodingIssue = 'invalidUtf8'
+    return result
   }
 
   return readFileInRangeStreaming(
@@ -215,6 +219,8 @@ type StreamState = {
   currentLineIndex: number
   selectedLines: string[]
   partial: string
+  decoder: TextDecoder
+  validator?: TextDecoder
   isFirstChunk: boolean
   resolveMtime: (ms: number) => void
   mtimeReady: Promise<number>
@@ -235,15 +241,24 @@ function truncateSelection(state: StreamState, line: string, maxBytes: number): 
   state.endLine = state.currentLineIndex
 }
 
-function streamOnData(this: StreamState, chunk: string): void {
-  if (this.isFirstChunk) {
+function streamOnData(this: StreamState, bytes: Buffer): void {
+  this.totalBytesRead += bytes.length
+  try {
+    this.validator?.decode(bytes, { stream: true })
+  } catch {
+    this.validator = undefined
+  }
+  consumeText.call(this, this.decoder.decode(bytes, { stream: true }))
+}
+
+function consumeText(this: StreamState, chunk: string): void {
+  if (this.isFirstChunk && chunk.length > 0) {
     this.isFirstChunk = false
     if (chunk.charCodeAt(0) === 0xfeff) {
       chunk = chunk.slice(1)
     }
   }
 
-  this.totalBytesRead += Buffer.byteLength(chunk)
   if (
     !this.truncateOnByteLimit &&
     this.maxBytes !== undefined &&
@@ -316,6 +331,12 @@ function streamOnData(this: StreamState, chunk: string): void {
 }
 
 function streamOnEnd(this: StreamState): void {
+  try {
+    this.validator?.decode()
+  } catch {
+    this.validator = undefined
+  }
+  consumeText.call(this, this.decoder.decode())
   let line = this.partial
   if (line.endsWith('\r')) {
     line = line.slice(0, -1)
@@ -343,6 +364,7 @@ function streamOnEnd(this: StreamState): void {
   this.mtimeReady.then(mtimeMs => {
     this.resolve({
       content,
+      ...(!this.validator && { encodingIssue: 'invalidUtf8' as const }),
       lineCount: this.selectedLines.length,
       totalLines: this.currentLineIndex,
       totalBytes: this.totalBytesRead,
@@ -366,7 +388,6 @@ function readFileInRangeStreaming(
   return new Promise((resolve, reject) => {
     const state: StreamState = {
       stream: createReadStream(filePath, {
-        encoding: 'utf8',
         highWaterMark: 512 * 1024,
         ...(signal ? { signal } : undefined),
       }),
@@ -383,6 +404,8 @@ function readFileInRangeStreaming(
       currentLineIndex: 0,
       selectedLines: [],
       partial: '',
+      decoder: new TextDecoder('utf-8', { ignoreBOM: true }),
+      validator: new TextDecoder('utf-8', { fatal: true }),
       isFirstChunk: true,
       resolveMtime: () => {},
       mtimeReady: null as unknown as Promise<number>,

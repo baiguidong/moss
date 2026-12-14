@@ -14,6 +14,7 @@
 
 import { logForDebugging } from './debug.js'
 import { getFsImplementation, safeResolvePath } from './fsOperations.js'
+import { assertWritableText, textFileEncoding } from './textFileEncoding.js'
 
 export type LineEndingType = 'CRLF' | 'LF'
 
@@ -24,28 +25,7 @@ export function detectEncodingForResolvedPath(
     length: 4096,
   })
 
-  // Empty files should default to utf8, not ascii
-  // This fixes a bug where writing emojis/CJK to empty files caused corruption
-  if (bytesRead === 0) {
-    return 'utf8'
-  }
-
-  if (bytesRead >= 2) {
-    if (buffer[0] === 0xff && buffer[1] === 0xfe) return 'utf16le'
-  }
-
-  if (
-    bytesRead >= 3 &&
-    buffer[0] === 0xef &&
-    buffer[1] === 0xbb &&
-    buffer[2] === 0xbf
-  ) {
-    return 'utf8'
-  }
-
-  // For non-empty files, default to utf8 since it's a superset of ascii
-  // and handles all Unicode characters properly
-  return 'utf8'
+  return textFileEncoding(buffer.subarray(0, bytesRead))
 }
 
 export function detectLineEndingsForString(content: string): LineEndingType {
@@ -72,7 +52,7 @@ export function detectLineEndingsForString(content: string): LineEndingType {
  * detectLineEndings separately, which would each redo safeResolvePath +
  * readSync(4KB).
  */
-export function readFileSyncWithMetadata(filePath: string): {
+export function readFileSyncWithMetadata(filePath: string, intent?: 'edit' | 'write'): {
   content: string
   encoding: BufferEncoding
   lineEndings: LineEndingType
@@ -84,8 +64,10 @@ export function readFileSyncWithMetadata(filePath: string): {
     logForDebugging(`Reading through symlink: ${filePath} -> ${resolvedPath}`)
   }
 
-  const encoding = detectEncodingForResolvedPath(resolvedPath)
-  const raw = fs.readFileSync(resolvedPath, { encoding })
+  const bytes = fs.readFileBytesSync(resolvedPath)
+  const encoding = textFileEncoding(bytes)
+  if (intent) assertWritableText(bytes, encoding)
+  const raw = bytes.toString(encoding)
   // Detect line endings from the raw head before CRLF normalization erases
   // the distinction. 4096 code units is ≥ detectLineEndings's 4096-byte
   // readSync sample (line endings are ASCII, so the unit mismatch is moot).
