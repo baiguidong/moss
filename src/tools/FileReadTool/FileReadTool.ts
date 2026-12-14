@@ -1076,7 +1076,7 @@ async function callInner(
       filePath: file_path,
       content,
       numLines: lineCount,
-      startLine: allowLarge ? lineOffset + 1 : offset,
+      startLine: lineOffset + 1,
       totalLines,
       ...(range.encodingIssue && { encodingIssue: range.encodingIssue }),
       ...(range.truncatedByBytes && { truncatedByTokenCap: true as const }),

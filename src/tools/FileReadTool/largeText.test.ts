@@ -79,6 +79,15 @@ for (const allow_large of [false, true]) {
   })
 }
 
+test('offset zero selects the first text line and publishes one-based line numbers', async () => {
+  await writeFile(path, 'alpha\nbeta\ngamma')
+  for (const allow_large of [false, true]) {
+    const { data } = await read({ allow_large, offset: 0, limit: 2 })
+    expect(data).toMatchObject({ file: { startLine: 1, numLines: 2, totalLines: 3 } })
+    expect(FileReadTool.mapToolResultToToolResultBlockParam(data, 'id').content).toMatch(/^1\talpha\n2\tbeta(?:\n|$)/)
+  }
+})
+
 test('notebook cell ranges keep original IDs, budget only the selected cells and preserve full-read requirements', async () => {
   path = join(dir,'large.ipynb')
   const notebook = (sources: string[]) => JSON.stringify({metadata:{},cells:sources.map(source=>({cell_type:'markdown',source}))})
