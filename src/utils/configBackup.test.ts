@@ -102,3 +102,19 @@ test('shutdown after invalid startup configuration preserves the file through bo
   expect(await new Response(child.stderr).text()).toContain('move the file aside')
   expect(await Bun.file(file).text()).toBe(source)
 })
+
+test('a global config save preserves malformed project entries while removing legacy history', async () => {
+  const projects = { missing: null, invalid: 'legacy', valid: { allowedTools: [], history: ['old'] } }
+  writeFileSync(file, JSON.stringify({ projects }))
+  const child = Bun.spawn([process.execPath, '-e', `
+    import { mock } from 'bun:test'
+    mock.module('color-diff-napi', () => ({ ColorDiff: {}, ColorFile: {}, getSyntaxTheme: () => ({}) }))
+    const { enableConfigs, saveGlobalConfig } = await import('./src/utils/config.ts')
+    enableConfigs()
+    saveGlobalConfig(config => ({ ...config, numStartups: 77 }))
+  `], { env: { ...process.env, NODE_ENV: 'production', MOSS_CONFIG_DIR: root }, stderr: 'pipe', stdout: 'ignore' })
+  expect(await child.exited).toBe(0)
+  const saved = await Bun.file(file).json()
+  expect(saved.numStartups).toBe(77)
+  expect(saved.projects).toEqual({ ...projects, valid: { allowedTools: [] } })
+})

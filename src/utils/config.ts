@@ -688,6 +688,10 @@ function removeProjectHistory(
   let needsCleaning = false
 
   for (const [path, projectConfig] of Object.entries(projects)) {
+    if (!projectConfig || typeof projectConfig !== 'object') {
+      cleanedProjects[path] = projectConfig
+      continue
+    }
     // history is removed from the type but may exist in old configs
     const legacy = projectConfig as ProjectConfig & { history?: unknown }
     if (legacy.history !== undefined) {
