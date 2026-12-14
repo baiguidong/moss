@@ -2,7 +2,7 @@ import type { ConfigScope } from 'src/services/mcp/types.js'
 import type { ZodError, ZodIssue } from 'zod/v4'
 import { jsonParse } from '../slowOperations.js'
 import { plural } from '../stringUtils.js'
-import { filterUnknownHookEvents } from './hookValidation.js'
+import { filterHookSettingsForLoad } from './hookValidation.js'
 import { validatePermissionRule } from './permissionValidation.js'
 import { generateSettingsJSONSchema } from './schemaOutput.js'
 import type { SettingsJson } from './types.js'
@@ -269,5 +269,5 @@ export function filterInvalidPermissionRules(
 }
 
 export function filterSettingsForLoad(data: unknown, file: string): ValidationError[] {
-  return [...filterInvalidPermissionRules(data, file), ...filterUnknownHookEvents(data, file)]
+  return [...filterInvalidPermissionRules(data, file), ...filterHookSettingsForLoad(data, file)]
 }
