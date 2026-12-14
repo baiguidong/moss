@@ -1,0 +1,344 @@
+{
+  "baseline": "5c1d0200",
+  "upstream": {
+    "2.1.333": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12",
+    "2.1.346": "65f4f3b6c732e4207d2aec33a56242f7d56174de531c76ac7ac5af402dc62136"
+  },
+  "reaVersion": "7.1.0",
+  "static": {
+    "version": "2.1.333",
+    "offset": 330101814,
+    "bytes": 1420,
+    "sha256": "788b76e6c9f025c2857342425afc45e3995f89c3adda8d3e862f08f2c614c6f9"
+  },
+  "evidence": {
+    "static": "ev_1d8b97e35281667ae65b388ffdc7712243ae596dee2aad289e51c4c965b8542a",
+    "333-mcp": "ev_1a3294498b94669bf285b18a4567571f3b9f0446dc42c9dbb03fa55a88bca403",
+    "346-mcp": "ev_225e85e0958544793fb08d692d65d089761d5d4274a17513737caa9054e1259f",
+    "346-resident": "ev_717dcc0bf2a11b8a50d82fb7ef9b1a4cd0d4dc2594d8b82043ff886e1791dda4",
+    "346-zod": "ev_9a16a0308dfe7db6141632ae7cc954731087fb8bfa37ce5e2b0615b608f79356"
+  },
+  "baselineCases": 8,
+  "baselineServerCalls": 2,
+  "verified": {
+    "333": {
+      "issued": [
+        "early",
+        "repeat",
+        "other",
+        "large",
+        "over",
+        "blocked",
+        "denied",
+        "unknown",
+        "earlyValid",
+        "select",
+        "loaded",
+        "valid"
+      ],
+      "serverCalls": [
+        {
+          "name": "small",
+          "args": {
+            "items": "not a list"
+          }
+        },
+        {
+          "name": "small",
+          "args": {
+            "items": "not a list"
+          }
+        },
+        {
+          "name": "other",
+          "args": {
+            "items": "not a list"
+          }
+        },
+        {
+          "name": "large",
+          "args": {
+            "items": "not a list"
+          }
+        },
+        {
+          "name": "over",
+          "args": {
+            "items": "not a list"
+          }
+        },
+        {
+          "name": "small",
+          "args": {
+            "items": [
+              3,
+              5
+            ]
+          }
+        },
+        {
+          "name": "small",
+          "args": {
+            "items": "not a list"
+          }
+        },
+        {
+          "name": "small",
+          "args": {
+            "items": [
+              3,
+              5
+            ]
+          }
+        }
+      ],
+      "hookCount": 19,
+      "status": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "errorReceiptSha256": {
+        "early": "f86a663eb3b82f8537b486cc51ecc4eefeef1fb7bf4d8dc287a70e08dbb1a31f",
+        "repeat": "1fb133dfba56fb7cef7aed7cf42f8b86f0eda6faddcc2dc4bf8deccce69ccb91",
+        "other": "ecff07d3beef5ec44a44bcb892756edf9603f0afdba5b7232715b18eefb17bfa",
+        "large": "813931f757a550d97f01116c0ab2fa7cc410a0a52f645578ea43cc9e7689d60f",
+        "over": "4a470e32c15ef02fc0a934555e57a74c0e254b864052f9e494f7d90f20a9cacf",
+        "loaded": "1fb133dfba56fb7cef7aed7cf42f8b86f0eda6faddcc2dc4bf8deccce69ccb91",
+        "denied": "4cf109a386e097be8ac656b3c75926fedd51a60e4011bf9bea96e1d0fa526ad4",
+        "unknown": "e160bae3507253859dc68a9c89b2e1339c2bf6118859613887232e9c5d7ba30f"
+      }
+    },
+    "346": {
+      "issued": [
+        "early",
+        "repeat",
+        "other",
+        "large",
+        "over",
+        "blocked",
+        "denied",
+        "unknown",
+        "earlyValid",
+        "select",
+        "loaded",
+        "valid"
+      ],
+      "serverCalls": [
+        {
+          "name": "small",
+          "args": {
+            "items": "not a list"
+          }
+        },
+        {
+          "name": "small",
+          "args": {
+            "items": "not a list"
+          }
+        },
+        {
+          "name": "other",
+          "args": {
+            "items": "not a list"
+          }
+        },
+        {
+          "name": "large",
+          "args": {
+            "items": "not a list"
+          }
+        },
+        {
+          "name": "over",
+          "args": {
+            "items": "not a list"
+          }
+        },
+        {
+          "name": "small",
+          "args": {
+            "items": [
+              3,
+              5
+            ]
+          }
+        },
+        {
+          "name": "small",
+          "args": {
+            "items": "not a list"
+          }
+        },
+        {
+          "name": "small",
+          "args": {
+            "items": [
+              3,
+              5
+            ]
+          }
+        }
+      ],
+      "hookCount": 19,
+      "status": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "errorReceiptSha256": {
+        "early": "f86a663eb3b82f8537b486cc51ecc4eefeef1fb7bf4d8dc287a70e08dbb1a31f",
+        "repeat": "1fb133dfba56fb7cef7aed7cf42f8b86f0eda6faddcc2dc4bf8deccce69ccb91",
+        "other": "ecff07d3beef5ec44a44bcb892756edf9603f0afdba5b7232715b18eefb17bfa",
+        "large": "813931f757a550d97f01116c0ab2fa7cc410a0a52f645578ea43cc9e7689d60f",
+        "over": "4a470e32c15ef02fc0a934555e57a74c0e254b864052f9e494f7d90f20a9cacf",
+        "loaded": "1fb133dfba56fb7cef7aed7cf42f8b86f0eda6faddcc2dc4bf8deccce69ccb91",
+        "denied": "4cf109a386e097be8ac656b3c75926fedd51a60e4011bf9bea96e1d0fa526ad4",
+        "unknown": "e160bae3507253859dc68a9c89b2e1339c2bf6118859613887232e9c5d7ba30f"
+      },
+      "zod": {
+        "name": "TaskCreate",
+        "required": [
+          "subject",
+          "description"
+        ],
+        "includedBeforeSearch": true,
+        "includedAfterSearch": false
+      },
+      "resident": {
+        "firstRequestContainsTool": true,
+        "serverCalls": 2,
+        "bad": "items must be a list of integers"
+      }
+    },
+    "desktop": {
+      "issued": [
+        "early",
+        "repeat",
+        "other",
+        "large",
+        "over",
+        "blocked",
+        "denied",
+        "unknown",
+        "earlyValid",
+        "select",
+        "loaded",
+        "valid"
+      ],
+      "serverCalls": [
+        {
+          "name": "small",
+          "args": {
+            "items": "not a list"
+          }
+        },
+        {
+          "name": "small",
+          "args": {
+            "items": "not a list"
+          }
+        },
+        {
+          "name": "other",
+          "args": {
+            "items": "not a list"
+          }
+        },
+        {
+          "name": "large",
+          "args": {
+            "items": "not a list"
+          }
+        },
+        {
+          "name": "over",
+          "args": {
+            "items": "not a list"
+          }
+        },
+        {
+          "name": "small",
+          "args": {
+            "items": [
+              3,
+              5
+            ]
+          }
+        },
+        {
+          "name": "small",
+          "args": {
+            "items": "not a list"
+          }
+        },
+        {
+          "name": "small",
+          "args": {
+            "items": [
+              3,
+              5
+            ]
+          }
+        }
+      ],
+      "hookCount": 19,
+      "status": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "errorReceiptSha256": {
+        "early": "f86a663eb3b82f8537b486cc51ecc4eefeef1fb7bf4d8dc287a70e08dbb1a31f",
+        "repeat": "1fb133dfba56fb7cef7aed7cf42f8b86f0eda6faddcc2dc4bf8deccce69ccb91",
+        "other": "ecff07d3beef5ec44a44bcb892756edf9603f0afdba5b7232715b18eefb17bfa",
+        "large": "813931f757a550d97f01116c0ab2fa7cc410a0a52f645578ea43cc9e7689d60f",
+        "over": "4a470e32c15ef02fc0a934555e57a74c0e254b864052f9e494f7d90f20a9cacf",
+        "loaded": "1fb133dfba56fb7cef7aed7cf42f8b86f0eda6faddcc2dc4bf8deccce69ccb91",
+        "denied": "4cf109a386e097be8ac656b3c75926fedd51a60e4011bf9bea96e1d0fa526ad4",
+        "unknown": "e160bae3507253859dc68a9c89b2e1339c2bf6118859613887232e9c5d7ba30f"
+      },
+      "zod": {
+        "name": "moss_present",
+        "required": [
+          "items"
+        ],
+        "includedBeforeSearch": true,
+        "includedAfterSearch": false
+      },
+      "resident": {
+        "firstRequestContainsTool": true,
+        "serverCalls": 2,
+        "bad": "items must be a list of integers"
+      }
+    }
+  },
+  "commit": "4c4c44f9"
+}
