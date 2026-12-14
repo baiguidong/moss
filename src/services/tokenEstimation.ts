@@ -57,6 +57,7 @@ function hasThinkingBlocks(
 
 export async function countTokensWithAPI(
   content: string,
+  signal?: AbortSignal,
 ): Promise<number | null> {
   // Special case for empty content - API doesn't accept empty messages
   if (!content) {
@@ -68,12 +69,13 @@ export async function countTokensWithAPI(
     content: content,
   }
 
-  return countMessagesTokensWithAPI([message], [])
+  return countMessagesTokensWithAPI([message], [], signal)
 }
 
 export async function countMessagesTokensWithAPI(
   messages: Anthropic.Beta.Messages.BetaMessageParam[],
   tools: Anthropic.Beta.Messages.BetaToolUnion[],
+  signal?: AbortSignal,
 ): Promise<number | null> {
   return withTokenCountVCR(messages, tools, async () => {
     try {
@@ -118,7 +120,7 @@ export async function countMessagesTokensWithAPI(
             budget_tokens: TOKEN_COUNT_THINKING_BUDGET,
           },
         }),
-      })
+      }, { signal })
 
       if (typeof response.input_tokens !== 'number') {
         // Vertex client throws

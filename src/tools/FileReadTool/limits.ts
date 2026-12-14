@@ -13,6 +13,19 @@
  * tool-result while truncation yields ~25K tokens of content at the cap.
  */
 import { getAdvancedSetting } from 'src/services/advancedSettings.js'
+export class MaxFileReadTokenExceededError extends Error {
+  constructor(
+    public tokenCount: number,
+    public maxTokens: number,
+    hint = '',
+  ) {
+    super(
+      `File content (${tokenCount} tokens) exceeds maximum allowed tokens (${maxTokens}). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file.${hint}`,
+    )
+    this.name = 'MaxFileReadTokenExceededError'
+  }
+}
+
 export const DEFAULT_MAX_OUTPUT_TOKENS = 25000
 // Compressed input bytes, independent of the text and model-output limits.
 export const MAX_IMAGE_READ_BYTES = 20 * 1024 * 1024

@@ -1,9 +1,10 @@
-import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
 import { mkdtemp, rm, utimes, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import sharp from 'sharp'
 import type { ToolUseContext } from '../../Tool.js'
+import * as tokenEstimation from '../../services/tokenEstimation.js'
 import { createFileStateCacheWithSizeLimit } from '../../utils/fileStateCache.js'
 import { extractReadFilesFromMessages } from '../../utils/queryHelpers.js'
 import { runWithSessionApiOverrides } from '../../utils/sessionApiOverrides.js'
@@ -54,7 +55,7 @@ test('default size error, bounded first page, exact continuation, explicit range
   const next = await read({ offset: page.numLines + 1, limit: 2 })
   expect(next.data).toMatchObject({ file: { content: lines.slice(page.numLines, page.numLines + 2).join('\n'), numLines: 2 } })
   expect((await read({ offset: 9999, limit: 8 })).data).toMatchObject({ file: { content: lines.slice(-2).join('\n'), numLines: 2 } })
-  await expect(read({ limit: lines.length })).rejects.toThrow('Reduce limit')
+  await expect(read({ limit: lines.length })).rejects.toThrow('exceeds maximum allowed tokens')
 })
 
 for (const allow_large of [false, true]) {
@@ -145,6 +146,34 @@ test('a long first line yields a UTF-8 prefix and identifies the missing part', 
   expect(data.file.content.length).toBeGreaterThan(0)
   expect(FileReadTool.mapToolResultToToolResultBlockParam(data, 'id').content).toContain('prefix')
   expect((await read({ offset: 2 })).data).toMatchObject({ file: { content: '末行' } })
+})
+
+test('allow_large uses the configured counter on numbered text and rechecks the range budget', async () => {
+  const lines = Array.from({ length: 90 }, (_, i) => 'line ' + i)
+  const content = lines.join('\n')
+  await writeFile(path, content)
+  ctx.fileReadingLimits = { maxTokens: 100, maxSizeBytes: 100 }
+  const counter = spyOn(tokenEstimation, 'countTokensWithAPI').mockResolvedValue(60)
+  try {
+    await runWithSessionApiOverrides({ mossBaseUrl: 'http://127.0.0.1:1' }, async () => {
+      expect((await read()).data).toMatchObject({ file: { content, numLines: 90 } })
+      expect(counter).toHaveBeenCalledWith(lines.map((line, i) => `${i + 1}\t${line}`).join('\n'), ctx.abortController.signal)
+      counter.mockResolvedValue(240)
+      expect((await read()).data).toMatchObject({ file: { numLines: 31, truncatedByTokenCap: true } })
+      expect(ctx.readFileState.get(path)?.isPartialView).toBe(true)
+      await expect(read({ offset: 3 })).rejects.toThrow('exceeds maximum allowed tokens')
+      await expect(read({ limit: 85 })).rejects.toThrow('exceeds maximum allowed tokens')
+      counter.mockImplementation(async () => {
+        ctx.abortController.abort(new Error('stopped during token count'))
+        return 10
+      })
+      ctx.readFileState.clear()
+      await expect(read()).rejects.toThrow('stopped during token count')
+      expect(ctx.readFileState.get(path)).toBeUndefined()
+    })
+  } finally {
+    counter.mockRestore()
+  }
 })
 
 test('small model windows, current assistant usage and simultaneous large reads share the budget', async () => {

@@ -75,7 +75,7 @@ import { BASH_TOOL_NAME } from '../BashTool/toolName.js'
 import type { AssistantMessage } from '../../types/message.js'
 import { firstReadPage } from './firstReadPage.js'
 import { largeReadHint, readLargeText } from './largeText.js'
-import { getDefaultFileReadingLimits, MAX_IMAGE_READ_BYTES } from './limits.js'
+import { getDefaultFileReadingLimits, MAX_IMAGE_READ_BYTES, MaxFileReadTokenExceededError } from './limits.js'
 import {
   DESCRIPTION,
   FILE_READ_TOOL_NAME,
@@ -173,17 +173,7 @@ export function registerFileReadListener(
   }
 }
 
-export class MaxFileReadTokenExceededError extends Error {
-  constructor(
-    public tokenCount: number,
-    public maxTokens: number,
-  ) {
-    super(
-      `File content (${tokenCount} tokens) exceeds maximum allowed tokens (${maxTokens}). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file.`,
-    )
-    this.name = 'MaxFileReadTokenExceededError'
-  }
-}
+export { MaxFileReadTokenExceededError } from './limits.js'
 
 // Common image extensions
 const IMAGE_EXTENSIONS = new Set(['png', 'jpg', 'jpeg', 'gif', 'webp'])
@@ -1005,7 +995,7 @@ async function callInner(
   // --- Text file (single async read via readFileInRange) ---
   const lineOffset = offset === 0 ? 0 : offset - 1
   const range = allowLarge
-    ? await readLargeText(resolvedFilePath, lineOffset + 1, limit, maxTokens, context, parentMessage)
+    ? await readLargeText(resolvedFilePath, lineOffset + 1, limit, maxTokens, context, parentMessage, pages)
     : await readFileInRange(
       resolvedFilePath,
       lineOffset,

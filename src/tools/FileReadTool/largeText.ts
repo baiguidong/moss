@@ -1,12 +1,23 @@
 import type { ToolUseContext } from '../../Tool.js'
 import type { AssistantMessage } from '../../types/message.js'
 import { getAutoCompactThreshold, getEffectiveContextWindowSize } from '../../services/compact/autoCompact.js'
-import { utf8Prefix } from '../../utils/boundedToolOutput.js'
-import { readFileInRange } from '../../utils/readFileInRange.js'
+import { countTokensWithAPI } from '../../services/tokenEstimation.js'
+import { addLineNumbers } from '../../utils/file.js'
+import { normalizeModelStringForAPI } from '../../utils/model/model.js'
+import { getSessionMossBaseUrl } from '../../utils/sessionApiOverrides.js'
+import { firstReadPage } from './firstReadPage.js'
+import { getDefaultFileReadingLimits, MaxFileReadTokenExceededError } from './limits.js'
+import { FileTooLargeError, readFileInRange } from '../../utils/readFileInRange.js'
 import { getTokenCountFromUsage, getTokenUsage, tokenCountWithEstimation } from '../../utils/tokens.js'
 
 // Streamed tool calls from one assistant response share its id and file cache.
+const sharedRoomHint = ' Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room).'
 const responseUsage = new WeakMap<ToolUseContext['readFileState'], { id: string; spent: number }>()
+const fourByteModels = new Set([
+  'claude-3-opus', 'claude-3-sonnet', 'claude-3-haiku', 'claude-3-5-sonnet', 'claude-3-5-haiku', 'claude-3-7-sonnet',
+  'claude-opus-4-0', 'claude-opus-4-1', 'claude-opus-4-5', 'claude-opus-4-6',
+  'claude-sonnet-4-0', 'claude-sonnet-4-5', 'claude-sonnet-4-6', 'claude-haiku-4-5',
+])
 
 function largeReadCapacity(
   normalTokens: number,
@@ -29,7 +40,7 @@ export function largeReadHint(tokens: number, normalTokens: number, context: Too
   if (largeReadCapacity(normalTokens, context, parent) - spent >= tokens) {
     return ' To read it anyway, up to what still fits in your context, call Read again with allow_large: true — only if you genuinely need all of it or the user asked for the whole file.'
   }
-  return ' Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room).'
+  return sharedRoomHint
 }
 
 export async function readLargeText(
@@ -39,11 +50,12 @@ export async function readLargeText(
   normalTokens: number,
   context: ToolUseContext,
   parent?: AssistantMessage,
+  pages?: string,
 ) {
   const capacity = largeReadCapacity(normalTokens, context, parent)
   const id = parent?.message.id
   let turn = responseUsage.get(context.readFileState)
-  if (!id || turn?.id !== id) {
+  if (!turn || !id || turn.id !== id) {
     turn = { id: id ?? '', spent: 0 }
     if (id) responseUsage.set(context.readFileState, turn)
   }
@@ -52,67 +64,49 @@ export async function readLargeText(
     if (tokens < 1) throw new Error('Too little context remains for this Read. Compact the conversation before retrying.')
     return tokens
   }
-  // The upstream expanded-range estimate charges numbered text at about two
-  // characters/token. Use UTF-8 bytes in Moss so dense Unicode also costs space.
-  const initialBudget = remaining()
+  const initialRoom = remaining()
   const signal = context.abortController.signal
-  const raw = await readFileInRange(path, startLine - 1, Math.min(limit ?? Infinity, initialBudget + 1),
-    initialBudget * 2, signal, { truncateOnByteLimit: true, keepFirstLinePrefix: true })
+  const defaultBytes = context.fileReadingLimits?.maxSizeBytes ?? getDefaultFileReadingLimits().maxSizeBytes
+  // The read bound is separate from the token charge. Allow enough bytes to
+  // measure the numbered selection, including for a targeted range in a larger file.
+  const model = normalizeModelStringForAPI(context.options.mainLoopModel)
+    .toLowerCase().replace(/[._]/g, '-').replace(/-\d{8}$/, '')
+  const bytesPerToken = !model || fourByteModels.has(model) ? 4 : 3
+  const raisedBytes = Math.max(defaultBytes, initialRoom * bytesPerToken * 3)
+  const maxBytes = limit === undefined ? raisedBytes : Math.max(normalTokens * 128, raisedBytes)
+  const raw = await readFileInRange(path, startLine - 1, limit, maxBytes, signal, {
+    truncateOnByteLimit: true, keepFirstLinePrefix: true,
+  })
   signal.throwIfAborted()
+  if (raw.truncatedByBytes) {
+    if (limit === undefined) throw new FileTooLargeError(raw.totalBytes, maxBytes)
+    throw new Error('The requested line range exceeds the available Read budget. Reduce limit and continue with offset.')
+  }
 
-  // Other reads from the same response may have completed during file I/O.
-  // Recheck and charge synchronously before publishing any content.
-  const tokens = remaining()
-  const lines = raw.lineCount ? raw.content.split('\n') : []
-  const requestedLines = Math.max(0, Math.min(limit ?? Infinity, raw.totalLines - startLine + 1))
-  const lineCost = (line: string, i: number) =>
-    Buffer.byteLength(line) + String(startLine + i).length + 1 + (i > 0 ? 1 : 0)
-  let bytes = lines.reduce((sum, line, i) => sum + lineCost(line, i), 0)
-  const clipped = raw.truncatedByBytes || raw.lineCount < requestedLines || bytes > 2 * tokens
-  if (!clipped) {
-    turn.spent += Math.ceil(bytes / 2)
+  const numbered = addLineNumbers({ content: raw.content, startLine })
+  const estimate = Math.ceil(Buffer.byteLength(numbered) / 2)
+  const wholeFile = startLine === 1 && limit === undefined && pages === undefined
+  let tokens = estimate
+  const endpoint = getSessionMossBaseUrl() || process.env.MOSS_MODEL_BASE_URL
+  if (endpoint && estimate > initialRoom / 4 && (wholeFile || numbered.length <= initialRoom * 128)) {
+    tokens = await countTokensWithAPI(numbered, signal) ?? estimate
+  }
+  signal.throwIfAborted()
+  // Another read in the same response may have claimed room during the count.
+  const room = remaining()
+  if (tokens <= room) {
+    turn.spent += tokens
     return raw
   }
-  if (limit !== undefined) {
-    throw new Error(`The requested line range exceeds the available Read budget (${tokens} tokens). Reduce limit and continue with offset.`)
+  if (!wholeFile) {
+    throw new MaxFileReadTokenExceededError(tokens, room, sharedRoomHint)
   }
-
-  // Whole-file overflow returns a normal-sized page. Preserve line boundaries,
-  // except when the first line alone is too long for even one page.
-  const pageBytes = Math.floor(Math.min(tokens, normalTokens) * 2 * 0.85)
-  // The release scales the raw first page by the cost of numbering the
-  // entire file. Charging only the short line numbers at its beginning
-  // consistently gives extra rows on large files.
-  let prefixBytes = raw.totalLines // one tab per line
-  for (let power = 1; power <= raw.totalLines; power *= 10) {
-    prefixBytes += raw.totalLines - power + 1
-  }
-  const sourceBudget = Math.floor(pageBytes * raw.totalBytes / (raw.totalBytes + prefixBytes))
-  let sourceBytes = 0
-  let count = 0
-  bytes = 0
-  while (count < lines.length) {
-    const line = lines[count]!
-    const lineBytes = Buffer.byteLength(line) + (count > 0 ? 1 : 0)
-    const cost = lineCost(line, count)
-    if (sourceBytes + lineBytes > sourceBudget || bytes + cost > 2 * tokens) break
-    sourceBytes += lineBytes
-    bytes += cost
-    count++
-  }
-  const partialLine = raw.truncatedFirstLine || count === 0
-  let content: string
-  if (count === 0) {
-    content = utf8Prefix(lines[0] ?? '', Math.min(sourceBudget, Math.max(0, 2 * tokens - lineCost('', 0))))
-    if (!content) throw new Error('Too little context remains for one line of this file. Compact the conversation before retrying.')
-    count = 1
-    bytes = lineCost(content, 0)
-  } else {
-    content = lines.slice(0, count).join('\n')
-  }
-  turn.spent += Math.ceil(bytes / 2) + 128
+  const cap = Math.min(normalTokens, room)
+  const page = firstReadPage(raw.content, tokens, cap)
+  const fraction = page.content.length / Math.max(1, raw.content.length)
+  turn.spent += Math.min(room, Math.ceil(tokens * fraction) + 128)
   return {
-    ...raw, content, lineCount: count, readBytes: Buffer.byteLength(content),
-    truncatedByBytes: true, truncatedFirstLine: partialLine,
+    ...raw, content: page.content, lineCount: page.count, readBytes: Buffer.byteLength(page.content),
+    truncatedByBytes: true, truncatedFirstLine: page.byCharacters,
   }
 }
