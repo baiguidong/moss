@@ -110,6 +110,7 @@ export const ThinkingConfigSchema = lazySchema(() =>
 export const McpStdioServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('stdio').optional(), // Optional for backwards compatibility
+    alwaysLoad: z.boolean().optional(),
     command: z.string(),
     args: z.array(z.string()).optional(),
     env: z.record(z.string(), z.string()).optional(),
@@ -119,6 +120,7 @@ export const McpStdioServerConfigSchema = lazySchema(() =>
 export const McpSSEServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('sse'),
+    alwaysLoad: z.boolean().optional(),
     url: z.string(),
     headers: z.record(z.string(), z.string()).optional(),
   }),
@@ -127,6 +129,7 @@ export const McpSSEServerConfigSchema = lazySchema(() =>
 export const McpHttpServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('http'),
+    alwaysLoad: z.boolean().optional(),
     url: z.string(),
     headers: z.record(z.string(), z.string()).optional(),
   }),
@@ -135,6 +138,7 @@ export const McpHttpServerConfigSchema = lazySchema(() =>
 export const McpSdkServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('sdk'),
+    alwaysLoad: z.boolean().optional(),
     name: z.string(),
   }),
 )

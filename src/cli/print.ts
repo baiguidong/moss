@@ -2508,8 +2508,9 @@ function runHeadlessStreaming(
             message.request.sdkMcpServers.length > 0
           ) {
             for (const serverName of message.request.sdkMcpServers) {
-              // Create placeholder config for SDK MCP servers
-              // The actual server connection is managed by the SDK Query class
+              // A name-only handshake can add a server, but must retain options
+              // supplied for an already registered SDK server.
+              if (Object.hasOwn(sdkMcpConfigs, serverName)) continue
               sdkMcpConfigs[serverName] = {
                 type: 'sdk',
                 name: serverName,

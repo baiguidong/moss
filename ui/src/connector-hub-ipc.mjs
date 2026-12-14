@@ -1,3 +1,4 @@
+import { mcpServerLoadingOption } from './desktop-mcp-settings.mjs';
 import { hostIpc as ipcMain } from './host/ipc.mjs';
 import electron from 'electron';
 
@@ -327,6 +328,7 @@ export function validateMcpServerConfig(input) {
       args,
       ...(typeof input.cwd === 'string' ? { cwd: input.cwd } : {}),
       ...(input.env ? { env: assertStringRecord(input.env, 'env') } : {}),
+      ...mcpServerLoadingOption(input),
       ...(normalizeStringList(input.disabledTools).length > 0
         ? { disabledTools: normalizeStringList(input.disabledTools) }
         : {}),
@@ -359,6 +361,7 @@ export function validateMcpServerConfig(input) {
       type,
       url: input.url.trim(),
       ...(mergedHeaders ? { headers: mergedHeaders } : {}),
+      ...mcpServerLoadingOption(input),
       ...(normalizeStringList(input.disabledTools).length > 0
         ? { disabledTools: normalizeStringList(input.disabledTools) }
         : {}),

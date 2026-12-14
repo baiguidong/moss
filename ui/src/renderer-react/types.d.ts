@@ -742,7 +742,7 @@ export type AskUserQuestionAnnotations = Record<string, {
   notes?: string;
 }>;
 
-export type McpServerConfig =
+export type McpServerConfig = { alwaysLoad?: boolean } & (
   | {
       type?: 'stdio';
       command: string;
@@ -753,7 +753,8 @@ export type McpServerConfig =
       type: 'http' | 'sse';
       url: string;
       headers?: Record<string, string>;
-    };
+    }
+);
 
 export type McpServerEntry = {
   name: string;

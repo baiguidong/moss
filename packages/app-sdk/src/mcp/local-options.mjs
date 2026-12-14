@@ -36,5 +36,6 @@ export function normalizeMcpLocalOptions(config) {
 }
 
 export function mcpMinimumHostVersion(config) {
+  if (config.alwaysLoad !== undefined) return '3.30.0'
   return config.python || config.pathBindings ? '3.11.0' : config.roots ? '3.10.0' : '3.9.0'
 }

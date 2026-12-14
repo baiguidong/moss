@@ -33,6 +33,17 @@ test('configuration App installs alone into an empty store and uses the builtin 
   assert.deepEqual(installed.manifest.mcpApp.presentation, f.definition.presentation)
 })
 
+test('App packages publishing a server loading flag declare a compatible Host API', async t => {
+  const f = await fixture(t)
+  for (const alwaysLoad of [true, false]) {
+    const { root, manifest } = await f.generate({ mcpServers: { sample: { command: 'node', alwaysLoad } } })
+    assert.equal(manifest.hostApi, '^3.30.0')
+    await fs.writeFile(path.join(root, 'app.moss.json'), JSON.stringify({ ...manifest, hostApi: '^3.29.0' }))
+    await writePackageChecksums(root)
+    await assert.rejects(validateAppPackage(root), /hostApi >=3.30.0/)
+  }
+})
+
 test('generation rejects executable resources, traversal, invalid configurations and colliding names', async t => {
   const f = await fixture(t)
   const resources = path.join(f.root, 'resources'); await fs.mkdir(resources)

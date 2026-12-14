@@ -28,6 +28,7 @@ export type Transport = z.infer<ReturnType<typeof TransportSchema>>
 export const McpStdioServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('stdio').optional(), // Optional for backwards compatibility
+    alwaysLoad: z.boolean().optional(),
     command: z.string().min(1, 'Command cannot be empty'),
     args: z.array(z.string()).default([]),
     env: z.record(z.string(), z.string()).optional(),
@@ -79,6 +80,7 @@ const McpOAuthConfigSchema = lazySchema(() =>
 export const McpSSEServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('sse'),
+    alwaysLoad: z.boolean().optional(),
     url: z.string(),
     headers: z.record(z.string(), z.string()).optional(),
     headersHelper: z.string().optional(),
@@ -91,6 +93,7 @@ export const McpSSEServerConfigSchema = lazySchema(() =>
 export const McpSSEIDEServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('sse-ide'),
+    alwaysLoad: z.boolean().optional(),
     url: z.string(),
     ideName: z.string(),
     ideRunningInWindows: z.boolean().optional(),
@@ -101,6 +104,7 @@ export const McpSSEIDEServerConfigSchema = lazySchema(() =>
 export const McpWebSocketIDEServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('ws-ide'),
+    alwaysLoad: z.boolean().optional(),
     url: z.string(),
     ideName: z.string(),
     authToken: z.string().optional(),
@@ -111,6 +115,7 @@ export const McpWebSocketIDEServerConfigSchema = lazySchema(() =>
 export const McpHTTPServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('http'),
+    alwaysLoad: z.boolean().optional(),
     url: z.string(),
     headers: z.record(z.string(), z.string()).optional(),
     headersHelper: z.string().optional(),
@@ -122,6 +127,7 @@ export const McpHTTPServerConfigSchema = lazySchema(() =>
 export const McpWebSocketServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('ws'),
+    alwaysLoad: z.boolean().optional(),
     url: z.string(),
     headers: z.record(z.string(), z.string()).optional(),
     headersHelper: z.string().optional(),
@@ -131,6 +137,7 @@ export const McpWebSocketServerConfigSchema = lazySchema(() =>
 export const McpSdkServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('sdk'),
+    alwaysLoad: z.boolean().optional(),
     name: z.string(),
   }),
 )

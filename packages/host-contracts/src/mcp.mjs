@@ -4,7 +4,7 @@ const strings = { type: 'array', items: text }
 const stringMap = { type: 'object', additionalProperties: text }
 const name = { type: 'string', minLength: 1, maxLength: 64, pattern: '^[a-zA-Z0-9_-]+$' }
 const roots = object({ directories: { type: 'array', maxItems: 32, items: { type: 'string', minLength: 1, maxLength: 4096 } }, includeWorkspace: { type: 'boolean' }, delivery: { enum: ['roots', 'arguments'] } }, ['directories', 'includeWorkspace', 'delivery'])
-const config = object({ type: { enum: ['stdio', 'http', 'sse'] }, command: text, args: strings, env: stringMap, url: text, headers: stringMap, disabledTools: strings,
+const config = object({ type: { enum: ['stdio', 'http', 'sse'] }, command: text, args: strings, env: stringMap, url: text, headers: stringMap, disabledTools: strings, alwaysLoad: { type: 'boolean' },
   roots,
   python: object({ requirements: { type: 'array', minItems: 1, maxItems: 32, items: text } }, ['requirements']),
   pathBindings: { type: 'array', minItems: 1, maxItems: 16, items: object({ argument: text, kind: { enum: ['directory', 'git-repository'] }, executable: text }, ['argument', 'kind']) },

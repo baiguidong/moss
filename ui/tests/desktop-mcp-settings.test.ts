@@ -39,6 +39,17 @@ describe('desktop MCP settings', () => {
     });
   });
 
+  it('preserves explicit true and false across desktop settings reloads', () => {
+    for (const config of [{ command: 'node' }, { type: 'http', url: 'https://example.test' }]) {
+      expect(validateMcpServerConfig(config)).not.toHaveProperty('alwaysLoad');
+      for (const alwaysLoad of [true, false]) {
+        const stored = normalizeMcpStore({ servers: { local: { enabled: true, config: { ...config, alwaysLoad } } } });
+        expect(normalizeMcpStore(stored).servers.local.config.alwaysLoad).toBe(alwaysLoad);
+      }
+      expect(() => validateMcpServerConfig({ ...config, alwaysLoad: 'false' })).toThrow('boolean');
+    }
+  });
+
   it('drops malformed entries without discarding valid servers', () => {
     expect(normalizeMcpStore({
       servers: {

@@ -29,6 +29,18 @@ test('environment edits preserve arguments, advanced options, masked secrets and
     pathBindings: [{ kind: 'git-repository', argument: '--repository', executable: '/custom/git' }] });
 });
 
+test('advanced server loading survives opening, toggling, and removing an explicit override', () => {
+  const current = catalog({ ...local, alwaysLoad: true });
+  const forms = createMcpConnectionForms(current);
+  const advanced = JSON.parse(forms[0].advanced);
+  expect(advanced.alwaysLoad).toBe(true);
+  forms[0].advanced = JSON.stringify({ ...advanced, alwaysLoad: false });
+  expect(parseMcpConnectionForms(forms, current)[0].config.alwaysLoad).toBe(false);
+  delete advanced.alwaysLoad;
+  forms[0].advanced = JSON.stringify(advanced);
+  expect(parseMcpConnectionForms(forms, current)[0].config).not.toHaveProperty('alwaysLoad');
+});
+
 test('HTTP edits preserve OAuth and hidden authorization values and support deleting headers', () => {
   const current = catalog(remote), forms = createMcpConnectionForms(current);
   forms[0].url = 'https://new.example.com/mcp';

@@ -35,6 +35,7 @@ export function mergeMcpDefaults(previous, current, next) {
 /** Older App Backends used a JSON settings argument; replace their obsolete launch paths. */
 export function adoptMcpSettings(current, next) {
   const result = structuredClone(next)
+  if (current.alwaysLoad !== undefined) result.alwaysLoad = current.alwaysLoad
   for (const field of ['disabledTools', 'env', 'headers']) {
     if (current[field] !== undefined) result[field] = field === 'disabledTools' ? current[field] : { ...next[field], ...current[field] }
   }

@@ -60,6 +60,12 @@ function normalizeMcpServerType(value, config) {
   return type;
 }
 
+export function mcpServerLoadingOption(input) {
+  if (input.alwaysLoad === undefined) return {};
+  if (typeof input.alwaysLoad !== 'boolean') throw new Error('alwaysLoad must be a boolean.');
+  return { alwaysLoad: input.alwaysLoad };
+}
+
 export function validateMcpServerConfig(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) {
     throw new Error('MCP server config must be an object.');
@@ -82,6 +88,7 @@ export function validateMcpServerConfig(input) {
       ...local,
       ...(input.env ? { env: assertStringRecord(input.env, 'env') } : {}),
       ...(input.roots !== undefined ? { roots: normalizeMcpRoots(input.roots) } : {}),
+      ...mcpServerLoadingOption(input),
       ...(normalizeStringList(input.disabledTools).length > 0
         ? { disabledTools: normalizeStringList(input.disabledTools) }
         : {}),
@@ -106,6 +113,7 @@ export function validateMcpServerConfig(input) {
       type,
       url: input.url.trim(),
       ...(input.headers ? { headers: assertStringRecord(input.headers, 'headers') } : {}),
+      ...mcpServerLoadingOption(input),
       ...(normalizeStringList(input.disabledTools).length > 0
         ? { disabledTools: normalizeStringList(input.disabledTools) }
         : {}),

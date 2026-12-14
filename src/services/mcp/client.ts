@@ -1605,6 +1605,8 @@ export const fetchToolsForClient = memoizeWithLRU(
         .filter(tool => !disabledTools.has(tool.name))
         .map((tool): Tool => {
           const fullyQualifiedName = buildMcpToolName(client.name, tool.name, appId)
+          const toolAlwaysLoad = tool._meta?.['anthropic/alwaysLoad']
+          const serverAlwaysLoad = client.config.alwaysLoad
           return {
             ...MCPTool,
             // Only standalone SDK tools may explicitly override builtins by name.
@@ -1621,7 +1623,10 @@ export const fetchToolsForClient = memoizeWithLRU(
                     .replace(/\s+/g, ' ')
                     .trim() || undefined
                 : undefined,
-            alwaysLoad: tool._meta?.['anthropic/alwaysLoad'] === true,
+            alwaysLoad: serverAlwaysLoad !== false && (
+              toolAlwaysLoad === true ||
+              (serverAlwaysLoad === true && !(client.config.scope === 'dynamic' && toolAlwaysLoad === false))
+            ),
             async description() {
               return tool.description ?? ''
             },
