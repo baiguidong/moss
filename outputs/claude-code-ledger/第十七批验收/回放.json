@@ -1,0 +1,1180 @@
+{
+  "source": {
+    "commit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+    "sha256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+    "entries": 10182,
+    "issues": 10157,
+    "releases": 218
+  },
+  "checkpoint": {
+    "id": "CC-260-11074f5c12",
+    "commits": [
+      "a70e322b",
+      "e8ca5e39"
+    ],
+    "static": "ev_2737d59929dee3e0893f3506e8dcdfff79000dfdebbdc9f7a235d99f00814ab8",
+    "ranges": [
+      {
+        "version": "260",
+        "feature": "backup-path",
+        "offset": 162007389,
+        "bytes": 74,
+        "sha256": "72dafa39691a8d8281ffc5cfb9daf4813258e04907055dbc70d6334007fec6a5"
+      },
+      {
+        "version": "260",
+        "feature": "rewind-result",
+        "offset": 162002225,
+        "bytes": 1312,
+        "sha256": "bc783f5c94561b7d00652a9aebae8488a22e6e61a4c5445a6021a925034a1125"
+      },
+      {
+        "version": "333",
+        "feature": "rewind-result",
+        "offset": 327723575,
+        "bytes": 1386,
+        "sha256": "3863a8e7d8f489b7ba3d88f7c9ec28e75fe3d910129d3eda5fa3637149e65859"
+      },
+      {
+        "version": "333",
+        "feature": "missing file and backup",
+        "offset": 327730720,
+        "bytes": 389,
+        "sha256": "8383375abc2cdb82d50b1dab4c649177e1b23756ceb7565811787b7f3dc9044c"
+      }
+    ],
+    "runs": {
+      "260": {
+        "rea": "ev_958b39b154040ce26165349fed48e01d6a542e055d91fc99527c7aec9e7abfb5",
+        "observed": {
+          "complete": {
+            "exit": 0,
+            "message": "Files rewound to state at message [message]",
+            "after": {
+              "first.txt": "original first.txt\n",
+              "second.txt": "original second.txt\n"
+            }
+          },
+          "all-missing": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: No files were restored: 2 files failed (backup missing, or the file could not be updated)",
+            "after": {
+              "first.txt": "edited first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "mixed": {
+            "exit": 0,
+            "message": "Files rewound to state at message [message]",
+            "after": {
+              "first.txt": "original first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "both-absent": {
+            "exit": 0,
+            "message": "Files rewound to state at message [message]",
+            "after": {
+              "first.txt": null,
+              "second.txt": null
+            }
+          }
+        }
+      },
+      "333-official": {
+        "rea": "ev_9e7465cd71359e26e7e2ed056b629057b8af00bf125e83d040902778a346bc6a",
+        "observed": {
+          "complete": {
+            "exit": 0,
+            "message": "Files rewound to state at message [message]",
+            "after": {
+              "first.txt": "original first.txt\n",
+              "second.txt": "original second.txt\n"
+            }
+          },
+          "all-missing": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: No files were restored: 2 files failed (backup missing, or the file could not be updated)",
+            "after": {
+              "first.txt": "edited first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "mixed": {
+            "exit": 0,
+            "message": "Files rewound to state at message [message]",
+            "after": {
+              "first.txt": "original first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "both-absent": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: No files were restored: 2 files failed (backup missing, or the file could not be updated)",
+            "after": {
+              "first.txt": null,
+              "second.txt": null
+            }
+          }
+        }
+      },
+      "346": {
+        "rea": "ev_2c44bfdfab55f154526ad2a6aeb0dcbd47fe9fa45d31d0801b8eb1b95b678904",
+        "observed": {
+          "complete": {
+            "exit": 0,
+            "message": "Files rewound to state at message [message]",
+            "after": {
+              "first.txt": "original first.txt\n",
+              "second.txt": "original second.txt\n"
+            }
+          },
+          "all-missing": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: No files were restored: 2 files failed (backup missing, or the file could not be updated)",
+            "after": {
+              "first.txt": "edited first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "mixed": {
+            "exit": 0,
+            "message": "Files rewound to state at message [message]",
+            "after": {
+              "first.txt": "original first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "both-absent": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: No files were restored: 2 files failed (backup missing, or the file could not be updated)",
+            "after": {
+              "first.txt": null,
+              "second.txt": null
+            }
+          }
+        }
+      },
+      "moss": {
+        "rea": "ev_51e02b5214e24ff456ad74997c6f09d35522c99152729e3b24bea34b9b9cf78d",
+        "observed": {
+          "complete": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: File history backup not found: [fixture]/profile/config/projects/-private-var-folders-w--g9w8c0r5307c9vwn43kwc7hh0000gn-T-rewind-accept-439ymy7u-project/file-history/[session]/3791f45a20ef6a2b@v1",
+            "after": {
+              "first.txt": "edited first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "all-missing": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: File history backup not found: [fixture]/profile/config/projects/-private-var-folders-w--g9w8c0r5307c9vwn43kwc7hh0000gn-T-rewind-accept-439ymy7u-project/file-history/[session]/3791f45a20ef6a2b@v1",
+            "after": {
+              "first.txt": "edited first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "mixed": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: File history backup not found: [fixture]/profile/config/projects/-private-var-folders-w--g9w8c0r5307c9vwn43kwc7hh0000gn-T-rewind-accept-439ymy7u-project/file-history/[session]/3791f45a20ef6a2b@v1",
+            "after": {
+              "first.txt": "edited first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "both-absent": {
+            "exit": 0,
+            "message": "Files rewound to state at message [message]",
+            "after": {
+              "first.txt": null,
+              "second.txt": null
+            }
+          }
+        }
+      },
+      "moss-paths": {
+        "rea": "ev_90c13140f1cbe46034a467628931b7580abb3b960e47f5804d126035612152f3",
+        "observed": {
+          "complete": {
+            "exit": 0,
+            "message": "Files rewound to state at message [message]",
+            "after": {
+              "first.txt": "original first.txt\n",
+              "second.txt": "original second.txt\n"
+            }
+          },
+          "all-missing": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: File history backup not found: [fixture]/profile/config/file-history/[session]/d1073f79034d296e@v1",
+            "after": {
+              "first.txt": "edited first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "mixed": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: File history backup not found: [fixture]/profile/config/file-history/[session]/fe038b056479b233@v1",
+            "after": {
+              "first.txt": "edited first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "both-absent": {
+            "exit": 0,
+            "message": "Files rewound to state at message [message]",
+            "after": {
+              "first.txt": null,
+              "second.txt": null
+            }
+          }
+        }
+      },
+      "moss-fix": {
+        "rea": "ev_d62b1c9b20f5c27f34f6bd9afc208080142b6f4be60fabeda80a3710ecf4bffb",
+        "observed": {
+          "complete": {
+            "exit": 0,
+            "message": "Files rewound to state at message [message]",
+            "after": {
+              "first.txt": "original first.txt\n",
+              "second.txt": "original second.txt\n"
+            }
+          },
+          "all-missing": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: File history backup not found: [fixture]/profile/config/file-history/[session]/ab16d9448ed43f06@v1",
+            "after": {
+              "first.txt": "edited first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "mixed": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: File history backup not found: [fixture]/profile/config/file-history/[session]/109d5f7c15563c8a@v1",
+            "after": {
+              "first.txt": "edited first.txt\n",
+              "second.txt": "edited second.txt\n"
+            }
+          },
+          "both-absent": {
+            "exit": 1,
+            "message": "Error: Failed to rewind: File history backup not found: [fixture]/profile/config/file-history/[session]/ab16d9448ed43f06@v1",
+            "after": {
+              "first.txt": null,
+              "second.txt": null
+            }
+          }
+        }
+      },
+      "layouts": {
+        "rea": "ev_e16e7135a3dfb8503cc8f076a4ddd573c34472345b51735598f940dde4ff17c1",
+        "observed": {
+          "global": {
+            "exit": 0,
+            "files": {
+              "first.txt": "original first.txt\n",
+              "second.txt": "original second.txt\n"
+            }
+          },
+          "mixed-layout": {
+            "exit": 0,
+            "files": {
+              "first.txt": "project copy first.txt\n",
+              "second.txt": "original second.txt\n"
+            }
+          },
+          "prefer-scoped": {
+            "exit": 0,
+            "files": {
+              "first.txt": "project copy first.txt\n",
+              "second.txt": "original second.txt\n"
+            }
+          },
+          "scoped-only": {
+            "exit": 0,
+            "files": {
+              "first.txt": "project copy first.txt\n",
+              "second.txt": "project copy second.txt\n"
+            }
+          }
+        }
+      },
+      "desktop-complete-paths": {
+        "rea": "ev_a0d61b675d1109a4b3dad3e5945436e5ca2ca37d7e9f02a1b01cad5144cbb189",
+        "observed": {
+          "original": true,
+          "retained": false,
+          "error": "",
+          "after": {
+            "first.txt": "original first.txt\n",
+            "second.txt": "original second.txt\n"
+          }
+        }
+      },
+      "desktop-both-absent-paths": {
+        "rea": "ev_a504187a1d47b0c7ad3fc02563d88b9f5ab95f35e4ecaba8f8d6ac3c31f329a0",
+        "observed": {
+          "original": false,
+          "retained": false,
+          "error": "",
+          "after": {
+            "first.txt": null,
+            "second.txt": null
+          }
+        }
+      },
+      "desktop-complete-fix": {
+        "rea": "ev_b70bc97e2ba66956e20c192a298c5f5195e9e3da220e5db726af3dde55a6c54f",
+        "observed": {
+          "original": true,
+          "retained": false,
+          "error": "",
+          "after": {
+            "first.txt": "original first.txt\n",
+            "second.txt": "original second.txt\n"
+          }
+        }
+      },
+      "desktop-both-absent-fix": {
+        "rea": "ev_982166588ff011d02cee09caa1413b0ccaecd75c679c198e8df74676f5ced216",
+        "observed": {
+          "original": false,
+          "retained": true,
+          "error": "Error invoking remote method 'agent:rewind-turn': Error: File history backup not found: [fixture]/profile/sessions/a5712e3f-ab6a-42e8-bfb8-004f77f5c61a/runtime/engine/file-history/ec52253d-e9c2-415e-b917-512a0e90679b/73a07b5554453057@v1",
+          "after": {
+            "first.txt": null,
+            "second.txt": null
+          }
+        }
+      }
+    }
+  },
+  "config": {
+    "ids": [
+      "CC-318-cadaeaa145",
+      "CC-318-07b52a15d5"
+    ],
+    "static": "ev_49ff5ccb484d61bee62650e7d2ffde2e8011f8bf5ccdeca07272d7c64bfdf4c2",
+    "ranges": [
+      {
+        "version": "2.1.333",
+        "feature": "advice",
+        "offset": 318586361,
+        "bytes": 116,
+        "sha256": "64adbce5452bb6275e0e9e069ff646f6edd84b7523d0dd4ce8c8be297a03c367"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "candidate",
+        "offset": 318587635,
+        "bytes": 673,
+        "sha256": "f09731b588bcf52e80fb625b707230ad2ef1c98084bd97712efae7f378275779"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "locations",
+        "offset": 318589049,
+        "bytes": 920,
+        "sha256": "20667583e57541cf97cc2b92133819001f2fddcf9074a7b7eb5fb66268aad75e"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "read",
+        "offset": 318590528,
+        "bytes": 113,
+        "sha256": "3310d2bec73af3f72cb40053492bb8517c9be7334d6df2f148c89b0ff378c890"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "blank-message",
+        "offset": 318586816,
+        "bytes": 122,
+        "sha256": "93a9142f2c3a0e7034e8dbe82af63e8ddc79dd9d2eda8d19c7428f01257643fe"
+      }
+    ],
+    "runs": {
+      "333": {
+        "rea": "ev_36df4aabbcec0ae0179807d79d4ec992e35c84f34b2d0c39a9369f8e116bcfff",
+        "cases": {
+          "valid": {
+            "exit": 0,
+            "advice": null,
+            "defaultNotice": false,
+            "corruptCopy": false
+          },
+          "empty": {
+            "exit": 0,
+            "advice": null,
+            "defaultNotice": true,
+            "corruptCopy": false
+          },
+          "absent": {
+            "exit": 0,
+            "advice": null,
+            "defaultNotice": false,
+            "corruptCopy": false
+          },
+          "blank": {
+            "exit": 0,
+            "advice": null,
+            "defaultNotice": true,
+            "corruptCopy": false
+          },
+          "nul": {
+            "exit": 0,
+            "advice": null,
+            "defaultNotice": true,
+            "corruptCopy": false
+          },
+          "corrupt": {
+            "exit": 1,
+            "advice": null,
+            "defaultNotice": false,
+            "corruptCopy": true
+          },
+          "empty-known-good": {
+            "exit": 1,
+            "advice": "You can manually restore it by running: cp -f \"[home]/.claude/backups/.claude.json.backup.123\" \"[home]/.claude.json\"",
+            "defaultNotice": false,
+            "corruptCopy": true
+          },
+          "empty-only-blank-backup": {
+            "exit": 0,
+            "advice": null,
+            "defaultNotice": true,
+            "corruptCopy": false
+          },
+          "absent-backups": {
+            "exit": 0,
+            "advice": "You can manually restore it by running: cp -f \"[home]/.claude/backups/.claude.json.backup.100\" \"[home]/.claude.json\"",
+            "defaultNotice": false,
+            "corruptCopy": false
+          },
+          "broken-backups": {
+            "exit": 1,
+            "advice": "You can manually restore it by running: cp -f \"[home]/.claude/backups/.claude.json.backup.100\" \"[home]/.claude.json\"",
+            "defaultNotice": false,
+            "corruptCopy": true
+          },
+          "missing-only-partial": {
+            "exit": 0,
+            "advice": "You can manually restore it by running: cp -f \"[home]/.claude/backups/.claude.json.backup.300\" \"[home]/.claude.json\"",
+            "defaultNotice": false,
+            "corruptCopy": false
+          },
+          "empty-small-object": {
+            "exit": 0,
+            "advice": null,
+            "defaultNotice": true,
+            "corruptCopy": false
+          },
+          "legacy-known-good": {
+            "exit": 0,
+            "advice": "You can manually restore it by running: cp -f \"[home]/.claude.json.backup\" \"[home]/.claude.json\"",
+            "defaultNotice": false,
+            "corruptCopy": false
+          },
+          "fallback-priority": {
+            "exit": 0,
+            "advice": "You can manually restore it by running: cp -f \"[home]/.claude/backups/.claude.json.backup.100\" \"[home]/.claude.json\"",
+            "defaultNotice": false,
+            "corruptCopy": false
+          }
+        }
+      },
+      "346": {
+        "rea": "ev_149765f4a49f91dabcf19abc99336df72fda5826cd4fe0d334615c14dccf4147",
+        "cases": {
+          "valid": {
+            "exit": 0,
+            "advice": null,
+            "defaultNotice": false,
+            "corruptCopy": false
+          },
+          "empty": {
+            "exit": 0,
+            "advice": null,
+            "defaultNotice": true,
+            "corruptCopy": false
+          },
+          "absent": {
+            "exit": 0,
+            "advice": null,
+            "defaultNotice": false,
+            "corruptCopy": false
+          },
+          "blank": {
+            "exit": 0,
+            "advice": null,
+            "defaultNotice": true,
+            "corruptCopy": false
+          },
+          "nul": {
+            "exit": 0,
+            "advice": null,
+            "defaultNotice": true,
+            "corruptCopy": false
+          },
+          "corrupt": {
+            "exit": 1,
+            "advice": null,
+            "defaultNotice": false,
+            "corruptCopy": true
+          },
+          "empty-known-good": {
+            "exit": 1,
+            "advice": "You can manually restore it by running: cp -f \"[home]/.claude/backups/.claude.json.backup.123\" \"[home]/.claude.json\"",
+            "defaultNotice": false,
+            "corruptCopy": true
+          },
+          "empty-only-blank-backup": {
+            "exit": 0,
+            "advice": null,
+            "defaultNotice": true,
+            "corruptCopy": false
+          },
+          "absent-backups": {
+            "exit": 0,
+            "advice": "You can manually restore it by running: cp -f \"[home]/.claude/backups/.claude.json.backup.100\" \"[home]/.claude.json\"",
+            "defaultNotice": false,
+            "corruptCopy": false
+          },
+          "broken-backups": {
+            "exit": 1,
+            "advice": "You can manually restore it by running: cp -f \"[home]/.claude/backups/.claude.json.backup.100\" \"[home]/.claude.json\"",
+            "defaultNotice": false,
+            "corruptCopy": true
+          },
+          "missing-only-partial": {
+            "exit": 0,
+            "advice": "You can manually restore it by running: cp -f \"[home]/.claude/backups/.claude.json.backup.300\" \"[home]/.claude.json\"",
+            "defaultNotice": false,
+            "corruptCopy": false
+          },
+          "empty-small-object": {
+            "exit": 0,
+            "advice": null,
+            "defaultNotice": true,
+            "corruptCopy": false
+          },
+          "legacy-known-good": {
+            "exit": 0,
+            "advice": "You can manually restore it by running: cp -f \"[home]/.claude.json.backup\" \"[home]/.claude.json\"",
+            "defaultNotice": false,
+            "corruptCopy": false
+          },
+          "fallback-priority": {
+            "exit": 0,
+            "advice": "You can manually restore it by running: cp -f \"[home]/.claude/backups/.claude.json.backup.100\" \"[home]/.claude.json\"",
+            "defaultNotice": false,
+            "corruptCopy": false
+          }
+        }
+      },
+      "moss": {
+        "rea": "ev_42cb5ec1e467846c37c9ce1ee2ea9aedea3644d51720eb2a4fec469be94f37ce",
+        "cases": {
+          "valid": {
+            "exit": 0,
+            "advice": null,
+            "defaultNotice": false,
+            "corruptCopy": false
+          },
+          "empty": {
+            "exit": 1,
+            "advice": null,
+            "defaultNotice": false,
+            "corruptCopy": true
+          },
+          "absent": {
+            "exit": 0,
+            "advice": null,
+            "defaultNotice": false,
+            "corruptCopy": false
+          },
+          "blank": {
+            "exit": 1,
+            "advice": null,
+            "defaultNotice": false,
+            "corruptCopy": true
+          },
+          "nul": {
+            "exit": 1,
+            "advice": null,
+            "defaultNotice": false,
+            "corruptCopy": true
+          },
+          "corrupt": {
+            "exit": 1,
+            "advice": null,
+            "defaultNotice": false,
+            "corruptCopy": true
+          },
+          "empty-known-good": {
+            "exit": 1,
+            "advice": "You can manually restore it by running: cp \"[home]/.moss/backups/moss.json.backup.123\" \"[home]/.moss/moss.json\"",
+            "defaultNotice": false,
+            "corruptCopy": true
+          },
+          "empty-only-blank-backup": {
+            "exit": 1,
+            "advice": "You can manually restore it by running: cp \"[home]/.moss/backups/moss.json.backup.123\" \"[home]/.moss/moss.json\"",
+            "defaultNotice": false,
+            "corruptCopy": true
+          },
+          "absent-backups": {
+            "exit": 0,
+            "advice": "You can manually restore it by running: cp \"[home]/.moss/backups/moss.json.backup.oops\" \"[home]/.moss/moss.json\"",
+            "defaultNotice": false,
+            "corruptCopy": false
+          },
+          "broken-backups": {
+            "exit": 1,
+            "advice": "You can manually restore it by running: cp \"[home]/.moss/backups/moss.json.backup.400\" \"[home]/.moss/moss.json\"",
+            "defaultNotice": false,
+            "corruptCopy": true
+          },
+          "missing-only-partial": {
+            "exit": 0,
+            "advice": "You can manually restore it by running: cp \"[home]/.moss/backups/moss.json.backup.300\" \"[home]/.moss/moss.json\"",
+            "defaultNotice": false,
+            "corruptCopy": false
+          },
+          "empty-small-object": {
+            "exit": 1,
+            "advice": "You can manually restore it by running: cp \"[home]/.moss/backups/moss.json.backup.123\" \"[home]/.moss/moss.json\"",
+            "defaultNotice": false,
+            "corruptCopy": true
+          },
+          "legacy-known-good": {
+            "exit": 0,
+            "advice": "You can manually restore it by running: cp \"[home]/.moss/moss.json.backup\" \"[home]/.moss/moss.json\"",
+            "defaultNotice": false,
+            "corruptCopy": false
+          },
+          "fallback-priority": {
+            "exit": 0,
+            "advice": "You can manually restore it by running: cp \"[home]/.moss/backups/moss.json.backup.300\" \"[home]/.moss/moss.json\"",
+            "defaultNotice": false,
+            "corruptCopy": false
+          }
+        }
+      }
+    }
+  },
+  "scope": [
+    {
+      "id": "CC-208-bbd7d84294",
+      "version": "2.1.208",
+      "lines": [
+        8518
+      ],
+      "entryPoint": "官方 Fable 额度和消费同意",
+      "official": "Changed the Fable 5 usage-credits consent prompt to start with the decline option focused"
+    },
+    {
+      "id": "CC-282-08cee5c83d",
+      "version": "2.1.282",
+      "lines": [
+        5910
+      ],
+      "entryPoint": "官方 Fable 额度和消费同意",
+      "official": "Fixed an unanswered Fable usage-credits prompt switching models in SDK-hosted sessions such as Claude Desktop; the turn now ends instead, and Remote Control clients now see the model-switch notice"
+    },
+    {
+      "id": "CC-283-a61f226b5d",
+      "version": "2.1.283",
+      "lines": [
+        5815
+      ],
+      "entryPoint": "官方 Fable 额度和消费同意",
+      "official": "Fixed the weekly Fable limit not appearing in `/usage` and the VS Code usage meters when telemetry is disabled"
+    },
+    {
+      "id": "CC-323-dc45693ac0",
+      "version": "2.1.323",
+      "lines": [
+        3035
+      ],
+      "entryPoint": "官方 Fable 额度和消费同意",
+      "official": "Fixed Fable's weekly limit showing no reset time and no options menu in the terminal"
+    },
+    {
+      "id": "CC-323-2db67b2d7a",
+      "version": "2.1.323",
+      "lines": [
+        3091
+      ],
+      "entryPoint": "官方 Fable 额度和消费同意",
+      "official": "Improved the Fable limit message in `-p`, SDK, IDE and cloud sessions: it now says when the limit resets, along with how to continue"
+    },
+    {
+      "id": "CC-323-9e936cedc1",
+      "version": "2.1.323",
+      "lines": [
+        3149
+      ],
+      "entryPoint": "官方 Fable 额度和消费同意",
+      "official": "[VSCode] Fixed the \"You've hit your Fable limit\" line staying in the VS Code and JetBrains panels after you pick another model"
+    },
+    {
+      "id": "CC-206-72309e4b8b",
+      "version": "2.1.206",
+      "lines": [
+        8593
+      ],
+      "entryPoint": "官方公共网关登录、云消息和 Remote Control",
+      "official": "Gateway: `/login` now supports Anthropic-operated public gateway endpoints"
+    },
+    {
+      "id": "CC-328-f3db2cdecf",
+      "version": "2.1.328",
+      "lines": [
+        2060
+      ],
+      "entryPoint": "官方公共网关登录、云消息和 Remote Control",
+      "official": "Added a warning when a message from a session that skips permission prompts may be held and dropped by a cloud session"
+    },
+    {
+      "id": "CC-346-f57ea01071",
+      "version": "2.1.346",
+      "lines": [
+        51
+      ],
+      "entryPoint": "官方公共网关登录、云消息和 Remote Control",
+      "official": "Remote Control: Fixed each notification starting a turn that fails after your stored sign-in expires, in terminal and `claude -p` sessions"
+    },
+    {
+      "id": "CC-274-4192e7ee16",
+      "version": "2.1.274",
+      "lines": [
+        6485
+      ],
+      "entryPoint": "Claude apps gateway 数据库与副本",
+      "official": "Added `store.connect_timeout_seconds` to the Claude apps gateway config to lengthen the Postgres connect timeout (default 5 seconds), and improved the boot error when the database is unreachable to point to `store.postgres_url` and the configured timeout"
+    },
+    {
+      "id": "CC-274-ad060f5b13",
+      "version": "2.1.274",
+      "lines": [
+        6518
+      ],
+      "entryPoint": "Claude apps gateway 数据库与副本",
+      "official": "Fixed an unhandled promise rejection in the Claude apps gateway when Postgres drops a connection during a spend check"
+    },
+    {
+      "id": "CC-274-98f857254d",
+      "version": "2.1.274",
+      "lines": [
+        6538
+      ],
+      "entryPoint": "Claude apps gateway 数据库与副本",
+      "official": "Improved Claude apps gateway boot: it now tries the first Postgres connection up to three times before exiting, so a database that is reachable a few seconds late no longer fails the boot"
+    },
+    {
+      "id": "CC-274-724fd7d60d",
+      "version": "2.1.274",
+      "lines": [
+        6539
+      ],
+      "entryPoint": "Claude apps gateway 数据库与副本",
+      "official": "Improved the Claude apps gateway's spend-limit check under load: it now takes one database round trip instead of four, so fewer checks time out on a busy gateway"
+    },
+    {
+      "id": "CC-282-294081951b",
+      "version": "2.1.282",
+      "lines": [
+        5901
+      ],
+      "entryPoint": "Claude apps gateway 数据库与副本",
+      "official": "Added `store.readiness_grace_seconds` to the Claude apps gateway so `/readyz` can stay ready through a short Postgres outage such as a database failover"
+    },
+    {
+      "id": "CC-290-e65ff047c2",
+      "version": "2.1.290",
+      "lines": [
+        5126
+      ],
+      "entryPoint": "Claude apps gateway 数据库与副本",
+      "official": "Fixed the Claude apps gateway's retention sweep deleting a returning developer's identity row refreshed at the same moment, on PostgreSQL versions without the November 2025 fixes"
+    },
+    {
+      "id": "CC-290-a6378eb644",
+      "version": "2.1.290",
+      "lines": [
+        5129
+      ],
+      "entryPoint": "Claude apps gateway 数据库与副本",
+      "official": "Fixed the Claude apps gateway exiting with a bare \"Invalid URL\" when `store.postgres_url` can't be parsed; the error now names the setting and says what the URL may hold"
+    },
+    {
+      "id": "CC-290-30dbe9f4b1",
+      "version": "2.1.290",
+      "lines": [
+        5200
+      ],
+      "entryPoint": "Claude apps gateway 数据库与副本",
+      "official": "Changed the Claude apps gateway's minimum supported PostgreSQL version from 14 to 11"
+    },
+    {
+      "id": "CC-295-0a1e9a892a",
+      "version": "2.1.295",
+      "lines": [
+        4835
+      ],
+      "entryPoint": "Claude apps gateway 数据库与副本",
+      "official": "Improved the Claude apps gateway to log a warning every 30 seconds while its PostgreSQL database is read-only, saying what fails and how to recover"
+    },
+    {
+      "id": "CC-321-1815769ed4",
+      "version": "2.1.321",
+      "lines": [
+        3270
+      ],
+      "entryPoint": "Claude apps gateway 数据库与副本",
+      "official": "Gateway: Improved spend limits on a busy replica, which now skips fewer checks and records spend sooner"
+    },
+    {
+      "id": "CC-232-fb50f158eb",
+      "version": "2.1.232",
+      "lines": [
+        7939
+      ],
+      "entryPoint": "Claude apps gateway 服务启动与配置校验",
+      "official": "Gateway: the `desktop:` overlay now accepts every released Desktop setting (was 11 hand-listed keys), validated at boot against Desktop's own schema; unknown or invalid keys fail boot"
+    },
+    {
+      "id": "CC-232-d3d7510a49",
+      "version": "2.1.232",
+      "lines": [
+        7940
+      ],
+      "entryPoint": "Claude apps gateway 服务启动与配置校验",
+      "official": "Gateway: empty `managed.policies[].match.groups`/`admin.admin_groups` entries and malformed `email_domain` values (empty, or containing `@`, whitespace, or commas) now fail at boot instead of silently matching no one or granting admin access"
+    },
+    {
+      "id": "CC-268-be91c7f419",
+      "version": "2.1.268",
+      "lines": [
+        6868
+      ],
+      "entryPoint": "Claude apps gateway 服务启动与配置校验",
+      "official": "Added a startup warning for gateways when `access_control.allow_cidrs` is empty, and a one-time warning the first time a request arrives from a public address"
+    },
+    {
+      "id": "CC-284-58dc2ccb0a",
+      "version": "2.1.284",
+      "lines": [
+        5704
+      ],
+      "entryPoint": "Claude apps gateway 服务启动与配置校验",
+      "official": "Added Claude apps gateway startup warnings when a managed policy's `availableModels` is empty, or leaves out the model Claude Code starts on without setting `model` or `enforceAvailableModels`"
+    },
+    {
+      "id": "CC-300-b6d4d27f35",
+      "version": "2.1.300",
+      "lines": [
+        4425
+      ],
+      "entryPoint": "Claude apps gateway 服务启动与配置校验",
+      "official": "Changed `claude gateway` to stop at start, naming the key, on a `desktop:` policy key that Claude Desktop cannot use from a gateway, where it earlier started with a warning"
+    },
+    {
+      "id": "CC-314-09d0e6b319",
+      "version": "2.1.314",
+      "lines": [
+        3735
+      ],
+      "entryPoint": "Claude apps gateway 服务启动与配置校验",
+      "official": "Fixed the Claude apps gateway's start-up warning for a deprecated Claude Desktop key that it still serves as written saying \"stops being accepted\" after the key's end date"
+    },
+    {
+      "id": "CC-318-984356a881",
+      "version": "2.1.318",
+      "lines": [
+        3529
+      ],
+      "entryPoint": "Claude apps gateway 服务启动与配置校验",
+      "official": "Gateway: Improved the log hints about `listen.trusted_proxies`: they now say to list only a proxy that adds the connecting address to `X-Forwarded-For` itself"
+    },
+    {
+      "id": "CC-319-83624d64d1",
+      "version": "2.1.319",
+      "lines": [
+        3437
+      ],
+      "entryPoint": "Claude apps gateway 服务启动与配置校验",
+      "official": "Gateway: Added startup warnings for upstreams that mix AWS GovCloud with other upstreams, and for base URL variables in the gateway's environment"
+    },
+    {
+      "id": "CC-319-d9d66b50a3",
+      "version": "2.1.319",
+      "lines": [
+        3438
+      ],
+      "entryPoint": "Claude apps gateway 服务启动与配置校验",
+      "official": "Gateway: Added a start-up log warning when managed settings name an Amazon Bedrock guardrail in a header, which the gateway doesn't forward, and no `bedrock` upstream sets a `guardrail`"
+    },
+    {
+      "id": "CC-329-60b6cd2253",
+      "version": "2.1.329",
+      "lines": [
+        2026
+      ],
+      "entryPoint": "Claude apps gateway 服务启动与配置校验",
+      "official": "Gateway: Changed the start-up warning shown while `access_control.allow_cidrs` is empty to a notice at every start, boxed in text logs: never expose the gateway to the public internet"
+    },
+    {
+      "id": "CC-334-81f1294c29",
+      "version": "2.1.334",
+      "lines": [
+        939
+      ],
+      "entryPoint": "Claude apps gateway 服务启动与配置校验",
+      "official": "Gateway: Added `claude gateway --config <file> --check config` to check a config file without starting, and a start now reports a bad managed policy before it connects to Postgres"
+    },
+    {
+      "id": "CC-334-6a3b7397d6",
+      "version": "2.1.334",
+      "lines": [
+        1059
+      ],
+      "entryPoint": "Claude apps gateway 服务启动与配置校验",
+      "official": "Improved the Claude apps gateway to warn at startup when a managed MCP server holds a `${...}` placeholder that Claude Code would send as written"
+    },
+    {
+      "id": "CC-340-43a05f9734",
+      "version": "2.1.340",
+      "lines": [
+        297
+      ],
+      "entryPoint": "Claude apps gateway 服务启动与配置校验",
+      "official": "Gateway: Added startup warnings for four settings that Claude Desktop stops accepting on December 17, 2026, such as `chatTabEnabled`"
+    },
+    {
+      "id": "CC-341-e83388c6cd",
+      "version": "2.1.341",
+      "lines": [
+        257
+      ],
+      "entryPoint": "Claude apps gateway 服务启动与配置校验",
+      "official": "Gateway: Changed the gateway to start with a warning, instead of not starting, when a `desktop` setting is one that Claude Desktop has removed"
+    },
+    {
+      "id": "CC-198-2c530b1c24",
+      "version": "2.1.198",
+      "lines": [
+        8766
+      ],
+      "entryPoint": "Claude apps gateway 转发与运行",
+      "official": "Gateway: added Claude Platform on AWS (anthropicAws) as an upstream provider; model-not-found responses now advance the failover chain"
+    },
+    {
+      "id": "CC-221-20e9c3eb83",
+      "version": "2.1.221",
+      "lines": [
+        8188
+      ],
+      "entryPoint": "Claude apps gateway 转发与运行",
+      "official": "Changed the Gateway `model` field validation: non-string values are rejected with a 400 instead of being forwarded"
+    },
+    {
+      "id": "CC-229-8f46c9d6e7",
+      "version": "2.1.229",
+      "lines": [
+        7988
+      ],
+      "entryPoint": "Claude apps gateway 转发与运行",
+      "official": "Added SSE keepalive pings to gateway streaming responses during long thinking pauses, preventing idle-timeout disconnects on Vertex and Bedrock upstreams"
+    },
+    {
+      "id": "CC-233-e03f7dce05",
+      "version": "2.1.233",
+      "lines": [
+        7908
+      ],
+      "entryPoint": "Claude apps gateway 转发与运行",
+      "official": "Added an opt-in `forward_user_identity` apps gateway setting on Anthropic upstreams that sends the signed-in user's identity as headers, so a proxy behind the gateway can attribute spend per user"
+    },
+    {
+      "id": "CC-265-2360aa75b1",
+      "version": "2.1.265",
+      "lines": [
+        7047
+      ],
+      "entryPoint": "Claude apps gateway 转发与运行",
+      "official": "Fixed the Claude apps gateway's OTLP telemetry relay pausing all forwarding to a collector for 30 seconds after it rejected a few payloads as malformed or too large"
+    },
+    {
+      "id": "CC-267-4afa9dd9a7",
+      "version": "2.1.267",
+      "lines": [
+        7004
+      ],
+      "entryPoint": "Claude apps gateway 转发与运行",
+      "official": "Gateway: Changed `forward_user_identity` upstreams to return a 429 as-is to a developer whose email was forwarded, instead of failing over to the next upstream, so the proxy's per-user limits hold"
+    },
+    {
+      "id": "CC-274-b7e65202d2",
+      "version": "2.1.274",
+      "lines": [
+        6487
+      ],
+      "entryPoint": "Claude apps gateway 转发与运行",
+      "official": "Added a Claude apps gateway warning when a replica has more requests open than the 256 it sends upstream at once, and a startup log line showing that limit"
+    },
+    {
+      "id": "CC-274-77d4a3fe7d",
+      "version": "2.1.274",
+      "lines": [
+        6519
+      ],
+      "entryPoint": "Claude apps gateway 转发与运行",
+      "official": "Fixed Claude apps gateway cutting every open stream on SIGTERM: it now lets in-flight requests finish for up to 25 seconds before exiting (`CLAUDE_GATEWAY_DRAIN_TIMEOUT_MS`)"
+    },
+    {
+      "id": "CC-277-c2f828504f",
+      "version": "2.1.277",
+      "lines": [
+        6290
+      ],
+      "entryPoint": "Claude apps gateway 转发与运行",
+      "official": "Added `CLAUDE_GATEWAY_PROXY_IS_EGRESS_BOUNDARY=1` for Claude apps gateways whose only egress is a forward proxy: every outbound request hands the proxy the hostname instead of resolving it locally"
+    },
+    {
+      "id": "CC-277-5d77ea1c30",
+      "version": "2.1.277",
+      "lines": [
+        6291
+      ],
+      "entryPoint": "Claude apps gateway 转发与运行",
+      "official": "Added an optional `headers:` map on Claude apps gateway upstreams, to send static headers to a proxy you run in front of a provider"
+    },
+    {
+      "id": "CC-277-9700d52f8b",
+      "version": "2.1.277",
+      "lines": [
+        6318
+      ],
+      "entryPoint": "Claude apps gateway 转发与运行",
+      "official": "Fixed the Claude apps gateway's telemetry relay ignoring a collector hostname or domain listed in `NO_PROXY` when a proxy is set"
+    },
+    {
+      "id": "CC-277-2c6400dce2",
+      "version": "2.1.277",
+      "lines": [
+        6342
+      ],
+      "entryPoint": "Claude apps gateway 转发与运行",
+      "official": "Improved the Claude apps gateway's loopback error messages to name `CLAUDE_GATEWAY_ALLOW_LOOPBACK`"
+    },
+    {
+      "id": "CC-284-a4496cfb06",
+      "version": "2.1.284",
+      "lines": [
+        5705
+      ],
+      "entryPoint": "Claude apps gateway 转发与运行",
+      "official": "Added `auth: { google: {} }` for Claude apps gateway `telemetry.forward_to` destinations, so telemetry can be exported straight to Google Cloud's OTLP endpoint using the gateway's Google Cloud credentials"
+    },
+    {
+      "id": "CC-284-084ae46c12",
+      "version": "2.1.284",
+      "lines": [
+        5706
+      ],
+      "entryPoint": "Claude apps gateway 转发与运行",
+      "official": "Added certificate client authentication (`private_key_jwt`) between the Claude apps gateway and its identity provider, for identity providers that issue certificate credentials instead of client secrets"
+    },
+    {
+      "id": "CC-318-a77b72333e",
+      "version": "2.1.318",
+      "lines": [
+        3528
+      ],
+      "entryPoint": "Claude apps gateway 转发与运行",
+      "official": "Gateway: Added a log warning when the Google access token from a federation (`external_account`) credentials file is about to expire"
+    },
+    {
+      "id": "CC-318-2d2e233b1b",
+      "version": "2.1.318",
+      "lines": [
+        3530
+      ],
+      "entryPoint": "Claude apps gateway 转发与运行",
+      "official": "Gateway: Improved the warning when AWS CountTokens fails on Amazon Bedrock: it says Claude Code, not the gateway, counts after the 501, and points at IAM only when AWS denies access"
+    },
+    {
+      "id": "CC-321-2dca191bd6",
+      "version": "2.1.321",
+      "lines": [
+        3300
+      ],
+      "entryPoint": "Claude apps gateway 转发与运行",
+      "official": "Gateway: Changed Bedrock, Vertex and Foundry upstreams to ignore the `ANTHROPIC_*_BASE_URL` variables in the gateway's environment. Set `base_url` on the upstream to use another endpoint"
+    },
+    {
+      "id": "CC-218-1d6a6fe3a2",
+      "version": "2.1.218",
+      "lines": [
+        8232
+      ],
+      "entryPoint": "Claude apps gateway 审计与预算",
+      "official": "Fixed gateway spend metering to price Bedrock application-inference-profile ARNs and other config-mapped upstream model IDs at the configured model's rates"
+    },
+    {
+      "id": "CC-295-19d25bb2d6",
+      "version": "2.1.295",
+      "lines": [
+        4744
+      ],
+      "entryPoint": "Claude apps gateway 审计与预算",
+      "official": "Added `upstream_request_id` to the Claude apps gateway's `inference` audit event: the request ID from Amazon Bedrock, the Anthropic API or another upstream, for support cases"
+    },
+    {
+      "id": "CC-316-35d8c534ec",
+      "version": "2.1.316",
+      "lines": [
+        3642
+      ],
+      "entryPoint": "Claude apps gateway 审计与预算",
+      "official": "Added pooled group budgets to the Claude apps gateway: one monthly budget that a group's members share, on top of each member's own limit, set with `pooled_budget` on the spend limits admin API"
+    },
+    {
+      "id": "CC-319-e6a044729c",
+      "version": "2.1.319",
+      "lines": [
+        3323
+      ],
+      "entryPoint": "Claude apps gateway 审计与预算",
+      "official": "Added `admin.pooled_conflict_rule` and `admin.pooled_priority_order` to the Claude apps gateway, to set which pooled group budget pays first for a developer in several groups"
+    },
+    {
+      "id": "CC-333-6298893406",
+      "version": "2.1.333",
+      "lines": [
+        1220
+      ],
+      "entryPoint": "Claude apps gateway 审计与预算",
+      "official": "Gateway: Added `error.details.error_code: spend_limit_reached` to the 429 for a user's reached spend limit"
+    },
+    {
+      "id": "CC-340-a05b362adb",
+      "version": "2.1.340",
+      "lines": [
+        295
+      ],
+      "entryPoint": "Claude apps gateway 审计与预算",
+      "official": "Gateway: Added `managed.require_loaded_settings`, which refuses requests from people whose Claude Code hasn't loaded your organization's settings"
+    },
+    {
+      "id": "CC-340-7567e51a2b",
+      "version": "2.1.340",
+      "lines": [
+        296
+      ],
+      "entryPoint": "Claude apps gateway 审计与预算",
+      "official": "Gateway: Added sign-ins, and each request's IP address and user agent, to the audit events"
+    }
+  ]
+}
