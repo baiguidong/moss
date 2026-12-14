@@ -7,6 +7,7 @@ import { randomUUID } from 'node:crypto'
 mock.module('color-diff-napi', () => ({ ColorDiff: {}, ColorFile: {}, getSyntaxTheme: () => ({}) }))
 
 const { QueryEngine } = await import('./QueryEngine.js')
+const { getCwdState, setCwdState } = await import('./bootstrap/state.js')
 const { getDefaultAppState } = await import('./state/AppStateStore.js')
 const { createStore } = await import('./state/store.js')
 const { runWithSessionIdContext } = await import('./utils/sessionIdContext.js')
@@ -23,10 +24,12 @@ const envKeys = ['MOSS_CONFIG_DIR', 'MOSS_FEATURE_FLAG_OVERRIDES', 'MOSS_RUNTIME
 let previousEnv: Record<string, string | undefined>
 let root: string
 let previousMacro: unknown
+let previousCwd: string
 let fetchSpy: ReturnType<typeof spyOn> | undefined
 
 beforeEach(async () => {
   previousEnv = Object.fromEntries(envKeys.map(key => [key, process.env[key]]))
+  previousCwd = getCwdState()
   previousMacro = (globalThis as any).MACRO
   root = await mkdtemp(join(tmpdir(), 'moss-query-usage-'))
   Object.assign(process.env, { MOSS_CONFIG_DIR: root, MOSS_FEATURE_FLAG_OVERRIDES: '{}',
@@ -39,6 +42,7 @@ beforeEach(async () => {
 })
 
 afterEach(async () => {
+  setCwdState(previousCwd)
   fetchSpy?.mockRestore()
   fetchSpy = undefined
   await flushSessionStorage()
