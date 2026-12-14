@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { ToolUseContext } from '../../Tool.js'
+import { getEmptyToolPermissionContext, type ToolUseContext } from '../../Tool.js'
 import { createAssistantMessage } from '../../utils/messages.js'
 import { getFileModificationTime } from '../../utils/file.js'
 import { hasPermissionsToUseTool } from '../../utils/permissions/permissions.js'
@@ -25,5 +25,24 @@ test('whole-file replacement preserves the original BOM once, unless the replace
     }
   } finally {
     await rm(root, { recursive: true, force: true })
+  }
+})
+
+test('Write identifies a directory before the read-before-write check', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'moss-write-dir-'))
+  try {
+    const context = {
+      readFileState: new Map(),
+      getAppState: () => ({ toolPermissionContext: getEmptyToolPermissionContext() }),
+    } as unknown as ToolUseContext
+    const validate = (file_path: string) => FileWriteTool.validateInput({ file_path, content: 'test' }, context)
+    expect(await validate(dir)).toMatchObject({ result: false, errorCode: 17, message: `${dir} is a directory, not a file. To create a file inside it, include the file name in file_path.` })
+    const child = join(dir, 'file.txt')
+    expect(await validate(child)).toMatchObject({ result: true })
+    await writeFile(child, 'initial')
+    expect(await validate(child)).toMatchObject({ result: false, errorCode: 2 })
+    expect(await readFile(child, 'utf8')).toBe('initial')
+  } finally {
+    await rm(dir, { recursive: true, force: true })
   }
 })
