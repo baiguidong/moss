@@ -1,0 +1,1151 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 2044,
+      "id": "CC-208-bc4426f636",
+      "version": "2.1.208",
+      "official": "Reduced memory usage by bounding the file edit read cache to 16 MB instead of pinning up to 1,000 full files",
+      "lines": [
+        8548
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 7828,
+      "id": "CC-329-e950610912",
+      "version": "2.1.329",
+      "official": "Improved memory use in long sessions that edit many files, and in long Claude Desktop sessions on macOS and Linux with many large MCP tool results",
+      "lines": [
+        2010
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 975,
+      "id": "CC-141-98c41121ed",
+      "version": "2.1.141",
+      "official": "Added `ANTHROPIC_WORKSPACE_ID` environment variable for workload identity federation — scopes the minted token to a specific workspace when the federation rule covers more than one",
+      "lines": [
+        9709
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2814,
+      "id": "CC-243-eb7142004b",
+      "version": "2.1.243",
+      "official": "Fixed workload identity federation in CI: processes in one job share the exchanged token instead of re-exchanging the single-use token; a rejected exchange fails fast with the server's message",
+      "lines": [
+        7638
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3463,
+      "id": "CC-268-e5861412be",
+      "version": "2.1.268",
+      "official": "Fixed workload identity federation via a profile (as claude-code-action configures it): processes sharing the profile could fail mid-run with `401 … jti reused`",
+      "lines": [
+        6887
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2907,
+      "id": "CC-246-b313f63652",
+      "version": "2.1.246",
+      "official": "Improved attribution of usage telemetry to your organization for workload identity federation sessions, events sent while `apiKeyHelper` runs at startup, and after a login token expired while idle",
+      "lines": [
+        7602
+      ],
+      "status": "范围外"
+    }
+  ],
+  "editCache": {
+    "ranges": [
+      {
+        "version": 89,
+        "offset": 890017,
+        "bytes": 621,
+        "sha256": "1bb1b24569a648f2d9e8e6900ee55281a4a5214d01ca98f41905250f68f15304",
+        "constantOffset": null,
+        "constants": "",
+        "name": "iE7"
+      },
+      {
+        "version": 208,
+        "offset": 219006299,
+        "bytes": 640,
+        "sha256": "25502f3d63df898954e0b222c4f6cb1203c18e6610084ef0640d3aea7370b7dd",
+        "constantOffset": 219006999,
+        "constants": "MCg=1000,NCg=16777216",
+        "name": "nCu"
+      },
+      {
+        "version": 317,
+        "offset": 262136602,
+        "bytes": 659,
+        "sha256": "7b06263a7c2c35feece6d411b203a5ea824ae3fb136f0cb780dc8247c8bec483",
+        "constantOffset": 262136584,
+        "constants": "P=1000,z=16777216",
+        "name": "b"
+      },
+      {
+        "version": 332,
+        "offset": 315781895,
+        "bytes": 749,
+        "sha256": "a8a1366acf8dde1607152d79caa5540bada14533b3724d8e1eb937744c571042",
+        "constantOffset": 315781877,
+        "constants": "ne=24,re=16777216",
+        "name": "z"
+      },
+      {
+        "version": 333,
+        "offset": 325112020,
+        "bytes": 749,
+        "sha256": "980d3ca87dae4a652b28773efd0aea4143b981c42c79e40fc503e93688e74f7c",
+        "constantOffset": 325112002,
+        "constants": "ne=24,ie=16777216",
+        "name": "z"
+      },
+      {
+        "version": 328,
+        "integrity": "sha512-BIKLsj2MTaXfWJBE+Wr5ismdpTD0Oju5VmSix8ybBpe4rthXnrrhfMI8iikRQ4Qln5rlcpJyKjVf6CgrZdQASw==",
+        "fileSHA256": "e85547190ef8cd983033ba61b17194045a6fea00035da349efeabed86badacc9",
+        "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/-/claude-code-darwin-arm64-2.1.328.tgz",
+        "offset": 293791123,
+        "bytes": 750,
+        "sha256": "d464c690687804b60dcb00b8767b0f78041947ed7c8b01ab9d7f2e7144f16786",
+        "constantOffset": 293791103,
+        "constants": "Ee=1000,be=16777216",
+        "name": "te"
+      },
+      {
+        "version": 329,
+        "integrity": "sha512-brgS94FOoB+ekq1gIeNpBtGAbzWxE1UEeBQWfk1KX1BStrMIxwWXriPfQLKEkFTWHpmGXv2fZxxMQJsR+5PhZw==",
+        "fileSHA256": "8c1729568b19cdadedd0a978bf692f9f279ef554c8a333c4e132b94fd8725550",
+        "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/-/claude-code-darwin-arm64-2.1.329.tgz",
+        "offset": 296928585,
+        "bytes": 750,
+        "sha256": "3e7e7a5b173b1d7b8b51166eb06cb257ad1f80dc2370f75918bcf70e2711cd97",
+        "constantOffset": 296928567,
+        "constants": "Ee=24,be=16777216",
+        "name": "te"
+      }
+    ],
+    "static": [
+      "ev_8eb9982ad3ab05d0b8ffcb70b8ee77aace6ac823e05e11960e6ade1e15e08965",
+      "ev_cd13a9dad3598b223b326754c5e31d61315df2520166f4cf78445a28a932d874"
+    ],
+    "samples": {
+      "89-reviewed": {
+        "rea": "ev_2c6374487d9682c0a86ce2fc96011eb57b202bc5807dc8ee71ac7d9b20c7c7be",
+        "result": {
+          "atCap": {
+            "chars": null,
+            "entries": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "size": 4
+          },
+          "evicted": {
+            "chars": null,
+            "entries": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e"
+            ],
+            "size": 5
+          },
+          "oversized": {
+            "chars": null,
+            "entries": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "huge"
+            ],
+            "size": 6
+          },
+          "removed": {
+            "chars": null,
+            "entries": [
+              "b",
+              "c",
+              "d",
+              "e",
+              "huge"
+            ],
+            "size": 5
+          },
+          "count": {
+            "chars": null,
+            "entries": [
+              "b",
+              "c",
+              "d",
+              "e",
+              "huge",
+              "control",
+              "small-0",
+              "small-1",
+              "small-2",
+              "small-3",
+              "small-4",
+              "small-5",
+              "small-6",
+              "small-7",
+              "small-8",
+              "small-9",
+              "small-10",
+              "small-11",
+              "small-12",
+              "small-13",
+              "small-14",
+              "small-15",
+              "small-16",
+              "small-17",
+              "small-18",
+              "small-19",
+              "small-20",
+              "small-21",
+              "small-22",
+              "small-23",
+              "small-24",
+              "small-25",
+              "small-26",
+              "small-27",
+              "small-28",
+              "small-29"
+            ],
+            "size": 36
+          }
+        }
+      },
+      "208-reference": {
+        "rea": "ev_f79f18c1fe4ea81e3958432ef81aebe7f86f917c58cff1db6d121bb347ec71f9",
+        "result": {
+          "atCap": {
+            "chars": 16777216,
+            "entries": [
+              "d",
+              "c",
+              "b",
+              "a"
+            ],
+            "size": 4
+          },
+          "evicted": {
+            "chars": 16777216,
+            "entries": [
+              "e",
+              "a",
+              "d",
+              "c"
+            ],
+            "size": 4
+          },
+          "oversized": {
+            "chars": 16777216,
+            "entries": [
+              "e",
+              "a",
+              "d",
+              "c"
+            ],
+            "size": 4
+          },
+          "removed": {
+            "chars": 12582912,
+            "entries": [
+              "e",
+              "d",
+              "c"
+            ],
+            "size": 3
+          },
+          "count": {
+            "chars": 12583098,
+            "entries": [
+              "small-29",
+              "small-28",
+              "small-27",
+              "small-26",
+              "small-25",
+              "small-24",
+              "small-23",
+              "small-22",
+              "small-21",
+              "small-20",
+              "small-19",
+              "small-18",
+              "small-17",
+              "small-16",
+              "small-15",
+              "small-14",
+              "small-13",
+              "small-12",
+              "small-11",
+              "small-10",
+              "small-9",
+              "small-8",
+              "small-7",
+              "small-6",
+              "small-5",
+              "small-4",
+              "small-3",
+              "small-2",
+              "small-1",
+              "small-0",
+              "control",
+              "e",
+              "d",
+              "c"
+            ],
+            "size": 34
+          }
+        }
+      },
+      "317-reference": {
+        "rea": "ev_f849b5f977839a9354cb1075fbb6021c6f11a030bcc1c932d228af65eb00f80e",
+        "result": {
+          "atCap": {
+            "chars": 16777216,
+            "entries": [
+              "d",
+              "c",
+              "b",
+              "a"
+            ],
+            "size": 4
+          },
+          "evicted": {
+            "chars": 16777216,
+            "entries": [
+              "e",
+              "a",
+              "d",
+              "c"
+            ],
+            "size": 4
+          },
+          "oversized": {
+            "chars": 16777216,
+            "entries": [
+              "e",
+              "a",
+              "d",
+              "c"
+            ],
+            "size": 4
+          },
+          "removed": {
+            "chars": 12582912,
+            "entries": [
+              "e",
+              "d",
+              "c"
+            ],
+            "size": 3
+          },
+          "count": {
+            "chars": 12583098,
+            "entries": [
+              "small-29",
+              "small-28",
+              "small-27",
+              "small-26",
+              "small-25",
+              "small-24",
+              "small-23",
+              "small-22",
+              "small-21",
+              "small-20",
+              "small-19",
+              "small-18",
+              "small-17",
+              "small-16",
+              "small-15",
+              "small-14",
+              "small-13",
+              "small-12",
+              "small-11",
+              "small-10",
+              "small-9",
+              "small-8",
+              "small-7",
+              "small-6",
+              "small-5",
+              "small-4",
+              "small-3",
+              "small-2",
+              "small-1",
+              "small-0",
+              "control",
+              "e",
+              "d",
+              "c"
+            ],
+            "size": 34
+          }
+        }
+      },
+      "332-reference": {
+        "rea": "ev_65f509c9f301692980ee499cfc3f0a8d292763a23f3c1a558b674a925e33b534",
+        "result": {
+          "atCap": {
+            "chars": 16777216,
+            "entries": [
+              "d",
+              "c",
+              "b",
+              "a"
+            ],
+            "size": 4
+          },
+          "evicted": {
+            "chars": 16777216,
+            "entries": [
+              "e",
+              "a",
+              "d",
+              "c"
+            ],
+            "size": 4
+          },
+          "oversized": {
+            "chars": 16777216,
+            "entries": [
+              "e",
+              "a",
+              "d",
+              "c"
+            ],
+            "size": 4
+          },
+          "removed": {
+            "chars": 12582912,
+            "entries": [
+              "e",
+              "d",
+              "c"
+            ],
+            "size": 3
+          },
+          "count": {
+            "chars": 144,
+            "entries": [
+              "small-29",
+              "small-28",
+              "small-27",
+              "small-26",
+              "small-25",
+              "small-24",
+              "small-23",
+              "small-22",
+              "small-21",
+              "small-20",
+              "small-19",
+              "small-18",
+              "small-17",
+              "small-16",
+              "small-15",
+              "small-14",
+              "small-13",
+              "small-12",
+              "small-11",
+              "small-10",
+              "small-9",
+              "small-8",
+              "small-7",
+              "small-6"
+            ],
+            "size": 24
+          }
+        }
+      },
+      "333-reference": {
+        "rea": "ev_cd865d0b1391c8d506cc436e74efb699d5736b35f2c726c2a316b400e3767188",
+        "result": {
+          "atCap": {
+            "chars": 16777216,
+            "entries": [
+              "d",
+              "c",
+              "b",
+              "a"
+            ],
+            "size": 4
+          },
+          "evicted": {
+            "chars": 16777216,
+            "entries": [
+              "e",
+              "a",
+              "d",
+              "c"
+            ],
+            "size": 4
+          },
+          "oversized": {
+            "chars": 16777216,
+            "entries": [
+              "e",
+              "a",
+              "d",
+              "c"
+            ],
+            "size": 4
+          },
+          "removed": {
+            "chars": 12582912,
+            "entries": [
+              "e",
+              "d",
+              "c"
+            ],
+            "size": 3
+          },
+          "count": {
+            "chars": 144,
+            "entries": [
+              "small-29",
+              "small-28",
+              "small-27",
+              "small-26",
+              "small-25",
+              "small-24",
+              "small-23",
+              "small-22",
+              "small-21",
+              "small-20",
+              "small-19",
+              "small-18",
+              "small-17",
+              "small-16",
+              "small-15",
+              "small-14",
+              "small-13",
+              "small-12",
+              "small-11",
+              "small-10",
+              "small-9",
+              "small-8",
+              "small-7",
+              "small-6"
+            ],
+            "size": 24
+          }
+        }
+      },
+      "328-point": {
+        "rea": "ev_e9fcac4a7907c6c0483f7fbce39670478fe30d1d6cd90c28d35537f60b69b815",
+        "result": {
+          "atCap": {
+            "chars": 16777216,
+            "entries": [
+              "d",
+              "c",
+              "b",
+              "a"
+            ],
+            "size": 4
+          },
+          "evicted": {
+            "chars": 16777216,
+            "entries": [
+              "e",
+              "a",
+              "d",
+              "c"
+            ],
+            "size": 4
+          },
+          "oversized": {
+            "chars": 16777216,
+            "entries": [
+              "e",
+              "a",
+              "d",
+              "c"
+            ],
+            "size": 4
+          },
+          "removed": {
+            "chars": 12582912,
+            "entries": [
+              "e",
+              "d",
+              "c"
+            ],
+            "size": 3
+          },
+          "count": {
+            "chars": 12583098,
+            "entries": [
+              "small-29",
+              "small-28",
+              "small-27",
+              "small-26",
+              "small-25",
+              "small-24",
+              "small-23",
+              "small-22",
+              "small-21",
+              "small-20",
+              "small-19",
+              "small-18",
+              "small-17",
+              "small-16",
+              "small-15",
+              "small-14",
+              "small-13",
+              "small-12",
+              "small-11",
+              "small-10",
+              "small-9",
+              "small-8",
+              "small-7",
+              "small-6",
+              "small-5",
+              "small-4",
+              "small-3",
+              "small-2",
+              "small-1",
+              "small-0",
+              "control",
+              "e",
+              "d",
+              "c"
+            ],
+            "size": 34
+          }
+        }
+      },
+      "329-point": {
+        "rea": "ev_f43746c270128a324d7fdcc5d1c2b63b41418cf7a90d97a2e5bbe97d51ae6a5c",
+        "result": {
+          "atCap": {
+            "chars": 16777216,
+            "entries": [
+              "d",
+              "c",
+              "b",
+              "a"
+            ],
+            "size": 4
+          },
+          "evicted": {
+            "chars": 16777216,
+            "entries": [
+              "e",
+              "a",
+              "d",
+              "c"
+            ],
+            "size": 4
+          },
+          "oversized": {
+            "chars": 16777216,
+            "entries": [
+              "e",
+              "a",
+              "d",
+              "c"
+            ],
+            "size": 4
+          },
+          "removed": {
+            "chars": 12582912,
+            "entries": [
+              "e",
+              "d",
+              "c"
+            ],
+            "size": 3
+          },
+          "count": {
+            "chars": 144,
+            "entries": [
+              "small-29",
+              "small-28",
+              "small-27",
+              "small-26",
+              "small-25",
+              "small-24",
+              "small-23",
+              "small-22",
+              "small-21",
+              "small-20",
+              "small-19",
+              "small-18",
+              "small-17",
+              "small-16",
+              "small-15",
+              "small-14",
+              "small-13",
+              "small-12",
+              "small-11",
+              "small-10",
+              "small-9",
+              "small-8",
+              "small-7",
+              "small-6"
+            ],
+            "size": 24
+          }
+        }
+      },
+      "moss-before": {
+        "rea": "ev_719978e3ce33531880d2633540bff53136b920b50e7f2458c07764fe4b495842",
+        "result": {
+          "atCap": {
+            "chars": null,
+            "entries": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "size": 4
+          },
+          "evicted": {
+            "chars": null,
+            "entries": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e"
+            ],
+            "size": 5
+          },
+          "oversized": {
+            "chars": null,
+            "entries": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "huge"
+            ],
+            "size": 6
+          },
+          "removed": {
+            "chars": null,
+            "entries": [
+              "b",
+              "c",
+              "d",
+              "e",
+              "huge"
+            ],
+            "size": 5
+          },
+          "count": {
+            "chars": null,
+            "entries": [
+              "b",
+              "c",
+              "d",
+              "e",
+              "huge",
+              "control",
+              "small-0",
+              "small-1",
+              "small-2",
+              "small-3",
+              "small-4",
+              "small-5",
+              "small-6",
+              "small-7",
+              "small-8",
+              "small-9",
+              "small-10",
+              "small-11",
+              "small-12",
+              "small-13",
+              "small-14",
+              "small-15",
+              "small-16",
+              "small-17",
+              "small-18",
+              "small-19",
+              "small-20",
+              "small-21",
+              "small-22",
+              "small-23",
+              "small-24",
+              "small-25",
+              "small-26",
+              "small-27",
+              "small-28",
+              "small-29"
+            ],
+            "size": 36
+          }
+        }
+      },
+      "moss-cap": {
+        "rea": "ev_31c3085aebe6dfbeea7cae6da6c8cdbd8e9b2a7ccd1001086e1ff79d9ee8a659",
+        "result": {
+          "atCap": {
+            "chars": 16777216,
+            "entries": [
+              "d",
+              "c",
+              "b",
+              "a"
+            ],
+            "size": 4
+          },
+          "evicted": {
+            "chars": 16777216,
+            "entries": [
+              "e",
+              "a",
+              "d",
+              "c"
+            ],
+            "size": 4
+          },
+          "oversized": {
+            "chars": 16777216,
+            "entries": [
+              "e",
+              "a",
+              "d",
+              "c"
+            ],
+            "size": 4
+          },
+          "removed": {
+            "chars": 12582912,
+            "entries": [
+              "e",
+              "d",
+              "c"
+            ],
+            "size": 3
+          },
+          "count": {
+            "chars": 12583098,
+            "entries": [
+              "small-29",
+              "small-28",
+              "small-27",
+              "small-26",
+              "small-25",
+              "small-24",
+              "small-23",
+              "small-22",
+              "small-21",
+              "small-20",
+              "small-19",
+              "small-18",
+              "small-17",
+              "small-16",
+              "small-15",
+              "small-14",
+              "small-13",
+              "small-12",
+              "small-11",
+              "small-10",
+              "small-9",
+              "small-8",
+              "small-7",
+              "small-6",
+              "small-5",
+              "small-4",
+              "small-3",
+              "small-2",
+              "small-1",
+              "small-0",
+              "control",
+              "e",
+              "d",
+              "c"
+            ],
+            "size": 34
+          }
+        }
+      },
+      "moss-count": {
+        "rea": "ev_308201954e006cd2106d596427c9019d3c1040364e5f67f8c062629aa225b6cb",
+        "result": {
+          "atCap": {
+            "chars": 16777216,
+            "entries": [
+              "d",
+              "c",
+              "b",
+              "a"
+            ],
+            "size": 4
+          },
+          "evicted": {
+            "chars": 16777216,
+            "entries": [
+              "e",
+              "a",
+              "d",
+              "c"
+            ],
+            "size": 4
+          },
+          "oversized": {
+            "chars": 16777216,
+            "entries": [
+              "e",
+              "a",
+              "d",
+              "c"
+            ],
+            "size": 4
+          },
+          "removed": {
+            "chars": 12582912,
+            "entries": [
+              "e",
+              "d",
+              "c"
+            ],
+            "size": 3
+          },
+          "count": {
+            "chars": 144,
+            "entries": [
+              "small-29",
+              "small-28",
+              "small-27",
+              "small-26",
+              "small-25",
+              "small-24",
+              "small-23",
+              "small-22",
+              "small-21",
+              "small-20",
+              "small-19",
+              "small-18",
+              "small-17",
+              "small-16",
+              "small-15",
+              "small-14",
+              "small-13",
+              "small-12",
+              "small-11",
+              "small-10",
+              "small-9",
+              "small-8",
+              "small-7",
+              "small-6"
+            ],
+            "size": 24
+          }
+        }
+      }
+    },
+    "toolCalls": {
+      "208-edits": {
+        "rea": "ev_6c884ba72611cc228acabb4de8715eea7a59bd13f71225d1f91ae1986fa9dc4f",
+        "successfulTools": 6,
+        "disk": {
+          "one": {
+            "header": "changed one  \r\n",
+            "bodyPreserved": true,
+            "length": 9450225
+          },
+          "two": {
+            "header": "changed two  \r\n",
+            "bodyPreserved": true,
+            "length": 9450225
+          },
+          "small": {
+            "header": "changed small  \r\n",
+            "bodyPreserved": true,
+            "length": 32745
+          }
+        }
+      },
+      "346-edits": {
+        "rea": "ev_b9074bafc29771b1702dc6dc2f55ff574cf6dd5fba670bee386a3c08dc417e4a",
+        "successfulTools": 6,
+        "disk": {
+          "one": {
+            "header": "changed one  \r\n",
+            "bodyPreserved": true,
+            "length": 9450225
+          },
+          "two": {
+            "header": "changed two  \r\n",
+            "bodyPreserved": true,
+            "length": 9450225
+          },
+          "small": {
+            "header": "changed small  \r\n",
+            "bodyPreserved": true,
+            "length": 32745
+          }
+        }
+      },
+      "moss-edits": {
+        "rea": "ev_9f8b9508d67a929b78d1872a8bcf52b9609df1f052889f6c3e9b16a55adada16",
+        "successfulTools": 6,
+        "disk": {
+          "one": {
+            "header": "changed one  \r\n",
+            "bodyPreserved": true,
+            "length": 9450225
+          },
+          "two": {
+            "header": "changed two  \r\n",
+            "bodyPreserved": true,
+            "length": 9450225
+          },
+          "small": {
+            "header": "changed small  \r\n",
+            "bodyPreserved": true,
+            "length": 32745
+          }
+        }
+      },
+      "desktop-edits": {
+        "rea": "ev_6b54965a29a4f11388d2fa31b1c6977345aa4d411cabfbfcc79fd0aca4fe9b12",
+        "successfulTools": 6,
+        "disk": {
+          "one": {
+            "header": "changed one  \r\n",
+            "bodyPreserved": true,
+            "length": 9450225
+          },
+          "two": {
+            "header": "changed two  \r\n",
+            "bodyPreserved": true,
+            "length": 9450225
+          },
+          "small": {
+            "header": "changed small  \r\n",
+            "bodyPreserved": true,
+            "length": 32745
+          }
+        }
+      },
+      "346-many": {
+        "rea": "ev_cd92a9d5760d27959d5c018055c81f97c93256cba1359816cb253d923ff75ba7",
+        "successfulTools": 53,
+        "disk": {
+          "0": "302066696e616c20200d0a6c696e6520320d0a",
+          "1": "31207570646174656420200d0a6c696e6520320d0a",
+          "2": "32207570646174656420200d0a6c696e6520320d0a",
+          "3": "33207570646174656420200d0a6c696e6520320d0a",
+          "4": "34207570646174656420200d0a6c696e6520320d0a",
+          "5": "35207570646174656420200d0a6c696e6520320d0a",
+          "6": "36207570646174656420200d0a6c696e6520320d0a",
+          "7": "37207570646174656420200d0a6c696e6520320d0a",
+          "8": "38207570646174656420200d0a6c696e6520320d0a",
+          "9": "39207570646174656420200d0a6c696e6520320d0a",
+          "10": "3130207570646174656420200d0a6c696e6520320d0a",
+          "11": "3131207570646174656420200d0a6c696e6520320d0a",
+          "12": "3132207570646174656420200d0a6c696e6520320d0a",
+          "13": "3133207570646174656420200d0a6c696e6520320d0a",
+          "14": "3134207570646174656420200d0a6c696e6520320d0a",
+          "15": "3135207570646174656420200d0a6c696e6520320d0a",
+          "16": "3136207570646174656420200d0a6c696e6520320d0a",
+          "17": "3137207570646174656420200d0a6c696e6520320d0a",
+          "18": "3138207570646174656420200d0a6c696e6520320d0a",
+          "19": "3139207570646174656420200d0a6c696e6520320d0a",
+          "20": "3230207570646174656420200d0a6c696e6520320d0a",
+          "21": "3231207570646174656420200d0a6c696e6520320d0a",
+          "22": "3232207570646174656420200d0a6c696e6520320d0a",
+          "23": "3233207570646174656420200d0a6c696e6520320d0a",
+          "24": "3234207570646174656420200d0a6c696e6520320d0a",
+          "25": "3235207570646174656420200d0a6c696e6520320d0a"
+        }
+      },
+      "moss-many": {
+        "rea": "ev_e773460ed361a6aab2455384dd717beef0b1369583895eb28464fa4b1aa6e7d1",
+        "successfulTools": 53,
+        "disk": {
+          "0": "302066696e616c20200d0a6c696e6520320d0a",
+          "1": "31207570646174656420200d0a6c696e6520320d0a",
+          "2": "32207570646174656420200d0a6c696e6520320d0a",
+          "3": "33207570646174656420200d0a6c696e6520320d0a",
+          "4": "34207570646174656420200d0a6c696e6520320d0a",
+          "5": "35207570646174656420200d0a6c696e6520320d0a",
+          "6": "36207570646174656420200d0a6c696e6520320d0a",
+          "7": "37207570646174656420200d0a6c696e6520320d0a",
+          "8": "38207570646174656420200d0a6c696e6520320d0a",
+          "9": "39207570646174656420200d0a6c696e6520320d0a",
+          "10": "3130207570646174656420200d0a6c696e6520320d0a",
+          "11": "3131207570646174656420200d0a6c696e6520320d0a",
+          "12": "3132207570646174656420200d0a6c696e6520320d0a",
+          "13": "3133207570646174656420200d0a6c696e6520320d0a",
+          "14": "3134207570646174656420200d0a6c696e6520320d0a",
+          "15": "3135207570646174656420200d0a6c696e6520320d0a",
+          "16": "3136207570646174656420200d0a6c696e6520320d0a",
+          "17": "3137207570646174656420200d0a6c696e6520320d0a",
+          "18": "3138207570646174656420200d0a6c696e6520320d0a",
+          "19": "3139207570646174656420200d0a6c696e6520320d0a",
+          "20": "3230207570646174656420200d0a6c696e6520320d0a",
+          "21": "3231207570646174656420200d0a6c696e6520320d0a",
+          "22": "3232207570646174656420200d0a6c696e6520320d0a",
+          "23": "3233207570646174656420200d0a6c696e6520320d0a",
+          "24": "3234207570646174656420200d0a6c696e6520320d0a",
+          "25": "3235207570646174656420200d0a6c696e6520320d0a"
+        }
+      },
+      "desktop-many": {
+        "rea": "ev_34902799df691df15d4e4df067442e3a22e7e9f6a9717412e2449e93e02956be",
+        "successfulTools": 53,
+        "disk": {
+          "0": "302066696e616c20200d0a6c696e6520320d0a",
+          "1": "31207570646174656420200d0a6c696e6520320d0a",
+          "2": "32207570646174656420200d0a6c696e6520320d0a",
+          "3": "33207570646174656420200d0a6c696e6520320d0a",
+          "4": "34207570646174656420200d0a6c696e6520320d0a",
+          "5": "35207570646174656420200d0a6c696e6520320d0a",
+          "6": "36207570646174656420200d0a6c696e6520320d0a",
+          "7": "37207570646174656420200d0a6c696e6520320d0a",
+          "8": "38207570646174656420200d0a6c696e6520320d0a",
+          "9": "39207570646174656420200d0a6c696e6520320d0a",
+          "10": "3130207570646174656420200d0a6c696e6520320d0a",
+          "11": "3131207570646174656420200d0a6c696e6520320d0a",
+          "12": "3132207570646174656420200d0a6c696e6520320d0a",
+          "13": "3133207570646174656420200d0a6c696e6520320d0a",
+          "14": "3134207570646174656420200d0a6c696e6520320d0a",
+          "15": "3135207570646174656420200d0a6c696e6520320d0a",
+          "16": "3136207570646174656420200d0a6c696e6520320d0a",
+          "17": "3137207570646174656420200d0a6c696e6520320d0a",
+          "18": "3138207570646174656420200d0a6c696e6520320d0a",
+          "19": "3139207570646174656420200d0a6c696e6520320d0a",
+          "20": "3230207570646174656420200d0a6c696e6520320d0a",
+          "21": "3231207570646174656420200d0a6c696e6520320d0a",
+          "22": "3232207570646174656420200d0a6c696e6520320d0a",
+          "23": "3233207570646174656420200d0a6c696e6520320d0a",
+          "24": "3234207570646174656420200d0a6c696e6520320d0a",
+          "25": "3235207570646174656420200d0a6c696e6520320d0a"
+        }
+      }
+    }
+  },
+  "remaining": {
+    "row7828": "macOS、Linux 桌面会话内大量 MCP 工具结果的进程内存",
+    "mixedOrOtherIdentityFlows": [
+      613,
+      668,
+      849,
+      2356,
+      3087,
+      6696
+    ]
+  }
+}
