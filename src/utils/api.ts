@@ -452,6 +452,9 @@ export function normalizeToolInput<T extends Tool>(
       return plan !== null ? { ...input, plan, planFilePath } : input
     }
     case BashTool.name: {
+      // Keep alias-bearing model calls verbatim in history. The execution schema
+      // normalizes their arguments before hooks and permission checks.
+      if ('command_description' in input) return input
       // Validated upstream, won't throw
       const parsed = BashTool.inputSchema.parse(input)
       const { command, timeout, description } = parsed

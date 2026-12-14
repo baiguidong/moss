@@ -16,6 +16,7 @@ import {
   type ToolUseContext,
 } from '../Tool.js'
 import { getTools } from '../tools.js'
+import { BASH_TOOL_NAME } from '../tools/BashTool/toolName.js'
 import { FILE_READ_TOOL_NAME } from '../tools/FileReadTool/prompt.js'
 import { createAbortController } from '../utils/abortController.js'
 import { createFileStateCacheWithSizeLimit } from '../utils/fileStateCache.js'
@@ -138,9 +139,9 @@ export async function startMCPServer(
         if (!tool.isEnabled()) {
           throw new Error(`Tool ${name} is not enabled`)
         }
-        // Read uses its schema to normalize optional arguments before validation.
+        // Apply the same optional-argument normalization as the model tool path.
         const input =
-          tool.name === FILE_READ_TOOL_NAME
+          tool.name === FILE_READ_TOOL_NAME || tool.name === BASH_TOOL_NAME
             ? tool.inputSchema.parse(args)
             : (args ?? {})
         const validationResult = await tool.validateInput?.(

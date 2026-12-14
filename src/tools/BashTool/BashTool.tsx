@@ -244,12 +244,23 @@ For commands that are harder to parse at a glance (piped commands, obscure flags
 // Exposing it in the schema would let the model bypass permission checks and the
 // sandbox by pairing an innocuous command with an arbitrary file write.
 // Also conditionally remove run_in_background when background tasks are disabled.
-const inputSchema = lazySchema(() => isBackgroundTasksDisabled ? fullInputSchema().omit({
-  run_in_background: true,
-  _simulatedSedEdit: true
-}) : fullInputSchema().omit({
-  _simulatedSedEdit: true
-}));
+const inputSchema = lazySchema(() => {
+  const publicSchema = isBackgroundTasksDisabled ? fullInputSchema().omit({
+    run_in_background: true,
+    _simulatedSedEdit: true
+  }) : fullInputSchema().omit({ _simulatedSedEdit: true });
+
+  return z.preprocess(input => {
+    if (typeof input !== 'object' || input === null || !('command_description' in input)) {
+      return input;
+    }
+    const { command_description, ...rest } = input;
+    if (!('description' in rest) && typeof command_description === 'string') {
+      return { ...rest, description: command_description };
+    }
+    return rest;
+  }, publicSchema);
+});
 type InputSchema = ReturnType<typeof inputSchema>;
 
 // Use fullInputSchema for the type to always include run_in_background
