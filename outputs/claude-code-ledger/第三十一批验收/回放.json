@@ -1,0 +1,398 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 6123,
+      "id": "CC-314-a68f2a39e8",
+      "version": "2.1.314",
+      "official": "Fixed a PreCompact hook with very large output making compaction fail or repeat; each hook's output is now cut at 10,000 characters",
+      "lines": [
+        3720
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 970,
+      "id": "CC-140-5c737c939e",
+      "version": "2.1.140",
+      "official": "Fixed `Read` tool calls failing validation when `offset` is passed as a whitespace-padded or `+`-prefixed string",
+      "lines": [
+        9781
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 4520,
+      "id": "CC-285-1c04ce9fa3",
+      "version": "2.1.285",
+      "official": "Fixed synchronous hooks hanging Claude Code while a background process the hook started (for example `some-daemon &`) kept its output open; the hook now finishes shortly after its own process exits",
+      "lines": [
+        5588
+      ],
+      "status": "已复现待修"
+    }
+  ],
+  "preCompact": {
+    "ranges": [
+      {
+        "version": 317,
+        "name": "result",
+        "offset": 266025893,
+        "bytes": 1301,
+        "sha256": "889b5db9a4f654d722eee87d5fdba432ba7694c7699269c95956adaf31732bf5"
+      },
+      {
+        "version": 317,
+        "name": "slice",
+        "offset": 252688236,
+        "bytes": 144,
+        "sha256": "d26b135c774337d4fb8cd3134bc2efc3a1a1b63246af10874b42ba3e7011c15b"
+      },
+      {
+        "version": 317,
+        "name": "cap",
+        "offset": 254939292,
+        "bytes": 7,
+        "sha256": "b9a99ce3681f501b9f20925affc73b5773a9ce108a543b9c9555d81122197816"
+      },
+      {
+        "version": 333,
+        "name": "result",
+        "offset": 331305587,
+        "bytes": 1469,
+        "sha256": "654ff0faf0484fd5a434dbd72bd5f85705311d3b6bdff4f88792e1d531083620"
+      },
+      {
+        "version": 333,
+        "name": "slice",
+        "offset": 314008014,
+        "bytes": 143,
+        "sha256": "5daefa3734da300e300e117498b2178d05eac61ee742e2dfe0c2d66d4478c85b"
+      },
+      {
+        "version": 333,
+        "name": "cap",
+        "offset": 315452883,
+        "bytes": 7,
+        "sha256": "77e953033d0bf1750a1d3de84568e65d89faa4ab5d8a2444c36b3dc2f3789a33"
+      }
+    ],
+    "static": "ev_1a91715dccef578e98b7172e4b38d2ef2c5b97f3886e84eafdbaf41036af4ce4",
+    "cases": {
+      "285-reference": {
+        "rea": "ev_0975e0222e4b2a60f2017ba20c766bd882c57e92b5ad91ec049123cb860df650",
+        "requests": 1,
+        "samples": [
+          {
+            "prefix": 9999,
+            "cut": false,
+            "marker": true,
+            "second": true,
+            "suffix": "🍎AFTER_FIRST\n\nSECOND_HOOK_TEXT\n\nREMINDER: Do NOT call any tools. Respond with plain text only — an <analysis> block followed by a <summary> block. Tool calls will be rejected and yo"
+          }
+        ]
+      },
+      "317-reference": {
+        "rea": "ev_80a13c0d3bbb3151b81ae2da76c0d09751b70ff535114494b157a656b1bd1e2b",
+        "requests": 2,
+        "samples": [
+          {
+            "prefix": 9999,
+            "cut": true,
+            "marker": false,
+            "second": true,
+            "suffix": "\n\n[PreCompact hook [/usr/local/bin/python3 wide.py] output cut: 10012 characters is over the 10000-character limit]\n\nSECOND_HOOK_TEXT\n\nREMINDER: Do NOT call any tools. Respond with "
+          },
+          {
+            "prefix": 9999,
+            "cut": true,
+            "marker": false,
+            "second": true,
+            "suffix": "\n\n[PreCompact hook [/usr/local/bin/python3 wide.py] output cut: 10012 characters is over the 10000-character limit]\n\nSECOND_HOOK_TEXT\n\nREMINDER: Do NOT call any tools. Respond with "
+          }
+        ]
+      },
+      "333-reference": {
+        "rea": "ev_f70d7cc60ab31137c4336113c20bb2d6e5b4dd3ac1a8d32e1177c250d653a562",
+        "requests": 2,
+        "samples": [
+          {
+            "prefix": 9999,
+            "cut": true,
+            "marker": false,
+            "second": true,
+            "suffix": "\n\n[PreCompact hook [/usr/local/bin/python3 wide.py] output cut: 10012 characters is over the 10000-character limit]\n\nSECOND_HOOK_TEXT\n\nREMINDER: Do NOT call any tools. Respond with "
+          },
+          {
+            "prefix": 9999,
+            "cut": true,
+            "marker": false,
+            "second": true,
+            "suffix": "\n\n[PreCompact hook [/usr/local/bin/python3 wide.py] output cut: 10012 characters is over the 10000-character limit]\n\nSECOND_HOOK_TEXT\n\nREMINDER: Do NOT call any tools. Respond with "
+          }
+        ]
+      },
+      "346-reference": {
+        "rea": "ev_bb362f374cef71293c19cc6847f4471e2fe51144a6a9d9a65aeb2f61c7398214",
+        "requests": 2,
+        "samples": [
+          {
+            "prefix": 9999,
+            "cut": true,
+            "marker": false,
+            "second": true,
+            "suffix": "\n\n[PreCompact hook [/usr/local/bin/python3 wide.py] output cut: 10012 characters is over the 10000-character limit]\n\nSECOND_HOOK_TEXT\n\nREMINDER: Do NOT call any tools. Respond with "
+          },
+          {
+            "prefix": 9999,
+            "cut": true,
+            "marker": false,
+            "second": true,
+            "suffix": "\n\n[PreCompact hook [/usr/local/bin/python3 wide.py] output cut: 10012 characters is over the 10000-character limit]\n\nSECOND_HOOK_TEXT\n\nREMINDER: Do NOT call any tools. Respond with "
+          }
+        ]
+      },
+      "moss-before": {
+        "rea": "ev_4ded3e2e201bacb3db8022e286d5af602939263710a505806f1ab49c0f1632f4",
+        "requests": 1,
+        "samples": [
+          {
+            "prefix": 9999,
+            "cut": false,
+            "marker": true,
+            "second": true,
+            "suffix": "🍎AFTER_FIRST\n\nSECOND_HOOK_TEXT\n\nREMINDER: Do NOT call any tools. Respond with plain text only — an <analysis> block followed by a <summary> block. Tool calls will be rejected and yo"
+          }
+        ]
+      },
+      "moss-after": {
+        "rea": "ev_382b63d5deb6a2b3afcef9d0ee295c9afd768ecfa44b590d8ee57627667f4c6f",
+        "requests": 1,
+        "samples": [
+          {
+            "prefix": 9999,
+            "cut": true,
+            "marker": false,
+            "second": true,
+            "suffix": "\n\n[PreCompact hook [/usr/local/bin/python3 wide.py] output cut: 10012 characters is over the 10000-character limit]\n\nSECOND_HOOK_TEXT\n\nREMINDER: Do NOT call any tools. Respond with "
+          }
+        ]
+      },
+      "moss-desktop": {
+        "rea": "ev_7e59124509af697fd349901ee48c18edfac6945bcfaff7f3052f168e82ab0e4d",
+        "requests": 2,
+        "samples": [
+          {
+            "prefix": 9999,
+            "cut": true,
+            "marker": false,
+            "second": true,
+            "suffix": "\n\n[PreCompact hook [/usr/local/bin/python3 wide.py] output cut: 10012 characters is over the 10000-character limit]\n\nSECOND_HOOK_TEXT\n\nREMINDER: Do NOT call any tools. Respond with "
+          }
+        ],
+        "ui": {
+          "compactBoundary": true,
+          "observed": true,
+          "tail": [
+            [
+              "result",
+              "success",
+              "HOOK_CHECK_DONE"
+            ],
+            [
+              "user",
+              null,
+              null
+            ],
+            [
+              "system",
+              "init",
+              null
+            ],
+            [
+              "system",
+              "compact_boundary",
+              null
+            ],
+            [
+              "user",
+              null,
+              null
+            ],
+            [
+              "result",
+              "success",
+              ""
+            ]
+          ],
+          "notice": "[PreCompact hook [/usr/local/bin/python3 wide.py] output cut: 10012 characters is over the 10000-character limit]\nPreCompact [/usr/local/bin/python3 small.py] completed successfully: SECOND_HOOK_TEXT"
+        }
+      }
+    }
+  },
+  "hookExit": {
+    "ranges": [
+      {
+        "version": 285,
+        "name": "drain",
+        "offset": 183084833,
+        "bytes": 294,
+        "sha256": "b1696ce1dd2031cd6dee7a078392725ea05edea61b951bfca202500804679c4b"
+      },
+      {
+        "version": 285,
+        "name": "constants",
+        "offset": 183084642,
+        "bytes": 19,
+        "sha256": "306ba45c258ffde543e67beef9a65e609d3dd463720a619f0e0ba514c1be1805"
+      },
+      {
+        "version": 285,
+        "name": "exit-listener",
+        "offset": 184754403,
+        "bytes": 779,
+        "sha256": "a7868678efcacf269758e7baeee8a00d65bbe48b0e434334f5ba23f071c23914"
+      },
+      {
+        "version": 333,
+        "name": "drain",
+        "offset": 326543150,
+        "bytes": 296,
+        "sha256": "19a647d17fa4ae7f30eb6efaf0525e155cf79c12978e72507e8b18a2767de1a0"
+      },
+      {
+        "version": 333,
+        "name": "constants",
+        "offset": 326542960,
+        "bytes": 19,
+        "sha256": "354af70e8ba74b22901d18f99f98b9e8dcc2050a6c2d0b238ab6b41c42ea3586"
+      },
+      {
+        "version": 333,
+        "name": "exit-listener",
+        "offset": 331365243,
+        "bytes": 779,
+        "sha256": "7dd30fd4f6d20426cff2f9406583457bf9fa5eb33637b16c59083f4c1dc68ec9"
+      }
+    ],
+    "static": "ev_bedf79b1a681d8ecfe392524e0078a5f0202bf830239f3ebc3764b14d0bff4cc",
+    "cases": {
+      "280": {
+        "rea": "ev_affbffe9e2b7ce6c161bff213af539b7e9c16fce519370e2716d3f0baa203f98",
+        "observed": {
+          "normal": {
+            "exit": 0,
+            "reply": "HOOK_CHECK_DONE",
+            "hookRan": true,
+            "receipt": true,
+            "msToModel": 104
+          },
+          "inherited": {
+            "exit": 0,
+            "reply": "HOOK_CHECK_DONE",
+            "hookRan": true,
+            "receipt": true,
+            "msToModel": 3031
+          }
+        }
+      },
+      "285": {
+        "rea": "ev_25191b91116a443713ad22652031d3a5a116b2de70e710e2980cd6c689cc42eb",
+        "observed": {
+          "normal": {
+            "exit": 0,
+            "reply": "HOOK_CHECK_DONE",
+            "hookRan": true,
+            "receipt": true,
+            "msToModel": 168
+          },
+          "inherited": {
+            "exit": 0,
+            "reply": "HOOK_CHECK_DONE",
+            "hookRan": true,
+            "receipt": true,
+            "msToModel": 577
+          }
+        }
+      },
+      "333": {
+        "rea": "ev_275cc4e255206c1c617138c679968141852a23090f86a3ce7ce0b224b1686a23",
+        "observed": {
+          "normal": {
+            "exit": 0,
+            "reply": "HOOK_CHECK_DONE",
+            "hookRan": true,
+            "receipt": true,
+            "msToModel": 76
+          },
+          "inherited": {
+            "exit": 0,
+            "reply": "HOOK_CHECK_DONE",
+            "hookRan": true,
+            "receipt": true,
+            "msToModel": 552
+          }
+        }
+      },
+      "346": {
+        "rea": "ev_c4946478d50de72389b0f674b36289ff7d905f8afc62d98796cb8d4ad9700743",
+        "observed": {
+          "normal": {
+            "exit": 0,
+            "reply": "HOOK_CHECK_DONE",
+            "hookRan": true,
+            "receipt": true,
+            "msToModel": 140
+          },
+          "inherited": {
+            "exit": 0,
+            "reply": "HOOK_CHECK_DONE",
+            "hookRan": true,
+            "receipt": true,
+            "msToModel": 564
+          }
+        }
+      },
+      "moss": {
+        "rea": "ev_d4b88f9fc627fe6c347513cbe35d0f7f523b0c2fe3a6f31b6cc8fd1342d75e38",
+        "observed": {
+          "normal": {
+            "exit": 0,
+            "reply": "HOOK_CHECK_DONE",
+            "hookRan": true,
+            "receipt": true,
+            "msToModel": 171
+          },
+          "inherited": {
+            "exit": 0,
+            "reply": "HOOK_CHECK_DONE",
+            "hookRan": true,
+            "receipt": true,
+            "msToModel": 3082
+          }
+        }
+      }
+    }
+  },
+  "readOffset": {
+    "evidence": "../第三批验收/回放.json",
+    "cases": {
+      "346-readlength": {
+        "history": {
+          "file_path": "$WORK/signed.txt",
+          "offset": 2
+        },
+        "error": false,
+        "receipt": "2\ttwo\n3\tthree"
+      },
+      "desktop-readlength": {
+        "history": {
+          "file_path": "$WORK/signed.txt",
+          "offset": 2
+        },
+        "error": false,
+        "receipt": "2\ttwo\n3\tthree"
+      }
+    }
+  }
+}
