@@ -8,6 +8,8 @@ import { getAutoMemEntrypoint } from '../memdir/paths.js'
 import { logEvent } from '../services/analytics/index.js'
 import type { McpServerConfig } from '../services/mcp/types.js'
 import { getCwd } from '../utils/cwd.js'
+import { findConfigBackup } from './configBackup.js'
+import { quote } from './bash/shellQuote.js'
 import { registerCleanup } from './cleanupRegistry.js'
 import { logForDebugging } from './debug.js'
 import { logForDiagnosticsNoPII } from './diagLogs.js'
@@ -1055,59 +1057,9 @@ function getConfigBackupDir(): string {
   return join(getMossConfigHomeDir(), 'backups')
 }
 
-/**
- * Find the most recent backup file for a given config file.
- * Checks ~/.moss/backups/ first, then falls back to the legacy location
- * (next to the config file) for backwards compatibility.
- * Returns the full path to the most recent backup, or null if none exist.
- */
-function findMostRecentBackup(file: string): string | null {
-  const fs = getFsImplementation()
-  const fileBase = basename(file)
-  const backupDir = getConfigBackupDir()
-
-  // Check the new backup directory first
-  try {
-    const backups = fs
-      .readdirStringSync(backupDir)
-      .filter(f => f.startsWith(`${fileBase}.backup.`))
-      .sort()
-
-    const mostRecent = backups.at(-1) // Timestamps sort lexicographically
-    if (mostRecent) {
-      return join(backupDir, mostRecent)
-    }
-  } catch {
-    // Backup dir doesn't exist yet
-  }
-
-  // Fall back to legacy location (next to the config file)
-  const fileDir = dirname(file)
-
-  try {
-    const backups = fs
-      .readdirStringSync(fileDir)
-      .filter(f => f.startsWith(`${fileBase}.backup.`))
-      .sort()
-
-    const mostRecent = backups.at(-1) // Timestamps sort lexicographically
-    if (mostRecent) {
-      return join(fileDir, mostRecent)
-    }
-
-    // Check for legacy backup file (no timestamp)
-    const legacyBackup = `${file}.backup`
-    try {
-      fs.statSync(legacyBackup)
-      return legacyBackup
-    } catch {
-      // Legacy backup doesn't exist
-    }
-  } catch {
-    // Ignore errors reading directory
-  }
-
-  return null
+function configRestoreAdvice(file: string, backup: string): string {
+  return `A backup file exists at: ${backup}\n` +
+    `You can manually restore it by running: ${quote(['cp', '-f', backup, file])}\n\n`
 }
 
 function getConfig<A>(
@@ -1143,12 +1095,11 @@ function getConfig<A>(
     // Handle file not found - check for backup and return default
     const errCode = getErrnoCode(error)
     if (errCode === 'ENOENT') {
-      const backupPath = findMostRecentBackup(file)
+      const backupPath = findConfigBackup(file, getConfigBackupDir())
       if (backupPath) {
         process.stderr.write(
           `\nClaude configuration file not found at: ${file}\n` +
-            `A backup file exists at: ${backupPath}\n` +
-            `You can manually restore it by running: cp "${backupPath}" "${file}"\n\n`,
+            configRestoreAdvice(file, backupPath),
         )
       }
       return createDefault()
@@ -1156,6 +1107,8 @@ function getConfig<A>(
 
     // Re-throw ConfigParseError if throwOnInvalid is true
     if (error instanceof ConfigParseError && throwOnInvalid) {
+      const backupPath = findConfigBackup(file, getConfigBackupDir())
+      if (backupPath) process.stderr.write(configRestoreAdvice(file, backupPath))
       throw error
     }
 
@@ -1253,7 +1206,7 @@ function getConfig<A>(
       }
 
       // Notify user about corrupted config and available backup
-      const backupPath = findMostRecentBackup(file)
+      const backupPath = findConfigBackup(file, getConfigBackupDir())
       if (corruptedBackupPath) {
         process.stderr.write(
           `The corrupted file has been backed up to: ${corruptedBackupPath}\n`,
@@ -1263,10 +1216,7 @@ function getConfig<A>(
       }
 
       if (backupPath) {
-        process.stderr.write(
-          `A backup file exists at: ${backupPath}\n` +
-            `You can manually restore it by running: cp "${backupPath}" "${file}"\n\n`,
-        )
+        process.stderr.write(configRestoreAdvice(file, backupPath))
       } else {
         process.stderr.write(`\n`)
       }
