@@ -1,0 +1,765 @@
+{
+  "officialChangelogCommit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "sourceFiles": [
+    "src/services/api/usage.ts",
+    "ui/src/usage-ledger.mjs",
+    "src/services/analytics/index.ts",
+    "src/utils/settings/settings.ts"
+  ],
+  "cloud": [
+    {
+      "row": 114,
+      "id": "CC-89-8f4d9fe7e1",
+      "version": "2.1.89",
+      "official": "`/usage` now hides redundant \"Current week (Sonnet only)\" bar for Pro and Enterprise plans",
+      "lines": [
+        10804
+      ],
+      "category": "官方套餐额度"
+    },
+    {
+      "row": 2054,
+      "id": "CC-208-0d5b73ab29",
+      "version": "2.1.208",
+      "official": "`/usage` now shows your last-known usage bars with an \"as of\" note when the usage endpoint is rate-limited, instead of an error screen",
+      "lines": [
+        8558
+      ],
+      "category": "官方套餐额度"
+    },
+    {
+      "row": 3169,
+      "id": "CC-257-eb13a08b1d",
+      "version": "2.1.257",
+      "official": "[VSCode] Fixed the session list panel's usage meter staying blank after the panel loads; it now shows the last known usage immediately",
+      "lines": [
+        7366
+      ],
+      "category": "官方套餐额度"
+    },
+    {
+      "row": 3298,
+      "id": "CC-261-f63bb08119",
+      "version": "2.1.261",
+      "official": "Fixed `/usage` and the VS Code usage panel dropping a model-specific weekly limit row when the usage endpoint is rate limited or when opened right after startup",
+      "lines": [
+        7103
+      ],
+      "category": "官方套餐额度"
+    },
+    {
+      "row": 3339,
+      "id": "CC-261-98904a6c5c",
+      "version": "2.1.261",
+      "official": "[VSCode] Fixed the sidebar usage meter staying empty on a new window until the Account & usage dialog was opened, and a 0% usage limit being left out of the meter",
+      "lines": [
+        7144
+      ],
+      "category": "官方套餐额度"
+    },
+    {
+      "row": 3597,
+      "id": "CC-269-51d6699291",
+      "version": "2.1.269",
+      "official": "[VSCode] Fixed the sidebar usage meter keeping a stale per-model weekly limit row after the account loses that limit",
+      "lines": [
+        6840
+      ],
+      "category": "官方套餐额度"
+    },
+    {
+      "row": 3870,
+      "id": "CC-275-6b6e3684a7",
+      "version": "2.1.275",
+      "official": "Improved plan-usage reads: editor windows and non-interactive sessions on one machine now share a read made in the last minute instead of each calling the usage endpoint",
+      "lines": [
+        6425
+      ],
+      "category": "官方套餐额度"
+    },
+    {
+      "row": 8717,
+      "id": "CC-334-2032a54154",
+      "version": "2.1.334",
+      "official": "[VSCode] Fixed the limit-reached banner in the panel calling the weekly limit \"weekly Sonnet limit\" on Pro and Enterprise plans",
+      "lines": [
+        1101
+      ],
+      "category": "官方套餐额度"
+    },
+    {
+      "row": 9590,
+      "id": "CC-346-1d7dda7c9c",
+      "version": "2.1.346",
+      "official": "[VSCode] Changed the usage bars to warn at the same percentages as claude.ai",
+      "lines": [
+        87
+      ],
+      "category": "官方套餐额度"
+    },
+    {
+      "row": 1553,
+      "id": "CC-174-8f1fedc6e3",
+      "version": "2.1.174",
+      "official": "Fixed the `/model` picker hiding the model family that Default resolves to — Opus now appears as its own row on Max/Team Premium/Enterprise plans, Sonnet on Pro/Team plans, and Opus on pay-as-you-go API accounts",
+      "lines": [
+        9087
+      ],
+      "category": "官方套餐与定价"
+    },
+    {
+      "row": 2487,
+      "id": "CC-228-43f64c7554",
+      "version": "2.1.228",
+      "official": "Removed the outdated note about auto mode sessions costing slightly more from the first-use notice for Pro, Max, and Team plans",
+      "lines": [
+        8038
+      ],
+      "category": "官方套餐与定价"
+    },
+    {
+      "row": 4067,
+      "id": "CC-280-a9f224f3d3",
+      "version": "2.1.280",
+      "official": "Changed the default model on Pro and Team Standard plans from Sonnet to Opus, matching Max, Team Premium, and Enterprise",
+      "lines": [
+        6244
+      ],
+      "category": "官方套餐与定价"
+    },
+    {
+      "row": 6636,
+      "id": "CC-321-77bfc150b8",
+      "version": "2.1.321",
+      "official": "Updated the session-feedback message and the `allowedProviders` setting description to name Ultra alongside Pro and Max, and the `forceLoginMethod` description to cover every paid Claude plan",
+      "lines": [
+        3284
+      ],
+      "category": "官方套餐与定价"
+    },
+    {
+      "row": 2834,
+      "id": "CC-243-d44375476e",
+      "version": "2.1.243",
+      "official": "Improved attribution of usage telemetry to your organization for sessions that authenticate with `ANTHROPIC_AUTH_TOKEN` directly against the Anthropic API, so its data-handling settings apply",
+      "lines": [
+        7658
+      ],
+      "category": "官方产品遥测"
+    },
+    {
+      "row": 2992,
+      "id": "CC-248-d37623999b",
+      "version": "2.1.248",
+      "official": "Changed Anthropic telemetry export failures to log at debug level as `[Anthropic telemetry]` instead of `[3P telemetry] OTEL diag error`, so they are not mistaken for your OTel collector failing",
+      "lines": [
+        7505
+      ],
+      "category": "官方产品遥测"
+    },
+    {
+      "row": 5874,
+      "id": "CC-307-47e64bda5c",
+      "version": "2.1.307",
+      "official": "Fixed `CLAUDE_STREAM_FIRST_BYTE_TIMEOUT_MS` being ignored in Claude apps gateway sessions",
+      "lines": [
+        4084
+      ],
+      "category": "官方应用网关"
+    },
+    {
+      "row": 6633,
+      "id": "CC-321-746ea17a5c",
+      "version": "2.1.321",
+      "official": "Improved Claude apps gateway error messages to show the gateway's address without any user name or password",
+      "lines": [
+        3281
+      ],
+      "category": "官方应用网关"
+    },
+    {
+      "row": 801,
+      "id": "CC-129-59904b5b6c",
+      "version": "2.1.129",
+      "official": "Fixed server-managed settings policy not applying for enterprise/team users whose stored OAuth credentials lacked the `user:inference` scope",
+      "lines": [
+        9978
+      ],
+      "category": "官方组织策略服务"
+    },
+    {
+      "row": 1510,
+      "id": "CC-169-5d3f78401b",
+      "version": "2.1.169",
+      "official": "Remote-managed settings with an invalid entry now apply their remaining valid policies and surface the validation error, instead of silently dropping the whole payload",
+      "lines": [
+        9167
+      ],
+      "category": "官方组织策略服务"
+    },
+    {
+      "row": 1634,
+      "id": "CC-181-63fc59d209",
+      "version": "2.1.181",
+      "official": "Fixed a startup regression (~120ms per launch in fresh environments, introduced in 2.1.169): the first prompt no longer waits for the managed-settings fetch when no MCP servers are configured",
+      "lines": [
+        8989
+      ],
+      "category": "官方组织策略服务"
+    },
+    {
+      "row": 1635,
+      "id": "CC-181-dd7677043f",
+      "version": "2.1.181",
+      "official": "Fixed startup blocking with a blank terminal for up to 15 seconds when the account settings fetch is slow on a degraded network",
+      "lines": [
+        8990
+      ],
+      "category": "官方组织策略服务"
+    },
+    {
+      "row": 2312,
+      "id": "CC-218-7285bd80bc",
+      "version": "2.1.218",
+      "official": "Changed server-managed settings so benign feature and cost toggles no longer trigger the settings-approval prompt",
+      "lines": [
+        8255
+      ],
+      "category": "官方组织策略服务"
+    },
+    {
+      "row": 2815,
+      "id": "CC-243-f10290406c",
+      "version": "2.1.243",
+      "official": "Fixed server-managed `companyAnnouncements` not showing at startup in a session that began with signing in (for example the first launch after `/logout`)",
+      "lines": [
+        7639
+      ],
+      "category": "官方组织策略服务"
+    },
+    {
+      "row": 2949,
+      "id": "CC-248-394ffb0010",
+      "version": "2.1.248",
+      "official": "Added server-managed settings diagnostics: a startup warning when the settings fail to load, and a `/doctor` and `/status` line explaining a load failure or why they weren't fetched (Bedrock/Vertex/third-party provider, custom `ANTHROPIC_BASE_URL`)",
+      "lines": [
+        7462
+      ],
+      "category": "官方组织策略服务"
+    },
+    {
+      "row": 3060,
+      "id": "CC-251-76327c5e6e",
+      "version": "2.1.251",
+      "official": "Changed server-managed settings that terminate sandbox TLS, route sandbox traffic through your own proxy, inject credentials, or weaken sandbox isolation to require approval before they apply",
+      "lines": [
+        7446
+      ],
+      "category": "官方组织策略服务"
+    },
+    {
+      "row": 3093,
+      "id": "CC-257-fd9a64a4f9",
+      "version": "2.1.257",
+      "official": "Fixed telemetry (OTEL) settings pushed through server-managed settings being ignored on warm starts, including desktop-app Code sessions",
+      "lines": [
+        7290
+      ],
+      "category": "官方组织策略服务"
+    },
+    {
+      "row": 3153,
+      "id": "CC-257-46108bf3c2",
+      "version": "2.1.257",
+      "official": "Changed a `policyHelper` in MDM or `managed-settings.json` shadowed at launch by cached server-managed settings to run (or exit) as soon as the fetch reports them removed, not at the next launch",
+      "lines": [
+        7350
+      ],
+      "category": "官方组织策略服务"
+    },
+    {
+      "row": 3264,
+      "id": "CC-260-c660475d6c",
+      "version": "2.1.260",
+      "official": "Changed server-managed settings so a managed CLAUDE.md (`claudeMd`) no longer triggers the security approval dialog; hooks, shell-command, sandbox, and unsafe `env` settings still require approval",
+      "lines": [
+        7205
+      ],
+      "category": "官方组织策略服务"
+    },
+    {
+      "row": 3696,
+      "id": "CC-273-a4c8b63ce4",
+      "version": "2.1.273",
+      "official": "Fixed `allowManagedMcpServersOnly`, `deniedMcpServers` and `disableClaudeAiConnectors` set via MDM or `managed-settings.json` being ignored when server-managed settings are also present",
+      "lines": [
+        6597
+      ],
+      "category": "官方组织策略服务"
+    },
+    {
+      "row": 4192,
+      "id": "CC-281-4a17487a10",
+      "version": "2.1.281",
+      "official": "Improved startup: managed settings and policy fetches no longer retry requests that can never succeed",
+      "lines": [
+        6089
+      ],
+      "category": "官方组织策略服务"
+    },
+    {
+      "row": 5097,
+      "id": "CC-292-8df3e0a86b",
+      "version": "2.1.292",
+      "official": "Fixed a tampered on-disk cache of server-managed settings being able to switch off or unseat the built-in policy plugin while the settings fetch failed",
+      "lines": [
+        4954
+      ],
+      "category": "官方组织策略服务"
+    },
+    {
+      "row": 5287,
+      "id": "CC-295-6456e31770",
+      "version": "2.1.295",
+      "official": "Fixed a tampered cache of server-managed settings making a person's own plugin count as organization-managed on machines whose managed settings list or enable plugins",
+      "lines": [
+        4806
+      ],
+      "category": "官方组织策略服务"
+    },
+    {
+      "row": 5463,
+      "id": "CC-299-857c7f80f2",
+      "version": "2.1.299",
+      "official": "Fixed the server-managed settings request to Anthropic carrying a third-party gateway's API key when a managed settings file sets `ANTHROPIC_BASE_URL`",
+      "lines": [
+        4510
+      ],
+      "category": "官方组织策略服务"
+    },
+    {
+      "row": 5780,
+      "id": "CC-304-56e5ce38c6",
+      "version": "2.1.304",
+      "official": "Fixed OpenTelemetry settings delivered through server-managed settings being ignored for the whole session after signing in during first-run setup or the first start after /logout",
+      "lines": [
+        4187
+      ],
+      "category": "官方组织策略服务"
+    },
+    {
+      "row": 6177,
+      "id": "CC-314-90d4a7f3f6",
+      "version": "2.1.314",
+      "official": "Improved the behavior of stored claude.ai, Team, and Enterprise logins when MDM and remote settings differ on base URL or `apiKeyHelper`",
+      "lines": [
+        3774
+      ],
+      "category": "官方组织策略服务"
+    },
+    {
+      "row": 6186,
+      "id": "CC-314-ed39a25763",
+      "version": "2.1.314",
+      "official": "Changed Claude's file tools to ask before editing the local copy of your organization's server-managed settings, as they do for your settings files",
+      "lines": [
+        3783
+      ],
+      "category": "官方组织策略服务"
+    },
+    {
+      "row": 7360,
+      "id": "CC-326-58db029047",
+      "version": "2.1.326",
+      "official": "Changed sessions that start in auto by default to take a server-managed `defaultMode` once settings load, or Manual if settings fail with no stored copy and policy fails or requires it",
+      "lines": [
+        2677
+      ],
+      "category": "官方组织策略服务"
+    }
+  ],
+  "items": [
+    {
+      "row": 336,
+      "id": "CC-105-dd7b335013",
+      "version": "2.1.105",
+      "official": "Improved `WebFetch` to strip `<style>` and `<script>` contents from fetched pages so CSS-heavy pages no longer exhaust the content budget before reaching actual text",
+      "lines": [
+        10474
+      ],
+      "commit": "e7b65d4a"
+    },
+    {
+      "row": 536,
+      "id": "CC-117-d87623129f",
+      "version": "2.1.117",
+      "official": "Fixed `WebFetch` hanging on very large HTML pages by truncating input before HTML-to-markdown conversion",
+      "lines": [
+        10262
+      ],
+      "commit": "6f490fe9"
+    }
+  ],
+  "sourceRanges": [
+    {
+      "version": "2.1.280",
+      "logic": "filter",
+      "offset": 178682450,
+      "bytes": 160,
+      "sha256": "65d2a84176db7fd931d3dbbd58d4793540f3bea7dbe4280cfaa426963e0ee233"
+    },
+    {
+      "version": "2.1.280",
+      "logic": "convert",
+      "offset": 178682904,
+      "bytes": 265,
+      "sha256": "715774ffd81ba23e7f74eeb53c21178021dd612193b5df51e67cf00d7f1f7d4d"
+    },
+    {
+      "version": "2.1.333",
+      "logic": "convert",
+      "offset": 327886961,
+      "bytes": 530,
+      "sha256": "7dd2e9623466aafaf3b62f44ab434041e3a8aa4481c04b6560d0e90c63e664c8"
+    }
+  ],
+  "staticEvidence": "ev_7fd05e33cb9c40521b16abb42321f5d3215b56ad68ee362065eee7773ec8371e",
+  "observations": {
+    "280-reference": {
+      "capture": "ev_62173060ce7991133d1d66996ec759c79d65cae6769e61ea9b97a6999ff87406",
+      "read": {
+        "/filter": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-below": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-at": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-above": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": true,
+          "table": ""
+        },
+        "/size-tail": {
+          "hidden": [],
+          "begin": true,
+          "end": false,
+          "truncated": true,
+          "table": ""
+        }
+      }
+    },
+    "333-reference": {
+      "capture": "ev_bf859a574827dad0370594901619355751e25bacad4b25fcb46fd1a09b0c52e5",
+      "read": {
+        "/filter": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-below": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-at": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-above": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": true,
+          "table": ""
+        },
+        "/size-tail": {
+          "hidden": [],
+          "begin": true,
+          "end": false,
+          "truncated": true,
+          "table": ""
+        }
+      }
+    },
+    "346-reference": {
+      "capture": "ev_f45b5e7d9a219c5f6a10324e5891380880af86afea371d87a0834ae0e7848749",
+      "read": {
+        "/filter": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-below": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-at": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-above": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": true,
+          "table": ""
+        },
+        "/size-tail": {
+          "hidden": [],
+          "begin": true,
+          "end": false,
+          "truncated": true,
+          "table": ""
+        }
+      }
+    },
+    "moss-before": {
+      "capture": "ev_1708d911e02cb53954924bbf6e3862f08b1cd7988a5f04de037791de6f29cc1e",
+      "read": {
+        "/filter": {
+          "hidden": [
+            "MARKSTYLE",
+            "MARKJSON",
+            "MARKNOJS",
+            "MARKFRAME"
+          ],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-below": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-at": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-above": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-tail": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        }
+      }
+    },
+    "moss-filter": {
+      "capture": "ev_bc6f595fe0660d778b96dd02c1b09f6ed4fb340eb53bbeb15d98401e065616e0",
+      "read": {
+        "/filter": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-below": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-at": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-above": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-tail": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        }
+      }
+    },
+    "desktop-filter": {
+      "capture": "ev_930497f3522f02ec7281f7ad1f48748c91242e86f6fcc8f81750778e40cb1ccd",
+      "read": {
+        "/filter": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-below": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-at": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-above": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-tail": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        }
+      },
+      "desktop": {
+        "ack": true,
+        "historyAck": true,
+        "end": "本地修复核验\n改动\nmoss\n测试实例\n新会话\n项目\n插件\n更多\n普通会话\n(1)\n本地修复核验\n个人中心\nWebFetch 核验临时网页。\n访问了 8 个网页\n1.0s\n▸\n\nWEBFETCH_ACCEPTED\n\n01:01\nclaude-sonnet-4-6\n发送"
+      }
+    },
+    "moss-size": {
+      "capture": "ev_0d2699ebfcef121e8d11ec9a841d37ed0147b41895c16e2bb56255462acbad3e",
+      "read": {
+        "/filter": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-below": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-at": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-above": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": true,
+          "table": ""
+        },
+        "/size-tail": {
+          "hidden": [],
+          "begin": true,
+          "end": false,
+          "truncated": true,
+          "table": ""
+        }
+      }
+    },
+    "desktop-size": {
+      "capture": "ev_a3aad10412423f412325154a68c4c970fdee039f1e3d3bd135ad81bdc0017a68",
+      "read": {
+        "/filter": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-below": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-at": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": false,
+          "table": ""
+        },
+        "/size-above": {
+          "hidden": [],
+          "begin": true,
+          "end": true,
+          "truncated": true,
+          "table": ""
+        },
+        "/size-tail": {
+          "hidden": [],
+          "begin": true,
+          "end": false,
+          "truncated": true,
+          "table": ""
+        }
+      },
+      "desktop": {
+        "ack": true,
+        "historyAck": true,
+        "end": "本地修复核验\n改动\nmoss\n测试实例\n新会话\n项目\n插件\n更多\n普通会话\n(1)\n本地修复核验\n个人中心\nWebFetch 核验临时网页。\n访问了 8 个网页\n974ms\n▸\n\nWEBFETCH_ACCEPTED\n\n01:04\nclaude-sonnet-4-6\n发送"
+      }
+    }
+  }
+}
