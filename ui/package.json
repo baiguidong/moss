@@ -112,6 +112,7 @@
           "message-context.mjs",
           "model-list.mjs",
           "model-context-options.mjs",
+          "model-unavailable.mjs",
           "project-icon.mjs",
           "workspace-preview.mjs",
           "managed-resource-package.mjs",

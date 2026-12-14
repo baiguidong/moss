@@ -1,3 +1,4 @@
+import { latestReplyRecovery } from '../../shared/reply-recovery.mjs';
 import { downloadBlob } from '@/lib/download-blob';
 import { getAppKind } from '@/lib/app-discovery';
 import { ResourceTooltip } from '@/components/resource-tooltip';
@@ -2530,6 +2531,7 @@ export function ChatArea({
   messages,
   history,
   projectCreationReview,
+  onRetryReply,
   value,
   loading,
   busyStartedAt,
@@ -2632,6 +2634,7 @@ export function ChatArea({
   messages: TranscriptRenderMessage[];
   history?: AgentEvent[];
   projectCreationReview?: React.ReactNode;
+  onRetryReply?: (sessionId: string, replyId: string) => Promise<void>;
   waitingForServerModel?: boolean;
   value: string;
   loading: boolean;
@@ -2678,7 +2681,7 @@ export function ChatArea({
   onRunCommand?: (prompt: string) => Promise<void>;
   onExport?: () => Promise<void>;
   currentModel?: string;
-  onModelChange?: (model: string) => Promise<void>;
+  onModelChange?: (model: string, failedReplyId?: string) => Promise<void>;
   modelSettings?: SessionModelSettings;
   sessionUsage?: SessionUsageSummary | null;
   onRestoreInteraction?: (item: SessionInteraction) => void;
@@ -2881,6 +2884,21 @@ export function ChatArea({
                 onRevise={feedback => onRejectPlan(pendingPlanApproval.requestedAt, feedback)}
               />
             ) : undefined;
+  const retryInFlight = React.useRef<string | null>(null);
+  const recovery = sessionId && sessionAgentMode === 'local' && !onReturnToParentSession && !readOnlyReason
+    && !loading && !waitingForServerModel && !queuedMessages?.length && !queueBusy && !toolPermissionRequest
+    && !questionRequest && !pendingPlanApproval && !pendingDraftTools.size ? latestReplyRecovery(history) : null;
+  const recoveryAction = recovery?.action === 'model' && onModelChange
+    ? <ModelSelector key={sessionId + recovery.id} compact triggerLabel="切换模型" currentModel={currentModel}
+        modelSettings={modelSettings} onModelChange={model => onModelChange(model, recovery.id)} />
+    : recovery?.action === 'retry' && sessionId && onRetryReply
+      ? <Button type="button" variant="outline" size="sm" onClick={async () => {
+          if (retryInFlight.current === recovery.id) return;
+          retryInFlight.current = recovery.id;
+          try { await onRetryReply(sessionId, recovery.id); }
+          finally { if (retryInFlight.current === recovery.id) retryInFlight.current = null; }
+        }}>再试一次</Button>
+      : null;
   const showAgentTeamsWorkbench = Boolean(
     agentTeamsOpen && agentTeams && agentTeams.teams.length > 0,
   );
@@ -3078,7 +3096,7 @@ export function ChatArea({
             loadingLabel={waitingForServerModel ? "正在获取服务端模型…" : conversationActivity?.label}
             focusedToolUseId={focusedToolUseId}
             contentClassName={MAIN_CHAT_CONTENT_CLASS_NAME}
-            latestMessageActions={onForkSession && <ForkSessionButton onFork={onForkSession} forking={forkingSession} disabledReason={forkDisabledReason} />}
+            latestMessageActions={(recoveryAction || onForkSession) && <>{recoveryAction}{onForkSession && <ForkSessionButton onFork={onForkSession} forking={forkingSession} disabledReason={forkDisabledReason} />}</>}
             sessionShareAction={!loading && onShareSession && <ShareSessionButton onShare={onShareSession} />}
             footer={appWorkbench.open ? undefined : <>{conversationRequest}{projectCreationReview}<SessionToolCallDrafts drafts={toolCallDrafts} /></>}
           />

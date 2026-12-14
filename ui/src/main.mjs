@@ -75,6 +75,7 @@ import { createAppArtifactProtocolDefinition, createAppArtifactUrls } from './ap
 import { AppMcpHost, createMcpProtocolDefinition, MCP_PROTOCOL, MCP_METHODS } from './apps/app-mcp-host.mjs';
 import electron from 'electron';
 import { hostIpc as ipcMain } from './host/ipc.mjs';
+import { continueFailedReply, latestReplyRecovery } from './shared/reply-recovery.mjs';
 import { createQueuedDelivery } from './session-queued-delivery.mjs';
 import { createSessionRecap } from './session-recap.mjs';
 import { createSessionInteractions } from './session-interactions.mjs';
@@ -1338,6 +1339,16 @@ async function getSessionRuntimeModelSettings(sessionRecord) {
     emitSessionMeta(sessionRecord);
   }
   return { ...settings, model };
+}
+
+function assertReplyRecovery(record, id, action) {
+  const latest = latestReplyRecovery(record.history);
+  if (!latest || latest.id !== id || latest.action !== action || record.agentMode === 'remote-direct'
+    || record.isSubAgent || record.resumeReadOnlyReason || record.busy || record.preparingPrompt || record.pendingPlanApproval
+    || [...pendingQuestionRequests.values()].some(request => request.sessionId === record.id)
+    || desktopStateStore.findPendingDecision(record.id, 'host_confirmation')) {
+    throw new Error('这条回答的恢复操作已失效。');
+  }
 }
 
 async function applySessionModelOverride(sessionRecord, model) {
@@ -10810,9 +10821,21 @@ ipcMain.handle('agent:set-session-tool-display-mode', (_event, { sessionId, mode
   return getSessionSummary(sessionRecord);
 });
 
-ipcMain.handle('agent:set-session-model', async (_event, { sessionId, model } = {}) => {
+ipcMain.handle('agent:set-session-model', async (_event, { sessionId, model, failedReplyId } = {}) => {
   const sessionRecord = getSessionRecord(sessionId);
-  return applySessionModelOverride(sessionRecord, model);
+  const previous = latestReplyRecovery(sessionRecord.history);
+  if (failedReplyId) {
+    assertReplyRecovery(sessionRecord, failedReplyId, 'model');
+    if (sessionSendQueues.has(sessionId)) throw new Error('会话正在处理另一条消息。');
+  }
+  const detail = await applySessionModelOverride(sessionRecord, model);
+  if (previous?.action === 'model' && latestReplyRecovery(sessionRecord.history)?.id === previous.id) {
+    pushSessionHistoryEvent(sessionRecord, { type:'system', subtype:'informational', recoveredReplyId:previous.id,
+      uuid:randomUUID(), timestamp:Date.now(), content:`已选择模型：${detail.model}` });
+    emitSessionHistory(sessionRecord);
+    return getSessionDetailPayload(sessionRecord);
+  }
+  return detail;
 });
 
 ipcMain.handle('app:import-legacy-buddy', async (_event, payload) => {
@@ -11660,6 +11683,7 @@ registerPresentationIpcHandlers({ ipcMain, service: presentationService, openPre
 
 async function sendAgentPromptNow(event, {
   sessionId,
+  retryReplyId,
   clientMessageId,
   prompt,
   mode,
@@ -11745,6 +11769,7 @@ async function sendAgentPromptNow(event, {
     throw new Error('This session is already processing a request.');
   }
   await localTranscriptSync.refresh(sessionRecord);
+  if (retryReplyId) assertReplyRecovery(sessionRecord, retryReplyId, 'retry');
   if (sessionRecord.projectId) {
     const project = readProjectSync(sessionRecord.projectId);
     if (!project || project.archivedAt) {
@@ -12085,6 +12110,11 @@ function sendAgentPrompt(event, payload, options = {}) {
   assertUpdateWorkAllowed();
   const sessionId = String(payload?.sessionId || '').trim();
   if (!sessionId) throw new Error('Session id is required.');
+  if (payload.retryReplyId) {
+    assertReplyRecovery(getSessionRecord(sessionId), payload.retryReplyId, 'retry');
+    if (sessionSendQueues.has(sessionId)) throw new Error('会话正在处理另一条消息。');
+    payload = { sessionId, retryReplyId: payload.retryReplyId, prompt: continueFailedReply };
+  }
   return sessionSendCancellation.run(sessionId, async (controllerSignal, onAccepted) => {
     try {
       return await runInKeyedQueue(sessionSendQueues, sessionId, () => {

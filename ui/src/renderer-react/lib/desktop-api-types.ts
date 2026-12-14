@@ -7,12 +7,11 @@ export type SessionRequest = { sessionId: string };
 export type AbortRequest = SessionRequest & { terminateSession?: boolean; clientMessageId?: string };
 export type ControlResult = { ok: true };
 export type AbortResult = ControlResult & { canceled?: boolean };
-export type SendRequest = SessionRequest & {
+export type SendRequest = SessionRequest & ({ retryReplyId: string; prompt?: never } | { prompt: string; retryReplyId?: never }) & {
   /** Echoed on the visible user event when the Host accepts a queued message. */
   clientMessageId?: string;
   visualizationAnnotation?: import('../../shared/visualization-annotation.mjs').VisualizationAnnotation;
   appContext?: {providerId:string;intent:string;ref?:unknown};
-  prompt: string;
   skills?: Array<{ name: string; displayName?: string; source?: string }>;
   agentType?: string;
   mode?: 'chat' | 'boss';

@@ -31,6 +31,8 @@ import {
   logEvent,
 } from '../analytics/index.js'
 import { extractConnectionErrorDetails, formatAPIError } from './errorUtils.js'
+import { RetryBudgetExceededError } from './retryBudget.js'
+import { describesUnavailableModel } from '../../../shared/model-unavailable.mjs'
 
 export const API_ERROR_MESSAGE_PREFIX = 'API Error'
 
@@ -369,6 +371,25 @@ export function extractUnknownErrorFormat(value: unknown): string | undefined {
   return undefined
 }
 
+function isUnavailableModel(error: APIError, model: string): boolean {
+  if (error.status !== 404 && error.status !== 400) return false
+  const body = error.error as { error?: { code?: string; type?: string; message?: string }; code?: string; message?: string } | undefined
+  const detail = body?.error ?? body
+  if (detail?.code === 'model_not_found' || body?.error?.type === 'model_not_found') return true
+  return describesUnavailableModel(detail?.message ?? error.message, model)
+}
+
+function finalRequestError(error: unknown): SDKAssistantMessageError {
+  if (error instanceof APIConnectionError) {
+    const details = extractConnectionErrorDetails(error)
+    if (details?.isSSLError || details?.code === 'UND_ERR_INVALID_ARG') return 'unknown'
+    return 'connection_failed'
+  }
+  if (error instanceof APIError && (error.status === 408 || (error.status ?? 0) >= 500)) return 'server_error'
+  if (error instanceof Error && ['Stream idle timeout - no chunks received', 'Stream ended without receiving any events'].includes(error.message)) return 'connection_failed'
+  return 'unknown'
+}
+
 export function getAssistantMessageFromError(
   error: unknown,
   model: string,
@@ -377,6 +398,9 @@ export function getAssistantMessageFromError(
     messagesForAPI?: (UserMessage | AssistantMessage)[]
   },
 ): AssistantMessage {
+  if (error instanceof RetryBudgetExceededError) {
+    return createAssistantAPIErrorMessage({ content: error.message, error: finalRequestError(error.cause) })
+  }
   // Check for SDK timeout errors
   if (
     error instanceof APIConnectionTimeoutError ||
@@ -385,7 +409,7 @@ export function getAssistantMessageFromError(
   ) {
     return createAssistantAPIErrorMessage({
       content: API_TIMEOUT_ERROR_MESSAGE,
-      error: 'unknown',
+      error: 'connection_failed',
     })
   }
 
@@ -629,17 +653,24 @@ export function getAssistantMessageFromError(
     })
   }
 
-  // 404 Not Found — usually means the selected model doesn't exist or isn't
-  // available. Guide the user to /model so they can pick a valid one.
-  // For 3P users, suggest a specific fallback model they can try.
-  if (error instanceof APIError && error.status === 404) {
-    const switchCmd = getIsNonInteractiveSession() ? '--model' : '/model'
-    const fallbackSuggestion = get3PModelFallbackSuggestion(model)
-    const upstreamError = `${API_ERROR_MESSAGE_PREFIX}: ${formatAPIError(error)}`
+  if (error instanceof APIError && isUnavailableModel(error, model)) {
+    const guidance = getIsNonInteractiveSession() ? 'Select an available model to continue.' : 'Run /model to pick a different model.'
     return createAssistantAPIErrorMessage({
-      content: fallbackSuggestion
-        ? `${upstreamError}\nThe model ${model} may be unavailable on your ${getAPIProvider()} deployment. Try ${switchCmd} to switch to ${fallbackSuggestion}, or ask your admin to enable this model.`
-        : `${upstreamError}\nCheck the configured API URL and model name. Run ${switchCmd} to pick a different model.`,
+      content: `${API_ERROR_MESSAGE_PREFIX}: ${formatAPIError(error)}\n${guidance}`,
+      error: 'model_not_found',
+    })
+  }
+
+  if (error instanceof APIError && error.status === 404) {
+    let guidance = 'Check the configured API URL and model name.'
+    if (!getIsNonInteractiveSession()) {
+      const fallback = get3PModelFallbackSuggestion(model)
+      guidance += fallback
+        ? ` Try /model to switch to ${fallback}, or ask your admin to enable this model.`
+        : ' Run /model to pick a different model.'
+    }
+    return createAssistantAPIErrorMessage({
+      content: `${API_ERROR_MESSAGE_PREFIX}: ${formatAPIError(error)}\n${guidance}`,
       error: 'invalid_request',
       errorDetails: error.message,
     })
@@ -649,14 +680,14 @@ export function getAssistantMessageFromError(
   if (error instanceof APIConnectionError) {
     return createAssistantAPIErrorMessage({
       content: `${API_ERROR_MESSAGE_PREFIX}: ${formatAPIError(error)}`,
-      error: 'unknown',
+      error: finalRequestError(error),
     })
   }
 
   if (error instanceof APIError) {
     return createAssistantAPIErrorMessage({
       content: `${API_ERROR_MESSAGE_PREFIX}: ${formatAPIError(error)}`,
-      error: 'unknown',
+      error: finalRequestError(error),
       errorDetails: error.message,
     })
   }
@@ -664,7 +695,7 @@ export function getAssistantMessageFromError(
   if (error instanceof Error) {
     return createAssistantAPIErrorMessage({
       content: `${API_ERROR_MESSAGE_PREFIX}: ${error.message}`,
-      error: 'unknown',
+      error: finalRequestError(error),
     })
   }
   return createAssistantAPIErrorMessage({

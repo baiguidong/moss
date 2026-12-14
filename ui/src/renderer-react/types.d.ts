@@ -1588,7 +1588,7 @@ declare global {
       getModelContext: (payload: { sessionId: string }) => Promise<ModelContextInfo | null>;
       getSessionEffort: (payload: { sessionId: string }) => Promise<SessionEffortConfiguration>;
       setSessionEffort: (payload: { sessionId: string; effort: EffortLevel | null }) => Promise<SessionEffortConfiguration>;
-      setSessionModel: (payload: { sessionId: string; model: string | null }) => Promise<SessionDetail>;
+      setSessionModel: (payload: { sessionId: string; model: string | null; failedReplyId?: string }) => Promise<SessionDetail>;
       listSessionTasks: (payload: { sessionId: string }) => Promise<{ tasks: SessionTask[] }>;
       sendQueuedNow: (payload: { sessionId: string; workspace?: string; turnId: string; targetId: string; items: SendRequest[] }) => Promise<{ status: 'nothing_waiting' | 'blocked' | 'finished'; completedCommands?: string[] }>;
       sessionRecap: (payload: { sessionId: string; id: string; cancel?: boolean }) => Promise<{ text: string; turns: number; incomplete?: boolean } | null>;

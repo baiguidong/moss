@@ -23,12 +23,13 @@ export type SessionOutlineEntry = {
   answerPreview: string;
 };
 
-export function ModelSelector({ currentModel, onModelChange, modelSettings, disabled = false, compact = false }: {
+export function ModelSelector({ currentModel, onModelChange, modelSettings, disabled = false, compact = false, triggerLabel }: {
   currentModel?: string;
   onModelChange?: (model: string) => Promise<void>;
   modelSettings?: SessionModelSettings;
   disabled?: boolean;
   compact?: boolean;
+  triggerLabel?: string;
 }) {
   const [open, setOpen] = React.useState(false);
   const [changing, setChanging] = React.useState(false);
@@ -57,9 +58,9 @@ export function ModelSelector({ currentModel, onModelChange, modelSettings, disa
     }}>
       <ResourceTooltip title="模型" details={[modelDetail]}>
         <DropdownMenuTrigger asChild>
-          <button type="button" className="session-model" aria-label={`选择模型：${label}`}
+          <button type="button" className="session-model" aria-label={triggerLabel ?? `选择模型：${label}`}
             disabled={disabled || !onModelChange || changing}>
-            <span className="truncate">{label}</span><ChevronUp className="size-3 shrink-0" />
+            <span className="truncate">{triggerLabel ?? label}</span><ChevronUp className="size-3 shrink-0" />
           </button>
         </DropdownMenuTrigger>
       </ResourceTooltip>

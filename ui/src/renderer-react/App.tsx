@@ -2346,7 +2346,17 @@ export default function App() {
     }
   }, [activeSessionId, dispatchToSession, getErrorMessage, pushAppNotification, showPermissionNotice]);
 
-  const handleSessionModelChange = React.useCallback(async (model: string) => {
+  const handleRetryReply = async (sessionId: string, replyId: string) => {
+    if (activeSessionIdRef.current !== sessionId || activeDetailRef.current?.busy
+      || queuedMessagesRef.current[sessionId]?.length || stoppingSessions.current.has(sessionId)) return;
+    try {
+      await window.agentDesktop.send({ sessionId, retryReplyId: replyId });
+    } catch (error) {
+      showPermissionNotice(cleanIpcErrorMessage(error), 'error', 6000);
+    }
+  };
+
+  const handleSessionModelChange = React.useCallback(async (model: string, failedReplyId?: string) => {
     const nextModel = model.trim();
     if (!activeSessionId) {
       setNewSessionModel(nextModel && nextModel !== 'default' ? nextModel : null);
@@ -2354,7 +2364,7 @@ export default function App() {
       return;
     }
     const override = nextModel && nextModel !== 'default' ? nextModel : null;
-    const detail = await window.agentDesktop.setSessionModel({ sessionId: activeSessionId, model: override });
+    const detail = await window.agentDesktop.setSessionModel({ sessionId: activeSessionId, model: override, failedReplyId });
     if (activeSessionIdRef.current === detail.id) {
       activeDetailRef.current = detail;
       setActiveDetail(detail);
@@ -3714,6 +3724,7 @@ export default function App() {
                 plainConversation={plainConversation}
                 sessionNavigation={sessionNavigation}
                 messages={chatMessages}
+                onRetryReply={handleRetryReply}
                 history={activeDetail?.id === activeSessionId ? activeDetail.history : undefined}
                 projectCreationReview={projectCreationDraft?.sessionId === activeSessionId && activeDetail?.projectCreationMode ? (
                   <ProjectCreationDraftCard

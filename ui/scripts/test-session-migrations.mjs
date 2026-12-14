@@ -18,6 +18,8 @@ const workspace = path.join(root, 'workspace');
 await fs.mkdir(workspace);
 const report = process.env.MOSS_ACCEPTANCE_OUTPUT;
 const terminalMode = process.argv.includes('--terminal-commands');
+const recoveryMode = process.argv.includes('--reply-recovery');
+let replyFailure;
 const grepMode = process.argv.includes('--grep-crlf');
 const notebookMode = process.argv.includes('--notebook-range');
 const editorsMode = process.argv.includes('--open-editors');
@@ -52,7 +54,16 @@ const model = createServer(async (req, res) => {
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw || '{}');
-  if ((grepMode || terminalMode || notebookMode || editorsMode || questionMode || mentionMode || stepMode || filterMode || planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream) requests.push(body);
+  if ((grepMode || terminalMode || notebookMode || editorsMode || questionMode || mentionMode || stepMode || filterMode || planReviewMode || suggestionMode || recapMode || queueMode || selectionMode || findMode || formMode) && body.stream
+    || recoveryMode && Array.isArray(body.messages) && !req.url.includes('count_tokens')) requests.push(body);
+  if (replyFailure && body.tools?.some(t => t.name === 'Read')) {
+    const failure = replyFailure(body);
+    if (failure) {
+      res.writeHead(failure.status, { 'Content-Type':'application/json', 'Retry-After':'0' });
+      res.end(JSON.stringify({type:'error', error:{type:'api_error', message:failure.message}}));
+      return;
+    }
+  }
   const held = holdRequest(body);
   if (held === true) return;
   if (held) await held;
@@ -121,7 +132,7 @@ async function launch() {
   target = await launchTestInstance({ run: { id, directory: root, home }, executable: process.env.MOSS_TEST_ELECTRON || path.join(ui, 'node_modules/electron/dist/Electron.app/Contents/MacOS/Electron'),
     args: [ui], cwd: ui,
     env: terminalMode ? {...process.env,SHELL:'/bin/zsh'} : planReviewMode ? {...process.env, CLAUDE_CONFIG_DIR:path.join(root,"claude"), ENABLE_TOOL_SEARCH:"true"} : formMode ? { ...process.env, ENABLE_TOOL_SEARCH: 'true', MCP_ELICITATION_TIMEOUT: '12000' } : process.env,
-    settings: { ...(formMode ? { mcp: { servers: { localform: { enabled: true, config: {
+    settings: { ...(recoveryMode ? {modelListMode:'manual', availableModels:['test-model','backup-model']} : {}), ...(formMode ? { mcp: { servers: { localform: { enabled: true, config: {
       type: 'stdio', command: process.execPath, args: [path.join(ui, 'tests/fixtures/mcp-form-server.mjs'), formLog, disconnectForm],
     } } } } } : {}), localModelEnabled: true, agentMode: 'local', language: 'chinese', model: 'test-model', apiKey: 'fixture', url: 'http://127.0.0.1:' + model.address().port + '/v1' },
     runtimeHome: process.env.MOSS_TEST_RUNTIME_HOME, prepareEnvironment: false, signal: new AbortController().signal, timeoutMs: 60000 });
@@ -772,6 +783,92 @@ async function testTerminalCommands() {
   console.log('PASS Electron two real zsh terminals, scoped command history, failed exit, running output, one-time frozen approval, denial and close');
 }
 
+async function testReplyRecovery() {
+  const create = async title => (await page.evaluate(args => window.agentDesktop.createSession(args), {workspace,title})).summary;
+  const send = (sessionId, prompt, extra = {}) => page.evaluate(args => window.agentDesktop.send(args), {sessionId,prompt,...extra});
+  const retry = page.getByRole('button', {name:'再试一次', exact:true});
+  const switchModel = page.getByRole('button', {name:'切换模型', exact:true});
+  const session = await create('模型故障恢复');
+  await openSession(session.title);
+  const marker = path.join(workspace, 'write-count');
+  pendingTool = {name:'Bash', input:{command:'echo once >> write-count', description:'记录一次执行'}};
+  replyFailure = body => JSON.stringify(body.messages).includes('tool_result') && body.messages.some(m =>
+    Array.isArray(m.content) && m.content.some(b => b.type === 'tool_result')) ? {status:503,message:'fixture service unavailable'} : null;
+  await send(session.id, '记录一次执行后继续');
+  await retry.waitFor();
+  await capture('模型失败后重试');
+  const failed = await page.evaluate(async id => (await window.agentDesktop.getSession({sessionId:id})).history
+    .findLast(e => e.type === 'assistant' && e.error === 'server_error')?.uuid, session.id);
+  assert.ok(failed);
+  const other = await create('其他会话');
+  await openSession(other.title);
+  assert.equal(await retry.count(), 0);
+  await openSession(session.title);
+  await retry.waitFor();
+  await page.locator('[data-session-composer-input]').fill('保留正在写的草稿');
+  const before = requests.length;
+  replyFailure = undefined;
+  await retry.evaluate(button => { button.click(); button.click(); });
+  await page.getByText(answer,{exact:true}).last().waitFor();
+  await retry.waitFor({state:'hidden'});
+  const resumed = requests.slice(before).filter(b => b.tools?.some(t => t.name === 'Read'));
+  assert.equal(resumed.length, 1);
+  assert.match(JSON.stringify(resumed[0].messages.at(-1)),/从中断处继续/);
+  assert.match(JSON.stringify(resumed[0].messages),/tool_result/);
+  assert.equal(await fs.readFile(marker,'utf8'), 'once\n');
+  assert.equal(await page.locator('[data-session-composer-input]').inputValue(), '保留正在写的草稿');
+  await page.waitForFunction(async id => !(await window.agentDesktop.getSession({sessionId:id})).busy,session.id);
+  await assert.rejects(send(session.id, '过期操作', {retryReplyId:failed}), /已失效/);
+  await assert.rejects(send(other.id, '跨会话操作', {retryReplyId:failed}), /已失效/);
+
+  await openSession(other.title);
+  for (const [status, message] of [[403,'permission denied'],[404,'Invalid URL (POST /v1/v1/messages)']]) {
+    replyFailure = () => ({status,message});
+    await send(other.id, '检查错误分类 ' + status);
+    await page.getByText(new RegExp('API Error: ' + status)).last().waitFor();
+    assert.equal(await retry.count(), 0);
+    assert.equal(await switchModel.count(), 0);
+  }
+  replyFailure = () => ({status:404,message:'model test-model not found'});
+  await send(other.id,'检查模型名称');
+  await switchModel.waitFor();
+  const failedModelCalls = requests.length;
+  await switchModel.click();
+  await capture('模型不可用时切换');
+  await page.getByRole('menuitemradio',{name:'backup-model'}).click();
+  await page.getByRole('button',{name:'选择模型：backup-model'}).waitFor();
+  await switchModel.waitFor({state:'hidden'});
+  assert.equal(requests.length,failedModelCalls);
+  await openSession(other.title);
+  assert.equal(await switchModel.count(),0);
+  replyFailure = undefined;
+  await send(other.id,'验证模型');
+  assert.equal(requests.at(-1).model,'backup-model');
+  const checks = await create('恢复操作与中止');
+  await openSession(checks.title);
+  pendingTool = {name:'AskUserQuestion',input:{questions:[{header:'选择',question:'要继续哪项工作？',options:[
+    {label:'选 A',description:'第一项'},{label:'选 B',description:'第二项'}],multiSelect:false}]}};
+  const asking = send(checks.id,'先问我一个问题');
+  await page.getByText('要继续哪项工作？',{exact:true}).first().waitFor();
+  assert.equal(await retry.count(),0);
+  const field = page.locator('[data-session-composer-input]');
+  await page.getByRole('button',{name:'停止',exact:true}).click();
+  await asking;
+  await page.waitForFunction(async id => !(await window.agentDesktop.getSession({sessionId:id})).busy,checks.id);
+  assert.equal(await retry.count(),0);
+  holdRequest = body => body.stream && JSON.stringify(body.messages.at(-1)).includes('RECOVERY-QUEUE-HOLD');
+  const held = send(checks.id,'RECOVERY-QUEUE-HOLD');
+  await page.getByRole('button',{name:'停止',exact:true}).waitFor();
+  await field.fill('排队的消息');
+  await page.getByRole('button',{name:'加入队列',exact:true}).click();
+  assert.equal(await retry.count(),0);
+  await page.getByRole('button',{name:'停止',exact:true}).click();
+  await held;
+  holdRequest = () => false;
+  assert.equal(await retry.count(),0);
+  console.log('PASS Electron final failure, scoped continuation, duplicate click, durable history, unchanged draft, model picker and non-recoverable failures');
+}
+
 async function testGrepLineEndings() {
   for (const [name, ending] of [['unix', '\n'], ['win', '\r\n']]) {
     await fs.writeFile(path.join(workspace, name + '.fixture'), ['header', 'KEY=on', 'last'].join(ending));
@@ -1250,6 +1347,7 @@ async function runPreviousMigrations() {
 try {
   await launch();
   if (process.argv.includes('--failure-preview')) await testFailurePreview();
+  else if (recoveryMode) await testReplyRecovery();
   else if (grepMode) await testGrepLineEndings();
   else if (terminalMode) await testTerminalCommands();
   else if (notebookMode) await testNotebookRange();

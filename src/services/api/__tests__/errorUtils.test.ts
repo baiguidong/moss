@@ -4,6 +4,7 @@ import {
 } from '@anthropic-ai/sdk'
 import { describe, expect, test } from 'bun:test'
 import { getAssistantMessageFromError } from '../errors.js'
+import { RetryBudget, RetryBudgetExceededError } from '../retryBudget.js'
 import { formatAPIError } from '../errorUtils.js'
 
 function providerError(status: number, message: string): APIError {
@@ -60,4 +61,29 @@ describe('model API error formatting', () => {
       'Check the configured API URL and model name.',
     )
   })
+})
+
+test('marks only actionable final model failures for the desktop', () => {
+  const reason = (status: number, text: string) =>
+    getAssistantMessageFromError(providerError(status, text), 'configured-model').error
+  expect(reason(503, 'down')).toBe('server_error')
+  expect(reason(529, 'overloaded')).toBe('server_error')
+  expect(reason(404, 'model configured-model not found')).toBe('model_not_found')
+  expect(reason(404, 'model: configured-model')).toBe('model_not_found')
+  expect(reason(404, 'model endpoint not found')).toBe('invalid_request')
+  expect(reason(403, 'model configured-model not found')).toBe('authentication_failed')
+  expect(reason(429, 'quota exhausted')).not.toBe('server_error')
+  const budget = new RetryBudget({maxAttempts:1})
+  budget.acquireAttempt()
+  for (const cause of [providerError(503, 'down'), providerError(429, 'quota')]) {
+    try {
+      budget.checkWait(0, cause)
+      throw new Error('Expected exhausted budget')
+    } catch (limit) {
+      expect(limit).toBeInstanceOf(RetryBudgetExceededError)
+      const message = getAssistantMessageFromError(limit, 'configured-model')
+      expect(message.error).toBe(cause.status === 503 ? 'server_error' : 'unknown')
+      expect(assistantText(message)).toContain('重试已停止')
+    }
+  }
 })

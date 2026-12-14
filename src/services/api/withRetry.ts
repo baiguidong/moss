@@ -189,7 +189,7 @@ export async function* withRetry<T>(
     if (options.signal?.aborted) {
       throw new APIUserAbortError()
     }
-    try { budget.acquireAttempt() }
+    try { budget.acquireAttempt(lastError) }
     catch (error) { throw new CannotRetryError(error, retryContext) }
 
     try {
@@ -401,7 +401,7 @@ export async function* withRetry<T>(
       // The shared budget counts every attempt, including earlier recovery
       // loops; the persistent loop counter alone cannot report that total.
       const reportedAttempt = budget.snapshot().attempts
-      try { budget.checkWait(delayMs) }
+      try { budget.checkWait(delayMs, error) }
       catch (limit) { throw new CannotRetryError(limit, retryContext) }
       logEvent('tengu_api_retry', {
         attempt: reportedAttempt,
@@ -427,7 +427,7 @@ export async function* withRetry<T>(
         let remaining = delayMs
         while (remaining > 0) {
           if (options.signal?.aborted) throw new APIUserAbortError()
-          try { budget.checkWait(remaining) }
+          try { budget.checkWait(remaining, error) }
           catch (limit) { throw new CannotRetryError(limit, retryContext) }
           if (error instanceof APIError) {
             yield createSystemAPIErrorMessage(

@@ -1233,6 +1233,8 @@ export const SDKAssistantMessageErrorSchema = lazySchema(() =>
     'rate_limit',
     'invalid_request',
     'server_error',
+    'connection_failed',
+    'model_not_found',
     'unknown',
     'max_output_tokens',
   ]),
