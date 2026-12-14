@@ -2,9 +2,10 @@ import axios, { type AxiosResponse } from 'axios'
 import { LRUCache } from 'lru-cache'
 import { queryFastModel } from '../../services/api/claude.js'
 import { createCombinedAbortSignal } from '../../utils/combinedAbortSignal.js'
-import { AbortError } from '../../utils/errors.js'
+import { AbortError, TelemetrySafeError_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS } from '../../utils/errors.js'
 import { getWebFetchUserAgent } from '../../utils/http.js'
 import { logError } from '../../utils/log.js'
+import { extractTextContent } from '../../utils/messages.js'
 import {
   isBinaryContentType,
   persistBinaryContent,
@@ -537,12 +538,12 @@ export async function applyPromptToMarkdown(
     throw new AbortError()
   }
 
-  const { content } = assistantMessage.message
-  if (content.length > 0) {
-    const contentBlock = content[0]
-    if ('text' in contentBlock!) {
-      return contentBlock.text
-    }
+  const answer = extractTextContent(assistantMessage.message.content)
+  if (!answer.trim()) {
+    throw new TelemetrySafeError_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS(
+      'The small, fast model that reads the content gave no answer. Trying again may work.',
+      'web-fetch-apply-no-answer',
+    )
   }
-  return 'No response from model'
+  return answer
 }
