@@ -38,7 +38,7 @@ import { runCleanupFunctions } from './cleanupRegistry.js'
 import { logForDebugging } from './debug.js'
 import { logForDiagnosticsNoPII } from './diagLogs.js'
 import { isEnvTruthy } from './envUtils.js'
-import { drainStdoutBeforeExit } from './process.js'
+import { drainStdoutBeforeExit, getStdoutDrainBudgetMs, markStdoutExitSignal } from './process.js'
 import { getCurrentSessionTitle, sessionIdExists } from './sessionStorage.js'
 import { profileReport } from './startupProfiler.js'
 
@@ -260,16 +260,19 @@ export const setupGracefulShutdown = memoize(() => {
     if (process.argv.includes('-p') || process.argv.includes('--print')) {
       return
     }
+    markStdoutExitSignal()
     logForDiagnosticsNoPII('info', 'shutdown_signal', { signal: 'SIGINT' })
     void gracefulShutdown(0)
   })
   process.on('SIGTERM', () => {
     logForDiagnosticsNoPII('info', 'shutdown_signal', { signal: 'SIGTERM' })
+    markStdoutExitSignal()
     void gracefulShutdown(143) // Exit code 143 (128 + 15) for SIGTERM
   })
   if (process.platform !== 'win32') {
     process.on('SIGHUP', () => {
       logForDiagnosticsNoPII('info', 'shutdown_signal', { signal: 'SIGHUP' })
+      markStdoutExitSignal()
       void gracefulShutdown(129) // Exit code 129 (128 + 1) for SIGHUP
     })
 
@@ -287,6 +290,7 @@ export const setupGracefulShutdown = memoize(() => {
           logForDiagnosticsNoPII('info', 'shutdown_signal', {
             signal: 'orphan_detected',
           })
+          markStdoutExitSignal()
           void gracefulShutdown(129)
         }
       }, 30_000) // Check every 30 seconds
@@ -349,8 +353,7 @@ export function gracefulShutdownSync(
       logForDebugging(`Graceful shutdown failed: ${error}`, { level: 'error' })
       cleanupTerminalModes()
       printResumeHint()
-      await drainStdoutBeforeExit()
-      forceExit(exitCode)
+      await drainAndExit(exitCode)
     })
     // Prevent unhandled rejection: forceExit re-throws in test mode,
     // which would escape the .catch() handler above as a new rejection.
@@ -361,6 +364,24 @@ let shutdownInProgress = false
 let failsafeTimer: ReturnType<typeof setTimeout> | undefined
 let orphanCheckInterval: ReturnType<typeof setInterval> | undefined
 let pendingShutdown: Promise<void> | undefined
+
+function armShutdownFailsafe(timeoutMs: number, exitCode: number): void {
+  if (failsafeTimer !== undefined) clearTimeout(failsafeTimer)
+  failsafeTimer = setTimeout(() => {
+    cleanupTerminalModes()
+    printResumeHint()
+    void drainStdoutBeforeExit(500, { scaleBudgetToQueue: false })
+      .then(() => forceExit(exitCode))
+      .catch(() => {})
+  }, timeoutMs)
+  failsafeTimer.unref()
+}
+
+async function drainAndExit(exitCode: number): Promise<never> {
+  armShutdownFailsafe(getStdoutDrainBudgetMs() + 1500, exitCode)
+  await drainStdoutBeforeExit()
+  return forceExit(exitCode)
+}
 
 /** Check if graceful shutdown is in progress */
 export function isShuttingDown(): boolean {
@@ -413,16 +434,7 @@ export async function gracefulShutdown(
   // Failsafe: guarantee process exits even if cleanup hangs (e.g., MCP connections).
   // Runs cleanupTerminalModes first so a hung cleanup doesn't leave the terminal dirty.
   // Budget = max(5s, hook budget + 3.5s headroom for cleanup + analytics flush).
-  failsafeTimer = setTimeout(
-    code => {
-      cleanupTerminalModes()
-      printResumeHint()
-      void drainStdoutBeforeExit(500).then(() => forceExit(code)).catch(() => {})
-    },
-    Math.max(5000, sessionEndTimeoutMs + 3500),
-    exitCode,
-  )
-  failsafeTimer.unref()
+  armShutdownFailsafe(Math.max(5000, sessionEndTimeoutMs + 3500), exitCode)
 
   // Set the exit code that will be used when process naturally exits
   process.exitCode = exitCode
@@ -506,8 +518,7 @@ export async function gracefulShutdown(
     }
   }
 
-  await drainStdoutBeforeExit()
-  forceExit(exitCode)
+  await drainAndExit(exitCode)
 }
 
 class CleanupTimeoutError extends Error {

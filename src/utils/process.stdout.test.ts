@@ -1,8 +1,9 @@
 import { expect, test } from 'bun:test'
 import { fileURLToPath } from 'node:url'
 
+const modulePath = fileURLToPath(new URL('./process.ts', import.meta.url))
+
 test('shutdown delivers the last JSON record to a pipe reader', async () => {
-  const modulePath = fileURLToPath(new URL('./process.ts', import.meta.url))
   const child = Bun.spawn([process.execPath, '-e', `
     import { writeToStdout, drainStdoutBeforeExit } from ${JSON.stringify(modulePath)}
     writeToStdout(JSON.stringify({ text: '界'.repeat(500_000) }) + '\\n')
@@ -19,4 +20,23 @@ test('shutdown delivers the last JSON record to a pipe reader', async () => {
   expect(lines.length).toBe(3)
   expect(JSON.parse(lines[0]!).text.length).toBe(500_000)
   expect(JSON.parse(lines[1]!)).toEqual({ type: 'result' })
+})
+
+test('stdout drain scales with unconfirmed UTF-8 bytes and caps at thirty seconds', async () => {
+  const child = Bun.spawn([process.execPath, '-e', `
+    import { writeToStdout, getStdoutDrainBudgetMs } from ${JSON.stringify(modulePath)}
+    const callbacks = []
+    process.stdout.write = (_chunk, cb) => { callbacks.push(cb); return false }
+    const budgets = [getStdoutDrainBudgetMs()]
+    writeToStdout('界'.repeat(262144))
+    budgets.push(getStdoutDrainBudgetMs())
+    writeToStdout('x'.repeat(8 * 1024 * 1024))
+    budgets.push(getStdoutDrainBudgetMs())
+    for (const callback of callbacks) callback()
+    budgets.push(getStdoutDrainBudgetMs())
+    process.stderr.write(JSON.stringify(budgets))
+  `], { stdout: 'ignore', stderr: 'pipe' })
+  const [budgets, code] = await Promise.all([new Response(child.stderr).text(), child.exited])
+  expect(code).toBe(0)
+  expect(JSON.parse(budgets)).toEqual([2000, 3000, 30000, 2000])
 })
