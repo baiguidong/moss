@@ -54,7 +54,7 @@ describe('cron execution session storage', () => {
 });
 
 import { afterEach, test } from 'bun:test';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createMossCronScheduler } from '../src/moss-cron-scheduler.mjs';
@@ -167,6 +167,27 @@ describe('desktop cron lifecycle', () => {
     expect((await f.read())[0]).toMatchObject({ status: 'idle', nextRunAt: at(9, 30) });
     await f.scheduler.tick(); await f.scheduler.waitForIdle();
     expect(f.calls).toHaveLength(1);
+  });
+
+  test('runs valid schedules alongside malformed records and can repair a stored cron typo', async () => {
+    const f = await fixture([]);
+    const typo = job({ id: 'repair', cron: 'invalid', nextRunAt: at(9, 0) });
+    const skipped = [null, typo, 'legacy'];
+    await writeFile(f.filePath, JSON.stringify({ tasks: [null, job(), typo, 'legacy'] }));
+    expect((await f.invoke('list')).tasks.map(task => task.id)).toEqual(['job-1']);
+    expect((await f.invoke('run-now', { taskId: 'repair' })).ok).toBe(false);
+    await f.scheduler.tick();
+    await f.scheduler.waitForIdle();
+    expect(f.calls.map(call => call.sessionRecord.cronTaskId)).toEqual(['job-1']);
+    expect(JSON.parse(await readFile(f.filePath, 'utf8')).tasks.slice(1)).toEqual(skipped);
+    const handlers = new Map<string, any>();
+    registerCronIpcHandlers({
+      ipcMain: { handle: (name, handler) => handlers.set(name, handler) },
+      mossHome: join(f.filePath, '..'),
+    });
+    await handlers.get('cron:update')(null, { id: 'repair', updates: { cron: '0 14 * * *' } });
+    expect((await f.invoke('list')).tasks.map(task => task.id)).toEqual(['job-1', 'repair']);
+    expect(JSON.parse(await readFile(f.filePath, 'utf8')).tasks.slice(-2)).toEqual([null, 'legacy']);
   });
 
   test('legacy IPC deletes by preload taskId without losing concurrent scheduler updates', async () => {

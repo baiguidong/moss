@@ -32,7 +32,7 @@ import { safeParseJSON } from './json.js'
 import { logError } from './log.js'
 import { jsonStringify } from './slowOperations.js'
 import { getSessionRuntimeContext, getTaskScopeContext } from './sessionIdContext.js'
-import { readCronTaskStore, updateCronTaskStore } from '../../shared/cron-task-store.mjs'
+import { readScheduledCronTasks, updateCronTaskStore, updateScheduledCronTasks } from '../../shared/cron-task-store.mjs'
 
 export function getDesktopCronHostId(): string | undefined {
   const runtime = getSessionRuntimeContext()
@@ -264,7 +264,7 @@ export async function addCronTask(
   if (desktopHostId) {
     const ownerSessionId = getTaskScopeContext()?.sessionId
     if (!ownerSessionId) throw new Error('Desktop cron requires an owning session.')
-    await updateCronTaskStore(getGlobalCronFilePath(), tasks => {
+    await updateScheduledCronTasks(getGlobalCronFilePath(), tasks => {
       tasks.push({ ...task, durable: true, ownerSessionId, desktopHostId, ...(agentId ? { agentId } : {}) })
     })
     return id
@@ -307,7 +307,7 @@ export async function removeCronTasks(
   }
   if (dir === undefined && getDesktopCronHostId()) {
     const ownerSessionId = getTaskScopeContext()?.sessionId
-    await updateCronTaskStore(getGlobalCronFilePath(), tasks => {
+    await updateScheduledCronTasks(getGlobalCronFilePath(), tasks => {
       for (let index = tasks.length - 1; index >= 0; index--) {
         if (ids.includes(tasks[index].id) && tasks[index].ownerSessionId === ownerSessionId) tasks.splice(index, 1)
       }
@@ -389,7 +389,7 @@ export async function listCronTasksWithFileStatus(dir?: string): Promise<{
   const desktopHostId = dir === undefined ? getDesktopCronHostId() : undefined
   if (desktopHostId) {
     const ownerSessionId = getTaskScopeContext()?.sessionId
-    const tasks = (await readCronTaskStore<CronTask>(getGlobalCronFilePath()))
+    const tasks = (await readScheduledCronTasks<CronTask>(getGlobalCronFilePath()))
       .filter(task => task.ownerSessionId === ownerSessionId)
       .map(task => ({ ...task, durable: true }))
     return { tasks, unreadable: false }

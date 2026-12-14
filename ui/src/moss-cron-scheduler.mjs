@@ -1,45 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { readCronTaskStore, updateCronTaskStore } from '../../shared/cron-task-store.mjs';
+import { parseMossCronExpression } from '../../shared/desktop-cron-expression.mjs';
+import { readScheduledCronTasks, updateScheduledCronTasks } from '../../shared/cron-task-store.mjs';
 
-function parseMossCronField(part, min, max) {
-  if (part === '*') return { any: true };
-  const values = new Set();
-  for (const chunk of part.split(',')) {
-    const m = chunk.match(/^(\*|\d+)(?:-(\d+))?(?:\/(\d+))?$/);
-    if (!m) return null;
-    const step = m[3] ? parseInt(m[3], 10) : 1;
-    let start;
-    let end;
-    if (m[1] === '*') {
-      start = min;
-      end = max;
-    } else {
-      start = parseInt(m[1], 10);
-      end = m[2] ? parseInt(m[2], 10) : (m[3] ? max : start);
-    }
-    if (!Number.isFinite(start) || !Number.isFinite(end) || step <= 0 || start > end) return null;
-    for (let v = start; v <= end; v += step) {
-      if (v < min || v > max) return null;
-      values.add(v);
-    }
-  }
-  return { any: false, values };
-}
-
-export function parseMossCronExpression(expr) {
-  const parts = String(expr || '').trim().split(/\s+/);
-  if (parts.length !== 5) return null;
-  const ranges = [[0, 59], [0, 23], [1, 31], [1, 12], [0, 7]];
-  const fields = [];
-  for (let i = 0; i < 5; i += 1) {
-    const field = parseMossCronField(parts[i], ranges[i][0], ranges[i][1]);
-    if (!field) return null;
-    fields.push(field);
-  }
-  return fields;
-}
+export { parseMossCronExpression };
 
 export function mossCronMatches(fields, date) {
   const [minute, hour, dom, month, dow] = fields;
@@ -155,7 +120,7 @@ export function createMossCronScheduler({
 
   function initialize() {
     if (!initialized) {
-      initialized = updateCronTaskStore(filePath, tasks => {
+      initialized = updateScheduledCronTasks(filePath, tasks => {
         let bindings = {};
         try { bindings = JSON.parse(fs.readFileSync(path.join(mossHome, 'cron_bindings.json'), 'utf8')); } catch {}
         for (let index = tasks.length - 1; index >= 0; index--) {
@@ -222,7 +187,7 @@ export function createMossCronScheduler({
 
   async function saveRun(taskId, execution, status, { manual = false, error = null } = {}) {
     if (!execution) return;
-    await updateCronTaskStore(filePath, tasks => {
+    await updateScheduledCronTasks(filePath, tasks => {
       const task = tasks.find(item => item.id === taskId);
       if (!task) return;
       const run = {
@@ -257,7 +222,7 @@ export function createMossCronScheduler({
   async function execute(taskId, manual) {
     await initialize();
     const runId = randomUUID();
-    const claimed = await updateCronTaskStore(filePath, tasks => {
+    const claimed = await updateScheduledCronTasks(filePath, tasks => {
       const task = tasks.find(entry => entry.id === taskId);
       if (!task) { if (manual) throw new Error('Task not found.'); return null; }
       if (expireTask(task)) return null;
@@ -279,9 +244,9 @@ export function createMossCronScheduler({
     try {
       execution = await createExecution(claimed, ownerFor(claimed));
       // Recheck deletion/pause after async session creation, before starting work.
-      const current = (await readCronTaskStore(filePath)).find(task => task.id === taskId);
+      const current = (await readScheduledCronTasks(filePath)).find(task => task.id === taskId);
       if (!current || hasExpired(current) || !canRun(current) || (!manual && current.enabled === false) || stopped) {
-        await updateCronTaskStore(filePath, tasks => {
+        await updateScheduledCronTasks(filePath, tasks => {
           const task = tasks.find(entry => entry.id === taskId && entry.runId === runId);
           if (task) { delete task.runId; delete task.runHostId; task.status = 'idle'; expireTask(task); }
         });
@@ -297,7 +262,7 @@ export function createMossCronScheduler({
         failOnApiError: true,
       });
       await saveRun(taskId, execution, 'succeeded', { manual });
-      await updateCronTaskStore(filePath, tasks => {
+      await updateScheduledCronTasks(filePath, tasks => {
         const index = tasks.findIndex(task => task.id === taskId && task.runId === runId);
         if (index < 0) return; // A delete during execution must stay deleted.
         const task = tasks[index];
@@ -310,7 +275,7 @@ export function createMossCronScheduler({
       return execution;
     } catch (error) {
       await saveRun(taskId, execution, 'failed', { manual, error });
-      await updateCronTaskStore(filePath, tasks => {
+      await updateScheduledCronTasks(filePath, tasks => {
         const task = tasks.find(entry => entry.id === taskId && entry.runId === runId);
         if (!task) return;
         task.enabled = false;
@@ -338,7 +303,7 @@ export function createMossCronScheduler({
     ticking = true;
     try {
       await initialize();
-      await updateCronTaskStore(filePath, tasks => {
+      await updateScheduledCronTasks(filePath, tasks => {
         for (let index = tasks.length - 1; index >= 0; index--) {
           const task = tasks[index];
           task.durable = true;
@@ -351,7 +316,7 @@ export function createMossCronScheduler({
           if (!Number.isFinite(task.nextRunAt)) task.nextRunAt = nextRunAt(task, task.createdAt ?? now());
         }
       });
-      const currentTasks = await readCronTaskStore(filePath);
+      const currentTasks = await readScheduledCronTasks(filePath);
       if (!currentTasks.some(task => task.enabled !== false || task.runId)) {
         clearInterval(timer); timer = null;
         return;
@@ -374,7 +339,7 @@ export function createMossCronScheduler({
       });
     }
     if (timer || starting) return starting;
-    starting = readCronTaskStore(filePath).then(tasks => {
+    starting = readScheduledCronTasks(filePath).then(tasks => {
       if (stopped || !canRun() || !tasks.some(task => task.enabled !== false || task.runId)) return;
       const check = () => void tick().catch(error => console.warn('[moss-cron] scheduler failed:', error?.message || error));
       timer = setInterval(check, 20_000);
@@ -388,7 +353,7 @@ export function createMossCronScheduler({
 
   async function removeTasksForSession(sessionId) {
     await initialize();
-    return updateCronTaskStore(filePath, tasks => {
+    return updateScheduledCronTasks(filePath, tasks => {
       const removed = tasks.filter(task => task.ownerSessionId === sessionId);
       for (let index = tasks.length - 1; index >= 0; index--) {
         if (tasks[index].ownerSessionId === sessionId) tasks.splice(index, 1);
@@ -399,7 +364,7 @@ export function createMossCronScheduler({
 
   ipcMain.handle('agent:cron-list', async () => {
     await initialize();
-    const tasks = await updateCronTaskStore(filePath, tasks => {
+    const tasks = await updateScheduledCronTasks(filePath, tasks => {
       for (const task of tasks) expireTask(task);
       return tasks;
     });
@@ -431,7 +396,7 @@ export function createMossCronScheduler({
 
   ipcMain.handle('agent:cron-remove', async (_event, { taskId }) => {
     await initialize();
-    return updateCronTaskStore(filePath, tasks => {
+    return updateScheduledCronTasks(filePath, tasks => {
       const index = tasks.findIndex(task => task.id === taskId);
       if (index < 0) return { ok: false, error: 'Task not found.' };
       if (tasks[index].controlAccount) throw new Error('请在企业工作电脑管理中修改定时任务。');
@@ -442,7 +407,7 @@ export function createMossCronScheduler({
 
   ipcMain.handle('agent:cron-toggle', async (_event, { taskId, enabled }) => {
     await initialize();
-    return updateCronTaskStore(filePath, tasks => {
+    return updateScheduledCronTasks(filePath, tasks => {
       const task = tasks.find(entry => entry.id === taskId);
       if (!task) return { ok: false, error: 'Task not found.' };
       if (task.controlAccount) throw new Error('请在企业工作电脑管理中修改定时任务。');
@@ -467,7 +432,7 @@ export function createMossCronScheduler({
 
   async function skipMissed() {
     await initialize();
-    await updateCronTaskStore(filePath, tasks => {
+    await updateScheduledCronTasks(filePath, tasks => {
       for (const task of tasks) {
         task.nextRunAt = nextRunAt(task, now());
         if (task.runId) { task.enabled = false; task.status = 'failed'; task.lastError = '环境已恢复，请检查历史任务结果后手动重试。'; delete task.runId; delete task.runHostId; }

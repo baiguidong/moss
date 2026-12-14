@@ -109,6 +109,7 @@
         "filter": [
           "security/**/*.mjs",
           "cron-task-store.mjs",
+          "desktop-cron-expression.mjs",
           "message-context.mjs",
           "model-list.mjs",
           "model-context-options.mjs",
