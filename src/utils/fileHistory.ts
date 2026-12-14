@@ -5,6 +5,7 @@ import {
   chmod,
   copyFile,
   link,
+  lstat,
   mkdtemp,
   mkdir,
   readFile,
@@ -709,6 +710,11 @@ async function applySnapshot(
           `FileHistory: [Rewind] Restored ${filePath} from ${backupFileName}`,
         )
         filesChanged.push(filePath)
+      } else if (await isPathGone(filePath)) {
+        const backupPath = await resolveStoredBackupPath(backupFileName)
+        if (!(await pathExists(backupPath))) {
+          throw new Error(`File history backup not found: ${backupPath}`)
+        }
       }
     } catch (error) {
       logError(error)
@@ -719,6 +725,15 @@ async function applySnapshot(
     }
   }
   return filesChanged
+}
+
+async function isPathGone(filePath: string): Promise<boolean> {
+  try {
+    await lstat(filePath)
+    return false
+  } catch (error) {
+    return isENOENT(error) || getErrnoCode(error) === 'ENOTDIR'
+  }
 }
 
 /**

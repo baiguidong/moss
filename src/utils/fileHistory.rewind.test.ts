@@ -37,6 +37,24 @@ function backupName(filePath: string, version: number): string {
 }
 
 describe('file history rewind', () => {
+  test('requires the saved copy of a missing file only if the file existed at the checkpoint', async () => {
+    const messageId = randomUUID()
+    const file = join(root, 'absent-at-rewind.txt')
+    const backup = { backupFileName: backupName(file, 1) as string | null, version: 1, backupTime: new Date() }
+    const state: FileHistoryState = {
+      snapshots: [{ messageId, trackedFileBackups: { [file]: backup }, timestamp: new Date() }],
+      trackedFiles: new Set([file]),
+      snapshotSequence: 1,
+    }
+    await runWithSessionIdContext(asSessionId(randomUUID()), null, async () => {
+      const rewind = () => fileHistoryRewind(fn => { fn(state) }, messageId)
+      await expect(rewind()).rejects.toThrow('backup not found')
+      backup.backupFileName = null
+      expect(await rewind()).toEqual([])
+      expect(await Bun.file(file).exists()).toBe(false)
+    }, undefined, { MOSS_CONFIG_DIR: root, CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING: '1' })
+  })
+
   test('CLI resume finds earlier backups while desktop reads from its own session directory', async () => {
     const file = join(root, 'resume.txt')
     const sid = asSessionId(randomUUID())
