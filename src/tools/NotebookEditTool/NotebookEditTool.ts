@@ -446,10 +446,7 @@ export const NotebookEditTool = buildTool({
       const finalNewline = content.endsWith('\n') ? '\n' : ''
       const updatedContent = bom + jsonStringify(notebook, null, IPYNB_INDENT) + finalNewline
       writeTextContent(fullPath, updatedContent, encoding, lineEndings)
-      // Update readFileState with post-write mtime (matches FileEditTool/
-      // FileWriteTool). offset:undefined breaks FileReadTool's dedup match —
-      // without this, Read→NotebookEdit→Read in the same millisecond would
-      // return the file_unchanged stub against stale in-context content.
+      // Track the post-write contents and timestamp for subsequent edits.
       readFileState.set(fullPath, {
         content: updatedContent,
         timestamp: getFileModificationTime(fullPath),

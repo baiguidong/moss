@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test'
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, rm, utimes, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import sharp from 'sharp'
@@ -121,8 +121,18 @@ test('an oversized file can fit completely, and its opt-in cache cannot satisfy 
   ctx.fileReadingLimits = { maxSizeBytes: 100 }
   await writeFile(path, 'long text '.repeat(2000))
   expect((await read()).data).toMatchObject({ file: { numLines: 1 } })
-  expect((await read()).data.type).toBe('file_unchanged')
+  expect((await read()).data).toMatchObject({ type: 'text', file: { content: 'long text '.repeat(2000) } })
   await expect(read({ allow_large: false })).rejects.toThrow('maximum allowed size')
+})
+
+test('a repeated range reads current bytes even when length and mtime stay the same', async () => {
+  const stamp = new Date(1700000000000)
+  for (const content of ['one\nabc', 'two\nxyz']) {
+    await writeFile(path, content)
+    await utimes(path, stamp, stamp)
+    const { data } = await read({ offset: 2, limit: 1, allow_large: false })
+    expect(data).toMatchObject({ type: 'text', file: { content: content.slice(4), startLine: 2 } })
+  }
 })
 
 test('a long first line yields a UTF-8 prefix and identifies the missing part', async () => {
