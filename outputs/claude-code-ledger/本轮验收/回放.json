@@ -1,0 +1,3272 @@
+{
+  "date": "2026-12-14",
+  "host": "macOS arm64",
+  "native_windows": false,
+  "native_linux": false,
+  "source_sha256": {
+    "official_346_binary": "65f4f3b6c732e4207d2aec33a56242f7d56174de531c76ac7ac5af402dc62136",
+    "official_88_cli": "75c9611929d9a770fe2e3a393219d8b98f5de17fde539b2a7355c6db3fd2795f",
+    "changelog": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7"
+  },
+  "baseline": "91ac1cd7",
+  "product_head": "64b79465",
+  "rea": {
+    "rea-flags-346": {
+      "id": "ev_7beda6074b854f0a0223db6681c4e57d43d8838bce9a62b2f11337be6be7d9c9",
+      "version": "6.5.0",
+      "scenario": "fee39e66db6ea66b400ea31c860acd6bc1299998aeb6c3a42177a78e70d4dd7a",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      }
+    },
+    "rea-flags-88": {
+      "id": "ev_d7300266e0bfde0b2ecce587a50c63ae2f936ab0c1c2ee149d0164a9839b8432",
+      "version": "6.5.0",
+      "scenario": "d1762e2066ab2590c63cd5af8228b53c0137b4ae42906d9d2e0029213684849d",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      }
+    },
+    "rea-grep-346": {
+      "id": "ev_95efa87af27c4c7154056499eb2c9ee3312c0fcd581eb2e07df0249e702ac811",
+      "version": "6.5.0",
+      "scenario": "a4287c7d6c9864e4cc881a90e81656f14032053c260960450dee14c25d323f68",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      }
+    },
+    "rea-grep-88": {
+      "id": "ev_a315cba4db1da93ed71c930ed2a35c871f61379daa237d2e2ebe8997bfd2cb83",
+      "version": "6.5.0",
+      "scenario": "117a34ba5ece0ca59fd01ad339a764c37fa72d7275ea844cda873618e940a8bc",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      }
+    },
+    "rea-ids-346": {
+      "id": "ev_f82d73aa10e92aeed87a8ff6ca3b2874af996e79908fa6865791a77b8973cd5a",
+      "version": "6.5.0",
+      "scenario": "9a0a527556f07576ea03421b1876016e536f85e943ed6be9304503fbe1809986",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      }
+    },
+    "rea-mcp": {
+      "id": "ev_03a8b575609a28727ca9c8cd16fb703652e9fa8084bb0ff7bacbf2a0e3843a95",
+      "version": "6.5.0",
+      "scenario": "59db94419f902fca6563b3b463a503c8a91b2b0acbdd0e13d78e81f65dee5482",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      }
+    },
+    "rea-pairs": {
+      "id": "ev_84d771b7501af1b319e3601fb4152a7435a6410feda29245d95c7e22ce61562b",
+      "version": "6.5.0",
+      "scenario": "8c6ebeb1fd7f765586d96105cde22bf353c2abb7452a805303395fad96182afe",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      }
+    },
+    "rea-task-346": {
+      "id": "ev_ab79b62366f699ac7126e3df4659925a3472f1ee8a0be52f5af80da71101fae2",
+      "version": "6.5.0",
+      "scenario": "41907b392325d61c3286ddc0a06b9fc939556e12214cf576cda24c8cbc61ea52",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      }
+    },
+    "rea-task-88": {
+      "id": "ev_414d633a154977b59e39dc1365c7822860f389df51e073569168e7171a725955",
+      "version": "6.5.0",
+      "scenario": "277a729f794337d00fedd7b796525e172f8c569bf384fdff2d07d5f5e284aaf5",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      }
+    }
+  },
+  "runs": {
+    "88-task": {
+      "cases": {
+        "empty": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "No tasks found"
+        },
+        "add1": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #1 created successfully: test 1"
+        },
+        "add2": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #2 created successfully: test 2"
+        },
+        "add3": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #3 created successfully: test 3"
+        },
+        "add4": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #4 created successfully: test 4"
+        },
+        "add5": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #5 created successfully: test 5"
+        },
+        "add6": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #6 created successfully: test 6"
+        },
+        "add7": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #7 created successfully: test 7"
+        },
+        "add8": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #8 created successfully: test 8"
+        },
+        "add9": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #9 created successfully: test 9"
+        },
+        "add10": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #10 created successfully: test 10"
+        },
+        "add11": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #11 created successfully: test 11"
+        },
+        "add12": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #12 created successfully: test 12"
+        },
+        "full": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "#1 [pending] test 1\n#10 [pending] test 10\n#11 [pending] test 11\n#12 [pending] test 12\n#2 [pending] test 2\n#3 [pending] test 3\n#4 [pending] test 4\n#5 [pending] test 5\n#6 [pending] test 6\n#7 [pending] test 7\n#8 [pending] test 8\n#9 [pending] test 9"
+        },
+        "mark": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Updated task #3 status"
+        },
+        "delete": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Updated task #8 deleted"
+        },
+        "after": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "#1 [pending] test 1\n#10 [pending] test 10\n#11 [pending] test 11\n#12 [pending] test 12\n#2 [pending] test 2\n#3 [completed] test 3\n#4 [pending] test 4\n#5 [pending] test 5\n#6 [pending] test 6\n#7 [pending] test 7\n#9 [pending] test 9"
+        }
+      },
+      "issued": [
+        "empty",
+        "add1",
+        "add2",
+        "add3",
+        "add4",
+        "add5",
+        "add6",
+        "add7",
+        "add8",
+        "add9",
+        "add10",
+        "add11",
+        "add12",
+        "full",
+        "mark",
+        "delete",
+        "after"
+      ],
+      "grep_type_schema": {
+        "description": "File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than include for standard file types.",
+        "type": "string"
+      },
+      "history": {},
+      "hooks": [
+        {
+          "event": "PreToolUse",
+          "tool": "TaskUpdate",
+          "input": {
+            "taskId": "3",
+            "status": "completed"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "TaskUpdate",
+          "input": {
+            "taskId": "3",
+            "status": "completed"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "TaskUpdate",
+          "input": {
+            "taskId": "8",
+            "status": "deleted"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "TaskUpdate",
+          "input": {
+            "taskId": "8",
+            "status": "deleted"
+          }
+        }
+      ]
+    },
+    "346-task": {
+      "cases": {
+        "empty": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "No tasks found\n\n"
+        },
+        "add1": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #1 created successfully: test 1\n\n"
+        },
+        "add2": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #2 created successfully: test 2\n\n"
+        },
+        "add3": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #3 created successfully: test 3\n\n"
+        },
+        "add4": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #4 created successfully: test 4\n\n"
+        },
+        "add5": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #5 created successfully: test 5\n\n"
+        },
+        "add6": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #6 created successfully: test 6\n\n"
+        },
+        "add7": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #7 created successfully: test 7\n\n"
+        },
+        "add8": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #8 created successfully: test 8\n\n"
+        },
+        "add9": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #9 created successfully: test 9\n\n"
+        },
+        "add10": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #10 created successfully: test 10\n\n"
+        },
+        "add11": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #11 created successfully: test 11\n\n"
+        },
+        "add12": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #12 created successfully: test 12\n\n"
+        },
+        "full": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "#1 [pending] test 1\n#2 [pending] test 2\n#3 [pending] test 3\n#4 [pending] test 4\n#5 [pending] test 5\n#6 [pending] test 6\n#7 [pending] test 7\n#8 [pending] test 8\n#9 [pending] test 9\n#10 [pending] test 10\n#11 [pending] test 11\n#12 [pending] test 12\n\n"
+        },
+        "mark": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Updated task #3 status\n\n"
+        },
+        "delete": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Updated task #8 deleted\n\n"
+        },
+        "after": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "#1 [pending] test 1\n#2 [pending] test 2\n#3 [completed] test 3\n#4 [pending] test 4\n#5 [pending] test 5\n#6 [pending] test 6\n#7 [pending] test 7\n#9 [pending] test 9\n#10 [pending] test 10\n#11 [pending] test 11\n#12 [pending] test 12\n\n"
+        }
+      },
+      "issued": [
+        "empty",
+        "add1",
+        "add2",
+        "add3",
+        "add4",
+        "add5",
+        "add6",
+        "add7",
+        "add8",
+        "add9",
+        "add10",
+        "add11",
+        "add12",
+        "full",
+        "mark",
+        "delete",
+        "after"
+      ],
+      "grep_type_schema": {
+        "description": "File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than glob for standard file types.",
+        "type": "string"
+      },
+      "history": {},
+      "hooks": [
+        {
+          "event": "PreToolUse",
+          "tool": "TaskUpdate",
+          "input": {
+            "taskId": "3",
+            "status": "completed"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "TaskUpdate",
+          "input": {
+            "taskId": "3",
+            "status": "completed"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "TaskUpdate",
+          "input": {
+            "taskId": "8",
+            "status": "deleted"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "TaskUpdate",
+          "input": {
+            "taskId": "8",
+            "status": "deleted"
+          }
+        }
+      ]
+    },
+    "before-task": {
+      "cases": {
+        "empty": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "No tasks found"
+        },
+        "add1": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #1 created successfully: test 1"
+        },
+        "add2": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #2 created successfully: test 2"
+        },
+        "add3": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #3 created successfully: test 3"
+        },
+        "add4": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #4 created successfully: test 4"
+        },
+        "add5": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #5 created successfully: test 5"
+        },
+        "add6": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #6 created successfully: test 6"
+        },
+        "add7": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #7 created successfully: test 7"
+        },
+        "add8": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #8 created successfully: test 8"
+        },
+        "add9": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #9 created successfully: test 9"
+        },
+        "add10": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #10 created successfully: test 10"
+        },
+        "add11": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #11 created successfully: test 11"
+        },
+        "add12": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #12 created successfully: test 12"
+        },
+        "full": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "#1 [pending] test 1\n#10 [pending] test 10\n#11 [pending] test 11\n#12 [pending] test 12\n#2 [pending] test 2\n#3 [pending] test 3\n#4 [pending] test 4\n#5 [pending] test 5\n#6 [pending] test 6\n#7 [pending] test 7\n#8 [pending] test 8\n#9 [pending] test 9"
+        },
+        "mark": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Updated task #3 status"
+        },
+        "delete": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Updated task #8 deleted"
+        },
+        "after": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "#1 [pending] test 1\n#10 [pending] test 10\n#11 [pending] test 11\n#12 [pending] test 12\n#2 [pending] test 2\n#3 [completed] test 3\n#4 [pending] test 4\n#5 [pending] test 5\n#6 [pending] test 6\n#7 [pending] test 7\n#9 [pending] test 9"
+        }
+      },
+      "issued": [
+        "empty",
+        "add1",
+        "add2",
+        "add3",
+        "add4",
+        "add5",
+        "add6",
+        "add7",
+        "add8",
+        "add9",
+        "add10",
+        "add11",
+        "add12",
+        "full",
+        "mark",
+        "delete",
+        "after"
+      ],
+      "grep_type_schema": {
+        "description": "File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than include for standard file types.",
+        "type": "string"
+      },
+      "history": {},
+      "hooks": [
+        {
+          "event": "PreToolUse",
+          "tool": "TaskUpdate",
+          "input": {
+            "taskId": "3",
+            "status": "completed"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "TaskUpdate",
+          "input": {
+            "taskId": "3",
+            "status": "completed"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "TaskUpdate",
+          "input": {
+            "taskId": "8",
+            "status": "deleted"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "TaskUpdate",
+          "input": {
+            "taskId": "8",
+            "status": "deleted"
+          }
+        }
+      ]
+    },
+    "desktop-task": {
+      "cases": {
+        "empty": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "No tasks found"
+        },
+        "add1": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #1 created successfully: test 1"
+        },
+        "add2": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #2 created successfully: test 2"
+        },
+        "add3": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #3 created successfully: test 3"
+        },
+        "add4": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #4 created successfully: test 4"
+        },
+        "add5": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #5 created successfully: test 5"
+        },
+        "add6": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #6 created successfully: test 6"
+        },
+        "add7": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #7 created successfully: test 7"
+        },
+        "add8": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #8 created successfully: test 8"
+        },
+        "add9": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #9 created successfully: test 9"
+        },
+        "add10": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #10 created successfully: test 10"
+        },
+        "add11": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #11 created successfully: test 11"
+        },
+        "add12": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #12 created successfully: test 12"
+        },
+        "full": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "#1 [pending] test 1\n#2 [pending] test 2\n#3 [pending] test 3\n#4 [pending] test 4\n#5 [pending] test 5\n#6 [pending] test 6\n#7 [pending] test 7\n#8 [pending] test 8\n#9 [pending] test 9\n#10 [pending] test 10\n#11 [pending] test 11\n#12 [pending] test 12"
+        },
+        "mark": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Updated task #3 status"
+        },
+        "delete": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Updated task #8 deleted"
+        },
+        "after": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "#1 [pending] test 1\n#2 [pending] test 2\n#3 [completed] test 3\n#4 [pending] test 4\n#5 [pending] test 5\n#6 [pending] test 6\n#7 [pending] test 7\n#9 [pending] test 9\n#10 [pending] test 10\n#11 [pending] test 11\n#12 [pending] test 12"
+        }
+      },
+      "issued": [
+        "empty",
+        "add1",
+        "add2",
+        "add3",
+        "add4",
+        "add5",
+        "add6",
+        "add7",
+        "add8",
+        "add9",
+        "add10",
+        "add11",
+        "add12",
+        "full",
+        "mark",
+        "delete",
+        "after"
+      ],
+      "grep_type_schema": {
+        "description": "File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than include for standard file types.",
+        "type": "string"
+      },
+      "history": {
+        "empty": {},
+        "add1": {
+          "subject": "test 1",
+          "description": "local ordering fixture"
+        },
+        "add2": {
+          "subject": "test 2",
+          "description": "local ordering fixture"
+        },
+        "add3": {
+          "subject": "test 3",
+          "description": "local ordering fixture"
+        },
+        "add4": {
+          "subject": "test 4",
+          "description": "local ordering fixture"
+        },
+        "add5": {
+          "subject": "test 5",
+          "description": "local ordering fixture"
+        },
+        "add6": {
+          "subject": "test 6",
+          "description": "local ordering fixture"
+        },
+        "add7": {
+          "subject": "test 7",
+          "description": "local ordering fixture"
+        },
+        "add8": {
+          "subject": "test 8",
+          "description": "local ordering fixture"
+        },
+        "add9": {
+          "subject": "test 9",
+          "description": "local ordering fixture"
+        },
+        "add10": {
+          "subject": "test 10",
+          "description": "local ordering fixture"
+        },
+        "add11": {
+          "subject": "test 11",
+          "description": "local ordering fixture"
+        },
+        "add12": {
+          "subject": "test 12",
+          "description": "local ordering fixture"
+        },
+        "full": {},
+        "mark": {
+          "taskId": "3",
+          "status": "completed"
+        },
+        "delete": {
+          "taskId": "8",
+          "status": "deleted"
+        },
+        "after": {}
+      },
+      "hooks": [
+        {
+          "event": "PreToolUse",
+          "tool": "TaskUpdate",
+          "input": {
+            "taskId": "3",
+            "status": "completed"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "TaskUpdate",
+          "input": {
+            "taskId": "3",
+            "status": "completed"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "TaskUpdate",
+          "input": {
+            "taskId": "8",
+            "status": "deleted"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "TaskUpdate",
+          "input": {
+            "taskId": "8",
+            "status": "deleted"
+          }
+        }
+      ]
+    },
+    "346-ids": {
+      "cases": {
+        "seed": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #1 created successfully: seed\n\n"
+        },
+        "legacy": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "#1 [pending] seed\n#2 [pending] id 2\n#10 [pending] id 10\n#11 [pending] id 11\n#20 [pending] id 20\n\n"
+        }
+      },
+      "issued": [
+        "seed",
+        "legacy"
+      ],
+      "grep_type_schema": {
+        "description": "File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than glob for standard file types.",
+        "type": "string"
+      },
+      "history": {},
+      "hooks": []
+    },
+    "desktop-ids": {
+      "cases": {
+        "seed": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Task #1 created successfully: seed"
+        },
+        "legacy": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "#1 [pending] seed\n#002 [pending] id 002\n#02 [pending] id 02\n#2 [pending] id 2\n#3x [pending] id 3x\n#010 [pending] id 010\n#10 [pending] id 10\n#11 [pending] id 11\n#20 [pending] id 20\n#a [pending] id a\n#A1 [pending] id A1\n#x2 [pending] id x2\n#x10 [pending] id x10\n#z [pending] id z"
+        }
+      },
+      "issued": [
+        "seed",
+        "legacy"
+      ],
+      "grep_type_schema": {
+        "description": "File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than glob for standard file types.",
+        "type": "string"
+      },
+      "history": {
+        "seed": {
+          "subject": "seed",
+          "description": "local ordering fixture"
+        },
+        "legacy": {}
+      },
+      "hooks": []
+    },
+    "88-flags": {
+      "cases": {
+        "plain": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Found 2 files\nb.txt\na.txt"
+        },
+        "list": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-l` was provided</tool_use_error>"
+        },
+        "counts": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        },
+        "recursive": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-r` was provided</tool_use_error>"
+        },
+        "both": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issues:\nAn unexpected parameter `-l` was provided\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        },
+        "selected": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        },
+        "false": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        },
+        "text": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        },
+        "numeric": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        },
+        "bad": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>\n\n"
+        },
+        "unknown": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-z` was provided</tool_use_error>"
+        },
+        "text-list": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-l` was provided</tool_use_error>"
+        },
+        "false-list": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-l` was provided</tool_use_error>"
+        },
+        "null": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-r` was provided</tool_use_error>"
+        },
+        "negate": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-r` was provided</tool_use_error>"
+        },
+        "explicit-false": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-r` was provided</tool_use_error>"
+        },
+        "strange-list": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-l` was provided</tool_use_error>"
+        },
+        "upper": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-R` was provided</tool_use_error>"
+        }
+      },
+      "issued": [
+        "plain",
+        "list",
+        "counts",
+        "recursive",
+        "both",
+        "selected",
+        "false",
+        "text",
+        "numeric",
+        "bad",
+        "unknown",
+        "text-list",
+        "false-list",
+        "null",
+        "negate",
+        "explicit-false",
+        "strange-list",
+        "upper"
+      ],
+      "grep_type_schema": {
+        "description": "File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than include for standard file types.",
+        "type": "string"
+      },
+      "history": {},
+      "hooks": [
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        }
+      ]
+    },
+    "346-flags": {
+      "cases": {
+        "plain": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Found 2 files\nb.txt\na.txt\n\n"
+        },
+        "list": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Found 2 files\nb.txt\na.txt\n\nNote: `-l` is not a Grep parameter and was read as `output_mode: \"files_with_matches\"`.\n\n"
+        },
+        "counts": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "a.txt:2\nb.txt:1\n\nFound 3 total occurrences across 2 files.\n\nNote: `-c` is not a Grep parameter and was read as `output_mode: \"count\"`.\n\n"
+        },
+        "recursive": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Found 2 files\nb.txt\na.txt\n\nNote: `-r` was ignored: Grep always searches a directory recursively.\n\n"
+        },
+        "both": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issues:\nAn unexpected parameter `-l` was provided\nAn unexpected parameter `-c` was provided</tool_use_error>\n\n"
+        },
+        "selected": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>\n\n"
+        },
+        "false": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>\n\n"
+        },
+        "text": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "a.txt:2\nb.txt:1\n\nFound 3 total occurrences across 2 files.\n\nNote: `-c` is not a Grep parameter and was read as `output_mode: \"count\"`.\n\n"
+        },
+        "numeric": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>\n\n"
+        },
+        "bad": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>\n\n"
+        },
+        "unknown": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-z` was provided</tool_use_error>\n\n"
+        },
+        "text-list": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-l` was provided</tool_use_error>\n\n"
+        },
+        "false-list": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-l` was provided</tool_use_error>\n\n"
+        },
+        "null": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-r` was provided</tool_use_error>\n\n"
+        },
+        "negate": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-r` was provided</tool_use_error>\n\n"
+        },
+        "explicit-false": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-r` was provided</tool_use_error>\n\n"
+        },
+        "strange-list": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-l` was provided</tool_use_error>\n\n"
+        },
+        "upper": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-R` was provided</tool_use_error>\n\n"
+        }
+      },
+      "issued": [
+        "plain",
+        "list",
+        "counts",
+        "recursive",
+        "both",
+        "selected",
+        "false",
+        "text",
+        "numeric",
+        "bad",
+        "unknown",
+        "text-list",
+        "false-list",
+        "null",
+        "negate",
+        "explicit-false",
+        "strange-list",
+        "upper"
+      ],
+      "grep_type_schema": {
+        "description": "File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than glob for standard file types.",
+        "type": "string"
+      },
+      "history": {},
+      "hooks": [
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "files_with_matches"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "files_with_matches"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        }
+      ]
+    },
+    "before-flags": {
+      "cases": {
+        "plain": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Showing 2 of 2 matching files\nb.txt\na.txt"
+        },
+        "list": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-l` was provided</tool_use_error>"
+        },
+        "counts": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        },
+        "recursive": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-r` was provided</tool_use_error>"
+        },
+        "both": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issues:\nAn unexpected parameter `-l` was provided\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        },
+        "selected": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        },
+        "false": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        },
+        "text": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        },
+        "numeric": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        },
+        "bad": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>\n\n"
+        },
+        "unknown": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-z` was provided</tool_use_error>"
+        },
+        "text-list": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-l` was provided</tool_use_error>"
+        },
+        "false-list": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-l` was provided</tool_use_error>"
+        },
+        "null": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-r` was provided</tool_use_error>"
+        },
+        "negate": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-r` was provided</tool_use_error>"
+        },
+        "explicit-false": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-r` was provided</tool_use_error>"
+        },
+        "strange-list": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-l` was provided</tool_use_error>"
+        },
+        "upper": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-R` was provided</tool_use_error>"
+        }
+      },
+      "issued": [
+        "plain",
+        "list",
+        "counts",
+        "recursive",
+        "both",
+        "selected",
+        "false",
+        "text",
+        "numeric",
+        "bad",
+        "unknown",
+        "text-list",
+        "false-list",
+        "null",
+        "negate",
+        "explicit-false",
+        "strange-list",
+        "upper"
+      ],
+      "grep_type_schema": {
+        "description": "File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than include for standard file types.",
+        "type": "string"
+      },
+      "history": {},
+      "hooks": [
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        }
+      ]
+    },
+    "desktop-flags": {
+      "cases": {
+        "plain": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Showing 2 of 2 matching files\nb.txt\na.txt"
+        },
+        "list": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Showing 2 of 2 matching files\nb.txt\na.txt\n\nNote: `-l` is not a Grep parameter and was read as `output_mode: \"files_with_matches\"`."
+        },
+        "counts": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "a.txt:2\nb.txt:1\n\nShown: 3 matching lines across 2 files. Total: 3 matching lines across 2 files.\n\nNote: `-c` is not a Grep parameter and was read as `output_mode: \"count\"`."
+        },
+        "recursive": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Showing 2 of 2 matching files\nb.txt\na.txt\n\nNote: `-r` was ignored: Grep always searches a directory recursively."
+        },
+        "both": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issues:\nAn unexpected parameter `-l` was provided\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        },
+        "selected": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        },
+        "false": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        },
+        "text": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "a.txt:2\nb.txt:1\n\nShown: 3 matching lines across 2 files. Total: 3 matching lines across 2 files.\n\nNote: `-c` is not a Grep parameter and was read as `output_mode: \"count\"`."
+        },
+        "numeric": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        },
+        "bad": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>\n\n"
+        },
+        "unknown": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-z` was provided</tool_use_error>"
+        },
+        "text-list": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-l` was provided</tool_use_error>"
+        },
+        "false-list": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-l` was provided</tool_use_error>"
+        },
+        "null": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-r` was provided</tool_use_error>"
+        },
+        "negate": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-r` was provided</tool_use_error>"
+        },
+        "explicit-false": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-r` was provided</tool_use_error>"
+        },
+        "strange-list": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-l` was provided</tool_use_error>"
+        },
+        "upper": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-R` was provided</tool_use_error>"
+        }
+      },
+      "issued": [
+        "plain",
+        "list",
+        "counts",
+        "recursive",
+        "both",
+        "selected",
+        "false",
+        "text",
+        "numeric",
+        "bad",
+        "unknown",
+        "text-list",
+        "false-list",
+        "null",
+        "negate",
+        "explicit-false",
+        "strange-list",
+        "upper"
+      ],
+      "grep_type_schema": {
+        "description": "File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than include for standard file types.",
+        "type": "string"
+      },
+      "history": {
+        "plain": {
+          "pattern": "TOKEN",
+          "path": "<workspace>"
+        },
+        "list": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-l": true
+        },
+        "counts": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": true
+        },
+        "recursive": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-r": true
+        },
+        "both": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-l": true,
+          "-c": true
+        },
+        "selected": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "output_mode": "content",
+          "-c": true
+        },
+        "false": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": false
+        },
+        "text": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": "true"
+        },
+        "numeric": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": 1
+        },
+        "bad": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": "arbitrary"
+        },
+        "unknown": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-z": true
+        },
+        "text-list": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-l": "false"
+        },
+        "false-list": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-l": false
+        },
+        "null": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-r": null
+        },
+        "negate": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-r": false
+        },
+        "explicit-false": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "output_mode": "content",
+          "-r": false
+        },
+        "strange-list": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-l": "bad"
+        },
+        "upper": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-R": true
+        }
+      },
+      "hooks": [
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "files_with_matches"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "files_with_matches"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        }
+      ]
+    },
+    "346-pairs": {
+      "cases": {
+        "r-c": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "a.txt:2\nb.txt:1\n\nFound 3 total occurrences across 2 files.\n\nNote: `-c` is not a Grep parameter and was read as `output_mode: \"count\"`. `-r` was ignored: Grep always searches a directory recursively.\n\n"
+        },
+        "r-l": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Found 2 files\nb.txt\na.txt\n\nNote: `-l` is not a Grep parameter and was read as `output_mode: \"files_with_matches\"`. `-r` was ignored: Grep always searches a directory recursively.\n\n"
+        },
+        "l-r": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Found 2 files\nb.txt\na.txt\n\nNote: `-l` is not a Grep parameter and was read as `output_mode: \"files_with_matches\"`. `-r` was ignored: Grep always searches a directory recursively.\n\n"
+        },
+        "c-r": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "a.txt:2\nb.txt:1\n\nFound 3 total occurrences across 2 files.\n\nNote: `-c` is not a Grep parameter and was read as `output_mode: \"count\"`. `-r` was ignored: Grep always searches a directory recursively.\n\n"
+        },
+        "r-mode": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "a.txt:1:TOKEN one\na.txt:2:TOKEN two\nb.txt:1:TOKEN three\n\nNote: `-r` was ignored: Grep always searches a directory recursively.\n\n"
+        },
+        "mode-null": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issues:\nAn unexpected parameter `-c` was provided\nThe parameter `output_mode` is invalid: Invalid option: expected one of \"content\"|\"files_with_matches\"|\"count\"</tool_use_error>\n\n"
+        },
+        "same": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "a.txt:2\nb.txt:1\n\nFound 3 total occurrences across 2 files.\n\nNote: `-c` repeated `output_mode` and was ignored.\n\n"
+        },
+        "none": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "No matches found\n\nFound 0 total occurrences across 0 files.\n\nNote: `-c` is not a Grep parameter and was read as `output_mode: \"count\"`.\n\n"
+        },
+        "badglob": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "Search failed — ripgrep rejected the pattern, glob, or file type without searching:\nrg: unrecognized file type: not_a_type\n\n"
+        },
+        "c-other": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issues:\nAn unexpected parameter `-c` was provided\nAn unexpected parameter `-z` was provided</tool_use_error>\n\n"
+        },
+        "missing-pattern": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issues:\nAn unexpected parameter `-r` was provided\nThe parameter `pattern` type is expected as `string` but provided as `null`</tool_use_error>\n\n"
+        },
+        "upper-true": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>\n\n"
+        },
+        "r-text": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Found 2 files\nb.txt\na.txt\n\nNote: `-r` was ignored: Grep always searches a directory recursively.\n\n"
+        },
+        "numeric-string": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>\n\n"
+        },
+        "yes": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>\n\n"
+        },
+        "space-true": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>\n\n"
+        }
+      },
+      "issued": [
+        "r-c",
+        "r-l",
+        "l-r",
+        "c-r",
+        "r-mode",
+        "mode-null",
+        "same",
+        "none",
+        "badglob",
+        "c-other",
+        "missing-pattern",
+        "upper-true",
+        "r-text",
+        "numeric-string",
+        "yes",
+        "space-true"
+      ],
+      "grep_type_schema": {
+        "description": "File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than glob for standard file types.",
+        "type": "string"
+      },
+      "history": {
+        "r-c": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-r": true,
+          "-c": true
+        },
+        "r-l": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-r": true,
+          "-l": true
+        },
+        "l-r": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-l": true,
+          "-r": true
+        },
+        "c-r": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": "true",
+          "-r": "true"
+        },
+        "r-mode": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-r": true,
+          "output_mode": "content"
+        },
+        "mode-null": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": true,
+          "output_mode": null
+        },
+        "same": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": true,
+          "output_mode": "count"
+        },
+        "none": {
+          "pattern": "MISSING",
+          "path": "<workspace>",
+          "-c": true
+        },
+        "badglob": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": true,
+          "type": "not_a_type"
+        },
+        "c-other": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": true,
+          "-z": true
+        },
+        "missing-pattern": {
+          "pattern": null,
+          "path": "<workspace>",
+          "-r": true
+        },
+        "upper-true": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": "TRUE"
+        },
+        "r-text": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-r": "true"
+        },
+        "numeric-string": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": "1"
+        },
+        "yes": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": "yes"
+        },
+        "space-true": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": " true "
+        }
+      },
+      "hooks": [
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "files_with_matches"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "files_with_matches"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "files_with_matches"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "files_with_matches"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "content"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "content"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "MISSING",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "MISSING",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count",
+            "type": "not_a_type"
+          }
+        },
+        {
+          "event": "PostToolUseFailure",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count",
+            "type": "not_a_type"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        }
+      ]
+    },
+    "desktop-pairs": {
+      "cases": {
+        "r-c": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "a.txt:2\nb.txt:1\n\nShown: 3 matching lines across 2 files. Total: 3 matching lines across 2 files.\n\nNote: `-c` is not a Grep parameter and was read as `output_mode: \"count\"`. `-r` was ignored: Grep always searches a directory recursively."
+        },
+        "r-l": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Showing 2 of 2 matching files\nb.txt\na.txt\n\nNote: `-l` is not a Grep parameter and was read as `output_mode: \"files_with_matches\"`. `-r` was ignored: Grep always searches a directory recursively."
+        },
+        "l-r": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Showing 2 of 2 matching files\nb.txt\na.txt\n\nNote: `-l` is not a Grep parameter and was read as `output_mode: \"files_with_matches\"`. `-r` was ignored: Grep always searches a directory recursively."
+        },
+        "c-r": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "a.txt:2\nb.txt:1\n\nShown: 3 matching lines across 2 files. Total: 3 matching lines across 2 files.\n\nNote: `-c` is not a Grep parameter and was read as `output_mode: \"count\"`. `-r` was ignored: Grep always searches a directory recursively."
+        },
+        "r-mode": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "a.txt:1:TOKEN one\na.txt:2:TOKEN two\nb.txt:1:TOKEN three\n[Showing 3 of 3 output lines.]\n\nNote: `-r` was ignored: Grep always searches a directory recursively."
+        },
+        "mode-null": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        },
+        "same": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "a.txt:2\nb.txt:1\n\nShown: 3 matching lines across 2 files. Total: 3 matching lines across 2 files.\n\nNote: `-c` repeated `output_mode` and was ignored."
+        },
+        "none": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "No matches found\n\nShown: 0 matching lines across 0 files. Total: 0 matching lines across 0 files.\n\nNote: `-c` is not a Grep parameter and was read as `output_mode: \"count\"`."
+        },
+        "badglob": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "Ripgrep search failed. The search did not complete; this does not mean there were no matches.\nrg: unrecognized file type: not_a_type"
+        },
+        "c-other": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issues:\nAn unexpected parameter `-c` was provided\nAn unexpected parameter `-z` was provided</tool_use_error>\n\n"
+        },
+        "missing-pattern": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issues:\nAn unexpected parameter `-r` was provided\nThe parameter `pattern` type is expected as `string` but provided as `null`</tool_use_error>"
+        },
+        "upper-true": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        },
+        "r-text": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Showing 2 of 2 matching files\nb.txt\na.txt\n\nNote: `-r` was ignored: Grep always searches a directory recursively."
+        },
+        "numeric-string": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        },
+        "yes": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        },
+        "space-true": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "<tool_use_error>InputValidationError: Grep failed due to the following issue:\nAn unexpected parameter `-c` was provided</tool_use_error>"
+        }
+      },
+      "issued": [
+        "r-c",
+        "r-l",
+        "l-r",
+        "c-r",
+        "r-mode",
+        "mode-null",
+        "same",
+        "none",
+        "badglob",
+        "c-other",
+        "missing-pattern",
+        "upper-true",
+        "r-text",
+        "numeric-string",
+        "yes",
+        "space-true"
+      ],
+      "grep_type_schema": {
+        "description": "File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than include for standard file types.",
+        "type": "string"
+      },
+      "history": {
+        "r-c": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-r": true,
+          "-c": true
+        },
+        "r-l": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-r": true,
+          "-l": true
+        },
+        "l-r": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-l": true,
+          "-r": true
+        },
+        "c-r": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": "true",
+          "-r": "true"
+        },
+        "r-mode": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-r": true,
+          "output_mode": "content"
+        },
+        "mode-null": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": true,
+          "output_mode": null
+        },
+        "same": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": true,
+          "output_mode": "count"
+        },
+        "none": {
+          "pattern": "MISSING",
+          "path": "<workspace>",
+          "-c": true
+        },
+        "badglob": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": true,
+          "type": "not_a_type"
+        },
+        "c-other": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": true,
+          "-z": true
+        },
+        "missing-pattern": {
+          "pattern": null,
+          "path": "<workspace>",
+          "-r": true
+        },
+        "upper-true": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": "TRUE"
+        },
+        "r-text": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-r": "true"
+        },
+        "numeric-string": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": "1"
+        },
+        "yes": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": "yes"
+        },
+        "space-true": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "-c": " true "
+        }
+      },
+      "hooks": [
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "files_with_matches"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "files_with_matches"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "files_with_matches"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "files_with_matches"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "content"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "content"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "MISSING",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "MISSING",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count",
+            "type": "not_a_type"
+          }
+        },
+        {
+          "event": "PostToolUseFailure",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count",
+            "type": "not_a_type"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        }
+      ]
+    },
+    "88-grep": {
+      "cases": {
+        "base": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Found 2 files\nb.js\na.txt"
+        },
+        "filter": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Found 1 file\na.txt"
+        },
+        "type": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Found 1 file\nb.js"
+        },
+        "count": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "b.js:1\na.txt:1\n\nFound 2 total occurrences across 2 files."
+        },
+        "page": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "No matches found\n\n[Showing results with pagination = offset: 10]"
+        },
+        "newlines": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "No files found"
+        },
+        "multiline": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Found 1 file\na.txt"
+        }
+      },
+      "issued": [
+        "base",
+        "filter",
+        "type",
+        "count",
+        "page",
+        "newlines",
+        "multiline"
+      ],
+      "grep_type_schema": {
+        "description": "File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than include for standard file types.",
+        "type": "string"
+      },
+      "history": {},
+      "hooks": [
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "glob": "*.txt"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "glob": "*.txt"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "type": "js"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "type": "js"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "content",
+            "offset": 10
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "content",
+            "offset": 10
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN\nX",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN\nX",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN\nX",
+            "path": "<workspace>",
+            "multiline": true
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN\nX",
+            "path": "<workspace>",
+            "multiline": true
+          }
+        }
+      ]
+    },
+    "346-grep": {
+      "cases": {
+        "base": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Found 2 files\nb.js\na.txt\n\n"
+        },
+        "filter": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Found 1 file\na.txt\n\n"
+        },
+        "type": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Found 1 file\nb.js\n\n"
+        },
+        "count": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "a.txt:1\nb.js:1\n\nFound 2 total occurrences across 2 files.\n\n"
+        },
+        "page": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "No entries at this offset\n\n[Showing results with pagination = offset: 10]\n\n"
+        },
+        "newlines": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "Search failed — ripgrep rejected the pattern, glob, or file type without searching:\nrg: the literal \"\\n\" is not allowed in a regex\n\nSet multiline: true to match across lines.\n\n"
+        },
+        "multiline": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Found 1 file\na.txt\n\n"
+        }
+      },
+      "issued": [
+        "base",
+        "filter",
+        "type",
+        "count",
+        "page",
+        "newlines",
+        "multiline"
+      ],
+      "grep_type_schema": {
+        "description": "File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than glob for standard file types.",
+        "type": "string"
+      },
+      "history": {},
+      "hooks": [
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "glob": "*.txt"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "glob": "*.txt"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "type": "js"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "type": "js"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "content",
+            "offset": 10
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "content",
+            "offset": 10
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN\nX",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PostToolUseFailure",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN\nX",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN\nX",
+            "path": "<workspace>",
+            "multiline": true
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN\nX",
+            "path": "<workspace>",
+            "multiline": true
+          }
+        }
+      ]
+    },
+    "before-grep": {
+      "cases": {
+        "base": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Showing 2 of 2 matching files\nb.js\na.txt"
+        },
+        "filter": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Showing 1 of 1 matching files\na.txt"
+        },
+        "type": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Showing 1 of 1 matching files\nb.js"
+        },
+        "count": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "a.txt:1\nb.js:1\n\nShown: 2 matching lines across 2 files. Total: 2 matching lines across 2 files."
+        },
+        "page": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "No results on this page.\n\n[Showing results with pagination = offset: 10]\n[Showing 0 of 2 output lines.]"
+        },
+        "newlines": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "Ripgrep search failed. The search did not complete; this does not mean there were no matches.\nrg: the literal \"\\n\" is not allowed in a regex\n\nConsider enabling multiline mode with the --multiline flag (or -U for short).\nWhen multiline mode is enabled, new line characters can be matched."
+        },
+        "multiline": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Showing 1 of 1 matching files\na.txt"
+        }
+      },
+      "issued": [
+        "base",
+        "filter",
+        "type",
+        "count",
+        "page",
+        "newlines",
+        "multiline"
+      ],
+      "grep_type_schema": {
+        "description": "File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than include for standard file types.",
+        "type": "string"
+      },
+      "history": {},
+      "hooks": [
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "glob": "*.txt"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "glob": "*.txt"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "type": "js"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "type": "js"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "content",
+            "offset": 10
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "content",
+            "offset": 10
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN\nX",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PostToolUseFailure",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN\nX",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN\nX",
+            "path": "<workspace>",
+            "multiline": true
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN\nX",
+            "path": "<workspace>",
+            "multiline": true
+          }
+        }
+      ]
+    },
+    "desktop-grep": {
+      "cases": {
+        "base": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Showing 2 of 2 matching files\nb.js\na.txt"
+        },
+        "filter": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Showing 1 of 1 matching files\na.txt"
+        },
+        "type": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Showing 1 of 1 matching files\nb.js"
+        },
+        "count": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "a.txt:1\nb.js:1\n\nShown: 2 matching lines across 2 files. Total: 2 matching lines across 2 files."
+        },
+        "page": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "No results on this page.\n\n[Showing results with pagination = offset: 10]\n[Showing 0 of 2 output lines.]"
+        },
+        "newlines": {
+          "image_types": [],
+          "imgs": [],
+          "error": true,
+          "detail": "Ripgrep search failed. The search did not complete; this does not mean there were no matches.\nrg: the literal \"\\n\" is not allowed in a regex\n\nConsider enabling multiline mode with the --multiline flag (or -U for short).\nWhen multiline mode is enabled, new line characters can be matched."
+        },
+        "multiline": {
+          "image_types": [],
+          "imgs": [],
+          "error": false,
+          "detail": "Showing 1 of 1 matching files\na.txt"
+        }
+      },
+      "issued": [
+        "base",
+        "filter",
+        "type",
+        "count",
+        "page",
+        "newlines",
+        "multiline"
+      ],
+      "grep_type_schema": {
+        "description": "File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than glob for standard file types.",
+        "type": "string"
+      },
+      "history": {
+        "base": {
+          "pattern": "TOKEN",
+          "path": "<workspace>"
+        },
+        "filter": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "glob": "*.txt"
+        },
+        "type": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "type": "js"
+        },
+        "count": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "output_mode": "count"
+        },
+        "page": {
+          "pattern": "TOKEN",
+          "path": "<workspace>",
+          "output_mode": "content",
+          "offset": 10
+        },
+        "newlines": {
+          "pattern": "TOKEN\nX",
+          "path": "<workspace>"
+        },
+        "multiline": {
+          "pattern": "TOKEN\nX",
+          "path": "<workspace>",
+          "multiline": true
+        }
+      },
+      "hooks": [
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "glob": "*.txt"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "glob": "*.txt"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "type": "js"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "type": "js"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "count"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "content",
+            "offset": 10
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN",
+            "path": "<workspace>",
+            "output_mode": "content",
+            "offset": 10
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN\nX",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PostToolUseFailure",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN\nX",
+            "path": "<workspace>"
+          }
+        },
+        {
+          "event": "PreToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN\nX",
+            "path": "<workspace>",
+            "multiline": true
+          }
+        },
+        {
+          "event": "PostToolUse",
+          "tool": "Grep",
+          "input": {
+            "pattern": "TOKEN\nX",
+            "path": "<workspace>",
+            "multiline": true
+          }
+        }
+      ]
+    }
+  },
+  "types_diagnostic_count": {
+    "baseline": 4146,
+    "head": 4146,
+    "added_by_file_and_code": 0
+  }
+}
