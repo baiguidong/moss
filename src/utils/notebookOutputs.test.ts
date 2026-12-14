@@ -1,0 +1,31 @@
+import { expect, test } from 'bun:test'
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { mapNotebookCellsToToolResult, readNotebook } from './notebook.js'
+
+async function readOutputs(outputs: unknown[]) {
+  const dir = await mkdtemp(join(tmpdir(), 'moss-notebook-output-'))
+  const file = join(dir, 'example.ipynb')
+  try {
+    await writeFile(file, JSON.stringify({
+      metadata: {}, cells: [{ cell_type: 'code', id: 'example', source: 'example()', outputs }],
+    }))
+    const cells = await readNotebook(file)
+    const block = mapNotebookCellsToToolResult(cells, 'read')
+    if (!Array.isArray(block.content)) throw new Error('Expected notebook blocks')
+    return { cells, blocks: block.content }
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+}
+
+test('unknown notebook outputs retain known output and add one notice per affected cell', async () => {
+  const { blocks } = await readOutputs([
+    { output_type: 'future' }, { output_type: 'stream', text: 'known' }, { output_type: 'vendor' },
+  ])
+  expect(blocks).toHaveLength(1)
+  expect(blocks[0]).toMatchObject({
+    type: 'text', text: '<cell id="example">example()</cell id="example">\n\nknown\n\nOutputs of an unknown type are not shown.',
+  })
+})

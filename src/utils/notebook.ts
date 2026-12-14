@@ -154,8 +154,12 @@ function cellOutputToToolResult(output: NotebookCellSourceOutput) {
 
 function getToolResultFromCell(cell: NotebookCellSource) {
   const contentResult = cellContentToToolResult(cell)
-  const outputResults = cell.outputs?.flatMap(cellOutputToToolResult)
-  return [contentResult, ...(outputResults ?? [])]
+  const outputs: Array<NotebookCellSourceOutput | null | undefined> = cell.outputs ?? []
+  const results = outputs.flatMap(output => output ? cellOutputToToolResult(output) : [])
+  if (outputs.some(output => !output)) {
+    results.push({ type: 'text', text: '\nOutputs of an unknown type are not shown.' })
+  }
+  return [contentResult, ...results]
 }
 
 export function stripNotebookBOM(content: string): string {
