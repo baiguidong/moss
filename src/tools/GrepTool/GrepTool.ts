@@ -1,3 +1,5 @@
+import { dirname, relative, sep, isAbsolute } from 'node:path'
+import { splitGrepGlobs } from '../../utils/glob.js'
 import { z } from 'zod/v4'
 import type { ValidationResult } from '../../Tool.js'
 import { buildTool, type ToolDef } from '../../Tool.js'
@@ -412,32 +414,23 @@ export const GrepTool = buildTool({
       args.push('--type', type)
     }
 
-    if (glob) {
-      // Split on commas and spaces, but preserve patterns with braces
-      const globPatterns: string[] = []
-      const rawPatterns = glob.split(/\s+/)
-
-      for (const rawPattern of rawPatterns) {
-        // If pattern contains braces, don't split further
-        if (rawPattern.includes('{') && rawPattern.includes('}')) {
-          globPatterns.push(rawPattern)
-        } else {
-          // Split on commas for patterns without braces
-          globPatterns.push(...rawPattern.split(',').filter(Boolean))
-        }
-      }
-
-      for (const globPattern of globPatterns.filter(Boolean)) {
-        args.push('--glob', globPattern)
-      }
+    const searchDir = !path || (await getFsImplementation().stat(absolutePath)).isDirectory()
+      ? absolutePath : dirname(absolutePath)
+    const rules = getFileReadIgnorePatterns(getAppState().toolPermissionContext)
+    const workspace = getCwd()
+    const subdir = relative(workspace, searchDir)
+    // Keep workspace-scoped deny globs anchored at the workspace when searching a subfolder.
+    const keepRuleRoot = rules.size > 0 && subdir !== '..' && !subdir.startsWith('..' + sep) && !isAbsolute(subdir)
+    const globRoot = keepRuleRoot ? workspace : searchDir
+    const prefix = keepRuleRoot ? subdir.split(sep).join('/').replace(/[?*{}[\]\\]/g, '\\$&') : ''
+    for (const pattern of splitGrepGlobs(glob ?? '')) {
+      const negated = pattern.startsWith('!')
+      const body = negated ? pattern.slice(1) : pattern
+      const scoped = prefix && body.includes('/') ? '/' + prefix + '/' + body.replace(/^\//, '') : body
+      args.push('--glob', negated ? '!' + scoped : scoped)
     }
 
-    // Add ignore patterns
-    const appState = getAppState()
-    const ignorePatterns = normalizePatternsToPath(
-      getFileReadIgnorePatterns(appState.toolPermissionContext),
-      getCwd(),
-    )
+    const ignorePatterns = normalizePatternsToPath(rules, globRoot)
     for (const ignorePattern of ignorePatterns) {
       // Note: ripgrep only applies gitignore patterns relative to the working directory
       // So for non-absolute paths, we need to prefix them with '**'
@@ -455,7 +448,13 @@ export const GrepTool = buildTool({
     // We don't use AbortController for timeout to avoid interrupting the agent loop
     // If ripgrep times out, it throws RipgrepTimeoutError which propagates up
     // so Claude knows the search didn't complete (rather than thinking there were no matches)
-    const results = await ripGrep(args, absolutePath, abortController.signal)
+    const target = relative(globRoot, absolutePath)
+    const lines = await ripGrep(args, target ? '.' + sep + target : '.', abortController.signal, globRoot)
+    // Keep the absolute paths used by the result formatters and stat calls. Only
+    // prefix the filename; normalizing the entire line could alter matched text.
+    const rootPrefix = globRoot.endsWith(sep) ? globRoot : globRoot + sep
+    const results = lines.map(line => line === '--' ? line :
+      rootPrefix + (line.startsWith('.' + sep) ? line.slice(2) : line))
 
     if (output_mode === 'content') {
       // For content mode, results are the actual content lines

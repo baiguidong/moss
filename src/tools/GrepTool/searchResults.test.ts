@@ -1,9 +1,11 @@
 import { afterAll, afterEach, expect, test } from 'bun:test'
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { getEmptyToolPermissionContext, type ToolUseContext } from '../../Tool.js'
 import { runWithCwdOverride } from '../../utils/cwd.js'
+import { createAssistantMessage } from '../../utils/messages.js'
+import { hasPermissionsToUseTool } from '../../utils/permissions/permissions.js'
 import { ripGrep, RipgrepSearchError } from '../../utils/ripgrep.js'
 import { GrepTool } from './GrepTool.js'
 import { GlobTool } from '../GlobTool/GlobTool.js'
@@ -122,4 +124,20 @@ test('Glob reports the complete matching count before applying its display limit
   ))
   expect(data).toMatchObject({ numFiles: 1, totalMatches: 3, countIsComplete: true, truncated: true })
   expect(GlobTool.mapToolResultToToolResultBlockParam(data, 'glob').content).toContain('Showing 1 of 3')
+})
+
+test('rooted globs in a subdirectory still respect workspace read exclusions', async () => {
+  const root = await fixture()
+  const dir = join(root, 'src')
+  await mkdir(dir)
+  for (const name of ['visible.ts', 'excluded.ts']) await writeFile(join(dir, name), 'needle')
+  const toolPermissionContext = {
+    ...getEmptyToolPermissionContext(),
+    alwaysDenyRules: { session: ['Read(/src/excluded.ts)'] },
+  }
+  const ctx = { ...context(), getAppState: () => ({ toolPermissionContext }) } as ToolUseContext
+  const { data } = await runWithCwdOverride(root, () =>
+    GrepTool.call({ pattern: 'needle', path: dir, glob: './*.ts' }, ctx,
+      hasPermissionsToUseTool, createAssistantMessage({ content: [] })))
+  expect(data.filenames).toEqual(['src/visible.ts'])
 })

@@ -128,6 +128,7 @@ function ripGrepRaw(
     stderr: string,
   ) => void,
   singleThread = false,
+  cwd?: string,
 ): ChildProcess {
   // NB: When running interactively, ripgrep does not require a path as its last
   // argument, but when run non-interactively, it will hang unless a path or file
@@ -146,6 +147,7 @@ function ripGrepRaw(
   if (argv0) {
     const child = spawn(rgPath, fullArgs, {
       argv0,
+      cwd,
       signal: abortSignal,
       // Prevent visible console window on Windows (no-op on other platforms)
       windowsHide: true,
@@ -236,6 +238,7 @@ function ripGrepRaw(
     rgPath,
     fullArgs,
     {
+      cwd,
       maxBuffer: MAX_BUFFER_SIZE,
       signal: abortSignal,
       timeout,
@@ -360,6 +363,7 @@ export async function ripGrep(
   args: string[],
   target: string,
   abortSignal: AbortSignal,
+  cwd?: string,
 ): Promise<string[]> {
   abortSignal.throwIfAborted()
   await codesignRipgrepIfNecessary()
@@ -422,6 +426,7 @@ export async function ripGrep(
             handleResult(retryError, retryStdout, retryStderr, true)
           },
           true, // Force single-threaded mode for this retry only
+          cwd,
         )
         return
       }
@@ -473,7 +478,7 @@ export async function ripGrep(
 
     ripGrepRaw(args, target, abortSignal, (error, stdout, stderr) => {
       handleResult(error, stdout, stderr, false)
-    })
+    }, false, cwd)
   })
 }
 

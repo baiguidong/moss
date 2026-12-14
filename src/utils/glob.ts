@@ -8,6 +8,29 @@ import {
 import { getPlatform } from './platform.js'
 import { ripGrep } from './ripgrep.js'
 
+// ripgrep treats a leading slash as relative to its working directory.
+export function anchorDotGlob(pattern: string): string {
+  return pattern.replace(/^(!?)(?:\.\/)+/, '$1/')
+}
+
+export function splitGrepGlobs(input: string): string[] {
+  const patterns: string[] = []
+  for (const word of input.split(/\s+/)) {
+    let depth = 0
+    let start = 0
+    for (let i = 0; i <= word.length; i++) {
+      const char = word[i]
+      if (char === '{') depth++
+      if (char === '}' && depth > 0) depth--
+      if (i === word.length || (char === ',' && !depth)) {
+        if (i > start) patterns.push(anchorDotGlob(word.slice(start, i)))
+        start = i + 1
+      }
+    }
+  }
+  return patterns
+}
+
 /**
  * Extracts the static base directory from a glob pattern.
  * The base directory is everything before the first glob special character (* ? [ {).
@@ -99,7 +122,7 @@ export async function glob(
   const args = [
     '--files',
     '--glob',
-    searchPattern,
+    anchorDotGlob(searchPattern),
     '--sort=modified',
     ...(noIgnore ? ['--no-ignore'] : []),
     ...(hidden ? ['--hidden'] : []),
@@ -110,7 +133,7 @@ export async function glob(
     args.push('--glob', `!${pattern}`)
   }
 
-  const allPaths = await ripGrep(args, searchDir, abortSignal)
+  const allPaths = await ripGrep(args, '.', abortSignal, searchDir)
 
   // ripgrep returns relative paths, convert to absolute
   const absolutePaths = allPaths.map(p =>
