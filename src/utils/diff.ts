@@ -5,6 +5,7 @@ import { addToTotalLinesChanged } from '../cost-tracker.js'
 import type { FileEdit } from '../tools/FileEditTool/types.js'
 import { count } from './array.js'
 import { convertLeadingTabsToSpaces } from './file.js'
+import { countCharInString } from './stringUtils.js'
 
 export const CONTEXT_LINES = 3
 export const DIFF_TIMEOUT_MS = 5_000
@@ -42,20 +43,22 @@ function unescapeFromDiff(s: string): string {
 
 /**
  * Count lines added and removed in a patch and update the total
- * For new files, pass the content string as the second parameter
+ * When a full-file diff is omitted, count the new and replaced text directly.
  * @param patch Array of diff hunks
  * @param newFileContent Optional content string for new files
+ * @param oldFileContent Optional replaced text for an update above the diff limit
  */
 export function countLinesChanged(
   patch: StructuredPatchHunk[],
   newFileContent?: string,
+  oldFileContent?: string,
 ): void {
   let numAdditions = 0
   let numRemovals = 0
 
-  if (patch.length === 0 && newFileContent) {
-    // For new files, count all lines as additions
-    numAdditions = newFileContent.split(/\r?\n/).length
+  if (patch.length === 0 && (newFileContent || oldFileContent)) {
+    numAdditions = newFileContent ? countCharInString(newFileContent, '\n') + 1 : 0
+    numRemovals = oldFileContent ? countCharInString(oldFileContent, '\n') + 1 : 0
   } else {
     numAdditions = patch.reduce(
       (acc, hunk) => acc + count(hunk.lines, _ => _.startsWith('+')),

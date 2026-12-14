@@ -45,6 +45,8 @@ import {
   userFacingName,
 } from './UI.js'
 
+const MAX_PREVIOUS_CONTENT_FOR_DIFF = 10 * 1024 * 1024
+
 const inputSchema = lazySchema(() =>
   z.strictObject({
     file_path: z
@@ -317,7 +319,8 @@ export const FileWriteTool = buildTool({
       }
 
       // Notify VSCode about the file change for diff view
-      notifyVscodeFileUpdated(fullFilePath, oldContent, content)
+      const skipDiff = oldContent !== null && oldContent.length > MAX_PREVIOUS_CONTENT_FOR_DIFF
+      notifyVscodeFileUpdated(fullFilePath, skipDiff ? null : oldContent, content)
 
       // Log when writing to project instruction files.
       if (isInstructionFilename(basename(fullFilePath))) {
@@ -327,7 +330,7 @@ export const FileWriteTool = buildTool({
       const gitDiff = undefined
 
       if (oldContent) {
-        const patch = getPatchForDisplay({
+        const patch = skipDiff ? [] : getPatchForDisplay({
           filePath: file_path,
           fileContents: oldContent,
           edits: [
@@ -344,11 +347,11 @@ export const FileWriteTool = buildTool({
           filePath: file_path,
           content,
           structuredPatch: patch,
-          originalFile: oldContent,
+          originalFile: skipDiff ? null : oldContent,
           ...(gitDiff && { gitDiff }),
         }
         // Track lines added and removed for file updates, right before yielding result
-        countLinesChanged(patch)
+        countLinesChanged(patch, skipDiff ? content : undefined, skipDiff ? oldContent : undefined)
 
         logFileOperation({
           operation: 'write',
