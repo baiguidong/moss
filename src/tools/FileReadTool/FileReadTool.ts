@@ -70,7 +70,7 @@ import {
 import type { PermissionDecision } from '../../utils/permissions/PermissionResult.js'
 import { matchWildcardPattern } from '../../utils/permissions/shellRuleMatching.js'
 import { readFileInRange } from '../../utils/readFileInRange.js'
-import { semanticNumber } from '../../utils/semanticNumber.js'
+import { normalizeReadRange, readDecimal } from './readRangeInput.js'
 import { jsonStringify } from '../../utils/slowOperations.js'
 import { BASH_TOOL_NAME } from '../BashTool/toolName.js'
 import type { AssistantMessage } from '../../types/message.js'
@@ -228,17 +228,10 @@ function detectSessionFileType(
 const inputSchema = lazySchema(() => {
   const schema = z.strictObject({
     file_path: z.string().describe('The absolute path to the file to read'),
-    offset: semanticNumber(z.number().int().nonnegative().optional()).describe(
+    offset: z.preprocess(readDecimal, z.number().int().nonnegative().optional()).describe(
       'The line number or 1-based notebook cell to start reading from. Only provide if the file is too large to read at once',
     ),
-    limit: z.preprocess(value => {
-      // A signed integer string is normalized before testing for an omitted
-      // limit. Decimal strings still go through regular number validation.
-      const limit = typeof value === 'string' && /^[+-]?\d+$/.test(value.trim())
-        ? Number(value)
-        : value
-      return typeof limit === 'number' && Number.isFinite(limit) && limit <= 0 ? undefined : limit
-    }, semanticNumber(z.number().int().positive().optional())).describe(
+    limit: z.preprocess(readDecimal, z.number().int().positive().optional()).describe(
       'The number of lines or notebook cells to read. Only provide if the file is too large to read at once.',
     ),
     allow_large: z.boolean().optional().describe(
@@ -256,11 +249,7 @@ const inputSchema = lazySchema(() => {
     if (input.pages?.trim() === '') delete input.pages
     return input
   })
-  return z.preprocess(input => {
-    if (!input || typeof input !== 'object' || !('description' in input)) return input
-    const { description: _description, ...rest } = input
-    return rest
-  }, schema)
+  return z.preprocess(normalizeReadRange, schema)
 })
 type InputSchema = ReturnType<typeof inputSchema>
 

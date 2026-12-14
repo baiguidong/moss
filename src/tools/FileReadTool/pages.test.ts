@@ -3,6 +3,7 @@ import { getEmptyToolPermissionContext, type ToolUseContext } from '../../Tool.j
 import { validateRewrittenInput } from '../../services/tools/validateRewrittenInput.js'
 import { zodToJsonSchema } from '../../utils/zodToJsonSchema.js'
 import { FileReadTool } from './FileReadTool.js'
+import { normalizeToolInput } from '../../utils/api.js'
 
 test('Read omits blank pages from execution input and preserves the original tool call', () => {
   for (const pages of ['', '  ', '\t\n']) {
@@ -94,4 +95,32 @@ test('Read ignores a model-supplied description without advertising it or accept
   expect(bad.success).toBe(false)
   if (!bad.success) expect(bad.error.issues).toMatchObject([{ code: 'unrecognized_keys', keys: ['typo'] }])
   expect(zodToJsonSchema(FileReadTool.inputSchema).properties).not.toHaveProperty('description')
+})
+
+test('Read unwraps a single range value before checking bounds and the length alias', () => {
+  const file = { file_path: 'note.txt' }
+  const parse = (args: Record<string, unknown>) => FileReadTool.inputSchema.parse({ ...file, ...args })
+  expect(parse({ offset: [' +2 '], limit: [0], length: ' +3 ' })).toStrictEqual({ ...file, offset: 2, limit: 3 })
+  expect(parse({ offset: [-0.5], limit: 1, length: 8 })).toStrictEqual({ ...file, limit: 1 })
+  for (const length of [null, {}, [], -1, '1.5']) expect(parse({ length })).toStrictEqual(file)
+  for (const args of [{ limit: null, length: 2 }, { length: 1.5 }, { offset: [[2]] }, { limit: [2, 3] }]) {
+    expect(() => parse(args)).toThrow()
+  }
+  const properties = zodToJsonSchema(FileReadTool.inputSchema).properties
+  expect(properties).not.toHaveProperty('length')
+  expect(properties).toMatchObject({ offset: { type: 'integer', minimum: 0 } })
+})
+
+test('Read normalizes only a scalar model offset in history, before range repair', () => {
+  const file = { file_path: 'note.txt' }
+  const raw = Object.freeze({ ...file, offset: ' -2.0 ', limit: ' +1 ' })
+  const normalized = normalizeToolInput(FileReadTool, raw)
+  expect(normalized).toStrictEqual({ ...file, offset: -2, limit: ' +1 ' })
+  expect(FileReadTool.inputSchema.parse(normalized)).toStrictEqual({ ...file, limit: 1 })
+  expect(raw.offset).toBe(' -2.0 ')
+  for (const value of [['-2.0'], '2e0', '']) {
+    const message = { ...file, offset: value }
+    expect(normalizeToolInput(FileReadTool, message)).toBe(message)
+    expect(FileReadTool.inputSchema.safeParse(message).success).toBe(false)
+  }
 })

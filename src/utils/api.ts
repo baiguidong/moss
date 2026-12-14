@@ -19,6 +19,8 @@ import {
   stripTrailingWhitespace,
 } from 'src/tools/FileEditTool/utils.js'
 import { FileWriteTool } from 'src/tools/FileWriteTool/FileWriteTool.js'
+import { FILE_READ_TOOL_NAME } from 'src/tools/FileReadTool/prompt.js'
+import { readDecimal } from 'src/tools/FileReadTool/readRangeInput.js'
 import type { AgentId } from 'src/types/ids.js'
 import type { z } from 'zod/v4'
 import { CLI_SYSPROMPT_PREFIXES } from '../constants/system.js'
@@ -494,6 +496,10 @@ export function normalizeToolInput<T extends Tool>(
             dangerouslyDisableSandbox: parsed.dangerouslyDisableSandbox,
           }),
       } as z.infer<T['inputSchema']>
+    }
+    case FILE_READ_TOOL_NAME: {
+      const offset = readDecimal(input.offset)
+      return offset === input.offset ? input : { ...input, offset }
     }
     case FileEditTool.name: {
       // Validated upstream, won't throw
