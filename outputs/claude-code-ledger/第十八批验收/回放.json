@@ -1,0 +1,3201 @@
+{
+  "source": {
+    "commit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+    "sha256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+    "entries": 10182,
+    "issues": 10157,
+    "releases": 218
+  },
+  "config": {
+    "ids": [
+      "CC-318-cadaeaa145",
+      "CC-318-07b52a15d5"
+    ],
+    "commits": [
+      "a9c4e54c",
+      "d29e4e17"
+    ],
+    "static": "ev_49ff5ccb484d61bee62650e7d2ffde2e8011f8bf5ccdeca07272d7c64bfdf4c2",
+    "ranges": [
+      {
+        "version": "2.1.333",
+        "feature": "advice",
+        "offset": 318586361,
+        "bytes": 116,
+        "sha256": "64adbce5452bb6275e0e9e069ff646f6edd84b7523d0dd4ce8c8be297a03c367"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "candidate",
+        "offset": 318587635,
+        "bytes": 673,
+        "sha256": "f09731b588bcf52e80fb625b707230ad2ef1c98084bd97712efae7f378275779"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "locations",
+        "offset": 318589049,
+        "bytes": 920,
+        "sha256": "20667583e57541cf97cc2b92133819001f2fddcf9074a7b7eb5fb66268aad75e"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "read",
+        "offset": 318590528,
+        "bytes": 113,
+        "sha256": "3310d2bec73af3f72cb40053492bb8517c9be7334d6df2f148c89b0ff378c890"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "blank-message",
+        "offset": 318586816,
+        "bytes": 122,
+        "sha256": "93a9142f2c3a0e7034e8dbe82af63e8ddc79dd9d2eda8d19c7428f01257643fe"
+      }
+    ],
+    "runs": {
+      "333-restore": {
+        "rea": "ev_c071e84e5e1d526bc4a766d1d479a1f08c5669030a495f4e0ec04528c129dc14",
+        "cases": {
+          "valid": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "empty": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "absent": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "blank": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "nul": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "corrupt": {
+            "exit": 1,
+            "preserved": true,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "empty-known-good": {
+            "exit": 1,
+            "preserved": true,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "source": "123",
+              "force": true,
+              "matches": true
+            }
+          },
+          "empty-only-blank-backup": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "absent-backups": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 1,
+              "source": "100",
+              "force": true,
+              "matches": false
+            }
+          },
+          "missing-three": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "invalid-name": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 1,
+              "source": "100",
+              "force": true,
+              "matches": false
+            }
+          },
+          "broken-backups": {
+            "exit": 1,
+            "preserved": true,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "missing-only-partial": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "source": "300",
+              "force": true,
+              "matches": true
+            }
+          },
+          "empty-small-object": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "legacy-known-good": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "source": "legacy",
+              "force": true,
+              "matches": true
+            }
+          },
+          "fallback-priority": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          }
+        }
+      },
+      "346-restore": {
+        "rea": "ev_3b0f2bf34f242fae691bbb130be3c6fb44b67212f3afc934e43d6df1b77fab92",
+        "cases": {
+          "valid": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "empty": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "absent": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "blank": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "nul": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "corrupt": {
+            "exit": 1,
+            "preserved": true,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "empty-known-good": {
+            "exit": 1,
+            "preserved": true,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "source": "123",
+              "force": true,
+              "matches": true
+            }
+          },
+          "empty-only-blank-backup": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "absent-backups": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 1,
+              "source": "100",
+              "force": true,
+              "matches": false
+            }
+          },
+          "missing-three": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "invalid-name": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "broken-backups": {
+            "exit": 1,
+            "preserved": true,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "missing-only-partial": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "source": "300",
+              "force": true,
+              "matches": true
+            }
+          },
+          "empty-small-object": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "legacy-known-good": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "source": "legacy",
+              "force": true,
+              "matches": true
+            }
+          },
+          "fallback-priority": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          }
+        }
+      },
+      "moss-restore": {
+        "rea": "ev_d20d6e0dc9b73aa3607c0e1f8b1e14f07cdb13ae5e1e6d6f98f17149cf43da03",
+        "cases": {
+          "valid": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "empty": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "absent": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "blank": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "nul": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "corrupt": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "empty-known-good": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 1,
+              "source": "123",
+              "force": false,
+              "matches": false
+            }
+          },
+          "empty-only-blank-backup": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 1,
+              "source": "123",
+              "force": false,
+              "matches": false
+            }
+          },
+          "absent-backups": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 1,
+              "source": "oops",
+              "force": false,
+              "matches": false
+            }
+          },
+          "missing-three": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 1,
+              "source": "400",
+              "force": false,
+              "matches": false
+            }
+          },
+          "invalid-name": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 1,
+              "source": "oops",
+              "force": false,
+              "matches": false
+            }
+          },
+          "broken-backups": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 1,
+              "source": "400",
+              "force": false,
+              "matches": false
+            }
+          },
+          "missing-only-partial": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 1,
+              "source": "300",
+              "force": false,
+              "matches": false
+            }
+          },
+          "empty-small-object": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 1,
+              "source": "123",
+              "force": false,
+              "matches": false
+            }
+          },
+          "legacy-known-good": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 1,
+              "source": "legacy",
+              "force": false,
+              "matches": false
+            }
+          },
+          "fallback-priority": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 1,
+              "source": "300",
+              "force": false,
+              "matches": false
+            }
+          }
+        }
+      },
+      "moss-choice": {
+        "rea": "ev_f700c1713c6c7128b175fdd217f4f89ae32a921f8ee02ef17a4971cfaa46d5d2",
+        "cases": {
+          "valid": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "empty": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "absent": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "blank": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "nul": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "corrupt": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "empty-known-good": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "source": "123",
+              "force": true,
+              "matches": true
+            }
+          },
+          "empty-only-blank-backup": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "absent-backups": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 1,
+              "source": "100",
+              "force": true,
+              "matches": false
+            }
+          },
+          "missing-three": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "invalid-name": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "broken-backups": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "missing-only-partial": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "source": "300",
+              "force": true,
+              "matches": true
+            }
+          },
+          "empty-small-object": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "legacy-known-good": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "source": "legacy",
+              "force": true,
+              "matches": true
+            }
+          },
+          "fallback-priority": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          }
+        }
+      },
+      "333-stable": {
+        "rea": "ev_59b8ff44b9c0838c10f2505437f81ffa41c51819652fd45253307d624fd6177f",
+        "cases": {
+          "valid": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "empty": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "absent": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "blank": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "nul": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "corrupt": {
+            "exit": 1,
+            "preserved": true,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "empty-known-good": {
+            "exit": 1,
+            "preserved": true,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "123",
+              "force": true,
+              "matches": true
+            }
+          },
+          "empty-only-blank-backup": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "absent-backups": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "missing-three": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "invalid-name": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "broken-backups": {
+            "exit": 1,
+            "preserved": true,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "missing-only-partial": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "300",
+              "force": true,
+              "matches": true
+            }
+          },
+          "empty-small-object": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "legacy-known-good": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "legacy",
+              "force": true,
+              "matches": true
+            }
+          },
+          "fallback-priority": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          }
+        }
+      },
+      "346-stable": {
+        "rea": "ev_8d3f370bd6bc72071774e3a8df9d26dfe5ecdaee941e23b536ff0864e4e48949",
+        "cases": {
+          "valid": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "empty": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "absent": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "blank": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "nul": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "corrupt": {
+            "exit": 1,
+            "preserved": true,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "empty-known-good": {
+            "exit": 1,
+            "preserved": true,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "123",
+              "force": true,
+              "matches": true
+            }
+          },
+          "empty-only-blank-backup": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "absent-backups": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "missing-three": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "invalid-name": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "broken-backups": {
+            "exit": 1,
+            "preserved": true,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "missing-only-partial": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "300",
+              "force": true,
+              "matches": true
+            }
+          },
+          "empty-small-object": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "legacy-known-good": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "legacy",
+              "force": true,
+              "matches": true
+            }
+          },
+          "fallback-priority": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          }
+        }
+      },
+      "moss-stablechoice": {
+        "rea": "ev_b5c55e3ea4e88edd8453b8ff89e7d619e8cb83b2db84f1897145a5c777d9aca7",
+        "cases": {
+          "valid": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "empty": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "absent": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "blank": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "nul": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "corrupt": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "empty-known-good": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "123",
+              "force": true,
+              "matches": true
+            }
+          },
+          "empty-only-blank-backup": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "absent-backups": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "missing-three": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "invalid-name": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "broken-backups": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "missing-only-partial": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "300",
+              "force": true,
+              "matches": true
+            }
+          },
+          "empty-small-object": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "legacy-known-good": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "legacy",
+              "force": true,
+              "matches": true
+            }
+          },
+          "fallback-priority": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          }
+        }
+      },
+      "moss-blank": {
+        "rea": "ev_df177bb3661fc8d61a1d18f617e22bc3518e59e08574fd3333ad2f3f96c4c00b",
+        "cases": {
+          "valid": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "empty": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "absent": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "blank": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "nul": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "corrupt": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "empty-known-good": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "123",
+              "force": true,
+              "matches": true
+            }
+          },
+          "empty-only-blank-backup": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "absent-backups": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 1,
+              "sourceExists": false,
+              "error": "cp: [home]/.moss/backups/moss.json.backup.1797250138100: No such file or directory\n",
+              "source": "100",
+              "force": true,
+              "matches": false
+            }
+          },
+          "missing-three": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "invalid-name": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "broken-backups": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": true,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "missing-only-partial": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "300",
+              "force": true,
+              "matches": true
+            }
+          },
+          "empty-small-object": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "legacy-known-good": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "legacy",
+              "force": true,
+              "matches": true
+            }
+          },
+          "fallback-priority": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          }
+        }
+      },
+      "moss-stableblank": {
+        "rea": "ev_dbfdf08c5fd83881b6824e2ee66b5f00a4f9a7e1f139fd564af8ca84bdab8cf5",
+        "cases": {
+          "valid": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "empty": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "absent": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "blank": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "nul": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "corrupt": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": null
+          },
+          "empty-known-good": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "123",
+              "force": true,
+              "matches": true
+            }
+          },
+          "empty-only-blank-backup": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "absent-backups": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "missing-three": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "invalid-name": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "broken-backups": {
+            "exit": 1,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          },
+          "missing-only-partial": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "300",
+              "force": true,
+              "matches": true
+            }
+          },
+          "empty-small-object": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": true,
+            "copy": null
+          },
+          "legacy-known-good": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "legacy",
+              "force": true,
+              "matches": true
+            }
+          },
+          "fallback-priority": {
+            "exit": 0,
+            "preserved": false,
+            "corruptCopy": false,
+            "startingWithDefaults": false,
+            "copy": {
+              "exit": 0,
+              "sourceExists": true,
+              "error": "",
+              "source": "100",
+              "force": true,
+              "matches": true
+            }
+          }
+        }
+      },
+      "desktop-blank-base": {
+        "rea": "ev_c2173b07682d389611fe698d4a39ce8555bc86aedcc084b0a304323c9e7882f6",
+        "cases": {
+          "reply": true,
+          "error": false,
+          "sent": true,
+          "display": [
+            "FixtureReplyDone"
+          ],
+          "exit": 0,
+          "requests": 1,
+          "corruptCopies": 1,
+          "warnings": []
+        }
+      },
+      "desktop-good-backup-base": {
+        "rea": "ev_412ac23740ad1b4d8263b353b5cfdee3981e1e8556a8cdc7e255b13fa474e532",
+        "cases": {
+          "reply": true,
+          "error": false,
+          "sent": true,
+          "display": [
+            "FixtureReplyDone"
+          ],
+          "exit": 0,
+          "requests": 1,
+          "corruptCopies": 1,
+          "warnings": [
+            "You can manually restore it by running: cp \"[home]/backups/moss.json.backup.1780000000500\" \"[home]/moss.json\"",
+            "You can manually restore it by running: cp \"[home]/backups/moss.json.backup.1780000000500\" \"[home]/moss.json\""
+          ]
+        }
+      },
+      "desktop-good-backup-choice": {
+        "rea": "ev_04ee5023af26ca7e8a3cd8595a8c3bc1af35e5caab5aea0c03c7d215e8e9b791",
+        "cases": {
+          "reply": true,
+          "error": false,
+          "sent": true,
+          "display": [
+            "FixtureReplyDone"
+          ],
+          "exit": 0,
+          "requests": 1,
+          "corruptCopies": 1,
+          "warnings": [
+            "You can manually restore it by running: cp -f [home]/backups/moss.json.backup.1780000000000 [home]/moss.json",
+            "You can manually restore it by running: cp -f [home]/backups/moss.json.backup.1780000000000 [home]/moss.json",
+            "You can manually restore it by running: cp -f [home]/backups/moss.json.backup.1780000000000 [home]/moss.json"
+          ]
+        }
+      },
+      "desktop-blank-blank": {
+        "rea": "ev_0b6f2e003ca317706d36c82cadf13325f211d6b9add9b5d8066f07800267327f",
+        "cases": {
+          "reply": true,
+          "error": false,
+          "sent": true,
+          "display": [
+            "FixtureReplyDone"
+          ],
+          "exit": 0,
+          "requests": 1,
+          "corruptCopies": 0,
+          "warnings": [
+            "Moss configuration file at [home]/moss.json was empty and no backup holds anything: starting with defaults."
+          ]
+        }
+      },
+      "desktop-good-backup-blank": {
+        "rea": "ev_433c1d7f993bab1676b7e50f8344dc895e6a9237574a5ff767650782372d25d5",
+        "cases": {
+          "reply": true,
+          "error": false,
+          "sent": true,
+          "display": [
+            "FixtureReplyDone"
+          ],
+          "exit": 0,
+          "requests": 1,
+          "corruptCopies": 1,
+          "warnings": [
+            "You can manually restore it by running: cp -f [home]/backups/moss.json.backup.1780000000000 [home]/moss.json",
+            "You can manually restore it by running: cp -f [home]/backups/moss.json.backup.1780000000000 [home]/moss.json",
+            "You can manually restore it by running: cp -f [home]/backups/moss.json.backup.1780000000000 [home]/moss.json"
+          ]
+        }
+      }
+    }
+  },
+  "nested": {
+    "id": "CC-290-353977c84b",
+    "static": "ev_8ed6902fb18dd415c4f9364f86e06249f79ce0ce1a123414b3b048576032186f",
+    "ranges": [
+      {
+        "version": "2.1.333",
+        "feature": "collect-read-trigger",
+        "offset": 331067997,
+        "bytes": 75,
+        "sha256": "2c8f150eca1a17e099c6c98e13b3b19b57dd8800652119840491d057f0e45992"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "read-instructions",
+        "offset": 331219635,
+        "bytes": 182,
+        "sha256": "bbc44a5032a6c6bd27e9d38b9e6b0d0e5d90e0c6a481da5cfa90ddba748fa8c8"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "drain-triggers",
+        "offset": 331238568,
+        "bytes": 567,
+        "sha256": "b9f7690cab1ec1f32fac57b5fa0f9e029fc88eada1d0321313632416d07ed17e"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "mention-read",
+        "offset": 331228183,
+        "bytes": 136,
+        "sha256": "d49ddf48a2e15b5ca48e3c650e6d19358fd3ce5cc5ca68021609faec160a713c"
+      }
+    ],
+    "runs": {
+      "333-initial": {
+        "rea": "ev_419e73f6e82a77eeb3f7911137b231da45d2ddbf30f67d4a3b5271a6353f5e22",
+        "sent": {
+          "single": {
+            "rootrule": 1,
+            "ancestor": 1,
+            "nested": 1,
+            "clauderule": 0,
+            "sibling": 0,
+            "filebody": 1
+          },
+          "no-mention": {
+            "rootrule": 1,
+            "ancestor": 0,
+            "nested": 0,
+            "clauderule": 0,
+            "sibling": 0,
+            "filebody": 0
+          },
+          "range": {
+            "rootrule": 1,
+            "ancestor": 1,
+            "nested": 1,
+            "clauderule": 0,
+            "sibling": 0,
+            "filebody": 1
+          },
+          "two-files": {
+            "rootrule": 1,
+            "ancestor": 1,
+            "nested": 1,
+            "clauderule": 0,
+            "sibling": 0,
+            "filebody": 1
+          },
+          "both-kinds": {
+            "rootrule": 1,
+            "ancestor": 1,
+            "nested": 0,
+            "clauderule": 1,
+            "sibling": 0,
+            "filebody": 1
+          },
+          "legacy-only": {
+            "rootrule": 1,
+            "ancestor": 1,
+            "nested": 0,
+            "clauderule": 1,
+            "sibling": 0,
+            "filebody": 1
+          }
+        }
+      },
+      "346-initial": {
+        "rea": "ev_a496b52e98bb632f7d5a6d2216b54af5dcc674f61dc856f479f0d9175c459078",
+        "sent": {
+          "single": {
+            "rootrule": 1,
+            "ancestor": 1,
+            "nested": 1,
+            "clauderule": 0,
+            "sibling": 0,
+            "filebody": 1
+          },
+          "no-mention": {
+            "rootrule": 1,
+            "ancestor": 0,
+            "nested": 0,
+            "clauderule": 0,
+            "sibling": 0,
+            "filebody": 0
+          },
+          "range": {
+            "rootrule": 1,
+            "ancestor": 1,
+            "nested": 1,
+            "clauderule": 0,
+            "sibling": 0,
+            "filebody": 1
+          },
+          "two-files": {
+            "rootrule": 1,
+            "ancestor": 1,
+            "nested": 1,
+            "clauderule": 0,
+            "sibling": 0,
+            "filebody": 1
+          },
+          "both-kinds": {
+            "rootrule": 1,
+            "ancestor": 1,
+            "nested": 0,
+            "clauderule": 1,
+            "sibling": 0,
+            "filebody": 1
+          },
+          "legacy-only": {
+            "rootrule": 1,
+            "ancestor": 1,
+            "nested": 0,
+            "clauderule": 1,
+            "sibling": 0,
+            "filebody": 1
+          }
+        }
+      },
+      "moss-initial": {
+        "rea": "ev_d54afd1d4ce111d6d3212ba62cd3eafbf49c638d7bdc2ec9eb6e6706e167ae3b",
+        "sent": {
+          "single": {
+            "rootrule": 1,
+            "ancestor": 1,
+            "nested": 1,
+            "clauderule": 0,
+            "sibling": 0,
+            "filebody": 1
+          },
+          "no-mention": {
+            "rootrule": 1,
+            "ancestor": 0,
+            "nested": 0,
+            "clauderule": 0,
+            "sibling": 0,
+            "filebody": 0
+          },
+          "range": {
+            "rootrule": 1,
+            "ancestor": 1,
+            "nested": 1,
+            "clauderule": 0,
+            "sibling": 0,
+            "filebody": 1
+          },
+          "two-files": {
+            "rootrule": 1,
+            "ancestor": 1,
+            "nested": 1,
+            "clauderule": 0,
+            "sibling": 0,
+            "filebody": 1
+          },
+          "both-kinds": {
+            "rootrule": 1,
+            "ancestor": 1,
+            "nested": 1,
+            "clauderule": 1,
+            "sibling": 0,
+            "filebody": 1
+          },
+          "legacy-only": {
+            "rootrule": 1,
+            "ancestor": 1,
+            "nested": 0,
+            "clauderule": 1,
+            "sibling": 0,
+            "filebody": 1
+          }
+        }
+      },
+      "desktop-each": {
+        "rea": "ev_f965c75226d48fcba66aaba5751c2767efaa141b63b9eda07035be45336485a7",
+        "sent": {
+          "single": {
+            "rootrule": 1,
+            "ancestor": 1,
+            "nested": 1,
+            "clauderule": 0,
+            "sibling": 0,
+            "filebody": 1
+          },
+          "no-mention": {
+            "rootrule": 1,
+            "ancestor": 0,
+            "nested": 0,
+            "clauderule": 0,
+            "sibling": 0,
+            "filebody": 0
+          },
+          "range": {
+            "rootrule": 1,
+            "ancestor": 1,
+            "nested": 1,
+            "clauderule": 0,
+            "sibling": 0,
+            "filebody": 1
+          },
+          "two-files": {
+            "rootrule": 1,
+            "ancestor": 1,
+            "nested": 1,
+            "clauderule": 0,
+            "sibling": 0,
+            "filebody": 1
+          },
+          "both-kinds": {
+            "rootrule": 1,
+            "ancestor": 1,
+            "nested": 1,
+            "clauderule": 1,
+            "sibling": 0,
+            "filebody": 1
+          },
+          "legacy-only": {
+            "rootrule": 1,
+            "ancestor": 1,
+            "nested": 0,
+            "clauderule": 1,
+            "sibling": 0,
+            "filebody": 1
+          }
+        }
+      }
+    }
+  },
+  "timeout": {
+    "id": "CC-101-a3345b516b",
+    "static": "ev_4160580bffc9822bf86b1843953eab09f927fe80d2c41cc74a2837c8d723f397",
+    "ranges": [
+      {
+        "version": "2.1.101",
+        "feature": "bun-model-fetch",
+        "offset": 2051584,
+        "bytes": 321,
+        "sha256": "2c0b7478531fd2cc1a920f4c86fc59eac41b1ef6cf318d2b1da4b96908171c66"
+      },
+      {
+        "version": "2.1.101",
+        "feature": "nonstream-timeout",
+        "offset": 11909015,
+        "bytes": 135,
+        "sha256": "65ceecca2144e049e4ae999fba8d68b5a798bcf158f3bf8e19bfc5ecd2f3a660"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "model-fetch-options",
+        "offset": 316310438,
+        "bytes": 804,
+        "sha256": "57f8bee17e6bbdffa9367f9f51b5565845886f3361d2f99556b7597133afde2b"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "raise-idle",
+        "offset": 320285099,
+        "bytes": 91,
+        "sha256": "2251df748bfb118b193472bbf626b38c990a072dbb66a4b9109e4a4c11809e6a"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "watchdog-policy",
+        "offset": 320324571,
+        "bytes": 57,
+        "sha256": "5496ab1bd6dbb7898969400df38df93b05d30d1bef400f32b3b6573a59adbd0b"
+      }
+    ],
+    "runs": {
+      "91-control": {
+        "rea": "ev_3ea5a308e11648b275a564260c11073b3cfee5c72cdc30ba20da83e812c1632e",
+        "exit": 0,
+        "received": true,
+        "requests": [
+          {
+            "stream": true,
+            "at": 1.7
+          },
+          {
+            "stream": false,
+            "at": 1.9
+          }
+        ],
+        "elapsed": 2.11,
+        "timers": []
+      },
+      "101-control": {
+        "rea": "ev_9c0709d8bf94b0ffeb01f41287357a486a1aa1c0a6d1815094ae0c108119d220",
+        "exit": 0,
+        "received": true,
+        "requests": [
+          {
+            "stream": true,
+            "at": 1.88
+          },
+          {
+            "stream": false,
+            "at": 1.94
+          }
+        ],
+        "elapsed": 2.15,
+        "timers": []
+      },
+      "346-control": {
+        "rea": "ev_7abed64de71add3812e6b1cd9a8eeeb922f93ceeb238bdadbb104252789c8f15",
+        "exit": 0,
+        "received": true,
+        "requests": [
+          {
+            "stream": true,
+            "at": 2.23
+          },
+          {
+            "stream": false,
+            "at": 2.24
+          }
+        ],
+        "elapsed": 2.39,
+        "timers": []
+      },
+      "moss-control": {
+        "rea": "ev_415eded777bd121c2743f22c86f023e742b1203dba031b2f6ac74d7df8c1906f",
+        "exit": 0,
+        "received": true,
+        "requests": [
+          {
+            "stream": true,
+            "at": 1.95
+          },
+          {
+            "stream": false,
+            "at": 2.01
+          }
+        ],
+        "elapsed": 2.22,
+        "timers": []
+      },
+      "91-long": {
+        "rea": "ev_a298bd3fe05eb2435bd2328ff9fa980b8246eceb8bcda17a559da1860b0f9399",
+        "exit": 1,
+        "received": false,
+        "requests": [
+          {
+            "stream": true,
+            "at": 1.45
+          },
+          {
+            "stream": false,
+            "at": 1.48
+          }
+        ],
+        "elapsed": 302.62,
+        "timers": []
+      },
+      "101-long": {
+        "rea": "ev_da24025f749096f76a1b49219e6176df901edaea657561cb7d43165df53738cd",
+        "exit": 1,
+        "received": false,
+        "requests": [
+          {
+            "stream": true,
+            "at": 1.28
+          },
+          {
+            "stream": false,
+            "at": 1.31
+          }
+        ],
+        "elapsed": 302.47,
+        "timers": []
+      },
+      "346-long": {
+        "rea": "ev_357ce8c36b16f54d1ea25e68114c147a33fb53532c9c93664a84b7daf9a75150",
+        "exit": 0,
+        "received": true,
+        "requests": [
+          {
+            "stream": true,
+            "at": 1.99
+          },
+          {
+            "stream": false,
+            "at": 2.01
+          }
+        ],
+        "elapsed": 308.04,
+        "timers": []
+      },
+      "moss-long": {
+        "rea": "ev_d0d7a9f04ef73e68c2f0af69fa9ac2609ffc735b1d6f57ac0a26b9164839f476",
+        "exit": 1,
+        "received": false,
+        "requests": [
+          {
+            "stream": true,
+            "at": 1.26
+          },
+          {
+            "stream": false,
+            "at": 1.3
+          }
+        ],
+        "elapsed": 302.72,
+        "timers": []
+      },
+      "91-trace": {
+        "rea": "ev_7328c964ef26b595080c3bfbb51c73aec4745c7f91fac3ff6e4894997caab45f",
+        "exit": 0,
+        "received": true,
+        "requests": [
+          {
+            "stream": true,
+            "at": 1.79
+          },
+          {
+            "stream": false,
+            "at": 1.81
+          }
+        ],
+        "elapsed": 2.0,
+        "timers": [
+          600000,
+          600000,
+          345000,
+          345000
+        ]
+      },
+      "101-trace": {
+        "rea": "ev_ea317d60f74fd445aef927cf001e6b2e0fc090cebd031bb7762cc263662ffe48",
+        "exit": 0,
+        "received": true,
+        "requests": [
+          {
+            "stream": true,
+            "at": 1.76
+          },
+          {
+            "stream": false,
+            "at": 1.77
+          }
+        ],
+        "elapsed": 1.96,
+        "timers": [
+          600000,
+          600000,
+          345000,
+          345000
+        ]
+      },
+      "moss-trace": {
+        "rea": "ev_165d07e3ca4ce55fe9fb8e9fa5272ad2cad880e81bf1817cdd0149c64a7261e6",
+        "exit": 0,
+        "received": true,
+        "requests": [
+          {
+            "stream": true,
+            "at": 1.72
+          },
+          {
+            "stream": false,
+            "at": 1.73
+          }
+        ],
+        "elapsed": 1.91,
+        "timers": [
+          600000,
+          345000,
+          345000
+        ]
+      }
+    }
+  },
+  "invalidStartup": {
+    "id": "CC-318-2c7bde60dc",
+    "static": "ev_4b5f0508b72f49e64ee874276390ec368905172c6eda2cddbe28534ec5b91304",
+    "ranges": [
+      {
+        "version": "2.1.333",
+        "feature": "advice",
+        "offset": 318586477,
+        "bytes": 339,
+        "sha256": "935680d45acd131fbcf2c85edb7826101ccd001770f2a045202fae8296aecf14"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "guard",
+        "offset": 318557754,
+        "bytes": 745,
+        "sha256": "c7ae17a57abbb8655b1dac7ed3bdf47aa99a6433d60017108fe40b4d0ac01507"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "startup",
+        "offset": 333759036,
+        "bytes": 574,
+        "sha256": "d7ac8c95a010f7524447008538e8e2397d9a5b2324caa147cb0f57c61ad23faa"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "global-save",
+        "offset": 318559035,
+        "bytes": 54,
+        "sha256": "2009b9bac79bbd250eb7e036bb1c55c18e4a96cbf707e1794d5c02e5eeb0131f"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "project-save",
+        "offset": 318593639,
+        "bytes": 54,
+        "sha256": "f569333098a6924f281255f25f225a422669ff608f9526255fc1bd9dc9f7dec2"
+      }
+    ],
+    "runs": {
+      "333-official2": {
+        "rea": "ev_4ed6fc836542744cfc297cec6e63a0ae8c0149017183e5924f7a0eb6d67d1166",
+        "cases": {
+          "valid-print": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 1,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "valid-list": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "valid-add": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": true,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "bad-print": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": true,
+            "corruptCopy": true
+          },
+          "bad-list": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": true,
+            "corruptCopy": true
+          },
+          "bad-add": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": true,
+            "corruptCopy": true
+          },
+          "bad-good-copy-print": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "bad-good-copy-list": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "bad-good-copy-add": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-print": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-list": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-add": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-ok-print": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 1,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "empty-ok-list": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "empty-ok-add": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": true,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          }
+        }
+      },
+      "346-official2": {
+        "rea": "ev_fcaa0c4172091e4b3f988f0ebdaeebcae5147ba5ecf3a8b181eff9226942c9b2",
+        "cases": {
+          "valid-print": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 1,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "valid-list": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "valid-add": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": true,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "bad-print": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": true,
+            "corruptCopy": true
+          },
+          "bad-list": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": true,
+            "corruptCopy": true
+          },
+          "bad-add": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": true,
+            "corruptCopy": true
+          },
+          "bad-good-copy-print": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "bad-good-copy-list": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "bad-good-copy-add": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-print": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-list": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-add": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-ok-print": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 1,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "empty-ok-list": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "empty-ok-add": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": true,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          }
+        }
+      },
+      "moss-before2": {
+        "rea": "ev_0385022b1b6007cf87b0685181a9789cfb923eb084a393b8f487c299f2b8b945",
+        "cases": {
+          "valid-print": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 1,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "valid-list": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "valid-add": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": true,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "bad-print": {
+            "exit": 1,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "bad-list": {
+            "exit": 1,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "bad-add": {
+            "exit": 1,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "bad-good-copy-print": {
+            "exit": 1,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "bad-good-copy-list": {
+            "exit": 1,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "bad-good-copy-add": {
+            "exit": 1,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-print": {
+            "exit": 1,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-list": {
+            "exit": 1,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-add": {
+            "exit": 1,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-ok-print": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 1,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "empty-ok-list": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "empty-ok-add": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": true,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          }
+        }
+      }
+    }
+  },
+  "scope": [
+    {
+      "id": "CC-260-6fdd3952c8",
+      "version": "2.1.260",
+      "lines": [
+        7157
+      ],
+      "entryPoint": "Claude apps gateway 认证服务和页面",
+      "official": "Added `oidc.scope_on_refresh` to the Claude apps gateway for IdPs that return an id_token on refresh only when asked for `openid` again"
+    },
+    {
+      "id": "CC-260-f4c52f44f6",
+      "version": "2.1.260",
+      "lines": [
+        7195
+      ],
+      "entryPoint": "Claude apps gateway 认证服务和页面",
+      "official": "Improved the Claude apps gateway's refresh-failure log to name the step that failed"
+    },
+    {
+      "id": "CC-284-388a7a4b56",
+      "version": "2.1.284",
+      "lines": [
+        5745
+      ],
+      "entryPoint": "Claude apps gateway 认证服务和页面",
+      "official": "Fixed the Claude apps gateway answering `431 Request Header Fields Too Large` to every request from a sign-in whose identity provider lists many groups; it now accepts request headers up to 256 KiB"
+    },
+    {
+      "id": "CC-290-2f647bde8a",
+      "version": "2.1.290",
+      "lines": [
+        5049
+      ],
+      "entryPoint": "Claude apps gateway 认证服务和页面",
+      "official": "Added a Deny button to the Claude apps gateway's sign-in approval page: it ends the pending sign-in, so the waiting terminal stops within seconds"
+    },
+    {
+      "id": "CC-290-d6f150444b",
+      "version": "2.1.290",
+      "lines": [
+        5128
+      ],
+      "entryPoint": "Claude apps gateway 认证服务和页面",
+      "official": "Fixed the Claude apps gateway failing to start when the certificate it presents to the identity provider has an empty subject"
+    },
+    {
+      "id": "CC-290-3a68308bf1",
+      "version": "2.1.290",
+      "lines": [
+        5179
+      ],
+      "entryPoint": "Claude apps gateway 认证服务和页面",
+      "official": "Improved the Claude apps gateway to log a warning during the last 30 days before the certificate it presents to the identity provider expires"
+    },
+    {
+      "id": "CC-290-440e70bfca",
+      "version": "2.1.290",
+      "lines": [
+        5181
+      ],
+      "entryPoint": "Claude apps gateway 认证服务和页面",
+      "official": "Improved the Claude apps gateway's browser sign-in pages: brand fonts, centered layout, and dark mode"
+    },
+    {
+      "id": "CC-312-8ab467e152",
+      "version": "2.1.312",
+      "lines": [
+        3821
+      ],
+      "entryPoint": "Claude apps gateway 认证服务和页面",
+      "official": "Added `oidc.user_id_claim` to the Claude apps gateway, to identify people by an id_token claim other than `sub`, such as Microsoft Entra ID's `oid`"
+    },
+    {
+      "id": "CC-331-cea6b050be",
+      "version": "2.1.331",
+      "lines": [
+        1643
+      ],
+      "entryPoint": "Claude apps gateway 认证服务和页面",
+      "official": "Added `oidc.groups_jsonpath` to the Claude apps gateway, to read groups from the matching entries of a list of objects with a small subset of JSONPath (RFC 9535)"
+    },
+    {
+      "id": "CC-331-68bb7e8bfb",
+      "version": "2.1.331",
+      "lines": [
+        1647
+      ],
+      "entryPoint": "Claude apps gateway 认证服务和页面",
+      "official": "Added `CLAUDE_GATEWAY_IDP_CONNECT_BY_HOSTNAME=1` for Claude apps gateways: with `oidc.use_proxy: true`, sign-in requests hand the proxy an `https` IdP's hostname even with `NO_PROXY` set"
+    },
+    {
+      "id": "CC-260-9027bf295e",
+      "version": "2.1.260",
+      "lines": [
+        7158
+      ],
+      "entryPoint": "Claude apps gateway 下发和校验策略",
+      "official": "Added Claude apps gateway support for newer Claude Desktop keys in `desktop` policy blocks, including `userPluginMarketplacesEnabled` and `userPluginUploadsEnabled`"
+    },
+    {
+      "id": "CC-260-b879044505",
+      "version": "2.1.260",
+      "lines": [
+        7207
+      ],
+      "entryPoint": "Claude apps gateway 下发和校验策略",
+      "official": "Changed Claude apps gateway to send `orgPluginSettings` in the list form read by Claude Desktop 1.15200.0 and later; older desktops ignore it"
+    },
+    {
+      "id": "CC-260-693c11726e",
+      "version": "2.1.260",
+      "lines": [
+        7208
+      ],
+      "entryPoint": "Claude apps gateway 下发和校验策略",
+      "official": "Changed Claude apps gateway to also refuse to start, naming the field, when a `desktop` policy misspells a field in a nested object of a `managedMcpServers` or `orgPluginSettings` entry"
+    },
+    {
+      "id": "CC-261-afa777c902",
+      "version": "2.1.261",
+      "lines": [
+        7108
+      ],
+      "entryPoint": "Claude apps gateway 下发和校验策略",
+      "official": "Fixed Claude apps gateway telling Claude Desktop to export OpenTelemetry as JSON even when the terminal CLI uses protobuf, so protobuf-only collectors rejected Desktop's data"
+    },
+    {
+      "id": "CC-281-f0fb12c48d",
+      "version": "2.1.281",
+      "lines": [
+        5987
+      ],
+      "entryPoint": "Claude apps gateway 下发和校验策略",
+      "official": "Added Claude apps gateway support for newer Claude Desktop keys in `desktop` policy blocks, including `blockReadsOutsideWorkingDirectories` and `disableBypassPermissionsMode`"
+    },
+    {
+      "id": "CC-281-564b17ab91",
+      "version": "2.1.281",
+      "lines": [
+        6125
+      ],
+      "entryPoint": "Claude apps gateway 下发和校验策略",
+      "official": "Changed Claude apps gateway to refuse to start when a `managedMcpServers` entry's `envHelper` path starts with `\\??\\` or `/??/`, a path form current Claude Desktop refuses to run"
+    },
+    {
+      "id": "CC-293-0a7cf16e27",
+      "version": "2.1.293",
+      "lines": [
+        4908
+      ],
+      "entryPoint": "Claude apps gateway 下发和校验策略",
+      "official": "Fixed the Claude apps gateway refusing to start when a `desktop` policy sets Claude Desktop's built-in browser keys, such as `builtinBrowserEnabled`"
+    },
+    {
+      "id": "CC-295-1e3cca2586",
+      "version": "2.1.295",
+      "lines": [
+        4856
+      ],
+      "entryPoint": "Claude apps gateway 下发和校验策略",
+      "official": "Changed the Claude apps gateway to start with a warning and serve a `desktop` policy key its bundled Claude Desktop schema doesn't know, so new Desktop settings need no gateway upgrade"
+    },
+    {
+      "id": "CC-296-6de4790292",
+      "version": "2.1.296",
+      "lines": [
+        4652
+      ],
+      "entryPoint": "Claude apps gateway 下发和校验策略",
+      "official": "Added a `code` key to the Claude apps gateway's `managed.policies[]`: the same settings as `cli`, also applied in Claude Desktop's Code tab; beside `desktop`, it turns on Claude Desktop's gateway mode"
+    },
+    {
+      "id": "CC-316-7f13ff70a3",
+      "version": "2.1.316",
+      "lines": [
+        3645
+      ],
+      "entryPoint": "Claude apps gateway 下发和校验策略",
+      "official": "Added `managed.policy_mode: layered` to the Claude apps gateway: every policy that matches a developer applies, each merged over the ones listed below it, not only the first"
+    },
+    {
+      "id": "CC-319-310585fe00",
+      "version": "2.1.319",
+      "lines": [
+        3326
+      ],
+      "entryPoint": "Claude apps gateway 下发和校验策略",
+      "official": "Added a Claude apps gateway boot warning for a case where another policy's `availableModels` also allows a custom model id that one policy lists by name"
+    },
+    {
+      "id": "CC-319-a4458df699",
+      "version": "2.1.319",
+      "lines": [
+        3327
+      ],
+      "entryPoint": "Claude apps gateway 下发和校验策略",
+      "official": "Added start-up warnings to the Claude apps gateway for policies with no `desktopHome` that rely on `coworkTabEnabled: false` or `chatSessionRetentionDays`, ahead of Claude Desktop's November 10 change"
+    },
+    {
+      "id": "CC-321-9695a03a1d",
+      "version": "2.1.321",
+      "lines": [
+        3250
+      ],
+      "entryPoint": "Claude apps gateway 下发和校验策略",
+      "official": "Fixed Claude apps gateway refusing to start when a `desktop` setting holds a field newer than the gateway, such as a managed MCP server's `oauth.omitResource`; it now warns and serves it"
+    },
+    {
+      "id": "CC-321-fea25378ef",
+      "version": "2.1.321",
+      "lines": [
+        3299
+      ],
+      "entryPoint": "Claude apps gateway 下发和校验策略",
+      "official": "Changed `policy_mode: layered` in the Claude apps gateway: managed MCP servers now add up over every matching policy, `match: {}` included, so a gateway already on it serves more after the upgrade"
+    },
+    {
+      "id": "CC-328-9b0aadd2ef",
+      "version": "2.1.328",
+      "lines": [
+        2064
+      ],
+      "entryPoint": "Claude apps gateway 下发和校验策略",
+      "official": "Added a startup warning to the Claude apps gateway when a policy's `maxEffortLevel` is not a valid effort level"
+    },
+    {
+      "id": "CC-257-c9a04a5b6f",
+      "version": "2.1.257",
+      "lines": [
+        7285
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Fixed Claude apps gateway sending stray host `Authorization` or profile headers to Foundry, Vertex, and Bedrock, and Foundry Entra ID upstreams not starting when `ANTHROPIC_FOUNDRY_API_KEY` is set"
+    },
+    {
+      "id": "CC-260-524b33bdda",
+      "version": "2.1.260",
+      "lines": [
+        7197
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Improved the Claude apps gateway on Amazon Bedrock: input tokens for an aborted request are now counted with AWS's free CountTokens API (grant `bedrock:CountTokens`) instead of a one-token request"
+    },
+    {
+      "id": "CC-261-292f787517",
+      "version": "2.1.261",
+      "lines": [
+        7107
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Fixed Claude apps gateway client IP when a trusted proxy appends a port to `X-Forwarded-For`; with an access list set, an unreadable entry now gets 403"
+    },
+    {
+      "id": "CC-281-70a2817de1",
+      "version": "2.1.281",
+      "lines": [
+        5988
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Added `assume_role` on Claude apps gateway Bedrock upstreams: the gateway calls Bedrock as an IAM role it assumes through STS, in another AWS account if needed, optionally one session per developer"
+    },
+    {
+      "id": "CC-281-76c4582ca0",
+      "version": "2.1.281",
+      "lines": [
+        5989
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Added `guardrail: {id, version}` on Claude apps gateway Bedrock upstreams to apply an Amazon Bedrock guardrail to every request sent through them (set it on all Bedrock upstreams or none)"
+    },
+    {
+      "id": "CC-283-0177343576",
+      "version": "2.1.283",
+      "lines": [
+        5808
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Added an opt-in `load_test_mode` block to the Claude apps gateway config: requests are built and signed but not sent upstream, and clients get a canned reply, so a deployment can be load tested"
+    },
+    {
+      "id": "CC-283-ab9d4441a2",
+      "version": "2.1.283",
+      "lines": [
+        5809
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Added a `mantle` upstream provider to the Claude apps gateway for Amazon Bedrock's Mantle endpoint"
+    },
+    {
+      "id": "CC-286-f32a496a67",
+      "version": "2.1.286",
+      "lines": [
+        5519
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Improved the protocol page a Claude apps gateway serves at `/protocol`: it now says not to reject unknown input and matches what Claude Code sends today"
+    },
+    {
+      "id": "CC-287-5bdbe60c1b",
+      "version": "2.1.287",
+      "lines": [
+        5422
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Improved the Claude apps gateway's error when Amazon Bedrock rejects a model ID: developers now see which model is unavailable, and the gateway log names the ID that was sent"
+    },
+    {
+      "id": "CC-290-6301cfc614",
+      "version": "2.1.290",
+      "lines": [
+        5174
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Improved the Claude apps gateway's log when an upstream's cloud credentials or connection fail: the warning now ends with the underlying cause"
+    },
+    {
+      "id": "CC-295-014e6c8445",
+      "version": "2.1.295",
+      "lines": [
+        4739
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Added support for `timeouts.upstream_ttfb_ms` on the Claude apps gateway's Bedrock, Vertex, Foundry and other cloud upstreams: a value you set now limits how long a stream may take to start there, after which it fails over or gets a 502"
+    },
+    {
+      "id": "CC-295-42a52a4758",
+      "version": "2.1.295",
+      "lines": [
+        4741
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Added an optional `models` list to every Claude apps gateway upstream: only the listed models are sent there, on failover too, and one `*` in an entry is a wildcard"
+    },
+    {
+      "id": "CC-295-6daf26d164",
+      "version": "2.1.295",
+      "lines": [
+        4748
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Added a `request-id` header to the Claude apps gateway's successful inference responses, so `request_id` in Claude Code telemetry matches the gateway's audit log"
+    },
+    {
+      "id": "CC-295-ba6d5eda4a",
+      "version": "2.1.295",
+      "lines": [
+        4834
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Improved token counts behind a Claude apps gateway on Amazon Bedrock, which `/context` and large file reads use: the gateway now gets them from AWS's CountTokens API instead of a one-token model request. Grant `bedrock:CountTokens` to use it"
+    },
+    {
+      "id": "CC-295-6c3a5bff82",
+      "version": "2.1.295",
+      "lines": [
+        4838
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Improved how the Claude apps gateway handles models not listed under `models:` in Amazon Bedrock regions outside AWS's US geography. AWS always refused those requests; the gateway now tries the model in your own region, and a refusal names the model to add"
+    },
+    {
+      "id": "CC-299-1193aed0ea",
+      "version": "2.1.299",
+      "lines": [
+        4509
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Fixed the Claude apps gateway serving models that a policy's `availableModelsMatch: exact` or `deniedModels` blocks; it now answers 400 and leaves them out of its model lists"
+    },
+    {
+      "id": "CC-314-8c5ceff08d",
+      "version": "2.1.314",
+      "lines": [
+        3700
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Added an optional `groups` list to Claude apps gateway upstreams: only developers in the listed IdP groups are sent to that upstream, on failover too"
+    },
+    {
+      "id": "CC-314-49ebe5e6d4",
+      "version": "2.1.314",
+      "lines": [
+        3701
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Added `guardrail_trace` to Claude apps gateway Bedrock upstreams, to log which Amazon Bedrock guardrail filter fired on a request, without the matched text"
+    },
+    {
+      "id": "CC-314-062cda9497",
+      "version": "2.1.314",
+      "lines": [
+        3734
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Fixed a Claude apps gateway Vertex upstream hanging for minutes when a Google token endpoint accepts the connection and never answers"
+    },
+    {
+      "id": "CC-316-66b7ff0a75",
+      "version": "2.1.316",
+      "lines": [
+        3646
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Added `guardrail.input_tagging` on Claude apps gateway Bedrock upstreams, which wraps prompts in the input tags that an Amazon Bedrock guardrail's prompt attacks filter needs; `all_messages_and_system` also tags the system prompt"
+    },
+    {
+      "id": "CC-316-e877f64d30",
+      "version": "2.1.316",
+      "lines": [
+        3654
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Fixed the Claude apps gateway not checking every model a request names against `availableModels`, `deniedModels` and `models`; a request that names a blocked model now gets a 400 naming the field"
+    },
+    {
+      "id": "CC-319-35980528e9",
+      "version": "2.1.319",
+      "lines": [
+        3415
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Improved the Claude apps gateway's warnings about a failed upstream call: each now names the upstream, not only its provider"
+    },
+    {
+      "id": "CC-323-a8763b84f7",
+      "version": "2.1.323",
+      "lines": [
+        3088
+      ],
+      "entryPoint": "Claude apps gateway 上游请求和转发",
+      "official": "Improved the Claude apps gateway's `/v1/models` to state `max_input_tokens` for models whose context window is certain on every upstream"
+    },
+    {
+      "id": "CC-281-cd2e45dd8f",
+      "version": "2.1.281",
+      "lines": [
+        5990
+      ],
+      "entryPoint": "Claude apps gateway 的计量及服务日志",
+      "official": "Added `telemetry.resource_attributes` to the Claude apps gateway config, to put fixed labels on the telemetry of Claude Desktop and `/login` sessions"
+    },
+    {
+      "id": "CC-286-a566d34a13",
+      "version": "2.1.286",
+      "lines": [
+        5474
+      ],
+      "entryPoint": "Claude apps gateway 的计量及服务日志",
+      "official": "Fixed the Claude apps gateway's spend meter pricing 1-hour prompt cache writes at the cheaper 5-minute rate, and counting only the first model call's input tokens on streamed turns that run a server-side tool such as web search"
+    },
+    {
+      "id": "CC-295-2def13ba15",
+      "version": "2.1.295",
+      "lines": [
+        4766
+      ],
+      "entryPoint": "Claude apps gateway 的计量及服务日志",
+      "official": "Fixed the Claude apps gateway's admin spend view showing a developer's old groups and group cap after their session stopped carrying groups"
+    },
+    {
+      "id": "CC-317-ba19d651d9",
+      "version": "2.1.317",
+      "lines": [
+        3557
+      ],
+      "entryPoint": "Claude apps gateway 的计量及服务日志",
+      "official": "Added a cost report to the Claude apps gateway admin API, `GET /v1/organizations/analytics/cost`, for reading past spend over a date range in total, per developer, per day or per IdP group"
+    },
+    {
+      "id": "CC-319-5cda5369a7",
+      "version": "2.1.319",
+      "lines": [
+        3325
+      ],
+      "entryPoint": "Claude apps gateway 的计量及服务日志",
+      "official": "Added `CLAUDE_GATEWAY_LOG_FORMAT=json` to the Claude apps gateway: operational log lines become JSON with `severity`, `time` and `message`, for log collectors that read the level from a field"
+    },
+    {
+      "id": "CC-323-03877e476b",
+      "version": "2.1.323",
+      "lines": [
+        3026
+      ],
+      "entryPoint": "Claude apps gateway 的计量及服务日志",
+      "official": "Fixed the Claude apps gateway's JSON logs escaping newlines and other control characters in a message twice"
+    },
+    {
+      "id": "CC-334-e231e12f5a",
+      "version": "2.1.334",
+      "lines": [
+        958
+      ],
+      "entryPoint": "Claude apps gateway 的计量及服务日志",
+      "official": "Fixed a failing telemetry collector or signal on the Claude apps gateway dropping exports to other collectors and signals and repeatedly delaying model requests"
+    },
+    {
+      "id": "CC-334-901d9fff4c",
+      "version": "2.1.334",
+      "lines": [
+        1057
+      ],
+      "entryPoint": "Claude apps gateway 的计量及服务日志",
+      "official": "Improved Claude apps gateway logs: fewer warnings when Postgres or an upstream is down, none when a client disconnects before the reply starts, and the model in some refused requests' audit rows"
+    }
+  ]
+}
