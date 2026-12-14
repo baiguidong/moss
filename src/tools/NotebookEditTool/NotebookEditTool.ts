@@ -391,9 +391,11 @@ export const NotebookEditTool = buildTool({
         }
       }
 
+      let editedCellType = cell_type ?? 'code'
       if (edit_mode === 'delete') {
         // Delete the specified cell
-        notebook.cells.splice(cellIndex, 1)
+        const [deleted] = notebook.cells.splice(cellIndex, 1)
+        if (deleted) editedCellType = deleted.cell_type
       } else if (edit_mode === 'insert') {
         let new_cell: NotebookCell
         if (cell_type === 'markdown') {
@@ -419,6 +421,7 @@ export const NotebookEditTool = buildTool({
         // Find the specified cell
         const targetCell = notebook.cells[cellIndex]! // validateInput ensures cell_number is in bounds
         const nextType = cell_type ?? targetCell.cell_type
+        editedCellType = nextType
         if (nextType === 'code' && targetCell.cell_type !== 'code') {
           if (Object.keys(targetCell.attachments ?? {}).length) {
             throw new NotebookAttachmentError(
@@ -455,7 +458,7 @@ export const NotebookEditTool = buildTool({
       })
       const data = {
         new_source,
-        cell_type: cell_type ?? 'code',
+        cell_type: editedCellType,
         language,
         edit_mode: edit_mode ?? 'replace',
         cell_id: new_cell_id || undefined,

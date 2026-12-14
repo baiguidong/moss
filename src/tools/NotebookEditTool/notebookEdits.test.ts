@@ -4,6 +4,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { ToolUseContext } from '../../Tool.js'
 import { createFileStateCacheWithSizeLimit } from '../../utils/fileStateCache.js'
+import { createAssistantMessage } from '../../utils/messages.js'
+import { hasPermissionsToUseTool } from '../../utils/permissions/permissions.js'
 import { readNotebook } from '../../utils/notebook.js'
 import { NotebookEditTool } from './NotebookEditTool.js'
 
@@ -25,7 +27,7 @@ function notebook(extra: Record<string, unknown> = {}) {
 
 const edit = (cell_type?: 'markdown' | 'code') => NotebookEditTool.call({
   notebook_path: path, cell_id: 'original', new_source: 'updated', cell_type,
-}, context, undefined, { uuid: 'test' } as Parameters<typeof NotebookEditTool.call>[3])
+}, context, hasPermissionsToUseTool, createAssistantMessage({ content: [] }))
 
 test('converting notebook cells preserves metadata, drops type-specific fields and protects attachments', async () => {
   const tagged = notebook({ attachments: { note: { 'text/plain': 'sample' } } })
@@ -58,4 +60,19 @@ test('editing preserves the presence and style of the final notebook newline', a
     const raw = await readFile(path, 'utf8')
     expect(raw.match(/(?:\r?\n)*$/)?.[0]).toBe(ending)
   }
+})
+
+test('the tool result reports the original Markdown type when the model omits it', async () => {
+  await writeFile(path, notebook())
+  expect((await edit()).data.cell_type).toBe('markdown')
+  expect((await edit('code')).data.cell_type).toBe('code')
+})
+
+test('deleting a Markdown cell reports its stored type even if the input says code', async () => {
+  await writeFile(path, notebook())
+  const result = await NotebookEditTool.call({
+    notebook_path: path, cell_id: 'original', edit_mode: 'delete', new_source: '', cell_type: 'code',
+  }, context, hasPermissionsToUseTool, createAssistantMessage({ content: [] }))
+  expect(result.data.cell_type).toBe('markdown')
+  expect(JSON.parse(await readFile(path, 'utf8')).cells).toEqual([])
 })
