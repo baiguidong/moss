@@ -35,7 +35,7 @@ test('Write identifies a directory before the read-before-write check', async ()
       readFileState: new Map(),
       getAppState: () => ({ toolPermissionContext: getEmptyToolPermissionContext() }),
     } as unknown as ToolUseContext
-    const validate = (file_path: string) => FileWriteTool.validateInput({ file_path, content: 'test' }, context)
+    const validate = (file_path: string) => FileWriteTool.validateInput?.({ file_path, content: 'test' }, context)
     expect(await validate(dir)).toMatchObject({ result: false, errorCode: 17, message: `${dir} is a directory, not a file. To create a file inside it, include the file name in file_path.` })
     const child = join(dir, 'file.txt')
     expect(await validate(child)).toMatchObject({ result: true })
