@@ -231,7 +231,14 @@ const inputSchema = lazySchema(() =>
     offset: semanticNumber(z.number().int().nonnegative().optional()).describe(
       'The line number or 1-based notebook cell to start reading from. Only provide if the file is too large to read at once',
     ),
-    limit: semanticNumber(z.number().int().positive().optional()).describe(
+    limit: z.preprocess(value => {
+      // A signed integer string is normalized before testing for an omitted
+      // limit. Decimal strings still go through regular number validation.
+      const limit = typeof value === 'string' && /^[+-]?\d+$/.test(value.trim())
+        ? Number(value)
+        : value
+      return typeof limit === 'number' && Number.isFinite(limit) && limit <= 0 ? undefined : limit
+    }, semanticNumber(z.number().int().positive().optional())).describe(
       'The number of lines or notebook cells to read. Only provide if the file is too large to read at once.',
     ),
     allow_large: z.boolean().optional().describe(
@@ -244,7 +251,8 @@ const inputSchema = lazySchema(() =>
         `Page range for PDF files (e.g., "1-5", "3", "10-20"). Only applicable to PDF files. Maximum ${PDF_MAX_PAGES_PER_READ} pages per request.`,
       ),
   }).overwrite(input => {
-    // Normalize the parsed execution input before page validation and hooks.
+    // Normalize the parsed execution input before validation and hooks.
+    if (input.limit === undefined) delete input.limit
     if (input.pages?.trim() === '') delete input.pages
     return input
   }),

@@ -60,3 +60,26 @@ test('PDF lists preserve ascending ranges and count all selected pages against t
     await expect(validateRewrittenInput(FileReadTool, { ...input, pages }, context)).rejects.toThrow()
   }
 })
+
+test('Read drops nonpositive numeric limits before hooks and keeps its public positive-integer schema', async () => {
+  const input = { file_path: '/workspace/sample.txt', offset: 2 }
+  const context = {
+    abortController: new AbortController(),
+    getAppState: () => ({ toolPermissionContext: getEmptyToolPermissionContext() }),
+  } as unknown as ToolUseContext
+  for (const limit of [0, -2, -0.1, '0', ' -03 ', '+000']) {
+    const raw = Object.freeze({ ...input, limit })
+    expect(FileReadTool.inputSchema.parse(raw)).toStrictEqual(input)
+    expect(await validateRewrittenInput(FileReadTool, raw, context)).toStrictEqual(input)
+    expect(raw.limit).toBe(limit)
+  }
+  for (const limit of [2, '2', ' +2 ', '2.0']) {
+    expect(FileReadTool.inputSchema.parse({ ...input, limit })).toStrictEqual({ ...input, limit: 2 })
+  }
+  for (const limit of [-Infinity, 1.5, '0.0', '-2.0', '-1.5', '', false, null, [], '0e1']) {
+    expect(FileReadTool.inputSchema.safeParse({ ...input, limit }).success).toBe(false)
+  }
+  expect(zodToJsonSchema(FileReadTool.inputSchema)).toMatchObject({
+    required: ['file_path'], properties: { limit: { type: 'integer', exclusiveMinimum: 0 } },
+  })
+})
