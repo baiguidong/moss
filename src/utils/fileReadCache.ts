@@ -1,3 +1,4 @@
+import { LRUCache } from 'lru-cache'
 import { detectFileEncoding } from './file.js'
 import { getFsImplementation } from './fsOperations.js'
 
@@ -12,8 +13,11 @@ type CachedFileData = {
  * This eliminates redundant file reads in FileEditTool operations.
  */
 class FileReadCache {
-  private cache = new Map<string, CachedFileData>()
-  private readonly maxCacheSize = 1000
+  private cache = new LRUCache<string, CachedFileData>({
+    max: 1000,
+    maxSize: 16 * 1024 * 1024,
+    sizeCalculation: file => Math.max(1, file.content.length),
+  })
 
   /**
    * Reads a file with caching. Returns both content and encoding.
@@ -56,14 +60,6 @@ class FileReadCache {
       mtime: stats.mtimeMs,
     })
 
-    // Evict oldest entries if cache is too large
-    if (this.cache.size > this.maxCacheSize) {
-      const firstKey = this.cache.keys().next().value
-      if (firstKey) {
-        this.cache.delete(firstKey)
-      }
-    }
-
     return { content, encoding }
   }
 
@@ -84,9 +80,10 @@ class FileReadCache {
   /**
    * Gets cache statistics for debugging/monitoring.
    */
-  getStats(): { size: number; entries: string[] } {
+  getStats(): { size: number; totalChars: number; entries: string[] } {
     return {
       size: this.cache.size,
+      totalChars: this.cache.calculatedSize,
       entries: Array.from(this.cache.keys()),
     }
   }
