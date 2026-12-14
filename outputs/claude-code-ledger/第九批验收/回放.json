@@ -1,0 +1,2600 @@
+{
+  "source": {
+    "commit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+    "sha256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+    "releases": 218,
+    "sourceEntries": 10182,
+    "issueIds": 10157,
+    "pendingAtStart": 9403
+  },
+  "scope": [
+    {
+      "id": "CC-108-d757cc5652",
+      "version": "2.1.108",
+      "lines": [
+        10452
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-110-c02c360529",
+      "version": "2.1.110",
+      "lines": [
+        10424
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-113-0543cdb703",
+      "version": "2.1.113",
+      "lines": [
+        10345
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-113-eca0a078d1",
+      "version": "2.1.113",
+      "lines": [
+        10346
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-118-7a6a286fef",
+      "version": "2.1.118",
+      "lines": [
+        10242
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-122-4ae3f47142",
+      "version": "2.1.122",
+      "lines": [
+        10082
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-126-b1e7241dab",
+      "version": "2.1.126",
+      "lines": [
+        10056
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-126-2b1dd6a8d9",
+      "version": "2.1.126",
+      "lines": [
+        10057
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-128-8499816643",
+      "version": "2.1.128",
+      "lines": [
+        10002
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-133-b5896adc18",
+      "version": "2.1.133",
+      "lines": [
+        9915
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-141-854bcaf8de",
+      "version": "2.1.141",
+      "lines": [
+        9756
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-141-2fd508e243",
+      "version": "2.1.141",
+      "lines": [
+        9757
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-169-a5a2a9355f",
+      "version": "2.1.169",
+      "lines": [
+        9152
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-176-6a0b38605d",
+      "version": "2.1.176",
+      "lines": [
+        9065
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-176-3a0a47040d",
+      "version": "2.1.176",
+      "lines": [
+        9066
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-176-ae8e62ae96",
+      "version": "2.1.176",
+      "lines": [
+        9067
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-178-6a0611da1f",
+      "version": "2.1.178",
+      "lines": [
+        9038
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-181-7acec6b231",
+      "version": "2.1.181",
+      "lines": [
+        9001
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-202-2ffc292d7c",
+      "version": "2.1.202",
+      "lines": [
+        8701
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-206-cdc3c9dee0",
+      "version": "2.1.206",
+      "lines": [
+        8607
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-207-a3f4d0a199",
+      "version": "2.1.207",
+      "lines": [
+        8575
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-207-8d181c1768",
+      "version": "2.1.207",
+      "lines": [
+        8576
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-208-6ef8f0d3e7",
+      "version": "2.1.208",
+      "lines": [
+        8535
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-214-8704679fa0",
+      "version": "2.1.214",
+      "lines": [
+        8363
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-217-598ca07b3c",
+      "version": "2.1.217",
+      "lines": [
+        8273
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-219-2098f815c0",
+      "version": "2.1.219",
+      "lines": [
+        8208
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-222-58bfcb204f",
+      "version": "2.1.222",
+      "lines": [
+        8146
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-224-911955ffb3",
+      "version": "2.1.224",
+      "lines": [
+        8087
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-224-cd0cb049da",
+      "version": "2.1.224",
+      "lines": [
+        8091
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-224-95e9551d11",
+      "version": "2.1.224",
+      "lines": [
+        8092
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-224-68f2fef612",
+      "version": "2.1.224",
+      "lines": [
+        8098
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-225-c763e525ed",
+      "version": "2.1.225",
+      "lines": [
+        8064
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-228-b434905ee8",
+      "version": "2.1.228",
+      "lines": [
+        8025
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-229-0366f3daa9",
+      "version": "2.1.229",
+      "lines": [
+        7998
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-232-6ea8d56a71",
+      "version": "2.1.232",
+      "lines": [
+        7946
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-232-28b9f3e7a2",
+      "version": "2.1.232",
+      "lines": [
+        7948
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-232-aba4997048",
+      "version": "2.1.232",
+      "lines": [
+        7949
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-238-d5f7613896",
+      "version": "2.1.238",
+      "lines": [
+        7768
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-238-14b850c3b8",
+      "version": "2.1.238",
+      "lines": [
+        7770
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-238-b924746128",
+      "version": "2.1.238",
+      "lines": [
+        7771
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-238-11ef46700f",
+      "version": "2.1.238",
+      "lines": [
+        7772
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-238-d8e95f6323",
+      "version": "2.1.238",
+      "lines": [
+        7773
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-238-9fb0f4c118",
+      "version": "2.1.238",
+      "lines": [
+        7780
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-243-e557d2d94a",
+      "version": "2.1.243",
+      "lines": [
+        7669
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-243-cfde9fad4d",
+      "version": "2.1.243",
+      "lines": [
+        7670
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-246-bcac355eb0",
+      "version": "2.1.246",
+      "lines": [
+        7595
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-247-8f28529f93",
+      "version": "2.1.247",
+      "lines": [
+        7530
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-248-de795a1776",
+      "version": "2.1.248",
+      "lines": [
+        7489
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-248-42c757fddf",
+      "version": "2.1.248",
+      "lines": [
+        7491
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-251-5d78c5a471",
+      "version": "2.1.251",
+      "lines": [
+        7402
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-252-ce37443e1c",
+      "version": "2.1.252",
+      "lines": [
+        7376
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-257-61039ff453",
+      "version": "2.1.257",
+      "lines": [
+        7283
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-257-bbbec02a5a",
+      "version": "2.1.257",
+      "lines": [
+        7299
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-260-b06f590770",
+      "version": "2.1.260",
+      "lines": [
+        7175
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-261-1fe7c012be",
+      "version": "2.1.261",
+      "lines": [
+        7093
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-261-04c368aee6",
+      "version": "2.1.261",
+      "lines": [
+        7094
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-261-7aaabb1529",
+      "version": "2.1.261",
+      "lines": [
+        7096
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-261-a916ee3a1b",
+      "version": "2.1.261",
+      "lines": [
+        7097
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-261-560c050850",
+      "version": "2.1.261",
+      "lines": [
+        7098
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-265-8326acbe36",
+      "version": "2.1.265",
+      "lines": [
+        7038
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-267-c146bab7e6",
+      "version": "2.1.267",
+      "lines": [
+        6983
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-267-4d3f02a53f",
+      "version": "2.1.267",
+      "lines": [
+        6984
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-268-3b364f203e",
+      "version": "2.1.268",
+      "lines": [
+        6900
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-268-787f2068d1",
+      "version": "2.1.268",
+      "lines": [
+        6907
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-271-cc85b23ae1",
+      "version": "2.1.271",
+      "lines": [
+        6716
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-273-82415bbf91",
+      "version": "2.1.273",
+      "lines": [
+        6611
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-277-88018bf25f",
+      "version": "2.1.277",
+      "lines": [
+        6317
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-277-dfdbd3a4a1",
+      "version": "2.1.277",
+      "lines": [
+        6327
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-281-5ef5634e3d",
+      "version": "2.1.281",
+      "lines": [
+        6033
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-281-ac842eec4b",
+      "version": "2.1.281",
+      "lines": [
+        6119
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-281-0d34a33590",
+      "version": "2.1.281",
+      "lines": [
+        6133
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-282-6cc955f378",
+      "version": "2.1.282",
+      "lines": [
+        5931
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-283-aeb3182097",
+      "version": "2.1.283",
+      "lines": [
+        5842
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-283-f63edd38ed",
+      "version": "2.1.283",
+      "lines": [
+        5843
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-284-b7d9b2cb06",
+      "version": "2.1.284",
+      "lines": [
+        5756
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-285-70907f60b8",
+      "version": "2.1.285",
+      "lines": [
+        5579
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-285-5b52d3dcd4",
+      "version": "2.1.285",
+      "lines": [
+        5582
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-285-ee1f9a6ded",
+      "version": "2.1.285",
+      "lines": [
+        5632
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-286-e171861f86",
+      "version": "2.1.286",
+      "lines": [
+        5477
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-287-5b858768f0",
+      "version": "2.1.287",
+      "lines": [
+        5367
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-287-5d69d2fe78",
+      "version": "2.1.287",
+      "lines": [
+        5396
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-288-eba91d3291",
+      "version": "2.1.288",
+      "lines": [
+        5284
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-288-ee404db870",
+      "version": "2.1.288",
+      "lines": [
+        5285
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-288-711e4225a3",
+      "version": "2.1.288",
+      "lines": [
+        5299
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-288-eb72dc65eb",
+      "version": "2.1.288",
+      "lines": [
+        5317
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-288-19a1dbcf2b",
+      "version": "2.1.288",
+      "lines": [
+        5340
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-290-4863255f0c",
+      "version": "2.1.290",
+      "lines": [
+        5076
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-292-1e467d0d4b",
+      "version": "2.1.292",
+      "lines": [
+        4969
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-292-27f7b04b9e",
+      "version": "2.1.292",
+      "lines": [
+        4987
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-293-4168d1bd64",
+      "version": "2.1.293",
+      "lines": [
+        4903
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-299-d9d0a7559d",
+      "version": "2.1.299",
+      "lines": [
+        4504
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-299-e60b5c0282",
+      "version": "2.1.299",
+      "lines": [
+        4522
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-299-60bf0d01b2",
+      "version": "2.1.299",
+      "lines": [
+        4618
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-299-46a7d75809",
+      "version": "2.1.299",
+      "lines": [
+        4621
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-300-a5779a1e59",
+      "version": "2.1.300",
+      "lines": [
+        4399
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-300-6d11bc6fcd",
+      "version": "2.1.300",
+      "lines": [
+        4406
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-300-116c0c1849",
+      "version": "2.1.300",
+      "lines": [
+        4412
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-300-ae4243f455",
+      "version": "2.1.300",
+      "lines": [
+        4418
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-300-113e3acaae",
+      "version": "2.1.300",
+      "lines": [
+        4431
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-302-25b87efac2",
+      "version": "2.1.302",
+      "lines": [
+        4263
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-304-0c484cee60",
+      "version": "2.1.304",
+      "lines": [
+        4180,
+        4133
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-304-fc8b974675",
+      "version": "2.1.304",
+      "lines": [
+        4182
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-304-4ae909d552",
+      "version": "2.1.304",
+      "lines": [
+        4183
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-304-7c68c2c9e4",
+      "version": "2.1.304",
+      "lines": [
+        4184
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-305-8d65314833",
+      "version": "2.1.305",
+      "lines": [
+        4135
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-307-3fba81fdeb",
+      "version": "2.1.307",
+      "lines": [
+        4091
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-307-84f992f353",
+      "version": "2.1.307",
+      "lines": [
+        4101
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-309-2faada3628",
+      "version": "2.1.309",
+      "lines": [
+        4006
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-311-87a09d2c78",
+      "version": "2.1.311",
+      "lines": [
+        3880
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-311-aa5cef3c6a",
+      "version": "2.1.311",
+      "lines": [
+        3883
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-311-fbfc79a7bd",
+      "version": "2.1.311",
+      "lines": [
+        3891
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-314-db73950a0b",
+      "version": "2.1.314",
+      "lines": [
+        3726
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-314-e9942a5411",
+      "version": "2.1.314",
+      "lines": [
+        3740
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-314-0017b7102d",
+      "version": "2.1.314",
+      "lines": [
+        3743
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-314-7fc4577e7b",
+      "version": "2.1.314",
+      "lines": [
+        3787
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-317-5c80dc3b06",
+      "version": "2.1.317",
+      "lines": [
+        3599
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-318-eadaf53a20",
+      "version": "2.1.318",
+      "lines": [
+        3487
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-319-1f6b48bb01",
+      "version": "2.1.319",
+      "lines": [
+        3383
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-319-3b3087085c",
+      "version": "2.1.319",
+      "lines": [
+        3401
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-319-a3887c3f6e",
+      "version": "2.1.319",
+      "lines": [
+        3402
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-321-82dab10242",
+      "version": "2.1.321",
+      "lines": [
+        3238
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-321-411f3c7f5a",
+      "version": "2.1.321",
+      "lines": [
+        3255
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-321-9576d7fc87",
+      "version": "2.1.321",
+      "lines": [
+        3279
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-321-8e787ba1a5",
+      "version": "2.1.321",
+      "lines": [
+        3303
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-321-2ab3716383",
+      "version": "2.1.321",
+      "lines": [
+        3308
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-323-90bb2bd3b5",
+      "version": "2.1.323",
+      "lines": [
+        3041
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-323-0f2c3ed39b",
+      "version": "2.1.323",
+      "lines": [
+        3042
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-323-dd7a506a0c",
+      "version": "2.1.323",
+      "lines": [
+        3075
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-325-af2657a5e7",
+      "version": "2.1.325",
+      "lines": [
+        2843
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-326-28021f8678",
+      "version": "2.1.326",
+      "lines": [
+        2474
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-326-43722621d2",
+      "version": "2.1.326",
+      "lines": [
+        2619
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-326-231aafc43c",
+      "version": "2.1.326",
+      "lines": [
+        2713
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-328-655242533f",
+      "version": "2.1.328",
+      "lines": [
+        2101
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-328-9de83f7399",
+      "version": "2.1.328",
+      "lines": [
+        2108
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-329-9e76ab87fc",
+      "version": "2.1.329",
+      "lines": [
+        1952
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-329-ff25dd0b38",
+      "version": "2.1.329",
+      "lines": [
+        2007
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-332-b0ce03fb66",
+      "version": "2.1.332",
+      "lines": [
+        1508
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-333-77bbd8fd74",
+      "version": "2.1.333",
+      "lines": [
+        1312
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-333-6905d898d1",
+      "version": "2.1.333",
+      "lines": [
+        1341
+      ],
+      "entryPoint": "Cowork 云会话"
+    },
+    {
+      "id": "CC-333-8a08dba2ab",
+      "version": "2.1.333",
+      "lines": [
+        1357
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-333-0e3610e507",
+      "version": "2.1.333",
+      "lines": [
+        1362
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-335-492be6faf8",
+      "version": "2.1.335",
+      "lines": [
+        853
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-336-192f0d4f2f",
+      "version": "2.1.336",
+      "lines": [
+        639
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-339-d1ec7ef388",
+      "version": "2.1.339",
+      "lines": [
+        423
+      ],
+      "entryPoint": "官方 Remote Control"
+    },
+    {
+      "id": "CC-340-5abafbd38d",
+      "version": "2.1.340",
+      "lines": [
+        337
+      ],
+      "entryPoint": "官方 Remote Control"
+    }
+  ],
+  "scopeCounts": {
+    "官方 Remote Control": 121,
+    "Cowork 云会话": 24
+  },
+  "hooks": {
+    "sourceRange": {
+      "version": "2.1.333",
+      "binarySha256": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12",
+      "offset": 331584845,
+      "length": 3178,
+      "sha256": "7f8ef8ff54dc72b7123e04f1078c5a47d20b3c5f9a7b5d841f9e231bc430ab3d",
+      "wrapper": true
+    },
+    "reaStatic": "ev_4d159915af6c9303b1d7067af5d7b0d4bac941d248599bf75de82fc6c23416b6",
+    "runs": {
+      "2.1.319": {
+        "reaCapture": "ev_fa35bf24f3366e471e4b55d445ac1f5944278f72a9904f11d45ffd649d15abfa",
+        "error": {
+          "invalid": true,
+          "missing": true,
+          "stale": true,
+          "valid": false
+        },
+        "events": [
+          [
+            "invalid",
+            "PreToolUse"
+          ],
+          [
+            "invalid",
+            "PostToolUse"
+          ],
+          [
+            "missing",
+            "PreToolUse"
+          ],
+          [
+            "missing",
+            "PostToolUse"
+          ],
+          [
+            "stale",
+            "PreToolUse"
+          ],
+          [
+            "stale",
+            "PostToolUse"
+          ],
+          [
+            "valid",
+            "PreToolUse"
+          ],
+          [
+            "valid",
+            "PostToolUse"
+          ]
+        ],
+        "files": {
+          "invalid": "{invalid notebook",
+          "missing": null,
+          "stale": "{\"nbformat\": 4, \"nbformat_minor\": 5, \"metadata\": {}, \"cells\": [{\"id\": \"sample\", \"cell_type\": \"code\", \"execution_count\": null, \"metadata\": {}, \"outputs\": [], \"source\": [\"manual\"]}]}\n",
+          "valid": "{\n \"nbformat\": 4,\n \"nbformat_minor\": 5,\n \"metadata\": {},\n \"cells\": [\n  {\n   \"id\": \"sample\",\n   \"cell_type\": \"code\",\n   \"execution_count\": null,\n   \"metadata\": {},\n   \"outputs\": [],\n   \"source\": \"updated\"\n  }\n ]\n}"
+        }
+      },
+      "2.1.333": {
+        "reaCapture": "ev_511367759a549ed867e0bdcf0625eb6a303581d94f9c092a9be21ac28b8a1c0d",
+        "error": {
+          "invalid": true,
+          "missing": true,
+          "stale": true,
+          "valid": false
+        },
+        "events": [
+          [
+            "invalid",
+            "PreToolUse"
+          ],
+          [
+            "invalid",
+            "PostToolUseFailure"
+          ],
+          [
+            "missing",
+            "PreToolUse"
+          ],
+          [
+            "missing",
+            "PostToolUseFailure"
+          ],
+          [
+            "stale",
+            "PreToolUse"
+          ],
+          [
+            "stale",
+            "PostToolUseFailure"
+          ],
+          [
+            "valid",
+            "PreToolUse"
+          ],
+          [
+            "valid",
+            "PostToolUse"
+          ]
+        ],
+        "files": {
+          "invalid": "{invalid notebook",
+          "missing": null,
+          "stale": "{\"nbformat\": 4, \"nbformat_minor\": 5, \"metadata\": {}, \"cells\": [{\"id\": \"sample\", \"cell_type\": \"code\", \"execution_count\": null, \"metadata\": {}, \"outputs\": [], \"source\": [\"manual\"]}]}\n",
+          "valid": "{\n \"nbformat\": 4,\n \"nbformat_minor\": 5,\n \"metadata\": {},\n \"cells\": [\n  {\n   \"id\": \"sample\",\n   \"cell_type\": \"code\",\n   \"execution_count\": null,\n   \"metadata\": {},\n   \"outputs\": [],\n   \"source\": \"updated\"\n  }\n ]\n}\n"
+        }
+      },
+      "2.1.346": {
+        "reaCapture": "ev_17855bf528814c1b17631e4d336d392d73da01ddfe51fc18ab0ac10a77e49ac8",
+        "error": {
+          "invalid": true,
+          "missing": true,
+          "stale": true,
+          "valid": false
+        },
+        "events": [
+          [
+            "invalid",
+            "PreToolUse"
+          ],
+          [
+            "invalid",
+            "PostToolUseFailure"
+          ],
+          [
+            "missing",
+            "PreToolUse"
+          ],
+          [
+            "missing",
+            "PostToolUseFailure"
+          ],
+          [
+            "stale",
+            "PreToolUse"
+          ],
+          [
+            "stale",
+            "PostToolUseFailure"
+          ],
+          [
+            "valid",
+            "PreToolUse"
+          ],
+          [
+            "valid",
+            "PostToolUse"
+          ]
+        ],
+        "files": {
+          "invalid": "{invalid notebook",
+          "missing": null,
+          "stale": "{\"nbformat\": 4, \"nbformat_minor\": 5, \"metadata\": {}, \"cells\": [{\"id\": \"sample\", \"cell_type\": \"code\", \"execution_count\": null, \"metadata\": {}, \"outputs\": [], \"source\": [\"manual\"]}]}\n",
+          "valid": "{\n \"nbformat\": 4,\n \"nbformat_minor\": 5,\n \"metadata\": {},\n \"cells\": [\n  {\n   \"id\": \"sample\",\n   \"cell_type\": \"code\",\n   \"execution_count\": null,\n   \"metadata\": {},\n   \"outputs\": [],\n   \"source\": \"updated\"\n  }\n ]\n}\n"
+        }
+      },
+      "Moss CLI before": {
+        "reaCapture": "ev_bc421b66eda9ea42aeca976699cc10b4a596d7cc8b2cff926e799908be644d2f",
+        "error": {
+          "invalid": true,
+          "missing": true,
+          "stale": true,
+          "valid": false
+        },
+        "events": [
+          [
+            "invalid",
+            "PreToolUse"
+          ],
+          [
+            "invalid",
+            "PostToolUse"
+          ],
+          [
+            "missing",
+            "PreToolUse"
+          ],
+          [
+            "missing",
+            "PostToolUse"
+          ],
+          [
+            "stale",
+            "PreToolUse"
+          ],
+          [
+            "stale",
+            "PostToolUseFailure"
+          ],
+          [
+            "valid",
+            "PreToolUse"
+          ],
+          [
+            "valid",
+            "PostToolUse"
+          ]
+        ],
+        "files": {
+          "invalid": "{invalid notebook",
+          "missing": null,
+          "stale": "{\"nbformat\": 4, \"nbformat_minor\": 5, \"metadata\": {}, \"cells\": [{\"id\": \"sample\", \"cell_type\": \"code\", \"execution_count\": null, \"metadata\": {}, \"outputs\": [], \"source\": [\"manual\"]}]}\n",
+          "valid": "{\n \"nbformat\": 4,\n \"nbformat_minor\": 5,\n \"metadata\": {},\n \"cells\": [\n  {\n   \"id\": \"sample\",\n   \"cell_type\": \"code\",\n   \"execution_count\": null,\n   \"metadata\": {},\n   \"outputs\": [],\n   \"source\": \"updated\"\n  }\n ]\n}\n"
+        }
+      },
+      "Moss desktop before": {
+        "reaCapture": "ev_2278898acbb5ed13bdbadc40637abef8e6379410742505557aead9e49b625dcb",
+        "error": {
+          "invalid": true,
+          "missing": true,
+          "stale": true,
+          "valid": false
+        },
+        "events": [
+          [
+            "invalid",
+            "PreToolUse"
+          ],
+          [
+            "invalid",
+            "PostToolUse"
+          ],
+          [
+            "missing",
+            "PreToolUse"
+          ],
+          [
+            "missing",
+            "PostToolUse"
+          ],
+          [
+            "stale",
+            "PreToolUse"
+          ],
+          [
+            "stale",
+            "PostToolUseFailure"
+          ],
+          [
+            "valid",
+            "PreToolUse"
+          ],
+          [
+            "valid",
+            "PostToolUse"
+          ]
+        ],
+        "files": {
+          "invalid": "{invalid notebook",
+          "missing": null,
+          "stale": "{\"nbformat\": 4, \"nbformat_minor\": 5, \"metadata\": {}, \"cells\": [{\"id\": \"sample\", \"cell_type\": \"code\", \"execution_count\": null, \"metadata\": {}, \"outputs\": [], \"source\": [\"manual\"]}]}\n",
+          "valid": "{\n \"nbformat\": 4,\n \"nbformat_minor\": 5,\n \"metadata\": {},\n \"cells\": [\n  {\n   \"id\": \"sample\",\n   \"cell_type\": \"code\",\n   \"execution_count\": null,\n   \"metadata\": {},\n   \"outputs\": [],\n   \"source\": \"updated\"\n  }\n ]\n}\n"
+        }
+      },
+      "Moss CLI after": {
+        "reaCapture": "ev_d4569e54fddc6d93539e62818dab5805327d29e53f818b5c8dde3b7100351d00",
+        "error": {
+          "invalid": true,
+          "missing": true,
+          "stale": true,
+          "valid": false
+        },
+        "events": [
+          [
+            "invalid",
+            "PreToolUse"
+          ],
+          [
+            "invalid",
+            "PostToolUseFailure"
+          ],
+          [
+            "missing",
+            "PreToolUse"
+          ],
+          [
+            "missing",
+            "PostToolUseFailure"
+          ],
+          [
+            "stale",
+            "PreToolUse"
+          ],
+          [
+            "stale",
+            "PostToolUseFailure"
+          ],
+          [
+            "valid",
+            "PreToolUse"
+          ],
+          [
+            "valid",
+            "PostToolUse"
+          ]
+        ],
+        "files": {
+          "invalid": "{invalid notebook",
+          "missing": null,
+          "stale": "{\"nbformat\": 4, \"nbformat_minor\": 5, \"metadata\": {}, \"cells\": [{\"id\": \"sample\", \"cell_type\": \"code\", \"execution_count\": null, \"metadata\": {}, \"outputs\": [], \"source\": [\"manual\"]}]}\n",
+          "valid": "{\n \"nbformat\": 4,\n \"nbformat_minor\": 5,\n \"metadata\": {},\n \"cells\": [\n  {\n   \"id\": \"sample\",\n   \"cell_type\": \"code\",\n   \"execution_count\": null,\n   \"metadata\": {},\n   \"outputs\": [],\n   \"source\": \"updated\"\n  }\n ]\n}\n"
+        }
+      },
+      "Moss desktop after": {
+        "reaCapture": "ev_66233557e026ed69fb82d7605d5f22a6bd0cfd6fed84623947e7a66a00cc36db",
+        "error": {
+          "invalid": true,
+          "missing": true,
+          "stale": true,
+          "valid": false
+        },
+        "events": [
+          [
+            "invalid",
+            "PreToolUse"
+          ],
+          [
+            "invalid",
+            "PostToolUseFailure"
+          ],
+          [
+            "missing",
+            "PreToolUse"
+          ],
+          [
+            "missing",
+            "PostToolUseFailure"
+          ],
+          [
+            "stale",
+            "PreToolUse"
+          ],
+          [
+            "stale",
+            "PostToolUseFailure"
+          ],
+          [
+            "valid",
+            "PreToolUse"
+          ],
+          [
+            "valid",
+            "PostToolUse"
+          ]
+        ],
+        "files": {
+          "invalid": "{invalid notebook",
+          "missing": null,
+          "stale": "{\"nbformat\": 4, \"nbformat_minor\": 5, \"metadata\": {}, \"cells\": [{\"id\": \"sample\", \"cell_type\": \"code\", \"execution_count\": null, \"metadata\": {}, \"outputs\": [], \"source\": [\"manual\"]}]}\n",
+          "valid": "{\n \"nbformat\": 4,\n \"nbformat_minor\": 5,\n \"metadata\": {},\n \"cells\": [\n  {\n   \"id\": \"sample\",\n   \"cell_type\": \"code\",\n   \"execution_count\": null,\n   \"metadata\": {},\n   \"outputs\": [],\n   \"source\": \"updated\"\n  }\n ]\n}\n"
+        }
+      }
+    }
+  },
+  "edit": {
+    "sourceRange": {
+      "version": "2.1.333",
+      "binarySha256": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12",
+      "offset": 325117377,
+      "length": 1079,
+      "sha256": "b87c3d47f8d2750a08cc2a7588a463b4845aeba086a07a4f3f7a3de70a3512bc",
+      "wrapper": false
+    },
+    "reaStatic": "ev_7b7a773080ecec961966be1dff9a4f8ebaf35525a56bb8431f4aa2fa2fdfdab9",
+    "runs": {
+      "2.1.319": {
+        "reaCapture": "ev_c869ff4e70c8221eab3d5c0a976f6c1fca1e8e0e80307ef89dabe62b3a4ba654",
+        "error": {
+          "duplicate": false,
+          "occupied": false,
+          "all": false,
+          "known": false,
+          "whitespace": false,
+          "newfile": false,
+          "notebook": true
+        },
+        "events": [
+          [
+            "duplicate",
+            "PreToolUse"
+          ],
+          [
+            "duplicate",
+            "PostToolUse"
+          ],
+          [
+            "occupied",
+            "PreToolUse"
+          ],
+          [
+            "occupied",
+            "PostToolUse"
+          ],
+          [
+            "all",
+            "PreToolUse"
+          ],
+          [
+            "all",
+            "PostToolUse"
+          ],
+          [
+            "known",
+            "PreToolUse"
+          ],
+          [
+            "known",
+            "PostToolUse"
+          ],
+          [
+            "whitespace",
+            "PreToolUse"
+          ],
+          [
+            "whitespace",
+            "PostToolUse"
+          ],
+          [
+            "newfile",
+            "PreToolUse"
+          ],
+          [
+            "newfile",
+            "PostToolUse"
+          ]
+        ],
+        "files": {
+          "all.txt": "replacement\nreplacement\n",
+          "duplicate.txt": "replacement\ntarget\n",
+          "known.txt": "replacement\n",
+          "newfile.txt": "replacement",
+          "notebook.ipynb": "{\"nbformat\": 4, \"nbformat_minor\": 5, \"metadata\": {}, \"cells\": [{\"id\": \"sample\", \"cell_type\": \"code\", \"metadata\": {}, \"execution_count\": null, \"outputs\": [], \"source\": [\"target\"]}]}",
+          "occupied.txt": "replacement",
+          "whitespace.txt": "replacement"
+        }
+      },
+      "2.1.333": {
+        "reaCapture": "ev_2ae2ea501cba9aac95e50f528142cd2bd7723204578a29a36ecf93ba31992973",
+        "error": {
+          "duplicate": true,
+          "occupied": true,
+          "all": false,
+          "known": false,
+          "whitespace": false,
+          "newfile": false,
+          "notebook": true
+        },
+        "events": [
+          [
+            "duplicate",
+            "PreToolUse"
+          ],
+          [
+            "duplicate",
+            "PostToolUseFailure"
+          ],
+          [
+            "occupied",
+            "PreToolUse"
+          ],
+          [
+            "occupied",
+            "PostToolUseFailure"
+          ],
+          [
+            "all",
+            "PreToolUse"
+          ],
+          [
+            "all",
+            "PostToolUse"
+          ],
+          [
+            "known",
+            "PreToolUse"
+          ],
+          [
+            "known",
+            "PostToolUse"
+          ],
+          [
+            "whitespace",
+            "PreToolUse"
+          ],
+          [
+            "whitespace",
+            "PostToolUse"
+          ],
+          [
+            "newfile",
+            "PreToolUse"
+          ],
+          [
+            "newfile",
+            "PostToolUse"
+          ]
+        ],
+        "files": {
+          "all.txt": "replacement\nreplacement\n",
+          "duplicate.txt": "target\ntarget\n",
+          "known.txt": "replacement\n",
+          "newfile.txt": "replacement",
+          "notebook.ipynb": "{\"nbformat\": 4, \"nbformat_minor\": 5, \"metadata\": {}, \"cells\": [{\"id\": \"sample\", \"cell_type\": \"code\", \"metadata\": {}, \"execution_count\": null, \"outputs\": [], \"source\": [\"target\"]}]}",
+          "occupied.txt": "manual content\n",
+          "whitespace.txt": "replacement"
+        }
+      },
+      "2.1.346": {
+        "reaCapture": "ev_fafb05fe5fbbe01907c795c4164416e22eafaa51013f94199859585bb72a9669",
+        "error": {
+          "duplicate": true,
+          "occupied": true,
+          "all": false,
+          "known": false,
+          "whitespace": false,
+          "newfile": false,
+          "notebook": true
+        },
+        "events": [
+          [
+            "duplicate",
+            "PreToolUse"
+          ],
+          [
+            "duplicate",
+            "PostToolUseFailure"
+          ],
+          [
+            "occupied",
+            "PreToolUse"
+          ],
+          [
+            "occupied",
+            "PostToolUseFailure"
+          ],
+          [
+            "all",
+            "PreToolUse"
+          ],
+          [
+            "all",
+            "PostToolUse"
+          ],
+          [
+            "known",
+            "PreToolUse"
+          ],
+          [
+            "known",
+            "PostToolUse"
+          ],
+          [
+            "whitespace",
+            "PreToolUse"
+          ],
+          [
+            "whitespace",
+            "PostToolUse"
+          ],
+          [
+            "newfile",
+            "PreToolUse"
+          ],
+          [
+            "newfile",
+            "PostToolUse"
+          ]
+        ],
+        "files": {
+          "all.txt": "replacement\nreplacement\n",
+          "duplicate.txt": "target\ntarget\n",
+          "known.txt": "replacement\n",
+          "newfile.txt": "replacement",
+          "notebook.ipynb": "{\"nbformat\": 4, \"nbformat_minor\": 5, \"metadata\": {}, \"cells\": [{\"id\": \"sample\", \"cell_type\": \"code\", \"metadata\": {}, \"execution_count\": null, \"outputs\": [], \"source\": [\"target\"]}]}",
+          "occupied.txt": "manual content\n",
+          "whitespace.txt": "replacement"
+        }
+      },
+      "Moss CLI before": {
+        "reaCapture": "ev_b2fb69c86b9e86b3d5d46c956460d880953ac6360aa7ad4f11a7ae065f5f0bdb",
+        "error": {
+          "duplicate": false,
+          "occupied": false,
+          "all": false,
+          "known": false,
+          "whitespace": false,
+          "newfile": false,
+          "notebook": true
+        },
+        "events": [
+          [
+            "duplicate",
+            "PreToolUse"
+          ],
+          [
+            "duplicate",
+            "PostToolUse"
+          ],
+          [
+            "occupied",
+            "PreToolUse"
+          ],
+          [
+            "occupied",
+            "PostToolUse"
+          ],
+          [
+            "all",
+            "PreToolUse"
+          ],
+          [
+            "all",
+            "PostToolUse"
+          ],
+          [
+            "known",
+            "PreToolUse"
+          ],
+          [
+            "known",
+            "PostToolUse"
+          ],
+          [
+            "whitespace",
+            "PreToolUse"
+          ],
+          [
+            "whitespace",
+            "PostToolUse"
+          ],
+          [
+            "newfile",
+            "PreToolUse"
+          ],
+          [
+            "newfile",
+            "PostToolUse"
+          ]
+        ],
+        "files": {
+          "all.txt": "replacement\nreplacement\n",
+          "duplicate.txt": "replacement\ntarget\n",
+          "known.txt": "replacement\n",
+          "newfile.txt": "replacement",
+          "notebook.ipynb": "{\"nbformat\": 4, \"nbformat_minor\": 5, \"metadata\": {}, \"cells\": [{\"id\": \"sample\", \"cell_type\": \"code\", \"metadata\": {}, \"execution_count\": null, \"outputs\": [], \"source\": [\"target\"]}]}",
+          "occupied.txt": "replacement",
+          "whitespace.txt": "replacement"
+        }
+      },
+      "Moss desktop before": {
+        "reaCapture": "ev_79a717afe1a461bfbfabd942f13307129cab5958c15a4d995fdd7a1904d3267d",
+        "error": {
+          "duplicate": false,
+          "occupied": false,
+          "all": false,
+          "known": false,
+          "whitespace": false,
+          "newfile": false,
+          "notebook": true
+        },
+        "events": [
+          [
+            "duplicate",
+            "PreToolUse"
+          ],
+          [
+            "duplicate",
+            "PostToolUse"
+          ],
+          [
+            "occupied",
+            "PreToolUse"
+          ],
+          [
+            "occupied",
+            "PostToolUse"
+          ],
+          [
+            "all",
+            "PreToolUse"
+          ],
+          [
+            "all",
+            "PostToolUse"
+          ],
+          [
+            "known",
+            "PreToolUse"
+          ],
+          [
+            "known",
+            "PostToolUse"
+          ],
+          [
+            "whitespace",
+            "PreToolUse"
+          ],
+          [
+            "whitespace",
+            "PostToolUse"
+          ],
+          [
+            "newfile",
+            "PreToolUse"
+          ],
+          [
+            "newfile",
+            "PostToolUse"
+          ]
+        ],
+        "files": {
+          "all.txt": "replacement\nreplacement\n",
+          "duplicate.txt": "replacement\ntarget\n",
+          "known.txt": "replacement\n",
+          "newfile.txt": "replacement",
+          "notebook.ipynb": "{\"nbformat\": 4, \"nbformat_minor\": 5, \"metadata\": {}, \"cells\": [{\"id\": \"sample\", \"cell_type\": \"code\", \"metadata\": {}, \"execution_count\": null, \"outputs\": [], \"source\": [\"target\"]}]}",
+          "occupied.txt": "replacement",
+          "whitespace.txt": "replacement"
+        }
+      },
+      "Moss CLI after": {
+        "reaCapture": "ev_243734bd0763c853afdaa1631f3459cf502f315ebb526e6e7704c2c7c9adff66",
+        "error": {
+          "duplicate": true,
+          "occupied": true,
+          "all": false,
+          "known": false,
+          "whitespace": false,
+          "newfile": false,
+          "notebook": true
+        },
+        "events": [
+          [
+            "duplicate",
+            "PreToolUse"
+          ],
+          [
+            "duplicate",
+            "PostToolUseFailure"
+          ],
+          [
+            "occupied",
+            "PreToolUse"
+          ],
+          [
+            "occupied",
+            "PostToolUseFailure"
+          ],
+          [
+            "all",
+            "PreToolUse"
+          ],
+          [
+            "all",
+            "PostToolUse"
+          ],
+          [
+            "known",
+            "PreToolUse"
+          ],
+          [
+            "known",
+            "PostToolUse"
+          ],
+          [
+            "whitespace",
+            "PreToolUse"
+          ],
+          [
+            "whitespace",
+            "PostToolUse"
+          ],
+          [
+            "newfile",
+            "PreToolUse"
+          ],
+          [
+            "newfile",
+            "PostToolUse"
+          ]
+        ],
+        "files": {
+          "all.txt": "replacement\nreplacement\n",
+          "duplicate.txt": "target\ntarget\n",
+          "known.txt": "replacement\n",
+          "newfile.txt": "replacement",
+          "notebook.ipynb": "{\"nbformat\": 4, \"nbformat_minor\": 5, \"metadata\": {}, \"cells\": [{\"id\": \"sample\", \"cell_type\": \"code\", \"metadata\": {}, \"execution_count\": null, \"outputs\": [], \"source\": [\"target\"]}]}",
+          "occupied.txt": "manual content\n",
+          "whitespace.txt": "replacement"
+        }
+      },
+      "Moss desktop after": {
+        "reaCapture": "ev_1709f1391edd8212f3d243a8a7eb553a05f9b65031279dcb169dc02e6ddb0759",
+        "error": {
+          "duplicate": true,
+          "occupied": true,
+          "all": false,
+          "known": false,
+          "whitespace": false,
+          "newfile": false,
+          "notebook": true
+        },
+        "events": [
+          [
+            "duplicate",
+            "PreToolUse"
+          ],
+          [
+            "duplicate",
+            "PostToolUseFailure"
+          ],
+          [
+            "occupied",
+            "PreToolUse"
+          ],
+          [
+            "occupied",
+            "PostToolUseFailure"
+          ],
+          [
+            "all",
+            "PreToolUse"
+          ],
+          [
+            "all",
+            "PostToolUse"
+          ],
+          [
+            "known",
+            "PreToolUse"
+          ],
+          [
+            "known",
+            "PostToolUse"
+          ],
+          [
+            "whitespace",
+            "PreToolUse"
+          ],
+          [
+            "whitespace",
+            "PostToolUse"
+          ],
+          [
+            "newfile",
+            "PreToolUse"
+          ],
+          [
+            "newfile",
+            "PostToolUse"
+          ]
+        ],
+        "files": {
+          "all.txt": "replacement\nreplacement\n",
+          "duplicate.txt": "target\ntarget\n",
+          "known.txt": "replacement\n",
+          "newfile.txt": "replacement",
+          "notebook.ipynb": "{\"nbformat\": 4, \"nbformat_minor\": 5, \"metadata\": {}, \"cells\": [{\"id\": \"sample\", \"cell_type\": \"code\", \"metadata\": {}, \"execution_count\": null, \"outputs\": [], \"source\": [\"target\"]}]}",
+          "occupied.txt": "manual content\n",
+          "whitespace.txt": "replacement"
+        }
+      }
+    }
+  },
+  "projectMcp": {
+    "sourceRanges": {
+      "binary": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12",
+      "ranges": [
+        {
+          "fn": "read",
+          "offset": 330007400,
+          "length": 597,
+          "sha256": "022ef9a0cba6128e22053a673ea2d62732ea03d51fb120bad3770a15d8589c39"
+        },
+        {
+          "fn": "add",
+          "offset": 330004700,
+          "length": 558,
+          "sha256": "33402372110223f7d420cb9d7a53d71080c63f530b57253b1282815160ec4291"
+        },
+        {
+          "fn": "remove",
+          "offset": 330006431,
+          "length": 309,
+          "sha256": "f4f5041e72145d0ee34adc2406906781a91eb03ddb84247a81352a1ac4708713"
+        }
+      ]
+    },
+    "reaStatic": "ev_1a71c8081c5c278272db175fbbcd85b56dbb46614ca38375d16f7b1b50392621",
+    "runs": {
+      "2.1.319": {
+        "reaCapture": "ev_dabf4ab07bc3574473d8b21c1d09f8708cc349aabc794e012698b38c31364742",
+        "cases": {
+          "absent": {
+            "before": null,
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "empty": {
+            "before": "",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "blanks": {
+            "before": " \n",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "empty-object": {
+            "before": "{}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "bare-server": {
+            "before": "{\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "unknown-root-key": {
+            "before": "{\"note\":\"keep\"}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "bare-scalar": {
+            "before": "null",
+            "exit": 1,
+            "after": "null"
+          },
+          "syntax": {
+            "before": "{\"mcpServers\":",
+            "exit": 1,
+            "after": "{\"mcpServers\":"
+          },
+          "valid": {
+            "before": "{\"mcpServers\": {\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"${UNSET_PROJECT_ARGUMENT:-original}\"\n      ]\n    },\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"${UNSET_PROJECT_ARGUMENT:-original}\"\n      ]\n    }\n  }\n}"
+          },
+          "extra-root": {
+            "before": "{\"mcpServers\": {\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}, \"note\": \"keep\"}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"${UNSET_PROJECT_ARGUMENT:-original}\"\n      ]\n    },\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"${UNSET_PROJECT_ARGUMENT:-original}\"\n      ]\n    }\n  }\n}"
+          },
+          "bad-server": {
+            "before": "{\"mcpServers\": {\"old\": {\"type\": \"wrong\"}}}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"type\": \"wrong\"\n    },\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"type\": \"wrong\"\n    }\n  }\n}"
+          }
+        }
+      },
+      "2.1.333": {
+        "reaCapture": "ev_a64c67313624663c9ef0d9b66eab7e02ad55649f95cc08aec9cfbfd87fce8924",
+        "cases": {
+          "absent": {
+            "before": null,
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "empty": {
+            "before": "",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "blanks": {
+            "before": " \n",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "empty-object": {
+            "before": "{}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "bare-server": {
+            "before": "{\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}",
+            "exit": 1,
+            "after": "{\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}"
+          },
+          "unknown-root-key": {
+            "before": "{\"note\":\"keep\"}",
+            "exit": 0,
+            "after": "{\n  \"note\": \"keep\",\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"note\": \"keep\",\n  \"mcpServers\": {}\n}"
+          },
+          "bare-scalar": {
+            "before": "null",
+            "exit": 1,
+            "after": "null"
+          },
+          "syntax": {
+            "before": "{\"mcpServers\":",
+            "exit": 1,
+            "after": "{\"mcpServers\":"
+          },
+          "valid": {
+            "before": "{\"mcpServers\": {\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"${UNSET_PROJECT_ARGUMENT:-original}\"\n      ]\n    },\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"${UNSET_PROJECT_ARGUMENT:-original}\"\n      ]\n    }\n  }\n}"
+          },
+          "extra-root": {
+            "before": "{\"mcpServers\": {\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}, \"note\": \"keep\"}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"${UNSET_PROJECT_ARGUMENT:-original}\"\n      ]\n    },\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  },\n  \"note\": \"keep\"\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"${UNSET_PROJECT_ARGUMENT:-original}\"\n      ]\n    }\n  },\n  \"note\": \"keep\"\n}"
+          },
+          "bad-server": {
+            "before": "{\"mcpServers\": {\"old\": {\"type\": \"wrong\"}}}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"type\": \"wrong\"\n    },\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"type\": \"wrong\"\n    }\n  }\n}"
+          }
+        }
+      },
+      "2.1.346": {
+        "reaCapture": "ev_cba7340417430be936295a8a4836b28b4c10a9b671fc0e54692ecae43b9963df",
+        "cases": {
+          "absent": {
+            "before": null,
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "empty": {
+            "before": "",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "blanks": {
+            "before": " \n",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "empty-object": {
+            "before": "{}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "bare-server": {
+            "before": "{\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}",
+            "exit": 1,
+            "after": "{\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}"
+          },
+          "unknown-root-key": {
+            "before": "{\"note\":\"keep\"}",
+            "exit": 0,
+            "after": "{\n  \"note\": \"keep\",\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"note\": \"keep\",\n  \"mcpServers\": {}\n}"
+          },
+          "bare-scalar": {
+            "before": "null",
+            "exit": 1,
+            "after": "null"
+          },
+          "syntax": {
+            "before": "{\"mcpServers\":",
+            "exit": 1,
+            "after": "{\"mcpServers\":"
+          },
+          "valid": {
+            "before": "{\"mcpServers\": {\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"${UNSET_PROJECT_ARGUMENT:-original}\"\n      ]\n    },\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"${UNSET_PROJECT_ARGUMENT:-original}\"\n      ]\n    }\n  }\n}"
+          },
+          "extra-root": {
+            "before": "{\"mcpServers\": {\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}, \"note\": \"keep\"}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"${UNSET_PROJECT_ARGUMENT:-original}\"\n      ]\n    },\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  },\n  \"note\": \"keep\"\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"${UNSET_PROJECT_ARGUMENT:-original}\"\n      ]\n    }\n  },\n  \"note\": \"keep\"\n}"
+          },
+          "bad-server": {
+            "before": "{\"mcpServers\": {\"old\": {\"type\": \"wrong\"}}}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"type\": \"wrong\"\n    },\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"type\": \"wrong\"\n    }\n  }\n}"
+          }
+        }
+      },
+      "Moss before": {
+        "reaCapture": "ev_3b21b87040bb7ac4cb01d133fced24e1476938255a810400b840405ef74a9df2",
+        "cases": {
+          "absent": {
+            "before": null,
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "empty": {
+            "before": "",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "blanks": {
+            "before": " \n",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "empty-object": {
+            "before": "{}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "bare-server": {
+            "before": "{\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "unknown-root-key": {
+            "before": "{\"note\":\"keep\"}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "bare-scalar": {
+            "before": "null",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "syntax": {
+            "before": "{\"mcpServers\":",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "valid": {
+            "before": "{\"mcpServers\": {\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"original\"\n      ]\n    },\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"original\"\n      ]\n    }\n  }\n}"
+          },
+          "extra-root": {
+            "before": "{\"mcpServers\": {\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}, \"note\": \"keep\"}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"original\"\n      ]\n    },\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"original\"\n      ]\n    }\n  }\n}"
+          },
+          "bad-server": {
+            "before": "{\"mcpServers\": {\"old\": {\"type\": \"wrong\"}}}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          }
+        }
+      },
+      "Moss preserve": {
+        "reaCapture": "ev_3db2d759d01809558b04452d9ac6e0d7e70ba7846937c71ce6b56e3a6494a31d",
+        "cases": {
+          "absent": {
+            "before": null,
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "empty": {
+            "before": "",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "blanks": {
+            "before": " \n",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "empty-object": {
+            "before": "{}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "bare-server": {
+            "before": "{\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}",
+            "exit": 0,
+            "after": "{\n  \"old\": {\n    \"command\": \"old-command\",\n    \"args\": [\n      \"${UNSET_PROJECT_ARGUMENT:-original}\"\n    ]\n  },\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"old\": {\n    \"command\": \"old-command\",\n    \"args\": [\n      \"${UNSET_PROJECT_ARGUMENT:-original}\"\n    ]\n  },\n  \"mcpServers\": {}\n}"
+          },
+          "unknown-root-key": {
+            "before": "{\"note\":\"keep\"}",
+            "exit": 0,
+            "after": "{\n  \"note\": \"keep\",\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"note\": \"keep\",\n  \"mcpServers\": {}\n}"
+          },
+          "bare-scalar": {
+            "before": "null",
+            "exit": 1,
+            "after": "null"
+          },
+          "syntax": {
+            "before": "{\"mcpServers\":",
+            "exit": 1,
+            "after": "{\"mcpServers\":"
+          },
+          "valid": {
+            "before": "{\"mcpServers\": {\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"${UNSET_PROJECT_ARGUMENT:-original}\"\n      ]\n    },\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"${UNSET_PROJECT_ARGUMENT:-original}\"\n      ]\n    }\n  }\n}"
+          },
+          "extra-root": {
+            "before": "{\"mcpServers\": {\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}, \"note\": \"keep\"}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"${UNSET_PROJECT_ARGUMENT:-original}\"\n      ]\n    },\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  },\n  \"note\": \"keep\"\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"${UNSET_PROJECT_ARGUMENT:-original}\"\n      ]\n    }\n  },\n  \"note\": \"keep\"\n}"
+          },
+          "bad-server": {
+            "before": "{\"mcpServers\": {\"old\": {\"type\": \"wrong\"}}}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"type\": \"wrong\"\n    },\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"type\": \"wrong\"\n    }\n  }\n}"
+          }
+        }
+      },
+      "Moss final": {
+        "reaCapture": "ev_56d35024e531ea3995a3e908bbe21435674c46adce0337ce15ac8c112434b7a3",
+        "cases": {
+          "absent": {
+            "before": null,
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "empty": {
+            "before": "",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "blanks": {
+            "before": " \n",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "empty-object": {
+            "before": "{}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {}\n}"
+          },
+          "bare-server": {
+            "before": "{\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}",
+            "exit": 1,
+            "after": "{\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}"
+          },
+          "unknown-root-key": {
+            "before": "{\"note\":\"keep\"}",
+            "exit": 0,
+            "after": "{\n  \"note\": \"keep\",\n  \"mcpServers\": {\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"note\": \"keep\",\n  \"mcpServers\": {}\n}"
+          },
+          "bare-scalar": {
+            "before": "null",
+            "exit": 1,
+            "after": "null"
+          },
+          "syntax": {
+            "before": "{\"mcpServers\":",
+            "exit": 1,
+            "after": "{\"mcpServers\":"
+          },
+          "valid": {
+            "before": "{\"mcpServers\": {\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"${UNSET_PROJECT_ARGUMENT:-original}\"\n      ]\n    },\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"${UNSET_PROJECT_ARGUMENT:-original}\"\n      ]\n    }\n  }\n}"
+          },
+          "extra-root": {
+            "before": "{\"mcpServers\": {\"old\": {\"command\": \"old-command\", \"args\": [\"${UNSET_PROJECT_ARGUMENT:-original}\"]}}, \"note\": \"keep\"}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"${UNSET_PROJECT_ARGUMENT:-original}\"\n      ]\n    },\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  },\n  \"note\": \"keep\"\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"command\": \"old-command\",\n      \"args\": [\n        \"${UNSET_PROJECT_ARGUMENT:-original}\"\n      ]\n    }\n  },\n  \"note\": \"keep\"\n}"
+          },
+          "bad-server": {
+            "before": "{\"mcpServers\": {\"old\": {\"type\": \"wrong\"}}}",
+            "exit": 0,
+            "after": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"type\": \"wrong\"\n    },\n    \"fixture\": {\n      \"command\": \"fixture-command\",\n      \"args\": []\n    }\n  }\n}",
+            "removeExit": 0,
+            "afterRemove": "{\n  \"mcpServers\": {\n    \"old\": {\n      \"type\": \"wrong\"\n    }\n  }\n}"
+          }
+        }
+      }
+    },
+    "firstTerminal": {
+      "reaCapture": "ev_30ee8ea49fe8653a05e15aec66132bd51032e66cba10383c8ccd0b28305728fe",
+      "commands": [
+        {
+          "args": [
+            "add-json",
+            "-s",
+            "project",
+            "fixture",
+            "{\"command\":\"fixture-command\",\"args\":[]}"
+          ],
+          "exit": 0,
+          "message": "Added stdio MCP server fixture to project config"
+        },
+        {
+          "args": [
+            "remove",
+            "-s",
+            "project",
+            "fixture"
+          ],
+          "exit": 0,
+          "message": "Removed MCP server fixture from project config\nFile modified: /private<project>/.mcp.json"
+        }
+      ]
+    },
+    "finalTerminal": {
+      "reaCapture": "ev_8d27aefcde40862748a09d972af9ef4f2a5317536b18a608db158e7d281f122d",
+      "commands": [
+        {
+          "args": [
+            "add-json",
+            "-s",
+            "project",
+            "fixture",
+            "{\"command\":\"fixture-command\",\"args\":[]}"
+          ],
+          "exit": 0,
+          "message": "Added stdio MCP server fixture to project config"
+        },
+        {
+          "args": [
+            "remove",
+            "-s",
+            "project",
+            "fixture"
+          ],
+          "exit": 0,
+          "message": "Removed MCP server fixture from project config\nFile modified: /private<project>/.mcp.json"
+        },
+        {
+          "args": [
+            "add-json",
+            "-s",
+            "project",
+            "fixture",
+            "{\"command\":\"fixture-command\",\"args\":[]}"
+          ],
+          "exit": 1,
+          "message": "Can't add to .mcp.json: it lists servers at the top level, and adding an \"mcpServers\" key would stop a plugin from loading them. Move them under \"mcpServers\", then try again. If they aren't servers, add \"mcpServers\": {} to the file instead."
+        }
+      ]
+    }
+  }
+}
