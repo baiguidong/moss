@@ -28,6 +28,7 @@ const outputSchema = lazySchema(() =>
 type OutputSchema = ReturnType<typeof outputSchema>
 
 export type Output = z.infer<OutputSchema>
+const taskIdOrder = new Intl.Collator('en', { numeric: true })
 
 export const TaskListTool = buildTool({
   name: TASK_LIST_TOOL_NAME,
@@ -72,6 +73,8 @@ export const TaskListTool = buildTool({
       allTasks.filter(t => t.status === 'completed').map(t => t.id),
     )
 
+    // Task IDs are decimal strings. Filesystem order would list #10 before #2.
+    allTasks.sort((a, b) => taskIdOrder.compare(a.id, b.id))
     const tasks = allTasks.map(task => ({
       id: task.id,
       subject: task.subject,
