@@ -13,6 +13,7 @@ export const BINARY_EXTENSIONS = new Set([
   '.webp',
   '.tiff',
   '.tif',
+  '.heic',
   // Videos
   '.mp4',
   '.mov',
@@ -65,6 +66,9 @@ export const BINARY_EXTENSIONS = new Set([
   '.docx',
   '.xls',
   '.xlsx',
+  '.xlsm',
+  '.epub',
+  '.parquet',
   '.ppt',
   '.pptx',
   '.odt',
