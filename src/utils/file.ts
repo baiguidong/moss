@@ -15,7 +15,11 @@ import {
 import { logEvent } from 'src/services/analytics/index.js'
 import { getCwd } from '../utils/cwd.js'
 import { logForDebugging } from './debug.js'
-import { isENOENT, isFsInaccessible } from './errors.js'
+import {
+  isENOENT,
+  isFsInaccessible,
+  TelemetrySafeError_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
+} from './errors.js'
 import {
   detectEncodingForResolvedPath,
   detectLineEndingsForString,
@@ -85,7 +89,7 @@ export function writeTextContent(
   content: string,
   encoding: BufferEncoding,
   endings: LineEndingType,
-): void {
+): number {
   let toWrite = content
   if (endings === 'CRLF') {
     // Normalize any existing CRLF to LF first so a new_string that already
@@ -94,6 +98,15 @@ export function writeTextContent(
   }
 
   writeFileSyncAndFlush_DEPRECATED(filePath, toWrite, { encoding })
+  const expectedBytes = Buffer.byteLength(toWrite, encoding)
+  const published = getFsImplementation().statSync(filePath)
+  if (published.size !== expectedBytes) {
+    throw new TelemetrySafeError_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS(
+      `Write verification failed: ${filePath} is ${published.size} bytes on disk, expected ${expectedBytes}. The filesystem may have silently truncated the write (network drive / cloud sync).`,
+      'writeTextContent: on-disk size mismatch after write',
+    )
+  }
+  return Math.floor(published.mtimeMs)
 }
 
 export function detectFileEncoding(filePath: string): BufferEncoding {

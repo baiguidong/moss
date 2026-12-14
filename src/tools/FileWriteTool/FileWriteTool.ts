@@ -288,10 +288,10 @@ export const FileWriteTool = buildTool({
       const preserveBOM = content.length > 0 && oldContent?.startsWith('\uFEFF') && !content.startsWith('\uFEFF')
       const encodedContent = preserveBOM ? '\uFEFF' + content : content
       await writeWithFileHistory(updateFileHistoryState, fullFilePath, parentMessage.uuid, true, () => {
-        writeTextContent(fullFilePath, encodedContent, enc, 'LF')
+        const timestamp = writeTextContent(fullFilePath, encodedContent, enc, 'LF')
         readFileState.set(fullFilePath, {
           content,
-          timestamp: getFileModificationTime(fullFilePath),
+          timestamp,
           offset: undefined,
           limit: undefined,
         })

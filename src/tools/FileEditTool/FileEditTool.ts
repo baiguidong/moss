@@ -440,11 +440,11 @@ export const FileEditTool = buildTool({
 
       // 5. Write to disk
       await writeWithFileHistory(updateFileHistoryState, absoluteFilePath, parentMessage.uuid, old_string === '', () => {
-        writeTextContent(absoluteFilePath, updatedFile, encoding, endings)
+        const timestamp = writeTextContent(absoluteFilePath, updatedFile, encoding, endings)
         readFileState.set(absoluteFilePath, {
           content: updatedFile,
           ...(contentNotInModelContext && { contentNotInModelContext }),
-          timestamp: getFileModificationTime(absoluteFilePath),
+          timestamp,
           offset: undefined,
           limit: undefined,
         })

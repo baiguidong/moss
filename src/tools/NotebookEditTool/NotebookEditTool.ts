@@ -391,10 +391,10 @@ export const NotebookEditTool = buildTool({
     const finalNewline = content.endsWith('\n') ? '\n' : ''
     const updatedContent = bom + jsonStringify(notebook, null, IPYNB_INDENT) + finalNewline
     await writeWithFileHistory(updateFileHistoryState, fullPath, parentMessage.uuid, false, () => {
-      writeTextContent(fullPath, updatedContent, encoding, lineEndings)
+      const timestamp = writeTextContent(fullPath, updatedContent, encoding, lineEndings)
       readFileState.set(fullPath, {
         content: updatedContent,
-        timestamp: getFileModificationTime(fullPath),
+        timestamp,
         offset: undefined,
         limit: undefined,
       })
