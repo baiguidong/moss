@@ -11,7 +11,7 @@ mock.module('color-diff-napi', () => ({
   getSyntaxTheme: () => ({}),
 }))
 
-import { getIsInteractive, setIsInteractive } from '../bootstrap/state.js'
+import { getIsInteractive, getSessionId, getSessionEngineDir, setIsInteractive, switchSession } from '../bootstrap/state.js'
 import { asSessionId } from '../types/ids.js'
 import { runWithSessionIdContext } from './sessionIdContext.js'
 import type { FileHistoryState } from './fileHistory.js'
@@ -37,6 +37,41 @@ function backupName(filePath: string, version: number): string {
 }
 
 describe('file history rewind', () => {
+  test('CLI resume finds earlier backups while desktop reads from its own session directory', async () => {
+    const file = join(root, 'resume.txt')
+    const sid = asSessionId(randomUUID())
+    const mid = randomUUID()
+    const transcriptDir = join(root, 'projects', 'resume')
+    const globalBackups = join(root, 'file-history', sid)
+    const scopedBackups = join(transcriptDir, 'file-history', sid)
+    const name = backupName(file, 1)
+    const state: FileHistoryState = {
+      snapshots: [{ messageId: mid, trackedFileBackups: {
+        [file]: { backupFileName: name, version: 1, backupTime: new Date() },
+      }, timestamp: new Date() }],
+      trackedFiles: new Set([file]), snapshotSequence: 1,
+    }
+    const rewind = () => fileHistoryRewind(fn => { fn(state) }, mid)
+    const env = { MOSS_CONFIG_DIR: root, CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING: '1' }
+    const previousId = getSessionId()
+    const previousDir = getSessionEngineDir()
+    try {
+      switchSession(sid, transcriptDir)
+      await mkdir(globalBackups, { recursive: true })
+      await writeFile(join(globalBackups, name), 'original CLI content')
+      await writeFile(file, 'edited')
+      await expect(runWithSessionIdContext(sid, transcriptDir, rewind, undefined, env)).rejects.toThrow('backup not found')
+      await runWithSessionIdContext(sid, undefined, rewind, undefined, env)
+      expect(await readFile(file, 'utf8')).toBe('original CLI content')
+      await mkdir(scopedBackups, { recursive: true })
+      await writeFile(join(scopedBackups, name), 'project copy')
+      await runWithSessionIdContext(sid, undefined, rewind, undefined, env)
+      expect(await readFile(file, 'utf8')).toBe('project copy')
+    } finally {
+      switchSession(previousId, previousDir)
+    }
+  })
+
   test('keeps a file put back after a non-creating edit found it missing', async () => {
     const messageId = randomUUID()
     const restored = join(root, 'put-back.txt')

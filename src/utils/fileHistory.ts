@@ -32,7 +32,8 @@ import { getErrnoCode, isENOENT } from './errors.js'
 import { pathExists } from './file.js'
 import { logError } from './log.js'
 import { recordFileHistorySnapshot } from './sessionStorage.js'
-import { getSessionEnvironmentContext } from './sessionIdContext.js'
+import { getSessionEngineDirContext, getSessionEnvironmentContext } from './sessionIdContext.js'
+import { validateUuid } from './uuid.js'
 
 type BackupFileName = string | null // The null value means the file does not exist in this version
 
@@ -732,7 +733,7 @@ export async function checkOriginFileChanged(
   backupFileName: string,
   originalStatsHint?: Stats,
 ): Promise<boolean> {
-  const backupPath = resolveBackupPath(backupFileName)
+  const backupPath = await resolveStoredBackupPath(backupFileName)
 
   let originalStats: Stats | null = originalStatsHint ?? null
   if (!originalStats) {
@@ -813,7 +814,7 @@ async function computeDiffStatsForFile(
   let deletions = 0
   try {
     const backupPath = backupFileName
-      ? resolveBackupPath(backupFileName)
+      ? await resolveStoredBackupPath(backupFileName)
       : undefined
 
     const [originalContent, backupContent] = await Promise.all([
@@ -860,23 +861,32 @@ function getBackupFileName(filePath: string, version: number): string {
   return `${fileNameHash}@v${version}`
 }
 
-function resolveBackupPath(backupFileName: string, sessionId?: string): string {
-  const configDir = getMossConfigHomeDir()
-  const sessionEngineDir = getSessionEngineDir()
-  if (sessionEngineDir) {
-    return join(
-      sessionEngineDir,
-      'file-history',
-      sessionId || getSessionId(),
-      backupFileName,
-    )
+function resolveBackupPath(
+  backupFileName: string,
+  sessionId: string = getSessionId(),
+  engineDir = getSessionEngineDir(),
+): string {
+  return join(engineDir ?? getMossConfigHomeDir(), 'file-history', sessionId, backupFileName)
+}
+
+async function resolveStoredBackupPath(
+  backupFileName: string,
+  sessionId: string = getSessionId(),
+  sourceDir = getSessionEngineDir(),
+): Promise<string> {
+  const scoped = resolveBackupPath(backupFileName, sessionId, sourceDir)
+  // Desktop supplies its storage directory explicitly. CLI resume also sets
+  // an engine directory for its transcript, while earlier backups live in
+  // the config directory under the same session ID.
+  if (!sourceDir || getSessionEngineDirContext() != null) return scoped
+  if (!validateUuid(sessionId) || !/^[0-9a-f]{16}(?:[0-9a-f]{48})?@v\d+$/.test(backupFileName)) return scoped
+  try {
+    await stat(scoped)
+    return scoped
+  } catch (error) {
+    if (!isENOENT(error)) throw error
+    return resolveBackupPath(backupFileName, sessionId, null)
   }
-  return join(
-    configDir,
-    'file-history',
-    sessionId || getSessionId(),
-    backupFileName,
-  )
 }
 
 /**
@@ -945,7 +955,7 @@ async function restoreBackup(
   filePath: string,
   backupFileName: string,
 ): Promise<void> {
-  const backupPath = resolveBackupPath(backupFileName)
+  const backupPath = await resolveStoredBackupPath(backupFileName)
 
   // Stat first: if the backup is missing, log and bail before attempting
   // the copy. Separates "backup missing" from "destination dir missing".
@@ -1088,6 +1098,8 @@ export async function copyFileHistoryForResume(log: LogOption): Promise<void> {
   }
 
   try {
+    const sourceDir = getSessionEngineDirContext() ??
+      (log.fullPath ? dirname(log.fullPath) : getSessionEngineDir())
     // Backups are scoped to the current session runtime; the global path is
     // retained only for non-desktop CLI sessions without a session engine.
     // Create it once upfront instead of once per backup file
@@ -1106,9 +1118,10 @@ export async function copyFileHistoryForResume(log: LogOption): Promise<void> {
 
         const results = await Promise.allSettled(
           backupEntries.map(async ({ backupFileName }) => {
-            const oldBackupPath = resolveBackupPath(
+            const oldBackupPath = await resolveStoredBackupPath(
               backupFileName,
               previousSessionId,
+              sourceDir,
             )
             const newBackupPath = join(newBackupDir, backupFileName)
 
@@ -1215,14 +1228,14 @@ async function notifyVscodeSnapshotFilesUpdated(
     // Get old content from the previous backup
     let oldContent: string | null = null
     if (oldBackup?.backupFileName) {
-      const backupPath = resolveBackupPath(oldBackup.backupFileName)
+      const backupPath = await resolveStoredBackupPath(oldBackup.backupFileName)
       oldContent = await readFileAsyncOrNull(backupPath)
     }
 
     // Get new content from the new backup or current file
     let newContent: string | null = null
     if (newBackup?.backupFileName) {
-      const backupPath = resolveBackupPath(newBackup.backupFileName)
+      const backupPath = await resolveStoredBackupPath(newBackup.backupFileName)
       newContent = await readFileAsyncOrNull(backupPath)
     }
     // If newBackup?.backupFileName === null, the file was deleted; newContent stays null.
