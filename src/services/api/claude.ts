@@ -178,6 +178,7 @@ import {
   isDeferredTool,
   TOOL_SEARCH_TOOL_NAME,
 } from '../../tools/ToolSearchTool/prompt.js'
+import { omittedToolSchemas, recordOmittedToolSchemas } from '../tools/deferredToolSchema.js'
 import { count } from '../../utils/array.js'
 import { insertBlockAfterToolResults } from '../../utils/contentArray.js'
 import { validateBoundedIntEnvVar } from '../../utils/envValidation.js'
@@ -1619,6 +1620,15 @@ async function* queryModel(
   }
 
   const newMessages: AssistantMessage[] = []
+  let missingSchemas: ReadonlySet<string> = new Set()
+  function captureToolRequest(params: BetaMessageStreamParams) {
+    missingSchemas = omittedToolSchemas(deferredToolNames, params.tools)
+    captureAPIRequest(params, options.querySource)
+  }
+  function recordAssistantResponse(message: AssistantMessage) {
+    recordOmittedToolSchemas(message, missingSchemas)
+    newMessages.push(message)
+  }
   let ttftMs = 0
   let partialMessage: BetaMessage | undefined = undefined
   const contentBlocks: BetaContentBlock[] = []
@@ -1654,7 +1664,7 @@ async function* queryModel(
         queryCheckpoint('query_client_creation_end')
 
         const params = paramsFromContext(context)
-        captureAPIRequest(params, options.querySource)
+        captureToolRequest(params)
 
         maxOutputTokens = params.max_tokens
 
@@ -2067,7 +2077,7 @@ async function* queryModel(
               timestamp: new Date().toISOString(),
               ...(advisorModel && { advisorModel }),
             }
-            newMessages.push(m)
+            recordAssistantResponse(m)
             yield m
             break
           }
@@ -2414,7 +2424,7 @@ async function* queryModel(
           attemptNumber = attempt
           maxOutputTokens = tokens
         },
-        params => captureAPIRequest(params, options.querySource),
+        captureToolRequest,
         streamRequestId,
       )
 
@@ -2440,7 +2450,7 @@ async function* queryModel(
           advisorModel,
         }),
       }
-      newMessages.push(m)
+      recordAssistantResponse(m)
       fallbackMessage = m
       yield m
     } finally {
@@ -2514,7 +2524,7 @@ async function* queryModel(
             attemptNumber = attempt
             maxOutputTokens = tokens
           },
-          params => captureAPIRequest(params, options.querySource),
+          captureToolRequest,
           failedRequestId,
         )
 
@@ -2538,7 +2548,7 @@ async function* queryModel(
           timestamp: new Date().toISOString(),
           ...(advisorModel && { advisorModel }),
         }
-        newMessages.push(m)
+        recordAssistantResponse(m)
         fallbackMessage = m
         yield m
 

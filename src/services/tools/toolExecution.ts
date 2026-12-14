@@ -46,12 +46,8 @@ import { repairGrepInput } from '../../tools/GrepTool/repairGrepInput.js'
 import { GREP_TOOL_NAME } from '../../tools/GrepTool/prompt.js'
 import { NOTEBOOK_EDIT_TOOL_NAME } from '../../tools/NotebookEditTool/constants.js'
 import {
-  isDeferredTool,
-  TOOL_SEARCH_TOOL_NAME,
-} from '../../tools/ToolSearchTool/prompt.js'
-import {
-  DEFERRED_TOOL_SCHEMA_ERROR,
-  getDeferredToolSchemaHint,
+  buildMcpSchemaErrorHint,
+  buildSchemaNotSentHint,
 } from './deferredToolSchema.js'
 import { getAllBaseTools } from '../../tools.js'
 import type { HookProgress } from '../../types/hooks.js'
@@ -114,11 +110,6 @@ import {
   processPreMappedToolResultBlock,
   processToolResultBlock,
 } from '../../utils/toolResultStorage.js'
-import {
-  extractDiscoveredToolNames,
-  isToolSearchEnabledOptimistic,
-  isToolSearchToolAvailable,
-} from '../../utils/toolSearch.js'
 import {
   McpAuthError,
   McpToolCallError_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
@@ -601,33 +592,6 @@ function streamedCheckPermissionsAndCallTool(
   return stream
 }
 
-/**
- * Appended to Zod errors when a deferred tool wasn't in the discovered-tool
- * set — re-runs the claude.ts schema-filter scan dispatch-time to detect the
- * mismatch. The raw Zod error ("expected array, got string") doesn't tell the
- * model to re-load the tool; this hint does. Null if the schema was sent.
- */
-export function buildSchemaNotSentHint(
-  tool: Tool,
-  messages: Message[],
-  tools: readonly { name: string }[],
-): string | null {
-  // Optimistic gating — reconstructing claude.ts's full useToolSearch
-  // computation is fragile. These two gates prevent pointing at a ToolSearch
-  // that isn't callable; an occasional tst-auto below-threshold mismatch costs
-  // one extra round-trip on an already-failing path.
-  if (!isToolSearchEnabledOptimistic()) return null
-  if (!isToolSearchToolAvailable(tools)) return null
-  if (!isDeferredTool(tool)) return null
-  const discovered = extractDiscoveredToolNames(messages)
-  if (discovered.has(tool.name)) return null
-  return (
-    `\n\nThis tool's schema was not sent to the API — it was not in the discovered-tool set derived from message history. ` +
-    `Without the schema in your prompt, typed parameters (arrays, numbers, booleans) get emitted as strings and the client-side parser rejects them. ` +
-    `Load the tool first: call ${TOOL_SEARCH_TOOL_NAME} with query "select:${tool.name}", then retry this call.`
-  )
-}
-
 async function checkPermissionsAndCallTool(
   tool: Tool,
   toolUseID: string,
@@ -643,36 +607,6 @@ async function checkPermissionsAndCallTool(
     progress: ToolProgress<ToolProgressData> | ProgressMessage<HookProgress>,
   ) => void,
 ): Promise<MessageUpdateLazy[]> {
-  const deferredSchemaHint = getDeferredToolSchemaHint(
-    tool,
-    toolUseContext.messages,
-    toolUseContext.options.tools,
-  )
-  if (deferredSchemaHint) {
-    const errorContent = `${DEFERRED_TOOL_SCHEMA_ERROR}: ${deferredSchemaHint.trim()}`
-    logForDebugging(`${tool.name} tool schema was not loaded before invocation`)
-    logEvent('tengu_deferred_tool_schema_not_sent', {
-      toolName: sanitizeToolNameForAnalytics(tool.name),
-      isMcp: tool.isMcp ?? false,
-    })
-    return [
-      {
-        message: createUserMessage({
-          content: [
-            {
-              type: 'tool_result',
-              content: `<tool_use_error>${errorContent}</tool_use_error>`,
-              is_error: true,
-              tool_use_id: toolUseID,
-            },
-          ],
-          toolUseResult: errorContent,
-          sourceToolAssistantUUID: assistantMessage.uuid,
-        }),
-      },
-    ]
-  }
-
   // Validate input types with zod (surprisingly, the model is not great at generating valid input)
   let parsedInput = tool.inputSchema.safeParse(input)
   let inputRepairNote: string | undefined
@@ -701,11 +635,7 @@ async function checkPermissionsAndCallTool(
       if (hint) errorContent = hint + '\n\n' + errorContent
     }
 
-    const schemaHint = buildSchemaNotSentHint(
-      tool,
-      toolUseContext.messages,
-      toolUseContext.options.tools,
-    )
+    const schemaHint = buildSchemaNotSentHint(tool, assistantMessage)
     if (schemaHint) {
       logEvent('tengu_deferred_tool_schema_not_sent', {
         toolName: sanitizeToolNameForAnalytics(tool.name),
@@ -1688,6 +1618,9 @@ async function checkPermissionsAndCallTool(
       })
     }
     const content = formatError(error)
+    const schemaHint = error instanceof McpToolCallError_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS
+      ? buildMcpSchemaErrorHint(tool, assistantMessage, toolUseContext.messages)
+      : null
 
     // Determine if this was a user interrupt
     const isInterrupt = error instanceof AbortError
@@ -1717,7 +1650,7 @@ async function checkPermissionsAndCallTool(
           content: [
             {
               type: 'tool_result',
-              content,
+              content: content + (schemaHint ?? ''),
               is_error: true,
               tool_use_id: toolUseID,
             },

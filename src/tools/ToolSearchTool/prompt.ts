@@ -9,7 +9,7 @@ export { TOOL_SEARCH_TOOL_NAME } from './constants.js'
 
 import { TOOL_SEARCH_TOOL_NAME } from './constants.js'
 
-const PROMPT_HEAD = `Finds and activates deferred tools so they can be called.
+const PROMPT_HEAD = `Finds deferred tools and loads their input schemas.
 
 `
 
@@ -27,7 +27,7 @@ function getToolLocationHint(): string {
     : 'Deferred tools appear by name in <available-deferred-tools> messages.'
 }
 
-const PROMPT_TAIL = ` Until activated, only the name is known — there is no parameter schema, so the tool cannot be invoked. This tool takes a query and activates matching tools. Their complete schemas are added to the next model request, after which they are callable like any other tool.
+const PROMPT_TAIL = ` Use this tool to look up parameters before calling an unfamiliar tool. The complete schemas of matching tools are added to the next model request.
 
 Query forms:
 - "select:Read,Edit,Grep" — fetch these exact tools by name
