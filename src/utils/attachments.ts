@@ -69,6 +69,7 @@ import {
   getDefaultSonnetModel,
   getDefaultHaikuModel,
   getDefaultOpusModel,
+  normalizeModelStringForAPI,
 } from './model/model.js'
 import type { ReadResourceResult } from '@modelcontextprotocol/sdk/types.js'
 import { getSkillToolCommands, getMcpSkillCommands } from '../commands.js'
@@ -1383,6 +1384,29 @@ function isInstructionsMemoryType(
   )
 }
 
+const fourCharModels = new Set([
+  'claude-3-opus', 'claude-3-sonnet', 'claude-3-haiku', 'claude-3-5-sonnet',
+  'claude-3-5-haiku', 'claude-3-7-sonnet', 'claude-opus-4-0', 'claude-opus-4-1',
+  'claude-opus-4-5', 'claude-opus-4-6', 'claude-sonnet-4-0', 'claude-sonnet-4-5',
+  'claude-sonnet-4-6', 'claude-haiku-4-5',
+])
+
+export function nestedMemoryCharLimit(model: string, contextTokens: number): number {
+  const tokens = Number.isFinite(contextTokens) && contextTokens > 0 ? contextTokens : 200_000
+  const name = normalizeModelStringForAPI(model).replace(/[._]/g, '-').replace(/-\d{8}$/, '')
+  const scale = !model || fourCharModels.has(name) ? 4 : 3
+  return Math.max(40_000, Math.round(tokens * 0.05 * scale))
+}
+
+function nestedMemoryStart(content: string, path: string, limit: number): string {
+  const newline = content.lastIndexOf('\n', limit)
+  let end = newline > 0 ? newline : limit
+  if (/[\uD800-\uDBFF]/.test(content.charAt(end - 1))) end--
+  const start = content.slice(0, end)
+  const offset = newline > 0 ? start.split('\n').length + 1 : 1
+  return `${start}\n\n> Only the start of this file is shown. For the rest, call ${FILE_READ_TOOL_NAME} on ${path} with offset=${offset} and a limit.`
+}
+
 /** Exported for testing — regression guard for LRU-eviction re-injection. */
 export function memoryFilesToAttachments(
   memoryFiles: MemoryFileInfo[],
@@ -1391,6 +1415,7 @@ export function memoryFilesToAttachments(
 ): Attachment[] {
   const attachments: Attachment[] = []
   const shouldFireHook = hasInstructionsLoadedHook()
+  let limit: number | undefined
 
   for (const memoryFile of memoryFiles) {
     // Dedup: loadedNestedMemoryPaths is a non-evicting Set; readFileState
@@ -1400,10 +1425,23 @@ export function memoryFilesToAttachments(
       continue
     }
     if (!toolUseContext.readFileState.has(memoryFile.path)) {
+      const content = memoryFile.content.trim()
+      if (content.length > 40_000 && memoryFile.type !== 'Managed' && limit === undefined) {
+        const model = toolUseContext.options.mainLoopModel
+        limit = nestedMemoryCharLimit(model, getContextWindowForModel(model, getSdkBetas()))
+      }
+      const start = memoryFile.type !== 'Managed' && limit !== undefined && content.length > limit
+        ? nestedMemoryStart(content, memoryFile.path, limit)
+        : undefined
+      if (start !== undefined) toolUseContext.readFileState.markStartOnly(memoryFile.path)
       attachments.push({
         type: 'nested_memory',
         path: memoryFile.path,
-        content: memoryFile,
+        content: start !== undefined ? {
+          ...memoryFile,
+          content: start,
+          rawContent: undefined,
+        } : memoryFile,
         displayPath: relative(getCwd(), memoryFile.path),
       })
       toolUseContext.loadedNestedMemoryPaths?.add(memoryFile.path)
@@ -1423,7 +1461,7 @@ export function memoryFilesToAttachments(
         timestamp: Date.now(),
         offset: undefined,
         limit: undefined,
-        isPartialView: memoryFile.contentDiffersFromDisk,
+        isPartialView: start !== undefined || memoryFile.contentDiffersFromDisk,
       })
 
 
