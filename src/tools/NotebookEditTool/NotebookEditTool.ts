@@ -87,6 +87,8 @@ type OutputSchema = ReturnType<typeof outputSchema>
 
 export type Output = z.infer<OutputSchema>
 
+class NotebookAttachmentError extends Error {}
+
 export const NotebookEditTool = buildTool({
   name: NOTEBOOK_EDIT_TOOL_NAME,
   searchHint: 'edit Jupyter notebook cells (.ipynb)',
@@ -416,15 +418,24 @@ export const NotebookEditTool = buildTool({
       } else {
         // Find the specified cell
         const targetCell = notebook.cells[cellIndex]! // validateInput ensures cell_number is in bounds
+        const nextType = cell_type ?? targetCell.cell_type
+        if (nextType === 'code' && targetCell.cell_type !== 'code') {
+          if (Object.keys(targetCell.attachments ?? {}).length) {
+            throw new NotebookAttachmentError(
+              'The notebook was not changed: this cell has attachments and a code cell cannot hold them. Insert a new code cell or edit the existing Markdown cell.',
+            )
+          }
+          delete targetCell.attachments
+        }
         targetCell.source = new_source
-        if (targetCell.cell_type === 'code') {
-          // Reset execution count and clear outputs since cell was modified
+        if (nextType === 'code') {
           targetCell.execution_count = null
           targetCell.outputs = []
+        } else if (targetCell.cell_type === 'code') {
+          delete targetCell.execution_count
+          delete targetCell.outputs
         }
-        if (cell_type && cell_type !== targetCell.cell_type) {
-          targetCell.cell_type = cell_type
-        }
+        targetCell.cell_type = nextType
       }
       // Write back to file
       const IPYNB_INDENT = 1
@@ -455,6 +466,7 @@ export const NotebookEditTool = buildTool({
         data,
       }
     } catch (error) {
+      if (error instanceof NotebookAttachmentError) throw error
       if (error instanceof Error) {
         const data = {
           new_source,
