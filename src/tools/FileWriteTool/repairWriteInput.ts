@@ -22,6 +22,20 @@ export function repairWriteInput(input: Record<string, unknown>) {
     delete args.description
     notes.push('`description` was ignored.')
   }
+  // These additional spellings can only repeat an existing canonical value.
+  // Keep conflicts in the input so the strict schema reports them.
+  const repeatedAliases = {
+    file_path: ['path', 'file'],
+    content: ['file_text', 'file_content', 'new_text', 'body', 'text', 'contents'],
+  } as const
+  for (const [key, aliases] of Object.entries(repeatedAliases)) {
+    if (typeof args[key] !== 'string') continue
+    for (const alias of aliases) {
+      if (args[alias] !== args[key]) continue
+      delete args[alias]
+      notes.push(`\`${alias}\` repeated \`${key}\` and was ignored.`)
+    }
+  }
   if (!notes.length) return
   return { input: args, note: "Note: Write's parameters are named `file_path` and `content`. " + notes.join(' ') }
 }
