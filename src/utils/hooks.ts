@@ -161,6 +161,7 @@ import {
 } from './hooks/hookConcurrency.js'
 
 const TOOL_HOOK_EXECUTION_TIMEOUT_MS = 10 * 60 * 1000
+const PRE_COMPACT_HOOK_OUTPUT_LIMIT = 10_000
 
 /**
  * Hook output is untrusted model context. Escape every system-reminder tag
@@ -3899,18 +3900,26 @@ export async function executePreCompactHooks(
     return {}
   }
 
-  // Extract custom instructions from successful hooks with non-empty output
-  const successfulOutputs = results
-    .filter(result => result.succeeded && result.output.trim().length > 0)
-    .map(result => result.output.trim())
-
-  // Build user display messages with command info
+  const successfulOutputs: string[] = []
   const displayMessages: string[] = []
   for (const result of results) {
-    if (result.succeeded) {
-      if (result.output.trim()) {
+    let output = result.output.trim()
+    if (result.succeeded && !result.blocked) {
+      if (output.length > PRE_COMPACT_HOOK_OUTPUT_LIMIT) {
+        const length = output.length
+        logForDebugging(
+          `PreCompact [${result.command}] output cut from ${length} to ${PRE_COMPACT_HOOK_OUTPUT_LIMIT} characters`,
+          { level: 'warn' },
+        )
+        const prefix = output.slice(0, PRE_COMPACT_HOOK_OUTPUT_LIMIT).replace(/[\uD800-\uDBFF]$/, '')
+        // Copy the prefix so the compaction prompt cannot retain the whole hook output.
+        output = Buffer.from(prefix, 'utf16le').toString('utf16le') +
+          `\n\n[PreCompact hook [${result.command}] output cut: ${length} characters is over the ${PRE_COMPACT_HOOK_OUTPUT_LIMIT}-character limit]`
+      }
+      if (output) {
+        successfulOutputs.push(output)
         displayMessages.push(
-          `PreCompact [${result.command}] completed successfully: ${result.output.trim()}`,
+          `PreCompact [${result.command}] completed successfully: ${output}`,
         )
       } else {
         displayMessages.push(
@@ -3918,9 +3927,9 @@ export async function executePreCompactHooks(
         )
       }
     } else {
-      if (result.output.trim()) {
+      if (output) {
         displayMessages.push(
-          `PreCompact [${result.command}] failed: ${result.output.trim()}`,
+          `PreCompact [${result.command}] failed: ${output}`,
         )
       } else {
         displayMessages.push(`PreCompact [${result.command}] failed`)
