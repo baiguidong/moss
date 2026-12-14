@@ -222,3 +222,22 @@ it('keeps timestamp candidates when prefiltering a large transcript encounters a
   const { messages } = await loadTranscriptFile(file)
   expect(buildConversationChain(messages, messages.get(leaf.uuid)!).map(m => m.uuid)).toEqual([root.uuid, reply.uuid, leaf.uuid])
 })
+
+it('resumes the active main branch while leaving all branches available for listing', async () => {
+  const sessionId = randomUUID()
+  const file = join(baseDir, sessionId + '.jsonl')
+  const root = transcriptEntry(100)
+  const earlierBranch = transcriptEntry(900, root.uuid)
+  const live = transcriptEntry(200, root.uuid)
+  const side = transcriptEntry(950, null, true)
+  const rows = [root, earlierBranch, live, side]
+  writeFileSync(file, rows.map(r => JSON.stringify({ ...r, sessionId })).join('\n') + '\n')
+  expect((await loadTranscriptFile(file)).preferredLeaf?.uuid).toBe(live.uuid)
+  const listing = await loadTranscriptFile(file, { keepAllLeaves: true })
+  expect(listing.preferredLeaf).toBeUndefined()
+  expect(listing.leafUuids).toEqual(new Set([earlierBranch.uuid, live.uuid, side.uuid]))
+
+  // A late parent write must not displace the reply already stored for it.
+  writeFileSync(file, [live, root].map(r => JSON.stringify({ ...r, sessionId })).join('\n') + '\n')
+  expect((await loadTranscriptFile(file)).preferredLeaf?.uuid).toBe(live.uuid)
+})

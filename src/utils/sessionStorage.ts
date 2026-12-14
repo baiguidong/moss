@@ -1885,6 +1885,37 @@ function findLatestMessage<T extends { timestamp: string }>(
   return latest
 }
 
+// A late write can put a parent after its children. In that case only its
+// descendants belong to the active branch. Memoize the parent walks so an
+// unrelated branch or a cycle cannot make this scan quadratic.
+function newestDescendant(
+  messages: Map<UUID, TranscriptMessage>,
+  tail: TranscriptMessage,
+): TranscriptMessage {
+  const descendsFromTail = new Map<UUID, boolean>([[tail.uuid, true]])
+  let latest = tail
+  let latestTime = ''
+  for (const message of messages.values()) {
+    if (
+      message.isSidechain || message.uuid === tail.uuid ||
+      typeof message.timestamp !== 'string' || message.timestamp < latestTime
+    ) continue
+    const path: UUID[] = []
+    let uuid: UUID | null = message.uuid
+    while (uuid && !descendsFromTail.has(uuid)) {
+      path.push(uuid)
+      descendsFromTail.set(uuid, false)
+      uuid = messages.get(uuid)?.parentUuid ?? null
+    }
+    const reachesTail = uuid !== null && descendsFromTail.get(uuid) === true
+    if (!reachesTail) continue
+    for (const id of path) descendsFromTail.set(id, true)
+    latest = message
+    latestTime = message.timestamp
+  }
+  return latest
+}
+
 type TranscriptTimeIndex = {
   entries: Array<{ time: number; message: TranscriptMessage }>
   previous: Int32Array
@@ -2203,6 +2234,7 @@ export async function loadTranscriptFromFile(
       fileHistorySnapshots,
       attributionSnapshots,
       leafUuids,
+      preferredLeaf,
       contentReplacements,
       worktreeStates,
     } = await loadTranscriptFile(filePath)
@@ -2213,7 +2245,7 @@ export async function loadTranscriptFromFile(
 
     // Prefer the main transcript leaf over sidechains so file-path resume
     // matches the normal session-ID resume path.
-    const leafMessage =
+    const leafMessage = preferredLeaf ??
       findLatestMessage(
         messages.values(),
         msg => leafUuids.has(msg.uuid) && !msg.isSidechain,
@@ -2884,6 +2916,7 @@ export async function loadFullLog(log: LogOption): Promise<LogOption> {
       attributionSnapshots,
       contentReplacements,
       leafUuids,
+      preferredLeaf,
     } = await loadTranscriptFile(sessionFile)
 
     if (messages.size === 0) {
@@ -2891,7 +2924,7 @@ export async function loadFullLog(log: LogOption): Promise<LogOption> {
     }
 
     // Find the most recent user/assistant leaf message from the transcript
-    const mostRecentLeaf = findLatestMessage(
+    const mostRecentLeaf = preferredLeaf ?? findLatestMessage(
       messages.values(),
       msg =>
         leafUuids.has(msg.uuid) &&
@@ -3394,6 +3427,7 @@ export async function loadTranscriptFile(
   contentReplacements: Map<UUID, ContentReplacementRecord[]>
   agentContentReplacements: Map<AgentId, ContentReplacementRecord[]>
   leafUuids: Set<UUID>
+  preferredLeaf?: TranscriptMessage
 }> {
   const messages = new Map<UUID, TranscriptMessage>()
   const summaries = new Map<UUID, string>()
@@ -3414,6 +3448,9 @@ export async function loadTranscriptFile(
     AgentId,
     ContentReplacementRecord[]
   >()
+  let tail: TranscriptMessage | undefined
+  let newest: TranscriptMessage | undefined
+  let usePlainTail = !opts?.keepAllLeaves
 
   try {
     // For large transcripts, avoid materializing megabytes of stale content.
@@ -3583,6 +3620,10 @@ export async function loadTranscriptFile(
         }
         continue
       }
+      if (entry.type === 'last-prompt' && 'leafUuid' in entry) {
+        usePlainTail = false
+        continue
+      }
       if (isTranscriptMessage(entry)) {
         if (entry.parentUuid && progressBridge.has(entry.parentUuid)) {
           entry.parentUuid = progressBridge.get(entry.parentUuid) ?? null
@@ -3595,6 +3636,15 @@ export async function loadTranscriptFile(
           }
         }
         messages.set(entry.uuid, entry)
+        if (isCompactBoundaryMessage(entry)) usePlainTail = false
+        if (usePlainTail) {
+          if (entry.type === 'system' && entry.subtype === 'file_snapshot') {
+            tail = undefined
+          } else if (!entry.isSidechain && !(entry.type === 'attachment' && entry.attachment?.type === 'fork_briefing')) {
+            tail = entry
+            if (typeof entry.timestamp === 'string' && entry.timestamp > (newest?.timestamp ?? '')) newest = entry
+          }
+        }
       } else if (entry.type === 'summary' && entry.leafUuid) {
         summaries.set(entry.leafUuid, entry.summary)
       } else if (entry.type === 'custom-title' && entry.sessionId) {
@@ -3724,6 +3774,14 @@ export async function loadTranscriptFile(
     logEvent('tengu_transcript_parent_cycle', {})
   }
 
+  // Plain Moss transcripts carry no explicit resume checkpoint. Keep branch
+  // listings, compaction and checkpointed histories on their existing paths.
+  let preferredLeaf: TranscriptMessage | undefined
+  if (usePlainTail && tail && (tail.type === 'user' || tail.type === 'assistant')) {
+    const latest = newest && newest !== tail ? newestDescendant(messages, tail) : tail
+    if (latest.type === 'user' || latest.type === 'assistant') preferredLeaf = latest
+  }
+
   return {
     messages,
     summaries,
@@ -3742,6 +3800,7 @@ export async function loadTranscriptFile(
     contentReplacements,
     agentContentReplacements,
     leafUuids,
+    preferredLeaf,
   }
 }
 
@@ -3750,6 +3809,7 @@ export async function loadTranscriptFile(
  */
 async function loadSessionFile(sessionId: UUID): Promise<{
   messages: Map<UUID, TranscriptMessage>
+  preferredLeaf?: TranscriptMessage
   summaries: Map<UUID, string>
   customTitles: Map<UUID, string>
   tags: Map<UUID, string>
@@ -3803,6 +3863,7 @@ export async function getLastSessionLog(
   // Single read: load all session data at once instead of reading the file twice
   const {
     messages,
+    preferredLeaf,
     summaries,
     customTitles,
     tags,
@@ -3826,7 +3887,7 @@ export async function getLastSessionLog(
   }
 
   // Find the most recent non-sidechain message
-  const lastMessage = findLatestMessage(messages.values(), m => !m.isSidechain)
+  const lastMessage = preferredLeaf ?? findLatestMessage(messages.values(), m => !m.isSidechain)
   if (!lastMessage) return null
 
   // Build the transcript chain from the last message
