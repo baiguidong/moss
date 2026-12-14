@@ -69,6 +69,13 @@ test('the tool result reports the original Markdown type when the model omits it
   expect((await edit('code')).data.cell_type).toBe('code')
 })
 
+test('rejects missing and malformed notebooks so the runtime can dispatch failure hooks', async () => {
+  await expect(edit()).rejects.toThrow('Notebook file does not exist.')
+  await writeFile(path, '{invalid notebook')
+  await expect(edit()).rejects.toThrow('Notebook is not valid JSON.')
+  expect(await readFile(path, 'utf8')).toBe('{invalid notebook')
+})
+
 test('refuses an edit when the notebook changes after validation', async () => {
   const original = notebook()
   await writeFile(path, original)

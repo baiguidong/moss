@@ -87,8 +87,6 @@ export type Output = z.infer<OutputSchema>
 const NOTEBOOK_CHANGED_ERROR =
   'File has been modified since read, either by the user or by a linter. Read it again before attempting to write it.'
 
-class NotebookEditError extends Error {}
-
 function resolveCellIndex(
   cells: NotebookCell[],
   cellId: string | undefined,
@@ -301,167 +299,119 @@ export const NotebookEditTool = buildTool({
       ? notebook_path
       : resolve(getCwd(), notebook_path)
 
+    let meta: ReturnType<typeof readFileSyncWithMetadata>
     try {
-      // readFileSyncWithMetadata gives content + encoding + line endings in
-      // one safeResolvePath + readFileSync pass, replacing the previous
-      // detectFileEncoding + readFile + detectLineEndings chain (each of
-      // which redid safeResolvePath and/or a 4KB readSync).
-      const { content, encoding, lineEndings } =
-        readFileSyncWithMetadata(fullPath, 'edit')
-      // Must use non-memoized jsonParse here: safeParseJSON caches by content
-      // string and returns a shared object reference, but we mutate the
-      // notebook in place below (cells.splice, targetCell.source = ...).
-      // Using the memoized version poisons the cache for validateInput() and
-      // any subsequent call() with the same file content.
-      let notebook: NotebookContent
-      try {
-        notebook = jsonParse(stripNotebookBOM(content)) as NotebookContent
-      } catch {
-        return {
-          data: {
-            new_source,
-            cell_type: cell_type ?? 'code',
-            language: 'python',
-            edit_mode: 'replace',
-            error: 'Notebook is not valid JSON.',
-            cell_id,
-            notebook_path: fullPath,
-            original_file: '',
-            updated_file: '',
-          },
-        }
-      }
-
-      const lastRead = readFileState.get(fullPath)
-      if (lastRead && getFileModificationTime(fullPath) > lastRead.timestamp) {
-        throw new NotebookEditError(NOTEBOOK_CHANGED_ERROR)
-      }
-      const edit_mode = originalEditMode ?? 'replace'
-      const cellIndex = resolveCellIndex(notebook.cells, cell_id, edit_mode)
-      if (typeof cellIndex !== 'number') throw new NotebookEditError(cellIndex.message)
-
-      const language = notebook.metadata.language_info?.name ?? 'python'
-      let new_cell_id = undefined
-      if (
-        notebook.nbformat > 4 ||
-        (notebook.nbformat === 4 && notebook.nbformat_minor >= 5)
-      ) {
-        if (edit_mode === 'insert') {
-          new_cell_id = Math.random().toString(36).substring(2, 15)
-        } else if (cell_id !== null) {
-          new_cell_id = cell_id
-        }
-      }
-
-      let editedCellType = cell_type ?? 'code'
-      if (edit_mode === 'delete') {
-        // Delete the specified cell
-        const [deleted] = notebook.cells.splice(cellIndex, 1)
-        if (deleted) editedCellType = deleted.cell_type
-      } else if (edit_mode === 'insert') {
-        let new_cell: NotebookCell
-        if (cell_type === 'markdown') {
-          new_cell = {
-            cell_type: 'markdown',
-            id: new_cell_id,
-            source: new_source,
-            metadata: {},
-          }
-        } else {
-          new_cell = {
-            cell_type: 'code',
-            id: new_cell_id,
-            source: new_source,
-            metadata: {},
-            execution_count: null,
-            outputs: [],
-          }
-        }
-        // Insert the new cell
-        notebook.cells.splice(cellIndex, 0, new_cell)
-      } else {
-        // Find the specified cell
-        const targetCell = notebook.cells[cellIndex]!
-        const nextType = cell_type ?? targetCell.cell_type
-        editedCellType = nextType
-        if (nextType === 'code' && targetCell.cell_type !== 'code') {
-          if (Object.keys(targetCell.attachments ?? {}).length) {
-            throw new NotebookEditError(
-              'The notebook was not changed: this cell has attachments and a code cell cannot hold them. Insert a new code cell or edit the existing Markdown cell.',
-            )
-          }
-          delete targetCell.attachments
-        }
-        targetCell.source = new_source
-        if (nextType === 'code') {
-          targetCell.execution_count = null
-          targetCell.outputs = []
-        } else if (targetCell.cell_type === 'code') {
-          delete targetCell.execution_count
-          delete targetCell.outputs
-        }
-        targetCell.cell_type = nextType
-      }
-      // Write back to file
-      const IPYNB_INDENT = 1
-      const bom = content.startsWith('\uFEFF') ? '\uFEFF' : ''
-      const finalNewline = content.endsWith('\n') ? '\n' : ''
-      const updatedContent = bom + jsonStringify(notebook, null, IPYNB_INDENT) + finalNewline
-      await writeWithFileHistory(updateFileHistoryState, fullPath, parentMessage.uuid, false, () => {
-        writeTextContent(fullPath, updatedContent, encoding, lineEndings)
-        readFileState.set(fullPath, {
-          content: updatedContent,
-          timestamp: getFileModificationTime(fullPath),
-          offset: undefined,
-          limit: undefined,
-        })
-      })
-      const data = {
-        new_source,
-        cell_type: editedCellType,
-        language,
-        edit_mode: edit_mode ?? 'replace',
-        cell_id: new_cell_id || undefined,
-        error: '',
-        notebook_path: fullPath,
-        original_file: content,
-        updated_file: updatedContent,
-      }
-      return {
-        data,
-      }
+      meta = readFileSyncWithMetadata(fullPath, 'edit')
     } catch (error) {
-      if (error instanceof NotebookEditError) throw error
-      if (error instanceof Error) {
-        const data = {
-          new_source,
-          cell_type: cell_type ?? 'code',
-          language: 'python',
-          edit_mode: 'replace',
-          error: error.message,
-          cell_id,
-          notebook_path: fullPath,
-          original_file: '',
-          updated_file: '',
+      if (isENOENT(error)) throw new Error('Notebook file does not exist.')
+      throw error
+    }
+    const { content, encoding, lineEndings } = meta
+    // Notebook edits mutate the parsed cells. Do not use the shared JSON cache here.
+    let notebook: NotebookContent
+    try {
+      notebook = jsonParse(stripNotebookBOM(content)) as NotebookContent
+    } catch {
+      throw new Error('Notebook is not valid JSON.')
+    }
+
+    const lastRead = readFileState.get(fullPath)
+    if (lastRead && getFileModificationTime(fullPath) > lastRead.timestamp) {
+      throw new Error(NOTEBOOK_CHANGED_ERROR)
+    }
+    const edit_mode = originalEditMode ?? 'replace'
+    const cellIndex = resolveCellIndex(notebook.cells, cell_id, edit_mode)
+    if (typeof cellIndex !== 'number') throw new Error(cellIndex.message)
+
+    const language = notebook.metadata.language_info?.name ?? 'python'
+    let new_cell_id = undefined
+    if (
+      notebook.nbformat > 4 ||
+      (notebook.nbformat === 4 && notebook.nbformat_minor >= 5)
+    ) {
+      if (edit_mode === 'insert') {
+        new_cell_id = Math.random().toString(36).substring(2, 15)
+      } else if (cell_id !== null) {
+        new_cell_id = cell_id
+      }
+    }
+
+    let editedCellType = cell_type ?? 'code'
+    if (edit_mode === 'delete') {
+      // Delete the specified cell
+      const [deleted] = notebook.cells.splice(cellIndex, 1)
+      if (deleted) editedCellType = deleted.cell_type
+    } else if (edit_mode === 'insert') {
+      let new_cell: NotebookCell
+      if (cell_type === 'markdown') {
+        new_cell = {
+          cell_type: 'markdown',
+          id: new_cell_id,
+          source: new_source,
+          metadata: {},
         }
-        return {
-          data,
+      } else {
+        new_cell = {
+          cell_type: 'code',
+          id: new_cell_id,
+          source: new_source,
+          metadata: {},
+          execution_count: null,
+          outputs: [],
         }
       }
-      const data = {
-        new_source,
-        cell_type: cell_type ?? 'code',
-        language: 'python',
-        edit_mode: 'replace',
-        error: 'Unknown error occurred while editing notebook',
-        cell_id,
-        notebook_path: fullPath,
-        original_file: '',
-        updated_file: '',
+      // Insert the new cell
+      notebook.cells.splice(cellIndex, 0, new_cell)
+    } else {
+      // Find the specified cell
+      const targetCell = notebook.cells[cellIndex]!
+      const nextType = cell_type ?? targetCell.cell_type
+      editedCellType = nextType
+      if (nextType === 'code' && targetCell.cell_type !== 'code') {
+        if (Object.keys(targetCell.attachments ?? {}).length) {
+          throw new Error(
+            'The notebook was not changed: this cell has attachments and a code cell cannot hold them. Insert a new code cell or edit the existing Markdown cell.',
+          )
+        }
+        delete targetCell.attachments
       }
-      return {
-        data,
+      targetCell.source = new_source
+      if (nextType === 'code') {
+        targetCell.execution_count = null
+        targetCell.outputs = []
+      } else if (targetCell.cell_type === 'code') {
+        delete targetCell.execution_count
+        delete targetCell.outputs
       }
+      targetCell.cell_type = nextType
+    }
+    // Write back to file
+    const IPYNB_INDENT = 1
+    const bom = content.startsWith('\uFEFF') ? '\uFEFF' : ''
+    const finalNewline = content.endsWith('\n') ? '\n' : ''
+    const updatedContent = bom + jsonStringify(notebook, null, IPYNB_INDENT) + finalNewline
+    await writeWithFileHistory(updateFileHistoryState, fullPath, parentMessage.uuid, false, () => {
+      writeTextContent(fullPath, updatedContent, encoding, lineEndings)
+      readFileState.set(fullPath, {
+        content: updatedContent,
+        timestamp: getFileModificationTime(fullPath),
+        offset: undefined,
+        limit: undefined,
+      })
+    })
+    const data = {
+      new_source,
+      cell_type: editedCellType,
+      language,
+      edit_mode: edit_mode ?? 'replace',
+      cell_id: new_cell_id || undefined,
+      error: '',
+      notebook_path: fullPath,
+      original_file: content,
+      updated_file: updatedContent,
+    }
+    return {
+      data,
     }
   },
 } satisfies ToolDef<InputSchema, Output>)
