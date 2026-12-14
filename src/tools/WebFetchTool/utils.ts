@@ -120,6 +120,7 @@ const MAX_URL_LENGTH = 2000
 // memory, and network usage for the Web Fetch tool can prevent a single
 // request or user from overwhelming the system."
 const MAX_HTTP_CONTENT_LENGTH = 10 * 1024 * 1024
+const MAX_HTML_CONVERSION_LENGTH = 1_048_576
 
 // Timeout for the main HTTP fetch request (60 seconds).
 // Prevents hanging indefinitely on slow/unresponsive servers.
@@ -468,7 +469,11 @@ export async function getURLMarkdownContent(
   let markdownContent: string
   let contentBytes: number
   if (contentType.includes('text/html')) {
-    markdownContent = (await getTurndownService()).turndown(htmlContent)
+    const converter = await getTurndownService()
+    markdownContent = converter.turndown(htmlContent.slice(0, MAX_HTML_CONVERSION_LENGTH))
+    if (htmlContent.length > MAX_HTML_CONVERSION_LENGTH) {
+      markdownContent += '\n\n[Content truncated due to length...]'
+    }
     contentBytes = Buffer.byteLength(markdownContent)
   } else {
     // It's not HTML - just use it raw. The decoded string's UTF-8 byte

@@ -201,3 +201,20 @@ test('HTML conversion omits style, script, noscript and iframe content before pa
   const response = await getURLMarkdownContent(input.url, new AbortController())
   expect(response).toMatchObject({ content: 'First\n\nNext' })
 })
+
+test('HTML conversion limits the parser input in UTF-16 units and reports the full download size', async () => {
+  const limit = 1_048_576
+  const html = '<p>开始</p><!--'.padEnd(limit - 3, '界') + '-->'
+  for (const [suffix, expected] of [
+    ['', '开始'],
+    ['<p>after cutoff</p>', '开始\n\n[Content truncated due to length...]'],
+  ]) {
+    const data = Buffer.from(html + suffix)
+    axios.defaults.adapter = async config => ({
+      config, status: 200, statusText: 'OK', headers: { 'content-type': 'text/html' }, data,
+    })
+    clearWebFetchCache()
+    const response = await getURLMarkdownContent(input.url, new AbortController())
+    expect(response).toMatchObject({ content: expected, bytes: data.length })
+  }
+})
