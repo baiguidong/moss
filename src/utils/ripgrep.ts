@@ -118,6 +118,16 @@ function getRipgrepTimeoutMs(): number {
   return seconds > 0 ? seconds * 1000 : getPlatform() === 'wsl' ? 60_000 : 20_000
 }
 
+function validateRipgrepArguments(args: string[], target: string, cwd?: string): void {
+  const index = args.findIndex(arg => arg.includes('\0'))
+  let location: string
+  if (cwd?.includes('\0')) location = 'the session working directory'
+  else if (target.includes('\0')) location = 'the target path'
+  else if (index >= 0) location = `caller argument ${index}`
+  else return
+  throw new Error(`Cannot spawn ripgrep: ${location} contains a null byte (\\0)`)
+}
+
 function ripGrepRaw(
   args: string[],
   target: string,
@@ -265,6 +275,7 @@ async function ripGrepFileCount(
   target: string,
   abortSignal: AbortSignal,
 ): Promise<number> {
+  validateRipgrepArguments(args, target)
   await codesignRipgrepIfNecessary()
   const { rgPath, rgArgs, argv0 } = ripgrepCommand()
 
@@ -315,6 +326,7 @@ export async function ripGrepStream(
   abortSignal: AbortSignal,
   onLines: (lines: string[]) => void,
 ): Promise<void> {
+  validateRipgrepArguments(args, target)
   await codesignRipgrepIfNecessary()
   const { rgPath, rgArgs, argv0 } = ripgrepCommand()
 
@@ -367,6 +379,7 @@ export async function ripGrep(
   parseOutput?: (stdout: string) => string[],
 ): Promise<string[]> {
   abortSignal.throwIfAborted()
+  validateRipgrepArguments(args, target, cwd)
   await codesignRipgrepIfNecessary()
 
   // Test ripgrep on first use and cache the result (fire and forget)

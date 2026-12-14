@@ -90,7 +90,16 @@ export const GlobTool = buildTool({
   async preparePermissionMatcher({ pattern }) {
     return rulePattern => matchWildcardPattern(rulePattern, pattern)
   },
-  async validateInput({ path }): Promise<ValidationResult> {
+  async validateInput({ pattern, path }): Promise<ValidationResult> {
+    for (const [field, value] of [['pattern', pattern], ['path', path]] as const) {
+      if (value?.includes('\0')) {
+        return {
+          result: false,
+          message: `Glob ${field} cannot contain null bytes (\\0). Remove the null byte and try again.`,
+          errorCode: 2,
+        }
+      }
+    }
     // If path is provided, validate that it exists and is a directory
     if (path) {
       const fs = getFsImplementation()
