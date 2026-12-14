@@ -1,0 +1,1889 @@
+{
+  "source": {
+    "commit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+    "sha256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+    "releases": 218,
+    "entries": 10182,
+    "issues": 10157
+  },
+  "static": {
+    "REA": [
+      "ev_92a6ebf297b45ddd58f3e68e9b03bed04ab44f155414b242ccf3d4a06dc2c046",
+      "ev_5625bfb41b3ac2507d8cc21e92182cc39a0f49c9d59a9eddbe9b7f39778c6ed7"
+    ],
+    "ranges": [
+      {
+        "version": "101",
+        "offset": 1086823,
+        "length": 479,
+        "sha256": "f88fd514c1314990d0123e6018107646b005e59e36b9bf92ea660617901cff2b"
+      },
+      {
+        "version": "333",
+        "offset": 315285356,
+        "length": 2747,
+        "sha256": "2a84464f08d4bf6cf9356678a16d3ec5915e4f1338828bf86dead1467c285cc2"
+      },
+      {
+        "binary": "2.1.333",
+        "file": "guards",
+        "offset": 314773786,
+        "bytes": 1663,
+        "sha256": "37a1f55f0c611fadf3ed90dd0b6d41b70a57e7110a5493f2355eb87ff4bc8025"
+      },
+      {
+        "binary": "2.1.333",
+        "file": "writer",
+        "offset": 316523259,
+        "bytes": 643,
+        "sha256": "c2956c4cbc81b3341722d628fee86b09f35b57bd45ff7e7214112ed3c2a97235"
+      }
+    ]
+  },
+  "runs": {
+    "91 input": {
+      "rea": "ev_290fca26fd8762860eed3cfa36d61e9dbdbd62a485d4e2d3d381a4e50d29c682",
+      "results": {
+        "empty": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "valid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-empty": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-only": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-with-hook": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-string": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "bad-known": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "not-an-object": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        }
+      }
+    },
+    "101 input": {
+      "rea": "ev_4a1ef903eb8fcbaab356c3ad85c5ea922044e85b8a9791015f96f64dbb7d5d58",
+      "results": {
+        "empty": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "valid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-empty": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-only": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-with-hook": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-string": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "bad-known": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "not-an-object": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        }
+      }
+    },
+    "333 input": {
+      "rea": "ev_7e563f62a2cd6680be6ae9ba5764f3210c475fa509e83ee37e3f371278ac586f",
+      "results": {
+        "empty": {
+          "exit": 0,
+          "models": [
+            "claude-opus-5-5"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "valid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-empty": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-only": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-with-hook": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-string": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "bad-known": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "not-an-object": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        }
+      }
+    },
+    "346 input": {
+      "rea": "ev_476b1c9e36f7915a5be4aac58100b4ea0fb17cd9ca21b2c8604937765c965ce6",
+      "results": {
+        "empty": {
+          "exit": 0,
+          "models": [
+            "claude-opus-5-5"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "valid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-empty": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-only": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-with-hook": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-string": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "bad-known": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "not-an-object": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        }
+      }
+    },
+    "moss input": {
+      "rea": "ev_f78b723a52a8c84b29da536e4e97c594a5e13d1f0b4140669711a8ae66a0d781",
+      "results": {
+        "empty": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "valid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-empty": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-only": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-with-hook": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-string": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "bad-known": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "not-an-object": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        }
+      }
+    },
+    "Moss accepted input": {
+      "rea": "ev_2abbd1d46e7913f3ffb19b9ad47bab3d2f2c6bc1b9daca355d64b36269cef0c7",
+      "results": {
+        "empty": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "valid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-empty": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-only": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-with-hook": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "future-string": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "bad-known": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "not-an-object": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        }
+      }
+    },
+    "101 sources": {
+      "rea": "ev_256dc9d270545fbc45744c96a9a2e5d7b57569e59e2895fad29344397ddeb219",
+      "results": {
+        "user-empty": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "user-valid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "user-future": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "project-empty": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "project-valid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "project-future": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "local-empty": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "local-valid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "local-future": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        }
+      }
+    },
+    "346 sources": {
+      "rea": "ev_c18587a374546faf2dcc5b7edfdb034c0b5cb6f4ef490c9ab85d27a1f43fdd9a",
+      "results": {
+        "user-empty": {
+          "exit": 0,
+          "models": [
+            "claude-opus-5-5"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "user-valid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "user-future": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "project-empty": {
+          "exit": 0,
+          "models": [
+            "claude-opus-5-5"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "project-valid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "project-future": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "local-empty": {
+          "exit": 0,
+          "models": [
+            "claude-opus-5-5"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "local-valid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "local-future": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        }
+      }
+    },
+    "moss sources": {
+      "rea": "ev_62045f705ac13f7dd580e3693fdf169b8bd01e8c3c8ef3fbd10dda6b35165f7b",
+      "results": {
+        "user-empty": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "user-valid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "user-future": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "project-empty": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "project-valid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "project-future": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "local-empty": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "local-valid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "local-future": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        }
+      }
+    },
+    "Moss accepted sources": {
+      "rea": "ev_1e9492f0623d9af94e3d5cfd18377f0ff8a5fa65bc8940c171fd4d9aad2e28aa",
+      "results": {
+        "user-empty": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "user-valid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "user-future": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "project-empty": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "project-valid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "project-future": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "local-empty": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "local-valid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        },
+        "local-future": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "onDiskUnchanged": true,
+          "warning": false,
+          "error": ""
+        }
+      }
+    },
+    "346 settings write": {
+      "rea": "ev_76a70e60c710e41e1ca0345cd0fb7e6b33ec67566efed4f7b38c441a4550d07b",
+      "results": {
+        "valid": {
+          "exit": 0,
+          "after": {
+            "model": "claude-opus-4-6",
+            "hooks": {
+              "SessionStart": []
+            },
+            "language": "Gaelic"
+          },
+          "stderr": ""
+        },
+        "future": {
+          "exit": 0,
+          "after": {
+            "model": "claude-opus-4-6",
+            "hooks": {
+              "FutureTestEvent": []
+            },
+            "language": "Gaelic"
+          },
+          "stderr": ""
+        }
+      }
+    },
+    "Desktop before": {
+      "rea": "ev_9c20a3977accfae8d99c32f65398f4507c12adc70da56f9a27f0a6f2d9193f13",
+      "results": {
+        "empty": {
+          "requests": 1,
+          "language": [
+            false
+          ],
+          "hookRan": false,
+          "diskUnchanged": true
+        },
+        "valid": {
+          "requests": 1,
+          "language": [
+            false
+          ],
+          "hookRan": true,
+          "diskUnchanged": true
+        },
+        "future": {
+          "requests": 1,
+          "language": [
+            false
+          ],
+          "hookRan": false,
+          "diskUnchanged": true
+        }
+      }
+    },
+    "Desktop accepted": {
+      "rea": "ev_0e052e4aed022ef860c810a6044876d7e0afb296023335601018fea7de8afea0",
+      "results": {
+        "empty": {
+          "requests": 1,
+          "language": [
+            false
+          ],
+          "hookRan": false,
+          "diskUnchanged": true
+        },
+        "valid": {
+          "requests": 1,
+          "language": [
+            false
+          ],
+          "hookRan": true,
+          "diskUnchanged": true
+        },
+        "future": {
+          "requests": 1,
+          "language": [
+            false
+          ],
+          "hookRan": true,
+          "diskUnchanged": true
+        }
+      }
+    }
+  },
+  "scope": [
+    {
+      "id": "CC-97-1b97e7871d",
+      "version": "2.1.97",
+      "lines": [
+        10658,
+        10606
+      ],
+      "entryPoint": "Managed Agents",
+      "official": "Updated the `/claude-api` skill to cover Managed Agents alongside Claude API"
+    },
+    {
+      "id": "CC-238-d31e8c41f8",
+      "version": "2.1.238",
+      "lines": [
+        7782
+      ],
+      "entryPoint": "Managed Agents",
+      "official": "Updated the bundled `claude-api` skill for the Managed Agents Aug 19 release: web search/fetch domain settings and memory stores on self-hosted sandboxes"
+    },
+    {
+      "id": "CC-282-4ce2595324",
+      "version": "2.1.282",
+      "lines": [
+        5954
+      ],
+      "entryPoint": "Managed Agents",
+      "official": "Updated the `claude-api` skill to recommend `ant apply` for keeping Managed Agents resources as version-controlled files"
+    },
+    {
+      "id": "CC-286-0c0a822464",
+      "version": "2.1.286",
+      "lines": [
+        5531
+      ],
+      "entryPoint": "Managed Agents",
+      "official": "Changed the `claude-api` skill's Managed Agents examples to create environments with limited networking"
+    },
+    {
+      "id": "CC-290-07db015218",
+      "version": "2.1.290",
+      "lines": [
+        5051
+      ],
+      "entryPoint": "Managed Agents",
+      "official": "Added `/claude-api managed-agents-onboard <url>` to set up the Managed Agents pattern a page describes as `ant apply` files"
+    },
+    {
+      "id": "CC-290-c814741d12",
+      "version": "2.1.290",
+      "lines": [
+        5052
+      ],
+      "entryPoint": "Managed Agents",
+      "official": "Added `/claude-api managed-agents-onboard <quickstart-name>` to build a Console quickstart template, such as `deep-researcher`, with the `ant` CLI"
+    },
+    {
+      "id": "CC-290-c70f9ed551",
+      "version": "2.1.290",
+      "lines": [
+        5205
+      ],
+      "entryPoint": "Managed Agents",
+      "official": "Changed the `claude-api` skill's Managed Agents examples to turn off the web tools unless the agent needs them and to use the `auto` permission policy"
+    },
+    {
+      "id": "CC-300-1e4bddea09",
+      "version": "2.1.300",
+      "lines": [
+        4427
+      ],
+      "entryPoint": "Managed Agents",
+      "official": "Changed the `claude-api` skill to leave Managed Agents sessions in place unless you ask to archive or delete them"
+    },
+    {
+      "id": "CC-304-962123960f",
+      "version": "2.1.304",
+      "lines": [
+        4169
+      ],
+      "entryPoint": "Managed Agents",
+      "official": "Added `/claude-api managed-agents-secure`, which compares a Managed Agents agent's settings with Anthropic's published security guide, without changing anything"
+    },
+    {
+      "id": "CC-309-e1fa4ab0f7",
+      "version": "2.1.309",
+      "lines": [
+        4043
+      ],
+      "entryPoint": "Managed Agents",
+      "official": "Changed the `/claude-api` skill to build Managed Agents subagent teams on `multiagent_20261001` with dynamic workflows on by default, instead of `coordinator`"
+    },
+    {
+      "id": "CC-314-516ee75016",
+      "version": "2.1.314",
+      "lines": [
+        3789
+      ],
+      "entryPoint": "Managed Agents",
+      "official": "Changed the `claude-api` skill to ask to read a Managed Agents workflow run's workflow before changing the agent to improve that run"
+    },
+    {
+      "id": "CC-318-e2d3d8da49",
+      "version": "2.1.318",
+      "lines": [
+        3526
+      ],
+      "entryPoint": "Managed Agents",
+      "official": "Changed `/claude-api managed-agents-onboard` to give a new agent's built-in tools, and a quickstart template's MCP tools, the `auto` permission policy (\"Judge risky actions\") by default, matching the Claude Console; say \"run without asking\" to opt out"
+    },
+    {
+      "id": "CC-319-53b5cb9cb7",
+      "version": "2.1.319",
+      "lines": [
+        3369
+      ],
+      "entryPoint": "Managed Agents",
+      "official": "Fixed the `/claude-api` skill saying Console web settings don't apply to Managed Agents sessions, and tightened its credential and permission examples"
+    },
+    {
+      "id": "CC-319-c16680800a",
+      "version": "2.1.319",
+      "lines": [
+        3435
+      ],
+      "entryPoint": "Managed Agents",
+      "official": "Updated `/claude-api managed-agents-onboard` templates to match the Claude Console: removed Performance tuner, renamed two, and turned off web search and fetch in five whose prompts don't use them"
+    },
+    {
+      "id": "CC-326-0778f2cbd4",
+      "version": "2.1.326",
+      "lines": [
+        2724
+      ],
+      "entryPoint": "Managed Agents",
+      "official": "Changed the `/claude-api` skill to build agents on Managed Agents by default, unless you want to host the agent loop yourself"
+    },
+    {
+      "id": "CC-335-5a2d40e7cd",
+      "version": "2.1.335",
+      "lines": [
+        878
+      ],
+      "entryPoint": "Managed Agents",
+      "official": "Updated the `/claude-api managed-agents-onboard` Bug hunter template to run at most 20 agents at once, matching the Claude Console"
+    },
+    {
+      "id": "CC-224-616bf53beb",
+      "version": "2.1.224",
+      "lines": [
+        8071
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Added self-hosted environments: `claude self-hosted-runner` turns your own machines or containers into a place Claude Code web, mobile, and desktop sessions can run, on Team and Enterprise plans"
+    },
+    {
+      "id": "CC-225-3c1241bb07",
+      "version": "2.1.225",
+      "lines": [
+        8062
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Fixed `claude self-hosted-runner` registering and then failing every session when `--base-dir` cannot be created or written; it now exits at startup with a clear error"
+    },
+    {
+      "id": "CC-228-9b536d803b",
+      "version": "2.1.228",
+      "lines": [
+        8026
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Fixed `claude self-hosted-runner` sessions failing on every fresh runner when the `checkout` hook fails for a repository the session doesn't push to; that repository is now skipped with a warning"
+    },
+    {
+      "id": "CC-229-eafb4dd47b",
+      "version": "2.1.229",
+      "lines": [
+        8007
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Fixed self-hosted runner and other remote sessions exiting at startup when `managed-mcp.json` is deployed and the server delivers MCP servers; those servers are now skipped with a warning"
+    },
+    {
+      "id": "CC-233-e0b1ed7ca4",
+      "version": "2.1.233",
+      "lines": [
+        7918
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Improved `claude self-hosted-runner` session start time: the session branch is now created without rewriting the working tree, and two server round trips no longer block the agent's launch"
+    },
+    {
+      "id": "CC-238-844be934c3",
+      "version": "2.1.238",
+      "lines": [
+        7751
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Added `claude self-hosted-runner --defer-shutdown-max-min <minutes>`: on SIGTERM, keep serving attached sessions, park what is left after that many minutes, then exit"
+    },
+    {
+      "id": "CC-238-0e16de6567",
+      "version": "2.1.238",
+      "lines": [
+        7752
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Added `claude self-hosted-runner --proxy-authorization-command` / `--proxy-authorization-file` for egress proxies that require a freshly issued `Proxy-Authorization` header on every connection"
+    },
+    {
+      "id": "CC-248-49b23834f4",
+      "version": "2.1.248",
+      "lines": [
+        7461
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Added `claude self-hosted-runner --client-label <label>` (or `SELF_HOSTED_RUNNER_CLIENT_LABEL`) to override the label the runner registers with (default: hostname)"
+    },
+    {
+      "id": "CC-257-650f8579a9",
+      "version": "2.1.257",
+      "lines": [
+        7344
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Improved `claude self-hosted-runner --configure-git` to also enable git push negotiation, so the first push of a new branch from a stale clone uploads only the new commits instead of the whole tree"
+    },
+    {
+      "id": "CC-268-971c55f1af",
+      "version": "2.1.268",
+      "lines": [
+        6870
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Added `claude self-hosted-runner --remove-session-state` (default off): delete each session's per-session directories under `<base-dir>/_sessions/` when the session ends"
+    },
+    {
+      "id": "CC-271-1dfcaa8483",
+      "version": "2.1.271",
+      "lines": [
+        6665
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Added `claude self-hosted-runner --drain-marker-file <path>`: when that file exists at a SIGTERM drain, the runner reports its exit to the server as a host drain (telemetry only)"
+    },
+    {
+      "id": "CC-296-de09a408e6",
+      "version": "2.1.296",
+      "lines": [
+        4672
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Fixed `claude self-hosted-runner` printing misleading errors when registration is refused: it now names the org admin setting, or says a restarted on-demand runner needs a fresh work order"
+    },
+    {
+      "id": "CC-299-b4933defa0",
+      "version": "2.1.299",
+      "lines": [
+        4465
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Added `--shutdown-drain-sec` to `claude self-hosted-runner orchestrator`: on SIGTERM it stops polling and gives the poll in flight and running spawn hooks up to that many seconds to finish"
+    },
+    {
+      "id": "CC-311-00f1e6bbb4",
+      "version": "2.1.311",
+      "lines": [
+        3863
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Added `--hold-idle-file` and `--max-hold-min` to `self-hosted-runner`, to keep an idle session while your host reports processes it left running"
+    },
+    {
+      "id": "CC-325-c60c61b7f0",
+      "version": "2.1.325",
+      "lines": [
+        2868
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Changed requests for settings, permission rules, hooks or status over a cloud or self-hosted session's connection to return less or be refused; what applies in the session is unchanged"
+    },
+    {
+      "id": "CC-326-f87c5b0deb",
+      "version": "2.1.326",
+      "lines": [
+        2480
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Fixed `claude self-hosted-runner` asking for new tokens nonstop when a refreshed token was already due, such as when the machine's clock runs ahead"
+    },
+    {
+      "id": "CC-328-51c3fc56f6",
+      "version": "2.1.328",
+      "lines": [
+        2157
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Fixed Claude not being told when a self-hosted session starts without one of its repositories, and why"
+    },
+    {
+      "id": "CC-329-294a32baa3",
+      "version": "2.1.329",
+      "lines": [
+        1980
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Fixed sessions on self-hosted environments not starting from a git remote with an SSH host alias, GitHub SSH certificates or a GHE.com SSH user; an unresolved alias's error gives two git commands"
+    },
+    {
+      "id": "CC-330-e3e651db7f",
+      "version": "2.1.330",
+      "lines": [
+        1851
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Fixed self-hosted sessions losing the prompt cache and earlier thinking when the list of repositories a restart couldn't prepare changed"
+    },
+    {
+      "id": "CC-332-a954f014e5",
+      "version": "2.1.332",
+      "lines": [
+        1596
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Self-hosted runner: Changed `CLAUDE_CODE_OAUTH_TOKEN`: its prefix can now end in `oat02-` as well as `oat01-`. Update proxy rules and log scrubbers that match `oat01-`, and mask the whole value"
+    },
+    {
+      "id": "CC-332-4492b6b130",
+      "version": "2.1.332",
+      "lines": [
+        1597
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Changed `claude self-hosted-runner setup` with no arguments on macOS and Linux to ask for the environment key in the terminal before Claude starts, and to hide it as you paste"
+    },
+    {
+      "id": "CC-337-9a3f7a9244",
+      "version": "2.1.337",
+      "lines": [
+        512
+      ],
+      "entryPoint": "官方会话调度与自托管 runner",
+      "official": "Fixed cloud and self-hosted sessions telling Claude a workflow was lost after a restart, when it could be resumed without rerunning its finished agents"
+    },
+    {
+      "id": "CC-91-8f9ae31333",
+      "version": "2.1.91",
+      "lines": [
+        10724
+      ],
+      "entryPoint": "官方远程 worker 与容器",
+      "official": "Fixed plan mode in remote sessions losing track of the plan file after a container restart, which caused permission prompts on plan edits and an empty plan-approval modal"
+    },
+    {
+      "id": "CC-121-d63952c3d0",
+      "version": "2.1.121",
+      "lines": [
+        10119
+      ],
+      "entryPoint": "官方远程 worker 与容器",
+      "official": "Fixed \"Always allow\" rules for built-in tools in remote sessions not surviving worker restarts"
+    },
+    {
+      "id": "CC-152-8781ccd1a6",
+      "version": "2.1.152",
+      "lines": [
+        9485
+      ],
+      "entryPoint": "官方远程 worker 与容器",
+      "official": "Fixed remote MCP servers failing to connect in Claude Code Remote sessions when the egress proxy is enabled"
+    },
+    {
+      "id": "CC-166-ed6b60aa2b",
+      "version": "2.1.166",
+      "lines": [
+        9194
+      ],
+      "entryPoint": "官方远程 worker 与容器",
+      "official": "Fixed remote sessions becoming permanently stuck when a brief backend disruption occurred during worker registration at startup"
+    },
+    {
+      "id": "CC-169-d2edfd8d30",
+      "version": "2.1.169",
+      "lines": [
+        9155
+      ],
+      "entryPoint": "官方远程 worker 与容器",
+      "official": "Fixed stale permission and dialog prompts reappearing every time you reattached to a remote session whose worker had died while waiting on them"
+    },
+    {
+      "id": "CC-172-1279476164",
+      "version": "2.1.172",
+      "lines": [
+        9135
+      ],
+      "entryPoint": "官方远程 worker 与容器",
+      "official": "Stopped promoting `/loop` in remote sessions, where pending loops don't keep the container alive"
+    },
+    {
+      "id": "CC-187-e86e05e1f9",
+      "version": "2.1.187",
+      "lines": [
+        8898
+      ],
+      "entryPoint": "官方远程 worker 与容器",
+      "official": "Fixed Claude Code Remote sessions taking ~2.7s longer to start after the agent proxy CA system-trust install was added"
+    },
+    {
+      "id": "CC-195-6333733626",
+      "version": "2.1.195",
+      "lines": [
+        8843
+      ],
+      "entryPoint": "官方远程 worker 与容器",
+      "official": "Improved Remote session startup with a provisioning checklist while the container starts"
+    },
+    {
+      "id": "CC-196-cb9e9cca15",
+      "version": "2.1.196",
+      "lines": [
+        8812
+      ],
+      "entryPoint": "官方远程 worker 与容器",
+      "official": "Fixed mid-turn crash recovery for Remote sessions — sessions interrupted by a server restart now auto-resume on the next worker"
+    },
+    {
+      "id": "CC-218-59fe7f2d9d",
+      "version": "2.1.218",
+      "lines": [
+        8259
+      ],
+      "entryPoint": "官方远程 worker 与容器",
+      "official": "Fixed remote sessions continuing to send heartbeats after their worker was replaced, which left long-lived desktop and IDE processes retrying a rejected request every few seconds forever"
+    },
+    {
+      "id": "CC-239-2b07614600",
+      "version": "2.1.239",
+      "lines": [
+        7732
+      ],
+      "entryPoint": "官方远程 worker 与容器",
+      "official": "Remote sessions keep sending keep-alives while a long `SessionStart` or `Setup` hook runs, so the container is not idle-reaped mid-hook"
+    },
+    {
+      "id": "CC-265-e3fd3b52b6",
+      "version": "2.1.265",
+      "lines": [
+        7058
+      ],
+      "entryPoint": "官方远程 worker 与容器",
+      "official": "Fixed remote sessions keeping their sandbox container alive while a connector approval or sign-in link waits for you"
+    },
+    {
+      "id": "CC-282-2580e237f5",
+      "version": "2.1.282",
+      "lines": [
+        5916
+      ],
+      "entryPoint": "官方远程 worker 与容器",
+      "official": "Fixed a command approved on a restored permission prompt running twice when a remote session's worker restarted"
+    },
+    {
+      "id": "CC-328-e739fd1538",
+      "version": "2.1.328",
+      "lines": [
+        2104
+      ],
+      "entryPoint": "官方远程 worker 与容器",
+      "official": "Fixed a remote session losing a turn's tool calls and results when its runner or worker was lost after a dropped model stream had been retried"
+    },
+    {
+      "id": "CC-94-02f219a072",
+      "version": "2.1.94",
+      "lines": [
+        10673
+      ],
+      "entryPoint": "Claude Console 登录与账单",
+      "official": "Fixed Console login on macOS silently failing with \"Not logged in\" when the login keychain is locked or its password is out of sync — the error is now surfaced and `claude doctor` diagnoses the fix"
+    },
+    {
+      "id": "CC-248-f46539ba25",
+      "version": "2.1.248",
+      "lines": [
+        7471
+      ],
+      "entryPoint": "Claude Console 登录与账单",
+      "official": "Fixed the recommended Console sign-in in `/login` failing with an OAuth error before showing a sign-in URL on machines where it can't be used (for example when `ANTHROPIC_API_KEY` or an API key helper is set); it now falls back to the API-key sign-in"
+    },
+    {
+      "id": "CC-277-ff1e3c13d7",
+      "version": "2.1.277",
+      "lines": [
+        6339
+      ],
+      "entryPoint": "Claude Console 登录与账单",
+      "official": "Fixed Console sign-in showing only \"Request failed with status code 400\" when the server refuses to create an API key; it now shows the server's message"
+    },
+    {
+      "id": "CC-319-84ddbb584d",
+      "version": "2.1.319",
+      "lines": [
+        3329
+      ],
+      "entryPoint": "Claude Console 登录与账单",
+      "official": "Added a line at startup naming the Claude Console organization that is billed in a case where Claude Code uses the sign-in from `ant auth login`"
+    },
+    {
+      "id": "CC-323-ffa13b28ba",
+      "version": "2.1.323",
+      "lines": [
+        2932
+      ],
+      "entryPoint": "Claude Console 登录与账单",
+      "official": "Fixed the billing notice naming your `ant auth login` organization when a custom `X-Api-Key` header is set"
+    },
+    {
+      "id": "CC-325-51fd0b169d",
+      "version": "2.1.325",
+      "lines": [
+        2778
+      ],
+      "entryPoint": "Claude Console 登录与账单",
+      "official": "Fixed `/fast` saying \"Fast mode has been disabled by your organization\" under the keyless Console sign-in, where Claude Code had not asked the server"
+    },
+    {
+      "id": "CC-325-a20b087ac2",
+      "version": "2.1.325",
+      "lines": [
+        2836
+      ],
+      "entryPoint": "Claude Console 登录与账单",
+      "official": "Improved startup with a keyless Console sign-in or other Anthropic profile login: a token that is still valid is read without waiting for the credentials lock"
+    },
+    {
+      "id": "CC-325-e79e912f28",
+      "version": "2.1.325",
+      "lines": [
+        2877
+      ],
+      "entryPoint": "Claude Console 登录与账单",
+      "official": "[VSCode] Added a Console sign-in that creates no API key"
+    },
+    {
+      "id": "CC-326-657beb01ab",
+      "version": "2.1.326",
+      "lines": [
+        2645
+      ],
+      "entryPoint": "Claude Console 登录与账单",
+      "official": "Improved the error shown when the API refuses a Console sign-in: it now says to run `/login` instead of pointing to an admin setting"
+    },
+    {
+      "id": "CC-331-5f538838f9",
+      "version": "2.1.331",
+      "lines": [
+        1692
+      ],
+      "entryPoint": "Claude Console 登录与账单",
+      "official": "Improved the Console sign-in link shown by /login and `claude auth login --console`: it is now much shorter"
+    },
+    {
+      "id": "CC-340-6cdd91507c",
+      "version": "2.1.340",
+      "lines": [
+        336
+      ],
+      "entryPoint": "Claude Console 登录与账单",
+      "official": "Changed Claude Code to usually stop when a Team or Enterprise login expires, instead of continuing on a saved Console sign-in"
+    },
+    {
+      "id": "CC-330-3d5cf549cc",
+      "version": "2.1.330",
+      "lines": [
+        1780
+      ],
+      "entryPoint": "Enterprise Admin Console",
+      "official": "Added sign-in to organizations managed in Anthropic's Enterprise Admin Console: after `claude auth login`, Claude Code applies the organization's settings and uses its cloud provider or gateway"
+    },
+    {
+      "id": "CC-336-2b07afa1f3",
+      "version": "2.1.336",
+      "lines": [
+        619
+      ],
+      "entryPoint": "Enterprise Admin Console",
+      "official": "Added hooks and a status line to the settings that Claude Code applies from an organization managed in Anthropic's Enterprise Admin Console, including hooks already saved in the console"
+    },
+    {
+      "id": "CC-336-266238b42b",
+      "version": "2.1.336",
+      "lines": [
+        620
+      ],
+      "entryPoint": "Enterprise Admin Console",
+      "official": "Added support for a base URL on Amazon Bedrock, Mantle, Google Cloud's Agent Platform and Microsoft Foundry connections in organizations managed in Anthropic's Enterprise Admin Console"
+    },
+    {
+      "id": "CC-336-6319ca632c",
+      "version": "2.1.336",
+      "lines": [
+        621
+      ],
+      "entryPoint": "Enterprise Admin Console",
+      "official": "Added identity provider sign-in for an Amazon Bedrock proxy in Enterprise Admin Console organizations: run `/login`, once an admin has registered the `/gateway-sign-in/callback` address"
+    },
+    {
+      "id": "CC-336-189e9b3e12",
+      "version": "2.1.336",
+      "lines": [
+        622
+      ],
+      "entryPoint": "Enterprise Admin Console",
+      "official": "Added rows to `/status` for organizations managed in Anthropic's Enterprise Admin Console: the AWS profile they chose, and how their sign-in relates to your own `ANTHROPIC_BASE_URL`"
+    },
+    {
+      "id": "CC-336-c955ee9459",
+      "version": "2.1.336",
+      "lines": [
+        632
+      ],
+      "entryPoint": "Enterprise Admin Console",
+      "official": "Added the `allowedAdminConsoleOrgUUIDs` managed setting: it applies an Enterprise Admin Console organization's settings after sign-in and, unlike `forceLoginOrgUUID`, still allows API keys and tokens"
+    },
+    {
+      "id": "CC-336-4fa68e2499",
+      "version": "2.1.336",
+      "lines": [
+        647
+      ],
+      "entryPoint": "Enterprise Admin Console",
+      "official": "Fixed errors, `/voice`, the notice by the prompt and `claude agents` wrongly suggesting `/login` in organizations managed in Anthropic's Enterprise Admin Console"
+    },
+    {
+      "id": "CC-336-11037054bc",
+      "version": "2.1.336",
+      "lines": [
+        650
+      ],
+      "entryPoint": "Enterprise Admin Console",
+      "official": "Fixed first-run setup asking for a sign-in again after `claude auth login` to an organization managed in Anthropic's Enterprise Admin Console"
+    },
+    {
+      "id": "CC-336-e699367046",
+      "version": "2.1.336",
+      "lines": [
+        651
+      ],
+      "entryPoint": "Enterprise Admin Console",
+      "official": "Fixed managed settings' OpenTelemetry metric temporality being ignored when Anthropic's Enterprise Admin Console sets the telemetry collector"
+    },
+    {
+      "id": "CC-336-3872dc5286",
+      "version": "2.1.336",
+      "lines": [
+        689
+      ],
+      "entryPoint": "Enterprise Admin Console",
+      "official": "Fixed `/status` listing a computer's managed settings as skipped when they partly apply beside an organization's settings from Anthropic's Enterprise Admin Console"
+    },
+    {
+      "id": "CC-336-de65ee9a6e",
+      "version": "2.1.336",
+      "lines": [
+        706
+      ],
+      "entryPoint": "Enterprise Admin Console",
+      "official": "Changed Amazon Bedrock connections in AWS GovCloud with no base URL to use the FIPS endpoints, in organizations managed in Anthropic's Enterprise Admin Console"
+    },
+    {
+      "id": "CC-336-864adb5dee",
+      "version": "2.1.336",
+      "lines": [
+        718
+      ],
+      "entryPoint": "Enterprise Admin Console",
+      "official": "[VSCode] Fixed the sign-in screen opening for most missing or refused credentials in Enterprise Admin Console organizations with your own `ANTHROPIC_BASE_URL`"
+    },
+    {
+      "id": "CC-336-1dd7032314",
+      "version": "2.1.336",
+      "lines": [
+        760
+      ],
+      "entryPoint": "Enterprise Admin Console",
+      "official": "[VSCode] Fixed the panel staying on its sign-in screen for members of an organization managed in Anthropic's Enterprise Admin Console that connects through its own gateway"
+    },
+    {
+      "id": "CC-336-66d5cd4d68",
+      "version": "2.1.336",
+      "lines": [
+        785
+      ],
+      "entryPoint": "Enterprise Admin Console",
+      "official": "[VSCode] Changed open chats to restart after a sign-in to an Enterprise Admin Console organization without waiting for background tasks; a notice names the tasks that stopped"
+    },
+    {
+      "id": "CC-337-20320449c7",
+      "version": "2.1.337",
+      "lines": [
+        519
+      ],
+      "entryPoint": "Enterprise Admin Console",
+      "official": "Fixed messages being refused after `/login` to the Amazon Bedrock proxy of an organization managed in Anthropic's Enterprise Admin Console: Claude Code can now restart into the conversation"
+    },
+    {
+      "id": "CC-337-fb018a1ad7",
+      "version": "2.1.337",
+      "lines": [
+        558
+      ],
+      "entryPoint": "Enterprise Admin Console",
+      "official": "Fixed missing spend limit warnings, and the missing limit in `/usage`, for people who sign in to the Claude apps gateway of an Enterprise Admin Console organization"
+    },
+    {
+      "id": "CC-340-352c0f54d2",
+      "version": "2.1.340",
+      "lines": [
+        293
+      ],
+      "entryPoint": "Enterprise Admin Console",
+      "official": "Added Google sign-in in `/login` for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used instead of your own gcloud credentials"
+    },
+    {
+      "id": "CC-340-c887bdd16d",
+      "version": "2.1.340",
+      "lines": [
+        321
+      ],
+      "entryPoint": "Enterprise Admin Console",
+      "official": "Fixed `/logout` not being available on Bedrock, Vertex and Foundry in organizations managed in Anthropic's Enterprise Admin Console"
+    },
+    {
+      "id": "CC-345-cf24916537",
+      "version": "2.1.345",
+      "lines": [
+        95
+      ],
+      "entryPoint": "Enterprise Admin Console",
+      "official": "Added Workforce Identity (Vertex AI) and Microsoft Entra ID (Foundry) sign-in to `/login`, for organizations managed in Anthropic's Enterprise Admin Console; it replaces gcloud or az"
+    },
+    {
+      "id": "CC-281-caf6bfa440",
+      "version": "2.1.281",
+      "lines": [
+        6139
+      ],
+      "entryPoint": "官方 Web 会话与 Teleport",
+      "official": "[VSCode] Fixed opening a Web session with no messages saving an empty local copy that could not be resumed; an error now says where to continue it"
+    },
+    {
+      "id": "CC-283-d5db60a794",
+      "version": "2.1.283",
+      "lines": [
+        5877
+      ],
+      "entryPoint": "官方 Web 会话与 Teleport",
+      "official": "[VSCode] Fixed a session teleported from the web dropping the messages sent while Claude was working"
+    },
+    {
+      "id": "CC-283-76872ff8a6",
+      "version": "2.1.283",
+      "lines": [
+        5878
+      ],
+      "entryPoint": "官方 Web 会话与 Teleport",
+      "official": "[VSCode] Fixed a Web session staying hidden from the session list, and an empty chat opening in its place, when an older version had saved an empty local copy of it"
+    },
+    {
+      "id": "CC-285-1ecf2705ce",
+      "version": "2.1.285",
+      "lines": [
+        5670
+      ],
+      "entryPoint": "官方 Web 会话与 Teleport",
+      "official": "[VSCode] Fixed the session list's Web tab showing the previous account's sessions after an account switch"
+    },
+    {
+      "id": "CC-286-59d91c87b4",
+      "version": "2.1.286",
+      "lines": [
+        5540
+      ],
+      "entryPoint": "官方 Web 会话与 Teleport",
+      "official": "[VSCode] Fixed an endless \"Teleporting session…\" spinner when the extension stops responding"
+    },
+    {
+      "id": "CC-311-52d9d3bb3d",
+      "version": "2.1.311",
+      "lines": [
+        3946
+      ],
+      "entryPoint": "官方 Web 会话与 Teleport",
+      "official": "[VSCode] Changed the session list side bar to load Web sessions when the Web tab is first opened, not at startup"
+    },
+    {
+      "id": "CC-333-5bce8e0b6c",
+      "version": "2.1.333",
+      "lines": [
+        1459
+      ],
+      "entryPoint": "官方 Web 会话与 Teleport",
+      "official": "[VSCode] Fixed teleported sessions: a cancelled teleport offering no branch, the branch notice returning after a checkout or a manual switch, lost titles, and file links not opening the local file"
+    },
+    {
+      "id": "CC-257-b2c4871e08",
+      "version": "2.1.257",
+      "lines": [
+        7359
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed Cowork and claude.ai cloud sessions: reading an artifact that isn't yours now always asks you first, even in auto mode"
+    },
+    {
+      "id": "CC-268-483a1eef7a",
+      "version": "2.1.268",
+      "lines": [
+        6928
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Changed plain `WebFetch` deny and ask rules to no longer apply to Artifact tool reads and updates; use an `Artifact` rule (or `WebFetch(domain:claude.ai)`) to block or gate them"
+    },
+    {
+      "id": "CC-274-3c5f5efaca",
+      "version": "2.1.274",
+      "lines": [
+        6513
+      ],
+      "entryPoint": "claude.ai Artifacts",
+      "official": "Fixed Cowork and claude.ai cloud sessions with network access on treating reads of a teammate's artifact as if network access were off"
+    },
+    {
+      "id": "CC-139-69aa83a01f",
+      "version": "2.1.139",
+      "lines": [
+        9803
+      ],
+      "entryPoint": "官方连接器与会话服务",
+      "official": "Remote Control, `/schedule`, claude.ai MCP connectors, and notification preferences are now disabled when `ANTHROPIC_API_KEY` / `apiKeyHelper` / `ANTHROPIC_AUTH_TOKEN` is set, even if a Claude.ai login also exists. Unset the API key to use these features"
+    },
+    {
+      "id": "CC-268-031009dd08",
+      "version": "2.1.268",
+      "lines": [
+        6896
+      ],
+      "entryPoint": "官方连接器与会话服务",
+      "official": "Fixed Claude in Slack sessions losing their Slack tools when org managed settings set an MCP allowlist"
+    },
+    {
+      "id": "CC-299-7e8e57aa57",
+      "version": "2.1.299",
+      "lines": [
+        4620
+      ],
+      "entryPoint": "官方连接器与会话服务",
+      "official": "Changed MCP tool descriptions and server instructions from Anthropic's first-party MCP servers at `api.anthropic.com` to reach Claude in full instead of being cut at 4,096 characters"
+    },
+    {
+      "id": "CC-295-3de77ef176",
+      "version": "2.1.295",
+      "lines": [
+        4760
+      ],
+      "entryPoint": "官方手机推送",
+      "official": "Fixed PushNotification saying a push was not sent in `claude remote-control` sessions right after a phone message, without the `/config` toggle, or when started from inside Claude Code"
+    },
+    {
+      "id": "CC-331-3927cfea5e",
+      "version": "2.1.331",
+      "lines": [
+        1651
+      ],
+      "entryPoint": "官方手机推送",
+      "official": "Fixed PushNotification telling a headless run, such as a scheduled one, that the terminal was active in its first minute, instead of saying whether a mobile push was requested"
+    },
+    {
+      "id": "CC-323-f7ccdea8c2",
+      "version": "2.1.323",
+      "lines": [
+        3119
+      ],
+      "entryPoint": "官方聊天文件传输",
+      "official": "Changed claude.ai chats and Cowork tasks to check a plugin file for secret keys before sending it, and to ask first if it may hold one"
+    },
+    {
+      "id": "CC-326-65c3dfbf9f",
+      "version": "2.1.326",
+      "lines": [
+        2478
+      ],
+      "entryPoint": "官方聊天文件传输",
+      "official": "Fixed claude.ai chats and Cowork tasks sometimes not sending a file after you chose \"Send it\" at the check for secret keys"
+    },
+    {
+      "id": "CC-326-57b80d5fa3",
+      "version": "2.1.326",
+      "lines": [
+        2479
+      ],
+      "entryPoint": "官方聊天文件传输",
+      "official": "Fixed claude.ai chats and Cowork tasks asking about a plugin file only because it holds a Word, Excel or other zip-type file; such files are now read for secret keys first"
+    },
+    {
+      "id": "CC-145-4569140230",
+      "version": "2.1.145",
+      "lines": [
+        9581
+      ],
+      "entryPoint": "官方插件目录",
+      "official": "Fixed stale \"Failed to install Anthropic marketplace\" banner showing when the marketplace is already installed"
+    },
+    {
+      "id": "CC-345-be440b370b",
+      "version": "2.1.345",
+      "lines": [
+        106
+      ],
+      "entryPoint": "官方插件目录",
+      "official": "Fixed `claude plugin install` failing for official plugins on a computer where you had never opened Claude Code"
+    },
+    {
+      "id": "CC-346-8639fe6fa6",
+      "version": "2.1.346",
+      "lines": [
+        45
+      ],
+      "entryPoint": "官方插件目录",
+      "official": "Fixed the error for adding an Anthropic web address as a plugin marketplace, which now names the official marketplace to add instead (anthropics/claude-code#64795)"
+    },
+    {
+      "id": "CC-311-4d65452b78",
+      "version": "2.1.311",
+      "lines": [
+        3935
+      ],
+      "entryPoint": "官方模型目录",
+      "official": "Changed Claude Code on Bedrock, Mantle, Vertex, and Foundry to load model settings from a signed file on downloads.claude.ai; set CLAUDE_CODE_MODEL_CATALOG=off to turn this off"
+    }
+  ],
+  "scopeCounts": {
+    "Managed Agents": 16,
+    "官方会话调度与自托管 runner": 22,
+    "官方远程 worker 与容器": 14,
+    "Claude Console 登录与账单": 11,
+    "Enterprise Admin Console": 19,
+    "官方 Web 会话与 Teleport": 7,
+    "claude.ai Artifacts": 3,
+    "官方连接器与会话服务": 3,
+    "官方手机推送": 2,
+    "官方聊天文件传输": 3,
+    "官方插件目录": 3,
+    "官方模型目录": 1
+  }
+}
