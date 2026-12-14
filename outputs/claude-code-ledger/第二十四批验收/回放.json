@@ -1,0 +1,898 @@
+{
+  "officialChangelogCommit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "pluginPrerequisites": {
+    "333": {
+      "helpCapture": "ev_27243d12b77b2494b3aa55487630310f4ce0812d4d90f339d540c2baab35e803",
+      "fixtureCapture": "ev_287aaa63534f3049a99b5367797c74e0f3facc2ece829bc260b3c6161040657b",
+      "usage": [
+        "Usage: claude plugin test [dir]",
+        "Usage: claude plugin validate [options] <path>"
+      ],
+      "manifestExit": [
+        0,
+        1
+      ],
+      "valid": "success=true",
+      "invalid": "success=false",
+      "test": "no hooks module to load; there is no hooks/hooks.json naming one in \"modules\""
+    },
+    "346": {
+      "helpCapture": "ev_91b396787ec4e7e6253bb642a862bd4a4476994d9117168baab4ca0a975c9554",
+      "fixtureCapture": "ev_7e2e7398b93a24b19435ef4ca6f430581861ce8a0e6e4c32e9665397fc8bcbc7",
+      "usage": [
+        "Usage: claude plugin test [dir]",
+        "Usage: claude plugin validate [options] <path>"
+      ],
+      "manifestExit": [
+        0,
+        1
+      ],
+      "valid": "success=true",
+      "invalid": "success=false",
+      "test": "no hooks module to load; there is no hooks/hooks.json naming one in \"modules\""
+    },
+    "moss": {
+      "helpCapture": "ev_e4d6983193797880f7a2bed193025125147a3df8dec54b19ec6ab783fdb6a431",
+      "fixtureCapture": "ev_3f87fa698e77c3d13ef52a287cf9291274e19d336fb8e0c836774c24ca3161f5",
+      "usage": [
+        "Usage: moss [options] [command] [prompt]",
+        "Usage: moss [options] [command] [prompt]"
+      ],
+      "manifestExit": [
+        1,
+        1
+      ],
+      "valid": "error: unknown option '--json'\n",
+      "invalid": "error: unknown option '--json'\n",
+      "test": "error: too many arguments. Expected 1 argument but got 3."
+    }
+  },
+  "queued": [
+    {
+      "row": 4882,
+      "id": "CC-288-18e24b0a77",
+      "version": "2.1.288",
+      "official": "Fixed `claude plugin test` reporting mods as turned off remotely when it had only read an out-of-date saved setting",
+      "lines": [
+        5355
+      ],
+      "entry": "plugin test"
+    },
+    {
+      "row": 4985,
+      "id": "CC-290-351cd537f6",
+      "version": "2.1.290",
+      "official": "Fixed `claude plugin test` refusing to run after an upgrade because of an out-of-date saved setting",
+      "lines": [
+        5120
+      ],
+      "entry": "plugin test"
+    },
+    {
+      "row": 5158,
+      "id": "CC-292-80e734f3de",
+      "version": "2.1.292",
+      "official": "Changed `claude plugin test`: a failed `expect` inside a hook the test registered, or a stub answer the engine refuses, now fails the test instead of passing silently",
+      "lines": [
+        5016
+      ],
+      "entry": "plugin test"
+    },
+    {
+      "row": 5186,
+      "id": "CC-293-91b20dc730",
+      "version": "2.1.293",
+      "official": "Fixed `claude plugin test` failing for mods that call `$.session.append`; tests can read the appended rows back with the new `mock.session`",
+      "lines": [
+        4906
+      ],
+      "entry": "plugin test"
+    },
+    {
+      "row": 5273,
+      "id": "CC-295-0d33ce0af5",
+      "version": "2.1.295",
+      "official": "Fixed `claude plugin test` passing a `session.append` hook that removes tool call, tool result or thinking blocks that a real session keeps",
+      "lines": [
+        4792
+      ],
+      "entry": "plugin test"
+    },
+    {
+      "row": 5467,
+      "id": "CC-299-d8e0f34499",
+      "version": "2.1.299",
+      "official": "Fixed `claude plugin test` pausing a hook's time budget while a served `$` method it had called kept making `$` calls after answering",
+      "lines": [
+        4514
+      ],
+      "entry": "plugin test"
+    },
+    {
+      "row": 5565,
+      "id": "CC-299-5705472029",
+      "version": "2.1.299",
+      "official": "Changed `ui.render` trees in `claude plugin test`: each mod's Box or Text root now carries `part: { plugin }` naming the mod, so exact-tree assertions must include it",
+      "lines": [
+        4613
+      ],
+      "entry": "plugin test"
+    },
+    {
+      "row": 5567,
+      "id": "CC-299-a1d853cd52",
+      "version": "2.1.299",
+      "official": "Changed `claude plugin test` to fail a call to a mod's served `$` method that has not answered within ten seconds, as a session does",
+      "lines": [
+        4615
+      ],
+      "entry": "plugin test"
+    },
+    {
+      "row": 641,
+      "id": "CC-120-a56c68e53b",
+      "version": "2.1.120",
+      "official": "`claude plugin validate` now accepts `$schema`, `version`, and `description` at the top level of `marketplace.json` and `$schema` in `plugin.json`",
+      "lines": [
+        10139
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 785,
+      "id": "CC-129-fbd26b6af1",
+      "version": "2.1.129",
+      "official": "Plugin manifests: `themes` and `monitors` should now be declared under `\"experimental\": { ... }`. Top-level declarations still work but `claude plugin validate` will warn",
+      "lines": [
+        9962
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 1158,
+      "id": "CC-145-499a5fec52",
+      "version": "2.1.145",
+      "official": "Fixed `claude plugin validate` not flagging `skills:` entries that point at a file instead of a directory — the error now suggests the parent directory",
+      "lines": [
+        9585
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 1791,
+      "id": "CC-196-7bb395fb69",
+      "version": "2.1.196",
+      "official": "Fixed `claude plugin validate` skipping local plugins whose source is \".\" and stopping after the first error class",
+      "lines": [
+        8814
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 2343,
+      "id": "CC-221-eb76308afd",
+      "version": "2.1.221",
+      "official": "Added warnings to `claude plugin validate` when a marketplace or plugin name would be rejected by Claude Desktop's managed marketplace sync",
+      "lines": [
+        8153
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 2583,
+      "id": "CC-233-f804c9eca2",
+      "version": "2.1.233",
+      "official": "Improved `claude plugin validate` to check a bare `.claude/skills` directory, reporting SKILL.md files whose frontmatter fails to parse",
+      "lines": [
+        7920
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 3179,
+      "id": "CC-259-06eae65a95",
+      "version": "2.1.259",
+      "official": "Added `--json` to `claude plugin validate` for a machine-readable validation report",
+      "lines": [
+        7225
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 3477,
+      "id": "CC-268-fe35c94429",
+      "version": "2.1.268",
+      "official": "Fixed `claude plugin validate` rejecting plugin paths whose directory name begins with two dots, which the plugin loader accepts",
+      "lines": [
+        6901
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 4096,
+      "id": "CC-281-20e045119b",
+      "version": "2.1.281",
+      "official": "Added MCP server checks to `claude plugin validate`: it reports `.mcp.json` entries that would be silently dropped at load, undeclared `${user_config.*}` references, and insecure URLs",
+      "lines": [
+        5993
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 4148,
+      "id": "CC-281-dc3938bba9",
+      "version": "2.1.281",
+      "official": "Fixed `claude plugin validate` reporting `privacyPolicyUrl`, `supportUrl` and other listing metadata keys in plugin.json as unknown fields",
+      "lines": [
+        6045
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 4337,
+      "id": "CC-283-832037709a",
+      "version": "2.1.283",
+      "official": "Fixed `claude plugin validate` saying Claude Code accepts a plugin or marketplace name it cannot install; such names in `marketplace.json` now fail validation",
+      "lines": [
+        5820
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 4338,
+      "id": "CC-283-a5f23dc2a4",
+      "version": "2.1.283",
+      "official": "Fixed `claude plugin validate` passing plugins whose `outputStyles`, `themes`, `monitors`, or `lspServers` paths are missing or point outside the plugin directory",
+      "lines": [
+        5821
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 4898,
+      "id": "CC-289-439c971620",
+      "version": "2.1.289",
+      "official": "Fixed `claude plugin validate` skipping the plugin when the folder also holds a marketplace manifest",
+      "lines": [
+        5252
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 4904,
+      "id": "CC-289-de990455d3",
+      "version": "2.1.289",
+      "official": "Fixed `claude plugin validate` failing an Anthropic marketplace's own plugin and listing a clean `plugin.json` in `--json`",
+      "lines": [
+        5258
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 4914,
+      "id": "CC-290-4bfe161d5b",
+      "version": "2.1.290",
+      "official": "Added to `claude plugin validate`: each hook a mod registers at a gating site is listed with whether it has a `.catch` (`gatingHooks` under `--json`)",
+      "lines": [
+        5048
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 5131,
+      "id": "CC-292-a80bc4a206",
+      "version": "2.1.292",
+      "official": "Fixed `claude plugin validate` listing a matcher or state value for a hooks module that the engine reads from elsewhere",
+      "lines": [
+        4989
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 5225,
+      "id": "CC-295-088f4298a9",
+      "version": "2.1.295",
+      "official": "Added advice to `claude plugin validate` when a plugin's README has no install line: it prints the line to paste and never changes the exit code, even with `--strict`",
+      "lines": [
+        4743
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 5531,
+      "id": "CC-299-40f91d6bfe",
+      "version": "2.1.299",
+      "official": "Fixed `claude plugin validate` rejecting a mod's `$.state` references when `plugin.json` has no `types` key and the contract is at `./types/index.d.ts`",
+      "lines": [
+        4578
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 5820,
+      "id": "CC-304-7698150c9b",
+      "version": "2.1.304",
+      "official": "Removed the notes from `claude plugin validate` that predicted where a mod's hooks would run",
+      "lines": [
+        4227
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 6343,
+      "id": "CC-318-8efb1a09b9",
+      "version": "2.1.318",
+      "official": "Fixed `claude plugin validate` passing a custom-named marketplace file that `claude plugin marketplace add` rejects",
+      "lines": [
+        3476
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 6667,
+      "id": "CC-323-4aaf9a233f",
+      "version": "2.1.323",
+      "official": "Added type checking of a plugin's TypeScript hooks module to `claude plugin validate`; each finding is a warning, and `--strict` fails on it",
+      "lines": [
+        2895
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 6668,
+      "id": "CC-323-04635902e0",
+      "version": "2.1.323",
+      "official": "Added to `claude plugin validate` the `$` nouns a mod's `engine.create` hook adds, withholds or replaces",
+      "lines": [
+        2896
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 6885,
+      "id": "CC-323-d5a5864fa4",
+      "version": "2.1.323",
+      "official": "Changed `claude plugin validate` to fail a mod whose `engine.create` hook isn't written in the one accepted form; installed mods keep loading",
+      "lines": [
+        3113
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 7955,
+      "id": "CC-330-2e716e1bf2",
+      "version": "2.1.330",
+      "official": "Fixed `claude plugin validate` wrongly warning that a mod's `AbovePrompt` or `AbovePromptList` hook never runs in VS Code",
+      "lines": [
+        1864
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 8297,
+      "id": "CC-333-3051c52f68",
+      "version": "2.1.333",
+      "official": "Added a `Runs` list to `claude plugin validate` for the commands and servers that a plugin's or marketplace's own files name",
+      "lines": [
+        1224
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 8300,
+      "id": "CC-333-c693478348",
+      "version": "2.1.333",
+      "official": "Added the names a mod registers to `claude plugin validate --json`, with a mark on calls that may register other names",
+      "lines": [
+        1227
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 8454,
+      "id": "CC-333-5f2b87fb2c",
+      "version": "2.1.333",
+      "official": "Improved `claude plugin validate` to list the names a mod spells at its `$.command.register`, `$.tool.register` and `$.agent.register` calls",
+      "lines": [
+        1382
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 8460,
+      "id": "CC-333-7def153efb",
+      "version": "2.1.333",
+      "official": "Improved `claude plugin validate`: it now lists mods whose `ui.key` hook may take Enter in the prompt box",
+      "lines": [
+        1388
+      ],
+      "entry": "plugin validate"
+    },
+    {
+      "row": 9567,
+      "id": "CC-346-b52fd5a77c",
+      "version": "2.1.346",
+      "official": "Changed `claude plugin validate` to report files in a plugin's `bin/` folder as a note, not a warning, so `--strict` no longer fails on them",
+      "lines": [
+        64
+      ],
+      "entry": "plugin validate"
+    }
+  ],
+  "summary": {
+    "row": 6575,
+    "id": "CC-321-1ab2890889",
+    "version": "2.1.321",
+    "official": "Fixed WebFetch passing \"No response from model\" to Claude as page content when the model reading the page returned no text; the call now fails with a clear error",
+    "lines": [
+      3223
+    ],
+    "cases": {
+      "333-summaryref": {
+        "capture": "ev_c9174df27c2a77c7c6028e4c7afec46b5869cce70b75107c043907bc5a24e2b3",
+        "receipts": [
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": true,
+            "body": "The small, fast model that reads the content gave no answer. Trying again may work."
+          },
+          {
+            "error": false,
+            "body": "Second"
+          },
+          {
+            "error": true,
+            "body": "The small, fast model that reads the content gave no answer. Trying again may work."
+          },
+          {
+            "error": true,
+            "body": "API Error: 400 fixture upstream failure"
+          }
+        ],
+        "tables": {}
+      },
+      "346-summaryref": {
+        "capture": "ev_f4989c5172c250c6a32ff1d385f00da23e46ffb95d426d5251efbcdfe34122de",
+        "receipts": [
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": true,
+            "body": "The small, fast model that reads the content gave no answer. Trying again may work."
+          },
+          {
+            "error": false,
+            "body": "Second"
+          },
+          {
+            "error": true,
+            "body": "The small, fast model that reads the content gave no answer. Trying again may work."
+          },
+          {
+            "error": true,
+            "body": "API Error: 400 fixture upstream failure"
+          }
+        ],
+        "tables": {}
+      },
+      "moss-summaryold": {
+        "capture": "ev_ccdb492269299f384de8e5653e12eb9b284732f69a2967870e2c443e853cfbbd",
+        "receipts": [
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "(WebFetch completed with no output)"
+          },
+          {
+            "error": false,
+            "body": "Second"
+          },
+          {
+            "error": false,
+            "body": "(WebFetch completed with no output)"
+          },
+          {
+            "error": false,
+            "body": "API Error: 400 fixture upstream failure"
+          }
+        ],
+        "tables": {}
+      },
+      "moss-summarynew": {
+        "capture": "ev_16d31b6660fdaa28f744ad92be8f1415e2dcb9470d74aacec32fdea4a209f04b",
+        "receipts": [
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": true,
+            "body": "The small, fast model that reads the content gave no answer. Trying again may work."
+          },
+          {
+            "error": false,
+            "body": "Second"
+          },
+          {
+            "error": true,
+            "body": "The small, fast model that reads the content gave no answer. Trying again may work."
+          },
+          {
+            "error": false,
+            "body": "API Error: 400 fixture upstream failure"
+          }
+        ],
+        "tables": {}
+      },
+      "desktop-summary": {
+        "capture": "ev_cdae018dfee612d71dbf4254fda22ca45b0a6daef1779e526891acef0c9e7b29",
+        "receipts": [
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": true,
+            "body": "The small, fast model that reads the content gave no answer. Trying again may work."
+          }
+        ],
+        "tables": {
+          "/table": "PAGEBEGIN\n\nT1\n\nT2\n\nT3\n\nCELLA\n\nCELLC\n\nPAGEEND\n"
+        },
+        "desktop": "本地修复核验\n改动\nmoss\n测试实例\n新会话\n项目\n插件\n更多\n普通会话\n(1)\n本地修复核验\n个人中心\nWebFetch 核验临时网页。\n访问了 8 个网页\n1 项失败\n972ms\n▸\n\nWEBFETCH_ACCEPTED\n\n01:08\nclaude-sonnet-4-6\n发送"
+      }
+    },
+    "staticEvidence": "ev_7fd05e33cb9c40521b16abb42321f5d3215b56ad68ee362065eee7773ec8371e",
+    "range": {
+      "version": "2.1.333",
+      "logic": "summary",
+      "offset": 327897863,
+      "bytes": 921,
+      "sha256": "c70ec724e4a03617bcfb1c75a97368dcfd976b3006f0c04845d5fb1d9fa9076d"
+    }
+  },
+  "table": {
+    "row": 6757,
+    "id": "CC-323-5970f2c2c2",
+    "version": "2.1.323",
+    "official": "Fixed WebFetch dropping empty table cells and shifting later values a column left",
+    "lines": [
+      2985
+    ],
+    "commit": "2188857f",
+    "range": {
+      "version": "2.1.333",
+      "offset": 327885645,
+      "bytes": 917,
+      "sha256": "20608e13f82a6ecfe63334b86c378033e2254c9f50ec591aec2adf8965f0db1c"
+    },
+    "staticEvidence": "ev_02265c990449c1efb26801028a6ec5afc5e5a9e3160dd8d3c9eb17cd823a5029",
+    "cases": {
+      "333-tablesref": {
+        "capture": "ev_c278317c25f34cdf70e829bb62917cce0f2c2b4866f212eea78b2ba886335eca",
+        "receipts": [
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          }
+        ],
+        "tables": {
+          "/table": "PAGEBEGIN\n\n| Type | Unit | Value |\n| cost |  | 12 |\n|  | kg |  |\n\nPAGEEND\n",
+          "/table-escape": "PAGEBEGIN\n\n| Type | Value |\n| a\\|b | _next_<br>line |\n\nPAGEEND\n",
+          "/table-spans": "PAGEBEGIN\n\nType\n\nValue\n\ntwo\n\nPAGEEND\n",
+          "/table-layout": "PAGEBEGIN\n\nL\n\nR\n\nPAGEEND\n",
+          "/table-multiline": "PAGEBEGIN\n\n| H1 | H2 |\n\none\n\ntwo\n\nthree\n\nPAGEEND\n",
+          "/table-nested": "PAGEBEGIN\n\n| left | right |\n\none\n\n| Inner |\n| Cell |\n\nPAGEEND\n"
+        }
+      },
+      "346-tablesref": {
+        "capture": "ev_4a2815368e1df7466c3108cc73cd5c88f11bafddeca03a0c0719a51186f0af7d",
+        "receipts": [
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          }
+        ],
+        "tables": {
+          "/table": "PAGEBEGIN\n\n| Type | Unit | Value |\n| cost |  | 12 |\n|  | kg |  |\n\nPAGEEND\n",
+          "/table-escape": "PAGEBEGIN\n\n| Type | Value |\n| a\\|b | _next_<br>line |\n\nPAGEEND\n",
+          "/table-spans": "PAGEBEGIN\n\nType\n\nValue\n\ntwo\n\nPAGEEND\n",
+          "/table-layout": "PAGEBEGIN\n\nL\n\nR\n\nPAGEEND\n",
+          "/table-multiline": "PAGEBEGIN\n\n| H1 | H2 |\n\none\n\ntwo\n\nthree\n\nPAGEEND\n",
+          "/table-nested": "PAGEBEGIN\n\n| left | right |\n\none\n\n| Inner |\n| Cell |\n\nPAGEEND\n"
+        }
+      },
+      "moss-tablesold": {
+        "capture": "ev_3de6641925d46438f652079bc98d2ee3b911646b7dd29e6865852324ecdd86e5",
+        "receipts": [
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          }
+        ],
+        "tables": {
+          "/table": "PAGEBEGIN\n\nType\n\nUnit\n\nValue\n\ncost\n\n12\n\nkg\n\nPAGEEND\n",
+          "/table-escape": "PAGEBEGIN\n\nType\n\nValue\n\na|b\n\n_next_  \nline\n\nPAGEEND\n",
+          "/table-spans": "PAGEBEGIN\n\nType\n\nValue\n\ntwo\n\nPAGEEND\n",
+          "/table-layout": "PAGEBEGIN\n\nL\n\nR\n\nPAGEEND\n",
+          "/table-multiline": "PAGEBEGIN\n\nH1\n\nH2\n\none\n\ntwo\n\nthree\n\nPAGEEND\n",
+          "/table-nested": "PAGEBEGIN\n\nleft\n\nright\n\none\n\nInner\n\nCell\n\nPAGEEND\n"
+        }
+      },
+      "moss-tablesnew": {
+        "capture": "ev_a1f46b912fa744fa835de2d84906f3bfe2a6ef5d0d4bf8518dcaef7ce8b0f8aa",
+        "receipts": [
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          }
+        ],
+        "tables": {
+          "/table": "PAGEBEGIN\n\n| Type | Unit | Value |\n| cost |  | 12 |\n|  | kg |  |\n\nPAGEEND\n",
+          "/table-escape": "PAGEBEGIN\n\n| Type | Value |\n| a\\|b | _next_<br>line |\n\nPAGEEND\n",
+          "/table-spans": "PAGEBEGIN\n\nType\n\nValue\n\ntwo\n\nPAGEEND\n",
+          "/table-layout": "PAGEBEGIN\n\nL\n\nR\n\nPAGEEND\n",
+          "/table-multiline": "PAGEBEGIN\n\n| H1 | H2 |\n\none\n\ntwo\n\nthree\n\nPAGEEND\n",
+          "/table-nested": "PAGEBEGIN\n\n| left | right |\n\none\n\n| Inner |\n| Cell |\n\nPAGEEND\n"
+        }
+      },
+      "desktop-table": {
+        "capture": "ev_efedbadb23f184cdbac78218f9e6d5830be0057a4c6fdbc98d1a2012b8830d58",
+        "receipts": [
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": true,
+            "body": "The small, fast model that reads the content gave no answer. Trying again may work."
+          }
+        ],
+        "tables": {
+          "/table": "PAGEBEGIN\n\n| T1 | T2 | T3 |\n| CELLA |  | CELLC |\n\nPAGEEND\n"
+        },
+        "desktop": "本地修复核验\n改动\nmoss\n测试实例\n新会话\n项目\n插件\n更多\n普通会话\n(1)\n本地修复核验\n个人中心\nWebFetch 核验临时网页。\n访问了 8 个网页\n1 项失败\n964ms\n▸\n\nWEBFETCH_ACCEPTED\n\n01:17\nclaude-sonnet-4-6\n发送"
+      },
+      "346-reference": {
+        "capture": "ev_f45b5e7d9a219c5f6a10324e5891380880af86afea371d87a0834ae0e7848749",
+        "receipts": [
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": false,
+            "body": "Fixture page reply"
+          },
+          {
+            "error": true,
+            "body": "The small, fast model that reads the content gave no answer. Trying again may work."
+          }
+        ],
+        "tables": {
+          "/table": "PAGEBEGIN\n\n| T1 | T2 | T3 |\n| CELLA |  | CELLC |\n\nPAGEEND\n"
+        }
+      }
+    },
+    "fixtureHTML": {
+      "/table": "<p>PAGEBEGIN</p><table><tr><th>Type</th><th>Unit</th><th>Value</th></tr><tr><td>cost</td><td></td><td>12</td></tr><tr><td></td><td>kg</td><td></td></tr><tr><td></td><td></td></tr></table><p>PAGEEND</p>",
+      "/table-escape": "<p>PAGEBEGIN</p><table><tr><th>Type</th><th>Value</th></tr><tr><td>a|b</td><td><em>next</em><br>line</td></tr></table><p>PAGEEND</p>",
+      "/table-spans": "<p>PAGEBEGIN</p><table><tr><th>Type</th><th>Value</th></tr><tr><td colspan=\"2\">two</td></tr></table><p>PAGEEND</p>",
+      "/table-layout": "<p>PAGEBEGIN</p><table><tr><td>L</td><td>R</td></tr></table><p>PAGEEND</p>",
+      "/table-multiline": "<p>PAGEBEGIN</p><table><tr><th>H1</th><th>H2</th></tr><tr><td>one</td><td><p>two</p><p>three</p></td></tr></table><p>PAGEEND</p>",
+      "/table-nested": "<p>PAGEBEGIN</p><table><tr><th>left</th><th>right</th></tr><tr><td>one</td><td><table><tr><th>Inner</th></tr><tr><td>Cell</td></tr></table></td></tr></table><p>PAGEEND</p>"
+    }
+  },
+  "apiError": {
+    "row": 2159,
+    "id": "CC-212-b4a0ce07bf",
+    "version": "2.1.212",
+    "official": "Fixed web search and web fetch returning \"API Error\" text as search results or page content when the API was overloaded",
+    "lines": [
+      8416
+    ],
+    "reference": {
+      "error": true,
+      "body": "API Error: 400 fixture upstream failure"
+    },
+    "moss": {
+      "error": false,
+      "body": "API Error: 400 fixture upstream failure"
+    }
+  },
+  "heldMixed": [
+    {
+      "row": 4203,
+      "official": "Improved plugin hook-failure errors to name the offending plugin, and added a `claude plugin validate` warning when a shell-form hook leaves `${CLAUDE_PLUGIN_ROOT}` unquoted (it breaks on plugin paths with spaces)"
+    },
+    {
+      "row": 4942,
+      "official": "Fixed `claude plugin validate` and plugin loading refusing a hooks module that destructures an option named like one of its top-level functions"
+    },
+    {
+      "row": 5132,
+      "official": "Fixed `claude plugin validate` listing a `$.state` value read through a top-level `var` that was declared again or reassigned; such a module is now refused"
+    },
+    {
+      "row": 5320,
+      "official": "Improved `claude plugin validate` and plugin loading: when a hooks module is refused over a rebound top-level `var`, the error now names the line that rebinds it, the cause, and a fix"
+    },
+    {
+      "row": 5427,
+      "official": "Added a note in `/plugin` and `claude plugin validate` naming a mod's hooks that are skipped where an organization manages Claude Code"
+    },
+    {
+      "row": 6912,
+      "official": "Deprecated a plugin's `agent` setting: it still applies, and now warns at startup, in `claude plugin list` and in `claude plugin validate`"
+    },
+    {
+      "row": 7032,
+      "official": "Changed plugin loading to skip, and `claude plugin validate` to report, some unsafe paths and links in a plugin's folder"
+    },
+    {
+      "row": 8458,
+      "official": "Improved how quickly mods load at start-up and in `claude plugin validate`"
+    },
+    {
+      "row": 8459,
+      "official": "Improved type-check speed for mods with many `tool.call` matchers, in `claude plugin validate` and in editors"
+    }
+  ]
+}
