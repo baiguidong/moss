@@ -33,3 +33,14 @@ test('Write accepts only exact string duplicates, keeping aliases distinct from 
   }
   expect(repairWriteInput({ file_path: 'a.txt', content: '', body: '' })?.input).toStrictEqual({ file_path: 'a.txt', content: '' })
 })
+
+test('only the literal create command is discarded before duplicate fields', () => {
+  const raw = { file_path: 'todo.txt', path: 'todo.txt', content: 'ok', description: {}, command: 'create' }
+  expect(repairWriteInput(raw)).toEqual({
+    input: { file_path: 'todo.txt', content: 'ok' },
+    note: "Note: Write's parameters are named `file_path` and `content`. `description` was ignored. `command` was ignored. `path` repeated `file_path` and was ignored.",
+  })
+  for (const command of ['CREATE', ' create ', 'write', null, 1]) {
+    expect(FileWriteTool.inputSchema.safeParse(repairWriteInput({ ...raw, command })?.input).success).toBe(false)
+  }
+})

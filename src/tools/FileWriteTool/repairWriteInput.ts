@@ -22,6 +22,10 @@ export function repairWriteInput(input: Record<string, unknown>) {
     delete args.description
     notes.push('`description` was ignored.')
   }
+  if (args.command === 'create') {
+    delete args.command
+    notes.push('`command` was ignored.')
+  }
   // These additional spellings can only repeat an existing canonical value.
   // Keep conflicts in the input so the strict schema reports them.
   const repeatedAliases = {
