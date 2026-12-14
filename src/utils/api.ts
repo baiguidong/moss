@@ -105,6 +105,17 @@ function filterSwarmFieldsFromSchema(
   return filtered
 }
 
+const serializedInputSchemas = new WeakMap<object, string>()
+
+function getSerializedInputSchema(schema: object): string {
+  let key = serializedInputSchemas.get(schema)
+  if (key === undefined) {
+    key = jsonStringify(schema)
+    serializedInputSchemas.set(schema, key)
+  }
+  return key
+}
+
 export async function toolToAPISchema(
   tool: Tool,
   options: {
@@ -133,7 +144,7 @@ export async function toolToAPISchema(
   // so including it preserves their GB-flip cache stability.
   const baseCacheKey =
     'inputJSONSchema' in tool && tool.inputJSONSchema
-      ? `${tool.name}:${jsonStringify(tool.inputJSONSchema)}`
+      ? `${tool.name}:${getSerializedInputSchema(tool.inputJSONSchema)}`
       : tool.name
   const cacheKey = SWARM_FIELDS_BY_TOOL[tool.name]
     ? `${baseCacheKey}:agent-teams=${isAgentSwarmsEnabled() ? 'on' : 'off'}`
