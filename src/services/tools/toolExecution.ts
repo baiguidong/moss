@@ -39,6 +39,7 @@ import { BASH_TOOL_NAME } from '../../tools/BashTool/toolName.js'
 import { FILE_EDIT_TOOL_NAME } from '../../tools/FileEditTool/constants.js'
 import { FILE_READ_TOOL_NAME } from '../../tools/FileReadTool/prompt.js'
 import { FILE_WRITE_TOOL_NAME } from '../../tools/FileWriteTool/prompt.js'
+import { repairWriteInput } from '../../tools/FileWriteTool/repairWriteInput.js'
 import { repairGrepInput } from '../../tools/GrepTool/repairGrepInput.js'
 import { GREP_TOOL_NAME } from '../../tools/GrepTool/prompt.js'
 import { NOTEBOOK_EDIT_TOOL_NAME } from '../../tools/NotebookEditTool/constants.js'
@@ -672,14 +673,16 @@ async function checkPermissionsAndCallTool(
 
   // Validate input types with zod (surprisingly, the model is not great at generating valid input)
   let parsedInput = tool.inputSchema.safeParse(input)
-  let grepRepairNote: string | undefined
-  if (!parsedInput.success && tool.name === GREP_TOOL_NAME && input && typeof input === 'object') {
-    const repair = repairGrepInput(input)
+  let inputRepairNote: string | undefined
+  if (!parsedInput.success && input && typeof input === 'object') {
+    const repair = tool.name === GREP_TOOL_NAME ? repairGrepInput(input)
+      : tool.name === FILE_WRITE_TOOL_NAME ? repairWriteInput(input)
+      : undefined
     if (repair) {
       const repaired = tool.inputSchema.safeParse(repair.input)
       if (repaired.success) {
         parsedInput = repaired
-        grepRepairNote = repair.note
+        inputRepairNote = repair.note
       }
     }
   }
@@ -1356,8 +1359,8 @@ async function checkPermissionsAndCallTool(
       result.data,
       toolUseID,
     )
-    if (grepRepairNote && typeof mappedToolResultBlock.content === 'string') {
-      mappedToolResultBlock.content += '\n\n' + grepRepairNote
+    if (inputRepairNote && typeof mappedToolResultBlock.content === 'string') {
+      mappedToolResultBlock.content += '\n\n' + inputRepairNote
     }
     const mappedContent = mappedToolResultBlock.content
     const toolResultSizeBytes = !mappedContent
