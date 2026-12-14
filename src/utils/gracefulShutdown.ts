@@ -378,8 +378,9 @@ function armShutdownFailsafe(timeoutMs: number, exitCode: number): void {
 }
 
 async function drainAndExit(exitCode: number): Promise<never> {
-  armShutdownFailsafe(getStdoutDrainBudgetMs() + 1500, exitCode)
-  await drainStdoutBeforeExit()
+  const isCleanExit = exitCode === 0
+  armShutdownFailsafe(getStdoutDrainBudgetMs(undefined, isCleanExit) + 1500, exitCode)
+  await drainStdoutBeforeExit(undefined, { isCleanExit })
   return forceExit(exitCode)
 }
 

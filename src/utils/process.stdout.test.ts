@@ -30,6 +30,7 @@ test('stdout drain scales with unconfirmed UTF-8 bytes and caps at thirty second
     const budgets = [getStdoutDrainBudgetMs()]
     writeToStdout('界'.repeat(262144))
     budgets.push(getStdoutDrainBudgetMs())
+    budgets.push(getStdoutDrainBudgetMs(undefined, true))
     writeToStdout('x'.repeat(8 * 1024 * 1024))
     budgets.push(getStdoutDrainBudgetMs())
     for (const callback of callbacks) callback()
@@ -38,5 +39,7 @@ test('stdout drain scales with unconfirmed UTF-8 bytes and caps at thirty second
   `], { stdout: 'ignore', stderr: 'pipe' })
   const [budgets, code] = await Promise.all([new Response(child.stderr).text(), child.exited])
   expect(code).toBe(0)
-  expect(JSON.parse(budgets)).toEqual([2000, 3000, 30000, 2000])
+  expect(JSON.parse(budgets)).toEqual([
+    2000, 3000, process.platform === 'win32' ? 3000 : 30000, 30000, 2000,
+  ])
 })

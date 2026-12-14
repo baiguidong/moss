@@ -32,6 +32,7 @@ function writeOut(stream: NodeJS.WriteStream, data: string, callback?: () => voi
 const MIN_DRAIN_BYTES_PER_SECOND = 256 * 1024
 const MAX_DRAIN_MS = 30_000
 let stdoutErrored = false
+let exitWasSignalled = false
 let notifyExitSignal: () => void
 const exitSignal = new Promise<void>(resolve => {
   notifyExitSignal = resolve
@@ -55,18 +56,21 @@ function outstandingStdoutBytes(): number {
   return process.stdout.destroyed || stdoutErrored ? 0 : pendingStdoutBytes
 }
 
-export function getStdoutDrainBudgetMs(minimumMs = 2000): number {
-  const transferMs = Math.ceil(outstandingStdoutBytes() * 1000 / MIN_DRAIN_BYTES_PER_SECOND)
+export function getStdoutDrainBudgetMs(minimumMs = 2000, isCleanExit = false): number {
+  const bytes = outstandingStdoutBytes()
+  if (isCleanExit && process.platform !== 'win32' && bytes > 0) return MAX_DRAIN_MS
+  const transferMs = Math.ceil(bytes * 1000 / MIN_DRAIN_BYTES_PER_SECOND)
   return Math.min(MAX_DRAIN_MS, Math.max(minimumMs, transferMs))
 }
 
 export function markStdoutExitSignal(): void {
+  exitWasSignalled = true
   notifyExitSignal()
 }
 
 export async function drainStdoutBeforeExit(
   timeoutMs = 2000,
-  { scaleBudgetToQueue = true } = {},
+  { scaleBudgetToQueue = true, isCleanExit = false } = {},
 ): Promise<void> {
   if (!stdoutEnd) {
     const out = process.stdout
@@ -91,8 +95,18 @@ export async function drainStdoutBeforeExit(
     // An external signal keeps the original short exit window, even mid-drain.
     completion = Promise.race([stdoutEnd, exitSignal.then(() => sleep(timeoutMs))])
   }
-  const budget = scaleBudgetToQueue ? getStdoutDrainBudgetMs(timeoutMs) : timeoutMs
-  await withTimeout(completion, budget, 'stdout drain timeout (exit)').catch(() => {})
+  const budget = scaleBudgetToQueue ? getStdoutDrainBudgetMs(timeoutMs, isCleanExit) : timeoutMs
+  try {
+    await withTimeout(completion, budget, 'stdout drain timeout (exit)')
+  } catch {
+    if (isCleanExit && !exitWasSignalled && outstandingStdoutBytes() > 0) {
+      try {
+        writeToStderr(`Warning: the end of the output was dropped, because the program reading it had not caught up after ${Math.round(budget / 1000)} seconds.\n`)
+      } catch {
+        // The diagnostic stream may also have closed during shutdown.
+      }
+    }
+  }
 }
 
 export function writeToStderr(data: string): void {
