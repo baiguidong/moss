@@ -1,0 +1,3002 @@
+{
+  "officialChangelogCommit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 4697,
+      "id": "CC-287-c5ac81ccb3",
+      "version": "2.1.287",
+      "official": "Added Claude Mods: plugins may now modify deeper behavior",
+      "lines": [
+        5359
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4799,
+      "id": "CC-288-30f876233e",
+      "version": "2.1.288",
+      "official": "Added `$.ui.selection()` for mods: returns the text you last selected in fullscreen mode and, when the selection lies within one transcript row, that row",
+      "lines": [
+        5267
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4818,
+      "id": "CC-288-403cb2e517",
+      "version": "2.1.288",
+      "official": "Fixed a mod's button sometimes running a different button's action when pressed on a view drawn before Claude Code restarted",
+      "lines": [
+        5286
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4883,
+      "id": "CC-289-c72a2ea7c8",
+      "version": "2.1.289",
+      "official": "Fixed a deny or ask rule on a nested part of a compound shell command not holding over a user-installed mod's approval on managed machines",
+      "lines": [
+        5237
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4889,
+      "id": "CC-289-3f0fceb377",
+      "version": "2.1.289",
+      "official": "Fixed installed mods not loading in the first session after an upgrade",
+      "lines": [
+        5243
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4899,
+      "id": "CC-289-30110607f2",
+      "version": "2.1.289",
+      "official": "Added `agent.spawn` for teammates, one agent id across plugin hook events, and idle and waiting states in `$.agent.list()`",
+      "lines": [
+        5253
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4900,
+      "id": "CC-289-7e7176ca8d",
+      "version": "2.1.289",
+      "official": "Fixed sessions ending with \"unrecoverable interface error\" when a value a mod's `ui.render` hook wrote made a row throw while drawn; the engine now draws its own row instead",
+      "lines": [
+        5254
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4902,
+      "id": "CC-289-211b3a2efe",
+      "version": "2.1.289",
+      "official": "Fixed right-aligned content in a mod's pane or band drawing under the close mark or `[-]`, which now also keep one column in from the terminal's edge",
+      "lines": [
+        5256
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4903,
+      "id": "CC-289-d4c2c407b5",
+      "version": "2.1.289",
+      "official": "Fixed a mod's `Client` that fails while drawn taking down everything the mod drew around it; it now fails alone and raises `ui.fault`",
+      "lines": [
+        5257
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4905,
+      "id": "CC-289-17ea18fbbd",
+      "version": "2.1.289",
+      "official": "Fixed a mod's band that fails to draw briefly telling the cards under it to step aside",
+      "lines": [
+        5259
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4907,
+      "id": "CC-289-83cd3989ef",
+      "version": "2.1.289",
+      "official": "Improved the line a mod's author sees when its band or pane fails to draw: it names the mod and says nothing was drawn",
+      "lines": [
+        5261
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4909,
+      "id": "CC-289-01c6c64bc7",
+      "version": "2.1.289",
+      "official": "Fixed a mod's Client region staying failed for the whole session after the terminal threw while drawing it",
+      "lines": [
+        5263
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4910,
+      "id": "CC-290-60efdf02b8",
+      "version": "2.1.290",
+      "official": "Added `serverToolUses` to the result of a mod's `turn.step` hook: the tool calls the API ran itself (the advisor), each with its id, name, input, start and end",
+      "lines": [
+        5044
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4912,
+      "id": "CC-290-2023274d41",
+      "version": "2.1.290",
+      "official": "Added `ceiling` to the question and verdict a mod's `tool.check` hook reads, naming the approval an organization requires for a tool",
+      "lines": [
+        5046
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4913,
+      "id": "CC-290-197965a64d",
+      "version": "2.1.290",
+      "official": "Added `ThemeKey` and `Color` types to the plugin hooks typings, so an editor lists the theme colors a mod's drawing can name",
+      "lines": [
+        5047
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4940,
+      "id": "CC-290-44c0af508a",
+      "version": "2.1.290",
+      "official": "Fixed a mod's `turn.step` result listing a tool call that a mid-response model fallback had discarded",
+      "lines": [
+        5075
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4942,
+      "id": "CC-290-9aa8d85fb5",
+      "version": "2.1.290",
+      "official": "Fixed `claude plugin validate` and plugin loading refusing a hooks module that destructures an option named like one of its top-level functions",
+      "lines": [
+        5077
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4949,
+      "id": "CC-290-bf29978dd4",
+      "version": "2.1.290",
+      "official": "Fixed a mod being unloaded without a message when a refresh followed its failed reload; its failure line now says the version loaded before is unloaded",
+      "lines": [
+        5084
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4950,
+      "id": "CC-290-4fbbb8c376",
+      "version": "2.1.290",
+      "official": "Fixed a mod's `prompt.submit` hook that drops a prompt after calling `next(e)` being ignored silently: the hook is now reported as failed, by name",
+      "lines": [
+        5085
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4951,
+      "id": "CC-290-bbcf3b1f90",
+      "version": "2.1.290",
+      "official": "Fixed a mod's pane or band being redrawn without end when it followed its end over a tree that changed height at every drawing",
+      "lines": [
+        5086
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4953,
+      "id": "CC-290-f8d9453072",
+      "version": "2.1.290",
+      "official": "Fixed a case where a user-installed mod could get an organization's plugin unloaded; the mod is now the one unloaded",
+      "lines": [
+        5088
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4955,
+      "id": "CC-290-c1bee4ba80",
+      "version": "2.1.290",
+      "official": "Fixed a mod's inline pane being redrawn without end when its tree changed height at every drawing",
+      "lines": [
+        5090
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4962,
+      "id": "CC-290-1b7a9929da",
+      "version": "2.1.290",
+      "official": "Fixed a case where a user-installed mod could make an organization's guard skip its check; such a mod is now unloaded",
+      "lines": [
+        5097
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4963,
+      "id": "CC-290-42422e1eb1",
+      "version": "2.1.290",
+      "official": "Fixed plugin hooks stalling each redraw when a mod draws a long multi-line text holding non-Latin characters",
+      "lines": [
+        5098
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4978,
+      "id": "CC-290-e343646993",
+      "version": "2.1.290",
+      "official": "Fixed mods staying off for people who reach Claude through a gateway (`ANTHROPIC_BASE_URL` with `ANTHROPIC_AUTH_TOKEN`) and have no Anthropic account",
+      "lines": [
+        5113
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5052,
+      "id": "CC-290-028ba64d26",
+      "version": "2.1.290",
+      "official": "Changed what a mod's `$.process.spawn` rejects with when another mod denies it after the child ran: it now says the call ran and a plugin withheld its result",
+      "lines": [
+        5187
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5090,
+      "id": "CC-292-db5025616b",
+      "version": "2.1.292",
+      "official": "Added `prompt.autocomplete`, an event a mod hooks to add its own rows to the prompt box's autocomplete list",
+      "lines": [
+        4947
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5091,
+      "id": "CC-292-6e8979b9d7",
+      "version": "2.1.292",
+      "official": "Added prompt caching to `$.model.complete` for mods: `prompt` and `system` take blocks of text, and `cache: true` on a block caches the request up to it",
+      "lines": [
+        4948
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5092,
+      "id": "CC-292-e5a5f42cec",
+      "version": "2.1.292",
+      "official": "Added workflow agents to the `agent.spawn` mod hook, with their run and index, so a mod can refuse them",
+      "lines": [
+        4949
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5124,
+      "id": "CC-292-e140b0cbdc",
+      "version": "2.1.292",
+      "official": "Fixed Write, Edit, NotebookEdit and LSP rows, and single Read, Grep and Glob rows, hiding why a mod denied the call: the row now shows the reason",
+      "lines": [
+        4982
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5130,
+      "id": "CC-292-b9fad464e5",
+      "version": "2.1.292",
+      "official": "Fixed plugins whose hooks module makes many `$.state` calls through one const taking minutes to load or validate",
+      "lines": [
+        4988
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5134,
+      "id": "CC-292-f3e67ffce9",
+      "version": "2.1.292",
+      "official": "Fixed plugin interface calls made while the plugin hooks worker restarts running without the hooks other plugins put on them",
+      "lines": [
+        4992
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5135,
+      "id": "CC-292-827294b52e",
+      "version": "2.1.292",
+      "official": "Fixed a mod's `config.set`, `state.set`, `env.set` or `agent.spawn` hook that denies after calling `next(e)` being answered as a refusal: the hook is now reported as failed, by name",
+      "lines": [
+        4993
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5138,
+      "id": "CC-292-e226262867",
+      "version": "2.1.292",
+      "official": "Fixed a mod's start-up prompt, command or subagent being queued a second time when the hooks worker was replaced",
+      "lines": [
+        4996
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5139,
+      "id": "CC-292-de48cf6f25",
+      "version": "2.1.292",
+      "official": "Fixed a mod's hook that called `next(e)` and then failed while the turn was interrupted letting the call through; the call is now rejected",
+      "lines": [
+        4997
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5141,
+      "id": "CC-292-4c84d8c9de",
+      "version": "2.1.292",
+      "official": "Fixed an organization's plugin being unloaded on its own reload, or after another plugin crashed, when it returned a `$` name that a user-installed mod had added; the mod is now unloaded instead",
+      "lines": [
+        4999
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5142,
+      "id": "CC-292-0451f865a3",
+      "version": "2.1.292",
+      "official": "Fixed tool calls made while the plugin hooks worker restarts being answered without the plugins' permission hooks",
+      "lines": [
+        5000
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5144,
+      "id": "CC-292-63d71f46b4",
+      "version": "2.1.292",
+      "official": "Fixed a mod's guard hook with a `.catch` being skipped silently for calls another mod's hook makes beneath the guard's own `$` call; its `.catch` is now asked",
+      "lines": [
+        5002
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5167,
+      "id": "CC-293-51c0244598",
+      "version": "2.1.293",
+      "official": "Added `isDeferred` to `$.tool.register` for mods: `false` lists the tool's schema in the prompt from the start instead of behind tool search",
+      "lines": [
+        4887
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5185,
+      "id": "CC-293-99321c6c75",
+      "version": "2.1.293",
+      "official": "Fixed a mod's hooks on `classic.*` events being skipped while the plugin hooks worker restarts, which left settings hooks to answer without them",
+      "lines": [
+        4905
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5227,
+      "id": "CC-295-ab19e16fa5",
+      "version": "2.1.295",
+      "official": "Added `$.ui.notify` for mods: raises a native notification through your own notification setting and says which channel sent it",
+      "lines": [
+        4745
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5228,
+      "id": "CC-295-20af266db6",
+      "version": "2.1.295",
+      "official": "Added children to a mod's `Button`: strings and `Text`, so a row of a list is one pressable with a chip or a dim detail inside",
+      "lines": [
+        4746
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5253,
+      "id": "CC-295-1940eaeb4d",
+      "version": "2.1.295",
+      "official": "Fixed a mod's hook being handed a deeply nested tool input cut short with no error, so a guard could pass content it never saw",
+      "lines": [
+        4772
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5271,
+      "id": "CC-295-feb5aa1c1b",
+      "version": "2.1.295",
+      "official": "Fixed calls a mod makes while it reloads during a plugin hooks worker restart getting past another mod's guard hook that has a `.catch`; such calls are now refused",
+      "lines": [
+        4790
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5272,
+      "id": "CC-295-31668d66b1",
+      "version": "2.1.295",
+      "official": "Fixed plugins whose hooks module nests code thousands of levels deep failing to load or validate with a bare stack-overflow message",
+      "lines": [
+        4791
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5277,
+      "id": "CC-295-b167e4032c",
+      "version": "2.1.295",
+      "official": "Fixed a mod's hot reload missing a save made while `/reload-plugins` or session start was reading the mod's files",
+      "lines": [
+        4796
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5278,
+      "id": "CC-295-8e06a7edc1",
+      "version": "2.1.295",
+      "official": "Fixed the mod hot-reloading question being asked again every turn for the whole session when it is approved without picking an answer",
+      "lines": [
+        4797
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5282,
+      "id": "CC-295-58d8355e62",
+      "version": "2.1.295",
+      "official": "Fixed a mod's hot reload missing a save made within a few milliseconds of its last reload, which left the mod on its old version until the next save",
+      "lines": [
+        4801
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5289,
+      "id": "CC-295-c7b719d7e9",
+      "version": "2.1.295",
+      "official": "Fixed generated type files being written into a `--plugin-dir` plugin's folder in `-p` and SDK sessions; they are now written only where a mod is being developed",
+      "lines": [
+        4808
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5296,
+      "id": "CC-295-88bfa00eed",
+      "version": "2.1.295",
+      "official": "Fixed mod hot-reloading turning off for the whole session when an SDK host closed its enable question before anyone answered; the question is now asked up to three times",
+      "lines": [
+        4816
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5297,
+      "id": "CC-295-4f830ff138",
+      "version": "2.1.295",
+      "official": "Fixed a prompt that a mod's `prompt.submit` hook rewrote or dropped still being saved as typed to prompt history and to the transcript's queued-prompt records",
+      "lines": [
+        4817
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5300,
+      "id": "CC-295-65bb34d5b4",
+      "version": "2.1.295",
+      "official": "Fixed a plugin that adds very large interfaces getting another plugin unloaded when the plugin hooks worker stalls",
+      "lines": [
+        4820
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5320,
+      "id": "CC-295-ba23f56534",
+      "version": "2.1.295",
+      "official": "Improved `claude plugin validate` and plugin loading: when a hooks module is refused over a rebound top-level `var`, the error now names the line that rebinds it, the cause, and a fix",
+      "lines": [
+        4842
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5329,
+      "id": "CC-295-7f5c399090",
+      "version": "2.1.295",
+      "official": "Changed what Claude and you read when a mod denies a tool call after the tool ran: it now says the tool ran and a plugin withheld its result",
+      "lines": [
+        4851
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5333,
+      "id": "CC-295-658e96dc3a",
+      "version": "2.1.295",
+      "official": "Changed toasts from your organization's mods to show ahead of other mods' toasts instead of waiting behind them",
+      "lines": [
+        4855
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5368,
+      "id": "CC-296-98447bd77a",
+      "version": "2.1.296",
+      "official": "Fixed `$.agent.register` succeeding from a mod's hook that was still running after the mod was reloaded or removed; the call is now refused",
+      "lines": [
+        4676
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5369,
+      "id": "CC-296-a7c97a1b69",
+      "version": "2.1.296",
+      "official": "Fixed `$.http.fetch` in mods refusing a `HEAD` request when the response declares a `Content-Length` over the 4 MiB body limit",
+      "lines": [
+        4677
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5415,
+      "id": "CC-299-8cba5e191e",
+      "version": "2.1.299",
+      "official": "Added `$.prompt.media` so a `prompt.submit` hook of a mod installed by managed settings can read the bytes of an image or document attached to the prompt",
+      "lines": [
+        4462
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5417,
+      "id": "CC-299-a78142df88",
+      "version": "2.1.299",
+      "official": "Added `size`, `weight`, `mono` and `tabular` to a mod's `Text` and named spacing steps (`xs` to `xl`) to its `Box`; `bold` is deprecated in favor of `weight`",
+      "lines": [
+        4464
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5419,
+      "id": "CC-299-8520866d0a",
+      "version": "2.1.299",
+      "official": "Added the skill's frontmatter, source, plugin name and file path to what a mod's `skill.prompt` hook receives",
+      "lines": [
+        4466
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5426,
+      "id": "CC-299-6f0390bf1c",
+      "version": "2.1.299",
+      "official": "Added a `queue` door to the `session.append` mod hook, so a mod can make the transcript's queue records differ from the prompt as sent",
+      "lines": [
+        4473
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5427,
+      "id": "CC-299-3d027a4f51",
+      "version": "2.1.299",
+      "official": "Added a note in `/plugin` and `claude plugin validate` naming a mod's hooks that are skipped where an organization manages Claude Code",
+      "lines": [
+        4474
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5431,
+      "id": "CC-299-aaf1788d67",
+      "version": "2.1.299",
+      "official": "Fixed a mod that submits a prompt at the end of every turn keeping a headless run going past `--max-turns`, `--max-budget-usd`, an interrupt, or the end of the host's conversation",
+      "lines": [
+        4478
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5433,
+      "id": "CC-299-ac33263b25",
+      "version": "2.1.299",
+      "official": "Fixed the Write and Edit tools creating a mod in a session's mods folder without asking in accept-edits mode when the config directory's path has no `.claude` in it",
+      "lines": [
+        4480
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5434,
+      "id": "CC-299-42257ced25",
+      "version": "2.1.299",
+      "official": "Fixed installed mods that kept running in an open session after being turned off remotely; they now unload between turns",
+      "lines": [
+        4481
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5447,
+      "id": "CC-299-d6e7571aeb",
+      "version": "2.1.299",
+      "official": "Fixed a mod's `prompt.submit` rewrite being silently dropped, sending the prompt as typed, for some prompts with a pasted image or an image that can't be read",
+      "lines": [
+        4494
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5461,
+      "id": "CC-299-e758239219",
+      "version": "2.1.299",
+      "official": "Fixed a mod hook, with or without a `.catch`, being run again without end when it waits on another mod's noun that does its work outside the call",
+      "lines": [
+        4508
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5465,
+      "id": "CC-299-3ea0f2bfb7",
+      "version": "2.1.299",
+      "official": "Fixed a mod's `tool.describe` or `prompt.section` answer that changed after `$.ui.invalidate` never reaching Claude; the new answer is now sent on the next turn",
+      "lines": [
+        4512
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5470,
+      "id": "CC-299-f25e811014",
+      "version": "2.1.299",
+      "official": "Fixed a value a mod's hook passes to `next()`, returns, or sends to a `$` method being refused whole when one of its getters throws a `RangeError`; now only that key is refused",
+      "lines": [
+        4517
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5478,
+      "id": "CC-299-f96acf4c53",
+      "version": "2.1.299",
+      "official": "Fixed the `plugin_loaded` telemetry event reporting `has_hooks` as false for plugins whose hooks are a hooks module, built-in plugins included",
+      "lines": [
+        4525
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5482,
+      "id": "CC-299-161c07488d",
+      "version": "2.1.299",
+      "official": "Fixed a mod's hot reload ignoring a fix saved right after a failed reload; saving a mod file without changing it no longer reloads the mod",
+      "lines": [
+        4529
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5483,
+      "id": "CC-299-a0cf9f3b3c",
+      "version": "2.1.299",
+      "official": "Fixed mods loaded from source files being refused when a hook hands `$` to a function declaration imported from another file of the mod",
+      "lines": [
+        4530
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5486,
+      "id": "CC-299-5193ffff0e",
+      "version": "2.1.299",
+      "official": "Fixed mods' hooks being handed values with `__proto__` keys silently removed, which could skip a `tool.check` guard on a tool call another mod made",
+      "lines": [
+        4533
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5498,
+      "id": "CC-299-6ceac38e85",
+      "version": "2.1.299",
+      "official": "Fixed `$.http.fetch` in mods refusing a `304`, `204` or `205` response that declares a `Content-Length` over the 4 MiB body limit",
+      "lines": [
+        4545
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5529,
+      "id": "CC-299-dafa0ea715",
+      "version": "2.1.299",
+      "official": "Fixed `$.ui.open` reporting a mod's pane as placed in sessions where no surface draws it, such as Claude Code for VS Code and `claude -p`",
+      "lines": [
+        4576
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5530,
+      "id": "CC-299-4269e49403",
+      "version": "2.1.299",
+      "official": "Fixed the `agent.spawn` mod hook not running when a finished subagent or a killed teammate is resumed: the hook's event now carries `resume`, and a mod can refuse it",
+      "lines": [
+        4577
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5532,
+      "id": "CC-299-ec1349ee11",
+      "version": "2.1.299",
+      "official": "Fixed a mod's `dimColor` text looking the same as plain text under the dark ANSI theme and on 16-color terminals",
+      "lines": [
+        4579
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5542,
+      "id": "CC-299-f54dfa19a2",
+      "version": "2.1.299",
+      "official": "Fixed a user-installed mod's `$.env.set` changing the environment or shell prefix that command hooks from managed settings start with",
+      "lines": [
+        4590
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5549,
+      "id": "CC-299-fc58b9846c",
+      "version": "2.1.299",
+      "official": "Improved enforcement of managed permission rules, managed hooks and organization MCP tool names against user-installed mods",
+      "lines": [
+        4597
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5579,
+      "id": "CC-299-b65b30ccb4",
+      "version": "2.1.299",
+      "official": "Changed the `turn.start` mod hook to also hear subagents' and teammates' turns, not only the main loop's; tell them apart by `e.agentId` (absent on the main loop)",
+      "lines": [
+        4627
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5588,
+      "id": "CC-300-2f399a5693",
+      "version": "2.1.300",
+      "official": "Added `virtualText` to a mod's prompt decorations: text drawn in the prompt box that never enters the draft or the submitted prompt",
+      "lines": [
+        4368
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5590,
+      "id": "CC-300-8472725883",
+      "version": "2.1.300",
+      "official": "Added `$.ui.view({ agentId })` for mods: shows an agent's transcript in the main view when you ask, and `$.ui.view({})` goes back",
+      "lines": [
+        4370
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5591,
+      "id": "CC-300-c5bb79f6f0",
+      "version": "2.1.300",
+      "official": "Added a `dir` prop on a mod's `Text` for right-to-left text: on Windows and in VS Code's terminal its rows read in that direction and sit flush right",
+      "lines": [
+        4371
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5594,
+      "id": "CC-300-8998045da6",
+      "version": "2.1.300",
+      "official": "Added support for rewriting a workflow agent's `prompt` and `model` in the `agent.spawn` mod hook, which could only refuse workflow agents before",
+      "lines": [
+        4374
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5595,
+      "id": "CC-300-d697ee05bf",
+      "version": "2.1.300",
+      "official": "Added the `prompt.change` mod hook, raised when the prompt box's text changes without a typed edit: a recalled history entry, a clear, an undo, or a plugin's fill",
+      "lines": [
+        4375
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5613,
+      "id": "CC-300-dbccaf2fcb",
+      "version": "2.1.300",
+      "official": "Fixed a prompt that a mod's `prompt.submit` hook rewrote or dropped still being recorded as typed in the OpenTelemetry `user_prompt` event and interaction span, and in session title requests",
+      "lines": [
+        4393
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5614,
+      "id": "CC-300-78685ed711",
+      "version": "2.1.300",
+      "official": "Fixed a note meant for Claude about mod hot-reloading appearing in the transcript as if you had typed it",
+      "lines": [
+        4394
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5622,
+      "id": "CC-300-b5c81e9e36",
+      "version": "2.1.300",
+      "official": "Fixed a mod's `prompt.edit` hook not being raised for a newline entered with the `chat:newline` keybinding (Ctrl+J, or a rebound Enter)",
+      "lines": [
+        4402
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5671,
+      "id": "CC-301-51a6fa0ed0",
+      "version": "2.1.301",
+      "official": "Added `rows` to a mod's `Input`: a text field of several lines in the terminal, where Enter submits and Shift+Enter or a backslash before Enter starts a new line",
+      "lines": [
+        4317
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5700,
+      "id": "CC-301-e6f0fd87ba",
+      "version": "2.1.301",
+      "official": "Fixed a mod's `$.model.fork` returning `nothing-to-fork` when called before the first response of a new Claude Code process had finished, as in `claude -p` runs and cloud sessions",
+      "lines": [
+        4347
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5709,
+      "id": "CC-301-7737d7c6bb",
+      "version": "2.1.301",
+      "official": "Improved mods: in VS Code and the desktop and mobile apps, a tree drawn above the question dialog can now hold Markdown and up to 48 rows; the terminal keeps 12 plain rows",
+      "lines": [
+        4356
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5710,
+      "id": "CC-301-7eb24cb544",
+      "version": "2.1.301",
+      "official": "Changed a mod hook's `.catch` handler to run only when the hook throws or times out; events raised beneath the hook's own calls now skip that hook without asking its `.catch`",
+      "lines": [
+        4357
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5711,
+      "id": "CC-301-a82e0a115c",
+      "version": "2.1.301",
+      "official": "Changed a mod's `$.env.set` to resolve with `{}` once the variable is set or unset, or with `{ deny }` saying why when the write is not made",
+      "lines": [
+        4358
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5758,
+      "id": "CC-304-32e8b0563b",
+      "version": "2.1.304",
+      "official": "Added a transcript line when a plugin that runs first skips one of your mod's hooks, naming the event and the plugin",
+      "lines": [
+        4165
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5759,
+      "id": "CC-304-8fc340a10e",
+      "version": "2.1.304",
+      "official": "Added `decider: \"person\"` to a mod's `tool.check` answer: only the permission dialog or a host's callback can approve the ask, and it is refused with the mod's reason where nobody can be asked",
+      "lines": [
+        4166
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5760,
+      "id": "CC-304-f65fbd2333",
+      "version": "2.1.304",
+      "official": "Added `e.isReadOnly` to a mod's `tool.check` event, set when the tool call is read-only",
+      "lines": [
+        4167
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5770,
+      "id": "CC-304-8ec4f0ac47",
+      "version": "2.1.304",
+      "official": "Fixed a failed mod reload removing the tools and commands of the version that stays loaded, and its messages being wrong or silent about whether the previous version is still loaded",
+      "lines": [
+        4177
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5771,
+      "id": "CC-304-f87e8b4e21",
+      "version": "2.1.304",
+      "official": "Fixed a click on a mod's button being lost when buttons with the same label and no `key` were redrawn unchanged",
+      "lines": [
+        4178
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5801,
+      "id": "CC-304-1f343d7ca5",
+      "version": "2.1.304",
+      "official": "Improved the lines shown when a mod written in the session loads, reloads or fails to load",
+      "lines": [
+        4208
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5812,
+      "id": "CC-304-ce434bcf0d",
+      "version": "2.1.304",
+      "official": "Changed mods' `settings.read` hooks to receive each settings layer and rewrite the merged settings, so a managed mod can make an organization's setting a ceiling, including the `cleanupPeriodDays` the retention sweep uses",
+      "lines": [
+        4219
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5814,
+      "id": "CC-304-4756e0da5e",
+      "version": "2.1.304",
+      "official": "Changed the question that turns on the mods Claude writes in a session to plain text with no link or session id; it stays up when a new turn starts, and Claude tells you what loaded when you turn them on",
+      "lines": [
+        4221
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5822,
+      "id": "CC-304-36aff627c1",
+      "version": "2.1.304",
+      "official": "[VSCode] Added mod drawing in the chat panel for sessions on Amazon Bedrock, Google Vertex AI and Microsoft Foundry, behind an LLM gateway, or with telemetry turned off",
+      "lines": [
+        4229
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5825,
+      "id": "CC-304-b5cb06898c",
+      "version": "2.1.304",
+      "official": "[VSCode] Fixed a mod's drawings disappearing from a long-open panel until the next turn on machines that also run an older Claude Code",
+      "lines": [
+        4232
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5850,
+      "id": "CC-305-9b18d7079e",
+      "version": "2.1.305",
+      "official": "Improved a mod's `Image` to draw its picture in iTerm2 3.5 and later with fullscreen rendering, where it showed only its `alt` text",
+      "lines": [
+        4144
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5855,
+      "id": "CC-305-5f6321456e",
+      "version": "2.1.305",
+      "official": "Changed a mod's docked pane to stay within 45% of the terminal's width, including a width kept from a wider terminal",
+      "lines": [
+        4149
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5936,
+      "id": "CC-309-5601a3183b",
+      "version": "2.1.309",
+      "official": "Fixed a mod's `turn.step` hook that names a model by alias, such as `haiku`, failing every request with a model error: the alias now resolves to its model",
+      "lines": [
+        4019
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5948,
+      "id": "CC-309-4f001599be",
+      "version": "2.1.309",
+      "official": "Improved the error when a hooks module is nested too deep to load: it now names the file instead of showing a bare stack-overflow message",
+      "lines": [
+        4031
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5967,
+      "id": "CC-309-e0cf990d6f",
+      "version": "2.1.309",
+      "official": "[VSCode] Fixed a mod's \"From the … plugin\" label above the prompt being drawn over the slash command and @-mention menus (anthropics/claude-code#102981)",
+      "lines": [
+        4050
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5982,
+      "id": "CC-310-df28ec44da",
+      "version": "2.1.310",
+      "official": "Improved a mod's `Image` to draw inside tmux with `allow-passthrough` and `focus-events` on, in kitty, Ghostty, and iTerm2 3.5+ with fullscreen rendering, where it showed only its `alt` text",
+      "lines": [
+        3967
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6265,
+      "id": "CC-317-91be1959a9",
+      "version": "2.1.317",
+      "official": "Fixed Remote Control and SDK hosts offering \"don't ask again\" on a mod's tool calls",
+      "lines": [
+        3566
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6331,
+      "id": "CC-318-8409455fcc",
+      "version": "2.1.318",
+      "official": "Added a record of your answer when Claude Code asks to turn on the mods it writes in a session",
+      "lines": [
+        3464
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6333,
+      "id": "CC-318-5c5fe7133b",
+      "version": "2.1.318",
+      "official": "Added an `effort` option to a mod's `$.model.fork`, so a quick side job can run at `low` whatever effort the session uses; the result reports the effort sent",
+      "lines": [
+        3466
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6349,
+      "id": "CC-318-e72ff5503c",
+      "version": "2.1.318",
+      "official": "Fixed `claude -p` and Agent SDK sessions reporting success when an API error cut off a reply while a mod hooked `turn.step`",
+      "lines": [
+        3482
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6368,
+      "id": "CC-318-7b0eb1c9a5",
+      "version": "2.1.318",
+      "official": "Fixed a mod's `turn.step` hook making a stopped reply finish as a success in headless runs",
+      "lines": [
+        3502
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6389,
+      "id": "CC-318-c55ae53499",
+      "version": "2.1.318",
+      "official": "Changed what a mod attaches at `prompt.submit` to stay in the user's turn rather than go out as a system message",
+      "lines": [
+        3523
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6458,
+      "id": "CC-319-a2f5549037",
+      "version": "2.1.319",
+      "official": "Fixed a mod's hot reload in `.claude/skills` missing a file that was deleted just after it appeared, and missing its return",
+      "lines": [
+        3367
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6639,
+      "id": "CC-321-ce255d5691",
+      "version": "2.1.321",
+      "official": "Changed mods Claude writes to turn on without asking in auto and bypass modes, even with managed `allowUnsandboxedCommands: false` or `allowManagedDomainsOnly`, and not to load in `dontAsk` mode",
+      "lines": [
+        3287
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6640,
+      "id": "CC-321-11a34948af",
+      "version": "2.1.321",
+      "official": "Changed mods' own tool calls (`$.tool.call`, `$.mcp.call`) to raise no permission prompt, even under your own ask rules or in `dontAsk` and `-p` runs; deny rules and organization policy still apply",
+      "lines": [
+        3288
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6653,
+      "id": "CC-321-94add83bf3",
+      "version": "2.1.321",
+      "official": "Changed headless sessions to reload mods in `.claude/skills` when their files change; set `CLAUDE_CODE_PLUGIN_DIR_WATCH=0` to turn this off",
+      "lines": [
+        3301
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6680,
+      "id": "CC-323-1193bd6fa9",
+      "version": "2.1.323",
+      "official": "Added `isPromptCovered` to the props a mod's pane is drawn with, telling it when a dialog or a field above the prompt covers the prompt",
+      "lines": [
+        2908
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6727,
+      "id": "CC-323-b408c895f7",
+      "version": "2.1.323",
+      "official": "Fixed a permission prompt from a mod's `tool.check` hook naming every plugin hooked on the tool instead of the one that asked",
+      "lines": [
+        2955
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6740,
+      "id": "CC-323-ad53779293",
+      "version": "2.1.323",
+      "official": "Fixed mods being able to reword Claude Code's own confirmation questions",
+      "lines": [
+        2968
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6741,
+      "id": "CC-323-1df30b9201",
+      "version": "2.1.323",
+      "official": "Fixed a mod's hot reload sometimes ignoring a file created just after a failed reload",
+      "lines": [
+        2969
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6754,
+      "id": "CC-323-33f3e4693c",
+      "version": "2.1.323",
+      "official": "Fixed text-output `claude -p` runs printing nothing to stderr when a `--plugin-dir` mod's hook hangs or crashes the hooks worker",
+      "lines": [
+        2982
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6853,
+      "id": "CC-323-4924c7e961",
+      "version": "2.1.323",
+      "official": "Improved the \"Not now\" choice when Claude Code asks to turn on the mods it writes in a session: it now says when they load",
+      "lines": [
+        3081
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6884,
+      "id": "CC-323-89376c969e",
+      "version": "2.1.323",
+      "official": "Changed mods: a `*`, namespace or negated hook on `engine.create` now only observes. To add or withhold a `$` noun, hook `engine.create` by name",
+      "lines": [
+        3112
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7040,
+      "id": "CC-325-18c21e3c5c",
+      "version": "2.1.325",
+      "official": "Changed `/cost`, `$.session.usage()`, `--max-budget-usd` and the cost and token metrics to count a mod's `$.model.complete` and `$.model.classify` calls",
+      "lines": [
+        2863
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7074,
+      "id": "CC-326-89d27df5d8",
+      "version": "2.1.326",
+      "official": "Added `overflowX=\"scroll\"` on a mod's `Box`, and `maxLines` and `wrap=\"clip\"` on its `Text`",
+      "lines": [
+        2390
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7190,
+      "id": "CC-326-e70651aba2",
+      "version": "2.1.326",
+      "official": "Fixed a mod's `Text` with `wrap=\"truncate-end\"` losing rows on the terminal when it holds a line feed",
+      "lines": [
+        2507
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7469,
+      "id": "CC-327-e385d89e7c",
+      "version": "2.1.327",
+      "official": "Fixed a turn hanging when a mod's `$.model.complete` or `$.model.classify` call met a usage limit: the call now gets the API's error at once; mods should handle that error",
+      "lines": [
+        2243
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7494,
+      "id": "CC-327-687a9d1dab",
+      "version": "2.1.327",
+      "official": "Fixed Claude getting a long managed PostToolUse hook output twice when a mod added context to the tool call",
+      "lines": [
+        2272
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7681,
+      "id": "CC-328-a42b17f46b",
+      "version": "2.1.328",
+      "official": "Fixed a mod saved just after a turn began sometimes reloading mid-turn instead of at the turn's end",
+      "lines": [
+        2140
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7874,
+      "id": "CC-330-be73b79047",
+      "version": "2.1.330",
+      "official": "Added easel, a built-in mod that draws charts when asked and under MCP metrics results, on Pro, Max and, where available, Team and Enterprise on macOS and Linux; turn automatic charts off in `/config`",
+      "lines": [
+        1781
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8215,
+      "id": "CC-332-befaa7b8ea",
+      "version": "2.1.332",
+      "official": "Fixed interrupting a turn while a mod's `turn.step` hook was waiting showing \"user-cancel\" as an error instead of \"Interrupted\"",
+      "lines": [
+        1562
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8260,
+      "id": "CC-332-de126e6001",
+      "version": "2.1.332",
+      "official": "Changed the `hint` a mod's `PromptHint` hook receives to leave out the hint for selected text when the fullscreen footer has a label on its right",
+      "lines": [
+        1607
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8275,
+      "id": "CC-332-af9320d595",
+      "version": "2.1.332",
+      "official": "[VSCode] Fixed right-to-left text from mods showing its punctuation on the wrong side, and a mod's band or pane filling only part of its width when the panel font has no box-drawing characters",
+      "lines": [
+        1622
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8299,
+      "id": "CC-333-4834d1e1ce",
+      "version": "2.1.333",
+      "official": "Added the ability for any mod to send its own records to your OpenTelemetry collector, as `claude_code.plugin_event`",
+      "lines": [
+        1226
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8301,
+      "id": "CC-333-2b96a15fbf",
+      "version": "2.1.333",
+      "official": "Added `consent` to `$.prompt.submit` and `next.origin.isByPerson` for mods: a prompt sent in answer to your press, typed command or answer counts as a turn you started",
+      "lines": [
+        1228
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8302,
+      "id": "CC-333-89466bf2da",
+      "version": "2.1.333",
+      "official": "Added `wait: false` to `$.prompt.submit` for mods: the prompt enters the running turn at its next step instead of waiting for the turn to end",
+      "lines": [
+        1229
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8303,
+      "id": "CC-333-2f2ecf2939",
+      "version": "2.1.333",
+      "official": "Added `CommandRow` so mods can draw a command's slash menu label",
+      "lines": [
+        1230
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8304,
+      "id": "CC-333-4c05ed744b",
+      "version": "2.1.333",
+      "official": "Added `session.end` for mods when Claude Code restarts itself (as on /tui) and, with the new reason `unload`, when the mod's plugin is turned off or uninstalled",
+      "lines": [
+        1231
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8305,
+      "id": "CC-333-bddfbe5c6b",
+      "version": "2.1.333",
+      "official": "Added `lasts: \"transcript\"` to `$.state.set`, so a mod's value comes back on resume and fork, follows a rewind and survives compaction",
+      "lines": [
+        1232
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8306,
+      "id": "CC-333-0ebeaed8a9",
+      "version": "2.1.333",
+      "official": "Added drawing for the rows a mod names: the terminal raises `ui.render` at the row's name and shows one dim line of its text where no mod draws it",
+      "lines": [
+        1233
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8307,
+      "id": "CC-333-47549945fd",
+      "version": "2.1.333",
+      "official": "Added `name` and `data` to the rows a mod appends with `$.session.append`, read back with `$.session.messages({ name })`; a named row may have no content",
+      "lines": [
+        1234
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8308,
+      "id": "CC-333-ab86675b2a",
+      "version": "2.1.333",
+      "official": "Added `$.ui.render` so a mod can draw a component that other mods wrap, restyle or replace",
+      "lines": [
+        1235
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8309,
+      "id": "CC-333-9bcf27ae06",
+      "version": "2.1.333",
+      "official": "Added `terminal` and `sandbox` options to `$.process` for mods",
+      "lines": [
+        1236
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8310,
+      "id": "CC-333-41887ef502",
+      "version": "2.1.333",
+      "official": "Added `$.http.stream` for mods to read a response body as it arrives, `{ base64 }` request bodies on `$.http.fetch`, and `timeoutMs` (up to ten minutes) and `redirect: \"manual\"` on `$.http.fetch`",
+      "lines": [
+        1237
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8311,
+      "id": "CC-333-68d6399f67",
+      "version": "2.1.333",
+      "official": "Added `dispose()` to what a mod's `$.command.register`, `$.tool.register` and `$.agent.register` calls return",
+      "lines": [
+        1238
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8312,
+      "id": "CC-333-4710e47e47",
+      "version": "2.1.333",
+      "official": "Added reading another saved session of the project with `$.session.messages({ id })`, for mods in terminal sessions",
+      "lines": [
+        1239
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8313,
+      "id": "CC-333-1ac532466e",
+      "version": "2.1.333",
+      "official": "Added `$.session.messages({ id })` for mods to read the running session's rows since its last compaction, each with a handle",
+      "lines": [
+        1240
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8314,
+      "id": "CC-333-aa520d8d2a",
+      "version": "2.1.333",
+      "official": "Added an `Ask` render site so a mod can explain a tool's permission prompt by drawing above it, and `tool_use_id` in the `AskUserQuestion` render props",
+      "lines": [
+        1241
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8315,
+      "id": "CC-333-5397f3dc7e",
+      "version": "2.1.333",
+      "official": "Added `$.session.load` for mods to resume, clear, branch or rewind the conversation between turns",
+      "lines": [
+        1242
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8316,
+      "id": "CC-333-3586a49de1",
+      "version": "2.1.333",
+      "official": "Added a `session.load` event for `/resume`, `/clear`, `/branch` and `/rewind` that a mod can veto; hooks on `*` or `session.*` now hear it",
+      "lines": [
+        1243
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8317,
+      "id": "CC-333-2904d3d6c9",
+      "version": "2.1.333",
+      "official": "Added a `session.state` event for mods (busy, waiting, idle), with `state` on `$.session.info()`; existing `*` and `session.*` hooks start hearing it",
+      "lines": [
+        1244
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8318,
+      "id": "CC-333-e0588ad6dd",
+      "version": "2.1.333",
+      "official": "Added punctuation characters such as \"/\" or \"?\" as a mod Button's hotkey",
+      "lines": [
+        1245
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8319,
+      "id": "CC-333-6ccaa0ab4c",
+      "version": "2.1.333",
+      "official": "Added the `ui.key` mod event: in the terminal, a hook that names it can pass on or take a key pressed at the prompt, in a pane or above the prompt, or swap it for an editing or moving action",
+      "lines": [
+        1246
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8320,
+      "id": "CC-333-1bb5c0b739",
+      "version": "2.1.333",
+      "official": "Added compare-and-set for files in mods: `$.fs.stat` returns a `version`, and `$.fs.write` and `$.fs.remove` accept `ifVersion`",
+      "lines": [
+        1247
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8321,
+      "id": "CC-333-81aaac2149",
+      "version": "2.1.333",
+      "official": "Added `$.fs.remove`, `$.fs.rename`, `$.fs.copy` and byte writes on `$.fs.write` for mods",
+      "lines": [
+        1248
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8322,
+      "id": "CC-333-d4c418b402",
+      "version": "2.1.333",
+      "official": "Added compare-and-set to a mod's `$.store`: read a key with its version, then `set` or `delete` with `ifVersion` to act only while the key stands at that version",
+      "lines": [
+        1249
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8323,
+      "id": "CC-333-b81c20a4b5",
+      "version": "2.1.333",
+      "official": "Added traits for tools a mod registers with `$.tool.register`: read-only, concurrency-safe, destructive, runs code, a search hint, a when-to-use line and a display title",
+      "lines": [
+        1250
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8324,
+      "id": "CC-333-200f55f722",
+      "version": "2.1.333",
+      "official": "Added `content` and `isEnd` to a mod's `tool.run` answer, to give Claude text and image blocks for a tool call and to end the turn after it",
+      "lines": [
+        1251
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8325,
+      "id": "CC-333-3b82549f0e",
+      "version": "2.1.333",
+      "official": "Added a `Placeholder` render site so a mod can set the empty prompt's dim example line, and an \"Example prompts\" switch in `/plugin` to turn the \"Try …\" examples off",
+      "lines": [
+        1252
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8326,
+      "id": "CC-333-c79650c0eb",
+      "version": "2.1.333",
+      "official": "Added `promptCache` to a mod's `$.session.usage()` and `session.measure`: whether the prompt cache is warm, when it expires and why it last missed",
+      "lines": [
+        1253
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8327,
+      "id": "CC-333-7e88575426",
+      "version": "2.1.333",
+      "official": "Added `$.model.stream` for mods: a model completion read piece by piece as it is written",
+      "lines": [
+        1254
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8328,
+      "id": "CC-333-780b4acaf2",
+      "version": "2.1.333",
+      "official": "Added `schema` and `thinking` to a mod's `$.model.complete` call, for JSON replies and extended thinking; results now name the model that answered",
+      "lines": [
+        1255
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8329,
+      "id": "CC-333-1329a8f676",
+      "version": "2.1.333",
+      "official": "Added `$.session.waitUntil` for mods, so `claude -p` and SDK runs wait up to 30 seconds at exit for work a mod registers",
+      "lines": [
+        1256
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8330,
+      "id": "CC-333-dd79182358",
+      "version": "2.1.333",
+      "official": "Added `pluginId`, and `isOfficial` where it applies, to `next.origin` on a mod's own `$` calls; mod tests that compare that origin exactly need the new fields",
+      "lines": [
+        1257
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8331,
+      "id": "CC-333-913c01e281",
+      "version": "2.1.333",
+      "official": "Added read-only `$.state` values for mods under `plugin: \"engine\"`: the permission mode and rules, MCP servers and terminal focus",
+      "lines": [
+        1258
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8332,
+      "id": "CC-333-edc8c2ba62",
+      "version": "2.1.333",
+      "official": "Added a read-only `$.state` value for mods under `plugin: \"engine\"`: the loaded plugins",
+      "lines": [
+        1259
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8333,
+      "id": "CC-333-11d2a84252",
+      "version": "2.1.333",
+      "official": "Added `place`, `key` and `priority` options to `$.ui.toast`, so a mod can keep, replace and remove one line on the notification bar",
+      "lines": [
+        1260
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8334,
+      "id": "CC-333-03a3ccab83",
+      "version": "2.1.333",
+      "official": "Added `wait` to `$.ui.open` for mods: the call resolves when the pane closes, with the `value` passed to `$.ui.close`",
+      "lines": [
+        1261
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8335,
+      "id": "CC-333-bd400d568f",
+      "version": "2.1.333",
+      "official": "Added streaming methods to the nouns mods provide: write one as `async function*`; a second parameter with no default is handed `{ signal }`",
+      "lines": [
+        1262
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8336,
+      "id": "CC-333-fd9ed8692d",
+      "version": "2.1.333",
+      "official": "Added `agentId` and `tool_use_id` to `next.origin` on a mod noun's events, so a hook can tell which subagent or tool call asked",
+      "lines": [
+        1263
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8337,
+      "id": "CC-333-7513fff4bb",
+      "version": "2.1.333",
+      "official": "Added a `Used by` row to `/plugin`, listing the mods that call a noun a mod provides",
+      "lines": [
+        1264
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8374,
+      "id": "CC-333-1ef5776054",
+      "version": "2.1.333",
+      "official": "Fixed high CPU use when a `--plugin-dir` mod's folder held many build files that aren't code or JSON",
+      "lines": [
+        1301
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8388,
+      "id": "CC-333-d721c53a8b",
+      "version": "2.1.333",
+      "official": "Fixed the spinner staying on \"Running SessionStart hooks…\" until the turn ended after a mod's `session.compact` hook replaced an auto-compaction (anthropics/claude-code#106462)",
+      "lines": [
+        1316
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8435,
+      "id": "CC-333-2660063599",
+      "version": "2.1.333",
+      "official": "Fixed a crash or freeze when a mod drew a `Code` block in a row beside long text or another `Code` block",
+      "lines": [
+        1363
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8436,
+      "id": "CC-333-8b40bfd9e6",
+      "version": "2.1.333",
+      "official": "Fixed flashes when a mod draws and answers in time (100 ms; 16 ms for prompt text): blank rows, spinner or turn summary, a finished tool row shown as running, and prompt text shown without its colors",
+      "lines": [
+        1364
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8438,
+      "id": "CC-333-162ae1cacc",
+      "version": "2.1.333",
+      "official": "Fixed a mod's `CodeBlock` drawing being lost to scrollback, or a sent prompt staying hidden, when a reply has more blocks after the code fence",
+      "lines": [
+        1366
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8439,
+      "id": "CC-333-be1e37799c",
+      "version": "2.1.333",
+      "official": "Fixed `cwd` on a mod's `$.agent.spawn` being ignored: the subagent now runs in that folder, or the spawn is refused with a reason",
+      "lines": [
+        1367
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8456,
+      "id": "CC-333-0c61289900",
+      "version": "2.1.333",
+      "official": "Improved speed with mods loaded: a hook whose matcher doesn't match no longer slows down the calls, rows and requests it doesn't apply to",
+      "lines": [
+        1384
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8457,
+      "id": "CC-333-9c830f5895",
+      "version": "2.1.333",
+      "official": "Improved typing speed with mods loaded: a `prompt.edit` or `prompt.autocomplete` hook whose matcher doesn't match no longer slows down the keys it doesn't apply to",
+      "lines": [
+        1385
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8458,
+      "id": "CC-333-a16dab073e",
+      "version": "2.1.333",
+      "official": "Improved how quickly mods load at start-up and in `claude plugin validate`",
+      "lines": [
+        1386
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8459,
+      "id": "CC-333-95017bd86b",
+      "version": "2.1.333",
+      "official": "Improved type-check speed for mods with many `tool.call` matchers, in `claude plugin validate` and in editors",
+      "lines": [
+        1387
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8462,
+      "id": "CC-333-2db196f8eb",
+      "version": "2.1.333",
+      "official": "Improved `ui.offer`: a mod can now also decline the \"Your issue has been closed\" notice",
+      "lines": [
+        1390
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8475,
+      "id": "CC-333-9fca752c8b",
+      "version": "2.1.333",
+      "official": "Changed what `/compact` prints to reach `session.append` by door `compaction`; this breaks mods that match `/compact`'s output on door `command`",
+      "lines": [
+        1403
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8476,
+      "id": "CC-333-69061aec1d",
+      "version": "2.1.333",
+      "official": "Changed `prompt.attachment` hooks so a resume reuses a hook's rewrite or leave-out of an attachment without asking again, unless a new mod hooks it or `$.ui.invalidate('prompt.attachment')` is called",
+      "lines": [
+        1404
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8477,
+      "id": "CC-333-ff9a5b6d28",
+      "version": "2.1.333",
+      "official": "Changed the spinner and turn-end words into a built-in mod you can turn off in `/plugin`",
+      "lines": [
+        1405
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8478,
+      "id": "CC-333-5314b02ed1",
+      "version": "2.1.333",
+      "official": "Changed the built-in verbs mod to also run in `-p`, the SDK, Desktop and IDE extensions; turning it off now applies to conversations exported from VS Code",
+      "lines": [
+        1406
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8562,
+      "id": "CC-334-9518a4c00c",
+      "version": "2.1.334",
+      "official": "Added `placement: \"full\"` and `Client` `autoFocus` so a mod's pane can fill the terminal in fullscreen mode until you press Esc, with its `Client` taking keys from the start",
+      "lines": [
+        936
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8595,
+      "id": "CC-334-6853c282ea",
+      "version": "2.1.334",
+      "official": "Fixed `/export` never finishing after a subagent ran when a mod draws assistant messages",
+      "lines": [
+        970
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8675,
+      "id": "CC-334-b5b79ada62",
+      "version": "2.1.334",
+      "official": "Fixed macOS's dialog for installing the developer tools opening when a mod runs git on a Mac that doesn't have them",
+      "lines": [
+        1056
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8756,
+      "id": "CC-335-d05c8cc2cf",
+      "version": "2.1.335",
+      "official": "Added support for mods calling `on()` inside their `session.start` hook, so hooks can be registered based on a fetch or MCP call",
+      "lines": [
+        811
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8757,
+      "id": "CC-335-09bd4edbdb",
+      "version": "2.1.335",
+      "official": "Added `source` and `via` to the `session.stop` mod event, saying who sent the Stop and how it arrived",
+      "lines": [
+        812
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8809,
+      "id": "CC-335-baf0a35f76",
+      "version": "2.1.335",
+      "official": "Mods: Fixed a toast pushing a warning off the notification line outside fullscreen, a `placement: \"full\"` pane docking after a long wait, and ctrl+x ctrl+a saying \"plugin panel hidden\" with no panel",
+      "lines": [
+        865
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8879,
+      "id": "CC-336-efae9cacf9",
+      "version": "2.1.336",
+      "official": "Added for mods: `$.process.open` to hold a long-lived child process, and `view.isScrolledBack` to tell when the fullscreen transcript is scrolled away from the bottom",
+      "lines": [
+        626
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8932,
+      "id": "CC-336-9364f4ddf3",
+      "version": "2.1.336",
+      "official": "Fixed your own mods from a marketplace URL with a query not loading in untrusted VS Code folders",
+      "lines": [
+        679
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9047,
+      "id": "CC-337-3ff8df02fa",
+      "version": "2.1.337",
+      "official": "Added `overflowY=\"scroll\"` for a mod's pane, unbound chords in `ui.key`, a spinner for a running `Progress`, and clickable file paths in a mod's Markdown",
+      "lines": [
+        496
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9049,
+      "id": "CC-337-b43b53bd0d",
+      "version": "2.1.337",
+      "official": "Added picture cards for mods: in the terminal, a `Button` can hold `Box` and `Image` elements as one control",
+      "lines": [
+        498
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9113,
+      "id": "CC-337-f4ecfe7747",
+      "version": "2.1.337",
+      "official": "Fixed a press, typed text or pick on a mod's button, link, field or list being lost when a hook was still running and the mod redrew",
+      "lines": [
+        562
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9123,
+      "id": "CC-337-60fe048ec0",
+      "version": "2.1.337",
+      "official": "Improved mod panes: tabs keep their scroll place, tabs that don't fit are counted (`+5 more`), and PgUp and PgDn scroll while a text field has focus",
+      "lines": [
+        572
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9174,
+      "id": "CC-339-b30d0a905b",
+      "version": "2.1.339",
+      "official": "Mods: Added messages, tools and a `from` option to `$.model.complete` and `$.model.stream`; `from` continues a conversation from its cached prefix",
+      "lines": [
+        377
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9231,
+      "id": "CC-339-a0b55a4e65",
+      "version": "2.1.339",
+      "official": "Mods: Changed a mod's own code to run without a JIT, so heavy computation takes longer",
+      "lines": [
+        434
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9544,
+      "id": "CC-346-03f82f1cb4",
+      "version": "2.1.346",
+      "official": "Fixed mods' floating boxes covering warnings and queued messages, and clicks landing on the wrong row in fullscreen in VS Code's terminal while a mod shows a clickable element",
+      "lines": [
+        41
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2022,
+      "id": "CC-208-40a21f1318",
+      "version": "2.1.208",
+      "official": "Fixed truncated stream-json/JSON output and missing result message when piping large responses from `claude -p`",
+      "lines": [
+        8524
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "stdout": {
+    "static208": "ev_0ca6894474a50edebe562453379f7b4c2baeebf3b811026ec9de93f45fbea853",
+    "ranges208": [
+      {
+        "scope": "pipe",
+        "offset": 212265628,
+        "bytes": 322,
+        "sha256": "9b4bb759657bb3b5250e9a7528ca3399b7e99359e172d444a0f0bfeae22e2ca3"
+      },
+      {
+        "scope": "shutdown",
+        "offset": 225606916,
+        "bytes": 178,
+        "sha256": "644e6dcb0155ab1527cfe2da0d2e88f0a077788bf4b6de49ec906a14d55b5ed2"
+      },
+      {
+        "scope": "failsafe",
+        "offset": 225607537,
+        "bytes": 143,
+        "sha256": "b15b3d06931e2fa38fe9fccb1770b8f2fd555af3b760cacdc1317bca0a91ad3d"
+      },
+      {
+        "scope": "bounded",
+        "offset": 212264835,
+        "bytes": 145,
+        "sha256": "6b3d76ee922400d22fb444f8d1bccddbbe17190b5014f30fb46ce97af6e092dd"
+      },
+      {
+        "scope": "fatal",
+        "offset": 230680367,
+        "bytes": 182,
+        "sha256": "97c2a8dbd8c14426d80f069c088c975b5f94b3dfe547bf151680c44f05a0f582"
+      }
+    ],
+    "dist208": {
+      "version": "2.1.208",
+      "integrity": "sha512-ML/aDoW4b9/I+QGidOOd+dY/1LEY7pM8c2F/9HucVYcFDn86GkuCCDRB2OciAXDB697D1DXUcB9e/BHXps4qsQ==",
+      "sha256": "051c7f28871b158132ac03a6140f2f2ab4046b18ecc4f7a91a2ac4d54774551e",
+      "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/-/claude-code-darwin-arm64-2.1.208.tgz"
+    },
+    "dist214": {
+      "version": "2.1.214",
+      "integrity": "sha512-z99kjSImARBWdE6lGoCXSi83tbiabtIv7vtFyuwrHD56WZTFSguedBb9F8wlUncEEfUVtqHKa9nCZ55j6spiIA==",
+      "sha256": "59796dd18e9d77f1256f367db6d28ce4bd9cd5968e402ad3a327aac36abc6dec",
+      "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/-/claude-code-darwin-arm64-2.1.214.tgz"
+    },
+    "laterStatic": "ev_0f0cb205218bbb2986d7cca9a103d79c4c5bbb760532a013aff78ce2ca7f3d88",
+    "laterRanges": [
+      {
+        "version": 214,
+        "scope": "drain",
+        "offset": 217594581,
+        "bytes": 978,
+        "sha256": "cef45a8d4e19e6bbf1578dca9ad8015274238475f4150ba4e4d579fdc2c4464d"
+      },
+      {
+        "version": 214,
+        "scope": "arm",
+        "offset": 228340527,
+        "bytes": 51,
+        "sha256": "c2822a10f626cd9ff1c5f8f2fb766a7a1573252a5c5df1e59deefaa5be796930"
+      },
+      {
+        "version": 214,
+        "scope": "signals",
+        "offset": 228337909,
+        "bytes": 167,
+        "sha256": "3e4e8c2d15bb2b57ba9289ffe34927534fd4f7f352ac1d7132f7ea2e824358fe"
+      },
+      {
+        "version": 280,
+        "scope": "guard",
+        "offset": 193601862,
+        "bytes": 969,
+        "sha256": "bc934e154c19d0b49bede09d8e71e43dfc55080253d8cc70633836c4ab31e1eb"
+      },
+      {
+        "version": 333,
+        "scope": "drain",
+        "offset": 314267534,
+        "bytes": 858,
+        "sha256": "dac568d48dcf13ce8799d237748dd1f0ba7435a5203cccf1f95e5d2341b9d048"
+      },
+      {
+        "version": 333,
+        "scope": "armed",
+        "offset": 325976756,
+        "bytes": 152,
+        "sha256": "95a659fa7b7312b54aecb7d2d40cf1fb391c3405ae21b790c90132ec51aa0be8"
+      }
+    ],
+    "cases": {
+      "208-reference": {
+        "capture": "ev_43cc3c8962fc395fe019ca570302d0181fb610f6588757cbc216b1f468a524fa",
+        "observed": {
+          "stream-json-fast": {
+            "exit": 0,
+            "bytes": 3002788,
+            "frames": [
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 2.86,
+            "stderr": ""
+          },
+          "stream-json-delayed": {
+            "exit": 0,
+            "bytes": 81920,
+            "frames": [
+              "system",
+              "system",
+              "system",
+              "system"
+            ],
+            "bad": 1,
+            "resultMatches": false,
+            "endsWithNewline": false,
+            "consumerPaused": true,
+            "seconds": 7.61,
+            "stderr": ""
+          },
+          "stream-json-file": {
+            "exit": 0,
+            "bytes": 3003301,
+            "frames": [
+              "system",
+              "system",
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 2.07,
+            "stderr": ""
+          },
+          "json-fast": {
+            "exit": 0,
+            "bytes": 1501016,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 1.97,
+            "stderr": ""
+          },
+          "json-delayed": {
+            "exit": 0,
+            "bytes": 81920,
+            "frames": [],
+            "bad": 1,
+            "resultMatches": false,
+            "endsWithNewline": false,
+            "consumerPaused": true,
+            "seconds": 5.64,
+            "stderr": ""
+          },
+          "json-file": {
+            "exit": 0,
+            "bytes": 1500984,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 0.38,
+            "stderr": ""
+          }
+        }
+      },
+      "214-reference": {
+        "capture": "ev_6d0085367d712f3282fc16679e853f370d4e737ff07cfd2d22a8cd22bd8aacda",
+        "observed": {
+          "stream-json-fast": {
+            "exit": 0,
+            "bytes": 3004065,
+            "frames": [
+              "system",
+              "system",
+              "system",
+              "system",
+              "system",
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 19.8,
+            "stderr": ""
+          },
+          "stream-json-delayed": {
+            "exit": 0,
+            "bytes": 3003340,
+            "frames": [
+              "system",
+              "system",
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": true,
+            "seconds": 7.02,
+            "stderr": ""
+          },
+          "stream-json-file": {
+            "exit": 0,
+            "bytes": 3003068,
+            "frames": [
+              "system",
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 1.23,
+            "stderr": ""
+          },
+          "json-fast": {
+            "exit": 0,
+            "bytes": 1500985,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 1.18,
+            "stderr": ""
+          },
+          "json-delayed": {
+            "exit": 0,
+            "bytes": 1500984,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": true,
+            "seconds": 4.01,
+            "stderr": ""
+          },
+          "json-file": {
+            "exit": 0,
+            "bytes": 1500985,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 1.23,
+            "stderr": ""
+          }
+        }
+      },
+      "333-reference": {
+        "capture": "ev_13eac6682040e42a0c2a202909b5c040bceceddb942ac3a03b86da713871bf9a",
+        "observed": {
+          "stream-json-fast": {
+            "exit": 0,
+            "bytes": 3005538,
+            "frames": [
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 1.25,
+            "stderr": ""
+          },
+          "stream-json-delayed": {
+            "exit": 0,
+            "bytes": 3005538,
+            "frames": [
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": true,
+            "seconds": 4.18,
+            "stderr": ""
+          },
+          "stream-json-file": {
+            "exit": 0,
+            "bytes": 3005534,
+            "frames": [
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 0.36,
+            "stderr": ""
+          },
+          "json-fast": {
+            "exit": 0,
+            "bytes": 1501661,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 0.56,
+            "stderr": ""
+          },
+          "json-delayed": {
+            "exit": 0,
+            "bytes": 1501662,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": true,
+            "seconds": 4.21,
+            "stderr": ""
+          },
+          "json-file": {
+            "exit": 0,
+            "bytes": 1501663,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 1.22,
+            "stderr": ""
+          }
+        }
+      },
+      "346-reference": {
+        "capture": "ev_061c701b96cacd4d283a3f4784157129f58840aa484fcd3396eaf6ff78c576fd",
+        "observed": {
+          "stream-json-fast": {
+            "exit": 0,
+            "bytes": 3005655,
+            "frames": [
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 2.03,
+            "stderr": ""
+          },
+          "stream-json-delayed": {
+            "exit": 0,
+            "bytes": 3005651,
+            "frames": [
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": true,
+            "seconds": 3.82,
+            "stderr": ""
+          },
+          "stream-json-file": {
+            "exit": 0,
+            "bytes": 3005651,
+            "frames": [
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 0.33,
+            "stderr": ""
+          },
+          "json-fast": {
+            "exit": 0,
+            "bytes": 1501657,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 0.37,
+            "stderr": ""
+          },
+          "json-delayed": {
+            "exit": 0,
+            "bytes": 1501660,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": true,
+            "seconds": 3.9,
+            "stderr": ""
+          },
+          "json-file": {
+            "exit": 0,
+            "bytes": 1501659,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 0.65,
+            "stderr": ""
+          }
+        }
+      },
+      "moss-before": {
+        "capture": "ev_ecf1ed8243b8ab3ade5ffba709b9643e91678dee909524052e60640aeec390ff",
+        "observed": {
+          "stream-json-fast": {
+            "exit": 0,
+            "bytes": 131873,
+            "frames": [
+              "system"
+            ],
+            "bad": 1,
+            "resultMatches": false,
+            "endsWithNewline": false,
+            "consumerPaused": false,
+            "seconds": 1.17,
+            "stderr": ""
+          },
+          "stream-json-delayed": {
+            "exit": 0,
+            "bytes": 81920,
+            "frames": [
+              "system"
+            ],
+            "bad": 1,
+            "resultMatches": false,
+            "endsWithNewline": false,
+            "consumerPaused": true,
+            "seconds": 4.71,
+            "stderr": ""
+          },
+          "stream-json-file": {
+            "exit": 0,
+            "bytes": 3002356,
+            "frames": [
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 1.27,
+            "stderr": ""
+          },
+          "json-fast": {
+            "exit": 0,
+            "bytes": 81920,
+            "frames": [],
+            "bad": 1,
+            "resultMatches": false,
+            "endsWithNewline": false,
+            "consumerPaused": false,
+            "seconds": 1.13,
+            "stderr": ""
+          },
+          "json-delayed": {
+            "exit": 0,
+            "bytes": 81920,
+            "frames": [],
+            "bad": 1,
+            "resultMatches": false,
+            "endsWithNewline": false,
+            "consumerPaused": true,
+            "seconds": 5.51,
+            "stderr": ""
+          },
+          "json-file": {
+            "exit": 0,
+            "bytes": 1500874,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 0.65,
+            "stderr": ""
+          }
+        }
+      },
+      "moss-callback": {
+        "capture": "ev_0eda3d8274d57f48d7225dbd7a7b8383ca4ab07232b82169e2d83de4d5e0f3b2",
+        "observed": {
+          "stream-json-fast": {
+            "exit": 0,
+            "bytes": 3002356,
+            "frames": [
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 1.14,
+            "stderr": ""
+          },
+          "stream-json-delayed": {
+            "exit": 0,
+            "bytes": 81920,
+            "frames": [
+              "system"
+            ],
+            "bad": 1,
+            "resultMatches": false,
+            "endsWithNewline": false,
+            "consumerPaused": true,
+            "seconds": 4.71,
+            "stderr": ""
+          },
+          "stream-json-file": {
+            "exit": 0,
+            "bytes": 3002356,
+            "frames": [
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 1.77,
+            "stderr": ""
+          },
+          "json-fast": {
+            "exit": 0,
+            "bytes": 1500875,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 1.42,
+            "stderr": ""
+          },
+          "json-delayed": {
+            "exit": 0,
+            "bytes": 81920,
+            "frames": [],
+            "bad": 1,
+            "resultMatches": false,
+            "endsWithNewline": false,
+            "consumerPaused": true,
+            "seconds": 5.05,
+            "stderr": ""
+          },
+          "json-file": {
+            "exit": 0,
+            "bytes": 1500875,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 1.23,
+            "stderr": ""
+          }
+        }
+      },
+      "desktop-fixed": {
+        "capture": "ev_fea5fa57de3d121e06585b120345441ec3984bb175c5182b058c172ac9e9c62e",
+        "observed": {
+          "exit": 0,
+          "ui": {
+            "historyMatches": true,
+            "maxLength": 6154,
+            "visibleBegin": true,
+            "visibleEnd": true,
+            "bodyLength": 6272
+          },
+          "stderr": ""
+        }
+      }
+    }
+  },
+  "mods": {
+    "docs": {
+      "https://code.claude.com/docs/en/plugins/mods/overview.md": "3b1c67ddfdb94c64f906d56221222e67ae7ef3f5f109c05ef60d769e0ace3849",
+      "https://code.claude.com/docs/en/plugins/mods/create.md": "3743070605f1e9404ff4d284265b3aad65b581742f7c306cc747c120ab542f94"
+    },
+    "verification": "临时目录下按官方文档注册 /tally，对比关闭和加载同一插件时的自定义命令列表、终端回执及模型请求次数",
+    "cases": {
+      "333": {
+        "capture": "ev_0a259f3431f742c356bcb24a2ba8cc15e9c628e89a2a27cccd0be9fb4d5c6712",
+        "enabled": {
+          "exit": 0,
+          "modResult": true,
+          "result": "tally-check: MOD_COMMAND_OK",
+          "commands": [
+            "tally"
+          ],
+          "initTools": [
+            "Task",
+            "Bash",
+            "CronCreate",
+            "CronDelete",
+            "CronList",
+            "Edit",
+            "EnterWorktree",
+            "ExitWorktree",
+            "ListAgents",
+            "Monitor",
+            "NotebookEdit",
+            "Read",
+            "ReportFindings",
+            "ScheduleWakeup",
+            "SendMessage",
+            "Skill",
+            "TaskStop",
+            "ToolSearch",
+            "WebFetch",
+            "WebSearch",
+            "Workflow",
+            "Write"
+          ],
+          "requestTools": [],
+          "notes": [],
+          "stderr": ""
+        },
+        "disabled": {
+          "exit": 0,
+          "modResult": false,
+          "result": "MODE_RECEIPT",
+          "commands": [],
+          "initTools": [
+            "Task",
+            "Bash",
+            "CronCreate",
+            "CronDelete",
+            "CronList",
+            "Edit",
+            "EnterWorktree",
+            "ExitWorktree",
+            "ListAgents",
+            "Monitor",
+            "NotebookEdit",
+            "Read",
+            "ReportFindings",
+            "ScheduleWakeup",
+            "SendMessage",
+            "Skill",
+            "TaskStop",
+            "ToolSearch",
+            "WebFetch",
+            "WebSearch",
+            "Workflow",
+            "Write"
+          ],
+          "requestTools": [
+            [
+              "Agent",
+              "Bash",
+              "DeferredToolPlaceholder",
+              "Edit",
+              "ListAgents",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "Skill",
+              "ToolSearch",
+              "Workflow",
+              "Write"
+            ]
+          ],
+          "notes": [],
+          "stderr": ""
+        }
+      },
+      "346": {
+        "capture": "ev_eb5c47eff1c51bfc4e76ccc01f38382b90d38dd6e687fa2b0062d4f25a012374",
+        "enabled": {
+          "exit": 0,
+          "modResult": true,
+          "result": "tally-check: MOD_COMMAND_OK",
+          "commands": [],
+          "initTools": [
+            "Task",
+            "Bash",
+            "CronCreate",
+            "CronDelete",
+            "CronList",
+            "Edit",
+            "EnterWorktree",
+            "ExitWorktree",
+            "ListAgents",
+            "Monitor",
+            "NotebookEdit",
+            "Read",
+            "ReportFindings",
+            "ScheduleWakeup",
+            "SendMessage",
+            "Skill",
+            "TaskStop",
+            "ToolSearch",
+            "WebFetch",
+            "WebSearch",
+            "Workflow",
+            "Write"
+          ],
+          "requestTools": [],
+          "notes": [
+            "None"
+          ],
+          "stderr": ""
+        },
+        "disabled": {
+          "exit": 0,
+          "modResult": false,
+          "result": "MODE_RECEIPT",
+          "commands": [],
+          "initTools": [
+            "Task",
+            "Bash",
+            "CronCreate",
+            "CronDelete",
+            "CronList",
+            "Edit",
+            "EnterWorktree",
+            "ExitWorktree",
+            "ListAgents",
+            "Monitor",
+            "NotebookEdit",
+            "Read",
+            "ReportFindings",
+            "ScheduleWakeup",
+            "SendMessage",
+            "Skill",
+            "TaskStop",
+            "ToolSearch",
+            "WebFetch",
+            "WebSearch",
+            "Workflow",
+            "Write"
+          ],
+          "requestTools": [
+            [
+              "Agent",
+              "Bash",
+              "DeferredToolPlaceholder",
+              "Edit",
+              "ListAgents",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "Skill",
+              "ToolSearch",
+              "Workflow",
+              "Write"
+            ]
+          ],
+          "notes": [],
+          "stderr": ""
+        }
+      },
+      "moss": {
+        "capture": "ev_5cfa78d4f8a5864280ee4fc21c19dc7f14005e4c7c05d97260bdc13478972658",
+        "enabled": {
+          "exit": 1,
+          "modResult": false,
+          "result": null,
+          "commands": [],
+          "initTools": [],
+          "requestTools": [],
+          "notes": [],
+          "stderr": "error: unknown option '--plugin-dir'\n"
+        },
+        "disabled": {
+          "exit": 0,
+          "modResult": false,
+          "result": "Unknown skill: tally",
+          "commands": [],
+          "initTools": [
+            "Task",
+            "AskUserQuestion",
+            "Bash",
+            "connector_cli_setup",
+            "connector_mcp_authenticate",
+            "CronCreate",
+            "CronDelete",
+            "CronList",
+            "Edit",
+            "EnterPlanMode",
+            "EnterWorktree",
+            "ExitPlanMode",
+            "ExitWorktree",
+            "Glob",
+            "Grep",
+            "image_gen",
+            "Monitor",
+            "moss_browser_open",
+            "NotebookEdit",
+            "Read",
+            "Skill",
+            "TaskCreate",
+            "TaskGet",
+            "TaskList",
+            "TaskOutput",
+            "TaskStop",
+            "TaskUpdate",
+            "ToolSearch",
+            "WebFetch",
+            "WebSearch",
+            "Write"
+          ],
+          "requestTools": [],
+          "notes": [],
+          "stderr": ""
+        }
+      }
+    },
+    "sourceFiles": [
+      "src/commands.ts",
+      "ui/src/apps/app-runtime.mjs",
+      "ui/src/renderer-react/components/session-plugins-panel.tsx"
+    ],
+    "heldMixed": [
+      {
+        "row": 4827,
+        "official": "Fixed fullscreen sessions exiting with \"unrecoverable interface error\" when opening the background tasks dialog while a plugin or mod showed rows above the prompt"
+      },
+      {
+        "row": 5036,
+        "official": "Improved the built-in `plugin-authoring` skill: Claude now gives the one command another person runs to install a mod you made, and writes it in a README's install section"
+      },
+      {
+        "row": 5319,
+        "official": "Improved the built-in `plugin-authoring` skill: it no longer tells a session with no terminal to run terminal commands, and explains sharing a mod only when asked"
+      },
+      {
+        "row": 5362,
+        "official": "Fixed Esc or an interrupt during a `UserPromptSubmit` hook or a mod's `prompt.submit` hook ending headless sessions, clearing the typed prompt, or letting the unchecked prompt through"
+      },
+      {
+        "row": 5435,
+        "official": "Fixed Edit and Retry in Cowork and claude.ai cloud sessions failing on a message stopped while its `UserPromptSubmit` or mod `prompt.submit` hooks were still running (regression in 2.1.296)"
+      },
+      {
+        "row": 5533,
+        "official": "Fixed plan mode running a write (an MCP tool's, a file's, a shell command's) that a `PreToolUse` hook or a mod's `tool.check` hook allowed"
+      },
+      {
+        "row": 5553,
+        "official": "Improved the plugin-authoring skill's steps for sharing a mod: Claude asks public or private and checks the files before creating a GitHub repository"
+      },
+      {
+        "row": 5639,
+        "official": "Improved mod sharing in the built-in `plugin-authoring` skill: Claude scans a mod's files for keys before opening them, and asks before scanning a folder outside the project"
+      },
+      {
+        "row": 5772,
+        "official": "Fixed mod sharing in the built-in `plugin-authoring` skill stopping at the secret scan on machines with managed settings and on Team and Enterprise plans"
+      },
+      {
+        "row": 6059,
+        "official": "Changed `DISABLE_COMPACT` in settings files and in a mod's `$.env.set` so they can only turn compaction off, not back on"
+      },
+      {
+        "row": 6316,
+        "official": "Changed the built-in `plugin-authoring` skill to offer once, after a mod you built works, to help share the mod"
+      },
+      {
+        "row": 7298,
+        "official": "Changed edits in a session's mods folder to ask more often, and sandboxed commands to write to fewer folders; if every edit asks, remove any link there to an unreadable or network path"
+      },
+      {
+        "row": 8442,
+        "official": "Improved memory use in terminal sessions, in sessions that load a mod, and in `/usage` on machines with many recent sessions"
+      },
+      {
+        "row": 8569,
+        "official": "Fixed a plugin's SessionStart hook being skipped in terminal and background sessions when the plugin finished loading after the session started; a mod on that event can now hear it twice"
+      },
+      {
+        "row": 8729,
+        "official": "[VSCode] Improved how fast long conversations finish loading in remote windows (SSH, WSL, containers) on Pro and Max plans with no mods installed"
+      },
+      {
+        "row": 8946,
+        "official": "Fixed fullscreen mode sometimes needing a second click on buttons and on links that mods draw"
+      }
+    ]
+  }
+}
