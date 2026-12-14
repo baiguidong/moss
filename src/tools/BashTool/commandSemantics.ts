@@ -5,6 +5,7 @@
  * For example, grep returns 1 when no matches are found, which is not an error condition.
  */
 
+import { getParserModule } from '../../utils/bash/bashParser.js'
 import { splitCommand_DEPRECATED } from '../../utils/bash/commands.js'
 
 export type CommandSemantic = (
@@ -88,34 +89,44 @@ const COMMAND_SEMANTICS: Map<string, CommandSemantic> = new Map([
   // so we use default semantics
 ])
 
-/**
- * Get the semantic interpretation for a command
- */
+// Preserve the spelling of assignment values: the legacy command splitter unescapes
+// backslashes and can split unquoted glob characters into separate segments.
+function commandAfterAssignments(command: string): string | undefined {
+  if (!/(?:^|[\s;|&])[A-Za-z_]\w*=/.test(command)) return undefined
+  let node = getParserModule()?.parse(command)
+  let conditional = false
+  while (node) {
+    if (node.type === 'command') {
+      const assignments = node.children.filter(child => child.type === 'variable_assignment')
+      if (!assignments.length) return undefined
+      if (conditional || assignments.some(child => /['"\\$\x60]/.test(child.text))) return ''
+      const nameIndex = node.children.findIndex(child => child.type === 'command_name')
+      return nameIndex < 0 ? '' : node.children.slice(nameIndex).map(child => child.text).join(' ')
+    }
+    if (node.type === 'list') conditional = node.children.at(-2)?.type === '&&'
+    if (node.type === 'redirected_statement') node = node.children[0]
+    else if (node.type === 'program' || node.type === 'list' || node.type === 'pipeline') {
+      node = node.children.filter(child => ![';', '&', 'comment'].includes(child.type)).at(-1)
+    } else return undefined
+  }
+  return undefined
+}
+
+// Only interpret the exit status here. Execution and permission checks use the original command.
 function getCommandSemantic(command: string): CommandSemantic {
-  // Extract the base command (first word, handling pipes)
-  const baseCommand = heuristicallyExtractBaseCommand(command)
-  const semantic = COMMAND_SEMANTICS.get(baseCommand)
-  return semantic !== undefined ? semantic : DEFAULT_SEMANTIC
-}
-
-/**
- * Extract just the command name (first word) from a single command string.
- */
-function extractBaseCommand(command: string): string {
-  return command.trim().split(/\s+/)[0] || ''
-}
-
-/**
- * Extract the primary command from a complex command line;
- * May get it super wrong - don't depend on this for security
- */
-function heuristicallyExtractBaseCommand(command: string): string {
-  const segments = splitCommand_DEPRECATED(command)
-
-  // Take the last command as that's what determines the exit code
-  const lastCommand = segments[segments.length - 1] || command
-
-  return extractBaseCommand(lastCommand)
+  const last = commandAfterAssignments(command) ?? splitCommand_DEPRECATED(command).at(-1) ?? command
+  const [base, ...args] = last.trim().split(/\s+/)
+  if (base === 'git') {
+    // Skip global Git options with their values so an argument named "diff"
+    // (for example, a config key) cannot be mistaken for the subcommand.
+    let i = 0
+    while (i < args.length && args[i]!.startsWith('-')) {
+      const opt = args[i++]!
+      if (['-c', '-C', '--git-dir', '--work-tree', '--namespace', '--super-prefix', '--config-env'].includes(opt)) i++
+    }
+    if (args[i] === 'diff') return COMMAND_SEMANTICS.get('diff')!
+  }
+  return COMMAND_SEMANTICS.get(base ?? '') ?? DEFAULT_SEMANTIC
 }
 
 /**
