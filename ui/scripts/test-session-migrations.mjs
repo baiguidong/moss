@@ -1041,6 +1041,56 @@ async function testFileMentions() {
   console.log('PASS Electron file picker, caret suffix, immediate and queued model input');
 }
 
+async function testFileMentionChanges() {
+  // Write and @mention must resolve to the same cache key on macOS (/private/var).
+  const directory = await fs.realpath(workspace);
+  const original = 'Header\nSecond line\nThird line\nFourth line\nOriginal owner\nEnd\n';
+  const edited = original.replace('Original owner', 'Owner changed by user');
+  for (const mode of ['range', 'whole', 'plain']) {
+    const name = mode + '.txt';
+    const file = path.join(directory, name);
+    const { summary } = await page.evaluate(opts => window.agentDesktop.createSession(opts), {
+      workspace: directory, title: '文件外部修改 ' + mode, permissionMode: 'bypassPermissions',
+    });
+    await openSession(summary.title);
+    pendingWrite = { file_path: file, content: original };
+    await page.evaluate(args => window.agentDesktop.send(args), { sessionId: summary.id, prompt: '创建 ' + name });
+    assert.equal(await fs.readFile(file, 'utf8'), original);
+    const before = (await fs.stat(file)).mtimeMs;
+    await fs.writeFile(file, edited);
+    const later = Math.ceil(before / 1000) + 1;
+    await fs.utimes(file, later, later);
+
+    const reference = { range: '@' + name + '#L2-2', whole: '@' + name, plain: name }[mode];
+    const prompt = '查看 ' + reference + ' 并只改第二行，保留其他修改。';
+    let input;
+    holdRequest = body => {
+      if (body.stream && body.tools?.some(t => t.name === 'Write') && JSON.stringify(body.messages).includes(prompt)) {
+        input = body.messages.flatMap(m => typeof m.content === 'string' ? [m.content]
+          : m.content.filter(b => b.type === 'text').map(b => b.text));
+        const known = input.some(text => text.includes('Owner changed by user')) ? edited : original;
+        pendingWrite = { file_path: file, content: known.replace('Second line', 'Second line updated') };
+        holdRequest = () => false;
+      }
+      return false;
+    };
+    modelAnswer = '已完成文件修改 ' + mode;
+    const field = page.locator('[data-session-composer-input]');
+    await field.fill(prompt);
+    await field.press('Enter');
+    await page.getByText(modelAnswer, { exact: true }).last().waitFor();
+    assert.ok(input?.some(text => text.includes('Owner changed by user')), mode + ': missing external edit');
+    if (mode === 'range') {
+      const selection = input.find(text => text.includes('Result of calling the Read tool:'));
+      assert.match(selection, /2\tSecond line/);
+      assert.doesNotMatch(selection, /Third line|Owner changed by user/);
+      assert.equal(input.filter(text => text.includes('5\tOwner changed by user')).length, 1);
+    }
+    assert.equal(await fs.readFile(file, 'utf8'), edited.replace('Second line', 'Second line updated'));
+    console.log('PASS Electron external edit preserved with ' + mode + ' reference');
+  }
+}
+
 async function testQueueNow() {
   const { summary } = await page.evaluate(workspace => window.agentDesktop.createSession({
     title: '队列验收', workspace, permissionMode: 'bypassPermissions',
@@ -1357,6 +1407,7 @@ try {
     await testQuestionReplan(true);
   }
   else if (mentionMode) await testFileMentions();
+  else if (process.argv.includes('--file-mention-changes')) await testFileMentionChanges();
   else if (stepMode) await testConversationStep();
   else if (filterMode) await testSessionFilter();
   else if (planReviewMode) await testPlanReview();

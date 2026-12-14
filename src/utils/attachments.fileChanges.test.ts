@@ -1,0 +1,136 @@
+import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
+import { mkdtemp, rm, utimes, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { getEmptyToolPermissionContext, type ToolUseContext } from '../Tool.js'
+import { FileReadTool, registerFileReadListener } from '../tools/FileReadTool/FileReadTool.js'
+import { FileWriteTool } from '../tools/FileWriteTool/FileWriteTool.js'
+import { generateFileAttachment, getChangedFiles } from './attachments.js'
+import { getFileModificationTime } from './file.js'
+import { createFileStateCacheWithSizeLimit } from './fileStateCache.js'
+import { FileTooLargeError } from './readFileInRange.js'
+
+const initial = 'one\ntwo\nthree\nfour\nold owner\nsix'
+let directory: string
+let file: string
+let context: ToolUseContext
+let permissions = getEmptyToolPermissionContext()
+let version: number
+const originalMacro = Object.getOwnPropertyDescriptor(globalThis, 'MACRO')
+const originalSimple = process.env.CLAUDE_CODE_SIMPLE
+
+async function save(content: string) {
+  await writeFile(file, content)
+  // Distinct disk timestamps even on filesystems with coarse precision.
+  version += 2
+  await utimes(file, version, version)
+}
+
+function mention(offset?: number, limit?: number) {
+  return generateFileAttachment(file, context, 'mention_success', 'mention_error', 'at-mention', { offset, limit })
+}
+
+function recordWrite() {
+  context.readFileState.set(file, {
+    content: initial, timestamp: getFileModificationTime(file), offset: undefined, limit: undefined,
+  })
+}
+
+beforeEach(async () => {
+  if (!originalMacro) Reflect.set(globalThis, 'MACRO', { VERSION: 'test' })
+  process.env.CLAUDE_CODE_SIMPLE = '1'
+  directory = await mkdtemp(join(tmpdir(), 'moss-file-mentions-'))
+  file = join(directory, 'draft.txt')
+  version = 1700000000
+  permissions = getEmptyToolPermissionContext()
+  context = {
+    readFileState: createFileStateCacheWithSizeLimit(10),
+    abortController: new AbortController(),
+    getAppState: () => ({ toolPermissionContext: permissions }),
+    options: { mainLoopModel: 'fixture' },
+  } as unknown as ToolUseContext
+  await save(initial)
+})
+
+afterEach(async () => {
+  await rm(directory, { recursive: true, force: true })
+  if (!originalMacro) Reflect.deleteProperty(globalThis, 'MACRO')
+  if (originalSimple === undefined) delete process.env.CLAUDE_CODE_SIMPLE
+  else process.env.CLAUDE_CODE_SIMPLE = originalSimple
+})
+
+test('ranged mentions and successive external saves each deliver the selected lines and one change reminder', async () => {
+  recordWrite()
+  for (const owner of ['first owner', 'second owner']) {
+    await save(initial.replace('old owner', owner))
+    const [second, third] = await Promise.all([mention(2, 1), mention(3, 1)])
+    expect(second).toMatchObject({ type: 'file', content: { file: { startLine: 2, content: 'two' } } })
+    expect(third).toMatchObject({ type: 'file', content: { file: { startLine: 3, content: 'three' } } })
+    expect(await getChangedFiles(context)).toMatchObject([
+      { type: 'edited_text_file', filename: file, snippet: expect.stringContaining(owner) },
+    ])
+    expect(await getChangedFiles(context)).toEqual([])
+  }
+})
+
+test('unchanged files, whole-file mentions and edits without a mention', async () => {
+  recordWrite()
+  expect((await mention(2, 1))?.type).toBe('already_read_file')
+  expect(await getChangedFiles(context)).toEqual([])
+  await save(initial.replace('old owner', 'new owner'))
+  expect(await mention()).toMatchObject({ type: 'file', content: { file: { content: expect.stringContaining('new owner') } } })
+  expect(await getChangedFiles(context)).toEqual([])
+  await save(initial.replace('old owner', 'another owner'))
+  expect(await getChangedFiles(context)).toMatchObject([{ type: 'edited_text_file', snippet: expect.stringContaining('another owner') }])
+})
+
+test('a first ranged mention discloses only the selection', async () => {
+  expect(await mention(2, 1)).toMatchObject({ type: 'file', content: { file: { content: 'two' } } })
+  await save(initial.replace('old owner', 'private edit'))
+  expect(await getChangedFiles(context)).toEqual([])
+  expect(context.readFileState.get(file)?.content).toBe('two')
+})
+
+test('denied reads neither attach the range nor disclose external edits', async () => {
+  recordWrite()
+  await save(initial.replace('old owner', 'private edit'))
+  permissions = { ...permissions, alwaysDenyRules: { session: ['Read(//**/draft.txt)'] } }
+  expect(await mention(2, 1)).toBeNull()
+  expect(await getChangedFiles(context)).toEqual([])
+  expect(context.readFileState.get(file)?.content).toBe(initial)
+})
+
+test('if a full reread exceeds its budget, a range cannot make an old whole-file write current', async () => {
+  recordWrite()
+  await save(initial + '\n' + 'more content'.repeat(50))
+  context.fileReadingLimits = { maxSizeBytes: 64 }
+  expect(await mention(2, 1)).toMatchObject({ type: 'file', content: { file: { content: 'two' } } })
+  expect(await getChangedFiles(context)).toEqual([])
+  expect(await FileWriteTool.validateInput({ file_path: file, content: initial }, context)).toMatchObject({ result: false, errorCode: 3 })
+})
+
+test('the truncated attachment retry stays inside the requested range', async () => {
+  recordWrite()
+  await save(initial.replace('old owner', 'new owner'))
+  const read = spyOn(FileReadTool, 'call').mockRejectedValueOnce(new FileTooLargeError(100, 64))
+  try {
+    expect(await mention(2, 1)).toMatchObject({ type: 'file', truncated: true, content: { file: { content: 'two' } } })
+    expect(await getChangedFiles(context)).toMatchObject([{ type: 'edited_text_file', snippet: expect.stringContaining('new owner') }])
+  } finally {
+    read.mockRestore()
+  }
+})
+
+test('finishing an attachment read cannot restore a discarded session baseline', async () => {
+  recordWrite()
+  await save(initial.replace('old owner', 'new owner'))
+  const unsubscribe = registerFileReadListener(path => {
+    if (path === file) context.readFileState.clear()
+  })
+  try {
+    expect((await mention())?.type).toBe('file')
+    expect(context.readFileState.has(file)).toBe(false)
+  } finally {
+    unsubscribe()
+  }
+})

@@ -11,3 +11,13 @@ REA 对照 Claude Code 2.1.346 的 UR、P$e、x$t。保留能直接编码的路�
 [官方更新日志](https://github.com/anthropics/claude-code/blob/893f3ddb7d81e4f69d56404760e73ce9845cf182/CHANGELOG.md)
 
 实测通过。6 项定向断言、桌面类型与契约检查、渲染器构建及 Electron 即时／排队发送通过。
+
+## 按行引用后保留用户的文件修改
+
+Agent 创建文件后，用户手动保存第 5 行，再从聊天输入框引用 `@draft.txt#L2-2`。REA 回放两个官方发行包，2.1.345 只把第 2 行交给模型，2.1.346 同时给出第 5 行的外部修改提醒。按模型实际收到的内容写回时，只有后者保留了用户的修改。[官方修复记录](https://github.com/anthropics/claude-code/blob/893f3ddb7d81e4f69d56404760e73ce9845cf182/CHANGELOG.md#L17)
+
+Moss 复用现有的聊天输入框、文件读取和修改提醒。当会话已有整文件快照时，附件读取使用单独的缓存来取得所选行。随后用旧快照与磁盘内容比较，把有行号的改动交给模型。完整复读成功后更新快照，供下次保存时比较。
+
+评审核对了同一文件的多个行引用、连续两轮保存、读取权限、超出整文件读取预算、截断重试和读取期间会话清空。复读超限时保留旧快照，由原有写入检查拒绝过期全文。首次仅引用几行时，模型只收到对应范围。
+
+核心回归见 `src/utils/attachments.fileChanges.test.ts`。桌面验收可用 `ui/scripts/test-session-migrations.mjs --file-mention-changes` 重放。在真实 Electron 通过回环模型核对所选行和修改提醒，再读取磁盘确认第 2 行已更新、第 5 行仍是用户保存的值。按行引用、整文件引用和直接要求编辑三种情况均已通过。

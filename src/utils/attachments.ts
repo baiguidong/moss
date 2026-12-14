@@ -12,6 +12,7 @@ import {
 import {
   FileReadTool,
   MaxFileReadTokenExceededError,
+  type Input as FileReadInput,
   type Output as FileReadToolOutput,
   readImageWithTokenBudget,
 } from '../tools/FileReadTool/FileReadTool.js'
@@ -96,7 +97,7 @@ import {
   FILE_READ_TOOL_NAME,
 } from 'src/tools/FileReadTool/prompt.js'
 import { getDefaultFileReadingLimits } from 'src/tools/FileReadTool/limits.js'
-import { cacheKeys } from './fileStateCache.js'
+import { cacheKeys, createFileStateCacheWithSizeLimit } from './fileStateCache.js'
 import { createAbortController } from './abortController.js'
 import {
   getFileModificationTimeAsync,
@@ -1720,6 +1721,29 @@ async function processMcpResourceAttachments(
   ) as Attachment[]
 }
 
+async function readFileForAttachment(input: FileReadInput, context: ToolUseContext) {
+  const cache = context.readFileState
+  const baseline = cache.get(input.file_path)
+  if (!baseline || baseline.offset !== undefined || baseline.limit !== undefined || baseline.isPartialView) {
+    return FileReadTool.call(input, context)
+  }
+
+  // Read normally, but keep the last whole-file snapshot until the change
+  // detector has compared it with disk. Several @ranges may read in parallel.
+  const readFileState = createFileStateCacheWithSizeLimit(1, cache.maxSize)
+  const result = await FileReadTool.call(input, { ...context, readFileState })
+  const refreshed = readFileState.get(input.file_path)
+  if (refreshed && cache.get(input.file_path) === baseline) {
+    if (result.data.type !== 'text') {
+      cache.set(input.file_path, refreshed)
+    } else if (input.offset === undefined && input.limit === undefined && !refreshed.isPartialView) {
+      // A complete refresh becomes the baseline for the next external save.
+      cache.set(input.file_path, { ...refreshed, offset: undefined })
+    }
+  }
+  return result
+}
+
 export async function getChangedFiles(
   toolUseContext: ToolUseContext,
 ): Promise<Attachment[]> {
@@ -1761,7 +1785,7 @@ export async function getChangedFiles(
           return null
         }
 
-        const result = await FileReadTool.call(fileInput, toolUseContext)
+        const result = await readFileForAttachment(fileInput, toolUseContext)
         // Extract only the changed section
         if (result.data.type === 'text') {
           const snippet = getSnippetForTwoFileDiff(
@@ -2487,6 +2511,7 @@ export async function generateFileAttachment(
       offset,
       limit,
     }
+    const read = mode === 'at-mention' ? readFileForAttachment : FileReadTool.call
 
     async function readTruncatedFile(): Promise<
       | FileAttachment
@@ -2513,9 +2538,9 @@ export async function generateFileAttachment(
         const truncatedInput = {
           file_path: filename,
           offset: offset ?? 1,
-          limit: MAX_LINES_TO_READ,
+          limit: Math.min(limit ?? MAX_LINES_TO_READ, MAX_LINES_TO_READ),
         }
-        const result = await FileReadTool.call(truncatedInput, toolUseContext)
+        const result = await read(truncatedInput, toolUseContext)
         logEvent(successEventName, {})
 
         return {
@@ -2538,7 +2563,7 @@ export async function generateFileAttachment(
     }
 
     try {
-      const result = await FileReadTool.call(fileInput, toolUseContext)
+      const result = await read(fileInput, toolUseContext)
       logEvent(successEventName, {})
       return {
         type: 'file',
