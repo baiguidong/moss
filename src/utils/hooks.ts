@@ -160,6 +160,13 @@ import {
   withHookConcurrency,
 } from './hooks/hookConcurrency.js'
 
+import {
+  blockingIncompleteHookEvents,
+  canUseIncompleteDocument,
+  incompleteHookError,
+  observeHookStreams,
+} from './hooks/hookOutputDrain.js'
+
 const TOOL_HOOK_EXECUTION_TIMEOUT_MS = 10 * 60 * 1000
 const PRE_COMPACT_HOOK_OUTPUT_LIMIT = 10_000
 
@@ -360,6 +367,7 @@ export function createBaseHookInput(
 }
 
 export interface HookBlockingError {
+  suppressOriginalPrompt?: boolean
   blockingError: string
   command: string
 }
@@ -768,6 +776,32 @@ function processHookJSONOutput({
   }
 }
 
+type CommandHookResult = {
+  stdout: string
+  stderr: string
+  output: string
+  status: number
+  aborted?: boolean
+  backgrounded?: boolean
+  stdioIncomplete?: boolean
+  closedWithoutEnd?: boolean
+}
+
+function parseCommandHookOutput(result: CommandHookResult, event: HookEvent) {
+  const parsed = parseHookOutput(result.stdout)
+  if (!result.stdioIncomplete && !result.closedWithoutEnd) return { ...parsed, incompleteError: undefined }
+  if (result.status === 2) {
+    // Preserve the blocking exit, even when the partial stdout looks like a success.
+    const json = parsed.json && canUseIncompleteDocument(parsed.json, event, 2) ? parsed.json : undefined
+    return { ...parsed, json, validationError: undefined, incompleteError: undefined }
+  }
+  let incompleteError = incompleteHookError(result.stdout, parsed.json, event, result.status, result.closedWithoutEnd)
+  if (!incompleteError && result.status !== 0 && (event === 'Elicitation' || event === 'ElicitationResult')) {
+    incompleteError = incompleteHookError(result.stderr, parseHookOutput(result.stderr).json, event, result.status, result.closedWithoutEnd)
+  }
+  return { ...parsed, incompleteError }
+}
+
 /**
  * Execute a command-based hook using bash or PowerShell.
  *
@@ -787,14 +821,7 @@ async function execCommandHook(
   skillRoot?: string,
   forceSyncExecution?: boolean,
   requestPrompt?: (request: PromptRequest) => Promise<PromptResponse>,
-): Promise<{
-  stdout: string
-  stderr: string
-  output: string
-  status: number
-  aborted?: boolean
-  backgrounded?: boolean
-}> {
+): Promise<CommandHookResult> {
   // Gated to once-per-session events to keep diag_log volume bounded.
   // started/completed live inside the try/finally so setup-path throws
   // don't orphan a started marker — that'd be indistinguishable from a hang.
@@ -1035,7 +1062,9 @@ async function execCommandHook(
   // Line buffer for detecting prompt requests in streaming output
   let lineBuffer = ''
 
-  child.stdout.on('data', data => {
+  const streams = observeHookStreams(child.stdout, child.stderr)
+  function onStdout(data: string) {
+    streams.recordData()
     stdout += data
     output += data
 
@@ -1111,6 +1140,8 @@ async function execCommandHook(
           })
           if (backgrounded) {
             shellCommandTransferred = true
+            child.stdout.off('data', onStdout)
+            child.stderr.off('data', onStderr)
             asyncResolve?.({
               stdout,
               stderr,
@@ -1131,28 +1162,21 @@ async function execCommandHook(
         logForDebugging(`Hooks: Failed to parse initial response as JSON: ${e}`)
       }
     }
-  })
+  }
 
-  child.stderr.on('data', data => {
+  function onStderr(data: string) {
+    streams.recordData()
     stderr += data
     output += data
-  })
+  }
+  child.stdout.on('data', onStdout)
+  child.stderr.on('data', onStderr)
 
   const stopProgressInterval = startHookProgressInterval({
     hookId,
     hookName,
     hookEvent,
     getOutput: async () => ({ stdout, stderr, output }),
-  })
-
-  // Wait for stdout and stderr streams to finish before considering output complete
-  // This prevents a race condition where 'close' fires before all 'data' events are processed
-  const stdoutEndPromise = new Promise<void>(resolve => {
-    child.stdout.on('end', () => resolve())
-  })
-
-  const stderrEndPromise = new Promise<void>(resolve => {
-    child.stderr.on('end', () => resolve())
   })
 
   // Write to stdin, making sure to handle EPIPE errors that can happen when
@@ -1189,41 +1213,17 @@ async function execCommandHook(
     child.on('error', reject)
   })
 
-  // Create promise for child process close - but only resolve after streams end
-  // to ensure all output has been collected
-  const childClosePromise = new Promise<{
-    stdout: string
-    stderr: string
-    output: string
-    status: number
-    aborted?: boolean
-  }>(resolve => {
-    let exitCode: number | null = null
-
-    child.on('close', code => {
-      exitCode = code ?? 1
-
-      // Wait for both streams to end before resolving with the final output
-      void Promise.all([stdoutEndPromise, stderrEndPromise]).then(() => {
-        // Strip lines we processed as prompt requests so parseHookOutput
-        // only sees the final hook result. Content-matching against the set
-        // of actually-processed lines means prompt JSON can never leak
-        // through (fail-closed), regardless of line positioning.
-        const finalStdout =
-          processedPromptLines.size === 0
-            ? stdout
-            : stdout
-                .split('\n')
-                .filter(line => !processedPromptLines.has(line.trim()))
-                .join('\n')
-
-        resolve({
-          stdout: finalStdout,
-          stderr,
-          output,
-          status: exitCode!,
-          aborted: signal.aborted,
-        })
+  const childExitPromise = new Promise<CommandHookResult>(resolve => {
+    child.once('exit', code => {
+      const aborted = signal.aborted
+      void streams.drain().then(completion => {
+        child.stdout.off('data', onStdout)
+        child.stderr.off('data', onStderr)
+        const finalStdout = processedPromptLines.size === 0 ? stdout : stdout
+          .split('\n')
+          .filter(line => !processedPromptLines.has(line.trim()))
+          .join('\n')
+        resolve({ stdout: finalStdout, stderr, output, status: code ?? 1, aborted, ...completion })
       })
     })
   })
@@ -1241,7 +1241,7 @@ async function execCommandHook(
     // Wait for any pending prompt responses before resolving
     const result = await Promise.race([
       childIsAsyncPromise,
-      childClosePromise,
+      childExitPromise,
       childErrorPromise,
     ])
     // Ensure all queued prompt responses have been sent
@@ -2418,18 +2418,33 @@ async function* executeHooks({
       }
 
       // Try JSON parsing first
-      const { json, plainText, validationError } = parseHookOutput(
-        result.stdout,
-      )
+      const { json, plainText, validationError, incompleteError } = parseCommandHookOutput(result, hookEvent)
+      if (incompleteError && blockingIncompleteHookEvents.has(hookEvent)) {
+        emitHookResponse({
+          hookId, hookName, hookEvent, stdout: result.stdout, stderr: incompleteError,
+          output: result.output, exitCode: result.status, outcome: 'error',
+        })
+        yield {
+          blockingError: {
+            command: hook.command,
+            blockingError: `[${hook.command}]: ${incompleteError}`,
+            suppressOriginalPrompt: true,
+          },
+          outcome: 'blocking' as const,
+          hook,
+        }
+        return
+      }
 
-      if (validationError) {
+      if (validationError || incompleteError) {
+        const error = incompleteError ?? `JSON validation failed: ${validationError}`
         emitHookResponse({
           hookId,
           hookName,
           hookEvent,
           output: result.output,
           stdout: result.stdout,
-          stderr: `JSON validation failed: ${validationError}`,
+          stderr: error,
           exitCode: 1,
           outcome: 'error',
         })
@@ -2439,7 +2454,7 @@ async function* executeHooks({
             hookName,
             toolUseID,
             hookEvent,
-            stderr: `JSON validation failed: ${validationError}`,
+            stderr: error,
             stdout: result.stdout,
             exitCode: 1,
             command: hookCommand,
@@ -2451,7 +2466,7 @@ async function* executeHooks({
         return
       }
 
-      if (json) {
+      if (json && !(result.status === 2 && result.stdioIncomplete && isAsyncHookJSONOutput(json))) {
         // Async responses were already backgrounded during execution
         if (isAsyncHookJSONOutput(json)) {
           yield {
@@ -2580,6 +2595,7 @@ async function* executeHooks({
         yield {
           blockingError: {
             blockingError: `[${hook.command}]: ${result.stderr || 'No stderr output'}`,
+            ...(result.stdioIncomplete && { suppressOriginalPrompt: true }),
             command: hook.command,
           },
           outcome: 'blocking' as const,
@@ -3226,7 +3242,15 @@ async function executeHooksOutsideREPL({
         )
 
         // Parse JSON for any messages to print out.
-        const { json, validationError } = parseHookOutput(result.stdout)
+        const { json, validationError, incompleteError } = parseCommandHookOutput(result, hookEvent)
+        if (incompleteError) {
+          return {
+            command: hook.command,
+            succeeded: false,
+            output: incompleteError,
+            blocked: blockingIncompleteHookEvents.has(hookEvent),
+          }
+        }
         if (validationError) {
           // Validation error is logged via logForDebugging and returned in output
           throw new Error(validationError)

@@ -198,11 +198,12 @@ export async function processUserInput({
         messages: [
           // TODO: Make this an attachment message
           createSystemMessage(
-            `${blockingMessage}\n\nOriginal prompt: ${input}`,
+            hookResult.blockingError.suppressOriginalPrompt ? blockingMessage : `${blockingMessage}\n\nOriginal prompt: ${input}`,
             'warning',
           ),
         ],
         shouldQuery: false,
+        ...(hookResult.blockingError.suppressOriginalPrompt && { resultText: blockingMessage }),
         allowedTools: result.allowedTools,
       }
     }

@@ -175,7 +175,7 @@ export const hookJSONOutputSchema = lazySchema(() => {
 })
 
 // Infer the TypeScript type from the schema
-type SchemaHookJSONOutput = z.infer<ReturnType<typeof hookJSONOutputSchema>>
+export type SchemaHookJSONOutput = z.infer<ReturnType<typeof hookJSONOutputSchema>>
 
 // Type guard function to check if response is sync
 export function isSyncHookJSONOutput(
