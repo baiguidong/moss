@@ -335,6 +335,20 @@ api.runSessionInteractionReview = async () => {
   click('发送'); await delay();
   assert(interactions.at(-1).kind === 'steer' && interactions.at(-1).details.files[0].path === '/workspace/report.txt', 'Attachment did not enter the current-task supplement');
   passed.push('运行中附件随同补充发送，不要求客户选择发送方式');
+  const composer = document.querySelector<HTMLTextAreaElement>('[data-session-composer-input]')!;
+  for (const flags of [{ isComposing: true }, { keyCode: 229 }, { repeat: true },
+    { ctrlKey: true }, { metaKey: true }, { altKey: true }, { shiftKey: true }]) {
+    const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true, ...flags });
+    composer.dispatchEvent(event);
+    assert(!event.defaultPrevented && mainStops === 0, 'Escape interrupted the task: ' + JSON.stringify(flags));
+  }
+  const handled = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+  handled.preventDefault();
+  composer.dispatchEvent(handled);
+  assert(mainStops === 0, 'An already handled Escape interrupted the task');
+  composer.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+  assert(mainStops === 1, 'Plain Escape should stop the running task once');
+  passed.push('输入法候选和修饰键 Esc 保留当前任务，单按 Esc 仍停止任务');
   render(<InteractionHarness key="screenshot" busy={false} text="主任务继续处理，保留这段草稿" />); await delay();
   await openSideQuestion(); sideInput('这一步为什么这样处理？'); await delay(); click('发送侧问'); await delay(); api.finishSideQuestion(); await delay();
   return passed;

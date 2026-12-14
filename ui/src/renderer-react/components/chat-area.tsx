@@ -1534,6 +1534,9 @@ export function ComposerPanel({
               }
             }
             if (event.key === "Escape" && loading && onStop) {
+              if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229 ||
+                event.defaultPrevented || event.repeat ||
+                event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
               event.preventDefault();
               onStop();
               return;
