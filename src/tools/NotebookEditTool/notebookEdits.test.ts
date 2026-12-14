@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, rm, utimes, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { ToolUseContext } from '../../Tool.js'
@@ -56,6 +56,7 @@ test('Read and NotebookEdit preserve UTF-8 BOM notebooks', async () => {
 test('editing preserves the presence and style of the final notebook newline', async () => {
   for (const ending of ['', '\n', '\r\n']) {
     await writeFile(path, JSON.stringify(JSON.parse(notebook()), null, 1).replaceAll('\n', ending || '\n') + ending)
+    context.readFileState.clear()
     await edit()
     const raw = await readFile(path, 'utf8')
     expect(raw.match(/(?:\r?\n)*$/)?.[0]).toBe(ending)
@@ -66,6 +67,36 @@ test('the tool result reports the original Markdown type when the model omits it
   await writeFile(path, notebook())
   expect((await edit()).data.cell_type).toBe('markdown')
   expect((await edit('code')).data.cell_type).toBe('code')
+})
+
+test('refuses an edit when the notebook changes after validation', async () => {
+  const original = notebook()
+  await writeFile(path, original)
+  context.readFileState.set(path, { content: original, timestamp: Date.now(), offset: undefined, limit: undefined })
+  const input = { notebook_path: path, cell_id: 'cell-0', new_source: 'agent edit' }
+  expect(await NotebookEditTool.validateInput!(input, context)).toEqual({ result: true })
+  const changed = JSON.parse(original)
+  changed.cells.unshift({ cell_type: 'markdown', id: 'neighbour', metadata: {}, source: 'user cell' })
+  await writeFile(path, JSON.stringify(changed))
+  const later = new Date(Date.now() + 2000)
+  await utimes(path, later, later)
+  await expect(NotebookEditTool.call(input, context, hasPermissionsToUseTool, createAssistantMessage({ content: [] })))
+    .rejects.toThrow('File has been modified since read')
+  expect(JSON.parse(await readFile(path, 'utf8'))).toEqual(changed)
+})
+
+test('refuses deletion when the named cell disappeared even with the same timestamp', async () => {
+  await writeFile(path, notebook())
+  const input = { notebook_path: path, cell_id: 'original', edit_mode: 'delete' as const, new_source: '' }
+  const future = Date.now() + 5000
+  context.readFileState.set(path, { content: notebook(), timestamp: future, offset: undefined, limit: undefined })
+  expect(await NotebookEditTool.validateInput!(input, context)).toEqual({ result: true })
+  const changed = notebook({ id: 'other' })
+  await writeFile(path, changed)
+  await utimes(path, future / 1000, future / 1000)
+  await expect(NotebookEditTool.call(input, context, hasPermissionsToUseTool, createAssistantMessage({ content: [] })))
+    .rejects.toThrow('Cell with ID "original" not found')
+  expect(await readFile(path, 'utf8')).toBe(changed)
 })
 
 test('deleting a Markdown cell reports its stored type even if the input says code', async () => {

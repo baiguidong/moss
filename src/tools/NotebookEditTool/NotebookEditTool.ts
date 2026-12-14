@@ -84,7 +84,34 @@ type OutputSchema = ReturnType<typeof outputSchema>
 
 export type Output = z.infer<OutputSchema>
 
-class NotebookAttachmentError extends Error {}
+const NOTEBOOK_CHANGED_ERROR =
+  'File has been modified since read, either by the user or by a linter. Read it again before attempting to write it.'
+
+class NotebookEditError extends Error {}
+
+function resolveCellIndex(
+  cells: NotebookCell[],
+  cellId: string | undefined,
+  editMode: 'insert' | 'replace' | 'delete' | undefined,
+): number | { result: false; message: string; errorCode: number } {
+  if (!cellId) {
+    return editMode === 'insert' ? 0 : {
+      result: false, message: 'Cell ID must be specified when not inserting a new cell.', errorCode: 7,
+    }
+  }
+  let index = cells.findIndex(cell => cell.id === cellId)
+  if (index === -1) {
+    const positionalIndex = parseCellId(cellId)
+    if (positionalIndex === undefined) {
+      return { result: false, message: `Cell with ID "${cellId}" not found in notebook.`, errorCode: 8 }
+    }
+    if (!cells[positionalIndex]) {
+      return { result: false, message: `Cell with index ${positionalIndex} does not exist in notebook.`, errorCode: 7 }
+    }
+    index = positionalIndex
+  }
+  return editMode === 'insert' ? index + 1 : index
+}
 
 export const NotebookEditTool = buildTool({
   name: NOTEBOOK_EDIT_TOOL_NAME,
@@ -221,8 +248,7 @@ export const NotebookEditTool = buildTool({
     if (getFileModificationTime(fullPath) > readTimestamp.timestamp) {
       return {
         result: false,
-        message:
-          'File has been modified since read, either by the user or by a linter. Read it again before attempting to write it.',
+        message: NOTEBOOK_CHANGED_ERROR,
         errorCode: 10,
       }
     }
@@ -256,40 +282,8 @@ export const NotebookEditTool = buildTool({
         return { result:false, message:'Read the target notebook cell before editing it.', errorCode:9 }
       }
     }
-    if (!cell_id) {
-      if (edit_mode !== 'insert') {
-        return {
-          result: false,
-          message: 'Cell ID must be specified when not inserting a new cell.',
-          errorCode: 7,
-        }
-      }
-    } else {
-      // First try to find the cell by its actual ID
-      const cellIndex = notebook.cells.findIndex(cell => cell.id === cell_id)
-
-      if (cellIndex === -1) {
-        // If not found, try to parse as a numeric index (cell-N format)
-        const parsedCellIndex = parseCellId(cell_id)
-        if (parsedCellIndex !== undefined) {
-          if (!notebook.cells[parsedCellIndex]) {
-            return {
-              result: false,
-              message: `Cell with index ${parsedCellIndex} does not exist in notebook.`,
-              errorCode: 7,
-            }
-          }
-        } else {
-          return {
-            result: false,
-            message: `Cell with ID "${cell_id}" not found in notebook.`,
-            errorCode: 8,
-          }
-        }
-      }
-    }
-
-    return { result: true }
+    const index = resolveCellIndex(notebook.cells, cell_id, edit_mode)
+    return typeof index === 'number' ? { result: true } : index
   },
   async call(
     {
@@ -338,34 +332,13 @@ export const NotebookEditTool = buildTool({
         }
       }
 
-      let cellIndex
-      if (!cell_id) {
-        cellIndex = 0 // Default to inserting at the beginning if no cell_id is provided
-      } else {
-        // First try to find the cell by its actual ID
-        cellIndex = notebook.cells.findIndex(cell => cell.id === cell_id)
-
-        // If not found, try to parse as a numeric index (cell-N format)
-        if (cellIndex === -1) {
-          const parsedCellIndex = parseCellId(cell_id)
-          if (parsedCellIndex !== undefined) {
-            cellIndex = parsedCellIndex
-          }
-        }
-
-        if (originalEditMode === 'insert') {
-          cellIndex += 1 // Insert after the cell with this ID
-        }
+      const lastRead = readFileState.get(fullPath)
+      if (lastRead && getFileModificationTime(fullPath) > lastRead.timestamp) {
+        throw new NotebookEditError(NOTEBOOK_CHANGED_ERROR)
       }
-
-      // Convert replace to insert if trying to replace one past the end
-      let edit_mode = originalEditMode
-      if (edit_mode === 'replace' && cellIndex === notebook.cells.length) {
-        edit_mode = 'insert'
-        if (!cell_type) {
-          cell_type = 'code' // Default to code if no cell_type specified
-        }
-      }
+      const edit_mode = originalEditMode ?? 'replace'
+      const cellIndex = resolveCellIndex(notebook.cells, cell_id, edit_mode)
+      if (typeof cellIndex !== 'number') throw new NotebookEditError(cellIndex.message)
 
       const language = notebook.metadata.language_info?.name ?? 'python'
       let new_cell_id = undefined
@@ -408,12 +381,12 @@ export const NotebookEditTool = buildTool({
         notebook.cells.splice(cellIndex, 0, new_cell)
       } else {
         // Find the specified cell
-        const targetCell = notebook.cells[cellIndex]! // validateInput ensures cell_number is in bounds
+        const targetCell = notebook.cells[cellIndex]!
         const nextType = cell_type ?? targetCell.cell_type
         editedCellType = nextType
         if (nextType === 'code' && targetCell.cell_type !== 'code') {
           if (Object.keys(targetCell.attachments ?? {}).length) {
-            throw new NotebookAttachmentError(
+            throw new NotebookEditError(
               'The notebook was not changed: this cell has attachments and a code cell cannot hold them. Insert a new code cell or edit the existing Markdown cell.',
             )
           }
@@ -458,7 +431,7 @@ export const NotebookEditTool = buildTool({
         data,
       }
     } catch (error) {
-      if (error instanceof NotebookAttachmentError) throw error
+      if (error instanceof NotebookEditError) throw error
       if (error instanceof Error) {
         const data = {
           new_source,
