@@ -14,6 +14,7 @@ import type {
   NotebookOutputImage,
 } from '../types/notebook.js'
 import { getFsImplementation } from './fsOperations.js'
+import { sniffImageFormat } from './imageResizer.js'
 import { expandPath } from './path.js'
 import { jsonParse } from './slowOperations.js'
 
@@ -41,19 +42,12 @@ function processOutputText(text: string | string[] | undefined): string {
 function extractImage(
   data: Record<string, unknown>,
 ): NotebookOutputImage | undefined {
-  if (typeof data['image/png'] === 'string') {
-    return {
-      image_data: data['image/png'].replace(/\s/g, ''),
-      media_type: 'image/png',
-    }
-  }
-  if (typeof data['image/jpeg'] === 'string') {
-    return {
-      image_data: data['image/jpeg'].replace(/\s/g, ''),
-      media_type: 'image/jpeg',
-    }
-  }
-  return undefined
+  const raw = typeof data['image/png'] === 'string' ? data['image/png'] : data['image/jpeg']
+  if (typeof raw !== 'string') return undefined
+  const image_data = raw.replace(/\s/g, '')
+  // The first 16 base64 characters cover every supported signature (up to 12 bytes).
+  const media_type = sniffImageFormat(Buffer.from(image_data.slice(0, 16), 'base64'))
+  return media_type ? { image_data, media_type } : undefined
 }
 
 function processOutput(output: NotebookCellOutput | null) {

@@ -39,3 +39,16 @@ test('null output preserves adjacent results and errors render with or without a
     type: 'text', text: expect.stringContaining('Error: first\n\nError: second\none\ntwo\n\nOutputs of an unknown type are not shown.'),
   })
 })
+
+test('notebook image blocks use the signature, preserve the payload, and skip unrecognized data', async () => {
+  for (const [hex, mime] of [
+    ['ffd8ff00', 'image/jpeg'], ['89504e47', 'image/png'], ['474946383961', 'image/gif'],
+    ['524946460000000057454250', 'image/webp'], ['474946387878', undefined], ['00000000', undefined],
+  ] as const) {
+    const payload = Buffer.from(hex, 'hex').toString('base64')
+    const { blocks } = await readOutputs([{ output_type: 'display_data', data: { 'image/png': '\n' + payload } }])
+    const images = blocks.filter(block => block.type === 'image')
+    if (mime) expect(images).toMatchObject([{ source: { media_type: mime, data: payload } }])
+    else expect(images).toHaveLength(0)
+  }
+})

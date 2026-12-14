@@ -769,54 +769,21 @@ async function createUltraCompressedJPEG(
   )
 }
 
-/**
- * Detect image format from a buffer using magic bytes
- * @param buffer Buffer containing image data
- * @returns Media type string (e.g., 'image/png', 'image/jpeg') or 'image/png' as default
- */
+/** Recognize the header of a supported image without assuming a default format. */
+export function sniffImageFormat(buffer: Buffer): ImageMediaType | undefined {
+  if (buffer.length < 4) return undefined
+  const header = buffer.readUInt32BE(0)
+  if (header === 0x89504e47) return 'image/png'
+  if (header >>> 8 === 0xffd8ff) return 'image/jpeg'
+  if (header === 0x47494638 && buffer[5] === 0x61 && (buffer[4] === 0x37 || buffer[4] === 0x39)) return 'image/gif'
+  if (header === 0x52494646 && buffer.length >= 12 && buffer.readUInt32BE(8) === 0x57454250) return 'image/webp'
+  return undefined
+}
+
 export function detectImageFormatFromBuffer(buffer: Buffer): ImageMediaType {
-  if (buffer.length < 4) return 'image/png' // default
-
-  // Check PNG signature
-  if (
-    buffer[0] === 0x89 &&
-    buffer[1] === 0x50 &&
-    buffer[2] === 0x4e &&
-    buffer[3] === 0x47
-  ) {
-    return 'image/png'
-  }
-
-  // Check JPEG signature (FFD8FF)
-  if (buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) {
-    return 'image/jpeg'
-  }
-
-  // Check GIF signature (GIF87a or GIF89a)
-  if (buffer[0] === 0x47 && buffer[1] === 0x49 && buffer[2] === 0x46) {
-    return 'image/gif'
-  }
-
-  // Check WebP signature (RIFF....WEBP)
-  if (
-    buffer[0] === 0x52 &&
-    buffer[1] === 0x49 &&
-    buffer[2] === 0x46 &&
-    buffer[3] === 0x46
-  ) {
-    if (
-      buffer.length >= 12 &&
-      buffer[8] === 0x57 &&
-      buffer[9] === 0x45 &&
-      buffer[10] === 0x42 &&
-      buffer[11] === 0x50
-    ) {
-      return 'image/webp'
-    }
-  }
-
-  // Default to PNG if unknown
-  return 'image/png'
+  // Existing image and clipboard callers accept a partial GIF header and default to PNG.
+  if (buffer.length >= 4 && buffer.readUInt32BE(0) === 0x47494638) return 'image/gif'
+  return sniffImageFormat(buffer) ?? 'image/png'
 }
 
 /**
