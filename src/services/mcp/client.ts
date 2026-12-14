@@ -1717,6 +1717,7 @@ export const fetchToolsForClient = memoizeWithLRU(
                     client: connectedClient,
                     clientConnection: client,
                     tool: tool.name,
+                    hasResultSizeAnnotation,
                     args,
                     meta,
                     signal: context.abortController.signal,
@@ -2565,12 +2566,16 @@ export async function processMCPResult(
   result: unknown,
   tool: string, // Tool name for validation (e.g., "search")
   name: string, // Server name for IDE check and transformation (e.g., "slack")
+  hasResultSizeAnnotation = false,
 ): Promise<MCPToolResult> {
   const { content, type, schema } = await transformMCPResult(result, tool, name)
 
   // IDE tools are not going to the model directly, so we don't need to
   // handle large output.
   if (name === 'ide') {
+    return content
+  }
+  if (hasResultSizeAnnotation && !contentContainsImages(content)) {
     return content
   }
 
@@ -2667,6 +2672,7 @@ export async function callMCPToolWithUrlElicitationRetry({
   onProgress,
   callToolFn = callMCPTool,
   handleElicitation,
+  hasResultSizeAnnotation = false,
 }: {
   client: ConnectedMCPServer
   clientConnection: MCPServerConnection
@@ -2676,15 +2682,9 @@ export async function callMCPToolWithUrlElicitationRetry({
   signal: AbortSignal
   setAppState: (f: (prev: AppState) => AppState) => void
   onProgress?: (data: MCPProgress) => void
+  hasResultSizeAnnotation?: boolean
   /** Injectable for testing. Defaults to callMCPTool. */
-  callToolFn?: (opts: {
-    client: ConnectedMCPServer
-    tool: string
-    args: Record<string, unknown>
-    meta?: Record<string, unknown>
-    signal: AbortSignal
-    onProgress?: (data: MCPProgress) => void
-  }) => Promise<MCPToolCallResult>
+  callToolFn?: typeof callMCPTool
   /** Handler for URL elicitations when no hook handles them.
    * In print/SDK mode, delegates to structuredIO. In REPL, falls back to queue. */
   handleElicitation?: (
@@ -2699,6 +2699,7 @@ export async function callMCPToolWithUrlElicitationRetry({
       return await callToolFn({
         client: connectedClient,
         tool,
+        hasResultSizeAnnotation,
         args,
         meta,
         signal,
@@ -2893,6 +2894,7 @@ async function callMCPTool({
   meta,
   signal,
   onProgress,
+  hasResultSizeAnnotation = false,
 }: {
   client: ConnectedMCPServer
   tool: string
@@ -2900,6 +2902,7 @@ async function callMCPTool({
   meta?: Record<string, unknown>
   signal: AbortSignal
   onProgress?: (data: MCPProgress) => void
+  hasResultSizeAnnotation?: boolean
 }): Promise<{
   content: MCPToolResult
   _meta?: Record<string, unknown>
@@ -3051,7 +3054,7 @@ async function callMCPTool({
       })
     }
 
-    const content = await processMCPResult(result, tool, name)
+    const content = await processMCPResult(result, tool, name, hasResultSizeAnnotation)
     return {
       content,
       _meta: result._meta as Record<string, unknown> | undefined,

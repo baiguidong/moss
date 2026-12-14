@@ -1,8 +1,9 @@
-import { expect, test } from 'bun:test'
+import { expect, spyOn, test } from 'bun:test'
 import { DEFAULT_MAX_RESULT_SIZE_CHARS } from '../../constants/toolLimits.js'
 import { MCPTool } from '../../tools/MCPTool/MCPTool.js'
 import { getPersistenceThreshold } from '../../utils/toolResultStorage.js'
-import { fetchToolsForClient } from './client.js'
+import * as tokenEstimation from '../tokenEstimation.js'
+import { fetchToolsForClient, processMCPResult } from './client.js'
 
 test('MCP tool discovery validates result size annotations and caps the persistence threshold at 500,000', async () => {
   const cases = [
@@ -24,5 +25,22 @@ test('MCP tool discovery validates result size annotations and caps the persiste
     expect(tool.maxResultSizeChars).toBe(expected ?? MCPTool.maxResultSizeChars)
     expect(getPersistenceThreshold(tool.name, tool.maxResultSizeChars, tool.persistenceThresholdCeiling))
       .toBe(expected ?? DEFAULT_MAX_RESULT_SIZE_CHARS)
+  }
+})
+
+test('annotated text results reach character-based persistence without a token-count request', async () => {
+  using counter = spyOn(tokenEstimation, 'countMessagesTokensWithAPI').mockResolvedValue(1)
+  const originalLimit = process.env.MAX_MCP_OUTPUT_TOKENS
+  process.env.MAX_MCP_OUTPUT_TOKENS = '100'
+  try {
+    const result = { content: [{ type: 'text' as const, text: 'sample text '.repeat(1_000) }] }
+    const output = await processMCPResult(result, 'sample', 'local', true)
+    expect(output).toEqual(result.content)
+    expect(counter).not.toHaveBeenCalled()
+    await processMCPResult(result, 'sample', 'local')
+    expect(counter).toHaveBeenCalledTimes(1)
+  } finally {
+    if (originalLimit === undefined) delete process.env.MAX_MCP_OUTPUT_TOKENS
+    else process.env.MAX_MCP_OUTPUT_TOKENS = originalLimit
   }
 })
