@@ -56,8 +56,8 @@ function extractImage(
   return undefined
 }
 
-function processOutput(output: NotebookCellOutput) {
-  switch (output.output_type) {
+function processOutput(output: NotebookCellOutput | null) {
+  switch (output?.output_type) {
     case 'stream':
       return {
         output_type: output.output_type,
@@ -74,7 +74,7 @@ function processOutput(output: NotebookCellOutput) {
       return {
         output_type: output.output_type,
         text: processOutputText(
-          `${output.ename}: ${output.evalue}\n${output.traceback.join('\n')}`,
+          `${output.ename}: ${output.evalue}${output.traceback?.length ? '\n' + output.traceback.join('\n') : ''}`,
         ),
       }
   }

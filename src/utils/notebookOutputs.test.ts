@@ -29,3 +29,13 @@ test('unknown notebook outputs retain known output and add one notice per affect
     type: 'text', text: '<cell id="example">example()</cell id="example">\n\nknown\n\nOutputs of an unknown type are not shown.',
   })
 })
+
+test('null output preserves adjacent results and errors render with or without a traceback', async () => {
+  const { blocks } = await readOutputs([
+    null, { output_type: 'error', ename: 'Error', evalue: 'first' },
+    { output_type: 'error', ename: 'Error', evalue: 'second', traceback: ['one', 'two'] },
+  ])
+  expect(blocks[0]).toMatchObject({
+    type: 'text', text: expect.stringContaining('Error: first\n\nError: second\none\ntwo\n\nOutputs of an unknown type are not shown.'),
+  })
+})
