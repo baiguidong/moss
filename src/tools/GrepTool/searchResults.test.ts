@@ -139,7 +139,7 @@ test('rooted globs in a subdirectory still respect workspace read exclusions', a
   const { data } = await runWithCwdOverride(root, () =>
     GrepTool.call({ pattern: 'needle', path: dir, glob: './*.ts' }, ctx,
       hasPermissionsToUseTool, createAssistantMessage({ content: [] })))
-  expect(data.filenames).toEqual(['src/visible.ts'])
+  expect(data.filenames).toEqual([join('src', 'visible.ts')])
 })
 
 test('count and content paginate in path order, preserving lines, context and CRLF', async () => {
@@ -167,4 +167,14 @@ test('a late binary notice keeps earlier matches on the same page', async () => 
   const { data } = await grep(root, { pattern: 'needle', glob: '*.data', output_mode: 'content' })
   expect(data.content).toContain('late.data:1:needle')
   expect(data.content).toContain('late.data:binary file matches')
+})
+
+test('zero symmetric context leaves explicit sides active and positive context takes precedence', async () => {
+  const root = await fixture()
+  await writeFile(join(root, 'ctx.log'), 'before\r\nmatch\r\nafter\r\n')
+  const input = { pattern: 'match', glob: 'ctx.log', output_mode: 'content' }
+  for (const options of [{ '-C': 0, '-A': 1, '-B': 1 }, { context: 0, '-C': 1, '-A': 0 }]) {
+    const { data } = await grep(root, { ...input, ...options })
+    expect(data.content).toBe('ctx.log-1-before\nctx.log:2:match\nctx.log-3-after')
+  }
 })

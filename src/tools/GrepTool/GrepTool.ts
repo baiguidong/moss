@@ -387,19 +387,13 @@ export const GrepTool = buildTool({
       args.push('-n')
     }
 
-    // Add context flags (-C/context takes precedence over context_before/context_after)
     if (output_mode === 'content' && !only_matching) {
-      if (context !== undefined) {
-        args.push('-C', context.toString())
-      } else if (context_c !== undefined) {
-        args.push('-C', context_c.toString())
-      } else {
-        if (context_before !== undefined) {
-          args.push('-B', context_before.toString())
-        }
-        if (context_after !== undefined) {
-          args.push('-A', context_after.toString())
-        }
+      const symmetric = context || (context_c ?? context)
+      if (symmetric !== undefined) args.push('-C', String(symmetric))
+      // Positive symmetric context takes precedence. A zero leaves either side configurable.
+      if (!symmetric) {
+        if (context_before !== undefined) args.push('-B', String(context_before))
+        if (context_after !== undefined) args.push('-A', String(context_after))
       }
     }
 
