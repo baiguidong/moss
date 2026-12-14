@@ -273,7 +273,7 @@ const outputSchema = lazySchema(() => {
           .describe('Number of lines in the returned content'),
         startLine: z.number().describe('The starting line number'),
         totalLines: z.number().describe('Total number of lines in the file'),
-        encodingIssue: z.enum(['invalidUtf8']).optional(),
+        encodingIssue: z.enum(['invalidUtf8', 'oddUtf16']).optional(),
         truncatedByTokenCap: z.literal(true).optional().describe('Only a first page of the requested text fit in the context budget'),
         truncatedFirstLine: z.literal(true).optional().describe('The returned line is incomplete'),
       }),
@@ -705,6 +705,9 @@ export const FileReadTool = buildTool({
           content =
             memoryFileFreshnessPrefix(data) +
             formatFileLines(data.file) +
+            (data.file.encodingIssue === 'oddUtf16'
+              ? '\n\n[This UTF-16LE file has an odd number of bytes. Its final byte is not shown. Edit will refuse it until its length is fixed; Write can replace it.]'
+              : '') +
             (data.file.encodingIssue === 'invalidUtf8'
               ? '\n\n[This file is not valid UTF-8. Undecodable bytes appear as U+FFFD. Edit and Write will refuse it. Preserve its encoding or ask before converting it.]'
               : '') +

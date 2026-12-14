@@ -37,6 +37,7 @@
 //     that fits; sets truncatedByBytes in the result.  Never throws.
 // ---------------------------------------------------------------------------
 
+import { textFileEncoding } from './textFileEncoding.js'
 import { isUtf8 } from 'node:buffer'
 import { createReadStream, fstat } from 'fs'
 import { stat as fsStat, readFile } from 'fs/promises'
@@ -47,7 +48,7 @@ const FAST_PATH_MAX_SIZE = 10 * 1024 * 1024 // 10 MB
 
 export type ReadFileRangeResult = {
   content: string
-  encodingIssue?: 'invalidUtf8'
+  encodingIssue?: 'invalidUtf8' | 'oddUtf16'
   lineCount: number
   totalLines: number
   totalBytes: number
@@ -106,14 +107,16 @@ export async function readFileInRange(
     }
 
     const bytes = await readFile(filePath, { signal })
+    const encoding = textFileEncoding(bytes)
     const result = readFileInRangeFast(
-      bytes.toString('utf8'),
+      bytes.toString(encoding),
       stats.mtimeMs,
       offset,
       maxLines,
       truncateOnByteLimit ? maxBytes : undefined,
     )
-    if (!isUtf8(bytes)) result.encodingIssue = 'invalidUtf8'
+    if (encoding === 'utf16le' && bytes.length % 2 !== 0) result.encodingIssue = 'oddUtf16'
+    if (encoding === 'utf8' && !isUtf8(bytes)) result.encodingIssue = 'invalidUtf8'
     return result
   }
 
@@ -219,6 +222,8 @@ type StreamState = {
   currentLineIndex: number
   selectedLines: string[]
   partial: string
+  prefix?: Buffer
+  encoding?: ReturnType<typeof textFileEncoding>
   decoder: TextDecoder
   validator?: TextDecoder
   isFirstChunk: boolean
@@ -243,6 +248,19 @@ function truncateSelection(state: StreamState, line: string, maxBytes: number): 
 
 function streamOnData(this: StreamState, bytes: Buffer): void {
   this.totalBytesRead += bytes.length
+  if (!this.encoding) {
+    if (this.prefix) bytes = Buffer.concat([this.prefix, bytes])
+    if (bytes.length === 1 && bytes[0] === 0xff) {
+      this.prefix = bytes
+      return
+    }
+    this.prefix = undefined
+    this.encoding = textFileEncoding(bytes)
+    if (this.encoding === 'utf16le') {
+      this.decoder = new TextDecoder('utf-16le', { ignoreBOM: true })
+      this.validator = undefined
+    }
+  }
   try {
     this.validator?.decode(bytes, { stream: true })
   } catch {
@@ -331,12 +349,18 @@ function consumeText(this: StreamState, chunk: string): void {
 }
 
 function streamOnEnd(this: StreamState): void {
+  if (this.prefix) {
+    this.validator = undefined
+    consumeText.call(this, this.decoder.decode(this.prefix, { stream: true }))
+  }
+  const oddUtf16 = this.encoding === 'utf16le' && this.totalBytesRead % 2 !== 0
   try {
     this.validator?.decode()
   } catch {
     this.validator = undefined
   }
-  consumeText.call(this, this.decoder.decode())
+  const tail = this.decoder.decode()
+  consumeText.call(this, oddUtf16 ? tail.replace(/\uFFFD$/, '') : tail)
   let line = this.partial
   if (line.endsWith('\r')) {
     line = line.slice(0, -1)
@@ -364,7 +388,8 @@ function streamOnEnd(this: StreamState): void {
   this.mtimeReady.then(mtimeMs => {
     this.resolve({
       content,
-      ...(!this.validator && { encodingIssue: 'invalidUtf8' as const }),
+      ...(oddUtf16 && { encodingIssue: 'oddUtf16' as const }),
+      ...(this.encoding !== 'utf16le' && !this.validator && { encodingIssue: 'invalidUtf8' as const }),
       lineCount: this.selectedLines.length,
       totalLines: this.currentLineIndex,
       totalBytes: this.totalBytesRead,

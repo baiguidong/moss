@@ -66,7 +66,7 @@ export function readFileSyncWithMetadata(filePath: string, intent?: 'edit' | 'wr
 
   const bytes = fs.readFileBytesSync(resolvedPath)
   const encoding = textFileEncoding(bytes)
-  if (intent) assertWritableText(bytes, encoding)
+  if (intent) assertWritableText(bytes, encoding, intent)
   const raw = bytes.toString(encoding)
   // Detect line endings from the raw head before CRLF normalization erases
   // the distinction. 4096 code units is ≥ detectLineEndings's 4096-byte

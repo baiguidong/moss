@@ -289,7 +289,8 @@ export const FileWriteTool = buildTool({
       // the old file's line endings (or sampled the repo via ripgrep for new
       // files), which silently corrupted e.g. bash scripts with \r on Linux when
       // overwriting a CRLF file or when binaries in cwd poisoned the repo sample.
-      writeTextContent(fullFilePath, content, enc, 'LF')
+      const encodedContent = enc === 'utf16le' && !content.startsWith('\uFEFF') ? '\uFEFF' + content : content
+      writeTextContent(fullFilePath, encodedContent, enc, 'LF')
 
       // Notify LSP servers about file modification (didChange) and save (didSave)
       const lspManager = getLspServerManager()
