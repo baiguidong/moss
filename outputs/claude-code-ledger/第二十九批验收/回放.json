@@ -1,0 +1,3245 @@
+{
+  "officialChangelogCommit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 910,
+      "id": "CC-139-446276fda1",
+      "version": "2.1.139",
+      "official": "Added agent view (Research Preview): a single list of every Claude Code session — running, blocked on you, or done. Run `claude agents` to get started. See https://code.claude.com/docs/en/agent-view",
+      "lines": [
+        9787
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 976,
+      "id": "CC-141-72b27ec121",
+      "version": "2.1.141",
+      "official": "Added `claude agents --cwd <path>` to scope the session list to a directory",
+      "lines": [
+        9710
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 987,
+      "id": "CC-141-4d1b142835",
+      "version": "2.1.141",
+      "official": "Fixed `claude agents` showing the agent-type list instead of the dashboard when launched through a wrapper that adds flags",
+      "lines": [
+        9721
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1034,
+      "id": "CC-142-1f0bc67eaa",
+      "version": "2.1.142",
+      "official": "Added new `claude agents` flags: `--add-dir`, `--settings`, `--mcp-config`, `--plugin-dir`, `--permission-mode`, `--model`, `--effort`, and `--dangerously-skip-permissions` to configure dispatched background sessions",
+      "lines": [
+        9680
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1078,
+      "id": "CC-143-6161ec4cdd",
+      "version": "2.1.143",
+      "official": "`claude agents` now accepts `--add-dir`, `--settings`, `--mcp-config`, and `--plugin-dir` and applies them to the dashboard and to background sessions dispatched from it",
+      "lines": [
+        9664
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1079,
+      "id": "CC-143-13baff2014",
+      "version": "2.1.143",
+      "official": "`claude agents` accepts `--permission-mode`, `--model`, `--effort`, and `--dangerously-skip-permissions` to set defaults for sessions dispatched from the view",
+      "lines": [
+        9665
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1090,
+      "id": "CC-143-02bf4fb093",
+      "version": "2.1.143",
+      "official": "Fixed `claude agents --allow-dangerously-skip-permissions` defaulting dispatched sessions to bypass mode instead of making it available in the permission cycle",
+      "lines": [
+        9676
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1130,
+      "id": "CC-144-c556f7ffe9",
+      "version": "2.1.144",
+      "official": "`claude agents` / `--bg` rejection messages now name the specific gate (non-TTY, env var, or setting) instead of a generic message",
+      "lines": [
+        9630
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1141,
+      "id": "CC-145-3b0c491817",
+      "version": "2.1.145",
+      "official": "Added `claude agents --json` to list live Claude sessions as JSON for scripting (tmux-resurrect, status bars, session pickers)",
+      "lines": [
+        9568
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1269,
+      "id": "CC-153-f10e59f5c2",
+      "version": "2.1.153",
+      "official": "Fixed `claude agents` and `claude --bg` running on a stale daemon started before binary-takeover support, even after upgrading",
+      "lines": [
+        9435
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1297,
+      "id": "CC-154-4cfa10aa98",
+      "version": "2.1.154",
+      "official": "`claude agents`: type `! <command>` to run a shell command as a background session you can attach to and detach from. Also available as `claude --bg --exec '<command>'`",
+      "lines": [
+        9380
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1338,
+      "id": "CC-157-ce19f8ff3c",
+      "version": "2.1.157",
+      "official": "`claude agents`: the `agent` field in `settings.json` is now honored for dispatched sessions, with `--agent <name>` to override it",
+      "lines": [
+        9336
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1418,
+      "id": "CC-162-83d0e7d431",
+      "version": "2.1.162",
+      "official": "`claude agents --json` now includes `waitingFor` showing what a waiting session is blocked on (e.g. permission prompt)",
+      "lines": [
+        9239
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1499,
+      "id": "CC-169-69c8122d43",
+      "version": "2.1.169",
+      "official": "Fixed `claude agents --json` omitting blocked and just-dispatched background sessions; added `--all` to include completed sessions, plus new `id` and `state` fields",
+      "lines": [
+        9156
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1874,
+      "id": "CC-200-5251bac577",
+      "version": "2.1.200",
+      "official": "Fixed `claude agents --plugin-dir <dir>` not showing the plugin's agents and skills in the agent view when the flag is placed after `agents`",
+      "lines": [
+        8725
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2019,
+      "id": "CC-208-8135aadf4a",
+      "version": "2.1.208",
+      "official": "Fixed background-session attach failing permanently (\"Couldn't start the background daemon\") after an update replaced the binary a running `claude agents` process was launched from",
+      "lines": [
+        8521
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2073,
+      "id": "CC-210-086cb85d73",
+      "version": "2.1.210",
+      "official": "Fixed `claude agents --effort ultracode` not reaching dispatched sessions; the value was silently dropped",
+      "lines": [
+        8491
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3107,
+      "id": "CC-257-88789e59d5",
+      "version": "2.1.257",
+      "official": "Fixed `claude agents --json` briefly switching the terminal to raw mode and undoing another program's terminal settings on exit",
+      "lines": [
+        7304
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3754,
+      "id": "CC-274-a10dfd0725",
+      "version": "2.1.274",
+      "official": "Fixed `claude agents` losing `--model`, `--effort`, `--permission-mode`, `--allow-dangerously-skip-permissions` and `--agent` after an auto-update relaunch",
+      "lines": [
+        6496
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4982,
+      "id": "CC-290-d38db449ac",
+      "version": "2.1.290",
+      "official": "Fixed `claude agents` failing with \"Couldn't restart the background service\" and background sessions stopping after a Homebrew upgrade (takes effect from the upgrade after this one)",
+      "lines": [
+        5117
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6178,
+      "id": "CC-314-0affe8e5d1",
+      "version": "2.1.314",
+      "official": "Improved `/config` in agent view to say how to stop agent view opening by default",
+      "lines": [
+        3775
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6584,
+      "id": "CC-321-29deb9ad07",
+      "version": "2.1.321",
+      "official": "Fixed `claude agents` ignoring `--permission-mode`, `--dangerously-skip-permissions`, `--model`, `--effort` or `--agent` typed before `agents` when a flag such as `--verbose` was also on the line",
+      "lines": [
+        3232
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 832,
+      "id": "CC-132-1f7b8e992b",
+      "version": "2.1.132",
+      "official": "Fixed dead keyboard input on Windows after re-opening a background session from `claude agents`",
+      "lines": [
+        9944
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1044,
+      "id": "CC-142-678b802047",
+      "version": "2.1.142",
+      "official": "Fixed clicking links in an attached `claude agents` session — the background worker's headless browser shim no longer applies while attached",
+      "lines": [
+        9690
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1045,
+      "id": "CC-142-67b4f56161",
+      "version": "2.1.142",
+      "official": "Fixed `claude agents` \"v to open in editor\" using the daemon's default editor instead of your shell's `$EDITOR`/`$VISUAL`",
+      "lines": [
+        9691
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1046,
+      "id": "CC-142-e2f74fa7e7",
+      "version": "2.1.142",
+      "official": "Fixed `claude agents` deadlocking on Windows with network-drive working directories; Ctrl+C now works during startup",
+      "lines": [
+        9692
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1047,
+      "id": "CC-142-2d53d3403d",
+      "version": "2.1.142",
+      "official": "Fixed background-color bleed when attaching to a `claude agents` session from Apple Terminal or other 256-color-only terminals",
+      "lines": [
+        9693
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1065,
+      "id": "CC-143-9fc1246bd5",
+      "version": "2.1.143",
+      "official": "Fixed right-click paste in `claude agents` on Windows Terminal and WSL",
+      "lines": [
+        9651
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1086,
+      "id": "CC-143-9786c96e2a",
+      "version": "2.1.143",
+      "official": "Fixed: on Windows, pressing ← in `claude agents` while a response was streaming could leave the agents list unresponsive to all input",
+      "lines": [
+        9672
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1119,
+      "id": "CC-144-4cda68dde6",
+      "version": "2.1.144",
+      "official": "Fixed on Windows, pressing ← in `claude agents` leaving the list unresponsive to keyboard input",
+      "lines": [
+        9619
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1120,
+      "id": "CC-144-a00182d775",
+      "version": "2.1.144",
+      "official": "Fixed ghost characters at the left edge when switching panes in Agent View on Windows Terminal with CJK content",
+      "lines": [
+        9620
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1128,
+      "id": "CC-144-9ce30f6521",
+      "version": "2.1.144",
+      "official": "Fixed markdown links in `claude agents` attached sessions rendering as plain text instead of clickable hyperlinks",
+      "lines": [
+        9628
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1145,
+      "id": "CC-145-9d237a0711",
+      "version": "2.1.145",
+      "official": "`claude agents` terminal tab title now shows the awaiting-input count so an alt-tabbed window tells you when an agent needs attention",
+      "lines": [
+        9572
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1185,
+      "id": "CC-147-04a9bf9570",
+      "version": "2.1.147",
+      "official": "Fixed stale and doubled rows in the agent view list on Windows when background session results contain wide (CJK) characters",
+      "lines": [
+        9556
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1299,
+      "id": "CC-154-9edd645c70",
+      "version": "2.1.154",
+      "official": "`←←` to open the agents view now works on Bedrock, Vertex, Foundry, and with telemetry disabled",
+      "lines": [
+        9382
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1312,
+      "id": "CC-154-d4b7f0096e",
+      "version": "2.1.154",
+      "official": "Fixed unreadable highlighted-row text in `claude agents` when the Claude Code theme doesn't match the terminal background",
+      "lines": [
+        9395
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1348,
+      "id": "CC-157-3a3ae14f52",
+      "version": "2.1.157",
+      "official": "Fixed copy-on-select in `claude agents` not reaching the system clipboard inside tmux with `set-clipboard on` (regression in 2.1.153)",
+      "lines": [
+        9346
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1379,
+      "id": "CC-160-2249293eb9",
+      "version": "2.1.160",
+      "official": "Fixed Esc, arrow keys, and typing becoming unresponsive on Windows when attached to a background session or in the agent view while the host is under heavy CPU load",
+      "lines": [
+        9305
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1382,
+      "id": "CC-160-287715fd0c",
+      "version": "2.1.160",
+      "official": "Fixed CJK IME composition appearing at the bottom-left of the screen instead of at the input caret in the `claude agents` view",
+      "lines": [
+        9308
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1431,
+      "id": "CC-162-cbb6fe4824",
+      "version": "2.1.162",
+      "official": "Fixed `claude agents` cutting live status text (tool args, replies, prompts, exec output) at 60–120 columns on wide terminals; the status detail now uses the full terminal width",
+      "lines": [
+        9252
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1432,
+      "id": "CC-162-a52be7d8f3",
+      "version": "2.1.162",
+      "official": "Fixed `claude agents` truncating long session names at 40 columns; the name column now grows with terminal width",
+      "lines": [
+        9253
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1433,
+      "id": "CC-162-8becf4eaa4",
+      "version": "2.1.162",
+      "official": "Fixed `claude agents` attach occasionally bouncing straight back to the session list on the first try after a background-service restart",
+      "lines": [
+        9254
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1438,
+      "id": "CC-162-8b7d121d18",
+      "version": "2.1.162",
+      "official": "Fixed opening a running background session from `claude agents` stalling for 5 seconds before attaching",
+      "lines": [
+        9259
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1458,
+      "id": "CC-163-ea96895f90",
+      "version": "2.1.163",
+      "official": "Fixed terminal misalignment and a multi-second hang when exiting the agent view by pressing Esc",
+      "lines": [
+        9226
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1486,
+      "id": "CC-166-9e3f0fd959",
+      "version": "2.1.166",
+      "official": "Fixed the cursor sticking at the end of the first line when typing a multiline prompt in the `claude agents` dispatch and reply inputs",
+      "lines": [
+        9205
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1500,
+      "id": "CC-169-0aeea2bc98",
+      "version": "2.1.169",
+      "official": "Fixed agents view leaving a stale/garbled frame after navigating back from an agent on WSL in Windows Terminal",
+      "lines": [
+        9157
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1581,
+      "id": "CC-176-e7904f57c7",
+      "version": "2.1.176",
+      "official": "Fixed the agents view input showing no text cursor on Windows",
+      "lines": [
+        9072
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1689,
+      "id": "CC-186-b7781c40bc",
+      "version": "2.1.186",
+      "official": "Fixed opening a background session from `claude agents` leaving the previous screen painted behind it",
+      "lines": [
+        8927
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1699,
+      "id": "CC-186-ebc578d0bd",
+      "version": "2.1.186",
+      "official": "Fixed a dark-theme flash when opening a background session from `claude agents` on a light terminal",
+      "lines": [
+        8937
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1777,
+      "id": "CC-195-db6aba47c1",
+      "version": "2.1.195",
+      "official": "Improved `claude agents` completed list to fill available vertical space; on short terminals the header compacts so live sessions stay visible",
+      "lines": [
+        8842
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1805,
+      "id": "CC-196-2675a1e981",
+      "version": "2.1.196",
+      "official": "Changed opening the agents view from a foreground session to require a single `←` press instead of two, matching the behavior in background sessions",
+      "lines": [
+        8828
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1824,
+      "id": "CC-198-6eeff4f950",
+      "version": "2.1.198",
+      "official": "Fixed background agents repeatedly showing \"Reconnecting…\" every ~52 seconds on macOS while the agents view was open",
+      "lines": [
+        8779
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1825,
+      "id": "CC-198-b84d38ab29",
+      "version": "2.1.198",
+      "official": "Fixed pressing `←` inside `claude attach <id>` exiting to the shell instead of opening the agent view",
+      "lines": [
+        8780
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1873,
+      "id": "CC-200-83caf226b4",
+      "version": "2.1.200",
+      "official": "Fixed control bytes from background-agent output reaching the terminal in the agent view",
+      "lines": [
+        8724
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1951,
+      "id": "CC-205-5af10de442",
+      "version": "2.1.205",
+      "official": "Fixed the agent view rendering one line too high and clipping its header when the job list slightly overflowed the screen",
+      "lines": [
+        8633
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1976,
+      "id": "CC-206-478d5d662e",
+      "version": "2.1.206",
+      "official": "Fixed keyboard input being ignored in the agents view when a setup prompt appeared before a bare `claude --resume` on Windows",
+      "lines": [
+        8605
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1986,
+      "id": "CC-206-c92870d247",
+      "version": "2.1.206",
+      "official": "Improved agents view: status column now uses full terminal width instead of truncating at 64 characters",
+      "lines": [
+        8615
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2078,
+      "id": "CC-210-d5fb4f3a18",
+      "version": "2.1.210",
+      "official": "Fixed returning to the agents view from a session leaving overlapping ghost frames with `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1`",
+      "lines": [
+        8496
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2139,
+      "id": "CC-212-6dd340a1fb",
+      "version": "2.1.212",
+      "official": "Fixed Ctrl+J not inserting a newline in the agent view dispatch input on terminals with extended key reporting, and surfaced the newline shortcut in the `?` help overlay",
+      "lines": [
+        8396
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2330,
+      "id": "CC-219-c3663d358e",
+      "version": "2.1.219",
+      "official": "Fixed Vim mode: pressing ← on an empty prompt now returns to the agent view from NORMAL mode, not just INSERT",
+      "lines": [
+        8210
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2361,
+      "id": "CC-221-2ec9847235",
+      "version": "2.1.221",
+      "official": "Fixed Vim mode: undoing back to an empty prompt now arms the \"press ← again\" confirm before returning to the agent view",
+      "lines": [
+        8171
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2760,
+      "id": "CC-239-1d4fd7b6c3",
+      "version": "2.1.239",
+      "official": "Fixed vim mode in the agent view: Escape now switches to NORMAL mode and keeps your text instead of clearing the prompt",
+      "lines": [
+        7714
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2957,
+      "id": "CC-248-05711a1589",
+      "version": "2.1.248",
+      "official": "Windows: Fixed the `claude agents` list not responding to the keyboard after detaching from a session, or when launched in a terminal tab left in win32-input-mode",
+      "lines": [
+        7470
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3080,
+      "id": "CC-257-510627890a",
+      "version": "2.1.257",
+      "official": "Fixed `keybindings.json` rebinds of Ctrl+G being ignored in `claude agents`; its Ctrl+S / Ctrl+T are now rebindable via the new `Agents` context",
+      "lines": [
+        7277
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3110,
+      "id": "CC-257-fb0d03eff9",
+      "version": "2.1.257",
+      "official": "Fixed `←` doing nothing in the `/btw` panel inside a `claude agents` session: it now returns to the agents list (even mid-answer), and the panel comes back when you reopen the session",
+      "lines": [
+        7307
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3400,
+      "id": "CC-267-be1f4ee73c",
+      "version": "2.1.267",
+      "official": "Fixed shift+enter and option+backspace not working after reconnecting to a tmux or ssh session inside an agent view",
+      "lines": [
+        6970
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3469,
+      "id": "CC-268-8de8c960f6",
+      "version": "2.1.268",
+      "official": "Fixed `claude agents`: pressing ← again at a natural pace to go back to the agent list no longer gets ignored until you pause for over a second",
+      "lines": [
+        6893
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5604,
+      "id": "CC-300-33f2de5dd6",
+      "version": "2.1.300",
+      "official": "Fixed the agents view taking a typed word such as \"up\", \"down\" or \"escape\" for that key when input arrived in a burst, which could move the peek mid-reply or clear a draft",
+      "lines": [
+        4384
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5799,
+      "id": "CC-304-f3e46e8e48",
+      "version": "2.1.304",
+      "official": "Fixed Ctrl+C in the agents view clearing a text selection without copying it when pressed before the mouse button was released",
+      "lines": [
+        4206
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6054,
+      "id": "CC-311-2fb227531e",
+      "version": "2.1.311",
+      "official": "Changed Ctrl+D in agent view to match the prompt: on an empty input, pressing it twice exits",
+      "lines": [
+        3929
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6086,
+      "id": "CC-312-1bc10ceec5",
+      "version": "2.1.312",
+      "official": "Fixed agent view reopening in shell mode after exiting with Ctrl+D from an empty `!` input",
+      "lines": [
+        3833
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6457,
+      "id": "CC-319-42ae82587d",
+      "version": "2.1.319",
+      "official": "Fixed Cmd+click not opening links in Ghostty over tmux in sessions opened from the agents view",
+      "lines": [
+        3366
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6831,
+      "id": "CC-323-3c0615e416",
+      "version": "2.1.323",
+      "official": "Fixed the move-to-background key doing nothing in `claude attach` and `claude agents` sessions; to detach with Ctrl+B d, press d within 800 ms of Ctrl+B",
+      "lines": [
+        3059
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7403,
+      "id": "CC-326-f9a57e20ef",
+      "version": "2.1.326",
+      "official": "Changed agent view so that quitting with Ctrl+C twice, Ctrl+D twice or `/exit` after pressing `←` in an empty conversation ends that session, instead of leaving it running for 5 minutes",
+      "lines": [
+        2720
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7507,
+      "id": "CC-327-8fd4a051fb",
+      "version": "2.1.327",
+      "official": "Fixed a blank screen and stray mouse codes in the shell after quitting with ctrl+c just after ← opens the agents view",
+      "lines": [
+        2285
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7509,
+      "id": "CC-327-3bc4ad6034",
+      "version": "2.1.327",
+      "official": "Fixed the shell flashing on screen when ← opens the agents view in fullscreen mode",
+      "lines": [
+        2287
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8921,
+      "id": "CC-336-e5eda47908",
+      "version": "2.1.336",
+      "official": "Fixed opening a session from the agents view changing the terminal title when `CLAUDE_CODE_DISABLE_TERMINAL_TITLE` is set",
+      "lines": [
+        668
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9138,
+      "id": "CC-337-407e0770dc",
+      "version": "2.1.337",
+      "official": "Changed `←` to open agent view on the first press right after you empty the prompt or move through prompt history, instead of asking for a second press",
+      "lines": [
+        587
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1031,
+      "id": "CC-141-6fcd8e202b",
+      "version": "2.1.141",
+      "official": "`claude agents`: launching a session no longer fails when the pre-warmed background worker is unhealthy — now falls back to a fresh launch",
+      "lines": [
+        9765
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1081,
+      "id": "CC-143-dba0659f24",
+      "version": "2.1.143",
+      "official": "Fixed background sessions silently capturing IDE file references into the warm spare's input, which caused the reference to be prepended to the next prompt dispatched from `claude agents`",
+      "lines": [
+        9667
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1125,
+      "id": "CC-144-39c76b5756",
+      "version": "2.1.144",
+      "official": "Fixed opening a session from `claude agents` or running `claude logs <id>` hanging when the background service is unresponsive — now times out after 10s with a recovery hint",
+      "lines": [
+        9625
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1161,
+      "id": "CC-147-e8bc0eff50",
+      "version": "2.1.147",
+      "official": "Pinned background sessions (`Ctrl+T` in `claude agents`) now stay alive when idle, are restarted in place to apply Claude Code updates, and are shed under memory pressure only after non-pinned sessions",
+      "lines": [
+        9532
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1378,
+      "id": "CC-160-d2f24ed193",
+      "version": "2.1.160",
+      "official": "Fixed `claude agents` freezing for several seconds when returning to the session list due to the auto-updater re-checking on every exit",
+      "lines": [
+        9304
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1411,
+      "id": "CC-161-943133389e",
+      "version": "2.1.161",
+      "official": "Fixed background sessions dispatched from `claude agents` booting on a stale model from the daemon's environment instead of the model in `settings.json`",
+      "lines": [
+        9285
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1457,
+      "id": "CC-163-2ea0a87ef7",
+      "version": "2.1.163",
+      "official": "Fixed background sessions in `claude agents` losing their running background tasks when reattached after a Claude Code update",
+      "lines": [
+        9225
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1467,
+      "id": "CC-163-1d5b208aa5",
+      "version": "2.1.163",
+      "official": "`claude agents` dispatching from the state-grouped view now starts the session in the directory the agent view was opened from",
+      "lines": [
+        9235
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1578,
+      "id": "CC-176-a351bd667e",
+      "version": "2.1.176",
+      "official": "Fixed `claude agents`: pressing back in one window no longer detaches other windows attached to the same session",
+      "lines": [
+        9069
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1970,
+      "id": "CC-206-d537a78f25",
+      "version": "2.1.206",
+      "official": "Fixed `CLAUDE_CODE_EXTRA_BODY` being silently ignored by `claude agents` / `--bg` background workers; the shell-exported override now follows the dispatching session",
+      "lines": [
+        8599
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1977,
+      "id": "CC-206-d61bad4ed1",
+      "version": "2.1.206",
+      "official": "Fixed `claude rm` leaving the removed job in the daemon roster, causing the row to reappear in `claude agents`",
+      "lines": [
+        8606
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2865,
+      "id": "CC-246-264fd1eace",
+      "version": "2.1.246",
+      "official": "Fixed opening a just-started session in `claude agents` while its worker was still booting (common on Windows) stopping it with \"was stopped while the respawn was in flight\"",
+      "lines": [
+        7560
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2927,
+      "id": "CC-247-dc8864f650",
+      "version": "2.1.247",
+      "official": "Fixed a background session showing \"opening…\" forever in `claude agents` after its terminal host process died; the row now fails within seconds with the reason, and Enter restarts it",
+      "lines": [
+        7525
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4979,
+      "id": "CC-290-57fe3e151a",
+      "version": "2.1.290",
+      "official": "Fixed replies sent from `claude agents` just after a background session crashed being refused after 2 seconds: they are now retried for up to 12 seconds while the session restarts",
+      "lines": [
+        5114
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5256,
+      "id": "CC-295-553d78e3bd",
+      "version": "2.1.295",
+      "official": "Fixed `claude agents` starting a new background service as it exited when both were stopped with a session open (for example at a reboot), which could delay shutdown and restart an interrupted session",
+      "lines": [
+        4775
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5326,
+      "id": "CC-295-38c9ef4a9a",
+      "version": "2.1.295",
+      "official": "Changed `claude agents` stopped with its background service (macOS, or Linux without the service installed): running sessions now stop in about a minute unless it is run again, and a notice says so",
+      "lines": [
+        4848
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9379,
+      "id": "CC-341-ce742bd353",
+      "version": "2.1.341",
+      "official": "Improved the agents view: while it's open, agents that have finished usually stay ready for up to 4 hours instead of one",
+      "lines": [
+        241
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 167,
+      "id": "CC-92-dba3f395a2",
+      "version": "2.1.92",
+      "official": "Improved Write tool diff computation speed for large files (60% faster on files with tabs/`&`/`$`)",
+      "lines": [
+        10711
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 1611,
+      "id": "CC-178-4d58853c08",
+      "version": "2.1.178",
+      "official": "[VSCode] Fixed pressing Esc to dismiss a CJK IME candidate window canceling the running Claude task",
+      "lines": [
+        9053
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "write": {
+    "release92": {
+      "shasum": "536b5c573ae5d3ba85ace514e2e72d37c3d5e464",
+      "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-2.1.92.tgz",
+      "fileCount": 20,
+      "integrity": "sha512-mNGw/IK3+1yHsQBeKaNtdTPCrQDkUEuNTJtm3OBTXs4bBkUVdIgRme/34ZnbZkl2VMMYPoNaTvqX2qJZ9EdSxQ==",
+      "signatures": [
+        {
+          "sig": "MEUCIA9Pbrb5aRJaP0BIUvY7wPnYuXxf1bmtO2STf8s5CFUrAiEA5Ls/eijn2heuQIP7Mft2b0HcFrhaQgUt61c78t2tvYM=",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        }
+      ],
+      "unpackedSize": 44517413
+    },
+    "ranges": [
+      {
+        "version": "91",
+        "file": "compare",
+        "offset": 8757880,
+        "size": 671,
+        "sha256": "6f16b5950d9cc25943871e2d61c2728e6e7db955d92f457dbc6fee0ce82b1230",
+        "binarySHA256": "b4bf141f30cf8b40196295816c7a6b9d01a36e906908d73a9f9a865ce4cdf816"
+      },
+      {
+        "version": "91",
+        "file": "result",
+        "offset": 8818057,
+        "size": 278,
+        "sha256": "29932daeefa8d07041b2d1bdadfc419d88437819662a9eddc8c7f0bba0c498d6",
+        "binarySHA256": "b4bf141f30cf8b40196295816c7a6b9d01a36e906908d73a9f9a865ce4cdf816"
+      },
+      {
+        "version": "91",
+        "file": "rejected",
+        "offset": 8812136,
+        "size": 157,
+        "sha256": "d8db2ff29e017c7fb646457f60714494c80e4653ddcd8626da1f068d8dcb6e88",
+        "binarySHA256": "b4bf141f30cf8b40196295816c7a6b9d01a36e906908d73a9f9a865ce4cdf816"
+      },
+      {
+        "version": "92",
+        "file": "compare",
+        "offset": 8806546,
+        "size": 708,
+        "sha256": "bbe1b3149053130f78fb1b1adfbbcc4f532f780b37025706db1df8611637ded8",
+        "binarySHA256": "6b0b860206b3723d70619b84dbf3a53a795d703862aa3b01d58e869685c85362"
+      },
+      {
+        "version": "92",
+        "file": "result",
+        "offset": 8866455,
+        "size": 254,
+        "sha256": "07046020a0a8fd82d9a49c5d72008edeec5ae60a92c6a2fe08360b685bde709b",
+        "binarySHA256": "6b0b860206b3723d70619b84dbf3a53a795d703862aa3b01d58e869685c85362"
+      },
+      {
+        "version": "92",
+        "file": "rejected",
+        "offset": 8860914,
+        "size": 157,
+        "sha256": "bea20dcdf42451d5e82e2725a7e82d6ed0f77c457b528527a3c5ea30f9be4a78",
+        "binarySHA256": "6b0b860206b3723d70619b84dbf3a53a795d703862aa3b01d58e869685c85362"
+      }
+    ],
+    "rea": "ev_49f2e0c02b1dbdcb0df6f2e0e537d739721fe75f1e2998202e3ba0b2111da22c",
+    "cases": {
+      "91-reference": {
+        "evidence": "ev_afa355ff140583388088747c4a140c3c28abee7a283a2116265d26792ec44a34",
+        "observed": {
+          "exit": 0,
+          "ack": true,
+          "callbacks": {
+            "toolu_diff_0": {
+              "error": false,
+              "text": "1\tplain\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUS"
+            },
+            "toolu_diff_1": {
+              "error": false,
+              "text": "The file WORK/0.txt has been updated successfully."
+            },
+            "toolu_diff_2": {
+              "error": false,
+              "text": "1\t\tbefore & $\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But y"
+            },
+            "toolu_diff_3": {
+              "error": false,
+              "text": "The file WORK/1.txt has been updated successfully."
+            },
+            "toolu_diff_4": {
+              "error": false,
+              "text": "1\ta\tb\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST "
+            },
+            "toolu_diff_5": {
+              "error": false,
+              "text": "The file WORK/2.txt has been updated successfully."
+            },
+            "toolu_diff_6": {
+              "error": false,
+              "text": "1\tunchanged\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you"
+            },
+            "toolu_diff_7": {
+              "error": false,
+              "text": "The file WORK/3.txt has been updated successfully."
+            },
+            "toolu_diff_8": {
+              "error": false,
+              "text": "1\tnonempty\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you "
+            },
+            "toolu_diff_9": {
+              "error": false,
+              "text": "The file WORK/4.txt has been updated successfully."
+            },
+            "toolu_diff_10": {
+              "error": false,
+              "text": "<system-reminder>Warning: the file exists but is shorter than the provided offset (1). The file has 1 lines.</system-reminder>"
+            },
+            "toolu_diff_11": {
+              "error": false,
+              "text": "File created successfully at: WORK/5.txt"
+            },
+            "toolu_diff_12": {
+              "error": false,
+              "text": "1\tx\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST re"
+            },
+            "toolu_diff_13": {
+              "error": false,
+              "text": "The file WORK/6.txt has been updated successfully."
+            }
+          },
+          "eventTypes": [
+            [
+              "system",
+              "init"
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "result",
+              "success"
+            ]
+          ],
+          "badSizes": [],
+          "stdoutBytes": 19647,
+          "toolResults": [
+            {
+              "type": "update",
+              "oldLength": 5,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 1,
+                  "newStart": 1,
+                  "newLines": 1,
+                  "lines": [
+                    "-plain",
+                    "\\ No newline at end of file",
+                    "+PLAIN",
+                    "\\ No newline at end of file"
+                  ]
+                }
+              ],
+              "file": "0.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 18,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 2,
+                  "newStart": 1,
+                  "newLines": 2,
+                  "lines": [
+                    "-  before & $",
+                    "+  after $& $$",
+                    "   keep"
+                  ]
+                }
+              ],
+              "file": "1.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 3,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 1,
+                  "newStart": 1,
+                  "newLines": 1,
+                  "lines": [
+                    "-a\tb",
+                    "\\ No newline at end of file",
+                    "+a\tc",
+                    "\\ No newline at end of file"
+                  ]
+                }
+              ],
+              "file": "2.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 10,
+              "hunks": [],
+              "file": "3.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 8,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 1,
+                  "newStart": 1,
+                  "newLines": 0,
+                  "lines": [
+                    "-nonempty",
+                    "\\ No newline at end of file"
+                  ]
+                }
+              ],
+              "file": "4.txt"
+            },
+            {
+              "type": "create",
+              "oldLength": null,
+              "hunks": [],
+              "file": "5.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 4,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 3,
+                  "newStart": 1,
+                  "newLines": 3,
+                  "lines": [
+                    " x",
+                    " ",
+                    "-y",
+                    "\\ No newline at end of file",
+                    "+Y"
+                  ]
+                }
+              ],
+              "file": "6.txt"
+            }
+          ],
+          "saved": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "stderr": ""
+        }
+      },
+      "92-reference": {
+        "evidence": "ev_2e35af570bc8e018b09704cd40a448ca4d323d6e39fd0cd2a9749b729e5fdbbc",
+        "observed": {
+          "exit": 0,
+          "ack": true,
+          "callbacks": {
+            "toolu_diff_0": {
+              "error": false,
+              "text": "1\tplain"
+            },
+            "toolu_diff_1": {
+              "error": false,
+              "text": "The file WORK/0.txt has been updated successfully."
+            },
+            "toolu_diff_2": {
+              "error": false,
+              "text": "1\t\tbefore & $"
+            },
+            "toolu_diff_3": {
+              "error": false,
+              "text": "The file WORK/1.txt has been updated successfully."
+            },
+            "toolu_diff_4": {
+              "error": false,
+              "text": "1\ta\tb"
+            },
+            "toolu_diff_5": {
+              "error": false,
+              "text": "The file WORK/2.txt has been updated successfully."
+            },
+            "toolu_diff_6": {
+              "error": false,
+              "text": "1\tunchanged"
+            },
+            "toolu_diff_7": {
+              "error": false,
+              "text": "The file WORK/3.txt has been updated successfully."
+            },
+            "toolu_diff_8": {
+              "error": false,
+              "text": "1\tnonempty"
+            },
+            "toolu_diff_9": {
+              "error": false,
+              "text": "The file WORK/4.txt has been updated successfully."
+            },
+            "toolu_diff_10": {
+              "error": false,
+              "text": "<system-reminder>Warning: the file exists but is shorter than the provided offset (1). The file has 1 lines.</system-reminder>"
+            },
+            "toolu_diff_11": {
+              "error": false,
+              "text": "File created successfully at: WORK/5.txt"
+            },
+            "toolu_diff_12": {
+              "error": false,
+              "text": "1\tx"
+            },
+            "toolu_diff_13": {
+              "error": false,
+              "text": "The file WORK/6.txt has been updated successfully."
+            }
+          },
+          "eventTypes": [
+            [
+              "system",
+              "init"
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "result",
+              "success"
+            ]
+          ],
+          "badSizes": [],
+          "stdoutBytes": 17561,
+          "toolResults": [
+            {
+              "type": "update",
+              "oldLength": 5,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 1,
+                  "newStart": 1,
+                  "newLines": 1,
+                  "lines": [
+                    "-plain",
+                    "\\ No newline at end of file",
+                    "+PLAIN",
+                    "\\ No newline at end of file"
+                  ]
+                }
+              ],
+              "file": "0.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 18,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 2,
+                  "newStart": 1,
+                  "newLines": 2,
+                  "lines": [
+                    "-  before & $",
+                    "+  after $& $$",
+                    "   keep"
+                  ]
+                }
+              ],
+              "file": "1.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 3,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 1,
+                  "newStart": 1,
+                  "newLines": 1,
+                  "lines": [
+                    "-a\tb",
+                    "\\ No newline at end of file",
+                    "+a\tc",
+                    "\\ No newline at end of file"
+                  ]
+                }
+              ],
+              "file": "2.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 10,
+              "hunks": [],
+              "file": "3.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 8,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 1,
+                  "newStart": 1,
+                  "newLines": 0,
+                  "lines": [
+                    "-nonempty",
+                    "\\ No newline at end of file"
+                  ]
+                }
+              ],
+              "file": "4.txt"
+            },
+            {
+              "type": "create",
+              "oldLength": null,
+              "hunks": [],
+              "file": "5.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 4,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 3,
+                  "newStart": 1,
+                  "newLines": 3,
+                  "lines": [
+                    " x",
+                    " ",
+                    "-y",
+                    "\\ No newline at end of file",
+                    "+Y"
+                  ]
+                }
+              ],
+              "file": "6.txt"
+            }
+          ],
+          "saved": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "stderr": ""
+        }
+      },
+      "346-reference": {
+        "evidence": "ev_13e478824bb8e19a2c3bb9f99b55042b5af1728cb8b15dd985b68ed2b5c00d27",
+        "observed": {
+          "exit": 0,
+          "ack": true,
+          "callbacks": {
+            "toolu_diff_0": {
+              "error": false,
+              "text": "1\tplain\n\n<system-reminder>\n<total_tokens>14999963 tokens left</total_tokens>\n</system-reminder>"
+            },
+            "toolu_diff_1": {
+              "error": false,
+              "text": "The file WORK/0.txt has been updated successfully. (file state is current in your context — no need to Read it back)\n\n<system-rem"
+            },
+            "toolu_diff_2": {
+              "error": false,
+              "text": "1\t\tbefore & $\n\n<system-reminder>\n<total_tokens>14999963 tokens left</total_tokens>\n</system-reminder>"
+            },
+            "toolu_diff_3": {
+              "error": false,
+              "text": "The file WORK/1.txt has been updated successfully. (file state is current in your context — no need to Read it back)\n\n<system-rem"
+            },
+            "toolu_diff_4": {
+              "error": false,
+              "text": "1\ta\tb\n\n<system-reminder>\n<total_tokens>14999963 tokens left</total_tokens>\n</system-reminder>"
+            },
+            "toolu_diff_5": {
+              "error": false,
+              "text": "The file WORK/2.txt has been updated successfully. (file state is current in your context — no need to Read it back)\n\n<system-rem"
+            },
+            "toolu_diff_6": {
+              "error": false,
+              "text": "1\tunchanged\n\n<system-reminder>\n<total_tokens>14999963 tokens left</total_tokens>\n</system-reminder>"
+            },
+            "toolu_diff_7": {
+              "error": false,
+              "text": "The file WORK/3.txt has been updated successfully. (file state is current in your context — no need to Read it back)\n\n<system-rem"
+            },
+            "toolu_diff_8": {
+              "error": false,
+              "text": "1\tnonempty\n\n<system-reminder>\n<total_tokens>14999963 tokens left</total_tokens>\n</system-reminder>"
+            },
+            "toolu_diff_9": {
+              "error": false,
+              "text": "The file WORK/4.txt has been updated successfully. (file state is current in your context — no need to Read it back)\n\n<system-rem"
+            },
+            "toolu_diff_10": {
+              "error": false,
+              "text": "<system-reminder>Warning: the file exists but the contents are empty.</system-reminder>\n\n<system-reminder>\n<total_tokens>14999963 tokens left</total_tokens>\n</system-reminder>"
+            },
+            "toolu_diff_11": {
+              "error": false,
+              "text": "File created successfully at: WORK/5.txt (file state is current in your context — no need to Read it back)\n\n<system-reminder>\n<to"
+            },
+            "toolu_diff_12": {
+              "error": false,
+              "text": "1\tx\n\n<system-reminder>\n<total_tokens>14999963 tokens left</total_tokens>\n</system-reminder>"
+            },
+            "toolu_diff_13": {
+              "error": false,
+              "text": "The file WORK/6.txt has been updated successfully. (file state is current in your context — no need to Read it back)\n\n<system-rem"
+            }
+          },
+          "eventTypes": [
+            [
+              "system",
+              "init"
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "result",
+              "success"
+            ]
+          ],
+          "badSizes": [],
+          "stdoutBytes": 24090,
+          "toolResults": [
+            {
+              "type": "update",
+              "oldLength": 5,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 1,
+                  "newStart": 1,
+                  "newLines": 1,
+                  "lines": [
+                    "-plain",
+                    "\\ No newline at end of file",
+                    "+PLAIN",
+                    "\\ No newline at end of file"
+                  ]
+                }
+              ],
+              "file": "0.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 18,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 2,
+                  "newStart": 1,
+                  "newLines": 2,
+                  "lines": [
+                    "-  before & $",
+                    "+  after $& $$",
+                    "   keep"
+                  ]
+                }
+              ],
+              "file": "1.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 3,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 1,
+                  "newStart": 1,
+                  "newLines": 1,
+                  "lines": [
+                    "-a\tb",
+                    "\\ No newline at end of file",
+                    "+a\tc",
+                    "\\ No newline at end of file"
+                  ]
+                }
+              ],
+              "file": "2.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 10,
+              "hunks": [],
+              "file": "3.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 8,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 1,
+                  "newStart": 1,
+                  "newLines": 0,
+                  "lines": [
+                    "-nonempty",
+                    "\\ No newline at end of file"
+                  ]
+                }
+              ],
+              "file": "4.txt"
+            },
+            {
+              "type": "create",
+              "oldLength": null,
+              "hunks": [],
+              "file": "5.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 4,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 3,
+                  "newStart": 1,
+                  "newLines": 3,
+                  "lines": [
+                    " x",
+                    " ",
+                    "-y",
+                    "\\ No newline at end of file",
+                    "+Y"
+                  ]
+                }
+              ],
+              "file": "6.txt"
+            }
+          ],
+          "saved": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "stderr": ""
+        }
+      },
+      "moss-before": {
+        "evidence": "ev_75240c42fb87644849bb169450f2071c7f4e18fe51f34c4fc6c24b7fff3ff34c",
+        "observed": {
+          "exit": 0,
+          "ack": true,
+          "callbacks": {
+            "toolu_diff_0": {
+              "error": false,
+              "text": "1\tplain\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUS"
+            },
+            "toolu_diff_1": {
+              "error": false,
+              "text": "The file WORK/0.txt has been updated successfully."
+            },
+            "toolu_diff_2": {
+              "error": false,
+              "text": "1\t\tbefore & $\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But y"
+            },
+            "toolu_diff_3": {
+              "error": false,
+              "text": "The file WORK/1.txt has been updated successfully."
+            },
+            "toolu_diff_4": {
+              "error": false,
+              "text": "1\ta\tb\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST "
+            },
+            "toolu_diff_5": {
+              "error": false,
+              "text": "The file WORK/2.txt has been updated successfully."
+            },
+            "toolu_diff_6": {
+              "error": false,
+              "text": "1\tunchanged\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you"
+            },
+            "toolu_diff_7": {
+              "error": false,
+              "text": "The file WORK/3.txt has been updated successfully."
+            },
+            "toolu_diff_8": {
+              "error": false,
+              "text": "1\tnonempty\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you "
+            },
+            "toolu_diff_9": {
+              "error": false,
+              "text": "The file WORK/4.txt has been updated successfully."
+            },
+            "toolu_diff_10": {
+              "error": false,
+              "text": "<system-reminder>Warning: the file exists but the contents are empty.</system-reminder>"
+            },
+            "toolu_diff_11": {
+              "error": false,
+              "text": "File created successfully at: WORK/5.txt"
+            },
+            "toolu_diff_12": {
+              "error": false,
+              "text": "1\tx\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST re"
+            },
+            "toolu_diff_13": {
+              "error": false,
+              "text": "The file WORK/6.txt has been updated successfully."
+            }
+          },
+          "eventTypes": [
+            [
+              "system",
+              "init"
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "result",
+              "success"
+            ]
+          ],
+          "badSizes": [],
+          "stdoutBytes": 24731,
+          "toolResults": [
+            {
+              "type": "update",
+              "oldLength": 5,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 1,
+                  "newStart": 1,
+                  "newLines": 1,
+                  "lines": [
+                    "-plain",
+                    "\\ No newline at end of file",
+                    "+PLAIN",
+                    "\\ No newline at end of file"
+                  ]
+                }
+              ],
+              "file": "0.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 18,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 2,
+                  "newStart": 1,
+                  "newLines": 2,
+                  "lines": [
+                    "-  before & $",
+                    "+  after $& $$",
+                    "   keep"
+                  ]
+                }
+              ],
+              "file": "1.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 3,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 1,
+                  "newStart": 1,
+                  "newLines": 1,
+                  "lines": [
+                    "-a\tb",
+                    "\\ No newline at end of file",
+                    "+a\tc",
+                    "\\ No newline at end of file"
+                  ]
+                }
+              ],
+              "file": "2.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 10,
+              "hunks": [],
+              "file": "3.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 8,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 1,
+                  "newStart": 1,
+                  "newLines": 0,
+                  "lines": [
+                    "-nonempty",
+                    "\\ No newline at end of file"
+                  ]
+                }
+              ],
+              "file": "4.txt"
+            },
+            {
+              "type": "create",
+              "oldLength": null,
+              "hunks": [],
+              "file": "5.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 4,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 3,
+                  "newStart": 1,
+                  "newLines": 3,
+                  "lines": [
+                    " x",
+                    " ",
+                    "-y",
+                    "\\ No newline at end of file",
+                    "+Y"
+                  ]
+                }
+              ],
+              "file": "6.txt"
+            }
+          ],
+          "saved": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "stderr": ""
+        }
+      },
+      "moss-after": {
+        "evidence": "ev_5d27cdd4d302f84ac7e2c31c6564849707ce2fa12fd3150477abc53902fa6fe9",
+        "observed": {
+          "exit": 0,
+          "ack": true,
+          "callbacks": {
+            "toolu_diff_0": {
+              "error": false,
+              "text": "1\tplain\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUS"
+            },
+            "toolu_diff_1": {
+              "error": false,
+              "text": "The file WORK/0.txt has been updated successfully."
+            },
+            "toolu_diff_2": {
+              "error": false,
+              "text": "1\t\tbefore & $\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But y"
+            },
+            "toolu_diff_3": {
+              "error": false,
+              "text": "The file WORK/1.txt has been updated successfully."
+            },
+            "toolu_diff_4": {
+              "error": false,
+              "text": "1\ta\tb\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST "
+            },
+            "toolu_diff_5": {
+              "error": false,
+              "text": "The file WORK/2.txt has been updated successfully."
+            },
+            "toolu_diff_6": {
+              "error": false,
+              "text": "1\tunchanged\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you"
+            },
+            "toolu_diff_7": {
+              "error": false,
+              "text": "The file WORK/3.txt has been updated successfully."
+            },
+            "toolu_diff_8": {
+              "error": false,
+              "text": "1\tnonempty\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you "
+            },
+            "toolu_diff_9": {
+              "error": false,
+              "text": "The file WORK/4.txt has been updated successfully."
+            },
+            "toolu_diff_10": {
+              "error": false,
+              "text": "<system-reminder>Warning: the file exists but the contents are empty.</system-reminder>"
+            },
+            "toolu_diff_11": {
+              "error": false,
+              "text": "File created successfully at: WORK/5.txt"
+            },
+            "toolu_diff_12": {
+              "error": false,
+              "text": "1\tx\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST re"
+            },
+            "toolu_diff_13": {
+              "error": false,
+              "text": "The file WORK/6.txt has been updated successfully."
+            }
+          },
+          "eventTypes": [
+            [
+              "system",
+              "init"
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "user",
+              null
+            ],
+            [
+              "assistant",
+              null
+            ],
+            [
+              "result",
+              "success"
+            ]
+          ],
+          "badSizes": [],
+          "stdoutBytes": 24730,
+          "toolResults": [
+            {
+              "type": "update",
+              "oldLength": 5,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 1,
+                  "newStart": 1,
+                  "newLines": 1,
+                  "lines": [
+                    "-plain",
+                    "\\ No newline at end of file",
+                    "+PLAIN",
+                    "\\ No newline at end of file"
+                  ]
+                }
+              ],
+              "file": "0.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 18,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 2,
+                  "newStart": 1,
+                  "newLines": 2,
+                  "lines": [
+                    "-  before & $",
+                    "+  after $& $$",
+                    "   keep"
+                  ]
+                }
+              ],
+              "file": "1.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 3,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 1,
+                  "newStart": 1,
+                  "newLines": 1,
+                  "lines": [
+                    "-a\tb",
+                    "\\ No newline at end of file",
+                    "+a\tc",
+                    "\\ No newline at end of file"
+                  ]
+                }
+              ],
+              "file": "2.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 10,
+              "hunks": [],
+              "file": "3.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 8,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 1,
+                  "newStart": 1,
+                  "newLines": 0,
+                  "lines": [
+                    "-nonempty",
+                    "\\ No newline at end of file"
+                  ]
+                }
+              ],
+              "file": "4.txt"
+            },
+            {
+              "type": "create",
+              "oldLength": null,
+              "hunks": [],
+              "file": "5.txt"
+            },
+            {
+              "type": "update",
+              "oldLength": 4,
+              "hunks": [
+                {
+                  "oldStart": 1,
+                  "oldLines": 3,
+                  "newStart": 1,
+                  "newLines": 3,
+                  "lines": [
+                    " x",
+                    " ",
+                    "-y",
+                    "\\ No newline at end of file",
+                    "+Y"
+                  ]
+                }
+              ],
+              "file": "6.txt"
+            }
+          ],
+          "saved": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "stderr": ""
+        }
+      },
+      "desktop-expanded": {
+        "evidence": "ev_bff68503155e46aa99e714c53bda3b1e48beab7ef9df8274fd0a788d437aa12c",
+        "observed": {
+          "exit": 0,
+          "ui": {
+            "ack": true,
+            "historyAck": true,
+            "rowText": "WriteWORK/0.txt(+1 -1)\n已完成\n18ms\nWORK/0.txt\n1\n-\n  before & $\n1\n+\n  after $& $$\n2\n  keep"
+          },
+          "callbacks": {
+            "toolu_diff_0": {
+              "error": false,
+              "text": "1\t\tbefore & $\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But y"
+            },
+            "toolu_diff_1": {
+              "error": false,
+              "text": "The file WORK/0.txt has been updated successfully."
+            }
+          },
+          "saved": [
+            true
+          ],
+          "stderr": ""
+        }
+      }
+    },
+    "benchmark": {
+      "oldLength": 226889,
+      "lines": 14000,
+      "sampleCount": 13,
+      "samples": {
+        "before": [
+          44.36,
+          15.13,
+          19.24,
+          19.71,
+          27.18,
+          9.15,
+          11.75,
+          16.28,
+          22.78,
+          58.73,
+          39.74,
+          18.34,
+          20.89
+        ],
+        "after": [
+          41.67,
+          23.96,
+          6.64,
+          12.48,
+          11.88,
+          6.8,
+          7.9,
+          10.28,
+          9.58,
+          10.07,
+          32.65,
+          38.22,
+          9.26
+        ]
+      },
+      "oldMedianMs": 19.71,
+      "newMedianMs": 10.28
+    }
+  },
+  "ime": {
+    "ranges": [
+      {
+        "version": 178,
+        "key": "predicate",
+        "offset": 4836926,
+        "length": 158,
+        "sha256": "7ffbc7c2c09a1273a295860c46aac17db8cbb64d0c7cfe0fe36499612b6aaa77",
+        "webviewSHA256": "03d14d12ac4b70e3d987cfaedc4951c2e73b95e1922bdfff61ac3d1b44422147",
+        "vsixSHA256": "11e090b19005cc8c38111dae3b2ab621b4ac292bc66a119e50e180527bdf361f"
+      },
+      {
+        "version": 178,
+        "key": "interrupt",
+        "offset": 4841642,
+        "length": 192,
+        "sha256": "124bf2ea58c58bb621b1f9797b97dd8a74485ac4c6b3b9d80ae6da7d3354d72b",
+        "webviewSHA256": "03d14d12ac4b70e3d987cfaedc4951c2e73b95e1922bdfff61ac3d1b44422147",
+        "vsixSHA256": "11e090b19005cc8c38111dae3b2ab621b4ac292bc66a119e50e180527bdf361f"
+      },
+      {
+        "version": 346,
+        "key": "predicate",
+        "offset": 206262,
+        "length": 178,
+        "sha256": "6a8c0bc8457b9ebc79b75d06dc1b6da38f53642e48b830975e1a9170c59d405f",
+        "webviewSHA256": "c5f8c42f61045b4ccafc0c0ac216e8671de3a7f8d1694098db20f4c044a3a64e",
+        "vsixSHA256": "e30336bd050459ec6122e49c4c9e1b7c9beef60bac106544e477cc22aab9d825"
+      },
+      {
+        "version": 346,
+        "key": "interrupt",
+        "offset": 3194482,
+        "length": 158,
+        "sha256": "01f013319dd70863e2d72157cc7f1b8668cee25caaa40d2b66aad7f561e401d8",
+        "webviewSHA256": "c5f8c42f61045b4ccafc0c0ac216e8671de3a7f8d1694098db20f4c044a3a64e",
+        "vsixSHA256": "e30336bd050459ec6122e49c4c9e1b7c9beef60bac106544e477cc22aab9d825"
+      }
+    ],
+    "rea": "ev_f70f5219cfda2882344eca7c08f1383cf36bd1bc0f44f9d65ea6e60625e64d20",
+    "predicateEvidence": "ev_798825aae4f73b0f03635084965f5e801c27b2314002aa4aa0fb7899d3d7eb94",
+    "predicate": {
+      "178": {
+        "plain": true,
+        "composition": false,
+        "legacy": false,
+        "repeat": true,
+        "ctrl": false,
+        "meta": false,
+        "shift": false,
+        "alt": false,
+        "handled": false,
+        "enter": false
+      },
+      "346": {
+        "plain": true,
+        "composition": false,
+        "legacy": false,
+        "repeat": false,
+        "ctrl": false,
+        "meta": false,
+        "shift": false,
+        "alt": false,
+        "handled": false,
+        "enter": false
+      }
+    },
+    "cases": {
+      "desktop-before": {
+        "evidence": "ev_edff472d9a4ea6d8f5bd1e2d1c2a6408d86ce6b8dfcb8a815af2233fe434e931",
+        "observed": {
+          "exit": 0,
+          "ui": {
+            "composing": {
+              "stillRunning": false,
+              "prevented": true,
+              "received": false,
+              "visibleAnswer": false
+            },
+            "legacy": {
+              "stillRunning": false,
+              "prevented": true,
+              "received": false,
+              "visibleAnswer": false
+            },
+            "plain": {
+              "stillRunning": false,
+              "prevented": true,
+              "received": false,
+              "visibleAnswer": false
+            },
+            "button": {
+              "stillRunning": false,
+              "received": false,
+              "visibleAnswer": false
+            }
+          },
+          "stderr": ""
+        }
+      },
+      "desktop-after": {
+        "evidence": "ev_8d4cc55f563141e4118aa925e3105e62f6eb9c64e7d73b629dd2c09ed05ae525",
+        "observed": {
+          "exit": 0,
+          "ui": {
+            "composing": {
+              "stillRunning": true,
+              "prevented": false,
+              "received": true,
+              "visibleAnswer": true
+            },
+            "legacy": {
+              "stillRunning": true,
+              "prevented": false,
+              "received": true,
+              "visibleAnswer": true
+            },
+            "plain": {
+              "stillRunning": false,
+              "prevented": true,
+              "received": false,
+              "visibleAnswer": false
+            },
+            "button": {
+              "stillRunning": false,
+              "received": false,
+              "visibleAnswer": false
+            }
+          },
+          "stderr": ""
+        }
+      }
+    }
+  },
+  "agentView": {
+    "groups": {
+      "启动参数及 JSON 接口": [
+        910,
+        976,
+        987,
+        1034,
+        1078,
+        1079,
+        1090,
+        1130,
+        1141,
+        1269,
+        1297,
+        1338,
+        1418,
+        1499,
+        1874,
+        2019,
+        2073,
+        3107,
+        3754,
+        4982,
+        6178,
+        6584
+      ],
+      "终端附接、输入与绘制": [
+        832,
+        1044,
+        1045,
+        1046,
+        1047,
+        1065,
+        1086,
+        1119,
+        1120,
+        1128,
+        1145,
+        1185,
+        1299,
+        1312,
+        1348,
+        1379,
+        1382,
+        1431,
+        1432,
+        1433,
+        1438,
+        1458,
+        1486,
+        1500,
+        1581,
+        1689,
+        1699,
+        1777,
+        1805,
+        1824,
+        1825,
+        1873,
+        1951,
+        1976,
+        1986,
+        2078,
+        2139,
+        2330,
+        2361,
+        2760,
+        2957,
+        3080,
+        3110,
+        3400,
+        3469,
+        5604,
+        5799,
+        6054,
+        6086,
+        6457,
+        6831,
+        7403,
+        7507,
+        7509,
+        8921,
+        9138
+      ],
+      "后台服务和派发专属行为": [
+        1031,
+        1081,
+        1125,
+        1161,
+        1378,
+        1411,
+        1457,
+        1467,
+        1578,
+        1970,
+        1977,
+        2865,
+        2927,
+        4979,
+        5256,
+        5326,
+        9379
+      ]
+    },
+    "help": {
+      "333": {
+        "agents": {
+          "exit": 0,
+          "lines": [
+            "Usage: claude agents [options]",
+            "",
+            "Manage background agents",
+            "",
+            "Options:",
+            "  --add-dir <directory>                 Another directory Claude can access in",
+            "                                        dispatched sessions (repeatable)",
+            "  --agent <agent>                       Default agent for sessions dispatched",
+            "                                        from agent view. Overrides the 'agent'",
+            "                                        setting.",
+            "  --all                                 With --json: also include completed",
+            "                                        background sessions",
+            "  --allow-dangerously-skip-permissions  Make bypass-permissions mode available",
+            "                                        to dispatched sessions without",
+            "                                        defaulting to it",
+            "  --cwd <path>                          Show only background sessions started",
+            "                                        under <path>",
+            "  --dangerously-skip-permissions        Alias for --permission-mode",
+            "                                        bypassPermissions",
+            "  --effort <level>                      Default effort level for sessions",
+            "                                        dispatched from agent view",
+            "  -h, --help                            Display help for command",
+            "  --json                                Print active sessions (interactive and",
+            "                                        background) as a JSON array and exit",
+            "                                        (for scripts; works without a terminal)",
+            "  --mcp-config <config>                 MCP server configuration to apply to",
+            "                                        dispatched sessions (repeatable)",
+            "  --model <model>                       Default model for sessions dispatched",
+            "                                        from agent view",
+            "  --permission-mode <mode>              Default permission mode for sessions",
+            "                                        dispatched from agent view",
+            "  --plugin-dir <path>                   Load plugins from this directory for the",
+            "                                        agent view and dispatched sessions; a",
+            "                                        folder of plugins loads each child",
+            "                                        (repeatable)",
+            "  --restricted                          Start dispatched sessions in restricted",
+            "                                        mode",
+            "  --setting-sources <sources>           Comma-separated list of setting sources",
+            "                                        to load (user, project, local).",
+            "  --settings <file-or-json>             Settings file or JSON string to apply to",
+            "                                        the agent view and dispatched sessions",
+            "  --strict-mcp-config                   Only use MCP servers from --mcp-config",
+            "                                        in dispatched sessions"
+          ],
+          "sha256": "c3814e58045f9f5f75a3ef617dcfd1da675963e6068e49ef07381f4e16722f27"
+        },
+        "top": {
+          "exit": 0,
+          "lines": [
+            "  --agents <json-or-file>               JSON object defining custom agents, or",
+            "                                        `claude attach`, `logs`, `stop` and `rm`",
+            "                                        take; `claude agents` lists them. With",
+            "                                        --settings, --agents, --plugin-dir.",
+            "                                        description, or attach to an existing",
+            "                                        agents, output styles, workflows, custom",
+            "  agents [options]                      Manage background agents",
+            "  attach <id|name>                      Open a background session in this",
+            "                                        `claude --bg` prints and `claude agents`",
+            "                                        conversation is kept: `claude attach"
+          ],
+          "sha256": "cdcbe5f3291e36264e6a47fccc7aeace14187203b7992446dcd4a1bbf8977bcc"
+        }
+      },
+      "346": {
+        "agents": {
+          "exit": 0,
+          "lines": [
+            "Usage: claude agents [options]",
+            "",
+            "Manage background agents",
+            "",
+            "Options:",
+            "  --add-dir <directory>                 Another directory Claude can access in",
+            "                                        dispatched sessions (repeatable)",
+            "  --agent <agent>                       Default agent for sessions dispatched",
+            "                                        from agent view. Overrides the 'agent'",
+            "                                        setting.",
+            "  --all                                 With --json: also include completed",
+            "                                        background sessions",
+            "  --allow-dangerously-skip-permissions  Make bypass-permissions mode available",
+            "                                        to dispatched sessions without",
+            "                                        defaulting to it",
+            "  --cwd <path>                          Show only background sessions started",
+            "                                        under <path>",
+            "  --dangerously-skip-permissions        Alias for --permission-mode",
+            "                                        bypassPermissions",
+            "  --effort <level>                      Default effort level for sessions",
+            "                                        dispatched from agent view",
+            "  -h, --help                            Display help for command",
+            "  --json                                Print active sessions (interactive and",
+            "                                        background) as a JSON array and exit",
+            "                                        (for scripts; works without a terminal)",
+            "  --mcp-config <config>                 MCP server configuration to apply to",
+            "                                        dispatched sessions (repeatable)",
+            "  --model <model>                       Default model for sessions dispatched",
+            "                                        from agent view",
+            "  --permission-mode <mode>              Default permission mode for sessions",
+            "                                        dispatched from agent view",
+            "  --plugin-dir <path>                   Load plugins from this directory for the",
+            "                                        agent view and dispatched sessions; a",
+            "                                        folder of plugins loads each child",
+            "                                        (repeatable)",
+            "  --restricted                          Start dispatched sessions in restricted",
+            "                                        mode",
+            "  --setting-sources <sources>           Comma-separated list of setting sources",
+            "                                        to load (user, project, local).",
+            "  --settings <file-or-json>             Settings file or JSON string to apply to",
+            "                                        the agent view and dispatched sessions",
+            "  --strict-mcp-config                   Only use MCP servers from --mcp-config",
+            "                                        in dispatched sessions"
+          ],
+          "sha256": "c3814e58045f9f5f75a3ef617dcfd1da675963e6068e49ef07381f4e16722f27"
+        },
+        "top": {
+          "exit": 0,
+          "lines": [
+            "  --agents <json-or-file>               JSON object defining custom agents, or",
+            "                                        `claude attach`, `logs`, `stop` and `rm`",
+            "                                        take; `claude agents` lists them. With",
+            "                                        --settings, --agents, --plugin-dir.",
+            "                                        description, or attach to an existing",
+            "                                        agents, output styles, workflows, custom",
+            "  agents [options]                      Manage background agents",
+            "  attach <id|name>                      Open a background session in this",
+            "                                        `claude --bg` prints and `claude agents`",
+            "                                        conversation is kept: `claude attach"
+          ],
+          "sha256": "f1d16943651f97ba773349c3fe480cdce71262dab4d1b996308e84615a693f49"
+        }
+      },
+      "moss": {
+        "agents": {
+          "exit": 0,
+          "lines": [
+            "Usage: moss agents [options]",
+            "",
+            "List configured agents",
+            "",
+            "Options:",
+            "  -h, --help                   Display help for command",
+            "  --setting-sources <sources>  Comma-separated list of setting sources to load",
+            "                               (user, project, local)."
+          ],
+          "sha256": "2dd861d7ee816dbb6425c6dce60094ce5ded573cc0feb444e9f53ac83c3b21a5"
+        },
+        "top": {
+          "exit": 0,
+          "lines": [
+            "  --agents <json>                                   JSON object defining custom agents (e.g. '{\"reviewer\": {\"description\": \"Reviews code\", \"prompt\": \"You are a code reviewer\"}}')",
+            "  --bare                                            Minimal mode: skip hooks, LSP, attribution, auto-memory, background prefetches, keychain reads, and project instruction auto-discovery. Sets CLAUDE_CODE_SIMPLE=1. Anthropic auth is strictly ANTHROPIC_API_KEY or apiKeyHelper via --settings (browser login and keychain are never read). 3P providers (Bedrock/Vertex/Foundry) use their own credentials. Skills still resolve via /skill-name. Explicitly provide context via: --system-prompt[-file], --append-system-prompt[-file], --add-dir (instruction dirs), --mcp-config, --settings, --agents.",
+            "  agents [options]                                  List configured agents"
+          ],
+          "sha256": "1b7b03ca699d13b5f84abd076c35ffaea10c27ccdf478d286a0ac1eb19dc8ef3"
+        },
+        "json": {
+          "exit": 1,
+          "lines": [
+            "error: unknown option '--json'"
+          ],
+          "sha256": "f136715b179f2f5642fbcf0a41652e0bbff2352d70f0936c567a7e835fc48918"
+        },
+        "list": {
+          "exit": 0,
+          "lines": [
+            "3 active agents",
+            "",
+            "Built-in agents:",
+            "  Explore · claude-haiku-4-5-20251001",
+            "  general-purpose · inherit",
+            "  Plan · inherit"
+          ],
+          "sha256": "ed4397ea41dfa576977c5c9d0da1f3f6a4db98642f90ad444176cd574d6091b1"
+        }
+      }
+    },
+    "rea": "ev_8073936a4231614151d72d1a7204f13ea53e6b387d111c45111803cb7e89563a",
+    "docs": "https://code.claude.com/docs/en/agent-view.md",
+    "docsSha256": "355b785284fd3b7b17d664d9d5c2b6a9e95afe206283b4a2c1dac9a109035af6",
+    "otherCandidatesRetained": [
+      982,
+      988,
+      1032,
+      1070,
+      1073,
+      1085,
+      1091,
+      1132,
+      1152,
+      1250,
+      1257,
+      1258,
+      1298,
+      1344,
+      1345,
+      1361,
+      1373,
+      1390,
+      1397,
+      1434,
+      1436,
+      1474,
+      1483,
+      1517,
+      1526,
+      1530,
+      1580,
+      1602,
+      1610,
+      1698,
+      1700,
+      1720,
+      1721,
+      1738,
+      1739,
+      1773,
+      1787,
+      1788,
+      1797,
+      1800,
+      1809,
+      1812,
+      1850,
+      1857,
+      1863,
+      1890,
+      1905,
+      1908,
+      1915,
+      1923,
+      1933,
+      1935,
+      1956,
+      1957,
+      1987,
+      1998,
+      2004,
+      2005,
+      2014,
+      2037,
+      2050,
+      2056,
+      2074,
+      2075,
+      2087,
+      2102,
+      2106,
+      2110,
+      2126,
+      2131,
+      2150,
+      2164,
+      2171,
+      2201,
+      2202,
+      2205,
+      2257,
+      2284,
+      2452,
+      2570,
+      2591,
+      2720,
+      2749,
+      2866,
+      2882,
+      2960,
+      2961,
+      2962,
+      2963,
+      2964,
+      2965,
+      2966,
+      2990,
+      3079,
+      3084,
+      3091,
+      3412,
+      3470,
+      3950,
+      4036,
+      4128,
+      4548,
+      4687,
+      4699,
+      4716,
+      4732,
+      4737,
+      4776,
+      4804,
+      4876,
+      4957,
+      4958,
+      4959,
+      4964,
+      4969,
+      4970,
+      4974,
+      4975,
+      4980,
+      4983,
+      5064,
+      5189,
+      5192,
+      5420,
+      5421,
+      5600,
+      5732,
+      6085,
+      6469,
+      6470,
+      6471,
+      6472,
+      6591,
+      6605,
+      6628,
+      6821,
+      6828,
+      6830,
+      6833,
+      6892,
+      7035,
+      7124,
+      7251,
+      7338,
+      7344,
+      7345,
+      7498,
+      8371,
+      8373,
+      8655,
+      9080,
+      9083,
+      9345,
+      9357,
+      9449,
+      9520,
+      9540
+    ],
+    "source": [
+      "src/main.tsx",
+      "src/commands/agents/index.ts",
+      "ui/src/main.mjs",
+      "ui/src/renderer-react/App.tsx"
+    ]
+  }
+}
