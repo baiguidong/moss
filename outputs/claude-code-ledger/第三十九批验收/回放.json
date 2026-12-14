@@ -1,0 +1,501 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 3851,
+      "id": "CC-275-de9a6a82a1",
+      "version": "2.1.275",
+      "official": "Fixed `/rewind` in a forked or background session restoring a zero-filled or truncated file when the session's file-history backups could not be fully copied",
+      "lines": [
+        6406
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 323,
+      "id": "CC-101-d9d302c52d",
+      "version": "2.1.101",
+      "official": "Fixed several Remote Control issues: worktrees removed on session crash, connection failures not persisting in the transcript, spurious \"Disconnected\" indicator in brief mode for local sessions, and `/remote-control` failing over SSH when only `CLAUDE_CODE_ORGANIZATION_UUID` is set",
+      "lines": [
+        10547
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 451,
+      "id": "CC-111-ce60481796",
+      "version": "2.1.111",
+      "official": "Fixed 429 rate-limit errors on Bedrock/Vertex/Foundry referencing status.claude.com (it only covers Anthropic-operated providers)",
+      "lines": [
+        10385
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1096,
+      "id": "CC-144-261d66bf42",
+      "version": "2.1.144",
+      "official": "Fixed startup hanging up to 75s when `api.anthropic.com` is unreachable (captive portal, firewall, VPN issues) — side-channel API calls now time out after 15s",
+      "lines": [
+        9596
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3334,
+      "id": "CC-261-e65b858f1a",
+      "version": "2.1.261",
+      "official": "[VSCode] Fixed the pending question card not reappearing after the Claude panel reloads when signed in with a Claude.ai or Console account",
+      "lines": [
+        7139
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3343,
+      "id": "CC-261-e06ea78730",
+      "version": "2.1.261",
+      "official": "[VSCode] Fixed the session list's Open filter for sessions continued from claude.ai whose tab was still recorded under the web session, and labeled the filter menu's sections for screen readers",
+      "lines": [
+        7148
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3510,
+      "id": "CC-268-8783d7c71b",
+      "version": "2.1.268",
+      "official": "[VSCode] Fixed the footer's model pill and Remote Control pill waiting for the new tab's Claude process to start when another tab in the window is already up",
+      "lines": [
+        6934
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3988,
+      "id": "CC-278-62b29d97d7",
+      "version": "2.1.278",
+      "official": "Changed auto mode for Claude API and Enterprise users, and on Bedrock, Vertex, Foundry and gateways, to default to the server-side classifier, which does not charge for classifier overhead (`CLAUDE_CODE_AUTO_MODE_SERVER=0` opts out on Bedrock, Vertex, Foundry and gateways); warns on billed fallback. See https://code.claude.com/docs/en/auto-mode-classifier-billing",
+      "lines": [
+        6284
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8862,
+      "id": "CC-335-b63cc45a46",
+      "version": "2.1.335",
+      "official": "[VSCode] Changed the \"Remote Control is active\" message to stop showing each time a session connects at startup, and the \"Browser connected\" banner in every session with Claude in Chrome on by default",
+      "lines": [
+        919
+      ],
+      "status": "范围外"
+    }
+  ],
+  "sha256": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12",
+  "reference": [
+    {
+      "name": "migration",
+      "offset": 327742332,
+      "bytes": 2177,
+      "sha256": "bcab670ca47bb74a8705c2115711e299a5f9870e4e7f7c9c266817b8896917b7"
+    },
+    {
+      "name": "temp",
+      "offset": 314644619,
+      "bytes": 100,
+      "sha256": "74eda4ce9092e13b621cc53730cd8b90f9301ed9f6c68c6eeab19a3e35965f21"
+    },
+    {
+      "name": "format",
+      "offset": 314702116,
+      "bytes": 47,
+      "sha256": "bf30feec314cae0b1f8846f78878714c1f5f6eb245ad87efb521a95b79ffc1a1"
+    },
+    {
+      "name": "paths",
+      "offset": 327732891,
+      "bytes": 242,
+      "sha256": "49dce6f7c47cfef081d1dae6965e6a4159140b5717cd1d3dc660224a0c06b39c"
+    },
+    {
+      "name": "dispatcher",
+      "offset": 327746687,
+      "bytes": 758,
+      "sha256": "0c4d18d58955bb82b69e90e9531a9b30ac26a667d9ed2f6967471ebe805c1beb"
+    }
+  ],
+  "staticAnalysis": "ev_f79d3e443864011980c703dd6f32366ad4fab8c1f5e69bdc562342301d720abd",
+  "sessions": {
+    "333": {
+      "rea": "ev_64629c20c579d0a7d85f4a75a29a0ce3feeaf86ec3ab7f5fca63e9b6680f9cf7",
+      "results": {
+        "existing": {
+          "links": 1,
+          "copies": 0,
+          "renames": 0,
+          "delay": [],
+          "recorded": 1,
+          "body": "prior",
+          "files": [
+            "0123456789abcdef@v1"
+          ]
+        },
+        "hardlink": {
+          "links": 1,
+          "copies": 0,
+          "renames": 0,
+          "delay": [],
+          "recorded": 1,
+          "body": "original 文档\r\n",
+          "files": [
+            "0123456789abcdef@v1"
+          ]
+        },
+        "duplicate": {
+          "links": 1,
+          "copies": 1,
+          "renames": 1,
+          "delay": [],
+          "recorded": 3,
+          "body": "original 文档\r\n",
+          "files": [
+            "0123456789abcdef@v1"
+          ]
+        },
+        "empty": {
+          "links": 1,
+          "copies": 1,
+          "renames": 0,
+          "delay": [],
+          "recorded": 0,
+          "body": null,
+          "files": []
+        },
+        "short": {
+          "links": 1,
+          "copies": 1,
+          "renames": 0,
+          "delay": [],
+          "recorded": 0,
+          "body": null,
+          "files": []
+        },
+        "exception": {
+          "links": 1,
+          "copies": 1,
+          "renames": 0,
+          "delay": [],
+          "recorded": 0,
+          "body": null,
+          "files": []
+        },
+        "busy": {
+          "links": 1,
+          "copies": 1,
+          "renames": 3,
+          "delay": [
+            100,
+            200
+          ],
+          "recorded": 1,
+          "body": "original 文档\r\n",
+          "files": [
+            "0123456789abcdef@v1"
+          ]
+        },
+        "denied": {
+          "links": 1,
+          "copies": 1,
+          "renames": 5,
+          "delay": [
+            100,
+            200,
+            400,
+            800
+          ],
+          "recorded": 0,
+          "body": null,
+          "files": []
+        },
+        "failed": {
+          "links": 1,
+          "copies": 1,
+          "renames": 1,
+          "delay": [],
+          "recorded": 0,
+          "body": null,
+          "files": []
+        },
+        "missing": {
+          "links": 0,
+          "copies": 0,
+          "renames": 0,
+          "delay": [],
+          "recorded": 0,
+          "body": null,
+          "files": []
+        },
+        "symlink": {
+          "links": 0,
+          "copies": 0,
+          "renames": 0,
+          "delay": [],
+          "recorded": 0,
+          "body": null,
+          "files": []
+        }
+      }
+    },
+    "before": {
+      "rea": "ev_5a5323ef7dd8bb72e5aa5e1a221f19e4377900d4b24d8f9ef341c2239ea6241b",
+      "results": {
+        "existing": {
+          "links": 1,
+          "copies": 0,
+          "renames": 0,
+          "delay": [],
+          "recorded": 1,
+          "body": "prior",
+          "files": [
+            "0123456789abcdef@v1"
+          ]
+        },
+        "hardlink": {
+          "links": 1,
+          "copies": 0,
+          "renames": 0,
+          "delay": [],
+          "recorded": 1,
+          "body": "original 文档\r\n",
+          "files": [
+            "0123456789abcdef@v1"
+          ]
+        },
+        "duplicate": {
+          "links": 3,
+          "copies": 3,
+          "renames": 0,
+          "delay": [],
+          "recorded": 3,
+          "body": "original 文档\r\n",
+          "files": [
+            "0123456789abcdef@v1"
+          ]
+        },
+        "empty": {
+          "links": 1,
+          "copies": 1,
+          "renames": 0,
+          "delay": [],
+          "recorded": 1,
+          "body": "",
+          "files": [
+            "0123456789abcdef@v1"
+          ]
+        },
+        "short": {
+          "links": 1,
+          "copies": 1,
+          "renames": 0,
+          "delay": [],
+          "recorded": 1,
+          "body": "ori",
+          "files": [
+            "0123456789abcdef@v1"
+          ]
+        },
+        "exception": {
+          "links": 1,
+          "copies": 1,
+          "renames": 0,
+          "delay": [],
+          "recorded": 0,
+          "body": "ori",
+          "files": [
+            "0123456789abcdef@v1"
+          ]
+        },
+        "busy": {
+          "links": 1,
+          "copies": 1,
+          "renames": 0,
+          "delay": [],
+          "recorded": 1,
+          "body": "original 文档\r\n",
+          "files": [
+            "0123456789abcdef@v1"
+          ]
+        },
+        "denied": {
+          "links": 1,
+          "copies": 1,
+          "renames": 0,
+          "delay": [],
+          "recorded": 1,
+          "body": "original 文档\r\n",
+          "files": [
+            "0123456789abcdef@v1"
+          ]
+        },
+        "failed": {
+          "links": 1,
+          "copies": 1,
+          "renames": 0,
+          "delay": [],
+          "recorded": 1,
+          "body": "original 文档\r\n",
+          "files": [
+            "0123456789abcdef@v1"
+          ]
+        },
+        "missing": {
+          "links": 1,
+          "copies": 1,
+          "renames": 0,
+          "delay": [],
+          "recorded": 0,
+          "body": null,
+          "files": []
+        },
+        "symlink": {
+          "links": 1,
+          "copies": 1,
+          "renames": 0,
+          "delay": [],
+          "recorded": 1,
+          "body": "original 文档\r\n",
+          "files": [
+            "0123456789abcdef@v1"
+          ]
+        }
+      }
+    },
+    "fixed": {
+      "rea": "ev_8f9b50b32a805e4bbbaeaad6460fa3d120ddf2f0ee085a4e694cf1c14949be4b",
+      "results": {
+        "existing": {
+          "links": 1,
+          "copies": 0,
+          "renames": 0,
+          "delay": [],
+          "recorded": 1,
+          "body": "prior",
+          "files": [
+            "0123456789abcdef@v1"
+          ]
+        },
+        "hardlink": {
+          "links": 1,
+          "copies": 0,
+          "renames": 0,
+          "delay": [],
+          "recorded": 1,
+          "body": "original 文档\r\n",
+          "files": [
+            "0123456789abcdef@v1"
+          ]
+        },
+        "duplicate": {
+          "links": 1,
+          "copies": 1,
+          "renames": 1,
+          "delay": [],
+          "recorded": 3,
+          "body": "original 文档\r\n",
+          "files": [
+            "0123456789abcdef@v1"
+          ]
+        },
+        "empty": {
+          "links": 1,
+          "copies": 1,
+          "renames": 0,
+          "delay": [],
+          "recorded": 0,
+          "body": null,
+          "files": []
+        },
+        "short": {
+          "links": 1,
+          "copies": 1,
+          "renames": 0,
+          "delay": [],
+          "recorded": 0,
+          "body": null,
+          "files": []
+        },
+        "exception": {
+          "links": 1,
+          "copies": 1,
+          "renames": 0,
+          "delay": [],
+          "recorded": 0,
+          "body": null,
+          "files": []
+        },
+        "busy": {
+          "links": 1,
+          "copies": 1,
+          "renames": 3,
+          "delay": [
+            100,
+            200
+          ],
+          "recorded": 1,
+          "body": "original 文档\r\n",
+          "files": [
+            "0123456789abcdef@v1"
+          ]
+        },
+        "denied": {
+          "links": 1,
+          "copies": 1,
+          "renames": 5,
+          "delay": [
+            100,
+            200,
+            400,
+            800
+          ],
+          "recorded": 0,
+          "body": null,
+          "files": []
+        },
+        "failed": {
+          "links": 1,
+          "copies": 1,
+          "renames": 1,
+          "delay": [],
+          "recorded": 0,
+          "body": null,
+          "files": []
+        },
+        "missing": {
+          "links": 0,
+          "copies": 0,
+          "renames": 0,
+          "delay": [],
+          "recorded": 0,
+          "body": null,
+          "files": []
+        },
+        "symlink": {
+          "links": 0,
+          "copies": 0,
+          "renames": 0,
+          "delay": [],
+          "recorded": 0,
+          "body": null,
+          "files": []
+        }
+      }
+    }
+  },
+  "prior": "第三十八批验收",
+  "platformsPending": [
+    "Windows",
+    "Linux",
+    "真实网络挂载"
+  ]
+}
