@@ -50,3 +50,12 @@ test('Read and NotebookEdit preserve UTF-8 BOM notebooks', async () => {
   expect((await readFile(path)).subarray(0, 3)).toEqual(Buffer.from([0xef, 0xbb, 0xbf]))
   expect((await readNotebook(path))[0].source).toBe('updated')
 })
+
+test('editing preserves the presence and style of the final notebook newline', async () => {
+  for (const ending of ['', '\n', '\r\n']) {
+    await writeFile(path, JSON.stringify(JSON.parse(notebook()), null, 1).replaceAll('\n', ending || '\n') + ending)
+    await edit()
+    const raw = await readFile(path, 'utf8')
+    expect(raw.match(/(?:\r?\n)*$/)?.[0]).toBe(ending)
+  }
+})

@@ -440,7 +440,8 @@ export const NotebookEditTool = buildTool({
       // Write back to file
       const IPYNB_INDENT = 1
       const bom = content.startsWith('\uFEFF') ? '\uFEFF' : ''
-      const updatedContent = bom + jsonStringify(notebook, null, IPYNB_INDENT)
+      const finalNewline = content.endsWith('\n') ? '\n' : ''
+      const updatedContent = bom + jsonStringify(notebook, null, IPYNB_INDENT) + finalNewline
       writeTextContent(fullPath, updatedContent, encoding, lineEndings)
       // Update readFileState with post-write mtime (matches FileEditTool/
       // FileWriteTool). offset:undefined breaks FileReadTool's dedup match —
