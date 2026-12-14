@@ -1,8 +1,10 @@
-import { mkdir, readdir, readFile, unlink, writeFile } from 'fs/promises'
+import { randomUUID } from 'node:crypto'
+import { mkdir, open, readdir, readFile, realpath, rename, stat, unlink, writeFile } from 'fs/promises'
 import { join } from 'path'
 import { z } from 'zod/v4'
 import { getSessionId } from '../bootstrap/state.js'
 import { uniq } from './array.js'
+import { withResolvers } from './withResolvers.js'
 import { logForDebugging } from './debug.js'
 import { getMossConfigHomeDir, getTeamsDir } from './envUtils.js'
 import { errorMessage, getErrnoCode } from './errors.js'
@@ -387,16 +389,55 @@ async function updateTaskUnsafe(
   updates: TaskUpdate,
   matches?: (current: Task) => boolean,
 ): Promise<Task | null> {
-  const existing = await getTask(taskListId, taskId)
-  if (!existing || (matches && !matches(existing))) {
-    return null
-  }
-  const patch = typeof updates === 'function' ? updates(existing) : updates
-  const updated: Task = { ...existing, ...patch, id: taskId }
   const path = getTaskPath(taskListId, taskId)
-  await writeFile(path, jsonStringify(updated, null, 2))
-  notifyTasksUpdated()
-  return updated
+  try {
+    const destination = await realpath(path)
+    const original = await stat(destination, { bigint: true })
+    const existing = await getTask(taskListId, taskId)
+    if (!existing || (matches && !matches(existing))) return null
+
+    const patch = typeof updates === 'function' ? updates(existing) : updates
+    const updated: Task = { ...existing, ...patch, id: taskId }
+    // Readers must see a complete record throughout dependency cleanup.
+    const staging = `${destination}.${randomUUID()}.tmp`
+    const mode = Number(original.mode & 0o777n)
+    const handle = await open(staging, 'wx', mode)
+    try {
+      try {
+        await handle.writeFile(jsonStringify(updated, null, 2))
+        await handle.chmod(mode)
+      } finally {
+        await handle.close()
+      }
+      // A delete that outwaited this lock may have removed the destination.
+      const current = await stat(path, { bigint: true })
+      if (current.dev !== original.dev || current.ino !== original.ino) return null
+      await rename(staging, destination)
+    } finally {
+      await unlink(staging).catch(error => {
+        if (getErrnoCode(error) !== 'ENOENT') throw error
+      })
+    }
+    notifyTasksUpdated()
+    return updated
+  } catch (error) {
+    if (getErrnoCode(error) === 'ENOENT') return null
+    throw error
+  }
+}
+
+// A writer and a deleter must use the same lock even if the task disappears
+// between the initial read and lock acquisition.
+function lockTaskFile(
+  path: string,
+  retries: typeof LOCK_OPTIONS.retries | number = LOCK_OPTIONS.retries,
+) {
+  return lockfile.lock(path + '.v5-lock-anchor', {
+    realpath: false,
+    lockfilePath: path + '.lock',
+    retries,
+    onCompromised: logError,
+  })
 }
 
 export async function updateTask(
@@ -407,8 +448,7 @@ export async function updateTask(
 ): Promise<Task | null> {
   const path = getTaskPath(taskListId, taskId)
 
-  // Check existence before locking — proper-lockfile throws if the
-  // target file doesn't exist, and we want a clean null result.
+  // Avoid creating a lock for a missing task, then check again under the lock.
   const taskBeforeLock = await getTask(taskListId, taskId)
   if (!taskBeforeLock) {
     return null
@@ -416,10 +456,76 @@ export async function updateTask(
 
   let release: (() => Promise<void>) | undefined
   try {
-    release = await lockfile.lock(path, LOCK_OPTIONS)
+    release = await lockTaskFile(path)
     return await updateTaskUnsafe(taskListId, taskId, updates, matches)
   } finally {
     await release?.()
+  }
+}
+
+type DeleteLock = 'list' | 'task'
+type DeleteLockTimeouts = Partial<Record<DeleteLock, number>>
+const pendingDeletes = new Map<string, {
+  unlinked: Promise<void>
+  timeouts: DeleteLockTimeouts
+}>()
+
+// Limit repeated waits only for operations already queued behind a timeout.
+async function acquireDeleteLock(
+  taskListId: string,
+  taskId: string,
+  kind: DeleteLock,
+  queuedAt: number,
+  timeouts: DeleteLockTimeouts,
+) {
+  const earlierDeleteTimedOut = (timeouts[kind] ?? -Infinity) >= queuedAt
+  const shortRetries = kind === 'list' ? 0 : { ...LOCK_OPTIONS.retries, retries: 4 }
+  const retries = earlierDeleteTimedOut ? shortRetries : LOCK_OPTIONS.retries
+  const start = performance.now()
+  try {
+    const release = kind === 'list'
+      ? await lockfile.lock(await ensureTaskListLockFile(taskListId), { retries, onCompromised: logError })
+      : await lockTaskFile(getTaskPath(taskListId, taskId), retries)
+    delete timeouts[kind]
+    return release
+  } catch (error) {
+    if (performance.now() - start > 2000) timeouts[kind] = performance.now()
+    logForDebugging(`[Tasks] deleting task ${taskId} without a ${kind} lock: ${errorMessage(error)}`, { level: 'warn' })
+    return undefined
+  }
+}
+
+async function unlinkTaskFile(taskListId: string, taskId: string): Promise<void> {
+  const dir = getTasksDir(taskListId)
+  const queuedAt = performance.now()
+  const previous = pendingDeletes.get(dir)
+  const { promise: unlinked, resolve: next } = withResolvers<void>()
+  const current = { unlinked, timeouts: previous?.timeouts ?? {} }
+  pendingDeletes.set(dir, current)
+  await previous?.unlinked
+
+  try {
+    const numericId = parseInt(taskId, 10)
+    if (numericId > await readHighWaterMark(taskListId)) {
+      const release = await acquireDeleteLock(taskListId, taskId, 'list', queuedAt, current.timeouts)
+      try {
+        if (numericId > await readHighWaterMark(taskListId)) {
+          await writeHighWaterMark(taskListId, numericId)
+        }
+      } finally {
+        await release?.()
+      }
+    }
+
+    const release = await acquireDeleteLock(taskListId, taskId, 'task', queuedAt, current.timeouts)
+    try {
+      await unlink(getTaskPath(taskListId, taskId))
+    } finally {
+      await release?.()
+    }
+  } finally {
+    next()
+    if (pendingDeletes.get(dir) === current) pendingDeletes.delete(dir)
   }
 }
 
@@ -427,29 +533,8 @@ export async function deleteTask(
   taskListId: string,
   taskId: string,
 ): Promise<boolean> {
-  const path = getTaskPath(taskListId, taskId)
-
   try {
-    // Update high water mark before deleting to prevent ID reuse
-    const numericId = parseInt(taskId, 10)
-    if (!isNaN(numericId)) {
-      const currentMark = await readHighWaterMark(taskListId)
-      if (numericId > currentMark) {
-        await writeHighWaterMark(taskListId, numericId)
-      }
-    }
-
-    // Delete the task file
-    try {
-      await unlink(path)
-    } catch (e) {
-      const code = getErrnoCode(e)
-      if (code === 'ENOENT') {
-        return false
-      }
-      throw e
-    }
-
+    await unlinkTaskFile(taskListId, taskId)
     // Remove references to this task from other tasks
     const allTasks = await listTasks(taskListId)
     for (const task of allTasks) {
@@ -511,7 +596,7 @@ async function appendTaskRelation(
   const taskPath = getTaskPath(taskListId, taskId)
   let release: (() => Promise<void>) | undefined
   try {
-    release = await lockfile.lock(taskPath, LOCK_OPTIONS)
+    release = await lockTaskFile(taskPath)
     const task = await getTask(taskListId, taskId)
     if (!task || task[field].includes(relatedTaskId)) return
     await updateTaskUnsafe(taskListId, taskId, {
@@ -707,7 +792,7 @@ export async function claimTask(
   let release: (() => Promise<void>) | undefined
   try {
     // Acquire exclusive lock on the task file
-    release = await lockfile.lock(taskPath, LOCK_OPTIONS)
+    release = await lockTaskFile(taskPath)
 
     // Read current task state
     const task = await getTask(taskListId, taskId)
