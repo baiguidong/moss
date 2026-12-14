@@ -150,3 +150,27 @@ test('oversized text mentions carry the size without marking the file read', asy
     expect(await mention()).toBeNull()
   }
 })
+
+test('an unpublished first page cannot make the next file mention appear already read', async () => {
+  const content = 'first page\n'.repeat(300)
+  await save(content)
+  context.fileReadingLimits = { maxTokens: 4 }
+  for (let attempt = 0; attempt < 2; attempt++) {
+    expect(await mention()).toMatchObject({
+      type: 'at_mention_reference', unread: 'too_large', fileSize: Buffer.byteLength(content),
+    })
+    expect(context.readFileState.has(file)).toBe(false)
+  }
+  expect(await mention(3, 1)).toMatchObject({ type: 'file', content: { file: { content: 'first page' } } })
+})
+
+test('a failed bounded retry only reports size for a size or token error', async () => {
+  const failure = spyOn(FileReadTool, 'call')
+    .mockRejectedValueOnce(new FileTooLargeError(100, 64))
+    .mockRejectedValueOnce(new Error('unavailable'))
+  try {
+    expect(await mention()).toBeNull()
+  } finally {
+    failure.mockRestore()
+  }
+})

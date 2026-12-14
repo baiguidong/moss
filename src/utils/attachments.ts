@@ -1731,17 +1731,20 @@ async function processMcpResourceAttachments(
 async function readFileForAttachment(input: FileReadInput, context: ToolUseContext) {
   const cache = context.readFileState
   const baseline = cache.get(input.file_path)
-  if (!baseline || baseline.offset !== undefined || baseline.limit !== undefined || baseline.isPartialView) {
-    return FileReadTool.call(input, context)
-  }
+  const preserveWholeFile = baseline && baseline.offset === undefined &&
+    baseline.limit === undefined && !baseline.isPartialView
+  const mayReturnFirstPage = (input.offset ?? 1) <= 1 && input.limit === undefined
+  if (!preserveWholeFile && !mayReturnFirstPage) return FileReadTool.call(input, context)
 
-  // Read normally, but keep the last whole-file snapshot until the change
-  // detector has compared it with disk. Several @ranges may read in parallel.
+  // Only publish reads whose contents are actually returned. A first-page
+  // preview is provisional until the bounded @mention retry completes.
+  // Keep prior whole-file snapshots available to the change detector.
   const readFileState = createFileStateCacheWithSizeLimit(1, cache.maxSize)
   const result = await FileReadTool.call(input, { ...context, readFileState })
   const refreshed = readFileState.get(input.file_path)
   if (refreshed && cache.get(input.file_path) === baseline) {
-    if (result.data.type !== 'text') {
+    if (result.data.type === 'text' && result.data.file.truncatedByTokenCap) return result
+    if (!preserveWholeFile || result.data.type !== 'text') {
       cache.set(input.file_path, refreshed)
     } else if (input.offset === undefined && input.limit === undefined && !refreshed.isPartialView) {
       // A complete refresh becomes the baseline for the next external save.
@@ -2540,6 +2543,7 @@ export async function generateFileAttachment(
     async function readTruncatedFile(): Promise<
       | FileAttachment
       | CompactFileReferenceAttachment
+      | OversizedMentionAttachment
       | AlreadyReadFileAttachment
       | null
     > {
@@ -2574,8 +2578,14 @@ export async function generateFileAttachment(
           truncated: true,
           displayPath: relative(getCwd(), filename),
         }
-      } catch {
+      } catch (error) {
         logEvent(errorEventName, {})
+        if (error instanceof MaxFileReadTokenExceededError || error instanceof FileTooLargeError) {
+          const stats = await getFsImplementation().stat(filename)
+          if (stats.isFile()) {
+            return oversizedMention(filename, stats.size, toolUseContext.getAppState().toolPermissionContext)
+          }
+        }
         return null
       }
     }
@@ -2588,6 +2598,9 @@ export async function generateFileAttachment(
 
     try {
       const result = await read(fileInput, toolUseContext)
+      if (mode === 'at-mention' && result.data.type === 'text' && result.data.file.truncatedByTokenCap) {
+        return await readTruncatedFile()
+      }
       logEvent(successEventName, {})
       return {
         type: 'file',
