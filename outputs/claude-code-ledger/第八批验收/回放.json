@@ -1,0 +1,974 @@
+{
+  "platform": "macOS arm64",
+  "reaVersion": "7.1.0",
+  "officialBinarySha256": {
+    "2.1.317": "09f153b46b5df9e8b3454716d682a91901de020cbca630f61dec1a015b32b5e9",
+    "2.1.332": "5b8214f8f082f3187420b27b4063b9b4f4d9412cd66ea436d6d1966ad582700f",
+    "2.1.333": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12",
+    "2.1.319": "1f53587e92dee8e089fa349188a4cda64fa34ace6e7b0ca2ee278ddaa3cc2ebd",
+    "2.1.345": "5aa4a299fe6fc9d03003c1e98684b2f27ccb9ebf0f29fd0467e98eacd5ab737c",
+    "2.1.346": "65f4f3b6c732e4207d2aec33a56242f7d56174de531c76ac7ac5af402dc62136"
+  },
+  "staticObservations": [
+    {
+      "release": "2.1.333",
+      "function": "initial file backup, creation flag",
+      "fileOffsets": [
+        327720699,
+        327721909
+      ],
+      "evidence": "ev_e8b974b58b22dfb6a404be042b664f61eae522384c167c2806285559024db622"
+    },
+    {
+      "release": "2.1.319",
+      "function": "NotebookEdit checks the last Read timestamp during call",
+      "fileOffsets": [
+        274270461,
+        274270527
+      ],
+      "evidence": "ev_69b80b14cc8b3043294e47db76f7f0cb8032499ac044d278a617a163513eef1e"
+    },
+    {
+      "release": "2.1.333",
+      "function": "resolve an existing cell by id then by cell-N",
+      "fileOffsets": [
+        331014175,
+        331014597
+      ],
+      "evidence": "ev_69b80b14cc8b3043294e47db76f7f0cb8032499ac044d278a617a163513eef1e"
+    }
+  ],
+  "rewind": {
+    "332": {
+      "rea": "ev_d97af0949204a570bcca21e8a28656c250bcf15ea74dc9e9f8730a7cd130f59e",
+      "calls": 16,
+      "failed": [
+        "missing-edit.txt",
+        "missing-note.ipynb",
+        "stale-edit.txt",
+        "stale-write.txt",
+        "stale-note.ipynb",
+        "denied.txt"
+      ],
+      "preview": {
+        "canRewind": true,
+        "filesChanged": [
+          "missing-edit.txt",
+          "missing-note.ipynb",
+          "stale-edit.txt",
+          "stale-write.txt",
+          "stale-note.ipynb",
+          "applied.txt",
+          "new-edit.txt",
+          "new-write.txt"
+        ],
+        "insertions": 4,
+        "deletions": 8
+      },
+      "apply": "success",
+      "beforeRewindManualEditsSha256": {
+        "missing-edit.txt": null,
+        "missing-note.ipynb": null,
+        "stale-edit.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-write.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-note.ipynb": "25097b4f5cab84f6d0cf026389764cbead788f7405fd3b5579897a3a26051836",
+        "denied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "applied.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d",
+        "new-edit.txt": "f8356b8a6fa9fbb71a0ae23ce7c6e2840099c92308fbb00e75b97536dd8e770d",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d"
+      },
+      "afterRewindSha256": {
+        "missing-edit.txt": null,
+        "missing-note.ipynb": null,
+        "stale-edit.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-write.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-note.ipynb": "25097b4f5cab84f6d0cf026389764cbead788f7405fd3b5579897a3a26051836",
+        "denied.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "applied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "new-edit.txt": null,
+        "new-write.txt": null
+      }
+    },
+    "333": {
+      "rea": "ev_bcee52417723027e382fef17f222991ff75df8ce68c2e16a06fac482e78a6aee",
+      "calls": 16,
+      "failed": [
+        "missing-edit.txt",
+        "missing-note.ipynb",
+        "stale-edit.txt",
+        "stale-write.txt",
+        "stale-note.ipynb",
+        "denied.txt"
+      ],
+      "preview": {
+        "canRewind": true,
+        "filesChanged": [
+          "stale-edit.txt",
+          "stale-write.txt",
+          "stale-note.ipynb",
+          "applied.txt",
+          "new-edit.txt",
+          "new-write.txt"
+        ],
+        "insertions": 4,
+        "deletions": 6
+      },
+      "apply": "success",
+      "beforeRewindManualEditsSha256": {
+        "missing-edit.txt": null,
+        "missing-note.ipynb": null,
+        "stale-edit.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-write.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-note.ipynb": "25097b4f5cab84f6d0cf026389764cbead788f7405fd3b5579897a3a26051836",
+        "denied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "applied.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d",
+        "new-edit.txt": "f8356b8a6fa9fbb71a0ae23ce7c6e2840099c92308fbb00e75b97536dd8e770d",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d"
+      },
+      "afterRewindSha256": {
+        "missing-edit.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "missing-note.ipynb": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-edit.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-write.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-note.ipynb": "25097b4f5cab84f6d0cf026389764cbead788f7405fd3b5579897a3a26051836",
+        "denied.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "applied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "new-edit.txt": null,
+        "new-write.txt": null
+      }
+    },
+    "345": {
+      "rea": "ev_dd0eb499de7452fa170bfe4ffb2f3e2bedb8f1e7084d5cfd80e20d25e1f5266e",
+      "calls": 16,
+      "failed": [
+        "missing-edit.txt",
+        "missing-note.ipynb",
+        "stale-edit.txt",
+        "stale-write.txt",
+        "stale-note.ipynb",
+        "denied.txt"
+      ],
+      "preview": {
+        "canRewind": true,
+        "filesChanged": [
+          "applied.txt",
+          "new-edit.txt",
+          "new-write.txt"
+        ],
+        "insertions": 1,
+        "deletions": 3
+      },
+      "apply": "success",
+      "beforeRewindManualEditsSha256": {
+        "missing-edit.txt": null,
+        "missing-note.ipynb": null,
+        "stale-edit.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-write.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-note.ipynb": "25097b4f5cab84f6d0cf026389764cbead788f7405fd3b5579897a3a26051836",
+        "denied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "applied.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d",
+        "new-edit.txt": "f8356b8a6fa9fbb71a0ae23ce7c6e2840099c92308fbb00e75b97536dd8e770d",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d"
+      },
+      "afterRewindSha256": {
+        "missing-edit.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "missing-note.ipynb": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-edit.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-write.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-note.ipynb": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "denied.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "applied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "new-edit.txt": null,
+        "new-write.txt": null
+      }
+    },
+    "346": {
+      "rea": "ev_c7acbc4e434c6e379b560526bf59a797fdc5f4820bfd193af436c818359a043e",
+      "calls": 16,
+      "failed": [
+        "missing-edit.txt",
+        "missing-note.ipynb",
+        "stale-edit.txt",
+        "stale-write.txt",
+        "stale-note.ipynb",
+        "denied.txt"
+      ],
+      "preview": {
+        "canRewind": true,
+        "filesChanged": [
+          "applied.txt",
+          "new-edit.txt",
+          "new-write.txt"
+        ],
+        "insertions": 1,
+        "deletions": 3
+      },
+      "apply": "success",
+      "beforeRewindManualEditsSha256": {
+        "missing-edit.txt": null,
+        "missing-note.ipynb": null,
+        "stale-edit.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-write.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-note.ipynb": "25097b4f5cab84f6d0cf026389764cbead788f7405fd3b5579897a3a26051836",
+        "denied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "applied.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d",
+        "new-edit.txt": "f8356b8a6fa9fbb71a0ae23ce7c6e2840099c92308fbb00e75b97536dd8e770d",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d"
+      },
+      "afterRewindSha256": {
+        "missing-edit.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "missing-note.ipynb": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-edit.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-write.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-note.ipynb": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "denied.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "applied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "new-edit.txt": null,
+        "new-write.txt": null
+      }
+    },
+    "moss-base": {
+      "rea": "ev_4687f9d40f0f757df49c3806c6077fe324f8a9d9810a0e222273f2a4e0a6a627",
+      "calls": 16,
+      "failed": [
+        "missing-edit.txt",
+        "missing-note.ipynb",
+        "stale-edit.txt",
+        "stale-write.txt",
+        "stale-note.ipynb",
+        "denied.txt"
+      ],
+      "preview": {
+        "canRewind": true,
+        "filesChanged": [
+          "missing-edit.txt",
+          "missing-note.ipynb",
+          "stale-edit.txt",
+          "stale-write.txt",
+          "stale-note.ipynb",
+          "applied.txt",
+          "new-edit.txt",
+          "new-write.txt"
+        ],
+        "insertions": 4,
+        "deletions": 8
+      },
+      "apply": "success",
+      "beforeRewindManualEditsSha256": {
+        "missing-edit.txt": null,
+        "missing-note.ipynb": null,
+        "stale-edit.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-write.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-note.ipynb": "25097b4f5cab84f6d0cf026389764cbead788f7405fd3b5579897a3a26051836",
+        "denied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "applied.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d",
+        "new-edit.txt": "f8356b8a6fa9fbb71a0ae23ce7c6e2840099c92308fbb00e75b97536dd8e770d",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d"
+      },
+      "afterRewindSha256": {
+        "missing-edit.txt": null,
+        "missing-note.ipynb": null,
+        "stale-edit.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-write.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-note.ipynb": "25097b4f5cab84f6d0cf026389764cbead788f7405fd3b5579897a3a26051836",
+        "denied.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "applied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "new-edit.txt": null,
+        "new-write.txt": null
+      }
+    },
+    "fix1-moss": {
+      "rea": "ev_e4d21e67d660838a32170a25530f1918c6b3f3d061db951f233d7cd848b113ab",
+      "calls": 16,
+      "failed": [
+        "missing-edit.txt",
+        "missing-note.ipynb",
+        "stale-edit.txt",
+        "stale-write.txt",
+        "stale-note.ipynb",
+        "denied.txt"
+      ],
+      "preview": {
+        "canRewind": true,
+        "filesChanged": [
+          "stale-edit.txt",
+          "stale-write.txt",
+          "stale-note.ipynb",
+          "applied.txt",
+          "new-edit.txt",
+          "new-write.txt"
+        ],
+        "insertions": 4,
+        "deletions": 6
+      },
+      "apply": "success",
+      "beforeRewindManualEditsSha256": {
+        "missing-edit.txt": null,
+        "missing-note.ipynb": null,
+        "stale-edit.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-write.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-note.ipynb": "25097b4f5cab84f6d0cf026389764cbead788f7405fd3b5579897a3a26051836",
+        "denied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "applied.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d",
+        "new-edit.txt": "f8356b8a6fa9fbb71a0ae23ce7c6e2840099c92308fbb00e75b97536dd8e770d",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d"
+      },
+      "afterRewindSha256": {
+        "missing-edit.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "missing-note.ipynb": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-edit.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-write.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-note.ipynb": "25097b4f5cab84f6d0cf026389764cbead788f7405fd3b5579897a3a26051836",
+        "denied.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "applied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "new-edit.txt": null,
+        "new-write.txt": null
+      }
+    },
+    "fix1-desktop": {
+      "rea": "ev_de4f9e9f863eca1c0ef4df93cb38ad766429e1f340e8baecd5ae3e0929fb42c6",
+      "calls": 16,
+      "failed": [
+        "missing-edit.txt",
+        "missing-note.ipynb",
+        "stale-edit.txt",
+        "stale-write.txt",
+        "stale-note.ipynb",
+        "denied.txt"
+      ],
+      "preview": "将恢复 6 个文件+4-6",
+      "apply": "confirmed in Electron",
+      "beforeRewindManualEditsSha256": {
+        "missing-edit.txt": null,
+        "missing-note.ipynb": null,
+        "stale-edit.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-write.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-note.ipynb": "25097b4f5cab84f6d0cf026389764cbead788f7405fd3b5579897a3a26051836",
+        "denied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "applied.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d",
+        "new-edit.txt": "f8356b8a6fa9fbb71a0ae23ce7c6e2840099c92308fbb00e75b97536dd8e770d",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d"
+      },
+      "afterRewindSha256": {
+        "missing-edit.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "missing-note.ipynb": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-edit.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-write.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-note.ipynb": "25097b4f5cab84f6d0cf026389764cbead788f7405fd3b5579897a3a26051836",
+        "denied.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "applied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "new-edit.txt": null,
+        "new-write.txt": null
+      }
+    },
+    "fix2-moss": {
+      "rea": "ev_c58eae31932ee18053fff9a9d99181647fc08e639ad1cd444f36fe0b0cf707fe",
+      "calls": 16,
+      "failed": [
+        "missing-edit.txt",
+        "missing-note.ipynb",
+        "stale-edit.txt",
+        "stale-write.txt",
+        "stale-note.ipynb",
+        "denied.txt"
+      ],
+      "preview": {
+        "canRewind": true,
+        "filesChanged": [
+          "applied.txt",
+          "new-edit.txt",
+          "new-write.txt"
+        ],
+        "insertions": 1,
+        "deletions": 3
+      },
+      "apply": "success",
+      "beforeRewindManualEditsSha256": {
+        "missing-edit.txt": null,
+        "missing-note.ipynb": null,
+        "stale-edit.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-write.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-note.ipynb": "25097b4f5cab84f6d0cf026389764cbead788f7405fd3b5579897a3a26051836",
+        "denied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "applied.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d",
+        "new-edit.txt": "f8356b8a6fa9fbb71a0ae23ce7c6e2840099c92308fbb00e75b97536dd8e770d",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d"
+      },
+      "afterRewindSha256": {
+        "missing-edit.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "missing-note.ipynb": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-edit.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-write.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-note.ipynb": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "denied.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "applied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "new-edit.txt": null,
+        "new-write.txt": null
+      }
+    },
+    "fix2-desktop": {
+      "rea": "ev_88dab55d5658da147383ddf0bc9a9b0c875ca3a469c095fc225c8a9874c35833",
+      "calls": 16,
+      "failed": [
+        "missing-edit.txt",
+        "missing-note.ipynb",
+        "stale-edit.txt",
+        "stale-write.txt",
+        "stale-note.ipynb",
+        "denied.txt"
+      ],
+      "preview": "将恢复 3 个文件+1-3",
+      "apply": "confirmed in Electron",
+      "beforeRewindManualEditsSha256": {
+        "missing-edit.txt": null,
+        "missing-note.ipynb": null,
+        "stale-edit.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-write.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-note.ipynb": "25097b4f5cab84f6d0cf026389764cbead788f7405fd3b5579897a3a26051836",
+        "denied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "applied.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d",
+        "new-edit.txt": "f8356b8a6fa9fbb71a0ae23ce7c6e2840099c92308fbb00e75b97536dd8e770d",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d"
+      },
+      "afterRewindSha256": {
+        "missing-edit.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "missing-note.ipynb": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-edit.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-write.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-note.ipynb": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "denied.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "applied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "new-edit.txt": null,
+        "new-write.txt": null
+      }
+    },
+    "desktop": {
+      "rea": "ev_077a17c92cb820ac388073611b55dc6bab9a2b10199e593eec5c03ea3cc276e9",
+      "calls": 16,
+      "failed": [
+        "missing-edit.txt",
+        "missing-note.ipynb",
+        "stale-edit.txt",
+        "stale-write.txt",
+        "stale-note.ipynb",
+        "denied.txt"
+      ],
+      "preview": "将恢复 3 个文件+1-3",
+      "apply": "confirmed in Electron",
+      "beforeRewindManualEditsSha256": {
+        "missing-edit.txt": null,
+        "missing-note.ipynb": null,
+        "stale-edit.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-write.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-note.ipynb": "25097b4f5cab84f6d0cf026389764cbead788f7405fd3b5579897a3a26051836",
+        "denied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "applied.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d",
+        "new-edit.txt": "f8356b8a6fa9fbb71a0ae23ce7c6e2840099c92308fbb00e75b97536dd8e770d",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d"
+      },
+      "afterRewindSha256": {
+        "missing-edit.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "missing-note.ipynb": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-edit.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-write.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-note.ipynb": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "denied.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "applied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "new-edit.txt": null,
+        "new-write.txt": null
+      }
+    }
+  },
+  "notebook": {
+    "317-notebook": {
+      "rea": "ev_f42138ed5280767ddc6deb0a3596dba39dc7642656cfbc0366e2fecd4b71d7ae",
+      "calls": 11,
+      "failed": [
+        "lost-id.ipynb",
+        "invalid.ipynb"
+      ],
+      "preview": {
+        "canRewind": true,
+        "filesChanged": [
+          "reorder.ipynb",
+          "normal.ipynb",
+          "new-write.txt"
+        ],
+        "insertions": 2,
+        "deletions": 57
+      },
+      "apply": "success",
+      "beforeRewindManualEditsSha256": {
+        "reorder.ipynb": "052845dc7bf3b961e6f146a4a8e114cee0b6f4ea02b1e35ea2a17f62bb0a2df6",
+        "lost-id.ipynb": "c6023a7a4ee65d85c251732d7b0610fe56c60af16d978d94c7e056b8d5303611",
+        "invalid.ipynb": "78a975c90ac31224c0c9863c73a8f788a9101746ea99cfd5109e0bc2e78019e5",
+        "normal.ipynb": "3a991e915b383e56524d9f2df77c8332c2b149f0d4a249a55a817410a17f10d1",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d"
+      },
+      "afterRewindSha256": {
+        "reorder.ipynb": "99b9351d323d78333b7ce8aab7ae8e22f3821cd9a551c44ec7b318d665737d0e",
+        "lost-id.ipynb": "c6023a7a4ee65d85c251732d7b0610fe56c60af16d978d94c7e056b8d5303611",
+        "invalid.ipynb": "78a975c90ac31224c0c9863c73a8f788a9101746ea99cfd5109e0bc2e78019e5",
+        "normal.ipynb": "78a975c90ac31224c0c9863c73a8f788a9101746ea99cfd5109e0bc2e78019e5",
+        "new-write.txt": null
+      }
+    },
+    "319-notebook": {
+      "rea": "ev_3fe30954bb74f27a532c83cc04de282fd03760dabd1783b733f10b9d3ee4f262",
+      "calls": 11,
+      "failed": [
+        "reorder.ipynb",
+        "lost-id.ipynb",
+        "invalid.ipynb"
+      ],
+      "preview": {
+        "canRewind": true,
+        "filesChanged": [
+          "reorder.ipynb",
+          "normal.ipynb",
+          "new-write.txt"
+        ],
+        "insertions": 2,
+        "deletions": 59
+      },
+      "apply": "success",
+      "beforeRewindManualEditsSha256": {
+        "reorder.ipynb": "f4a4f1db32f242bfb9176680e5c4228795a05dd2b7c0a94e54bb08fa794862e1",
+        "lost-id.ipynb": "c6023a7a4ee65d85c251732d7b0610fe56c60af16d978d94c7e056b8d5303611",
+        "invalid.ipynb": "78a975c90ac31224c0c9863c73a8f788a9101746ea99cfd5109e0bc2e78019e5",
+        "normal.ipynb": "3a991e915b383e56524d9f2df77c8332c2b149f0d4a249a55a817410a17f10d1",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d"
+      },
+      "afterRewindSha256": {
+        "reorder.ipynb": "99b9351d323d78333b7ce8aab7ae8e22f3821cd9a551c44ec7b318d665737d0e",
+        "lost-id.ipynb": "c6023a7a4ee65d85c251732d7b0610fe56c60af16d978d94c7e056b8d5303611",
+        "invalid.ipynb": "78a975c90ac31224c0c9863c73a8f788a9101746ea99cfd5109e0bc2e78019e5",
+        "normal.ipynb": "78a975c90ac31224c0c9863c73a8f788a9101746ea99cfd5109e0bc2e78019e5",
+        "new-write.txt": null
+      }
+    },
+    "346-notebook": {
+      "rea": "ev_f9517b07236ee77ec9006b68de828f780bd7096e52ded91bf2a1bc563c64e2e2",
+      "calls": 11,
+      "failed": [
+        "reorder.ipynb",
+        "lost-id.ipynb",
+        "invalid.ipynb"
+      ],
+      "preview": {
+        "canRewind": true,
+        "filesChanged": [
+          "reorder.ipynb",
+          "normal.ipynb",
+          "new-write.txt"
+        ],
+        "insertions": 2,
+        "deletions": 59
+      },
+      "apply": "success",
+      "beforeRewindManualEditsSha256": {
+        "reorder.ipynb": "da2007282cc792efe5c5b7f0bec57ad8949d4550a008a9a0838c19ddc96b6016",
+        "lost-id.ipynb": "c6023a7a4ee65d85c251732d7b0610fe56c60af16d978d94c7e056b8d5303611",
+        "invalid.ipynb": "78a975c90ac31224c0c9863c73a8f788a9101746ea99cfd5109e0bc2e78019e5",
+        "normal.ipynb": "d0b6317fe6e956bd60b5fbd9fa11d4bf3fe25ed406acf50789ee036bb9bdf634",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d"
+      },
+      "afterRewindSha256": {
+        "reorder.ipynb": "99b9351d323d78333b7ce8aab7ae8e22f3821cd9a551c44ec7b318d665737d0e",
+        "lost-id.ipynb": "c6023a7a4ee65d85c251732d7b0610fe56c60af16d978d94c7e056b8d5303611",
+        "invalid.ipynb": "78a975c90ac31224c0c9863c73a8f788a9101746ea99cfd5109e0bc2e78019e5",
+        "normal.ipynb": "78a975c90ac31224c0c9863c73a8f788a9101746ea99cfd5109e0bc2e78019e5",
+        "new-write.txt": null
+      }
+    },
+    "before-notebook": {
+      "rea": "ev_9e436a3887d189bb5bd7423e2f1d992668ae94d12d3f41801ecdabcfcf8dc344",
+      "calls": 11,
+      "failed": [
+        "invalid.ipynb"
+      ],
+      "preview": {
+        "canRewind": true,
+        "filesChanged": [
+          "reorder.ipynb",
+          "lost-id.ipynb",
+          "normal.ipynb",
+          "new-write.txt"
+        ],
+        "insertions": 3,
+        "deletions": 67
+      },
+      "apply": "success",
+      "beforeRewindManualEditsSha256": {
+        "reorder.ipynb": "7ffaaac6ee90bc6cc0b6c14546fc46abcd6b36ddc3fe4af87a1e2ea0a80f3630",
+        "lost-id.ipynb": "37d7fefd1976e18d21bc7a71cda3d3d3e1283be97c727c7fc77f5672e77e19ee",
+        "invalid.ipynb": "78a975c90ac31224c0c9863c73a8f788a9101746ea99cfd5109e0bc2e78019e5",
+        "normal.ipynb": "d0b6317fe6e956bd60b5fbd9fa11d4bf3fe25ed406acf50789ee036bb9bdf634",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d"
+      },
+      "afterRewindSha256": {
+        "reorder.ipynb": "99b9351d323d78333b7ce8aab7ae8e22f3821cd9a551c44ec7b318d665737d0e",
+        "lost-id.ipynb": "c6023a7a4ee65d85c251732d7b0610fe56c60af16d978d94c7e056b8d5303611",
+        "invalid.ipynb": "78a975c90ac31224c0c9863c73a8f788a9101746ea99cfd5109e0bc2e78019e5",
+        "normal.ipynb": "78a975c90ac31224c0c9863c73a8f788a9101746ea99cfd5109e0bc2e78019e5",
+        "new-write.txt": null
+      }
+    },
+    "moss-notebook": {
+      "rea": "ev_c5eb86ce7fcb24073ce55a055e7f58af259f3086d7c0f258ed64fea8a572e2b7",
+      "calls": 11,
+      "failed": [
+        "reorder.ipynb",
+        "lost-id.ipynb",
+        "invalid.ipynb"
+      ],
+      "preview": {
+        "canRewind": true,
+        "filesChanged": [
+          "reorder.ipynb",
+          "normal.ipynb",
+          "new-write.txt"
+        ],
+        "insertions": 2,
+        "deletions": 59
+      },
+      "apply": "success",
+      "beforeRewindManualEditsSha256": {
+        "reorder.ipynb": "da2007282cc792efe5c5b7f0bec57ad8949d4550a008a9a0838c19ddc96b6016",
+        "lost-id.ipynb": "c6023a7a4ee65d85c251732d7b0610fe56c60af16d978d94c7e056b8d5303611",
+        "invalid.ipynb": "78a975c90ac31224c0c9863c73a8f788a9101746ea99cfd5109e0bc2e78019e5",
+        "normal.ipynb": "d0b6317fe6e956bd60b5fbd9fa11d4bf3fe25ed406acf50789ee036bb9bdf634",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d"
+      },
+      "afterRewindSha256": {
+        "reorder.ipynb": "99b9351d323d78333b7ce8aab7ae8e22f3821cd9a551c44ec7b318d665737d0e",
+        "lost-id.ipynb": "c6023a7a4ee65d85c251732d7b0610fe56c60af16d978d94c7e056b8d5303611",
+        "invalid.ipynb": "78a975c90ac31224c0c9863c73a8f788a9101746ea99cfd5109e0bc2e78019e5",
+        "normal.ipynb": "78a975c90ac31224c0c9863c73a8f788a9101746ea99cfd5109e0bc2e78019e5",
+        "new-write.txt": null
+      }
+    },
+    "desktop-notebook": {
+      "rea": "ev_0345aaefb16b215058b7ff40de2a910b78d1d607c6c72b0408955872dc1d93e6",
+      "calls": 11,
+      "failed": [
+        "reorder.ipynb",
+        "lost-id.ipynb",
+        "invalid.ipynb"
+      ],
+      "preview": "将恢复 3 个文件+2-59",
+      "apply": "confirmed in Electron",
+      "beforeRewindManualEditsSha256": {
+        "reorder.ipynb": "da2007282cc792efe5c5b7f0bec57ad8949d4550a008a9a0838c19ddc96b6016",
+        "lost-id.ipynb": "c6023a7a4ee65d85c251732d7b0610fe56c60af16d978d94c7e056b8d5303611",
+        "invalid.ipynb": "78a975c90ac31224c0c9863c73a8f788a9101746ea99cfd5109e0bc2e78019e5",
+        "normal.ipynb": "d0b6317fe6e956bd60b5fbd9fa11d4bf3fe25ed406acf50789ee036bb9bdf634",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d"
+      },
+      "afterRewindSha256": {
+        "reorder.ipynb": "99b9351d323d78333b7ce8aab7ae8e22f3821cd9a551c44ec7b318d665737d0e",
+        "lost-id.ipynb": "c6023a7a4ee65d85c251732d7b0610fe56c60af16d978d94c7e056b8d5303611",
+        "invalid.ipynb": "78a975c90ac31224c0c9863c73a8f788a9101746ea99cfd5109e0bc2e78019e5",
+        "normal.ipynb": "78a975c90ac31224c0c9863c73a8f788a9101746ea99cfd5109e0bc2e78019e5",
+        "new-write.txt": null
+      }
+    },
+    "346-dialog": {
+      "rea": "ev_eed9dabc4c113454c54799a2d6e265bf11021ea150cfd4918ea1f894a56657cc",
+      "calls": 7,
+      "failed": [
+        "reorder.ipynb"
+      ],
+      "preview": {
+        "canRewind": true,
+        "filesChanged": [
+          "reorder.ipynb",
+          "normal.ipynb",
+          "new-write.txt"
+        ],
+        "insertions": 2,
+        "deletions": 59
+      },
+      "apply": "success",
+      "beforeRewindManualEditsSha256": {
+        "reorder.ipynb": "da2007282cc792efe5c5b7f0bec57ad8949d4550a008a9a0838c19ddc96b6016",
+        "normal.ipynb": "d0b6317fe6e956bd60b5fbd9fa11d4bf3fe25ed406acf50789ee036bb9bdf634",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d"
+      },
+      "afterRewindSha256": {
+        "reorder.ipynb": "71b837c7bae01b1f3c0396bb1465f84a2cd70535b50d949aa5504989623383fc",
+        "normal.ipynb": "78a975c90ac31224c0c9863c73a8f788a9101746ea99cfd5109e0bc2e78019e5",
+        "new-write.txt": null
+      }
+    },
+    "desktop-dialog": {
+      "rea": "ev_1cb18323d93024745390bca0bc8d20649a06c09e46cfcb7fa2b05eddb17c9005",
+      "calls": 7,
+      "failed": [
+        "reorder.ipynb"
+      ],
+      "preview": "将恢复 3 个文件+2-59",
+      "apply": "confirmed in Electron",
+      "beforeRewindManualEditsSha256": {
+        "reorder.ipynb": "da2007282cc792efe5c5b7f0bec57ad8949d4550a008a9a0838c19ddc96b6016",
+        "normal.ipynb": "d0b6317fe6e956bd60b5fbd9fa11d4bf3fe25ed406acf50789ee036bb9bdf634",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d"
+      },
+      "afterRewindSha256": {
+        "reorder.ipynb": "71b837c7bae01b1f3c0396bb1465f84a2cd70535b50d949aa5504989623383fc",
+        "normal.ipynb": "78a975c90ac31224c0c9863c73a8f788a9101746ea99cfd5109e0bc2e78019e5",
+        "new-write.txt": null
+      }
+    }
+  },
+  "continuedWriteDenial": {
+    "346-locked": {
+      "rea": "ev_34c021e3179dd7604dd07f08f6e097ecb3bda2097eaf9b360072c5265ce51311",
+      "calls": 22,
+      "failed": [
+        "missing-edit.txt",
+        "missing-note.ipynb",
+        "stale-edit.txt",
+        "stale-write.txt",
+        "stale-note.ipynb",
+        "denied.txt",
+        "protected-edit.txt",
+        "protected-write.txt",
+        "protected-note.ipynb"
+      ],
+      "preview": {
+        "canRewind": true,
+        "filesChanged": [
+          "applied.txt",
+          "new-edit.txt",
+          "new-write.txt",
+          "protected-edit.txt",
+          "protected-write.txt",
+          "protected-note.ipynb"
+        ],
+        "insertions": 4,
+        "deletions": 6
+      },
+      "apply": "success",
+      "beforeRewindManualEditsSha256": {
+        "missing-edit.txt": null,
+        "missing-note.ipynb": null,
+        "stale-edit.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-write.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-note.ipynb": "25097b4f5cab84f6d0cf026389764cbead788f7405fd3b5579897a3a26051836",
+        "denied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "applied.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d",
+        "new-edit.txt": "f8356b8a6fa9fbb71a0ae23ce7c6e2840099c92308fbb00e75b97536dd8e770d",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d",
+        "protected-edit.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "protected-write.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "protected-note.ipynb": "5d045cb482631a09753cd8dff31bbf0c1b24258d51ff54aeaab068ffd7972ac8"
+      },
+      "afterRewindSha256": {
+        "missing-edit.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "missing-note.ipynb": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-edit.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-write.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-note.ipynb": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "denied.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "applied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "new-edit.txt": "f8356b8a6fa9fbb71a0ae23ce7c6e2840099c92308fbb00e75b97536dd8e770d",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d",
+        "protected-edit.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "protected-write.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "protected-note.ipynb": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83"
+      }
+    },
+    "moss-locked": {
+      "rea": "ev_9bec11b8b7ce6d7f09df98a8c9326500834e7a5e15ebbfee8b1c4ea32d5bf7b1",
+      "calls": 22,
+      "failed": [
+        "missing-edit.txt",
+        "missing-note.ipynb",
+        "stale-edit.txt",
+        "stale-write.txt",
+        "stale-note.ipynb",
+        "denied.txt",
+        "protected-edit.txt",
+        "protected-write.txt",
+        "protected-note.ipynb"
+      ],
+      "preview": {
+        "canRewind": true,
+        "filesChanged": [
+          "applied.txt",
+          "new-edit.txt",
+          "new-write.txt",
+          "protected-edit.txt",
+          "protected-write.txt",
+          "protected-note.ipynb"
+        ],
+        "insertions": 4,
+        "deletions": 6
+      },
+      "apply": "error",
+      "beforeRewindManualEditsSha256": {
+        "missing-edit.txt": null,
+        "missing-note.ipynb": null,
+        "stale-edit.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-write.txt": "4cf610315d61f01bcbc04270e80891c7b7b09092a189d0e36d7536cfb1143009",
+        "stale-note.ipynb": "25097b4f5cab84f6d0cf026389764cbead788f7405fd3b5579897a3a26051836",
+        "denied.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "applied.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d",
+        "new-edit.txt": "f8356b8a6fa9fbb71a0ae23ce7c6e2840099c92308fbb00e75b97536dd8e770d",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d",
+        "protected-edit.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "protected-write.txt": "84bd16f91ec8f223cad47630cf98cc04521ba112acb13942d20865060c28f3d3",
+        "protected-note.ipynb": "5d045cb482631a09753cd8dff31bbf0c1b24258d51ff54aeaab068ffd7972ac8"
+      },
+      "afterRewindSha256": {
+        "missing-edit.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "missing-note.ipynb": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-edit.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-write.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "stale-note.ipynb": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "denied.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "applied.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d",
+        "new-edit.txt": "f8356b8a6fa9fbb71a0ae23ce7c6e2840099c92308fbb00e75b97536dd8e770d",
+        "new-write.txt": "b01c9101c7307100d4d6c8e4d7fbbeb382d6288fe881fdaf50485471d186dc2d",
+        "protected-edit.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "protected-write.txt": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83",
+        "protected-note.ipynb": "4c0b610a18ebcd5af7cb95454b063ca38917117ff294dd78e97e4b0e51c89c83"
+      }
+    }
+  },
+  "mcpRemoval": {
+    "333-stubborn": {
+      "rea": "ev_f1e6cd9cb7fcde1f51ba88555b0e49dc9e16f51b1406d7dde959eccf24836f73",
+      "events": [
+        "start",
+        "server/discover",
+        "initialize",
+        "notifications/initialized",
+        "tools/list",
+        "SIGINT",
+        "SIGTERM"
+      ],
+      "log": [
+        "MCP server \"sample\": Sending SIGINT to MCP server process",
+        "MCP server \"sample\": SIGINT failed, sending SIGTERM to MCP server process",
+        "MCP server \"sample\": SIGTERM failed, sending SIGKILL to MCP server process"
+      ],
+      "removed": [
+        "sample"
+      ]
+    },
+    "345-stubborn": {
+      "rea": "ev_d95db72b80867e6bd8ee796da52e4e613dc724e040aae449e5833f5273815926",
+      "events": [
+        "start",
+        "server/discover",
+        "initialize",
+        "notifications/initialized",
+        "tools/list",
+        "SIGINT",
+        "SIGTERM"
+      ],
+      "log": [
+        "MCP server \"sample\": Sending SIGINT to MCP server process",
+        "MCP server \"sample\": SIGINT failed, sending SIGTERM to MCP server process",
+        "MCP server \"sample\": SIGTERM failed, sending SIGKILL to MCP server process"
+      ],
+      "removed": [
+        "sample"
+      ]
+    },
+    "346-cooperate": {
+      "rea": "ev_6b9708798a839232b3cf71fcca76af998dae48ff57eb3712948aaa1d43f01f8e",
+      "events": [
+        "start",
+        "server/discover",
+        "initialize",
+        "notifications/initialized",
+        "tools/list",
+        "SIGINT"
+      ],
+      "log": [
+        "MCP server \"sample\": Sending SIGINT to MCP server process",
+        "MCP server \"sample\": MCP server process exited cleanly"
+      ],
+      "removed": [
+        "sample"
+      ]
+    },
+    "346-stubborn": {
+      "rea": "ev_dea01c16f346b2928f92a693efa55f8cfd7b4b1cc457918d3219abaa88c32869",
+      "events": [
+        "start",
+        "server/discover",
+        "initialize",
+        "notifications/initialized",
+        "tools/list",
+        "SIGINT",
+        "SIGTERM"
+      ],
+      "log": [
+        "MCP server \"sample\": Sending SIGINT to MCP server process",
+        "MCP server \"sample\": SIGINT failed, sending SIGTERM to MCP server process",
+        "MCP server \"sample\": SIGTERM failed, sending SIGKILL to MCP server process"
+      ],
+      "removed": [
+        "sample"
+      ]
+    },
+    "333-pipes": {
+      "rea": "ev_a4bfc4f9a2a2d834868aa056b262d0a3bcf5cc820f6681325f4b8bb9f015d0f9",
+      "events": [
+        "start",
+        "server/discover",
+        "initialize",
+        "notifications/initialized",
+        "tools/list",
+        "SIGINT"
+      ],
+      "log": [
+        "MCP server \"sample\": Sending SIGINT to MCP server process",
+        "MCP server \"sample\": MCP server process exited cleanly"
+      ],
+      "removed": [
+        "sample"
+      ]
+    },
+    "345-pipes": {
+      "rea": "ev_e3dd49ec5c61af950ce3988a04cca7e2b413be3555911e3c3b5a85e1bf61ad3e",
+      "events": [
+        "start",
+        "server/discover",
+        "initialize",
+        "notifications/initialized",
+        "tools/list",
+        "SIGINT"
+      ],
+      "log": [
+        "MCP server \"sample\": Sending SIGINT to MCP server process",
+        "MCP server \"sample\": MCP server process exited cleanly"
+      ],
+      "removed": [
+        "sample"
+      ]
+    },
+    "346-pipes": {
+      "rea": "ev_17ce62da179602846db9cde9e1edfeea9d65141579a2bbc39540d92ca5a34a60",
+      "events": [
+        "start",
+        "server/discover",
+        "initialize",
+        "notifications/initialized",
+        "tools/list",
+        "SIGINT"
+      ],
+      "log": [
+        "MCP server \"sample\": Sending SIGINT to MCP server process",
+        "MCP server \"sample\": MCP server process exited cleanly"
+      ],
+      "removed": [
+        "sample"
+      ]
+    }
+  }
+}
