@@ -1,0 +1,3606 @@
+{
+  "source": {
+    "commit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+    "sha256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+    "entries": 10182,
+    "issues": 10157,
+    "releases": 218
+  },
+  "issue": "CC-122-333ae4741d",
+  "commit": "4172d316",
+  "static": {
+    "rea": "ev_6d846b03117e1eb26b04ddb948dcae356b0583e813665d8b1caecdeec40f49de",
+    "ranges": [
+      {
+        "version": "122",
+        "unit": "map",
+        "offset": 196549722,
+        "length": 1035,
+        "sha256": "0cdf00aa0fdaa21f64fc99de798ae205549b616c77374ed7306a354a2b3db5e4"
+      },
+      {
+        "version": "333",
+        "unit": "map-and-events",
+        "offset": 315285356,
+        "length": 2747,
+        "sha256": "2a84464f08d4bf6cf9356678a16d3ec5915e4f1338828bf86dead1467c285cc2"
+      },
+      {
+        "version": "333",
+        "unit": "nested-arrays",
+        "offset": 315284815,
+        "length": 235,
+        "sha256": "67f2903629214bda7492dd8a5e93166bc5a4bdee482fe53ab37a0d45324b0d89"
+      },
+      {
+        "version": "333",
+        "unit": "dispatch",
+        "offset": 315285050,
+        "length": 306,
+        "sha256": "2c4eebec7b01deb19747183e4eb1c0b13f7a10726a72af3002eb5dbcb4d0c424"
+      },
+      {
+        "version": "333",
+        "unit": "entry",
+        "offset": 314773116,
+        "length": 670,
+        "sha256": "53ed219d10682dc0c1216f8f0d39f0f123aecfac9dccf10c63df71b951f0a02c"
+      },
+      {
+        "version": "333",
+        "unit": "guards",
+        "offset": 314773786,
+        "length": 1663,
+        "sha256": "37a1f55f0c611fadf3ed90dd0b6d41b70a57e7110a5493f2355eb87ff4bc8025"
+      },
+      {
+        "version": "333",
+        "unit": "matchers",
+        "offset": 314775449,
+        "length": 1075,
+        "sha256": "df351fc6891c50ebc395ae5a44581e4b61173fbc7b6d084d4692d613610fd151"
+      }
+    ],
+    "distribution": {
+      "version": "2.1.122",
+      "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/-/claude-code-darwin-arm64-2.1.122.tgz",
+      "verifiedIntegrity": "sha512-OE1fY+9wfTC3yfOQKznFN1uka8ssgZ55PWm1YI74TF+SNV044sZbLgeiIm4dHI0hrECoRRBS5gxdejhwx41VMw==",
+      "bytes": 63596984,
+      "binarySha256": "4b01075bd923084fe56124bfb647f5eca98c2b1fa34cb039d2e75ccc84af4b86"
+    }
+  },
+  "fixtures": {
+    "empty": {},
+    "positive": {
+      "model": "claude-opus-4-6",
+      "hooks": {
+        "UserPromptSubmit": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "printf X >> hook.receipt"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "null-map": {
+      "model": "claude-opus-4-6",
+      "hooks": null
+    },
+    "string-map": {
+      "model": "claude-opus-4-6",
+      "hooks": "bad"
+    },
+    "empty-map-list": {
+      "model": "claude-opus-4-6",
+      "hooks": []
+    },
+    "scalar-map-list": {
+      "model": "claude-opus-4-6",
+      "hooks": [
+        "a"
+      ]
+    },
+    "event-null": {
+      "model": "claude-opus-4-6",
+      "hooks": {
+        "SessionEnd": null,
+        "UserPromptSubmit": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "printf X >> hook.receipt"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "event-string": {
+      "model": "claude-opus-4-6",
+      "hooks": {
+        "SessionEnd": "bad",
+        "UserPromptSubmit": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "printf X >> hook.receipt"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "event-object": {
+      "model": "claude-opus-4-6",
+      "hooks": {
+        "SessionEnd": {},
+        "UserPromptSubmit": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "printf X >> hook.receipt"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "matcher-null": {
+      "model": "claude-opus-4-6",
+      "hooks": {
+        "UserPromptSubmit": [
+          null,
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "printf X >> hook.receipt"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "matcher-string": {
+      "model": "claude-opus-4-6",
+      "hooks": {
+        "UserPromptSubmit": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "printf X >> hook.receipt"
+              }
+            ]
+          },
+          "bad"
+        ]
+      }
+    },
+    "matcher-missing-list": {
+      "model": "claude-opus-4-6",
+      "hooks": {
+        "UserPromptSubmit": [
+          {},
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "printf X >> hook.receipt"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "matcher-wrong-filter": {
+      "model": "claude-opus-4-6",
+      "hooks": {
+        "UserPromptSubmit": [
+          {
+            "matcher": 3,
+            "hooks": [
+              {
+                "type": "command",
+                "command": "printf X >> hook.receipt"
+              }
+            ]
+          },
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "printf X >> hook.receipt"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "matcher-string-list": {
+      "model": "claude-opus-4-6",
+      "hooks": {
+        "UserPromptSubmit": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "printf X >> hook.receipt"
+              }
+            ]
+          },
+          {
+            "hooks": "bad"
+          }
+        ]
+      }
+    },
+    "entry-null": {
+      "model": "claude-opus-4-6",
+      "hooks": {
+        "UserPromptSubmit": [
+          {
+            "hooks": [
+              null,
+              {
+                "type": "command",
+                "command": "printf X >> hook.receipt"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "entry-string": {
+      "model": "claude-opus-4-6",
+      "hooks": {
+        "UserPromptSubmit": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "printf X >> hook.receipt"
+              },
+              "x"
+            ]
+          }
+        ]
+      }
+    },
+    "entry-no-type": {
+      "model": "claude-opus-4-6",
+      "hooks": {
+        "UserPromptSubmit": [
+          {
+            "hooks": [
+              {},
+              {
+                "type": "command",
+                "command": "printf X >> hook.receipt"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "entry-future-type": {
+      "model": "claude-opus-4-6",
+      "hooks": {
+        "UserPromptSubmit": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "printf X >> hook.receipt"
+              },
+              {
+                "type": "future-test"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "entry-bad-command": {
+      "model": "claude-opus-4-6",
+      "hooks": {
+        "UserPromptSubmit": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": 3
+              },
+              {
+                "type": "command",
+                "command": "printf X >> hook.receipt"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "all-entries-invalid": {
+      "model": "claude-opus-4-6",
+      "hooks": {
+        "UserPromptSubmit": [
+          {
+            "hooks": [
+              null
+            ]
+          }
+        ]
+      }
+    },
+    "all-matchers-invalid": {
+      "model": "claude-opus-4-6",
+      "hooks": {
+        "UserPromptSubmit": [
+          "x"
+        ]
+      }
+    },
+    "unknown-and-invalid": {
+      "model": "claude-opus-4-6",
+      "hooks": {
+        "UserPromptSubmit": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "printf X >> hook.receipt"
+              }
+            ]
+          },
+          null
+        ],
+        "FutureTestEvent": []
+      }
+    },
+    "empty-matchers": {
+      "model": "claude-opus-4-6",
+      "hooks": {
+        "UserPromptSubmit": []
+      }
+    }
+  },
+  "runs": {
+    "101-before": {
+      "rea": "ev_abfc4913c66e0999918e1fc6289d5b01c4535db90b50be1c580c20268e2bdbb4",
+      "observed": {
+        "empty": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "positive": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "null-map": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "string-map": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "empty-map-list": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "scalar-map-list": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "event-null": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "event-string": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "event-object": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "matcher-null": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "matcher-string": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "matcher-missing-list": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "matcher-wrong-filter": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "matcher-string-list": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "entry-null": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "entry-string": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "entry-no-type": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "entry-future-type": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "entry-bad-command": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "all-entries-invalid": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "all-matchers-invalid": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "unknown-and-invalid": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "empty-matchers": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        }
+      }
+    },
+    "122-before": {
+      "rea": "ev_d50ef4f5a0a82873772cb59c0e1f5132d5b1042a6678aabf72bb922b10897532",
+      "observed": {
+        "empty": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "positive": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "null-map": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "string-map": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "empty-map-list": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "scalar-map-list": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "event-null": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "event-string": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "event-object": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "matcher-null": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "matcher-string": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "matcher-missing-list": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "matcher-wrong-filter": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "matcher-string-list": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "entry-null": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "entry-string": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "entry-no-type": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "entry-future-type": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "entry-bad-command": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "all-entries-invalid": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "all-matchers-invalid": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "unknown-and-invalid": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "empty-matchers": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        }
+      }
+    },
+    "333-before": {
+      "rea": "ev_c7a8b7cdca80a5ca3eecb980baf2e66c06771d3fe04ea9325dec34fce38f0bef",
+      "observed": {
+        "empty": {
+          "exit": 0,
+          "models": [
+            "claude-opus-5-5"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "positive": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "null-map": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "string-map": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "empty-map-list": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "scalar-map-list": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "event-null": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "event-string": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "event-object": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "matcher-null": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "matcher-string": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "matcher-missing-list": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "matcher-wrong-filter": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "matcher-string-list": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "entry-null": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "entry-string": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "entry-no-type": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "entry-future-type": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "entry-bad-command": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "all-entries-invalid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "all-matchers-invalid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "unknown-and-invalid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "empty-matchers": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        }
+      }
+    },
+    "346-before": {
+      "rea": "ev_052adfeff5fad6236921506b11f05c80004deeacc1049bb8c8c07f997cb6e20f",
+      "observed": {
+        "empty": {
+          "exit": 0,
+          "models": [
+            "claude-opus-5-5"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "positive": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "null-map": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "string-map": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "empty-map-list": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "scalar-map-list": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "event-null": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "event-string": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "event-object": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "matcher-null": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "matcher-string": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "matcher-missing-list": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "matcher-wrong-filter": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "matcher-string-list": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "entry-null": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "entry-string": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "entry-no-type": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "entry-future-type": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "entry-bad-command": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "all-entries-invalid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "all-matchers-invalid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "unknown-and-invalid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "empty-matchers": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        }
+      }
+    },
+    "moss-before": {
+      "rea": "ev_43554d574b3bedf120f095ae1a79cbb66d2188012e9d4a8772144482fffaf517",
+      "observed": {
+        "empty": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "positive": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "null-map": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "string-map": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "empty-map-list": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "scalar-map-list": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "event-null": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "event-string": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "event-object": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "matcher-null": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "matcher-string": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "matcher-missing-list": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "matcher-wrong-filter": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "matcher-string-list": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "entry-null": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "entry-string": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "entry-no-type": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "entry-future-type": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "entry-bad-command": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "all-entries-invalid": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "all-matchers-invalid": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "unknown-and-invalid": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "empty-matchers": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        }
+      }
+    },
+    "moss-after": {
+      "rea": "ev_c006a0ff26037f8d199c4abe5604e7d957a66bb04b5684cdf5ab5e2ccb3d9003",
+      "observed": {
+        "empty": {
+          "exit": 0,
+          "models": [
+            "claude-sonnet-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "positive": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "null-map": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "string-map": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "empty-map-list": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "scalar-map-list": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "event-null": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "event-string": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "event-object": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "matcher-null": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "matcher-string": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "matcher-missing-list": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "matcher-wrong-filter": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "matcher-string-list": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "entry-null": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "entry-string": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "entry-no-type": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "entry-future-type": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "entry-bad-command": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "all-entries-invalid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "all-matchers-invalid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        },
+        "unknown-and-invalid": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "X",
+          "unchanged": true
+        },
+        "empty-matchers": {
+          "exit": 0,
+          "models": [
+            "claude-opus-4-6"
+          ],
+          "receipt": "",
+          "unchanged": true
+        }
+      }
+    },
+    "333-write": {
+      "rea": "ev_594ccb6cecbde0e83f885b8c6ee56f6236182e425e1808112e84ca7f8ee936c9",
+      "observed": {
+        "empty": {
+          "exit": 0,
+          "changed": true,
+          "hooks": "<missing>",
+          "sameHooks": true
+        },
+        "positive": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "null-map": {
+          "exit": 0,
+          "changed": true,
+          "hooks": "<missing>",
+          "sameHooks": true
+        },
+        "string-map": {
+          "exit": 0,
+          "changed": true,
+          "hooks": "<missing>",
+          "sameHooks": false
+        },
+        "empty-map-list": {
+          "exit": 0,
+          "changed": true,
+          "hooks": "<missing>",
+          "sameHooks": false
+        },
+        "scalar-map-list": {
+          "exit": 0,
+          "changed": true,
+          "hooks": "<missing>",
+          "sameHooks": false
+        },
+        "event-null": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": false
+        },
+        "event-string": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "SessionEnd": "bad",
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "event-object": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "SessionEnd": {},
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "matcher-null": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              null,
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "matcher-string": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              },
+              "bad"
+            ]
+          },
+          "sameHooks": true
+        },
+        "matcher-missing-list": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {},
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "matcher-wrong-filter": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "matcher": 3,
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              },
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "matcher-string-list": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              },
+              {
+                "hooks": "bad"
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "entry-null": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  null,
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "entry-string": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  },
+                  "x"
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "entry-no-type": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {},
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "entry-future-type": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  },
+                  {
+                    "type": "future-test"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "entry-bad-command": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": 3
+                  },
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "all-entries-invalid": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  null
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "all-matchers-invalid": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              "x"
+            ]
+          },
+          "sameHooks": true
+        },
+        "unknown-and-invalid": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              },
+              null
+            ],
+            "FutureTestEvent": []
+          },
+          "sameHooks": true
+        },
+        "empty-matchers": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": []
+          },
+          "sameHooks": true
+        }
+      }
+    },
+    "346-write": {
+      "rea": "ev_395404dce0ea30c4abcddb23e335a1ed3769b5c0cf777f13351de23a0154802a",
+      "observed": {
+        "empty": {
+          "exit": 0,
+          "changed": true,
+          "hooks": "<missing>",
+          "sameHooks": true
+        },
+        "positive": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "null-map": {
+          "exit": 0,
+          "changed": true,
+          "hooks": "<missing>",
+          "sameHooks": true
+        },
+        "string-map": {
+          "exit": 0,
+          "changed": true,
+          "hooks": "<missing>",
+          "sameHooks": false
+        },
+        "empty-map-list": {
+          "exit": 0,
+          "changed": true,
+          "hooks": "<missing>",
+          "sameHooks": false
+        },
+        "scalar-map-list": {
+          "exit": 0,
+          "changed": true,
+          "hooks": "<missing>",
+          "sameHooks": false
+        },
+        "event-null": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": false
+        },
+        "event-string": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "SessionEnd": "bad",
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "event-object": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "SessionEnd": {},
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "matcher-null": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              null,
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "matcher-string": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              },
+              "bad"
+            ]
+          },
+          "sameHooks": true
+        },
+        "matcher-missing-list": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {},
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "matcher-wrong-filter": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "matcher": 3,
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              },
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "matcher-string-list": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              },
+              {
+                "hooks": "bad"
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "entry-null": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  null,
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "entry-string": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  },
+                  "x"
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "entry-no-type": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {},
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "entry-future-type": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  },
+                  {
+                    "type": "future-test"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "entry-bad-command": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": 3
+                  },
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "all-entries-invalid": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  null
+                ]
+              }
+            ]
+          },
+          "sameHooks": true
+        },
+        "all-matchers-invalid": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              "x"
+            ]
+          },
+          "sameHooks": true
+        },
+        "unknown-and-invalid": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              },
+              null
+            ],
+            "FutureTestEvent": []
+          },
+          "sameHooks": true
+        },
+        "empty-matchers": {
+          "exit": 0,
+          "changed": true,
+          "hooks": {
+            "UserPromptSubmit": []
+          },
+          "sameHooks": true
+        }
+      }
+    },
+    "moss-write": {
+      "rea": "ev_60fe808ada735ed904af68eefee4283b31e541555e2ff223af3a35088aeb8c2f",
+      "observed": {
+        "empty": {
+          "hooks": "<missing>",
+          "changed": true,
+          "diagnostics": []
+        },
+        "positive": {
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "changed": true,
+          "diagnostics": []
+        },
+        "null-map": {
+          "hooks": "<missing>",
+          "changed": true,
+          "diagnostics": [
+            {
+              "path": "hooks",
+              "level": "warning"
+            }
+          ]
+        },
+        "string-map": {
+          "hooks": "<missing>",
+          "changed": true,
+          "diagnostics": [
+            {
+              "path": "hooks",
+              "level": "warning"
+            }
+          ]
+        },
+        "empty-map-list": {
+          "hooks": "<missing>",
+          "changed": true,
+          "diagnostics": [
+            {
+              "path": "hooks",
+              "level": "warning"
+            }
+          ]
+        },
+        "scalar-map-list": {
+          "hooks": "<missing>",
+          "changed": true,
+          "diagnostics": [
+            {
+              "path": "hooks",
+              "level": "warning"
+            }
+          ]
+        },
+        "event-null": {
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "changed": true,
+          "diagnostics": [
+            {
+              "path": "hooks.SessionEnd",
+              "level": "warning"
+            }
+          ]
+        },
+        "event-string": {
+          "hooks": {
+            "SessionEnd": "bad",
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "changed": true,
+          "diagnostics": [
+            {
+              "path": "hooks.SessionEnd",
+              "level": "warning"
+            }
+          ]
+        },
+        "event-object": {
+          "hooks": {
+            "SessionEnd": {},
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "changed": true,
+          "diagnostics": [
+            {
+              "path": "hooks.SessionEnd",
+              "level": "warning"
+            }
+          ]
+        },
+        "matcher-null": {
+          "hooks": {
+            "UserPromptSubmit": [
+              null,
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "changed": true,
+          "diagnostics": [
+            {
+              "path": "hooks.UserPromptSubmit.0",
+              "level": "warning"
+            }
+          ]
+        },
+        "matcher-string": {
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              },
+              "bad"
+            ]
+          },
+          "changed": true,
+          "diagnostics": [
+            {
+              "path": "hooks.UserPromptSubmit.1",
+              "level": "warning"
+            }
+          ]
+        },
+        "matcher-missing-list": {
+          "hooks": {
+            "UserPromptSubmit": [
+              {},
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "changed": true,
+          "diagnostics": [
+            {
+              "path": "hooks.UserPromptSubmit.0",
+              "level": "warning"
+            }
+          ]
+        },
+        "matcher-wrong-filter": {
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "matcher": 3,
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              },
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "changed": true,
+          "diagnostics": [
+            {
+              "path": "hooks.UserPromptSubmit.0",
+              "level": "warning"
+            }
+          ]
+        },
+        "matcher-string-list": {
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              },
+              {
+                "hooks": "bad"
+              }
+            ]
+          },
+          "changed": true,
+          "diagnostics": [
+            {
+              "path": "hooks.UserPromptSubmit.1",
+              "level": "warning"
+            }
+          ]
+        },
+        "entry-null": {
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  null,
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "changed": true,
+          "diagnostics": [
+            {
+              "path": "hooks.UserPromptSubmit.0.hooks.0",
+              "level": "warning"
+            }
+          ]
+        },
+        "entry-string": {
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  },
+                  "x"
+                ]
+              }
+            ]
+          },
+          "changed": true,
+          "diagnostics": [
+            {
+              "path": "hooks.UserPromptSubmit.0.hooks.1",
+              "level": "warning"
+            }
+          ]
+        },
+        "entry-no-type": {
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {},
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "changed": true,
+          "diagnostics": [
+            {
+              "path": "hooks.UserPromptSubmit.0.hooks.0.type",
+              "level": "warning"
+            }
+          ]
+        },
+        "entry-future-type": {
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  },
+                  {
+                    "type": "future-test"
+                  }
+                ]
+              }
+            ]
+          },
+          "changed": true,
+          "diagnostics": [
+            {
+              "path": "hooks.UserPromptSubmit.0.hooks.1.type",
+              "level": "warning"
+            }
+          ]
+        },
+        "entry-bad-command": {
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": 3
+                  },
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              }
+            ]
+          },
+          "changed": true,
+          "diagnostics": [
+            {
+              "path": "hooks.UserPromptSubmit.0.hooks.0",
+              "level": "warning"
+            }
+          ]
+        },
+        "all-entries-invalid": {
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  null
+                ]
+              }
+            ]
+          },
+          "changed": true,
+          "diagnostics": [
+            {
+              "path": "hooks.UserPromptSubmit.0.hooks.0",
+              "level": "warning"
+            }
+          ]
+        },
+        "all-matchers-invalid": {
+          "hooks": {
+            "UserPromptSubmit": [
+              "x"
+            ]
+          },
+          "changed": true,
+          "diagnostics": [
+            {
+              "path": "hooks.UserPromptSubmit.0",
+              "level": "warning"
+            }
+          ]
+        },
+        "unknown-and-invalid": {
+          "hooks": {
+            "UserPromptSubmit": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "printf X >> hook.receipt"
+                  }
+                ]
+              },
+              null
+            ],
+            "FutureTestEvent": []
+          },
+          "changed": true,
+          "diagnostics": [
+            {
+              "path": "hooks.UserPromptSubmit.1",
+              "level": "warning"
+            },
+            {
+              "path": "hooks.FutureTestEvent",
+              "level": "warning"
+            }
+          ]
+        },
+        "empty-matchers": {
+          "hooks": {
+            "UserPromptSubmit": []
+          },
+          "changed": true,
+          "diagnostics": []
+        }
+      }
+    },
+    "desktop-base-a": {
+      "rea": "ev_2af7fe1d5048f153d7dc39e28409932f126838597caa396f347a39e66dd646fa",
+      "observed": {
+        "empty": {
+          "requests": 1,
+          "language": [
+            false
+          ],
+          "hookRan": false,
+          "diskUnchanged": true
+        },
+        "valid": {
+          "requests": 1,
+          "language": [
+            false
+          ],
+          "hookRan": true,
+          "diskUnchanged": true
+        },
+        "wrong-event": {
+          "requests": 1,
+          "language": [
+            false
+          ],
+          "hookRan": false,
+          "diskUnchanged": true
+        }
+      }
+    },
+    "desktop-base-b": {
+      "rea": "ev_8a75c7919ac035400c1a4d6dc3c2e3c2604e9a36752fc846b8898fba76bdf300",
+      "observed": {
+        "null-event": {
+          "requests": 1,
+          "language": [
+            false
+          ],
+          "hookRan": false,
+          "diskUnchanged": true
+        },
+        "broken-matcher": {
+          "requests": 1,
+          "language": [
+            false
+          ],
+          "hookRan": false,
+          "diskUnchanged": true
+        },
+        "broken-entry": {
+          "requests": 1,
+          "language": [
+            false
+          ],
+          "hookRan": false,
+          "diskUnchanged": true
+        }
+      }
+    },
+    "desktop-fix-a": {
+      "rea": "ev_1793f7d603c179f614296cea1dd617a647a67dc786c5133a12981399ba9055d2",
+      "observed": {
+        "empty": {
+          "requests": 1,
+          "language": [
+            false
+          ],
+          "hookRan": false,
+          "diskUnchanged": true
+        },
+        "valid": {
+          "requests": 1,
+          "language": [
+            false
+          ],
+          "hookRan": true,
+          "diskUnchanged": true
+        },
+        "wrong-event": {
+          "requests": 1,
+          "language": [
+            false
+          ],
+          "hookRan": true,
+          "diskUnchanged": true
+        }
+      }
+    },
+    "desktop-fix-b": {
+      "rea": "ev_7f65b2f97b55c49aafc5bf410ecb4e1d5d9c1c806bf239ddecc10f5d3ad38661",
+      "observed": {
+        "null-event": {
+          "requests": 1,
+          "language": [
+            false
+          ],
+          "hookRan": true,
+          "diskUnchanged": true
+        },
+        "broken-matcher": {
+          "requests": 1,
+          "language": [
+            false
+          ],
+          "hookRan": true,
+          "diskUnchanged": true
+        },
+        "broken-entry": {
+          "requests": 1,
+          "language": [
+            false
+          ],
+          "hookRan": true,
+          "diskUnchanged": true
+        }
+      }
+    }
+  },
+  "scopeCounts": {
+    "托管 Code Review": 50,
+    "官方反馈与会话上传": 15,
+    "官方共享入职指南": 2,
+    "官方订阅与费用": 20,
+    "官方账号 profile": 6
+  },
+  "scope": [
+    {
+      "id": "CC-268-758253acfb",
+      "version": "2.1.268",
+      "lines": [
+        6959
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Added a note under the still-open findings list in follow-up reviews: resolving a finding's thread, not just replying to it, stops later reviews from counting it as open"
+    },
+    {
+      "id": "CC-268-762c15ac7b",
+      "version": "2.1.268",
+      "lines": [
+        6961
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed a push-triggered review that was queued behind a running review still posting after the pull request had been converted to draft"
+    },
+    {
+      "id": "CC-271-31c2aceb22",
+      "version": "2.1.271",
+      "lines": [
+        6754
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed a pull request in a repository reviewed once per PR sometimes getting no review when a commit arrived while its review was waiting to start; it now reviews the requested commit"
+    },
+    {
+      "id": "CC-271-5a9c46f80d",
+      "version": "2.1.271",
+      "lines": [
+        6755
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed Code Review occasionally posting the same findings two or three times when GitHub reported an error for a review it had in fact created"
+    },
+    {
+      "id": "CC-271-87769463c7",
+      "version": "2.1.271",
+      "lines": [
+        6756
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed follow-up reviews re-posting a security finding a person had already resolved when a later push moved the lines it was anchored to"
+    },
+    {
+      "id": "CC-273-75b308390a",
+      "version": "2.1.273",
+      "lines": [
+        6650
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed merging the base branch into a PR whose earlier review listed \"Additional findings\" triggering a full re-review; these pushes now get the lighter follow-up review"
+    },
+    {
+      "id": "CC-273-3ffb01b554",
+      "version": "2.1.273",
+      "lines": [
+        6655
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed empty or content-identical pushes being re-reviewed on GitHub repositories whose owner or name contains a capital letter; these pushes are now skipped"
+    },
+    {
+      "id": "CC-274-46aea315a4",
+      "version": "2.1.274",
+      "lines": [
+        6585
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed re-reviews occasionally leaving a fixed finding's thread open when the new review also filed a lower-severity note under it"
+    },
+    {
+      "id": "CC-274-89b5aef673",
+      "version": "2.1.274",
+      "lines": [
+        6586
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed rare reviews ending with \"Code review encountered an error\" when GitHub or an internal service failed transiently at launch; they now wait and retry"
+    },
+    {
+      "id": "CC-274-8411ad4d4a",
+      "version": "2.1.274",
+      "lines": [
+        6588
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Improved the check-run card and PR comment when a review is skipped because of an organization limit: each cause now links the admin page that fixes it"
+    },
+    {
+      "id": "CC-275-050b2317c5",
+      "version": "2.1.275",
+      "lines": [
+        6477
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed pull requests with more than 100 Claude reviews getting a full re-review on every clean merge from the base branch instead of the lighter merge-focused review"
+    },
+    {
+      "id": "CC-280-4977dff6b5",
+      "version": "2.1.280",
+      "lines": [
+        6280
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Improved the Code Review check run to say when REVIEW.md instructions were cut or left out of a review for exceeding a size limit, naming the file and the limit"
+    },
+    {
+      "id": "CC-281-fba3471ec5",
+      "version": "2.1.281",
+      "lines": [
+        6163
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed a pull request getting no review when its reviewed commit was force-pushed away while a failed review was being retried in a repository not set to review every push"
+    },
+    {
+      "id": "CC-283-f9271d1cea",
+      "version": "2.1.283",
+      "lines": [
+        5893
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed \"@claude review\" requests going silent when GitHub failed to return the pull request: the request is retried once, and a comment explains if it still fails"
+    },
+    {
+      "id": "CC-283-edb529e4a8",
+      "version": "2.1.283",
+      "lines": [
+        5894
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed billing for a review that stopped at its time limit with nothing verified: it now shows as incomplete, isn't charged, and is retried once"
+    },
+    {
+      "id": "CC-284-f9718ba827",
+      "version": "2.1.284",
+      "lines": [
+        5797
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed Code Review giving up without posting a finished review when an unsubmitted review under its GitHub App was open on the pull request; it now retries the post first"
+    },
+    {
+      "id": "CC-285-e4e5603af8",
+      "version": "2.1.285",
+      "lines": [
+        5693
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed the organization menu in Code Review's \"Add a repository\" dialog showing only a few of your GitHub organizations; it now loads more as you scroll"
+    },
+    {
+      "id": "CC-285-0595ed4555",
+      "version": "2.1.285",
+      "lines": [
+        5694
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Improved the Code Review check run to say when your repository's REVIEW.md wasn't applied, for example on a very large pull request or when REVIEW.md is a symbolic link"
+    },
+    {
+      "id": "CC-287-4eac427261",
+      "version": "2.1.287",
+      "lines": [
+        5463
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed Code Review skipping a pull request after a new push when its review had failed twice on the previous commit; it now reviews the latest commit"
+    },
+    {
+      "id": "CC-287-d1bc4c0955",
+      "version": "2.1.287",
+      "lines": [
+        5464
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Improved the failed-review card on a pull request whose conversation is locked: it now says the lock blocked the review and that nothing was posted or charged"
+    },
+    {
+      "id": "CC-290-b6feea8338",
+      "version": "2.1.290",
+      "lines": [
+        5233
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed tips to comment \"@claude review\" being posted on fork and Manual-mode pull requests in organizations that have turned Code Review off"
+    },
+    {
+      "id": "CC-292-fe24cf06f0",
+      "version": "2.1.292",
+      "lines": [
+        5033
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Added the period's total with its change from the previous period, and a breakdown by repository, to the PRs reviewed chart in Code Review analytics"
+    },
+    {
+      "id": "CC-292-7845316a8e",
+      "version": "2.1.292",
+      "lines": [
+        5034
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed a queued review failing when the pull request moved to a new base branch and the old one was deleted; the commit is now re-queued for review"
+    },
+    {
+      "id": "CC-293-cfd5980b5a",
+      "version": "2.1.293",
+      "lines": [
+        4940
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Improved Code Review's Add a repository dialog to list each repository that couldn't be added and why, such as missing GitHub write access"
+    },
+    {
+      "id": "CC-295-5dfe5b1555",
+      "version": "2.1.295",
+      "lines": [
+        4874
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed Code Review re-reviews saying no issues were found while earlier findings were still open; the comment now says how many remain open"
+    },
+    {
+      "id": "CC-296-8a017eba5d",
+      "version": "2.1.296",
+      "lines": [
+        4729
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed the Code Review check sometimes staying \"in progress\" on a pull request after the review finished; it now shows the review's result"
+    },
+    {
+      "id": "CC-296-3d02776c02",
+      "version": "2.1.296",
+      "lines": [
+        4730
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Improved Code Review admin settings to say why a setting couldn't be saved, such as a policy restriction, instead of a generic failure message"
+    },
+    {
+      "id": "CC-299-25608c0a20",
+      "version": "2.1.299",
+      "lines": [
+        4648
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed Code Review's monthly spend-limit comment and check-run card sending admins to Claude Code settings; they now link the Usage page, where that limit is set"
+    },
+    {
+      "id": "CC-300-43316ae481",
+      "version": "2.1.300",
+      "lines": [
+        4454
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed Code Review ignoring `@claude review` comments from people with write access whose GitHub organization membership is private; their comments now start a review"
+    },
+    {
+      "id": "CC-300-e7f4c78e83",
+      "version": "2.1.300",
+      "lines": [
+        4455
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed Code Review's \"paused for this repository\" comment sending admins to Code Review settings; it now says who can fix it and links the Git providers page"
+    },
+    {
+      "id": "CC-302-d16921d7fb",
+      "version": "2.1.302",
+      "lines": [
+        4310
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed Code Review setup not resuming after you leave to connect GitHub; back in admin settings, it now reopens at the repository picker"
+    },
+    {
+      "id": "CC-304-6bb301021c",
+      "version": "2.1.304",
+      "lines": [
+        4238
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Added review levels to Code Review: Owners choose Quick, Standard (the default), or Deep for the organization, and can give individual repositories their own level"
+    },
+    {
+      "id": "CC-304-a6e5897359",
+      "version": "2.1.304",
+      "lines": [
+        4239
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Added an option in Code Review admin settings to review every repository in a GitHub organization, including ones added later, without selecting them one by one"
+    },
+    {
+      "id": "CC-304-3bc1b58e75",
+      "version": "2.1.304",
+      "lines": [
+        4240
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed pull requests opened within a minute or two of an admin turning on Code Review being silently skipped; they are now retried and reviewed"
+    },
+    {
+      "id": "CC-305-0dd558dfc7",
+      "version": "2.1.305",
+      "lines": [
+        4160
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed Code Review sometimes not reviewing the newest commit when several pushes landed on a pull request during a review"
+    },
+    {
+      "id": "CC-305-9ef1c27cca",
+      "version": "2.1.305",
+      "lines": [
+        4161
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Changed Code Review re-reviews so they no longer open with LGTM while earlier blocking findings are still open"
+    },
+    {
+      "id": "CC-307-7782bffbb7",
+      "version": "2.1.307",
+      "lines": [
+        4115
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Added `@claude review stop` (also `off` and `pause`) to Code Review, ending an `@claude review always` subscription on a pull request without starting a new review"
+    },
+    {
+      "id": "CC-309-ab3d5a3025",
+      "version": "2.1.309",
+      "lines": [
+        4064
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed a finished review showing no check on the pull request when earlier tries to create it failed; a final try now adds a completed check"
+    },
+    {
+      "id": "CC-309-b6330ded1e",
+      "version": "2.1.309",
+      "lines": [
+        4065
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed a push queued behind a running review still starting a review after `@claude review stop`; its check now closes and says why"
+    },
+    {
+      "id": "CC-310-26e6e2e0e2",
+      "version": "2.1.310",
+      "lines": [
+        3982
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed the Code Review admin section hiding its repositories and switches after a failed refresh of the repository list"
+    },
+    {
+      "id": "CC-310-002ec73df3",
+      "version": "2.1.310",
+      "lines": [
+        3983
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Improved the Code Review admin section to retry the first load and show one Try again banner when it still fails"
+    },
+    {
+      "id": "CC-311-a7cb212b4f",
+      "version": "2.1.311",
+      "lines": [
+        3953
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Improved Code Review's check run to say no further automatic review will start when the model still can't analyze a change on the automatic retry"
+    },
+    {
+      "id": "CC-311-76c62101a0",
+      "version": "2.1.311",
+      "lines": [
+        3954
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Improved Code Review reliability: a review whose session fails to start because of a transient server fault is now retried once automatically, and its check run says so"
+    },
+    {
+      "id": "CC-312-4db3ca07c8",
+      "version": "2.1.312",
+      "lines": [
+        3859
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed Code Review reviewing an outdated commit, or none at all, when GitHub delivered a push event late; it now reviews the pull request's current commit"
+    },
+    {
+      "id": "CC-316-2bf8d65e53",
+      "version": "2.1.316",
+      "lines": [
+        3695
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Added a findings-by-severity card to the Code Review analytics page, showing the period's total findings, a daily chart stacked by severity, and each severity's count"
+    },
+    {
+      "id": "CC-318-af73303704",
+      "version": "2.1.318",
+      "lines": [
+        3547
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Improved the Code Review analytics page to retry once after a server or network failure, then show a Try again banner instead of empty cards"
+    },
+    {
+      "id": "CC-319-55110d85bd",
+      "version": "2.1.319",
+      "lines": [
+        3457
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Changed unlinking a GitHub organization to also turn off its All repositories setting in Code Review; it stays off after you relink until you turn it back on"
+    },
+    {
+      "id": "CC-323-fc0f906fd2",
+      "version": "2.1.323",
+      "lines": [
+        3186
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Added a Download CSV button to Code Review admin settings: export review costs per repository by month, week or day, for one repository, one GitHub organization or all"
+    },
+    {
+      "id": "CC-334-35869c7de1",
+      "version": "2.1.334",
+      "lines": [
+        1213
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Fixed Code Review's Add a repository dialog letting you select a repository already on your list when its GitHub name has capital letters; it's now checked and grayed out"
+    },
+    {
+      "id": "CC-334-6cb8a7a077",
+      "version": "2.1.334",
+      "lines": [
+        1214
+      ],
+      "entryPoint": "托管 Code Review",
+      "official": "[Code Review] Improved the Repositories table in Code Review settings: it shows the review level for repositories reviewed through their GitHub organization, and opens to repositories you add"
+    },
+    {
+      "id": "CC-224-3f3b0f3f20",
+      "version": "2.1.224",
+      "lines": [
+        8086
+      ],
+      "entryPoint": "官方反馈与会话上传",
+      "official": "Fixed the feedback survey's transcript share silently failing on long sessions; a failed share now shows an error instead of a success message"
+    },
+    {
+      "id": "CC-224-ae161475b1",
+      "version": "2.1.224",
+      "lines": [
+        8095
+      ],
+      "entryPoint": "官方反馈与会话上传",
+      "official": "Changed the feedback-survey transcript share: with your consent it now also uploads the last request's model settings — the system prompt (which includes your `CLAUDE.md` instructions), tool definitions, and model parameters. Secrets are redacted as before, and these fields are dropped first if the share is too large"
+    },
+    {
+      "id": "CC-273-ddaa96b0b2",
+      "version": "2.1.273",
+      "lines": [
+        6631
+      ],
+      "entryPoint": "官方反馈与会话上传",
+      "official": "[VSCode] Fixed \"Report a problem\" still appearing, and `/bug` / `/feedback` opening a report form, for organizations that have product feedback disabled"
+    },
+    {
+      "id": "CC-281-bcece28453",
+      "version": "2.1.281",
+      "lines": [
+        6055
+      ],
+      "entryPoint": "官方反馈与会话上传",
+      "official": "Fixed /feedback, /bug and /share still sending your report after you cancelled it while it was being sent"
+    },
+    {
+      "id": "CC-293-0880436030",
+      "version": "2.1.293",
+      "lines": [
+        4916
+      ],
+      "entryPoint": "官方反馈与会话上传",
+      "official": "Fixed `/feedback` returning to the drafts list after Ctrl+O or Ctrl+Z while a report was sending, leaving the send impossible to cancel"
+    },
+    {
+      "id": "CC-302-0363bd56d8",
+      "version": "2.1.302",
+      "lines": [
+        4283
+      ],
+      "entryPoint": "官方反馈与会话上传",
+      "official": "Changed the message shown when your organization's policy turns off `/feedback`: it now points to GitHub issues instead of an organization admin"
+    },
+    {
+      "id": "CC-309-833448c97d",
+      "version": "2.1.309",
+      "lines": [
+        4012
+      ],
+      "entryPoint": "官方反馈与会话上传",
+      "official": "Fixed oversized /feedback reports failing instead of being resent without the transcript"
+    },
+    {
+      "id": "CC-317-954577bc34",
+      "version": "2.1.317",
+      "lines": [
+        3603
+      ],
+      "entryPoint": "官方反馈与会话上传",
+      "official": "Fixed /feedback showing \"Enter to confirm\" while a report is being sent"
+    },
+    {
+      "id": "CC-319-2ee81ebdd6",
+      "version": "2.1.319",
+      "lines": [
+        3344
+      ],
+      "entryPoint": "官方反馈与会话上传",
+      "official": "Fixed Claude-drafted feedback, surveys and `/feedback` continuing to appear after the server refused feedback for your organization"
+    },
+    {
+      "id": "CC-323-b8ad768d58",
+      "version": "2.1.323",
+      "lines": [
+        2998
+      ],
+      "entryPoint": "官方反馈与会话上传",
+      "official": "Fixed Pro and Max accounts being offered feedback drafts that their organization would refuse"
+    },
+    {
+      "id": "CC-325-94872ba73c",
+      "version": "2.1.325",
+      "lines": [
+        2813
+      ],
+      "entryPoint": "官方反馈与会话上传",
+      "official": "Fixed `/feedback` and `/bug` to upload other sessions only when they were recorded by the signed-in account or organization"
+    },
+    {
+      "id": "CC-326-5d3209213e",
+      "version": "2.1.326",
+      "lines": [
+        2559
+      ],
+      "entryPoint": "官方反馈与会话上传",
+      "official": "Fixed the transcript share question for Pro and Max users staying open after the next message, `/clear` or `/resume`"
+    },
+    {
+      "id": "CC-328-6ae00d0d8e",
+      "version": "2.1.328",
+      "lines": [
+        2125
+      ],
+      "entryPoint": "官方反馈与会话上传",
+      "official": "Fixed `/bug` saying cancelled after the report was sent"
+    },
+    {
+      "id": "CC-328-1ef1e73b0c",
+      "version": "2.1.328",
+      "lines": [
+        2126
+      ],
+      "entryPoint": "官方反馈与会话上传",
+      "official": "Fixed Esc not dismissing the transcript share question for Pro and Max users"
+    },
+    {
+      "id": "CC-332-9423cc44b4",
+      "version": "2.1.332",
+      "lines": [
+        1602
+      ],
+      "entryPoint": "官方反馈与会话上传",
+      "official": "Changed `/feedback` drafts in the terminal to open on Not now, above separate rows to send the report alone or with the transcript"
+    },
+    {
+      "id": "CC-317-aaadfafadd",
+      "version": "2.1.317",
+      "lines": [
+        3582
+      ],
+      "entryPoint": "官方共享入职指南",
+      "official": "Fixed Claude saying a `/team-onboarding` guide was deleted when the server refused the delete"
+    },
+    {
+      "id": "CC-329-8cca178a99",
+      "version": "2.1.329",
+      "lines": [
+        1973
+      ],
+      "entryPoint": "官方共享入职指南",
+      "official": "Fixed `/team-onboarding` reporting a guide as shared on Team and Enterprise plans when the server refused the upload"
+    },
+    {
+      "id": "CC-116-e512190f4d",
+      "version": "2.1.116",
+      "lines": [
+        10286
+      ],
+      "entryPoint": "官方订阅与费用",
+      "official": "The Usage tab in Settings now shows your 5-hour and weekly usage immediately and no longer fails when the usage endpoint is rate-limited"
+    },
+    {
+      "id": "CC-163-a19ffc6d20",
+      "version": "2.1.163",
+      "lines": [
+        9234
+      ],
+      "entryPoint": "官方订阅与费用",
+      "official": "The subscription-switch suggestion now shows in the startup announcement slot instead of a toast"
+    },
+    {
+      "id": "CC-216-412113d5e6",
+      "version": "2.1.216",
+      "lines": [
+        8319
+      ],
+      "entryPoint": "官方订阅与费用",
+      "official": "Improved the spend limit adjustment prompt to show the server's reason when a spend limit change is rejected"
+    },
+    {
+      "id": "CC-221-d666a50469",
+      "version": "2.1.221",
+      "lines": [
+        8163
+      ],
+      "entryPoint": "官方订阅与费用",
+      "official": "Fixed Team and Enterprise spend-limit message incorrectly blaming the org's monthly limit instead of your individual spend limit"
+    },
+    {
+      "id": "CC-239-7f1e9b6984",
+      "version": "2.1.239",
+      "lines": [
+        7691
+      ],
+      "entryPoint": "官方订阅与费用",
+      "official": "The usage-limit message shown when your monthly spend limit is already used up now also says when your session or weekly limit resets"
+    },
+    {
+      "id": "CC-251-a05ea69ea7",
+      "version": "2.1.251",
+      "lines": [
+        7440
+      ],
+      "entryPoint": "官方订阅与费用",
+      "official": "Changed the default model for seat-based Enterprise subscriptions to Opus 5, matching other premium plans"
+    },
+    {
+      "id": "CC-301-267e08e1d4",
+      "version": "2.1.301",
+      "lines": [
+        4360
+      ],
+      "entryPoint": "官方订阅与费用",
+      "official": "[VSCode] Added a \"Get more usage\" link to the usage-limit banner for Pro and Max plans in the VS Code and JetBrains panels"
+    },
+    {
+      "id": "CC-304-cda17356a4",
+      "version": "2.1.304",
+      "lines": [
+        4171
+      ],
+      "entryPoint": "官方订阅与费用",
+      "official": "Added a warning on Pro and Max plans when resuming an inactive conversation would use a noticeable share of your 5-hour usage limit: resume anyway, or start a new conversation and Claude can look up the previous one if you refer to it"
+    },
+    {
+      "id": "CC-311-99f3ec7ac7",
+      "version": "2.1.311",
+      "lines": [
+        3901
+      ],
+      "entryPoint": "官方订阅与费用",
+      "official": "Fixed Claude Pro and Max subscribers being told to ask their admin when their subscription can't be used; the message now points to billing settings"
+    },
+    {
+      "id": "CC-311-e0341e654d",
+      "version": "2.1.311",
+      "lines": [
+        3914
+      ],
+      "entryPoint": "官方订阅与费用",
+      "official": "Improved startup time for Pro and Max accounts by skipping two network requests on launches within an hour of the last check"
+    },
+    {
+      "id": "CC-318-3f29f0b4ec",
+      "version": "2.1.318",
+      "lines": [
+        3514
+      ],
+      "entryPoint": "官方订阅与费用",
+      "official": "Improved \"Ask your admin for more usage\" in the usage limit menu to send the request in one step"
+    },
+    {
+      "id": "CC-321-85cd349679",
+      "version": "2.1.321",
+      "lines": [
+        3289
+      ],
+      "entryPoint": "官方订阅与费用",
+      "official": "Changed saved Fable 5.1 model picks to move to `fable`: on Pro and Max plans at once, on Team and Enterprise plans once your organization allows it; use `/model claude-fable-5-1` to switch back"
+    },
+    {
+      "id": "CC-323-770c80ad8c",
+      "version": "2.1.323",
+      "lines": [
+        3037
+      ],
+      "entryPoint": "官方订阅与费用",
+      "official": "Fixed the spend limit menu offering a lower limit when your current limit couldn't be loaded"
+    },
+    {
+      "id": "CC-326-8cbd3b19ca",
+      "version": "2.1.326",
+      "lines": [
+        2415
+      ],
+      "entryPoint": "官方订阅与费用",
+      "official": "Fixed the spend limit menu removing the monthly limit without asking when Backspace and Enter were pressed as it opened"
+    },
+    {
+      "id": "CC-326-aaa9ac0f0e",
+      "version": "2.1.326",
+      "lines": [
+        2560
+      ],
+      "entryPoint": "官方订阅与费用",
+      "official": "Fixed an upgrade hint appearing under an old usage limit message after the limit had reset"
+    },
+    {
+      "id": "CC-327-77c88ae5e2",
+      "version": "2.1.327",
+      "lines": [
+        2280
+      ],
+      "entryPoint": "官方订阅与费用",
+      "official": "Fixed the spend limit menu reporting a changed limit when the server refused it"
+    },
+    {
+      "id": "CC-329-55e8bcbd08",
+      "version": "2.1.329",
+      "lines": [
+        1938
+      ],
+      "entryPoint": "官方订阅与费用",
+      "official": "Fixed the spend limit menu showing your spend as your monthly limit and wrapping its rows under the pointer in narrow windows"
+    },
+    {
+      "id": "CC-329-21a188ddcf",
+      "version": "2.1.329",
+      "lines": [
+        2043
+      ],
+      "entryPoint": "官方订阅与费用",
+      "official": "[VSCode] Fixed the limit banner not saying when usage credits are in use, and the session survey covering that banner and the usage credits card"
+    },
+    {
+      "id": "CC-334-8d88baccf7",
+      "version": "2.1.334",
+      "lines": [
+        1107
+      ],
+      "entryPoint": "官方订阅与费用",
+      "official": "[VSCode] Fixed the usage limit banner in the new look still saying the limit was hit after it had reset, and added a note to its warning when usage credits are on"
+    },
+    {
+      "id": "CC-336-7f8bef61ce",
+      "version": "2.1.336",
+      "lines": [
+        661
+      ],
+      "entryPoint": "官方订阅与费用",
+      "official": "Fixed Team and Enterprise members not being warned in the terminal when they get close to their monthly spend limit"
+    },
+    {
+      "id": "CC-286-9a6e533bb3",
+      "version": "2.1.286",
+      "lines": [
+        5481
+      ],
+      "entryPoint": "官方账号 profile",
+      "official": "Fixed `/status` listing an Anthropic profile beside an API key as if both were in effect; the profile is now marked as not in use"
+    },
+    {
+      "id": "CC-314-a3c3dbfc34",
+      "version": "2.1.314",
+      "lines": [
+        3711
+      ],
+      "entryPoint": "官方账号 profile",
+      "official": "Fixed extra sign-in renewals when several sessions share an Anthropic profile login and the credentials lock is busy"
+    },
+    {
+      "id": "CC-323-09aa56d99d",
+      "version": "2.1.323",
+      "lines": [
+        2922
+      ],
+      "entryPoint": "官方账号 profile",
+      "official": "Fixed a session on a named Anthropic profile moving to another sign-in when `/fork`, the Left arrow or `--bg` continued it in the background; reopen any session that was open during the update"
+    },
+    {
+      "id": "CC-323-7f040a31ac",
+      "version": "2.1.323",
+      "lines": [
+        2923
+      ],
+      "entryPoint": "官方账号 profile",
+      "official": "Fixed a background session sending a conversation under another sign-in when its named Anthropic profile is missing, changed or overridden; it now stops and says so"
+    },
+    {
+      "id": "CC-323-e963845a3c",
+      "version": "2.1.323",
+      "lines": [
+        2927
+      ],
+      "entryPoint": "官方账号 profile",
+      "official": "Fixed a session on a named Anthropic profile being handed to an older background service that could not keep its sign-in; it now says to restart the service"
+    },
+    {
+      "id": "CC-327-7057a98a99",
+      "version": "2.1.327",
+      "lines": [
+        2320
+      ],
+      "entryPoint": "官方账号 profile",
+      "official": "Improved the warning shown when an API key and an Anthropic profile are both set: it now says which one is in use and how to switch to the profile"
+    }
+  ]
+}
