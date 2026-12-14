@@ -1,0 +1,1634 @@
+{
+  "base": "ef13b448",
+  "commit": "b897863e",
+  "platform": "macOS arm64",
+  "officialSha256": {
+    "2.1.317": "09f153b46b5df9e8b3454716d682a91901de020cbca630f61dec1a015b32b5e9",
+    "2.1.346": "65f4f3b6c732e4207d2aec33a56242f7d56174de531c76ac7ac5af402dc62136"
+  },
+  "ranges317": {
+    "capacity": {
+      "offset": 265783204,
+      "length": 524,
+      "sha256": "07614daa8e73b95cce76eaf54b8c1e4e907d6392b6afbf9b80029865df6ea04d"
+    },
+    "count": {
+      "offset": 265784696,
+      "length": 278,
+      "sha256": "c323c95bd112be6f04df1a3e5ea2c9db946a5aaee27a60b7a1b50712a8b50852"
+    },
+    "ratio": {
+      "offset": 256445832,
+      "length": 371,
+      "sha256": "bfe9dea41d66e9d4cbea7c00893c862b139a8e83fa1a4322a3fd9931f78ed60e"
+    }
+  },
+  "rea": {
+    "raisedfit-346": "ev_690840c1f7e36611c11dd5fa7457ac092b35422e1ba4b8af2bf32571e1873682",
+    "raisedcap-346": "ev_fc1887c787d537164c3e4f5bbde5e689f247bb0a3d824a07626be9728b0e5b50",
+    "raisedfit-317": "ev_9f86ec5020c7a172d0b3907af2202d68def7b362062d4ecf2bfa35172c78be01",
+    "raisedcap-317": "ev_3635686c8c1eb4f8bfe80962f83d2f7f8ed03a22e61a45efb04e889e089bac3b",
+    "pagebudget-346": "ev_7934bea9390314b69f420b4d82e4b6947440e6c98950f3a2522353071825f511",
+    "raised-static": "ev_cbd68a861f312e6fd9b425757fc09036c9bf82ce294591b4f0ee45d3117c22d8",
+    "scope-help": "ev_d7acc54432938dad6f21df88e47fb32ada5be7043f2d4007f402cfb5ff86acb6"
+  },
+  "scope": {
+    "托管规划": [
+      {
+        "id": "CC-101-8bccec5ded",
+        "version": "2.1.101",
+        "line": "10506",
+        "row": 282
+      },
+      {
+        "id": "CC-101-d1944a5ac3",
+        "version": "2.1.101",
+        "line": "10516",
+        "row": 292
+      },
+      {
+        "id": "CC-113-27fd322bd5",
+        "version": "2.1.113",
+        "line": "10343",
+        "row": 490
+      },
+      {
+        "id": "CC-149-b3ec3a76a7",
+        "version": "2.1.149",
+        "line": "9509",
+        "row": 1205
+      },
+      {
+        "id": "CC-222-c395593605",
+        "version": "2.1.222",
+        "line": "8147",
+        "row": 2400
+      }
+    ],
+    "托管代码评审": [
+      {
+        "id": "CC-111-11c3da680b",
+        "version": "2.1.111",
+        "line": "10361",
+        "row": 427
+      },
+      {
+        "id": "CC-113-aeec63554d",
+        "version": "2.1.113",
+        "line": "10319",
+        "row": 466
+      },
+      {
+        "id": "CC-120-f1773140fa",
+        "version": "2.1.120",
+        "line": "10132",
+        "row": 634
+      },
+      {
+        "id": "CC-212-8b71f5188f",
+        "version": "2.1.212",
+        "line": "8397",
+        "row": 2140
+      },
+      {
+        "id": "CC-212-3e3e9e6ca9",
+        "version": "2.1.212",
+        "line": "8398",
+        "row": 2141
+      },
+      {
+        "id": "CC-212-5c21030aa9",
+        "version": "2.1.212",
+        "line": "8399",
+        "row": 2142
+      },
+      {
+        "id": "CC-212-56b9a4d657",
+        "version": "2.1.212",
+        "line": "8400",
+        "row": 2143
+      },
+      {
+        "id": "CC-214-b2147d0be4",
+        "version": "2.1.214",
+        "line": "8367",
+        "row": 2208
+      },
+      {
+        "id": "CC-216-beee3ef9c8",
+        "version": "2.1.216",
+        "line": "8317",
+        "row": 2252
+      },
+      {
+        "id": "CC-218-261c3e7e1b",
+        "version": "2.1.218",
+        "line": "8230",
+        "row": 2287
+      },
+      {
+        "id": "CC-218-ca8454cf0b",
+        "version": "2.1.218",
+        "line": "8248",
+        "row": 2305
+      },
+      {
+        "id": "CC-221-b82bf124a9",
+        "version": "2.1.221",
+        "line": "8176",
+        "row": 2366
+      },
+      {
+        "id": "CC-235-64a7b8fbc7",
+        "version": "2.1.235",
+        "line": "7841",
+        "row": 2651
+      },
+      {
+        "id": "CC-246-3be48c386e",
+        "version": "2.1.246",
+        "line": "7593",
+        "row": 2898
+      },
+      {
+        "id": "CC-248-a78faaf0e4",
+        "version": "2.1.248",
+        "line": "7488",
+        "row": 2975
+      },
+      {
+        "id": "CC-248-5fb848f1df",
+        "version": "2.1.248",
+        "line": "7501",
+        "row": 2988
+      },
+      {
+        "id": "CC-251-22c728c099",
+        "version": "2.1.251",
+        "line": "7418",
+        "row": 3032
+      },
+      {
+        "id": "CC-260-bd43625c60",
+        "version": "2.1.260",
+        "line": "7200",
+        "row": 3259
+      },
+      {
+        "id": "CC-269-da5c355db3",
+        "version": "2.1.269",
+        "line": "6821",
+        "row": 3578
+      },
+      {
+        "id": "CC-271-e94e70a86a",
+        "version": "2.1.271",
+        "line": "6757",
+        "row": 3689
+      },
+      {
+        "id": "CC-273-adb1485f50",
+        "version": "2.1.273",
+        "line": "6654",
+        "row": 3737
+      },
+      {
+        "id": "CC-274-11ccd04ee2",
+        "version": "2.1.274",
+        "line": "6547",
+        "row": 3805
+      },
+      {
+        "id": "CC-277-c7c2914eb9",
+        "version": "2.1.277",
+        "line": "6347",
+        "row": 3968
+      },
+      {
+        "id": "CC-277-d82fecea49",
+        "version": "2.1.277",
+        "line": "6353",
+        "row": 3974
+      },
+      {
+        "id": "CC-280-4810d6d939",
+        "version": "2.1.280",
+        "line": "6219",
+        "row": 4042
+      },
+      {
+        "id": "CC-280-668810107a",
+        "version": "2.1.280",
+        "line": "6242",
+        "row": 4065
+      },
+      {
+        "id": "CC-281-3f69d83916",
+        "version": "2.1.281",
+        "line": "6136",
+        "row": 4239
+      },
+      {
+        "id": "CC-283-8cf9199826",
+        "version": "2.1.283",
+        "line": "5864",
+        "row": 4381
+      },
+      {
+        "id": "CC-284-1b9e4528ae",
+        "version": "2.1.284",
+        "line": "5742",
+        "row": 4446
+      },
+      {
+        "id": "CC-285-0b7541e8df",
+        "version": "2.1.285",
+        "line": "5599",
+        "row": 4531
+      },
+      {
+        "id": "CC-285-7c50b591ee",
+        "version": "2.1.285",
+        "line": "5600",
+        "row": 4532
+      },
+      {
+        "id": "CC-285-072b653142",
+        "version": "2.1.285",
+        "line": "5602",
+        "row": 4534
+      },
+      {
+        "id": "CC-285-9d1f03f0c9",
+        "version": "2.1.285",
+        "line": "5605",
+        "row": 4537
+      },
+      {
+        "id": "CC-285-8c7448e02a",
+        "version": "2.1.285",
+        "line": "5611",
+        "row": 4543
+      },
+      {
+        "id": "CC-285-f6454e41c0",
+        "version": "2.1.285",
+        "line": "5614",
+        "row": 4546
+      },
+      {
+        "id": "CC-285-205edf54c3",
+        "version": "2.1.285",
+        "line": "5644",
+        "row": 4576
+      },
+      {
+        "id": "CC-285-d9c40bd85c",
+        "version": "2.1.285",
+        "line": "5652",
+        "row": 4584
+      },
+      {
+        "id": "CC-285-8faa8a4403",
+        "version": "2.1.285",
+        "line": "5655",
+        "row": 4587
+      },
+      {
+        "id": "CC-285-cc2a52af54",
+        "version": "2.1.285",
+        "line": "5656",
+        "row": 4588
+      },
+      {
+        "id": "CC-285-8799a7d7ad",
+        "version": "2.1.285",
+        "line": "5657",
+        "row": 4589
+      },
+      {
+        "id": "CC-286-bda7668ef6",
+        "version": "2.1.286",
+        "line": "5532",
+        "row": 4686
+      },
+      {
+        "id": "CC-287-f47d6446c3",
+        "version": "2.1.287",
+        "line": "5395",
+        "row": 4733
+      },
+      {
+        "id": "CC-287-b8f41fbb7f",
+        "version": "2.1.287",
+        "line": "5401",
+        "row": 4739
+      },
+      {
+        "id": "CC-290-03c7b43395",
+        "version": "2.1.290",
+        "line": "5069",
+        "row": 4934
+      },
+      {
+        "id": "CC-290-44e14ff62f",
+        "version": "2.1.290",
+        "line": "5078",
+        "row": 4943
+      },
+      {
+        "id": "CC-290-d54ce5c37c",
+        "version": "2.1.290",
+        "line": "5106",
+        "row": 4971
+      },
+      {
+        "id": "CC-290-ff2d9d64b7",
+        "version": "2.1.290",
+        "line": "5124",
+        "row": 4989
+      },
+      {
+        "id": "CC-290-7d5e30d0d4",
+        "version": "2.1.290",
+        "line": "5177",
+        "row": 5042
+      },
+      {
+        "id": "CC-290-49ea8a4890",
+        "version": "2.1.290",
+        "line": "5178",
+        "row": 5043
+      },
+      {
+        "id": "CC-290-e5196d72a2",
+        "version": "2.1.290",
+        "line": "5195",
+        "row": 5060
+      },
+      {
+        "id": "CC-292-0be0a97969",
+        "version": "2.1.292",
+        "line": "4951",
+        "row": 5094
+      },
+      {
+        "id": "CC-293-68877fb45f",
+        "version": "2.1.293",
+        "line": "4900",
+        "row": 5180
+      },
+      {
+        "id": "CC-293-7c0558d7d0",
+        "version": "2.1.293",
+        "line": "4901",
+        "row": 5181
+      },
+      {
+        "id": "CC-295-bce2b61db9",
+        "version": "2.1.295",
+        "line": "4825",
+        "row": 5304
+      },
+      {
+        "id": "CC-299-9e4d75632f",
+        "version": "2.1.299",
+        "line": "4628",
+        "row": 5580
+      },
+      {
+        "id": "CC-309-ab1ed407f6",
+        "version": "2.1.309",
+        "line": "4039",
+        "row": 5956
+      },
+      {
+        "id": "CC-314-201f2175dc",
+        "version": "2.1.314",
+        "line": "3712",
+        "row": 6115
+      },
+      {
+        "id": "CC-314-9a47a7b060",
+        "version": "2.1.314",
+        "line": "3784",
+        "row": 6187
+      },
+      {
+        "id": "CC-316-cc04b615de",
+        "version": "2.1.316",
+        "line": "3677",
+        "row": 6240
+      },
+      {
+        "id": "CC-330-ddf6e13fad",
+        "version": "2.1.330",
+        "line": "1829",
+        "row": 7922
+      },
+      {
+        "id": "CC-330-d999186385",
+        "version": "2.1.330",
+        "line": "1875",
+        "row": 7966
+      }
+    ],
+    "官网 GitHub 连接": [
+      {
+        "id": "CC-142-f2c4360a4c",
+        "version": "2.1.142",
+        "line": "9684",
+        "row": 1038
+      },
+      {
+        "id": "CC-243-1b6839aa77",
+        "version": "2.1.243",
+        "line": "7622",
+        "row": 2798
+      },
+      {
+        "id": "CC-243-3e416dff4d",
+        "version": "2.1.243",
+        "line": "7623",
+        "row": 2799
+      },
+      {
+        "id": "CC-243-599aa0894a",
+        "version": "2.1.243",
+        "line": "7652",
+        "row": 2828
+      },
+      {
+        "id": "CC-248-18ee1f6303",
+        "version": "2.1.248",
+        "line": "7463",
+        "row": 2950
+      },
+      {
+        "id": "CC-268-291b9b0620",
+        "version": "2.1.268",
+        "line": "6909",
+        "row": 3485
+      },
+      {
+        "id": "CC-273-f5fc4c2fbb",
+        "version": "2.1.273",
+        "line": "6623",
+        "row": 3722
+      }
+    ],
+    "官网远程会话": [
+      {
+        "id": "CC-97-b5d4d9c5c3",
+        "version": "2.1.97",
+        "line": "10651",
+        "row": 235
+      },
+      {
+        "id": "CC-118-f2f40321fd",
+        "version": "2.1.118",
+        "line": "10220",
+        "row": 559
+      },
+      {
+        "id": "CC-234-1efd54747c",
+        "version": "2.1.234",
+        "line": "7884",
+        "row": 2621
+      },
+      {
+        "id": "CC-234-7b84fb4f4e",
+        "version": "2.1.234",
+        "line": "7885",
+        "row": 2622
+      },
+      {
+        "id": "CC-251-ed840dbbea",
+        "version": "2.1.251",
+        "line": "7451",
+        "row": 3065
+      },
+      {
+        "id": "CC-269-30e8e7f7fc",
+        "version": "2.1.269",
+        "line": "6835",
+        "row": 3592
+      },
+      {
+        "id": "CC-339-cc99ca0439",
+        "version": "2.1.339",
+        "line": "409",
+        "row": 9206
+      },
+      {
+        "id": "CC-110-3f3437c984",
+        "version": "2.1.110",
+        "line": "10425",
+        "row": 420
+      },
+      {
+        "id": "CC-232-c3dc8b3d47",
+        "version": "2.1.232",
+        "line": "7947",
+        "row": 2538
+      },
+      {
+        "id": "CC-336-8c2abbe20d",
+        "version": "2.1.336",
+        "line": "646",
+        "row": 8899
+      }
+    ],
+    "官方账户与订阅": [
+      {
+        "id": "CC-111-0c06b64d47",
+        "version": "2.1.111",
+        "line": "10356",
+        "row": 422
+      },
+      {
+        "id": "CC-117-c232dd9ccb",
+        "version": "2.1.117",
+        "line": "10260",
+        "row": 534
+      },
+      {
+        "id": "CC-243-f21d3dec68",
+        "version": "2.1.243",
+        "line": "7619",
+        "row": 2795
+      },
+      {
+        "id": "CC-257-43fd504e9a",
+        "version": "2.1.257",
+        "line": "7337",
+        "row": 3140
+      },
+      {
+        "id": "CC-325-9a57eff3c0",
+        "version": "2.1.325",
+        "line": "2780",
+        "row": 6957
+      },
+      {
+        "id": "CC-326-949bc8f4ea",
+        "version": "2.1.326",
+        "line": "2437",
+        "row": 7120
+      },
+      {
+        "id": "CC-327-d57de637a1",
+        "version": "2.1.327",
+        "line": "2309",
+        "row": 7531
+      },
+      {
+        "id": "CC-333-c766c3187d",
+        "version": "2.1.333",
+        "line": "1422",
+        "row": 8494
+      }
+    ],
+    "官网托管会话": [
+      {
+        "id": "CC-216-3d5fb2b0f2",
+        "version": "2.1.216",
+        "line": "8290",
+        "row": 2225
+      },
+      {
+        "id": "CC-225-8c83cf0ab2",
+        "version": "2.1.225",
+        "line": "8063",
+        "row": 2460
+      },
+      {
+        "id": "CC-239-c1e10c2564",
+        "version": "2.1.239",
+        "line": "7698",
+        "row": 2744
+      },
+      {
+        "id": "CC-239-fd09115d8a",
+        "version": "2.1.239",
+        "line": "7741",
+        "row": 2787
+      },
+      {
+        "id": "CC-247-db9ffd541b",
+        "version": "2.1.247",
+        "line": "7533",
+        "row": 2935
+      },
+      {
+        "id": "CC-261-42129d936a",
+        "version": "2.1.261",
+        "line": "7129",
+        "row": 3324
+      },
+      {
+        "id": "CC-261-cb5d7274cb",
+        "version": "2.1.261",
+        "line": "7135",
+        "row": 3330
+      },
+      {
+        "id": "CC-281-93233389f7",
+        "version": "2.1.281",
+        "line": "6140",
+        "row": 4243
+      },
+      {
+        "id": "CC-319-8d1f8311ae",
+        "version": "2.1.319",
+        "line": "3389",
+        "row": 6480
+      },
+      {
+        "id": "CC-323-15366e84a2",
+        "version": "2.1.323",
+        "line": "3154",
+        "row": 6926
+      },
+      {
+        "id": "CC-325-543fa70fc8",
+        "version": "2.1.325",
+        "line": "2867",
+        "row": 7044
+      },
+      {
+        "id": "CC-336-fe54502784",
+        "version": "2.1.336",
+        "line": "791",
+        "row": 9042
+      }
+    ]
+  },
+  "sourceHelp": {
+    "ultrareview": [
+      "Usage: claude ultrareview [target] [options]",
+      "",
+      "Run a cloud-hosted multi-agent code review of the current branch (or a PR number",
+      "/ base branch) and print the findings",
+      "",
+      "Options:"
+    ],
+    "remote-control": [
+      "",
+      "Remote Control - Control local sessions from claude.ai/code or the Claude mobile app",
+      "",
+      "USAGE",
+      "  claude remote-control [options]",
+      "OPTIONS"
+    ],
+    "auth": [
+      "Usage: claude auth [options] [command]",
+      "",
+      "Manage authentication",
+      "",
+      "Options:",
+      "  -h, --help        Display help for command"
+    ]
+  },
+  "replays": {
+    "317-raisedfit": {
+      "first": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "1\t000000 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n2\t00000",
+        "file": {
+          "contentSha256": "9119116cad5aea52cfe24958055f8e925d43786852a4089e3c87ffd0795b696e",
+          "numLines": 3600,
+          "startLine": 1,
+          "totalLines": 3600,
+          "partial": false
+        }
+      },
+      "explicit": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "limit": 3550
+        },
+        "error": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUseFailure"
+        ],
+        "text": "File content (77730 tokens) exceeds maximum allowed tokens (75414). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room)."
+      },
+      "offset": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 4
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "4\t000003 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n5\t00000",
+        "file": {
+          "contentSha256": "58d8ae5d798cf107c4b12d255842af242081ee7ad0813801ac4419973bd66582",
+          "numLines": 3597,
+          "startLine": 4,
+          "totalLines": 3600,
+          "partial": false
+        }
+      },
+      "small": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 20,
+          "limit": 4
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "20\t000019 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n21\t000",
+        "file": {
+          "contentSha256": "36126fc424a3a50539a47feb6f19c99893df7512f41dc508fe47a04599ad94e2",
+          "numLines": 4,
+          "startLine": 20,
+          "totalLines": 3600,
+          "partial": false
+        }
+      },
+      "eof": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 4000
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "<system-reminder>Warning: the file exists but is shorter than the prov",
+        "file": {
+          "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "numLines": 0,
+          "startLine": 4000,
+          "totalLines": 3600,
+          "partial": false
+        }
+      }
+    },
+    "317-raisedcap": {
+      "first": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "1\t000000 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n2\t00000",
+        "file": {
+          "contentSha256": "4a767b5417a9273b23a1ecd54e272ab0c9112ba09de0d4e84baefcbf99e5a617",
+          "numLines": 54,
+          "startLine": 1,
+          "totalLines": 3600,
+          "partial": true
+        }
+      },
+      "explicit": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "limit": 3550
+        },
+        "error": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUseFailure"
+        ],
+        "text": "File content (1400000 tokens) exceeds maximum allowed tokens (116096). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room)."
+      },
+      "offset": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 4
+        },
+        "error": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUseFailure"
+        ],
+        "text": "File content (1400000 tokens) exceeds maximum allowed tokens (116739). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room)."
+      },
+      "small": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 20,
+          "limit": 4
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "20\t000019 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n21\t000",
+        "file": {
+          "contentSha256": "36126fc424a3a50539a47feb6f19c99893df7512f41dc508fe47a04599ad94e2",
+          "numLines": 4,
+          "startLine": 20,
+          "totalLines": 3600,
+          "partial": false
+        }
+      },
+      "eof": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 4000
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "<system-reminder>Warning: the file exists but is shorter than the prov",
+        "file": {
+          "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "numLines": 0,
+          "startLine": 4000,
+          "totalLines": 3600,
+          "partial": false
+        }
+      }
+    },
+    "346-pagebudget": {
+      "small": {
+        "input": {
+          "file_path": "$WORK/small.txt"
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "1\tone\n2\ttwo\n3\tthree",
+        "file": {
+          "contentSha256": "058053d87c818d699cde0f00d670bca0e1c6ad857caa9758ea6a556d7c64fcee",
+          "numLines": 3,
+          "startLine": 1,
+          "totalLines": 3,
+          "partial": false
+        }
+      },
+      "full": {
+        "input": {
+          "file_path": "$WORK/many.txt"
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "1\tjw5p9yxk1xnxqy8saane3ibpx744euz17ypjwav39r1nxb4x64pl3wag7bx70qxpc57h",
+        "file": {
+          "contentSha256": "a5cfe9bca70a151170ae0be1d52df98ffead145ca4aebef33ee0f4e058ead1b9",
+          "numLines": 873,
+          "startLine": 1,
+          "totalLines": 3200,
+          "partial": true
+        }
+      },
+      "explicitlarge": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "limit": 3200
+        },
+        "error": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUseFailure"
+        ],
+        "text": "File content (77866 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. To read it anyway, up to what still fits in your context, call Read again with allow_large: true — only if you genuinely need all of it or the user asked for the whole file."
+      },
+      "short": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "limit": 2
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "1\tjw5p9yxk1xnxqy8saane3ibpx744euz17ypjwav39r1nxb4x64pl3wag7bx70qxpc57h",
+        "file": {
+          "contentSha256": "823d67ac849b4fd41debc4de872901a82b586dcf962fa95f9a07d902c5225b91",
+          "numLines": 2,
+          "startLine": 1,
+          "totalLines": 3200,
+          "partial": false
+        }
+      },
+      "offset": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "offset": 3
+        },
+        "error": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUseFailure"
+        ],
+        "text": "File content (77817 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. To read it anyway, up to what still fits in your context, call Read again with allow_large: true — only if you genuinely need all of it or the user asked for the whole file."
+      },
+      "optin": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "1\tjw5p9yxk1xnxqy8saane3ibpx744euz17ypjwav39r1nxb4x64pl3wag7bx70qxpc57h",
+        "file": {
+          "contentSha256": "611276f712ebc6d7e5b67bd42b51a4093b09bcb811a19317c2222ee2b41f2c4f",
+          "numLines": 3200,
+          "startLine": 1,
+          "totalLines": 3200,
+          "partial": false
+        }
+      }
+    },
+    "346-raisedfit": {
+      "first": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "1\t000000 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n2\t00000",
+        "file": {
+          "contentSha256": "9119116cad5aea52cfe24958055f8e925d43786852a4089e3c87ffd0795b696e",
+          "numLines": 3600,
+          "startLine": 1,
+          "totalLines": 3600,
+          "partial": false
+        }
+      },
+      "explicit": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "limit": 3550
+        },
+        "error": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUseFailure"
+        ],
+        "text": "File content (77730 tokens) exceeds maximum allowed tokens (75414). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room)."
+      },
+      "offset": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 4
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "4\t000003 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n5\t00000",
+        "file": {
+          "contentSha256": "58d8ae5d798cf107c4b12d255842af242081ee7ad0813801ac4419973bd66582",
+          "numLines": 3597,
+          "startLine": 4,
+          "totalLines": 3600,
+          "partial": false
+        }
+      },
+      "small": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 20,
+          "limit": 4
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "20\t000019 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n21\t000",
+        "file": {
+          "contentSha256": "36126fc424a3a50539a47feb6f19c99893df7512f41dc508fe47a04599ad94e2",
+          "numLines": 4,
+          "startLine": 20,
+          "totalLines": 3600,
+          "partial": false
+        }
+      },
+      "eof": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 4000
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "<system-reminder>Warning: the file exists but is shorter than the prov",
+        "file": {
+          "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "numLines": 0,
+          "startLine": 4000,
+          "totalLines": 3600,
+          "partial": false
+        }
+      }
+    },
+    "346-raisedcap": {
+      "first": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "1\t000000 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n2\t00000",
+        "file": {
+          "contentSha256": "4a767b5417a9273b23a1ecd54e272ab0c9112ba09de0d4e84baefcbf99e5a617",
+          "numLines": 54,
+          "startLine": 1,
+          "totalLines": 3600,
+          "partial": true
+        }
+      },
+      "explicit": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "limit": 3550
+        },
+        "error": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUseFailure"
+        ],
+        "text": "File content (1400000 tokens) exceeds maximum allowed tokens (116096). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room)."
+      },
+      "offset": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 4
+        },
+        "error": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUseFailure"
+        ],
+        "text": "File content (1400000 tokens) exceeds maximum allowed tokens (116739). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room)."
+      },
+      "small": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 20,
+          "limit": 4
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "20\t000019 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n21\t000",
+        "file": {
+          "contentSha256": "36126fc424a3a50539a47feb6f19c99893df7512f41dc508fe47a04599ad94e2",
+          "numLines": 4,
+          "startLine": 20,
+          "totalLines": 3600,
+          "partial": false
+        }
+      },
+      "eof": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 4000
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "<system-reminder>Warning: the file exists but is shorter than the prov",
+        "file": {
+          "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "numLines": 0,
+          "startLine": 4000,
+          "totalLines": 3600,
+          "partial": false
+        }
+      }
+    },
+    "before-raisedfit": {
+      "first": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "1\t000000 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n2\t00000",
+        "file": {
+          "contentSha256": "7e840efce530abe288b34d19e139dd2242b007400da4310af58095a81a26b8d0",
+          "numLines": 646,
+          "startLine": 1,
+          "totalLines": 3600,
+          "partial": true
+        }
+      },
+      "explicit": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "limit": 3550
+        },
+        "error": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUseFailure"
+        ],
+        "text": "The requested line range exceeds the available Read budget (109407 tokens). Reduce limit and continue with offset."
+      },
+      "offset": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 4
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "4\t000003 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n5\t00000",
+        "file": {
+          "contentSha256": "9b3ed92b0acdb33f1b8842f59c973eaba158217444dabdca6a8affe0749965bf",
+          "numLines": 646,
+          "startLine": 4,
+          "totalLines": 3600,
+          "partial": true
+        }
+      },
+      "small": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 20,
+          "limit": 4
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "20\t000019 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n21\t000",
+        "file": {
+          "contentSha256": "36126fc424a3a50539a47feb6f19c99893df7512f41dc508fe47a04599ad94e2",
+          "numLines": 4,
+          "startLine": 20,
+          "totalLines": 3600,
+          "partial": false
+        }
+      },
+      "eof": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 4000
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "<system-reminder>Warning: the file exists but is shorter than the prov",
+        "file": {
+          "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "numLines": 0,
+          "startLine": 4000,
+          "totalLines": 3600,
+          "partial": false
+        }
+      }
+    },
+    "before-raisedcap": {
+      "first": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "1\t000000 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n2\t00000",
+        "file": {
+          "contentSha256": "7e840efce530abe288b34d19e139dd2242b007400da4310af58095a81a26b8d0",
+          "numLines": 646,
+          "startLine": 1,
+          "totalLines": 3600,
+          "partial": true
+        }
+      },
+      "explicit": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "limit": 3550
+        },
+        "error": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUseFailure"
+        ],
+        "text": "The requested line range exceeds the available Read budget (109407 tokens). Reduce limit and continue with offset."
+      },
+      "offset": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 4
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "4\t000003 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n5\t00000",
+        "file": {
+          "contentSha256": "9b3ed92b0acdb33f1b8842f59c973eaba158217444dabdca6a8affe0749965bf",
+          "numLines": 646,
+          "startLine": 4,
+          "totalLines": 3600,
+          "partial": true
+        }
+      },
+      "small": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 20,
+          "limit": 4
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "20\t000019 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n21\t000",
+        "file": {
+          "contentSha256": "36126fc424a3a50539a47feb6f19c99893df7512f41dc508fe47a04599ad94e2",
+          "numLines": 4,
+          "startLine": 20,
+          "totalLines": 3600,
+          "partial": false
+        }
+      },
+      "eof": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 4000
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "<system-reminder>Warning: the file exists but is shorter than the prov",
+        "file": {
+          "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "numLines": 0,
+          "startLine": 4000,
+          "totalLines": 3600,
+          "partial": false
+        }
+      }
+    },
+    "desktop-pageuniform": {
+      "small": {
+        "input": {
+          "file_path": "$WORK/small.txt"
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "1\tone\n2\ttwo\n3\tthree",
+        "file": {
+          "contentSha256": "058053d87c818d699cde0f00d670bca0e1c6ad857caa9758ea6a556d7c64fcee",
+          "numLines": 3,
+          "startLine": 1,
+          "totalLines": 3,
+          "partial": false
+        }
+      },
+      "full": {
+        "input": {
+          "file_path": "$WORK/many.txt"
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "1\tjw5p9yxk1xnxqy8saane3ibpx744euz17ypjwav39r1nxb4x64pl3wag7bx70qxpc57h",
+        "file": {
+          "contentSha256": "a5cfe9bca70a151170ae0be1d52df98ffead145ca4aebef33ee0f4e058ead1b9",
+          "numLines": 873,
+          "startLine": 1,
+          "totalLines": 3200,
+          "partial": true
+        }
+      },
+      "explicitlarge": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "limit": 3200
+        },
+        "error": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUseFailure"
+        ],
+        "text": "File content (77866 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file."
+      },
+      "short": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "limit": 2
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "1\tjw5p9yxk1xnxqy8saane3ibpx744euz17ypjwav39r1nxb4x64pl3wag7bx70qxpc57h",
+        "file": {
+          "contentSha256": "823d67ac849b4fd41debc4de872901a82b586dcf962fa95f9a07d902c5225b91",
+          "numLines": 2,
+          "startLine": 1,
+          "totalLines": 3200,
+          "partial": false
+        }
+      },
+      "offset": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "offset": 3
+        },
+        "error": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUseFailure"
+        ],
+        "text": "File content (77817 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file."
+      },
+      "optin": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "1\tjw5p9yxk1xnxqy8saane3ibpx744euz17ypjwav39r1nxb4x64pl3wag7bx70qxpc57h",
+        "file": {
+          "contentSha256": "611276f712ebc6d7e5b67bd42b51a4093b09bcb811a19317c2222ee2b41f2c4f",
+          "numLines": 3200,
+          "startLine": 1,
+          "totalLines": 3200,
+          "partial": false
+        }
+      }
+    },
+    "desktop-raisedfit": {
+      "first": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "1\t000000 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n2\t00000",
+        "file": {
+          "contentSha256": "9119116cad5aea52cfe24958055f8e925d43786852a4089e3c87ffd0795b696e",
+          "numLines": 3600,
+          "startLine": 1,
+          "totalLines": 3600,
+          "partial": false
+        }
+      },
+      "explicit": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "limit": 3550
+        },
+        "error": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUseFailure"
+        ],
+        "text": "File content (77730 tokens) exceeds maximum allowed tokens (75370). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room)."
+      },
+      "offset": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 4
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "4\t000003 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n5\t00000",
+        "file": {
+          "contentSha256": "58d8ae5d798cf107c4b12d255842af242081ee7ad0813801ac4419973bd66582",
+          "numLines": 3597,
+          "startLine": 4,
+          "totalLines": 3600,
+          "partial": false
+        }
+      },
+      "small": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 20,
+          "limit": 4
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "20\t000019 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n21\t000",
+        "file": {
+          "contentSha256": "36126fc424a3a50539a47feb6f19c99893df7512f41dc508fe47a04599ad94e2",
+          "numLines": 4,
+          "startLine": 20,
+          "totalLines": 3600,
+          "partial": false
+        }
+      },
+      "eof": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 4000
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "<system-reminder>Warning: the file exists but is shorter than the prov",
+        "file": {
+          "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "numLines": 0,
+          "startLine": 4000,
+          "totalLines": 3600,
+          "partial": false
+        }
+      }
+    },
+    "desktop-raisedcap": {
+      "first": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "1\t000000 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n2\t00000",
+        "file": {
+          "contentSha256": "4a767b5417a9273b23a1ecd54e272ab0c9112ba09de0d4e84baefcbf99e5a617",
+          "numLines": 54,
+          "startLine": 1,
+          "totalLines": 3600,
+          "partial": true
+        }
+      },
+      "explicit": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "limit": 3550
+        },
+        "error": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUseFailure"
+        ],
+        "text": "File content (1400000 tokens) exceeds maximum allowed tokens (116134). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room)."
+      },
+      "offset": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 4
+        },
+        "error": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUseFailure"
+        ],
+        "text": "File content (1400000 tokens) exceeds maximum allowed tokens (116755). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room)."
+      },
+      "small": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 20,
+          "limit": 4
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "20\t000019 abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz\n21\t000",
+        "file": {
+          "contentSha256": "36126fc424a3a50539a47feb6f19c99893df7512f41dc508fe47a04599ad94e2",
+          "numLines": 4,
+          "startLine": 20,
+          "totalLines": 3600,
+          "partial": false
+        }
+      },
+      "eof": {
+        "input": {
+          "file_path": "$WORK/many.txt",
+          "allow_large": true,
+          "offset": 4000
+        },
+        "error": false,
+        "events": [
+          "PreToolUse",
+          "PostToolUse"
+        ],
+        "text": "<system-reminder>Warning: the file exists but is shorter than the prov",
+        "file": {
+          "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "numLines": 0,
+          "startLine": 4000,
+          "totalLines": 3600,
+          "partial": false
+        }
+      }
+    }
+  }
+}
