@@ -30,6 +30,9 @@ test("answers preserve per-question values, multi-select, previews, and free tex
   const key = questions[0].question;
   expect(buildFinalAnswers(questions, { [key]: ['Markdown', '运行项目'] }, {})).toEqual({ [key]: 'Markdown, 运行项目' });
   expect(buildFinalAnswers(questions, {}, { [key]: '  我想先了解 Git  ' })).toEqual({ [key]: '我想先了解 Git' });
+  expect(buildAnnotations(questions, {}, { [key]: '  我想先了解 Git  ' })).toBeUndefined();
+  expect(buildAnnotations(questions, { [key]: ['运行项目'] }, { [key]: '先等我确认' }))
+    .toEqual({ [key]: { notes: '先等我确认' } });
   expect(buildAnnotations(questions, { [key]: ['Markdown'] }, {})).toEqual({ [key]: { preview: '# 示例' } });
 });
 

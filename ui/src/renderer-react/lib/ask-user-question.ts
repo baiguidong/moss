@@ -63,8 +63,9 @@ export function buildAnnotations(questions: AskUserQuestion[], answers: AnswerSt
   const annotations: AskUserQuestionAnnotations = {};
   for (const question of questions) {
     const key = questionKey(question);
-    const note = notes[key]?.trim();
     const selectedLabels = new Set(answers[key] || []);
+    // With no selection, the text is already the answer.
+    const note = selectedLabels.size > 0 ? notes[key]?.trim() : undefined;
     const selectedPreview = question.options
       .filter((option) => selectedLabels.has(option.label) && option.preview)
       .map((option) => option.preview)

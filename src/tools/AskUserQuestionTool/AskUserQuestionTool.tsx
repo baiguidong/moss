@@ -210,23 +210,28 @@ export const AskUserQuestionTool: Tool<InputSchema, Output> = buildTool({
     };
   },
   mapToolResultToToolResultBlockParam({
+    questions,
     answers,
     annotations
   }, toolUseID) {
+    let hasFreeText = false;
     const answersText = Object.entries(answers).map(([questionText, answer]) => {
       const annotation = annotations?.[questionText];
+      const question = questions?.find(q => q.question === questionText);
+      const labels = new Set(question?.options.map(option => option.label));
+      const selectedOnly = labels.has(answer) || (question?.multiSelect &&
+        answer.split(', ').every(value => labels.has(value)));
+      if (!selectedOnly || annotation?.notes) hasFreeText = true;
       const parts = [`"${questionText}"="${answer}"`];
-      if (annotation?.preview) {
-        parts.push(`selected preview:\n${annotation.preview}`);
-      }
-      if (annotation?.notes) {
-        parts.push(`user notes: ${annotation.notes}`);
-      }
+      if (annotation?.preview) parts.push(`selected preview:\n${annotation.preview}`);
+      if (annotation?.notes) parts.push(`notes: ${annotation.notes}`);
       return parts.join(' ');
     }).join(', ');
     return {
       type: 'tool_result',
-      content: `User has answered your questions: ${answersText}. You can now continue with the user's answers in mind.`,
+      content: hasFreeText
+        ? `The user answered: ${answersText}. Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.`
+        : `Your questions have been answered: ${answersText}. You can now continue with these answers in mind.`,
       tool_use_id: toolUseID
     };
   }
