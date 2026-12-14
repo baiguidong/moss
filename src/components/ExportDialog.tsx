@@ -27,6 +27,7 @@ export function ExportDialog({
 }: ExportDialogProps): React.ReactNode {
   const [existingPath, setExistingPath] = useState<string | null>(null);
   const [filename, setFilename] = useState<string>(defaultFilename);
+  const [missingFilename, setMissingFilename] = useState(false);
   const [cursorOffset, setCursorOffset] = useState<number>(defaultFilename.length);
   const [showFilenameInput, setShowFilenameInput] = useState(false);
   const {
@@ -36,6 +37,7 @@ export function ExportDialog({
   // Handle going back from filename input to option selection
   const handleGoBack = useCallback(() => {
     setShowFilenameInput(false);
+    setMissingFilename(false);
   }, []);
   const handleSelectOption = async (value: string): Promise<void> => {
     if (value === 'clipboard') {
@@ -50,10 +52,14 @@ export function ExportDialog({
       setShowFilenameInput(true);
     }
   };
-  const saveFile = async (confirmedPath?: string) => {
+  const saveFile = async (name: string, overwrite = false) => {
+    if (!name.trim()) {
+      setMissingFilename(true);
+      return;
+    }
     try {
-      const filepath = confirmedPath ?? getExportFilePath(filename);
-      await saveConversationExport(filepath, content, confirmedPath !== undefined);
+      const filepath = overwrite ? name : getExportFilePath(name.trim());
+      await saveConversationExport(filepath, content, overwrite);
       onDone({
         success: true,
         message: `Conversation exported to: ${filepath}`
@@ -119,7 +125,7 @@ export function ExportDialog({
         { label: 'No, change the name', value: 'rename' },
         { label: 'Yes, overwrite', value: 'overwrite' },
       ]} onCancel={changeName} onChange={(choice: 'rename' | 'overwrite') => {
-        if (choice === 'overwrite') void saveFile(existingPath);
+        if (choice === 'overwrite') void saveFile(existingPath, true);
         else changeName();
       }} />
     </Dialog>;
@@ -129,8 +135,12 @@ export function ExportDialog({
           <Text>Enter filename:</Text>
           <Box flexDirection="row" gap={1} marginTop={1}>
             <Text>&gt;</Text>
-            <TextInput value={filename} onChange={setFilename} onSubmit={() => void saveFile()} focus={true} showCursor={true} columns={columns} cursorOffset={cursorOffset} onChangeCursorOffset={setCursorOffset} />
+            <TextInput value={filename} onChange={(value: string) => {
+              setFilename(value);
+              setMissingFilename(false);
+            }} onSubmit={(value: string) => void saveFile(value)} focus={true} showCursor={true} columns={columns} cursorOffset={cursorOffset} onChangeCursorOffset={setCursorOffset} />
           </Box>
+          {missingFilename && <Text color="error">File name is required</Text>}
         </Box>}
     </Dialog>;
 }
