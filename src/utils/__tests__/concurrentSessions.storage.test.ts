@@ -25,6 +25,7 @@ const {
   buildConversationChain,
   flushSessionStorage,
   loadTranscriptFile,
+  loadTranscriptFromFile,
   recordTranscript,
   removeTranscriptMessage,
   resetProjectForTesting,
@@ -240,4 +241,18 @@ it('resumes the active main branch while leaving all branches available for list
   // A late parent write must not displace the reply already stored for it.
   writeFileSync(file, [live, root].map(r => JSON.stringify({ ...r, sessionId })).join('\n') + '\n')
   expect((await loadTranscriptFile(file)).preferredLeaf?.uuid).toBe(live.uuid)
+})
+
+it('retains the last matching leaf when no leaf has a readable timestamp', async () => {
+  const sessionId = randomUUID()
+  const file = join(baseDir, sessionId + '.jsonl')
+  const root = transcriptEntry(0)
+  const first = transcriptEntry('unreadable', root.uuid)
+  const last = transcriptEntry('unreadable', root.uuid)
+  const snapshot = { ...transcriptEntry(900), type: 'system', subtype: 'file_snapshot' }
+  for (const [timestamp, expected] of [[undefined, last.uuid], [null, last.uuid], [new Date(300).toISOString(), first.uuid]] as const) {
+    const rows = [root, { ...first, timestamp }, last, snapshot]
+    writeFileSync(file, rows.map(r => JSON.stringify({ ...r, sessionId })).join('\n') + '\n')
+    expect((await loadTranscriptFromFile(file)).leafUuid).toBe(expected)
+  }
 })

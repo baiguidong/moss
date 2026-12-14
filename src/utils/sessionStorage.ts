@@ -1876,9 +1876,11 @@ function findLatestMessage<T extends { timestamp: string }>(
   let maxTime = -Infinity
   for (const m of messages) {
     if (!predicate(m)) continue
-    const t = Date.parse(m.timestamp)
-    if (t > maxTime) {
-      maxTime = t
+    const parsed = typeof m.timestamp === 'string' ? Date.parse(m.timestamp) : NaN
+    const time = Number.isNaN(parsed) ? -Infinity : parsed
+    // With no usable clock, retain the last matching row in file order.
+    if (time > maxTime || maxTime === -Infinity) {
+      maxTime = time
       latest = m
     }
   }
@@ -3810,6 +3812,7 @@ export async function loadTranscriptFile(
 async function loadSessionFile(sessionId: UUID): Promise<{
   messages: Map<UUID, TranscriptMessage>
   preferredLeaf?: TranscriptMessage
+  leafUuids: Set<UUID>
   summaries: Map<UUID, string>
   customTitles: Map<UUID, string>
   tags: Map<UUID, string>
@@ -3864,6 +3867,7 @@ export async function getLastSessionLog(
   const {
     messages,
     preferredLeaf,
+    leafUuids,
     summaries,
     customTitles,
     tags,
@@ -3886,8 +3890,16 @@ export async function getLastSessionLog(
     )
   }
 
-  // Find the most recent non-sidechain message
-  const lastMessage = preferredLeaf ?? findLatestMessage(messages.values(), m => !m.isSidechain)
+  // Use a conversation leaf even if its clock is damaged. A later snapshot
+  // can have a valid timestamp without belonging to the conversation chain.
+  let lastMessage = preferredLeaf ?? findLatestMessage(messages.values(), m =>
+    leafUuids.has(m.uuid) && !m.isSidechain && (m.type === 'user' || m.type === 'assistant'),
+  )
+  if (!lastMessage && leafUuids.size === 0) {
+    lastMessage = findLatestMessage(messages.values(),
+      m => !m.isSidechain && !(m.type === 'system' && m.subtype === 'file_snapshot'),
+    ) ?? findLatestMessage(messages.values(), m => !m.isSidechain)
+  }
   if (!lastMessage) return null
 
   // Build the transcript chain from the last message
