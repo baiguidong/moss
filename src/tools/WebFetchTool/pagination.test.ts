@@ -191,3 +191,13 @@ test('offsets address converted HTML text using the original URL cache key', asy
   const cached = await getURLMarkdownContent(url, new AbortController())
   expect('fromCache' in cached && cached.fromCache).toBe(true)
 })
+
+test('HTML conversion omits style, script, noscript and iframe content before pagination', async () => {
+  axios.defaults.adapter = async config => ({
+    config, status: 200, statusText: 'OK', headers: { 'content-type': 'text/html' },
+    data: Buffer.from('<p>First</p><style>.hidden{}</style><script type="application/json">"metadata"</script>'
+      + '<noscript>fallback</noscript><iframe>embedded content</iframe><p>Next</p>'),
+  })
+  const response = await getURLMarkdownContent(input.url, new AbortController())
+  expect(response).toMatchObject({ content: 'First\n\nNext' })
+})
