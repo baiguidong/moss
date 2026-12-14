@@ -827,9 +827,24 @@ export function ComposerPanel({
     .filter(item => item.available).map(item => ({ ...item, discoveryGroup: getAppKind(item.app) === 'tool' ? '工具' : '应用' }))
     .sort((a, b) => pickerGroups.indexOf(a.discoveryGroup) - pickerGroups.indexOf(b.discoveryGroup));
   const leaveServiceMenu = () => { setMentionServiceAppId(null); setMentionIndex(0); textareaRef.current?.focus() };
+  const replaceMentionQuery = React.useCallback((replacement: string) => {
+    const field = textareaRef.current;
+    const caret = field?.selectionStart ?? value.length;
+    const mention = pendingFileMention(value, caret);
+    if (!mention) return false;
+    onChange(value.slice(0, mention.start) + replacement + value.slice(caret));
+    requestAnimationFrame(() => {
+      if (!field?.isConnected) return;
+      field.focus();
+      const nextCaret = mention.start + replacement.length;
+      field.setSelectionRange(nextCaret, nextCaret);
+    });
+    return true;
+  }, [onChange, value]);
+
   const applyAppMention = (resource: AppComposerResource) => {
     selectAppResource(resource);
-    onChange(value.replace(/@[^\s]*$/, ''));
+    replaceMentionQuery('');
     setMentionFilter(null); setMentionIndex(0);
   };
   const activeMentionItemCount = mentionTab === 'apps' ? visibleToolApps.length : mentionTab === 'workflows' ? appResources.items.length : mentionTab === 'files'
@@ -848,10 +863,6 @@ export function ComposerPanel({
 
   const applyMention = React.useCallback((item: WorkspaceMentionItem) => {
     const isDir = item.type === "directory";
-    const field = textareaRef.current;
-    const caret = field?.selectionStart ?? value.length;
-    const mention = pendingFileMention(value, caret);
-    if (!mention) return;
     const encoded = encodeFileMention(item.relativePath + (isDir ? "/" : ""));
     if (!encoded) {
       setAttachmentError("此文件名无法用 @ 引用，请使用附件选择文件。");
@@ -859,34 +870,28 @@ export function ComposerPanel({
       return;
     }
     const insert = isDir ? encoded.replace(/"$/, "") : encoded + " ";
-    const suffix = value.slice(caret);
-    onChange(value.slice(0, mention.start) + insert + suffix);
-    requestAnimationFrame(() => {
-      if (!field?.isConnected) return;
-      field.focus();
-      field.setSelectionRange(mention.start + insert.length, mention.start + insert.length);
-    });
+    if (!replaceMentionQuery(insert)) return;
     setMentionIndex(0);
     setMentionFilter(isDir ? `${item.relativePath}/` : null);
-  }, [onChange, value]);
+  }, [replaceMentionQuery]);
 
   const applySkillMention = React.useCallback((skill: SkillMentionItem) => {
     setSelectedSkills((prev) => prev.some((item) => item.name === skill.name)
       ? prev.filter((item) => item.name !== skill.name)
       : [...prev, skill]);
-    onChange(value.replace(/(^|\s)@[^\s@]*$/, "$1"));
+    replaceMentionQuery('');
     setMentionFilter(null);
     setMentionIndex(0);
     setMentionTab("files");
-  }, [onChange, value]);
+  }, [replaceMentionQuery]);
 
   const applyAgentMention = React.useCallback((agent: DesktopAgentDefinition) => {
     setSelectedAgent((current) => current?.agentType === agent.agentType ? null : agent);
-    onChange(value.replace(/(^|\s)@[^\s@]*$/, "$1"));
+    replaceMentionQuery('');
     setMentionFilter(null);
     setMentionIndex(0);
     setMentionTab('files');
-  }, [onChange, value]);
+  }, [replaceMentionQuery]);
 
   const applyAssistantMention = React.useCallback((assistant: InstalledAssistant) => {
     if (selectedAssistant?.name === assistant.name) {
@@ -894,20 +899,20 @@ export function ComposerPanel({
     } else {
       onSelectAssistant?.(assistant);
     }
-    onChange(value.replace(/(^|\s)@[^\s@]*$/, "$1"));
+    replaceMentionQuery('');
     setMentionFilter(null);
     setMentionIndex(0);
     setMentionTab("files");
-  }, [onChange, onClearAssistant, onSelectAssistant, selectedAssistant?.name, value]);
+  }, [replaceMentionQuery, onClearAssistant, onSelectAssistant, selectedAssistant?.name]);
 
   const applyToolAppMention = (item: ToolPickerItem) => {
     if (item.expandable) {
       setMentionServiceAppId(toolAppId(item.app)); setMentionIndex(0);
-      onChange(value.replace(/(^|\s)@[^\s@]*$/, '$1@')); setMentionFilter(''); textareaRef.current?.focus(); return;
+      replaceMentionQuery('@'); setMentionFilter(''); textareaRef.current?.focus(); return;
     }
     if (!item.available && !item.selected) return;
     if (!item.resident) { if (item.service) toolApps.toggleService?.(item.id); else toolApps.toggle(item.id); }
-    onChange(value.replace(/(^|\s)@[^\s@]*$/, '$1'));
+    replaceMentionQuery('');
     setMentionFilter(null); setMentionIndex(0);
     textareaRef.current?.focus();
   };

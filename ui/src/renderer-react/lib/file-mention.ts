@@ -1,5 +1,5 @@
 export function pendingFileMention(text: string, caret: number) {
-  const match = /(?:^|\s)(@(?:"([^"\r\n]*)|([^\s@"]*)))$/.exec(text.slice(0, caret));
+  const match = /(?:^|[\s。、？！])(@(?:"([^"\r\n]*)|([^\s@"]*)))$/.exec(text.slice(0, caret));
   return match ? { start: caret - match[1].length, query: match[2] ?? match[3] } : null;
 }
 

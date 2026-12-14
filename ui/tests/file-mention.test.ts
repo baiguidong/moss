@@ -8,4 +8,8 @@ test('tracks the mention at the caret and lets a quoted directory continue', () 
   expect(pendingFileMention('看 @bud 保留',6)).toEqual({start:2,query:'bud'});
   expect(pendingFileMention('看 @"my dir/',11)).toEqual({start:2,query:'my dir/'});
   expect(pendingFileMention('a@b',3)).toBeNull();
+  for (const boundary of '。、？！') {
+    expect(pendingFileMention('看' + boundary + '@bud 保留', 6)).toEqual({ start: 2, query: 'bud' });
+  }
+  expect(pendingFileMention('看，@bud', 6)).toBeNull();
 });
