@@ -8,6 +8,43 @@ import { createAssistantMessage } from '../../utils/messages.js'
 import { hasPermissionsToUseTool } from '../../utils/permissions/permissions.js'
 import { FileEditTool } from './FileEditTool.js'
 
+test('Edit rechecks file contents and notebook type when it applies the edit', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'moss-edit-guards-'))
+  const ctx = {
+    readFileState: createFileStateCacheWithSizeLimit(10),
+    getAppState: () => ({ toolPermissionContext: getEmptyToolPermissionContext() }),
+  } as ToolUseContext
+  async function prepare(name: string, before: string, current: string, oldString: string) {
+    const file = join(root, name)
+    ctx.readFileState.set(file, { content: before, timestamp: Number.MAX_SAFE_INTEGER, offset: 1, limit: undefined })
+    await writeFile(file, current)
+    return {
+      file,
+      edit: (replaceAll = false) => FileEditTool.call(
+        { file_path: file, old_string: oldString, new_string: 'new', replace_all: replaceAll },
+        ctx, hasPermissionsToUseTool, createAssistantMessage({ content: 'edit' }),
+      ),
+    }
+  }
+  try {
+    const duplicate = await prepare('duplicate.txt', 'old', 'old\nold', 'old')
+    await expect(duplicate.edit()).rejects.toThrow('Found 2 matches')
+    expect(await readFile(duplicate.file, 'utf8')).toBe('old\nold')
+    await duplicate.edit(true)
+    expect(await readFile(duplicate.file, 'utf8')).toBe('new\nnew')
+
+    const occupied = await prepare('occupied.txt', '', 'user text', '')
+    await expect(occupied.edit()).rejects.toThrow('Cannot create new file')
+    expect(await readFile(occupied.file, 'utf8')).toBe('user text')
+
+    const notebook = await prepare('example.ipynb', '{"cells":[]}', '{"cells":[]}', 'cells')
+    await expect(notebook.edit()).rejects.toThrow('Use the NotebookEdit')
+    expect(await readFile(notebook.file, 'utf8')).toBe('{"cells":[]}')
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
 test('Edit rechecks the current text at write time and preserves unrelated external lines', async () => {
   const root = await mkdtemp(join(tmpdir(), 'moss-stale-edit-'))
   const file = join(root, 'example.txt')

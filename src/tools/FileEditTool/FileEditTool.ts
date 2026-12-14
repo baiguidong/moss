@@ -67,6 +67,7 @@ import {
 import {
   areFileEditsInputsEquivalent,
   findActualString,
+  getAmbiguousMatchMessage,
   getPatchForEdit,
   preserveQuoteStyle,
 } from './utils.js'
@@ -77,6 +78,14 @@ import {
 // can be larger on disk per character, but 1 GiB is a safe byte-level guard
 // that prevents OOM without being unnecessarily restrictive.
 const MAX_EDIT_FILE_SIZE = 1024 * 1024 * 1024 // 1 GiB (stat bytes)
+
+function existingFileEditError(path: string, content: string, oldString: string) {
+  if (oldString === '') {
+    if (content.trim() !== '') return { message: 'Cannot create new file - file already exists.', errorCode: 3 }
+  } else if (path.endsWith('.ipynb')) {
+    return { message: `File is a Jupyter Notebook. Use the ${NOTEBOOK_EDIT_TOOL_NAME} to edit this file.`, errorCode: 5 }
+  }
+}
 
 function coversCurrentFile(read: FileState, contents: string): boolean {
   if (read.isPartialView || (read.offset ?? 1) > 1 || read.limit !== undefined) return false
@@ -241,32 +250,9 @@ export const FileEditTool = buildTool({
       }
     }
 
-    // File exists with empty old_string — only valid if file is empty
-    if (old_string === '') {
-      // Only reject if the file has content (for file creation attempt)
-      if (fileContent.trim() !== '') {
-        return {
-          result: false,
-          behavior: 'ask',
-          message: 'Cannot create new file - file already exists.',
-          errorCode: 3,
-        }
-      }
-
-      // Empty file with empty old_string is valid - we're replacing empty with content
-      return {
-        result: true,
-      }
-    }
-
-    if (fullFilePath.endsWith('.ipynb')) {
-      return {
-        result: false,
-        behavior: 'ask',
-        message: `File is a Jupyter Notebook. Use the ${NOTEBOOK_EDIT_TOOL_NAME} to edit this file.`,
-        errorCode: 5,
-      }
-    }
+    const invalidTarget = existingFileEditError(fullFilePath, fileContent, old_string)
+    if (invalidTarget) return { result: false, behavior: 'ask', ...invalidTarget }
+    if (old_string === '') return { result: true }
 
     const readTimestamp = toolUseContext.readFileState.get(fullFilePath)
     if (!readTimestamp || readTimestamp.isPartialView) {
@@ -301,14 +287,12 @@ export const FileEditTool = buildTool({
       }
     }
 
-    const matches = file.split(actualOldString).length - 1
-
-    // Check if we have multiple matches but replace_all is false
-    if (matches > 1 && !replace_all) {
+    const ambiguous = getAmbiguousMatchMessage(file, actualOldString, replace_all, old_string)
+    if (ambiguous) {
       return {
         result: false,
         behavior: 'ask',
-        message: `Found ${matches} matches of the string to replace, but replace_all is false. To replace all occurrences, set replace_all to true. To replace only one occurrence, please provide more context to uniquely identify the instance.\nString: ${old_string}`,
+        message: ambiguous,
         meta: {
           isFilePathAbsolute: String(isAbsolute(file_path)),
           actualOldString,
@@ -428,6 +412,8 @@ export const FileEditTool = buildTool({
           }
           staleRecovered = true
         }
+        const invalidTarget = existingFileEditError(absoluteFilePath, originalFileContents, old_string)
+        if (invalidTarget) throw new Error(invalidTarget.message)
       }
       const actualOldString = match ?? old_string
 

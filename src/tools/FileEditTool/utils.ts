@@ -227,6 +227,19 @@ export function applyEditToFile(
     : f(originalContent, oldString, newString)
 }
 
+export function getAmbiguousMatchMessage(
+  content: string,
+  match: string,
+  replaceAll = false,
+  requested = match,
+): string | undefined {
+  if (replaceAll || !match) return
+  const first = content.indexOf(match)
+  if (first === -1 || content.indexOf(match, first + match.length) === -1) return
+  const count = content.split(match).length - 1
+  return `Found ${count} matches of the string to replace, but replace_all is false. To replace all occurrences, set replace_all to true. To replace only one occurrence, please provide more context to uniquely identify the instance.\nString: ${requested}`
+}
+
 /**
  * Applies an edit to a file and returns the patch and updated file.
  * Does not write the file to disk.
@@ -310,6 +323,8 @@ export function getPatchForEdits({
       }
     }
 
+    const ambiguous = getAmbiguousMatchMessage(updatedFile, edit.old_string, edit.replace_all)
+    if (ambiguous) throw new Error(ambiguous)
     const previousContent = updatedFile
     updatedFile =
       edit.old_string === ''
