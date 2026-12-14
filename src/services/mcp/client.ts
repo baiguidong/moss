@@ -2317,6 +2317,11 @@ export function prefetchAllMcpResources(
   })
 }
 
+function formatResourceLink(link: ResourceLink): string {
+  const label = `[Resource link: ${link.name}] ${link.uri}`
+  return link.description ? `${label} (${link.description})` : label
+}
+
 /**
  * Transform result content from an MCP tool or MCP prompt into message blocks
  */
@@ -2417,19 +2422,8 @@ export async function transformResultContent(
       }
       return []
     }
-    case 'resource_link': {
-      const resourceLink = resultContent as ResourceLink
-      let text = `[Resource link: ${resourceLink.name}] ${resourceLink.uri}`
-      if (resourceLink.description) {
-        text += ` (${resourceLink.description})`
-      }
-      return [
-        {
-          type: 'text',
-          text,
-        },
-      ]
-    }
+    case 'resource_link':
+      return [{ type: 'text', text: formatResourceLink(resultContent as ResourceLink) }]
     default:
       return []
   }
@@ -3014,14 +3008,13 @@ async function callMCPTool({
         Array.isArray(result.content) &&
         result.content.length > 0
       ) {
-        const firstContent = result.content[0]
-        if (
-          firstContent &&
-          typeof firstContent === 'object' &&
-          'text' in firstContent
-        ) {
-          errorDetails = firstContent.text
-        }
+        const details = result.content.flatMap(block => {
+          if (!block || typeof block !== 'object') return []
+          if ('text' in block) return [String(block.text)]
+          if (block.type === 'resource_link') return [formatResourceLink(block)]
+          return []
+        })
+        if (details.length > 0) errorDetails = details.join('\n')
       } else if ('error' in result) {
         // Fallback for legacy error format
         errorDetails = String(result.error)
