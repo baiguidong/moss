@@ -490,6 +490,12 @@ export async function getURLMarkdownContent(
   }
   // lru-cache requires positive integers; clamp to 1 for empty responses.
   cache.set(url, entry, { size: Math.max(1, contentBytes) })
+  // Stale entries otherwise keep their content until the next read or eviction.
+  setTimeout(
+    (ref: WeakRef<typeof cache>) => ref.deref()?.purgeStale(),
+    Math.min(cache.ttl + 1, MAX_TIMER_MS),
+    new WeakRef(cache),
+  ).unref()
   return { ...entry, fromCache: false }
 }
 

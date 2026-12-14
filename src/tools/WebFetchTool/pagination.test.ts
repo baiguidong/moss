@@ -64,24 +64,36 @@ test('cache hits retain one page version, cache misses disclose refetch, EOF ski
   expect(calls).toBe(2)
 })
 
-test('WebFetch uses the configured cache lifetime for repeated reads and its tool description', async () => {
+test('WebFetch uses its configured lifetime for reads, its tool description and idle cache eviction', async () => {
   // Each host snapshots its URL cache lifetime on first use.
   const child = Bun.spawn([process.execPath, '-e', `
     import { strict as assert } from 'node:assert'
     import axios from 'axios'
+    import { LRUCache } from 'lru-cache'
     import { WebFetchTool } from './src/tools/WebFetchTool/WebFetchTool.ts'
     import { getURLMarkdownContent } from './src/tools/WebFetchTool/utils.ts'
     globalThis.MACRO = { VERSION: 'test' }
     let requests = 0
+    let pageCache
+    const pageUrl = 'https://example.org/page'
+    const originalSet = LRUCache.prototype.set
+    LRUCache.prototype.set = function (key, entry, options) {
+      if (key === pageUrl) pageCache = this
+      return originalSet.call(this, key, entry, options)
+    }
     axios.defaults.adapter = async config => ({
       config, status: 200, statusText: 'OK', headers: {}, data: Buffer.from(String(++requests)),
     })
-    const read = () => getURLMarkdownContent('https://example.org/page', new AbortController())
+    const read = () => getURLMarkdownContent(pageUrl, new AbortController())
     assert.match(await WebFetchTool.prompt({}), /cached for 1 minute per URL/)
     assert.equal((await read()).content, '1')
     assert.equal((await read()).fromCache, true)
+    assert.equal(pageCache.size, 1)
     process.env.CLAUDE_CODE_WEBFETCH_CACHE_TTL_MS = '900000'
     await Bun.sleep(120)
+    // Reading a stale key would evict it. Inspect occupancy first.
+    assert.equal(pageCache.size, 0)
+    assert.equal(pageCache.calculatedSize, 0)
     assert.equal((await read()).content, '2')
   `], {
     env: { ...process.env, CLAUDE_CODE_WEBFETCH_CACHE_TTL_MS: ' +75 ' },
