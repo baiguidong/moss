@@ -678,6 +678,8 @@ export type Tool<
    * already self-bounds via its own limits).
    */
   maxResultSizeChars: number
+  /** Upper bound for an explicit result size declared by this tool. */
+  persistenceThresholdCeiling?: number
   /**
    * When true, enables strict mode for this tool, which causes the API to
    * more strictly adhere to tool instructions and parameter schemas.

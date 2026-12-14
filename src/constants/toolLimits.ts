@@ -7,8 +7,7 @@
  * to disk. When exceeded, the result is saved to a file and the model receives
  * a preview with the file path instead of the full content.
  *
- * Individual tools may declare a lower maxResultSizeChars, but this constant
- * acts as a system-wide cap regardless of what tools declare.
+ * Tools can declare a smaller result size or an explicit persistence ceiling.
  */
 export const DEFAULT_MAX_RESULT_SIZE_CHARS = 50_000
 

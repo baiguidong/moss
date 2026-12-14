@@ -229,6 +229,7 @@ const DEFAULT_MCP_ELICITATION_TIMEOUT_MS = 120_000
  * docs into tool.description; this caps the p95 tail without losing the intent.
  */
 const MAX_MCP_DESCRIPTION_LENGTH = 2048
+const MAX_MCP_ANNOTATED_RESULT_CHARS = 500_000
 
 /**
  * Gets the timeout for MCP tool calls in milliseconds.
@@ -1607,8 +1608,15 @@ export const fetchToolsForClient = memoizeWithLRU(
           const fullyQualifiedName = buildMcpToolName(client.name, tool.name, appId)
           const toolAlwaysLoad = tool._meta?.['anthropic/alwaysLoad']
           const serverAlwaysLoad = client.config.alwaysLoad
+          const declaredResultSize = tool._meta?.['anthropic/maxResultSizeChars']
+          const hasResultSizeAnnotation = typeof declaredResultSize === 'number' &&
+            Number.isFinite(declaredResultSize) && declaredResultSize > 0
           return {
             ...MCPTool,
+            ...(hasResultSizeAnnotation && {
+              maxResultSizeChars: Math.min(declaredResultSize, MAX_MCP_ANNOTATED_RESULT_CHARS),
+              persistenceThresholdCeiling: MAX_MCP_ANNOTATED_RESULT_CHARS,
+            }),
             // Only standalone SDK tools may explicitly override builtins by name.
             // App tools always follow App naming; mcpInfo retains upstream identity.
             name: skipPrefix && !appId ? tool.name : fullyQualifiedName,
