@@ -1,0 +1,935 @@
+{
+  "officialChangelogCommit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 234,
+      "id": "CC-97-93fa6ccd7b",
+      "version": "2.1.97",
+      "official": "Improved slash command and `@`-mention completion to trigger after CJK sentence punctuation, so Japanese/Chinese input no longer requires a space before `/` or `@`",
+      "lines": [
+        10650
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 97,
+      "id": "CC-89-a71c9b458e",
+      "version": "2.1.89",
+      "official": "Fixed voice mode failing to request microphone permission on macOS Apple Silicon",
+      "lines": [
+        10787
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 632,
+      "id": "CC-119-8e5fbf2ee8",
+      "version": "2.1.119",
+      "official": "[VSCode] Fixed voice dictation's first recording producing nothing on macOS while the microphone permission prompt is showing",
+      "lines": [
+        10206
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1029,
+      "id": "CC-141-ced476ea6e",
+      "version": "2.1.141",
+      "official": "[VSCode] Fixed in-chat mic showing no feedback when the microphone produced only silence — now shows \"No audio detected\"",
+      "lines": [
+        9763
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1030,
+      "id": "CC-141-861c78cd47",
+      "version": "2.1.141",
+      "official": "[VSCode] Voice mode: the WSL error now suggests installing `sox libsox-fmt-pulse` for WSLg users",
+      "lines": [
+        9764
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1769,
+      "id": "CC-195-b5b3d6ae41",
+      "version": "2.1.195",
+      "official": "Fixed voice dictation on macOS capturing silence in long-running sessions after the default input device changes",
+      "lines": [
+        8834
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1776,
+      "id": "CC-195-a3453e3d20",
+      "version": "2.1.195",
+      "official": "Improved voice mode on Linux: now distinguishes \"no microphone\" from \"SoX not installed\" when SoX is present but no audio capture device exists",
+      "lines": [
+        8841
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1877,
+      "id": "CC-200-1196409940",
+      "version": "2.1.200",
+      "official": "Fixed voice dictation showing a misleading \"Voice connection failed\" message when a recording captures no audio",
+      "lines": [
+        8728
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1892,
+      "id": "CC-202-d152d7c425",
+      "version": "2.1.202",
+      "official": "Fixed voice dictation retrying in an unbounded loop when the microphone or audio recorder fails — repeated capture failures now pause voice input",
+      "lines": [
+        8700
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5717,
+      "id": "CC-301-daeb0d4f03",
+      "version": "2.1.301",
+      "official": "[VSCode] Fixed the native dictation audio module being loaded, to check microphone permission, where dictation is not offered (non-claude.ai sign-ins, remote windows)",
+      "lines": [
+        4364
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7018,
+      "id": "CC-325-ec087a3477",
+      "version": "2.1.325",
+      "official": "Improved the `/voice` \"No audio detected\" message on macOS and Windows: it now says where to pick your microphone",
+      "lines": [
+        2841
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9149,
+      "id": "CC-337-bd17858fd1",
+      "version": "2.1.337",
+      "official": "[VSCode] Fixed voice dictation leaving the microphone on after a quick stop and restart with SoX or arecord, and its button missing from the first window on some Macs",
+      "lines": [
+        598
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 73,
+      "id": "CC-89-99a60d539e",
+      "version": "2.1.89",
+      "official": "Fixed voice push-to-talk not activating for some modifier-combo bindings, and voice mode on Windows failing with \"WebSocket upgrade rejected with HTTP 101\"",
+      "lines": [
+        10763
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 264,
+      "id": "CC-98-5565909a43",
+      "version": "2.1.98",
+      "official": "Fixed voice mode leaking dozens of space characters into the input when re-holding the push-to-talk key while the previous transcript is still processing",
+      "lines": [
+        10588
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 711,
+      "id": "CC-122-cceb893fc1",
+      "version": "2.1.122",
+      "official": "Voice mode: keybindings bound to Caps Lock now show an error since terminals don't deliver Caps Lock as a key event",
+      "lines": [
+        10085
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1152,
+      "id": "CC-145-ce753a6a88",
+      "version": "2.1.145",
+      "official": "Fixed voice push-to-talk not working in the agent view's reply pane",
+      "lines": [
+        9579
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1798,
+      "id": "CC-196-12b1899867",
+      "version": "2.1.196",
+      "official": "Fixed voice dictation swallowing spaces and spuriously starting a recording during very fast typing when voice mode is enabled",
+      "lines": [
+        8821
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4004,
+      "id": "CC-280-c59746cf51",
+      "version": "2.1.280",
+      "official": "Fixed voice dictation not stopping on Ctrl+C (the prompt cleared but the microphone kept recording), Esc not cancelling while a transcript was processing, and held Space starting dictation from the transcript view and vim NORMAL mode",
+      "lines": [
+        6181
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5896,
+      "id": "CC-307-c8797ccc01",
+      "version": "2.1.307",
+      "official": "[VSCode] Added a notice on the microphone button when voice dictation stops by itself (15 seconds without recognized speech, or the 2-minute limit), saying why and that the text so far is kept",
+      "lines": [
+        4106
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6069,
+      "id": "CC-311-16ce23cf92",
+      "version": "2.1.311",
+      "official": "[VSCode] Fixed voice dictation continuing to record after a message was sent with the Send button; sending now stops dictation first, as pressing Enter already did",
+      "lines": [
+        3944
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6201,
+      "id": "CC-314-6c51c9f1f5",
+      "version": "2.1.314",
+      "official": "[VSCode] Fixed the voice dictation shortcut (Ctrl+D) doing nothing under non-Latin keyboard layouts such as Russian, Greek or Hebrew",
+      "lines": [
+        3798
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6230,
+      "id": "CC-316-fef06054c8",
+      "version": "2.1.316",
+      "official": "Fixed the \"hold space to speak\" hint using up its three showings in one session, and showing an empty key when push-to-talk is unbound",
+      "lines": [
+        3667
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6542,
+      "id": "CC-319-03743d5dc5",
+      "version": "2.1.319",
+      "official": "[VSCode] Fixed the `claude-vscode.toggleDictation` command starting dictation in every open Claude view at once; it now acts only in the view you are using, and a second press stops it",
+      "lines": [
+        3451
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6924,
+      "id": "CC-323-95d3b31bc4",
+      "version": "2.1.323",
+      "official": "[VSCode] Fixed dictation continuing to record after switching sessions",
+      "lines": [
+        3152
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8016,
+      "id": "CC-331-c9230b548a",
+      "version": "2.1.331",
+      "official": "Added a notice when tap-mode voice dictation stops by itself, after 15 seconds without recognized speech or at its 2-minute limit",
+      "lines": [
+        1645
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8047,
+      "id": "CC-331-529c0670ed",
+      "version": "2.1.331",
+      "official": "Fixed hold-to-talk dictation stopping early and losing words when Claude Code was busy",
+      "lines": [
+        1677
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8256,
+      "id": "CC-332-a05e7ade07",
+      "version": "2.1.332",
+      "official": "Changed tap-mode voice dictation to keep the microphone on until 60 seconds without new words or 10 minutes, up from 15 seconds and 2 minutes, then keep the text unsent; the next tap adds to it",
+      "lines": [
+        1603
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8257,
+      "id": "CC-332-739e9c9e20",
+      "version": "2.1.332",
+      "official": "Changed tap-mode voice dictation to stop when you send the prompt, and to stop and say why when you edit it, a panel covers it, or the connection or a separate recorder program is lost",
+      "lines": [
+        1604
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8290,
+      "id": "CC-332-d4a2dd269f",
+      "version": "2.1.332",
+      "official": "[VSCode] Changed voice dictation to stop by itself after 60 seconds without recognized speech or 10 minutes, up from 15 seconds and 2 minutes, so the microphone can stay on longer",
+      "lines": [
+        1637
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8291,
+      "id": "CC-332-6b76f97833",
+      "version": "2.1.332",
+      "official": "[VSCode] Changed voice dictation to stop, and say why, when the microphone stops sending audio or the panel stays hidden",
+      "lines": [
+        1638
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8373,
+      "id": "CC-333-939d33b4ab",
+      "version": "2.1.333",
+      "official": "Fixed voice dictation in the agents view redrawing the input line continuously in screen reader mode",
+      "lines": [
+        1300
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8382,
+      "id": "CC-333-68529423b3",
+      "version": "2.1.333",
+      "official": "Fixed dictation sometimes not starting, sending the prompt or losing your words when the CLI paused briefly or Space was pressed during transcription",
+      "lines": [
+        1309
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8383,
+      "id": "CC-333-9623a6387a",
+      "version": "2.1.333",
+      "official": "Fixed tap-mode and auto-submit dictation in `!` mode running your words as a shell command as soon as they were transcribed",
+      "lines": [
+        1310
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8603,
+      "id": "CC-334-cc9200cbec",
+      "version": "2.1.334",
+      "official": "Fixed hold-to-talk voice dictation losing the last words when Space was pressed or held again while \"Transcribing…\" was showing",
+      "lines": [
+        978
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8851,
+      "id": "CC-335-23e39a1f09",
+      "version": "2.1.335",
+      "official": "[VSCode] Fixed voice dictation dropping the last words spoken just before you stopped it or pressed Send",
+      "lines": [
+        908
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8990,
+      "id": "CC-336-e4bf052f64",
+      "version": "2.1.336",
+      "official": "[VSCode] Fixed dictated messages: one was lost when its tab closed within a second of Send, and one could take a later editor selection while it waited for the last words, with Escape not stopping it",
+      "lines": [
+        738
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9066,
+      "id": "CC-337-618be809b1",
+      "version": "2.1.337",
+      "official": "Fixed voice dictation staying on while the external editor (Ctrl+G) was open or Claude Code was suspended (Ctrl+Z)",
+      "lines": [
+        515
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9265,
+      "id": "CC-339-deed3a7bb0",
+      "version": "2.1.339",
+      "official": "[VSCode] Fixed voice dictation stopping right after a slow press of the microphone, and losing your words if you stopped while Claude Code was starting",
+      "lines": [
+        472
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 653,
+      "id": "CC-120-49c7cbdbce",
+      "version": "2.1.120",
+      "official": "[VSCode] Voice dictation now respects the `language` setting in `~/.claude/settings.json`",
+      "lines": [
+        10151
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 673,
+      "id": "CC-121-fec6a69c6d",
+      "version": "2.1.121",
+      "official": "[VSCode] Voice dictation now respects the `accessibility.voice.speechLanguage` setting when no Claude Code language is configured",
+      "lines": [
+        10107
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 807,
+      "id": "CC-129-ffc1c09987",
+      "version": "2.1.129",
+      "official": "Fixed harmless WebSocket warning being logged as an error in `--debug` during voice mode",
+      "lines": [
+        9984
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1384,
+      "id": "CC-160-cc65339206",
+      "version": "2.1.160",
+      "official": "Fixed voice mode failing to connect when the project directory or branch name contains non-ASCII or special characters",
+      "lines": [
+        9310
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1480,
+      "id": "CC-166-b80d3ec7ab",
+      "version": "2.1.166",
+      "official": "Fixed voice mode requiring `/login` to clear a stale auth check after toggling `/voice`",
+      "lines": [
+        9199
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1770,
+      "id": "CC-195-52843a0bf1",
+      "version": "2.1.195",
+      "official": "Fixed voice dictation auto-submit never firing for languages written without spaces (Japanese, Chinese, Thai)",
+      "lines": [
+        8835
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2543,
+      "id": "CC-232-37e336ffe4",
+      "version": "2.1.232",
+      "official": "Fixed voice mode on native builds getting stuck on \"listening…\" when the voice service rejected the connection; the rejection is now shown immediately",
+      "lines": [
+        7952
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2762,
+      "id": "CC-239-de323d4543",
+      "version": "2.1.239",
+      "official": "Fixed the `/voice` startup tip still appearing after voice dictation was enabled via the `voice.enabled` setting",
+      "lines": [
+        7716
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4315,
+      "id": "CC-282-064e83353c",
+      "version": "2.1.282",
+      "official": "[VSCode] Fixed the dictation mic button covering the message input's scrollbar when the input is tall enough to scroll",
+      "lines": [
+        5965
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5899,
+      "id": "CC-307-76590f6b72",
+      "version": "2.1.307",
+      "official": "[VSCode] Fixed dictation failing behind a TLS-inspecting proxy when `NODE_EXTRA_CA_CERTS` is set only in `~/.claude/settings.json`; it now also follows `CLAUDE_CODE_CERT_STORE`",
+      "lines": [
+        4109
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5901,
+      "id": "CC-307-c6d07c8056",
+      "version": "2.1.307",
+      "official": "[VSCode] Changed voice dictation to filter its trusted certificates as the CLI does",
+      "lines": [
+        4111
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6948,
+      "id": "CC-325-e6627ee4f7",
+      "version": "2.1.325",
+      "official": "Fixed `/voice` saying voice mode changed when managed settings, `--settings`, or the project's `.claude/settings.json` or `.claude/settings.local.json` kept it as it was; it now says what holds it",
+      "lines": [
+        2771
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8077,
+      "id": "CC-331-7205830eb1",
+      "version": "2.1.331",
+      "official": "[VSCode] Fixed voice dictation saying no speech was recognized when its connection closed or never opened; it now says the connection was lost or couldn't connect",
+      "lines": [
+        1707
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8542,
+      "id": "CC-333-a93ec3de17",
+      "version": "2.1.333",
+      "official": "[VSCode] Fixed a voice dictation error staying above the message box after typing or sending, and not being announced to screen readers",
+      "lines": [
+        1470
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8638,
+      "id": "CC-334-c968af2593",
+      "version": "2.1.334",
+      "official": "Fixed voice dictation falling back to English when the language is Norwegian Bokmål or Nynorsk",
+      "lines": [
+        1015
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8999,
+      "id": "CC-336-2b5a1552f9",
+      "version": "2.1.336",
+      "official": "[VSCode] Fixed voice dictation showing no error for some accounts when the speech service could not be reached before you stopped",
+      "lines": [
+        747
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9041,
+      "id": "CC-336-38734010b1",
+      "version": "2.1.336",
+      "official": "[VSCode] Changed voice dictation to be unavailable while `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` is set",
+      "lines": [
+        790
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9110,
+      "id": "CC-337-e845c8f693",
+      "version": "2.1.337",
+      "official": "Fixed voice dictation falling back to English when the language setting includes a region, such as \"Português (Brasil)\" or \"Brazilian Portuguese\"",
+      "lines": [
+        559
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9462,
+      "id": "CC-345-bc5e6df43f",
+      "version": "2.1.345",
+      "official": "Fixed `/voice on` being refused as an unknown mode (anthropics/claude-code#113361)",
+      "lines": [
+        135
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9585,
+      "id": "CC-346-a27d4447e4",
+      "version": "2.1.346",
+      "official": "[VSCode] Fixed voice dictation being off while `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` is set, and its shortcut not working on Hindi, Bengali, Tamil and similar keyboards",
+      "lines": [
+        82
+      ],
+      "status": "范围外"
+    }
+  ],
+  "cjk": {
+    "release": {
+      "shasum": "b790d417b4f47b897068ffff9b57812ccc81e707",
+      "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-2.1.97.tgz",
+      "fileCount": 20,
+      "integrity": "sha512-8lKM/rFctBl+82bQ+0g0Lkbt9tJU/zYKAjWisNUq436/386n/VZQbnyjnibGkyqqB6mrX/3ub/cpFlpCu4FXLg==",
+      "signatures": [
+        {
+          "sig": "MEUCICG6rML8JBFMxvrHFFDhofBztC5mvsOLqHbO7G4bdU4MAiEA/TuR+/HzSBvE2e/5XokcLHWOLaw604eahZ4Hy+IFTew=",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        }
+      ],
+      "unpackedSize": 48991994
+    },
+    "ranges": [
+      {
+        "version": 92,
+        "name": "file",
+        "offset": 9720566,
+        "bytes": 272,
+        "sha256": "3c56b69cf98fcf77c8240392f2a785537a1b76dbd1d7bd88789b50fd3556b3f8"
+      },
+      {
+        "version": 92,
+        "name": "agent",
+        "offset": 9720954,
+        "bytes": 224,
+        "sha256": "1baec3e7db3703c9205534be6a72a1f5b1ff5bc92a1be8817731521ca433fc8b"
+      },
+      {
+        "version": 92,
+        "name": "slash",
+        "offset": 12168294,
+        "bytes": 285,
+        "sha256": "aae4730449a87a29ef61c339206a72767387f427c00306a9134ad4d3dee1ae6a"
+      },
+      {
+        "version": 97,
+        "name": "file",
+        "offset": 9791383,
+        "bytes": 300,
+        "sha256": "add5b6798ff0bb2060110e3d907f44cbe8c3e9ac4ba4e3be2921a353cf67b313"
+      },
+      {
+        "version": 97,
+        "name": "agent",
+        "offset": 9791813,
+        "bytes": 252,
+        "sha256": "e7df48d47001fefaddc1e7cb88091c91a1cb3d6b38cbdc3df0d9040290070d65"
+      },
+      {
+        "version": 97,
+        "name": "slash",
+        "offset": 12202033,
+        "bytes": 299,
+        "sha256": "a7ad4a700518b785a51ac4f9d530c829026a44f7b4fae0e6dc9300dee3179fcf"
+      },
+      {
+        "version": 97,
+        "name": "mcp",
+        "offset": 9791683,
+        "bytes": 130,
+        "sha256": "e39356de3a4a48a75c49b6356aa83d59252bae3cf96ac9eb1e204555b897c43e"
+      },
+      {
+        "version": 97,
+        "name": "positions",
+        "offset": 12205575,
+        "bytes": 201,
+        "sha256": "fcd7c0d37184aec525cfd1cf6db6a66c56384647a9ab578ff6f3309a97b57092"
+      },
+      {
+        "version": 97,
+        "name": "atPattern",
+        "offset": 12224495,
+        "bytes": 108,
+        "sha256": "6eb61cd27360e291aa57999dfe380c2833d396dcc8028be44fbc8b9b8951b9da"
+      }
+    ],
+    "rea": "ev_2362663ab36178ca7c9ab78c1b4480dd3fa213adf8566cf96f18235ed017f447",
+    "cases": {
+      "92-reference": {
+        "evidence": "ev_71c271583457b0add82a95297906ecd3811b40da15e07ab75bcf541bdcdcfa64",
+        "observed": {
+          "exit": 0,
+          "reply": "CJK_CHECK_DONE",
+          "attached": [
+            " "
+          ],
+          "stderr": ""
+        }
+      },
+      "97-reference": {
+        "evidence": "ev_0d3cecfc1855642fa604d60eab6d708c3dc61fe64765d8c8e6e1deaf91c4c5a3",
+        "observed": {
+          "exit": 0,
+          "reply": "CJK_CHECK_DONE",
+          "attached": [
+            "。",
+            "、",
+            "？",
+            "！",
+            " "
+          ],
+          "stderr": ""
+        }
+      },
+      "346-reference": {
+        "evidence": "ev_0ab7feae1a6060c290d633cc0a3db92d90a2355f9a7fe1841a9aed877f126b3d",
+        "observed": {
+          "exit": 0,
+          "reply": "CJK_CHECK_DONE",
+          "attached": [
+            "。",
+            "、",
+            "？",
+            "！",
+            " "
+          ],
+          "stderr": ""
+        }
+      },
+      "moss-before": {
+        "evidence": "ev_903c964e980b29c63677a59d78a2f71a1cbb8ccef46ac226976a32e71f84497a",
+        "observed": {
+          "exit": 0,
+          "reply": "CJK_CHECK_DONE",
+          "attached": [
+            " "
+          ],
+          "stderr": ""
+        }
+      },
+      "moss-after": {
+        "evidence": "ev_e090b396eb69e55408ed3ad561f37264e92f19551f23255fedd08bf1a3864764",
+        "observed": {
+          "exit": 0,
+          "reply": "CJK_CHECK_DONE",
+          "attached": [
+            "。",
+            "、",
+            "？",
+            "！",
+            " "
+          ],
+          "stderr": ""
+        }
+      },
+      "desktop-before": {
+        "evidence": "ev_8b965370ff3c667dff2f7fd46a7a33fdd9f3dca5c59b7b6cb35631d79a912d75",
+        "observed": {
+          "exit": 0,
+          "ui": {
+            "rows": [
+              {
+                "sep": " ",
+                "available": true,
+                "draft": "前文 @note0.txt  后文"
+              },
+              {
+                "sep": "。",
+                "available": false,
+                "draft": "前文。@note0 后文"
+              },
+              {
+                "sep": "、",
+                "available": false,
+                "draft": "前文、@sp 后文"
+              },
+              {
+                "sep": "？",
+                "available": false,
+                "draft": "前文？@note2 后文"
+              },
+              {
+                "sep": "！",
+                "available": false,
+                "draft": "前文！@note3 后文"
+              },
+              {
+                "sep": "，",
+                "available": false,
+                "draft": "前文，@note4 后文"
+              },
+              {
+                "sep": "a",
+                "available": false,
+                "draft": "前文a@note4 后文"
+              }
+            ],
+            "received": true
+          },
+          "attached": [],
+          "stderr": ""
+        }
+      },
+      "desktop-review": {
+        "evidence": "ev_d151e0c2751572527558b4f90dd8f1327690c7b3aa0c59937dda7922596554eb",
+        "observed": {
+          "exit": 0,
+          "ui": {
+            "rows": [
+              {
+                "sep": " ",
+                "resetText": "前文 后文",
+                "beforeClick": "前文 @note0 后文",
+                "available": true,
+                "draft": "前文 @note0.txt  后文"
+              },
+              {
+                "sep": "。",
+                "resetText": "前文 后文",
+                "beforeClick": "前文。@note0 后文",
+                "available": true,
+                "draft": "前文。@note0.txt  后文"
+              },
+              {
+                "sep": "、",
+                "resetText": "前文 后文",
+                "beforeClick": "前文、@sp 后文",
+                "available": true,
+                "draft": "前文、@\"sp ace1.txt\"  后文"
+              },
+              {
+                "sep": "？",
+                "resetText": "前文 后文",
+                "beforeClick": "前文？@note2 后文",
+                "available": true,
+                "draft": "前文？@note2.txt  后文"
+              },
+              {
+                "sep": "！",
+                "resetText": "前文 后文",
+                "beforeClick": "前文！@note3 后文",
+                "available": true,
+                "draft": "前文！@note3.txt  后文"
+              },
+              {
+                "sep": "，",
+                "resetText": "前文 后文",
+                "beforeClick": "前文，@note4 后文",
+                "available": false,
+                "draft": "前文，@note4 后文"
+              },
+              {
+                "sep": "a",
+                "resetText": "前文 后文",
+                "beforeClick": "前文a@note4 后文",
+                "available": false,
+                "draft": "前文a@note4 后文"
+              }
+            ],
+            "received": true
+          },
+          "attached": [
+            "。"
+          ],
+          "stderr": ""
+        }
+      }
+    }
+  },
+  "dictation": {
+    "groups": {
+      "麦克风和录音设备": [
+        97,
+        632,
+        1029,
+        1030,
+        1769,
+        1776,
+        1877,
+        1892,
+        5717,
+        7018,
+        9149
+      ],
+      "听写按键和工作状态": [
+        73,
+        264,
+        711,
+        1152,
+        1798,
+        4004,
+        5896,
+        6069,
+        6201,
+        6230,
+        6542,
+        6924,
+        8016,
+        8047,
+        8256,
+        8257,
+        8290,
+        8291,
+        8373,
+        8382,
+        8383,
+        8603,
+        8851,
+        8990,
+        9066,
+        9265
+      ],
+      "云转写连接和配置": [
+        653,
+        673,
+        807,
+        1384,
+        1480,
+        1770,
+        2543,
+        2762,
+        4315,
+        5899,
+        5901,
+        6948,
+        8077,
+        8542,
+        8638,
+        8999,
+        9041,
+        9110,
+        9462,
+        9585
+      ]
+    },
+    "retained": {
+      "1025": "通用键位解除绑定",
+      "2699": "输出样式",
+      "5961": "扩展自身的证书提示",
+      "6790": "粘贴与问题卡",
+      "7188": "输入法与搜索",
+      "7870": "等待指示和 UTF-16 输出",
+      "8181": "需要区分系统输入和内置听写",
+      "8268": "WebFetch、对比度和 Thinking 行",
+      "8506": "命令提示和空文件",
+      "9183": "权限提示与输入法",
+      "9266": "终端粘贴",
+      "9369": "菜单快速输入"
+    },
+    "officialDocs": "https://code.claude.com/docs/en/voice-dictation.md",
+    "sourceSha256": "f8ab9676fc3524a3524ef883c8ae253fa137f97796a87e9783f961798b67a2e8",
+    "sources": [
+      "src/voice/voiceModeEnabled.ts",
+      "src/services/voiceStreamSTT.ts"
+    ]
+  }
+}
