@@ -3,50 +3,23 @@ import { getMainLoopModel } from './model/model.js'
 // Document extensions that are handled specially
 export const DOCUMENT_EXTENSIONS = new Set(['pdf'])
 
-/**
- * Parse a page range string into firstPage/lastPage numbers.
- * Supported formats:
- * - "5" → { firstPage: 5, lastPage: 5 }
- * - "1-10" → { firstPage: 1, lastPage: 10 }
- * - "3-" → { firstPage: 3, lastPage: Infinity }
- *
- * Returns null on invalid input (non-numeric, zero, inverted range).
- * Pages are 1-indexed.
- */
-export function parsePDFPageRange(
-  pages: string,
-): { firstPage: number; lastPage: number } | null {
-  const trimmed = pages.trim()
-  if (!trimmed) {
-    return null
-  }
+export type PDFPageRange = { firstPage: number; lastPage: number }
 
-  // "N-" open-ended range
-  if (trimmed.endsWith('-')) {
-    const first = parseInt(trimmed.slice(0, -1), 10)
-    if (isNaN(first) || first < 1) {
-      return null
-    }
-    return { firstPage: first, lastPage: Infinity }
+/** Accept ascending non-overlapping page selections; keep open-ended ranges for limit validation. */
+export function parsePDFPageRanges(pages: string): PDFPageRange[] | null {
+  const ranges: PDFPageRange[] = []
+  let previousEnd = 0
+  for (const item of pages.split(',')) {
+    const match = /^(\d+)(?:\s*-\s*(\d*))?$/.exec(item.trim())
+    if (!match) return null
+    const firstPage = Number(match[1])
+    const lastPage = match[2] === '' ? Infinity : Number(match[2] ?? match[1])
+    if (!Number.isSafeInteger(firstPage) || firstPage <= previousEnd ||
+        (lastPage !== Infinity && !Number.isSafeInteger(lastPage)) || lastPage < firstPage) return null
+    ranges.push({ firstPage, lastPage })
+    previousEnd = lastPage
   }
-
-  const dashIndex = trimmed.indexOf('-')
-  if (dashIndex === -1) {
-    // Single page: "5"
-    const page = parseInt(trimmed, 10)
-    if (isNaN(page) || page < 1) {
-      return null
-    }
-    return { firstPage: page, lastPage: page }
-  }
-
-  // Range: "1-10"
-  const first = parseInt(trimmed.slice(0, dashIndex), 10)
-  const last = parseInt(trimmed.slice(dashIndex + 1), 10)
-  if (isNaN(first) || isNaN(last) || first < 1 || last < 1 || last < first) {
-    return null
-  }
-  return { firstPage: first, lastPage: last }
+  return ranges
 }
 
 /**

@@ -61,7 +61,7 @@ import { extractPDFPages, getPDFPageCount, readPDF } from '../../utils/pdf.js'
 import {
   isPDFExtension,
   isPDFSupported,
-  parsePDFPageRange,
+  parsePDFPageRanges,
 } from '../../utils/pdfUtils.js'
 import {
   checkReadPermissionForTool,
@@ -428,18 +428,15 @@ export const FileReadTool = buildTool({
   async validateInput({ file_path, pages }, toolUseContext: ToolUseContext) {
     // Validate pages parameter (pure string parsing, no I/O)
     if (pages !== undefined) {
-      const parsed = parsePDFPageRange(pages)
+      const parsed = parsePDFPageRanges(pages)
       if (!parsed) {
         return {
           result: false,
-          message: `Invalid pages parameter: "${pages}". Use formats like "1-5", "3", or "10-20". Pages are 1-indexed.`,
+          message: `Invalid pages parameter: "${pages}". Give 1-indexed pages or ranges in ascending order, such as "1,3-5".`,
           errorCode: 7,
         }
       }
-      const rangeSize =
-        parsed.lastPage === Infinity
-          ? PDF_MAX_PAGES_PER_READ + 1
-          : parsed.lastPage - parsed.firstPage + 1
+      const rangeSize = parsed.reduce((total, range) => total + (range.lastPage - range.firstPage + 1), 0)
       if (rangeSize > PDF_MAX_PAGES_PER_READ) {
         return {
           result: false,
@@ -919,10 +916,11 @@ async function callInner(
   // --- PDF ---
   if (isPDFExtension(ext)) {
     if (pages) {
-      const parsedRange = parsePDFPageRange(pages)
+      const ranges = parsePDFPageRanges(pages)
+      if (!ranges) throw new Error('Invalid PDF page selection.')
       const extractResult = await extractPDFPages(
         resolvedFilePath,
-        parsedRange ?? undefined,
+        ranges,
       )
       if (!extractResult.success) {
         throw new Error(extractResult.error.message)

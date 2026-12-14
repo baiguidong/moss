@@ -46,3 +46,17 @@ test('hook rewrites use the same normalization and still reject malformed and ov
   await expect(rewrite('abc')).rejects.toThrow('Invalid pages parameter')
   await expect(rewrite('1-21')).rejects.toThrow('exceeds maximum')
 })
+
+test('PDF lists preserve ascending ranges and count all selected pages against the limit', async () => {
+  const input = { file_path: '/workspace/report.pdf' }
+  const context = {
+    abortController: new AbortController(),
+    getAppState: () => ({ toolPermissionContext: getEmptyToolPermissionContext() }),
+  } as unknown as ToolUseContext
+  for (const pages of ['1,3', ' 01 , 3 - 4 ', '1-10,12-21']) {
+    expect((await validateRewrittenInput(FileReadTool, { ...input, pages }, context)).pages).toBe(pages)
+  }
+  for (const pages of ['3,1', '1,,3', '1a', '1-2,2-3', '0', '1-10,12-22', '2-']) {
+    await expect(validateRewrittenInput(FileReadTool, { ...input, pages }, context)).rejects.toThrow()
+  }
+})

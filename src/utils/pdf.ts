@@ -1,14 +1,16 @@
 import { randomUUID } from 'crypto'
-import { mkdir, readdir, readFile } from 'fs/promises'
+import { mkdir, readdir, readFile, rm } from 'fs/promises'
 import { join } from 'path'
 import {
   PDF_MAX_EXTRACT_SIZE,
+  PDF_MAX_PAGES_PER_READ,
   PDF_TARGET_RAW_SIZE,
 } from '../constants/apiLimits.js'
 import { errorMessage } from './errors.js'
 import { execFileNoThrow } from './execFileNoThrow.js'
 import { formatFileSize } from './format.js'
 import { getFsImplementation } from './fsOperations.js'
+import type { PDFPageRange } from './pdfUtils.js'
 import { getToolResultsDir } from './toolResultStorage.js'
 
 export type PDFError = {
@@ -174,13 +176,18 @@ export async function isPdftoppmAvailable(): Promise<boolean> {
  * This enables reading large PDFs and works with all API providers.
  *
  * @param filePath Path to the PDF file
- * @param options Optional page range (1-indexed, inclusive)
+ * @param ranges Optional ascending, disjoint page ranges (1-indexed, inclusive)
  */
 export async function extractPDFPages(
   filePath: string,
-  options?: { firstPage?: number; lastPage?: number },
+  ranges?: readonly PDFPageRange[],
 ): Promise<PDFResult<PDFExtractPagesResult>> {
+  let unfinishedDir: string | undefined
   try {
+    if (ranges && (!ranges.length ||
+        ranges.reduce((sum, r) => sum + (r.lastPage - r.firstPage + 1), 0) > PDF_MAX_PAGES_PER_READ)) {
+      return { success: false, error: { reason: 'too_large', message: 'PDF selection exceeds the per-read page limit.' } }
+    }
     const fs = getFsImplementation()
     const stats = await fs.stat(filePath)
     const originalSize = stats.size
@@ -220,20 +227,22 @@ export async function extractPDFPages(
 
     // pdftoppm produces files like <prefix>-01.jpg, <prefix>-02.jpg, etc.
     const prefix = join(outputDir, 'page')
-    const args = ['-jpeg', '-r', '100']
-    if (options?.firstPage) {
-      args.push('-f', String(options.firstPage))
-    }
-    if (options?.lastPage && options.lastPage !== Infinity) {
-      args.push('-l', String(options.lastPage))
-    }
-    args.push(filePath, prefix)
-    const { code, stderr } = await execFileNoThrow('pdftoppm', args, {
-      timeout: 120_000,
-      useCwd: false,
-    })
-
-    if (code !== 0) {
+    unfinishedDir = outputDir
+    for (const range of ranges ?? [undefined]) {
+      const args = ['-jpeg', '-r', '100', '-cropbox']
+      if (range) args.push('-f', String(range.firstPage), '-l', String(range.lastPage))
+      args.push(filePath, prefix)
+      const { code, stderr } = await execFileNoThrow('pdftoppm', args, {
+        timeout: 120_000,
+        useCwd: false,
+      })
+      if (code === 0) continue
+      const outside = /first page \(\d+\).*last page \((\d+)\)/i.exec(stderr)
+      if (range && outside) {
+        const selection = range.firstPage === range.lastPage ? range.firstPage : range.firstPage + '-' + range.lastPage
+        return { success: false, error: { reason: 'unknown', message: 'Requested page selection ' + selection +
+          ' is outside the document (PDF has ' + outside[1] + ' pages).' } }
+      }
       if (/password/i.test(stderr)) {
         return {
           success: false,
@@ -275,6 +284,7 @@ export async function extractPDFPages(
     }
 
     const count = imageFiles.length
+    unfinishedDir = undefined
 
     return {
       success: true,
@@ -296,5 +306,7 @@ export async function extractPDFPages(
         message: errorMessage(e),
       },
     }
+  } finally {
+    if (unfinishedDir) await rm(unfinishedDir, { recursive: true, force: true }).catch(() => {})
   }
 }
