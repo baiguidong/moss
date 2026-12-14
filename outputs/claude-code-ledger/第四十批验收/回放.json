@@ -1,0 +1,119 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 2262,
+      "id": "CC-217-4ac38798c6",
+      "version": "2.1.217",
+      "official": "Added warnings when transcript writes are failing (e.g. disk full) or when session saving is off due to an inherited environment variable, instead of losing transcripts silently",
+      "lines": [
+        8264
+      ],
+      "status": "部分覆盖"
+    }
+  ],
+  "sha256": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12",
+  "reference": {
+    "ranges": [
+      {
+        "key": "truth",
+        "offset": 313963468,
+        "length": 142,
+        "sha256": "cbaf726efacac9ca944342a744703b73ad623f23768a528c7199b8c57fe758e9"
+      },
+      {
+        "key": "reason",
+        "offset": 326084490,
+        "length": 156,
+        "sha256": "37d722debc7bc9010ff468ca8fa3caf3e61f84f07634be7940668cfa9778fae3"
+      },
+      {
+        "key": "notice",
+        "offset": 354536409,
+        "length": 989,
+        "sha256": "ce86375ba633453a2259d455d8754f6aa08a78a97327dbc54eecf3fcf5acf690"
+      }
+    ],
+    "result": [
+      {
+        "value": "",
+        "output": null
+      },
+      {
+        "value": "1",
+        "output": {
+          "key": "persistence-suppressed",
+          "priority": "high",
+          "cause": "skip_prompt_history",
+          "text": "Transcript saving is off — CLAUDE_CODE_SKIP_PROMPT_HISTORY is set · --resume will not find this session; if unintended, unset it and restart"
+        }
+      },
+      {
+        "value": "yes",
+        "output": {
+          "key": "persistence-suppressed",
+          "priority": "high",
+          "cause": "skip_prompt_history",
+          "text": "Transcript saving is off — CLAUDE_CODE_SKIP_PROMPT_HISTORY is set · --resume will not find this session; if unintended, unset it and restart"
+        }
+      },
+      {
+        "value": "ON",
+        "output": {
+          "key": "persistence-suppressed",
+          "priority": "high",
+          "cause": "skip_prompt_history",
+          "text": "Transcript saving is off — CLAUDE_CODE_SKIP_PROMPT_HISTORY is set · --resume will not find this session; if unintended, unset it and restart"
+        }
+      },
+      {
+        "value": " True ",
+        "output": {
+          "key": "persistence-suppressed",
+          "priority": "high",
+          "cause": "skip_prompt_history",
+          "text": "Transcript saving is off — CLAUDE_CODE_SKIP_PROMPT_HISTORY is set · --resume will not find this session; if unintended, unset it and restart"
+        }
+      },
+      {
+        "value": "0",
+        "output": null
+      },
+      {
+        "value": "false",
+        "output": null
+      },
+      {
+        "value": "no",
+        "output": null
+      },
+      {
+        "value": "off",
+        "output": null
+      },
+      {
+        "value": "other",
+        "output": null
+      },
+      {
+        "value": "disabled",
+        "output": null
+      },
+      {
+        "value": "child",
+        "output": {
+          "key": "persistence-suppressed",
+          "priority": "high",
+          "cause": "nested_marker",
+          "text": "Transcript saving is off — inherited CLAUDE_CODE_CHILD_SESSION marker · restart with CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1 to keep future transcripts"
+        }
+      }
+    ]
+  },
+  "rea": "ev_3e9df85ccfb04d182e460fbfdadf4f0f1ff2a4d99d651976a55234e350a0b70b",
+  "prior": "第三十九批验收",
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
