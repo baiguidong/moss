@@ -1,0 +1,2061 @@
+{
+  "officialChangelogCommit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 1291,
+      "id": "CC-154-90f0acb3ca",
+      "version": "2.1.154",
+      "official": "Introducing dynamic workflows: ask Claude to create a workflow and it orchestrates work across tens to hundreds of agents in the background, so you can take on larger, more complex tasks. Run `/workflows` to view your runs",
+      "lines": [
+        9374
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1366,
+      "id": "CC-157-8643226eea",
+      "version": "2.1.157",
+      "official": "Pressing backspace right after a workflow trigger keyword now dismisses the workflow request (same as alt+w) instead of deleting a character",
+      "lines": [
+        9364
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1367,
+      "id": "CC-157-0b95371e14",
+      "version": "2.1.157",
+      "official": "Added a \"Workflow keyword trigger\" setting in /config to stop the word \"workflow\" in a prompt from triggering a dynamic workflow",
+      "lines": [
+        9365
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1395,
+      "id": "CC-160-a6b8631790",
+      "version": "2.1.160",
+      "official": "Renamed the dynamic-workflow trigger keyword from `workflow` to `ultracode`. The word \"workflow\" no longer triggers a run; asking for one in your own words still works. The trigger keyword is highlighted in violet in the prompt input",
+      "lines": [
+        9321
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1505,
+      "id": "CC-169-86cea44ea4",
+      "version": "2.1.169",
+      "official": "`/workflows` now opens immediately even while a turn is in progress",
+      "lines": [
+        9162
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1595,
+      "id": "CC-178-8218b87df1",
+      "version": "2.1.178",
+      "official": "Changed the workflow prompt keyword to use a purple shimmer highlight and trigger only on explicit phrases like \"run a workflow\" or \"workflow:\", not on any mention of the word",
+      "lines": [
+        9037
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1882,
+      "id": "CC-202-fd2816b9d2",
+      "version": "2.1.202",
+      "official": "Added a \"Dynamic workflow size\" setting in `/config` for controlling how large Claude generally makes dynamic workflows (small/medium/large agent counts) — an advisory guideline, not an enforced cap",
+      "lines": [
+        8690
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2035,
+      "id": "CC-208-8b8d2f74e0",
+      "version": "2.1.208",
+      "official": "Fixed the workflow save dialog showing `~/.claude/workflows/` instead of the `CLAUDE_CONFIG_DIR` location for user-scope saves",
+      "lines": [
+        8539
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2321,
+      "id": "CC-219-9af210e3d5",
+      "version": "2.1.219",
+      "official": "Added the `workflowSizeGuideline` settings key so the advisory Dynamic workflow size guideline can be set from any settings file; the `/config` row is hidden while one does",
+      "lines": [
+        8201
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2334,
+      "id": "CC-219-fdce76f5f9",
+      "version": "2.1.219",
+      "official": "Changed dynamic workflows to default to a medium size guideline (aim for fewer than 15 agents); pick another size or unrestricted with Dynamic workflow size in `/config`",
+      "lines": [
+        8214
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2337,
+      "id": "CC-219-ab019057fe",
+      "version": "2.1.219",
+      "official": "Added the current default workflow size to the running-workflow status line, with a pointer to `/config` for changing it",
+      "lines": [
+        8217
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2985,
+      "id": "CC-248-4599808230",
+      "version": "2.1.248",
+      "official": "Improved the Workflow tool's prompt footprint: its description is now about 1k tokens instead of 5.7k, with the script-writing reference moved into a bundled `workflow-authoring` skill",
+      "lines": [
+        7498
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3491,
+      "id": "CC-268-1cde08db76",
+      "version": "2.1.268",
+      "official": "Improved startup time in projects with `.claude/workflows/` scripts: listing them no longer parses each script",
+      "lines": [
+        6915
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3529,
+      "id": "CC-269-b75cc65d96",
+      "version": "2.1.269",
+      "official": "Added `CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS` (1–256) to raise the Workflow tool's per-run concurrent agent limit for inference-bound fan-outs",
+      "lines": [
+        6772
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4312,
+      "id": "CC-282-a4a7209dbe",
+      "version": "2.1.282",
+      "official": "Changed the `ultracode` visuals in `/effort` and the prompt input to plain styling (no ripple, border flourish or keyword glimmer) and removed the dynamic-workflows spinner tip",
+      "lines": [
+        5962
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5347,
+      "id": "CC-296-fb44edb7dd",
+      "version": "2.1.296",
+      "official": "Added `CLAUDE_CODE_WORKFLOW_SUBAGENT_MODEL` to run every workflow agent on one model while other subagents keep theirs",
+      "lines": [
+        4654
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9533,
+      "id": "CC-346-6a841ac1e4",
+      "version": "2.1.346",
+      "official": "Fixed Claude still starting workflows after you turn Ultracode off in a conversation that was compacted",
+      "lines": [
+        30
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1235,
+      "id": "CC-152-1166847224",
+      "version": "2.1.152",
+      "official": "Simplified the Workflow tool's inline progress display — live agent counts now show only in the persistent workflow status row below the prompt",
+      "lines": [
+        9473
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1330,
+      "id": "CC-154-94fd5162ee",
+      "version": "2.1.154",
+      "official": "Fixed the task panel below the prompt showing a stray unselectable \"main\" row when only a workflow is running",
+      "lines": [
+        9413
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1679,
+      "id": "CC-186-07f1629aea",
+      "version": "2.1.186",
+      "official": "Added status filtering (press `f`) to the `/workflows` agent detail view",
+      "lines": [
+        8917
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1827,
+      "id": "CC-198-bafa8da82f",
+      "version": "2.1.198",
+      "official": "Fixed the workflow progress view dropping the earliest agents from the list while the phase counter stayed correct in SDK and desktop-app sessions",
+      "lines": [
+        8782
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1897,
+      "id": "CC-202-af02f6ae88",
+      "version": "2.1.202",
+      "official": "Improved `/workflows` agent list layout: wider titles, a dedicated time column, shorter model names, and no per-row tool-call counts",
+      "lines": [
+        8705
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1979,
+      "id": "CC-206-d093ddfc9e",
+      "version": "2.1.206",
+      "official": "Fixed left arrow not stepping back out of a phase or agent in the workflow detail view",
+      "lines": [
+        8608
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2766,
+      "id": "CC-239-3c31f9b876",
+      "version": "2.1.239",
+      "official": "Fixed the `/workflows` detail dialog overflowing the terminal and losing its header off-screen when opened while Claude is still responding",
+      "lines": [
+        7720
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3206,
+      "id": "CC-259-551d16b7a5",
+      "version": "2.1.259",
+      "official": "Improved `/workflows` agent detail: JSON outcomes are pretty-printed with syntax colors and real line breaks, and long outcomes fold behind an expand toggle",
+      "lines": [
+        7252
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3381,
+      "id": "CC-265-df1e2568a7",
+      "version": "2.1.265",
+      "official": "Improved `/workflows` agent detail: tool calls are marked running, failed or done, the subagent's task list is shown when it has one, and Enter unfolds the listed calls with their inputs and results",
+      "lines": [
+        7062
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4011,
+      "id": "CC-280-ad4af7c86c",
+      "version": "2.1.280",
+      "official": "Fixed `/workflows` briefly showing a one-row list before opening the only run",
+      "lines": [
+        6188
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4057,
+      "id": "CC-280-f30aad4828",
+      "version": "2.1.280",
+      "official": "Improved the workflow progress tree: running agents and phases now show a dim dot instead of ⟳",
+      "lines": [
+        6234
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4059,
+      "id": "CC-280-f6c484fe5d",
+      "version": "2.1.280",
+      "official": "Improved the `/workflows` detail view in fullscreen: it no longer draws a second horizontal rule under the pane's divider",
+      "lines": [
+        6236
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4182,
+      "id": "CC-281-82ebab047b",
+      "version": "2.1.281",
+      "official": "Fixed /workflows moving the pointer to a different run, and `x` stopping it, when a new run started while the list was open",
+      "lines": [
+        6079
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4215,
+      "id": "CC-281-f9d97ad847",
+      "version": "2.1.281",
+      "official": "Improved the background workflow row below the prompt: it now shows the name, a progress bar, the agent count on wide terminals, elapsed time, total tokens, and the large-workflow warning",
+      "lines": [
+        6112
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4235,
+      "id": "CC-281-226f6bbcc2",
+      "version": "2.1.281",
+      "official": "Changed /workflows: each run's row leads with its status icon and elapsed time, and a narrow terminal keeps the run's name and time, dropping the agent and token counts first",
+      "lines": [
+        6132
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4387,
+      "id": "CC-283-c06319578e",
+      "version": "2.1.283",
+      "official": "Changed the `/workflows` run list to size itself like other lists: half the terminal inline, and it keeps its title on screen when the prompt shows below",
+      "lines": [
+        5870
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7813,
+      "id": "CC-329-cc4a40eddd",
+      "version": "2.1.329",
+      "official": "Fixed arrow keys in the save-workflow form moving the selection in the workflow view behind it",
+      "lines": [
+        1995
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1539,
+      "id": "CC-172-f6ff8fdac7",
+      "version": "2.1.172",
+      "official": "Fixed workflow validation rejecting scripts whose prompt strings or comments merely mention `Date.now()`/`Math.random()`",
+      "lines": [
+        9126
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1703,
+      "id": "CC-186-ba1a2f080d",
+      "version": "2.1.186",
+      "official": "Fixed Workflow `agent({schema})` subagents looping forever on repeated schema validation failures instead of aborting after 5 attempts",
+      "lines": [
+        8941
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1891,
+      "id": "CC-202-e1baca1a74",
+      "version": "2.1.202",
+      "official": "Fixed workflow scripts with unicode quote escapes in strings being corrupted before parsing; workflow parse errors now show the offending line instead of always blaming TypeScript",
+      "lines": [
+        8699
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2406,
+      "id": "CC-223-2bc8f13e59",
+      "version": "2.1.223",
+      "official": "Fixed workflow scripts being able to use dynamic `import()` to run code outside the workflow sandbox",
+      "lines": [
+        8110
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3003,
+      "id": "CC-251-8335df3b99",
+      "version": "2.1.251",
+      "official": "Fixed the Workflow tool reading (and quoting in errors) a `scriptPath` outside what the session may read before the permission check ran",
+      "lines": [
+        7389
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3252,
+      "id": "CC-260-b4b77b3405",
+      "version": "2.1.260",
+      "official": "Improved structured output: Workflow `agent({schema})` rejects a JSON Schema that can never be satisfied up front, and retry-cap errors now include the last validation failure",
+      "lines": [
+        7193
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3402,
+      "id": "CC-267-9e89eed369",
+      "version": "2.1.267",
+      "official": "Fixed Workflow `agent()` calls with large output schemas being refused in auto mode instead of being checked by the safety classifier",
+      "lines": [
+        6972
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4453,
+      "id": "CC-284-19659b107e",
+      "version": "2.1.284",
+      "official": "Improved Workflow tool sandbox hardening for errors thrown by async script hooks",
+      "lines": [
+        5749
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5321,
+      "id": "CC-295-d163d0932a",
+      "version": "2.1.295",
+      "official": "Improved the Workflow tool's `scriptPath` refusal: it now says to pass the script inline via `script`, the route that works in sessions without a Read tool",
+      "lines": [
+        4843
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5366,
+      "id": "CC-296-b566d6600d",
+      "version": "2.1.296",
+      "official": "Fixed workflow scripts silently truncating results, agent options and other values nested deeper than about 20,000 levels, and deeply nested results writing huge task output files",
+      "lines": [
+        4674
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5385,
+      "id": "CC-296-c8e7239c0a",
+      "version": "2.1.296",
+      "official": "Fixed the Workflow tool refusing script files with CRLF line endings, such as files checked out on Windows",
+      "lines": [
+        4694
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5698,
+      "id": "CC-301-313d811136",
+      "version": "2.1.301",
+      "official": "Fixed workflow scripts asking for permission or being refused when read, edited or re-run after a Bash `cd` in the same session",
+      "lines": [
+        4345
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8378,
+      "id": "CC-333-0da4297e6f",
+      "version": "2.1.333",
+      "official": "Fixed a workflow script that logs in a tight loop using gigabytes of memory",
+      "lines": [
+        1305
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1410,
+      "id": "CC-161-a0b11c2501",
+      "version": "2.1.161",
+      "official": "Fixed Workflow agents spawned with `isolation: \"worktree\"` in background sessions being blocked from editing files inside their own worktree",
+      "lines": [
+        9284
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2504,
+      "id": "CC-229-a6897e6937",
+      "version": "2.1.229",
+      "official": "Fixed dynamic workflows inside CPU-limited containers using the host machine's core count instead of the container's CPU limit",
+      "lines": [
+        8002
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2511,
+      "id": "CC-229-475bc5bcdb",
+      "version": "2.1.229",
+      "official": "Improved workflow fan-outs to stagger same-prefix sibling agents so subsequent agents read the cached prompt prefix instead of re-paying it (`CLAUDE_CODE_WORKFLOW_PREFIX_STAGGER_MS=0` disables)",
+      "lines": [
+        8009
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2864,
+      "id": "CC-246-70b610dfe6",
+      "version": "2.1.246",
+      "official": "Fixed pressing ← or running `/background` during a dynamic workflow restarting its finished subagents; it now asks first and says how many subagents would restart",
+      "lines": [
+        7559
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3200,
+      "id": "CC-259-4d616c5c46",
+      "version": "2.1.259",
+      "official": "Fixed resuming a workflow run while its previous stopped run was still exiting, which could run duplicate copies of its agents",
+      "lines": [
+        7246
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3243,
+      "id": "CC-260-8e73e41abf",
+      "version": "2.1.260",
+      "official": "Fixed Workflow tool subagents being restarted as stalled while a long context compaction was still in progress",
+      "lines": [
+        7184
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3372,
+      "id": "CC-265-34794a582e",
+      "version": "2.1.265",
+      "official": "Fixed resuming a workflow run after its container restarted; a resume whose run journal is missing now fails with a clear error instead of rerunning every agent",
+      "lines": [
+        7053
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4335,
+      "id": "CC-283-9decb9fda7",
+      "version": "2.1.283",
+      "official": "Fixed dynamic workflows started during a model fallback running every agent on the fallback model instead of retrying the configured model",
+      "lines": [
+        5818
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4519,
+      "id": "CC-285-6771d4ef54",
+      "version": "2.1.285",
+      "official": "Fixed a failed `agent()`, `parallel()` or `pipeline()` call that a workflow script awaits later, or not at all, being treated as an unhandled promise rejection, which could end a background session",
+      "lines": [
+        5587
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4651,
+      "id": "CC-286-f839bf13a9",
+      "version": "2.1.286",
+      "official": "Fixed Workflow tool subagents being restarted from their original prompt when a connection stalled for a few minutes mid-response",
+      "lines": [
+        5497
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5259,
+      "id": "CC-295-7f83f8ea8b",
+      "version": "2.1.295",
+      "official": "Fixed forked skills invoked from Workflow subagents delivering their results to the main conversation instead of the invoking agent",
+      "lines": [
+        4778
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5261,
+      "id": "CC-295-0724d5f8c5",
+      "version": "2.1.295",
+      "official": "Fixed Claude being told on resume that an unfinished background workflow may have been stopped by `TaskStop`, which can never be the cause",
+      "lines": [
+        4780
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5648,
+      "id": "CC-300-498d8aa193",
+      "version": "2.1.300",
+      "official": "Changed background sessions to resume a carried workflow through the Workflow tool's approval instead of running it from the handoff file",
+      "lines": [
+        4428
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5678,
+      "id": "CC-301-794a8edfac",
+      "version": "2.1.301",
+      "official": "Fixed workflow agents sometimes skipping their step, and the run still reporting success, after reading the harness note that their task text carries no user authority",
+      "lines": [
+        4324
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5840,
+      "id": "CC-305-a9543c4f08",
+      "version": "2.1.305",
+      "official": "Fixed Workflow resume re-running already-completed `pipeline()` and `parallel()` agents instead of serving them from the run's journal",
+      "lines": [
+        4134
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6620,
+      "id": "CC-321-b3dd5d6220",
+      "version": "2.1.321",
+      "official": "Fixed Claude not being told when you stop or pause a running workflow, so it no longer says the workflow is still running",
+      "lines": [
+        3268
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6900,
+      "id": "CC-323-52ae0f39f9",
+      "version": "2.1.323",
+      "official": "Changed workflows so that a prompt an app marks as not typed no longer reaches their agents as your request",
+      "lines": [
+        3128
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7184,
+      "id": "CC-326-2beac381aa",
+      "version": "2.1.326",
+      "official": "Fixed workflow resume telling Claude every finished agent would be reused after a call failed; Claude is now told how many results were reused and where reuse stopped",
+      "lines": [
+        2501
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8040,
+      "id": "CC-331-4b4c510f55",
+      "version": "2.1.331",
+      "official": "Fixed a Workflow agent's background shells and MCP servers sometimes being left running after it handed back its report",
+      "lines": [
+        1670
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8292,
+      "id": "CC-333-a280e72120",
+      "version": "2.1.333",
+      "official": "Added the ability for Claude to stop one running agent of a workflow while the others continue",
+      "lines": [
+        1219
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8397,
+      "id": "CC-333-a4759064c0",
+      "version": "2.1.333",
+      "official": "Fixed messaging a running workflow agent starting a second copy of it outside the workflow",
+      "lines": [
+        1325
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8597,
+      "id": "CC-334-7365253d6d",
+      "version": "2.1.334",
+      "official": "Fixed a running workflow's progress not being saved after the session moved to another folder or worktree",
+      "lines": [
+        972
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9309,
+      "id": "CC-340-4b84728076",
+      "version": "2.1.340",
+      "official": "Fixed workflows sometimes stopping with a \"bad file descriptor\" error",
+      "lines": [
+        324
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9326,
+      "id": "CC-340-ccf4f4692e",
+      "version": "2.1.340",
+      "official": "Changed Esc to also cancel a workflow that you asked to resume while Claude was working",
+      "lines": [
+        341
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9420,
+      "id": "CC-345-26e69b0587",
+      "version": "2.1.345",
+      "official": "Added a way to resume workflows that failed or that you stopped: press `p` in `/workflows`. Agents that had finished don't run again",
+      "lines": [
+        91
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1728,
+      "id": "CC-187-e0e445fca6",
+      "version": "2.1.187",
+      "official": "Improved `/install-github-app`: GitHub Actions workflow setup is now optional — you can install just the GitHub App and skip the workflow/secret steps",
+      "lines": [
+        8909
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2501,
+      "id": "CC-229-8ed69b1287",
+      "version": "2.1.229",
+      "official": "Fixed the Claude Code Review workflow generated by `/install-github-app` completing without posting its review on the pull request",
+      "lines": [
+        7999
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2929,
+      "id": "CC-247-91d5288bf4",
+      "version": "2.1.247",
+      "official": "Fixed `/install-github-app` over SSH: the copy shortcut now says how the sign-in URL was copied instead of always claiming success, and the URL appears immediately when no browser can open",
+      "lines": [
+        7527
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3208,
+      "id": "CC-259-bc1c88dfcc",
+      "version": "2.1.259",
+      "official": "Improved `/install-github-app` to explain it is GitHub-only and point to the GitLab CI/CD docs when run inside a GitLab repository",
+      "lines": [
+        7254
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3709,
+      "id": "CC-273-bfd131e561",
+      "version": "2.1.273",
+      "official": "Fixed `/install-github-app` reporting a SAML single sign-on block as \"admin permissions required\"",
+      "lines": [
+        6610
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4055,
+      "id": "CC-280-665063ce08",
+      "version": "2.1.280",
+      "official": "Improved `/install-github-app`: the GitHub CLI check and repository selection steps now show \"Esc to cancel\"",
+      "lines": [
+        6232
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4169,
+      "id": "CC-281-a29a341b99",
+      "version": "2.1.281",
+      "official": "Fixed `/install-github-app` updating the workflow after \"Skip workflow update\" was chosen, running setup twice on a repeated Enter, and ↑ on the repository step blocking a typed repository name when no repository was detected",
+      "lines": [
+        6066
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4282,
+      "id": "CC-282-64c74ad912",
+      "version": "2.1.282",
+      "official": "Fixed `/install-github-app` saying \"cancelled\" and then still pushing the branch and saving the API key secret; leaving now stops the remaining steps and reports what was already done",
+      "lines": [
+        5932
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7431,
+      "id": "CC-327-cda2688a58",
+      "version": "2.1.327",
+      "official": "Added a confirmation before `/install-github-app` changes a repository",
+      "lines": [
+        2205
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7554,
+      "id": "CC-327-bb9657cc0e",
+      "version": "2.1.327",
+      "official": "Improved `/install-github-app`: the repository, secret and API key steps use the standard list and keys, with shorter messages, a spinner and clearer errors",
+      "lines": [
+        2333
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7671,
+      "id": "CC-328-7fa2621a6d",
+      "version": "2.1.328",
+      "official": "Fixed `/install-github-app` adding a code review workflow when asked to update the existing workflow file",
+      "lines": [
+        2130
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7778,
+      "id": "CC-329-9adb814400",
+      "version": "2.1.329",
+      "official": "Fixed pressing Esc twice to clear a mistyped code ending the sign-in in `/install-github-app`",
+      "lines": [
+        1960
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8023,
+      "id": "CC-331-759d711356",
+      "version": "2.1.331",
+      "official": "Fixed `/install-github-app` skipping the repository step after setup warnings when no repository was found, and Esc not going back from its workflow list and sign-in steps",
+      "lines": [
+        1652
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8180,
+      "id": "CC-332-1457e66cc4",
+      "version": "2.1.332",
+      "official": "Fixed `/install-github-app` ticking a workflow again after going back with Esc",
+      "lines": [
+        1524
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8924,
+      "id": "CC-336-666419b301",
+      "version": "2.1.336",
+      "official": "Fixed `/install-github-app` putting quotation marks around its commit messages",
+      "lines": [
+        671
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7939,
+      "id": "CC-330-f7746fbe7e",
+      "version": "2.1.330",
+      "official": "Fixed `/install-github-app` and `/design-login` showing a generic failure for an account on hold instead of the on-hold notice and appeal link",
+      "lines": [
+        1848
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3612,
+      "id": "CC-271-706ce2769d",
+      "version": "2.1.271",
+      "official": "Added a spinner tip pointing Bedrock, Vertex AI, Foundry and LLM gateway users to the Claude desktop app; the claude.ai desktop app tip now suggests `/desktop`, which offers to download the app",
+      "lines": [
+        6670
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6654,
+      "id": "CC-321-51a7e83b59",
+      "version": "2.1.321",
+      "official": "Changed the Cyber Verification Program sentence on a cyber safeguard block to use the same words as claude.ai",
+      "lines": [
+        3302
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2192,
+      "id": "CC-214-49769c55c2",
+      "version": "2.1.214",
+      "official": "Fixed stream-json output truncation at exit for slow-reading SDK/pipeline consumers; the exit drain now scales with queued bytes instead of a flat 2s cap",
+      "lines": [
+        8351
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 8338,
+      "id": "CC-333-78f507063d",
+      "version": "2.1.333",
+      "official": "Fixed `claude -p` on macOS and Linux losing the end of a successful run's piped output when the reader lagged; it now waits up to 30 seconds and warns if any is unread",
+      "lines": [
+        1265
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "stdout": {
+    "ranges": [
+      {
+        "version": 214,
+        "scope": "drain",
+        "offset": 217594581,
+        "bytes": 978,
+        "sha256": "cef45a8d4e19e6bbf1578dca9ad8015274238475f4150ba4e4d579fdc2c4464d"
+      },
+      {
+        "version": 214,
+        "scope": "arm",
+        "offset": 228340527,
+        "bytes": 51,
+        "sha256": "c2822a10f626cd9ff1c5f8f2fb766a7a1573252a5c5df1e59deefaa5be796930"
+      },
+      {
+        "version": 214,
+        "scope": "signals",
+        "offset": 228337909,
+        "bytes": 167,
+        "sha256": "3e4e8c2d15bb2b57ba9289ffe34927534fd4f7f352ac1d7132f7ea2e824358fe"
+      },
+      {
+        "version": 280,
+        "scope": "guard",
+        "offset": 193601862,
+        "bytes": 969,
+        "sha256": "bc934e154c19d0b49bede09d8e71e43dfc55080253d8cc70633836c4ab31e1eb"
+      },
+      {
+        "version": 333,
+        "scope": "drain",
+        "offset": 314267534,
+        "bytes": 858,
+        "sha256": "dac568d48dcf13ce8799d237748dd1f0ba7435a5203cccf1f95e5d2341b9d048"
+      },
+      {
+        "version": 333,
+        "scope": "armed",
+        "offset": 325976756,
+        "bytes": 152,
+        "sha256": "95a659fa7b7312b54aecb7d2d40cf1fb391c3405ae21b790c90132ec51aa0be8"
+      }
+    ],
+    "rea": "ev_0f0cb205218bbb2986d7cca9a103d79c4c5bbb760532a013aff78ce2ca7f3d88",
+    "platforms": {
+      "win32": {
+        "release": {
+          "version": "2.1.333",
+          "platform": "win32-x64",
+          "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-win32-x64/-/claude-code-win32-x64-2.1.333.tgz",
+          "integrity": "sha512-Emn/3fIolv9Ym8Ij7WTcE7uv9wX7HsAvDy4GSUU479eD/I8fi2VYC7pwYFZaI0nNjOYSoFTQnzY9C8SnmFz/kg==",
+          "binarySHA256": "6d4de3f08b06ffd0170c6104500fb70d432dad62316f641cf1fb523c99ac9b17",
+          "ranges": [
+            {
+              "offset": 341395235,
+              "sha256": "1699a2aefd6e9099ef8b6161853a0c0ce8d1c1a096d4fb487f2314816d931579",
+              "size": 2679,
+              "budgetFunctions": [
+                "function Ifi(e=2000,t=!1){return Math.min(P,Math.max(e,Math.ceil(FRt()*1000/O)))}"
+              ],
+              "hasWarning": true
+            }
+          ]
+        },
+        "rea": "ev_626648666566fac11429e04d6b1b3237cf008ae211d9d396d98001a16a18acab"
+      },
+      "linux": {
+        "release": {
+          "version": "2.1.333",
+          "platform": "linux-x64",
+          "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-2.1.333.tgz",
+          "integrity": "sha512-DX5OhLe/2KSF8RhNE+qHfgksGAT4Cn8r9dpq1PNxNcQIg/6XPoOivqOTm3qjHOp0DDJPA01S9xeqSqvD5rV7ig==",
+          "binarySHA256": "d8b4eb85b7df544a72d690779048ec5eff60c1475f00cdd4f73d0c473634967b",
+          "ranges": [
+            {
+              "offset": 338312448,
+              "sha256": "07067d22b77cf525d6b081ca213a894bbbcf45424bd90ba77b57ba02bbdf6554",
+              "size": 2679,
+              "budgetFunctions": [
+                "function yfi(e=2000,t=!1){if(t&&!0&&xut()>0)return C;return Math.min(C,Math.max(e,Math.ceil(xut()*1000/P)))}"
+              ],
+              "hasWarning": true
+            }
+          ]
+        },
+        "rea": "ev_6e79a8651d7ef388770187d4a2416e6a04b52522c991d1860c89d8e0a5ab37f7"
+      }
+    },
+    "cases": {
+      "214-reference": {
+        "evidence": "ev_6d0085367d712f3282fc16679e853f370d4e737ff07cfd2d22a8cd22bd8aacda",
+        "observed": {
+          "stream-json-fast": {
+            "exit": 0,
+            "bytes": 3004065,
+            "frames": [
+              "system",
+              "system",
+              "system",
+              "system",
+              "system",
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 19.8,
+            "stderr": ""
+          },
+          "stream-json-delayed": {
+            "exit": 0,
+            "bytes": 3003340,
+            "frames": [
+              "system",
+              "system",
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": true,
+            "seconds": 7.02,
+            "stderr": ""
+          },
+          "stream-json-file": {
+            "exit": 0,
+            "bytes": 3003068,
+            "frames": [
+              "system",
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 1.23,
+            "stderr": ""
+          },
+          "json-fast": {
+            "exit": 0,
+            "bytes": 1500985,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 1.18,
+            "stderr": ""
+          },
+          "json-delayed": {
+            "exit": 0,
+            "bytes": 1500984,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": true,
+            "seconds": 4.01,
+            "stderr": ""
+          },
+          "json-file": {
+            "exit": 0,
+            "bytes": 1500985,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 1.23,
+            "stderr": ""
+          }
+        }
+      },
+      "214-small": {
+        "evidence": "ev_da607f45e664e7890262fafa962922452383cd677d753d29ffcdbe92ae383985",
+        "observed": {
+          "stream-json-delayed": {
+            "exit": 0,
+            "bytes": 81920,
+            "frames": [
+              "system"
+            ],
+            "bad": 1,
+            "resultMatches": false,
+            "endsWithNewline": false,
+            "consumerPaused": true,
+            "seconds": 6.15,
+            "stderr": ""
+          }
+        }
+      },
+      "214-signal": {
+        "evidence": "ev_c47d39ce0a954996df876a2688feaa586f9d4316865d7c374d61305e739131ab",
+        "observed": {
+          "stream-json-delayed": {
+            "exit": 0,
+            "bytes": 81920,
+            "frames": [
+              "system",
+              "system",
+              "system",
+              "system",
+              "system"
+            ],
+            "bad": 1,
+            "resultMatches": false,
+            "endsWithNewline": false,
+            "exitBeforeRead": 0,
+            "consumerPaused": true,
+            "seconds": 13.96,
+            "stderr": ""
+          }
+        }
+      },
+      "333-small": {
+        "evidence": "ev_05cc0fe59ef2344b28f022551c422769fb03287ea55348950166a6ed3abbee33",
+        "observed": {
+          "stream-json-delayed": {
+            "exit": 0,
+            "bytes": 205534,
+            "frames": [
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": true,
+            "seconds": 4.67,
+            "stderr": ""
+          }
+        }
+      },
+      "346-small": {
+        "evidence": "ev_96bd9d8826f82ebeb623bb5cc0638e476cbcbeb295c909d9fbe05e1a91722158",
+        "observed": {
+          "stream-json-delayed": {
+            "exit": 0,
+            "bytes": 205655,
+            "frames": [
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": true,
+            "seconds": 5.7,
+            "stderr": ""
+          }
+        }
+      },
+      "346-expired": {
+        "evidence": "ev_f562e4580a40488fa36e68893e95de0ef23cccccff1f0f8fc062675203ea09fd",
+        "observed": {
+          "stream-json-expired": {
+            "exit": 0,
+            "bytes": 81920,
+            "frames": [
+              "system"
+            ],
+            "bad": 1,
+            "resultMatches": false,
+            "endsWithNewline": false,
+            "consumerPaused": true,
+            "seconds": 34.23,
+            "stderr": "Warning: the end of the output was dropped, because the program reading it had not caught up after 30 seconds.\n"
+          }
+        }
+      },
+      "346-signal": {
+        "evidence": "ev_872c95072709bba4c318188c41eddf04db2557ad64562149ab1a10288d8e87bb",
+        "observed": {
+          "stream-json-delayed": {
+            "exit": 0,
+            "bytes": 81920,
+            "frames": [
+              "system"
+            ],
+            "bad": 1,
+            "resultMatches": false,
+            "endsWithNewline": false,
+            "exitBeforeRead": 0,
+            "consumerPaused": true,
+            "seconds": 5.67,
+            "stderr": ""
+          }
+        }
+      },
+      "moss-scaled": {
+        "evidence": "ev_c127bf42f4b85ee6e204bc4f6223527acc975e66dc6c2242ce899af06eccb0af",
+        "observed": {
+          "stream-json-fast": {
+            "exit": 0,
+            "bytes": 3002355,
+            "frames": [
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 0.96,
+            "stderr": ""
+          },
+          "stream-json-delayed": {
+            "exit": 0,
+            "bytes": 3002355,
+            "frames": [
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": true,
+            "seconds": 4.19,
+            "stderr": ""
+          },
+          "stream-json-file": {
+            "exit": 0,
+            "bytes": 3002355,
+            "frames": [
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 0.65,
+            "stderr": ""
+          },
+          "json-fast": {
+            "exit": 0,
+            "bytes": 1500874,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 0.61,
+            "stderr": ""
+          },
+          "json-delayed": {
+            "exit": 0,
+            "bytes": 1500874,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": true,
+            "seconds": 4.13,
+            "stderr": ""
+          },
+          "json-file": {
+            "exit": 0,
+            "bytes": 1500874,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 0.65,
+            "stderr": ""
+          }
+        }
+      },
+      "moss-smallscaled": {
+        "evidence": "ev_534d9dacf834a2833f39d5b188c81533d6a63971845d0b72aa2d03e56e2a6a88",
+        "observed": {
+          "stream-json-delayed": {
+            "exit": 0,
+            "bytes": 81920,
+            "frames": [
+              "system"
+            ],
+            "bad": 1,
+            "resultMatches": false,
+            "endsWithNewline": false,
+            "consumerPaused": true,
+            "seconds": 4.36,
+            "stderr": ""
+          }
+        }
+      },
+      "moss-signalscaled": {
+        "evidence": "ev_435b6b878cf8aca6bea45505ed8bccd818a350ab4506f9e30bf2668d976e4d52",
+        "observed": {
+          "stream-json-delayed": {
+            "exit": 0,
+            "bytes": 81920,
+            "frames": [
+              "system"
+            ],
+            "bad": 1,
+            "resultMatches": false,
+            "endsWithNewline": false,
+            "exitBeforeRead": 0,
+            "consumerPaused": true,
+            "seconds": 4.81,
+            "stderr": ""
+          }
+        }
+      },
+      "moss-clean": {
+        "evidence": "ev_3515f860079da14f680ee0040952729c3c19f87f56c54d4499643ca2155fa8a0",
+        "observed": {
+          "stream-json-fast": {
+            "exit": 0,
+            "bytes": 3002356,
+            "frames": [
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 1.87,
+            "stderr": ""
+          },
+          "stream-json-delayed": {
+            "exit": 0,
+            "bytes": 3002356,
+            "frames": [
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": true,
+            "seconds": 4.92,
+            "stderr": ""
+          },
+          "stream-json-file": {
+            "exit": 0,
+            "bytes": 3002356,
+            "frames": [
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 0.91,
+            "stderr": ""
+          },
+          "json-fast": {
+            "exit": 0,
+            "bytes": 1500875,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 0.94,
+            "stderr": ""
+          },
+          "json-delayed": {
+            "exit": 0,
+            "bytes": 1500875,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": true,
+            "seconds": 4.4,
+            "stderr": ""
+          },
+          "json-file": {
+            "exit": 0,
+            "bytes": 1500875,
+            "frames": [
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": false,
+            "seconds": 0.97,
+            "stderr": ""
+          }
+        }
+      },
+      "moss-smallclean": {
+        "evidence": "ev_48cfe7a8a953123c488908922327779e5823ffc4c95ae23955dea9f8abb8ba7d",
+        "observed": {
+          "stream-json-delayed": {
+            "exit": 0,
+            "bytes": 202355,
+            "frames": [
+              "system",
+              "assistant",
+              "result"
+            ],
+            "bad": 0,
+            "resultMatches": true,
+            "endsWithNewline": true,
+            "consumerPaused": true,
+            "seconds": 5.3,
+            "stderr": ""
+          }
+        }
+      },
+      "moss-expiredclean": {
+        "evidence": "ev_3a99a4e4caf20c5c73f2a6f4db0c99375428665e1e7da8ec4ec78c8099b6bd10",
+        "observed": {
+          "stream-json-expired": {
+            "exit": 0,
+            "bytes": 81920,
+            "frames": [
+              "system"
+            ],
+            "bad": 1,
+            "resultMatches": false,
+            "endsWithNewline": false,
+            "consumerPaused": true,
+            "seconds": 33.69,
+            "stderr": "Warning: the end of the output was dropped, because the program reading it had not caught up after 30 seconds.\n"
+          }
+        }
+      },
+      "moss-signalclean": {
+        "evidence": "ev_8a0837de878f3ee0ff3b6bc9b697027179ce2cff0c0f9506f653847750a62086",
+        "observed": {
+          "stream-json-delayed": {
+            "exit": 0,
+            "bytes": 81920,
+            "frames": [
+              "system"
+            ],
+            "bad": 1,
+            "resultMatches": false,
+            "endsWithNewline": false,
+            "exitBeforeRead": 0,
+            "consumerPaused": true,
+            "seconds": 5.45,
+            "stderr": ""
+          }
+        }
+      },
+      "desktop-scaled": {
+        "evidence": "ev_a53aac699634d741d8b35e1db1e58477e72e6c3d24c5d07975431e2c0c082b84",
+        "observed": {
+          "exit": 0,
+          "ui": {
+            "historyMatches": true,
+            "maxLength": 6154,
+            "visibleBegin": true,
+            "visibleEnd": true,
+            "bodyLength": 6272
+          },
+          "stderr": ""
+        }
+      },
+      "desktop-clean": {
+        "evidence": "ev_19a1dcc50e851139fdfe75f851b71ae6307bd737e60bb1e0ec7b3f0373da12e6",
+        "observed": {
+          "exit": 0,
+          "ui": {
+            "historyMatches": true,
+            "maxLength": 6154,
+            "visibleBegin": true,
+            "visibleEnd": true,
+            "bodyLength": 6272
+          },
+          "stderr": ""
+        }
+      }
+    }
+  },
+  "workflow": {
+    "preconditionOnly": true,
+    "groups": {
+      "命令发现与配置": [
+        1291,
+        1366,
+        1367,
+        1395,
+        1505,
+        1595,
+        1882,
+        2035,
+        2321,
+        2334,
+        2337,
+        2985,
+        3491,
+        3529,
+        4312,
+        5347,
+        9533
+      ],
+      "运行进度界面": [
+        1235,
+        1330,
+        1679,
+        1827,
+        1897,
+        1979,
+        2766,
+        3206,
+        3381,
+        4011,
+        4057,
+        4059,
+        4182,
+        4215,
+        4235,
+        4387,
+        7813
+      ],
+      "脚本读取与校验": [
+        1539,
+        1703,
+        1891,
+        2406,
+        3003,
+        3252,
+        3402,
+        4453,
+        5321,
+        5366,
+        5385,
+        5698,
+        8378
+      ],
+      "调度、恢复及结果归属": [
+        1410,
+        2504,
+        2511,
+        2864,
+        3200,
+        3243,
+        3372,
+        4335,
+        4519,
+        4651,
+        5259,
+        5261,
+        5648,
+        5678,
+        5840,
+        6620,
+        6900,
+        7184,
+        8040,
+        8292,
+        8397,
+        8597,
+        9309,
+        9326,
+        9420
+      ]
+    },
+    "cases": {
+      "333": {
+        "evidence": "ev_cae29aa289a5b7a9bb172e0e6a3135ad33a309003a8020882b7fe3b1fcca462f",
+        "observed": {
+          "0": {
+            "exit": 0,
+            "commands": [],
+            "result": "MODE_RECEIPT",
+            "events": [
+              [
+                "system",
+                "init"
+              ],
+              [
+                "result",
+                "success"
+              ]
+            ],
+            "initTools": [
+              "Task",
+              "Bash",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterWorktree",
+              "ExitWorktree",
+              "ListAgents",
+              "Monitor",
+              "NotebookEdit",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "SendMessage",
+              "Skill",
+              "TaskStop",
+              "ToolSearch",
+              "WebFetch",
+              "WebSearch",
+              "Workflow",
+              "Write"
+            ],
+            "requestTools": [
+              [
+                "Agent",
+                "Bash",
+                "DeferredToolPlaceholder",
+                "Edit",
+                "ListAgents",
+                "Read",
+                "ReportFindings",
+                "ScheduleWakeup",
+                "Skill",
+                "ToolSearch",
+                "Workflow",
+                "Write"
+              ]
+            ],
+            "notes": [],
+            "stderr": ""
+          },
+          "1": {
+            "exit": 0,
+            "commands": [
+              "tally-local"
+            ],
+            "result": "MODE_RECEIPT",
+            "events": [
+              [
+                "system",
+                "init"
+              ],
+              [
+                "result",
+                "success"
+              ]
+            ],
+            "initTools": [
+              "Task",
+              "Bash",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterWorktree",
+              "ExitWorktree",
+              "ListAgents",
+              "Monitor",
+              "NotebookEdit",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "SendMessage",
+              "Skill",
+              "TaskStop",
+              "ToolSearch",
+              "WebFetch",
+              "WebSearch",
+              "Workflow",
+              "Write"
+            ],
+            "requestTools": [
+              [
+                "Agent",
+                "Bash",
+                "DeferredToolPlaceholder",
+                "Edit",
+                "ListAgents",
+                "Read",
+                "ReportFindings",
+                "ScheduleWakeup",
+                "Skill",
+                "ToolSearch",
+                "Workflow",
+                "Write"
+              ]
+            ],
+            "notes": [],
+            "stderr": ""
+          }
+        }
+      },
+      "346": {
+        "evidence": "ev_ecb27fd19bedd83771fe14ff9674bdadcc6ee41ca0aa4c49e00856fc219a6b23",
+        "observed": {
+          "0": {
+            "exit": 0,
+            "commands": [],
+            "result": "MODE_RECEIPT",
+            "events": [
+              [
+                "system",
+                "init"
+              ],
+              [
+                "result",
+                "success"
+              ]
+            ],
+            "initTools": [
+              "Task",
+              "Bash",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterWorktree",
+              "ExitWorktree",
+              "ListAgents",
+              "Monitor",
+              "NotebookEdit",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "SendMessage",
+              "Skill",
+              "TaskStop",
+              "ToolSearch",
+              "WebFetch",
+              "WebSearch",
+              "Workflow",
+              "Write"
+            ],
+            "requestTools": [
+              [
+                "Agent",
+                "Bash",
+                "DeferredToolPlaceholder",
+                "Edit",
+                "ListAgents",
+                "Read",
+                "ReportFindings",
+                "ScheduleWakeup",
+                "Skill",
+                "ToolSearch",
+                "Workflow",
+                "Write"
+              ]
+            ],
+            "notes": [],
+            "stderr": ""
+          },
+          "1": {
+            "exit": 0,
+            "commands": [
+              "tally-local"
+            ],
+            "result": "MODE_RECEIPT",
+            "events": [
+              [
+                "system",
+                "init"
+              ],
+              [
+                "result",
+                "success"
+              ]
+            ],
+            "initTools": [
+              "Task",
+              "Bash",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterWorktree",
+              "ExitWorktree",
+              "ListAgents",
+              "Monitor",
+              "NotebookEdit",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "SendMessage",
+              "Skill",
+              "TaskStop",
+              "ToolSearch",
+              "WebFetch",
+              "WebSearch",
+              "Workflow",
+              "Write"
+            ],
+            "requestTools": [
+              [
+                "Agent",
+                "Bash",
+                "DeferredToolPlaceholder",
+                "Edit",
+                "ListAgents",
+                "Read",
+                "ReportFindings",
+                "ScheduleWakeup",
+                "Skill",
+                "ToolSearch",
+                "Workflow",
+                "Write"
+              ]
+            ],
+            "notes": [],
+            "stderr": ""
+          }
+        }
+      },
+      "moss": {
+        "evidence": "ev_310ca59f05218ae479f5f2dc1a6b9f576cf7a030638efeb5db6fc51813d7aafe",
+        "observed": {
+          "0": {
+            "exit": 0,
+            "commands": [],
+            "result": "Unknown skill: tally-local",
+            "events": [
+              [
+                "system",
+                "init"
+              ],
+              [
+                "result",
+                "success"
+              ]
+            ],
+            "initTools": [
+              "Task",
+              "AskUserQuestion",
+              "Bash",
+              "connector_cli_setup",
+              "connector_mcp_authenticate",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterPlanMode",
+              "EnterWorktree",
+              "ExitPlanMode",
+              "ExitWorktree",
+              "Glob",
+              "Grep",
+              "image_gen",
+              "Monitor",
+              "moss_browser_open",
+              "NotebookEdit",
+              "Read",
+              "Skill",
+              "TaskCreate",
+              "TaskGet",
+              "TaskList",
+              "TaskOutput",
+              "TaskStop",
+              "TaskUpdate",
+              "ToolSearch",
+              "WebFetch",
+              "WebSearch",
+              "Write"
+            ],
+            "requestTools": [],
+            "notes": [],
+            "stderr": ""
+          },
+          "1": {
+            "exit": 0,
+            "commands": [],
+            "result": "Unknown skill: tally-local",
+            "events": [
+              [
+                "system",
+                "init"
+              ],
+              [
+                "result",
+                "success"
+              ]
+            ],
+            "initTools": [
+              "Task",
+              "AskUserQuestion",
+              "Bash",
+              "connector_cli_setup",
+              "connector_mcp_authenticate",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterPlanMode",
+              "EnterWorktree",
+              "ExitPlanMode",
+              "ExitWorktree",
+              "Glob",
+              "Grep",
+              "image_gen",
+              "Monitor",
+              "moss_browser_open",
+              "NotebookEdit",
+              "Read",
+              "Skill",
+              "TaskCreate",
+              "TaskGet",
+              "TaskList",
+              "TaskOutput",
+              "TaskStop",
+              "TaskUpdate",
+              "ToolSearch",
+              "WebFetch",
+              "WebSearch",
+              "Write"
+            ],
+            "requestTools": [],
+            "notes": [],
+            "stderr": ""
+          }
+        }
+      }
+    },
+    "otherCandidatesRetained": [
+      1236,
+      1386,
+      1401,
+      1454,
+      1490,
+      1562,
+      1591,
+      1715,
+      1799,
+      1801,
+      1883,
+      1932,
+      2238,
+      2397,
+      2402,
+      2595,
+      2832,
+      3199,
+      3300,
+      3471,
+      3657,
+      3672,
+      3976,
+      3999,
+      4027,
+      4056,
+      4098,
+      4213,
+      4218,
+      4310,
+      4392,
+      4664,
+      4995,
+      5092,
+      5428,
+      5560,
+      5594,
+      6363,
+      6467,
+      6821,
+      6898,
+      6904,
+      7451,
+      7678,
+      7812,
+      7853,
+      7986,
+      8270,
+      8915,
+      9015,
+      9176,
+      9469
+    ],
+    "mossSources": [
+      "src/tools.ts",
+      "ui/src/renderer-react/components/app-conversation-flow.tsx",
+      "ui/src/renderer-react/lib/composer-mentions.ts"
+    ]
+  },
+  "officialHost": {
+    "githubApp": [
+      1728,
+      2501,
+      2929,
+      3208,
+      3709,
+      4055,
+      4169,
+      4282,
+      7431,
+      7554,
+      7671,
+      7778,
+      8023,
+      8180,
+      8924
+    ],
+    "other": {
+      "7939": "两个入口均显示 Claude 官方账号暂停服务及申诉提示。",
+      "3612": "仅为官方 Claude Desktop 安装和下载入口展示提示。",
+      "6654": "仅调整官方 Cyber Verification Program 拦截提示与 claude.ai 的用语。"
+    },
+    "mossScopeFiles": [
+      "src/commands.ts",
+      "src/services/analytics/index.ts"
+    ]
+  },
+  "docs": {
+    "https://code.claude.com/docs/en/workflows.md": "e35d1450f5e3ff16c23dba9a8ea4cee759adff53cf3a9f9b3098080461dd02ee",
+    "https://code.claude.com/docs/en/github-actions.md": "bd8c5f5849e082763c0ce52e5cf397e6da4820809005b667dd6a3ff89de8714b"
+  }
+}
