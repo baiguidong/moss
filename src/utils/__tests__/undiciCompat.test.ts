@@ -1,8 +1,15 @@
 import { describe, expect, it } from 'bun:test'
 import type * as undici from 'undici'
 import { makeUndiciDispatcherFetchCompatible } from '../mtls.js'
+import { getModelFetchOptions, getProxyFetchOptions } from '../proxy.js'
 
 describe('Undici dispatcher compatibility', () => {
+  it('lets the SDK time model requests under Bun while retaining the ordinary fetch options', () => {
+    const options = getProxyFetchOptions()
+    expect(getModelFetchOptions(345_000)).toEqual({ ...options, timeout: false })
+    expect(options).not.toHaveProperty('timeout')
+  })
+
   it('wraps a current dispatcher for runtimes using the legacy fetch handler contract', () => {
     const inner = { dispatch() { return true } } as unknown as undici.Dispatcher
     class FakeDispatcher1Wrapper {

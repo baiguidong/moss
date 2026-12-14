@@ -17,7 +17,7 @@ import {
   getAPIProvider,
   isFirstPartyModelBaseUrl,
 } from 'src/utils/model/providers.js'
-import { getProxyFetchOptions } from 'src/utils/proxy.js'
+import { getModelFetchOptions } from 'src/utils/proxy.js'
 import {
   getIsNonInteractiveSession,
   getSessionId,
@@ -136,13 +136,14 @@ export async function getAnthropicClient({
   )
 
   const resolvedFetch = buildFetch(fetchOverride, source)
+  const timeout = parseInt(process.env.API_TIMEOUT_MS || String(600 * 1000), 10)
 
   const ARGS = {
     defaultHeaders,
     maxRetries,
-    timeout: parseInt(process.env.API_TIMEOUT_MS || String(600 * 1000), 10),
+    timeout,
     dangerouslyAllowBrowser: true,
-    fetchOptions: getProxyFetchOptions() as ClientOptions['fetchOptions'],
+    fetchOptions: getModelFetchOptions(timeout) as ClientOptions['fetchOptions'],
     ...(resolvedFetch && {
       fetch: resolvedFetch,
     }),

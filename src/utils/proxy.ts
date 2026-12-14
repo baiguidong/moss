@@ -304,6 +304,26 @@ export function getProxyFetchOptions(): {
   return { ...base, ...getTLSFetchOptions() }
 }
 
+/** Let slow model calls reach the SDK deadline while retaining the selected proxy and TLS settings. */
+export function getModelFetchOptions(requestTimeoutMs: number) {
+  const options = getProxyFetchOptions()
+  if (typeof Bun !== 'undefined') return { ...options, timeout: false as const }
+  if (!(requestTimeoutMs > 300_000)) return options
+
+  // Node fetch has its own five-minute response-header timeout. Override it
+  // for this request only. Body reads keep their separate idle timeout.
+  const undiciMod = require('undici') as typeof undici
+  const dispatcher = options.dispatcher ?? makeUndiciDispatcherFetchCompatible(
+    undiciMod, undiciMod.getGlobalDispatcher(),
+  )
+  return {
+    ...options,
+    dispatcher: dispatcher.compose(dispatch => (request, handler) =>
+      dispatch({ ...request, headersTimeout: requestTimeoutMs }, handler),
+    ),
+  }
+}
+
 /**
  * Configure global HTTP agents for both axios and undici
  * This ensures all HTTP requests use the proxy and/or mTLS if configured
