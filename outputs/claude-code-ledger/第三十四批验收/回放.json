@@ -1,0 +1,1595 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 192,
+      "id": "CC-94-1c1be706e4",
+      "version": "2.1.94",
+      "official": "Fixed CJK and other multibyte text being corrupted with U+FFFD in stream-json input/output when chunk boundaries split a UTF-8 sequence",
+      "lines": [
+        10687
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 131,
+      "id": "CC-90-a16c0d4c62",
+      "version": "2.1.90",
+      "official": "Improved performance: eliminated per-turn JSON.stringify of MCP tool schemas on cache-key lookup",
+      "lines": [
+        10747
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 75,
+      "id": "CC-89-470952cc3d",
+      "version": "2.1.89",
+      "official": "Fixed `StructuredOutput` schema cache bug causing ~50% failure rate when using multiple schemas",
+      "lines": [
+        10765
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 101,
+      "id": "CC-89-f4ec58bf0d",
+      "version": "2.1.89",
+      "official": "Fixed a potential out-of-memory crash when the Edit tool was used on very large files (>1 GiB)",
+      "lines": [
+        10791
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 76,
+      "id": "CC-89-18ba622745",
+      "version": "2.1.89",
+      "official": "Fixed memory leak where large JSON inputs were retained as LRU cache keys in long-running sessions",
+      "lines": [
+        10766
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 3329,
+      "id": "CC-261-634eb7a5aa",
+      "version": "2.1.261",
+      "official": "[VSCode] Fixed Cmd/Ctrl+Shift+T reopen and deep-link opens placing the Claude tab outside the Claude editor group when a Claude tab has focus",
+      "lines": [
+        7134
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3603,
+      "id": "CC-269-1bc1c2b2dc",
+      "version": "2.1.269",
+      "official": "[VSCode] Removed the Claude Code items from a session tab's right-click menu and the editor title bar's \"...\" menu; they could not act on the tab the menu was opened on",
+      "lines": [
+        6846
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3808,
+      "id": "CC-274-699ccab7a9",
+      "version": "2.1.274",
+      "official": "[VSCode] Added a `claudeCode.lockEditorGroups` setting to stop Claude from locking the editor groups it opens in",
+      "lines": [
+        6550
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3818,
+      "id": "CC-274-725525016c",
+      "version": "2.1.274",
+      "official": "[VSCode] Fixed New session opening another locked editor group whenever a file tab shared the group with your Claude tab",
+      "lines": [
+        6560
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3905,
+      "id": "CC-275-95a836b393",
+      "version": "2.1.275",
+      "official": "[VSCode] Changed New session in a Claude editor tab to open in the sidebar when Preferred Location is set to Sidebar, instead of always opening another tab",
+      "lines": [
+        6460
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4083,
+      "id": "CC-280-e476db387c",
+      "version": "2.1.280",
+      "official": "[VSCode] Changed \"Open in New Tab\" to open Claude beside the editor group you are working in rather than after the last group",
+      "lines": [
+        6260
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4696,
+      "id": "CC-286-105abab689",
+      "version": "2.1.286",
+      "official": "[VSCode] Changed the \"✻ Claude Code\" status bar item to show in every window, so you can open Claude when no file is open",
+      "lines": [
+        5543
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6328,
+      "id": "CC-317-ea15053191",
+      "version": "2.1.317",
+      "official": "[VSCode] Fixed file links in a Claude tab opening on top of the chat instead of in another editor group",
+      "lines": [
+        3629
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7868,
+      "id": "CC-329-b82ad2a277",
+      "version": "2.1.329",
+      "official": "[VSCode] Fixed file links in a Claude tab opening in another editor group when `claudeCode.lockEditorGroups` is off (anthropics/claude-code#108884)",
+      "lines": [
+        2050
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8697,
+      "id": "CC-334-1d526d4eca",
+      "version": "2.1.334",
+      "official": "[VSCode] Fixed the diff tab for a proposed edit opening over a chat in an editor tab",
+      "lines": [
+        1081
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8837,
+      "id": "CC-335-a929499840",
+      "version": "2.1.335",
+      "official": "[VSCode] Added the `claudeCode.openSessionsInActiveGroup` setting to open sessions from the session list in the active editor group instead of a new one",
+      "lines": [
+        894
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9045,
+      "id": "CC-336-ae912a3ea6",
+      "version": "2.1.336",
+      "official": "[VSCode] Changed the Claude button and status bar item to go back to your last session tab instead of opening another empty tab; the button on a Claude tab starts a new session",
+      "lines": [
+        794
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8074,
+      "id": "CC-331-49ccacdc96",
+      "version": "2.1.331",
+      "official": "[VSCode] Added \"Resolve Merge Conflicts\" to the editor title of a file with merge conflicts and to the Merge Changes group in Source Control",
+      "lines": [
+        1704
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8556,
+      "id": "CC-333-35171c37ef",
+      "version": "2.1.333",
+      "official": "[VSCode] Changed `vscode://anthropic.claude-code/open` links to refuse prompts over 5,000 characters",
+      "lines": [
+        1484
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8705,
+      "id": "CC-334-81068a4ccc",
+      "version": "2.1.334",
+      "official": "[VSCode] Fixed Accept and Reject Proposed Changes doing nothing from the command palette with more than one window",
+      "lines": [
+        1089
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8988,
+      "id": "CC-336-d1b2a0fd76",
+      "version": "2.1.336",
+      "official": "[VSCode] Fixed `vscode://anthropic.claude-code/open` links to an unknown session opening an empty session without saying so",
+      "lines": [
+        736
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9164,
+      "id": "CC-337-5519e703d3",
+      "version": "2.1.337",
+      "official": "[VSCode] Changed `vscode://anthropic.claude-code/open` links to accept prompts over 5,000 characters again",
+      "lines": [
+        613
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 99,
+      "id": "CC-89-1dbf8927a8",
+      "version": "2.1.89",
+      "official": "Fixed periodic UI jitter during streaming in iTerm2 when running inside tmux",
+      "lines": [
+        10789
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 164,
+      "id": "CC-92-243e26398b",
+      "version": "2.1.92",
+      "official": "Fixed an issue where the same message could appear at two positions when scrolling up in fullscreen mode (iTerm2, Ghostty, and other terminals with DEC 2026 support)",
+      "lines": [
+        10708
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 222,
+      "id": "CC-97-1f2b1022cd",
+      "version": "2.1.97",
+      "official": "Fixed scroll rendering artifacts in `NO_FLICKER` mode when running inside zellij",
+      "lines": [
+        10638
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 361,
+      "id": "CC-105-eb4360cf09",
+      "version": "2.1.105",
+      "official": "Fixed washed-out 16-color palette when using Ghostty, Kitty, Alacritty, WezTerm, foot, rio, or Contour over SSH/mosh",
+      "lines": [
+        10499
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 411,
+      "id": "CC-110-e447c42913",
+      "version": "2.1.110",
+      "official": "Fixed garbled startup rendering in macOS Terminal.app and other terminals that don't support synchronized output",
+      "lines": [
+        10416
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 443,
+      "id": "CC-111-8d3c1286e2",
+      "version": "2.1.111",
+      "official": "Fixed terminal display tearing (random characters, drifting input) in iTerm2 + tmux setups when terminal notifications are sent",
+      "lines": [
+        10377
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 683,
+      "id": "CC-121-f164bfb452",
+      "version": "2.1.121",
+      "official": "Fixed scrollback duplication when pressing Ctrl+L or triggering a redraw in non-fullscreen mode on tmux, GNOME Terminal, Windows Terminal, and Konsole",
+      "lines": [
+        10117
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 823,
+      "id": "CC-132-4578ae2754",
+      "version": "2.1.132",
+      "official": "Fixed mouse wheel scrolling being too fast in Cursor and VS Code 1.92–1.104 due to an upstream xterm.js bug",
+      "lines": [
+        9935
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1280,
+      "id": "CC-153-3e0b845783",
+      "version": "2.1.153",
+      "official": "Fixed `cmd+k` in iTerm2/Terminal.app not repainting attached background sessions",
+      "lines": [
+        9446
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1380,
+      "id": "CC-160-b38639c19b",
+      "version": "2.1.160",
+      "official": "Fixed background agents emitting terminal sync-output markers to terminals that don't support them (Apple Terminal, tmux), causing render artifacts when entering a running agent",
+      "lines": [
+        9306
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1659,
+      "id": "CC-181-9c4fd04858",
+      "version": "2.1.181",
+      "official": "Fixed the activity spinner's pulse dwelling on the wrong glyph size in Ghostty",
+      "lines": [
+        9014
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1878,
+      "id": "CC-200-9dfac6aa8d",
+      "version": "2.1.200",
+      "official": "Fixed rendering flicker under tmux 3.4+ by enabling synchronized terminal output",
+      "lines": [
+        8729
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2173,
+      "id": "CC-212-97d17970bc",
+      "version": "2.1.212",
+      "official": "Corrected an earlier release note (2.1.200): tmux through the 3.6 series lacks synchronized output; newer tmux with support is detected automatically",
+      "lines": [
+        8430
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2671,
+      "id": "CC-236-f1c969280d",
+      "version": "2.1.236",
+      "official": "Fixed terminal tab titles jumping in tmux (iTerm tmux integration): the title is now written only when its text changes instead of animating every 960ms",
+      "lines": [
+        7806
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2677,
+      "id": "CC-236-bdf7962374",
+      "version": "2.1.236",
+      "official": "Fixed the Clawd mascot's eyes and feet rendering unevenly in iTerm2 at some font sizes",
+      "lines": [
+        7812
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3030,
+      "id": "CC-251-70a2057b11",
+      "version": "2.1.251",
+      "official": "Fixed italic text (such as the session recap line) rendering as highlighted blocks in GNU screen and in tmux sessions using a `screen` terminal type",
+      "lines": [
+        7416
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3550,
+      "id": "CC-269-683e30adcc",
+      "version": "2.1.269",
+      "official": "Fixed synchronized output being assumed from the terminal's name in GNOME Terminal and Konsole versions that do not support it",
+      "lines": [
+        6793
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3570,
+      "id": "CC-269-74deddeaf5",
+      "version": "2.1.269",
+      "official": "Fixed the interface being drawn twice in Konsole after returning from an external editor",
+      "lines": [
+        6813
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5120,
+      "id": "CC-292-8464649827",
+      "version": "2.1.292",
+      "official": "Fixed fullscreen mode sending a full-screen clear on every window resize and Ctrl+L when iTerm2 is detected, which may be what filled iTerm2's scrollback with stale pages",
+      "lines": [
+        4978
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5683,
+      "id": "CC-301-4f23689f61",
+      "version": "2.1.301",
+      "official": "Fixed stray `GOK` text appearing in the prompt at startup in some versions of iTerm2",
+      "lines": [
+        4329
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7248,
+      "id": "CC-326-428069c53a",
+      "version": "2.1.326",
+      "official": "Fixed typing and spinners redrawing the whole pane in tmux 3.7",
+      "lines": [
+        2565
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7412,
+      "id": "CC-326-2d2dc19778",
+      "version": "2.1.326",
+      "official": "Removed the tmux notice that said the mouse wheel needs `set -g mouse on` in fullscreen; the wheel scrolls without it",
+      "lines": [
+        2729
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7510,
+      "id": "CC-327-903c9cdbaf",
+      "version": "2.1.327",
+      "official": "Fixed terminal display faults: most scrambled scrollback in Ghostty on resize, link addresses hidden in Windows Terminal under old tmux and in VTE 0.50.0, and no selection highlight with 16 colors",
+      "lines": [
+        2288
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7511,
+      "id": "CC-327-3ebeb082e9",
+      "version": "2.1.327",
+      "official": "Fixed some garbled rows in tmux with `allow-passthrough` on inside kitty, Ghostty or iTerm2",
+      "lines": [
+        2289
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 142,
+      "id": "CC-91-16712c4c17",
+      "version": "2.1.91",
+      "official": "Fixed `cmd+delete` not deleting to start of line on iTerm2, kitty, WezTerm, Ghostty, and Windows Terminal",
+      "lines": [
+        10723
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 254,
+      "id": "CC-98-1359edc609",
+      "version": "2.1.98",
+      "official": "Fixed capital letters being dropped to lowercase on xterm and VS Code integrated terminal when the kitty keyboard protocol is active",
+      "lines": [
+        10568
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 316,
+      "id": "CC-101-5ddf12c31b",
+      "version": "2.1.101",
+      "official": "Fixed `ctrl+]`, `ctrl+\\`, and `ctrl+^` keybindings not firing in terminals that send raw C0 control bytes (Terminal.app, default iTerm2, xterm)",
+      "lines": [
+        10540
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 510,
+      "id": "CC-116-3d212a7f48",
+      "version": "2.1.116",
+      "official": "Fixed Ctrl+- not triggering undo in terminals using the Kitty keyboard protocol (iTerm2, Ghostty, kitty, WezTerm, Windows Terminal)",
+      "lines": [
+        10292
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 511,
+      "id": "CC-116-1958e09f41",
+      "version": "2.1.116",
+      "official": "Fixed Cmd+Left/Right not jumping to line start/end in terminals that use the Kitty keyboard protocol (Warp fullscreen, kitty, Ghostty, WezTerm)",
+      "lines": [
+        10293
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 611,
+      "id": "CC-119-93e81bf20f",
+      "version": "2.1.119",
+      "official": "Fixed a stray `p` character appearing at the prompt on startup in macOS Terminal.app via Docker or SSH",
+      "lines": [
+        10184
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 831,
+      "id": "CC-132-ab92983abd",
+      "version": "2.1.132",
+      "official": "Fixed Alt+T (thinking toggle) not working on macOS terminals without \"Option as Meta\" enabled (iTerm2, Terminal.app defaults)",
+      "lines": [
+        9943
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1478,
+      "id": "CC-166-d36d3a0cb1",
+      "version": "2.1.166",
+      "official": "Fixed Shift+non-ASCII characters (e.g. Shift+ä → Ä) being dropped in terminals using the Kitty keyboard protocol (WezTerm, Ghostty, kitty)",
+      "lines": [
+        9196
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3532,
+      "id": "CC-269-5654aa0e06",
+      "version": "2.1.269",
+      "official": "Fixed F1/F2/F4 not working in kitty-protocol terminals and Delete in st, Alt+arrows acting as Escape in rxvt-unicode, and Shift+punctuation typing the unshifted key in WezTerm (regression in 2.1.247)",
+      "lines": [
+        6775
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7249,
+      "id": "CC-326-d74f46d17e",
+      "version": "2.1.326",
+      "official": "Fixed Option+T typing † instead of toggling thinking over SSH from iTerm2 when Option isn't set as Meta",
+      "lines": [
+        2566
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7655,
+      "id": "CC-328-087a5cfa08",
+      "version": "2.1.328",
+      "official": "Fixed Shift+Enter in Konsole outside tmux and ssh, and Alt shortcuts on non-Latin keyboard layouts in terminals that speak the kitty keyboard protocol",
+      "lines": [
+        2114
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 185,
+      "id": "CC-94-846aa97c9e",
+      "version": "2.1.94",
+      "official": "Fixed hyperlinks opening two browser tabs when clicked inside tmux running in an xterm.js-based terminal (VS Code, Hyper, Tabby)",
+      "lines": [
+        10680
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 664,
+      "id": "CC-121-bd723175cb",
+      "version": "2.1.121",
+      "official": "`/terminal-setup` now enables iTerm2's \"Applications in terminal may access clipboard\" setting so `/copy` works, including from tmux",
+      "lines": [
+        10098
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1283,
+      "id": "CC-153-ab119b38f5",
+      "version": "2.1.153",
+      "official": "Fixed `/copy` and copy-on-select silently failing to update the system clipboard when attached to a background session inside tmux",
+      "lines": [
+        9449
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1573,
+      "id": "CC-176-088e0e9df4",
+      "version": "2.1.176",
+      "official": "Fixed `/copy` and mouse-selection copy not reaching the system clipboard inside tmux over SSH, and tmux paste buffer not loading on versions older than 3.2",
+      "lines": [
+        9064
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1725,
+      "id": "CC-187-099e6e4959",
+      "version": "2.1.187",
+      "official": "Fixed Cmd+click not opening URLs in fullscreen mode in Ghostty on macOS",
+      "lines": [
+        8906
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1737,
+      "id": "CC-191-9c8162c167",
+      "version": "2.1.191",
+      "official": "Fixed Cmd+click on links in fullscreen mode for Ghostty over ssh/tmux",
+      "lines": [
+        8870
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2275,
+      "id": "CC-217-abc150588f",
+      "version": "2.1.217",
+      "official": "Improved footer PR badge links to be clickable hyperlinks even when terminal support can't be detected (e.g. over ssh/tmux); set `FORCE_HYPERLINK=0` to opt out",
+      "lines": [
+        8277
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3022,
+      "id": "CC-251-98960ef590",
+      "version": "2.1.251",
+      "official": "Fixed selecting text in an opened background session inside tmux over SSH: it now copies to the tmux buffer like a foreground session instead of falling back to OSC 52",
+      "lines": [
+        7408
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3300,
+      "id": "CC-261-9ea2d7dc10",
+      "version": "2.1.261",
+      "official": "Fixed the terminal progress indicator (iTerm2, Ghostty, ConEmu) showing the session as finished while a background workflow or agent was still running",
+      "lines": [
+        7105
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6902,
+      "id": "CC-323-4d1ed933d0",
+      "version": "2.1.323",
+      "official": "Changed first-run setup in Terminal.app to name the \"Use Option as Meta key\" setting, what Option stops typing, and how to undo it before you agree",
+      "lines": [
+        3130
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7239,
+      "id": "CC-326-11a311780a",
+      "version": "2.1.326",
+      "official": "Fixed desktop notifications not being sent inside tmux (with `allow-passthrough` on), or to iTerm2 over SSH, on the default setting",
+      "lines": [
+        2556
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7250,
+      "id": "CC-326-cdb98a7c00",
+      "version": "2.1.326",
+      "official": "Fixed `/terminal-setup` not naming the tmux settings that Shift+Enter needs, and promising Shift+Enter in Windows Terminal before 1.25, where it sends the prompt",
+      "lines": [
+        2567
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7253,
+      "id": "CC-326-25c04a8706",
+      "version": "2.1.326",
+      "official": "Fixed the terminal progress bar showing Claude as working while it waited for your answer or was suspended with Ctrl+Z, and disappearing in Ghostty after 15 seconds while Claude was still working",
+      "lines": [
+        2570
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7796,
+      "id": "CC-329-f3a2f5f386",
+      "version": "2.1.329",
+      "official": "Fixed `/terminal-setup` turning on \"Use Option as Meta key\" in Terminal.app on macOS 27, and tips there suggesting Option+Enter instead of Shift+Enter",
+      "lines": [
+        1978
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9069,
+      "id": "CC-337-c768b4263f",
+      "version": "2.1.337",
+      "official": "Fixed background sessions attached from Terminal.app triggering a macOS prompt to control Terminal when they send a notification",
+      "lines": [
+        518
+      ],
+      "status": "待迁移（第二批）"
+    }
+  ],
+  "stream": {
+    "reference": {
+      "rea": "ev_5f2de7609c9eaa361a950199d249d3d33246a2ff4c67ba8c12005bec95e9077c",
+      "ranges": [
+        {
+          "version": 90,
+          "branch": "stdin",
+          "offset": 13067000,
+          "bytes": 504,
+          "sha256": "c4c7e554cc24915571aa190abff662f68133e959b2abb2fefa522f497e406ff1"
+        },
+        {
+          "version": 90,
+          "branch": "stdout",
+          "offset": 12939387,
+          "bytes": 634,
+          "sha256": "83f383a68be8541412a4c864f43be97ea896fcf14ebf2dd2e485256c209445e6"
+        },
+        {
+          "version": 94,
+          "branch": "stdin",
+          "offset": 13246199,
+          "bytes": 538,
+          "sha256": "afdb85f0939d34611838811ad9d272fda4038e89ed6956095903e77a5bd8c23d"
+        },
+        {
+          "version": 94,
+          "branch": "stdout",
+          "offset": 13116981,
+          "bytes": 671,
+          "sha256": "bd5d60389a7f91284093e1ab5c81898c5ba935ca92a22984c5705478d5bc12fd"
+        }
+      ]
+    },
+    "cases": {
+      "90-reference": {
+        "result": [
+          {
+            "text": "中",
+            "split": 1,
+            "expected": "UTF-PROBE 0 中 end",
+            "actual": "UTF-PROBE 0 ��� end",
+            "reply": "回复中文😀"
+          },
+          {
+            "text": "中",
+            "split": 2,
+            "expected": "UTF-PROBE 1 中 end",
+            "actual": "UTF-PROBE 1 �� end",
+            "reply": "回复中文😀"
+          },
+          {
+            "text": "😀",
+            "split": 1,
+            "expected": "UTF-PROBE 2 😀 end",
+            "actual": "UTF-PROBE 2 ���� end",
+            "reply": "回复中文😀"
+          },
+          {
+            "text": "😀",
+            "split": 2,
+            "expected": "UTF-PROBE 3 😀 end",
+            "actual": "UTF-PROBE 3 ��� end",
+            "reply": "回复中文😀"
+          },
+          {
+            "text": "😀",
+            "split": 3,
+            "expected": "UTF-PROBE 4 😀 end",
+            "actual": "UTF-PROBE 4 �� end",
+            "reply": "回复中文😀"
+          }
+        ],
+        "rea": "ev_0489065cb9df95e8ef2159b8c18c894d7e826afd19450256523fa01b6000d4e3"
+      },
+      "94-reference": {
+        "result": [
+          {
+            "text": "中",
+            "split": 1,
+            "expected": "UTF-PROBE 0 中 end",
+            "actual": "UTF-PROBE 0 中 end",
+            "reply": "回复中文😀"
+          },
+          {
+            "text": "中",
+            "split": 2,
+            "expected": "UTF-PROBE 1 中 end",
+            "actual": "UTF-PROBE 1 中 end",
+            "reply": "回复中文😀"
+          },
+          {
+            "text": "😀",
+            "split": 1,
+            "expected": "UTF-PROBE 2 😀 end",
+            "actual": "UTF-PROBE 2 😀 end",
+            "reply": "回复中文😀"
+          },
+          {
+            "text": "😀",
+            "split": 2,
+            "expected": "UTF-PROBE 3 😀 end",
+            "actual": "UTF-PROBE 3 😀 end",
+            "reply": "回复中文😀"
+          },
+          {
+            "text": "😀",
+            "split": 3,
+            "expected": "UTF-PROBE 4 😀 end",
+            "actual": "UTF-PROBE 4 😀 end",
+            "reply": "回复中文😀"
+          }
+        ],
+        "rea": "ev_61f2decbe2c8911585218a914458d08bd317a8c50f7a85c6f15d839b5e2e06f4"
+      },
+      "346-reference": {
+        "result": [
+          {
+            "text": "中",
+            "split": 1,
+            "expected": "UTF-PROBE 0 中 end",
+            "actual": "UTF-PROBE 0 中 end",
+            "reply": "回复中文😀"
+          },
+          {
+            "text": "中",
+            "split": 2,
+            "expected": "UTF-PROBE 1 中 end",
+            "actual": "UTF-PROBE 1 中 end",
+            "reply": "回复中文😀"
+          },
+          {
+            "text": "😀",
+            "split": 1,
+            "expected": "UTF-PROBE 2 😀 end",
+            "actual": "UTF-PROBE 2 😀 end",
+            "reply": "回复中文😀"
+          },
+          {
+            "text": "😀",
+            "split": 2,
+            "expected": "UTF-PROBE 3 😀 end",
+            "actual": "UTF-PROBE 3 😀 end",
+            "reply": "回复中文😀"
+          },
+          {
+            "text": "😀",
+            "split": 3,
+            "expected": "UTF-PROBE 4 😀 end",
+            "actual": "UTF-PROBE 4 😀 end",
+            "reply": "回复中文😀"
+          }
+        ],
+        "rea": "ev_7be04d533f3b6d5e886312447da82b70359d3699be7f0b47701643b8d35c442e"
+      },
+      "moss-before": {
+        "result": [
+          {
+            "text": "中",
+            "split": 1,
+            "expected": "UTF-PROBE 0 中 end",
+            "actual": "UTF-PROBE 0 ��� end",
+            "reply": "回复中文😀"
+          },
+          {
+            "text": "中",
+            "split": 2,
+            "expected": "UTF-PROBE 1 中 end",
+            "actual": "UTF-PROBE 1 �� end",
+            "reply": "回复中文😀"
+          },
+          {
+            "text": "😀",
+            "split": 1,
+            "expected": "UTF-PROBE 2 😀 end",
+            "actual": "UTF-PROBE 2 ���� end",
+            "reply": "回复中文😀"
+          },
+          {
+            "text": "😀",
+            "split": 2,
+            "expected": "UTF-PROBE 3 😀 end",
+            "actual": "UTF-PROBE 3 ��� end",
+            "reply": "回复中文😀"
+          },
+          {
+            "text": "😀",
+            "split": 3,
+            "expected": "UTF-PROBE 4 😀 end",
+            "actual": "UTF-PROBE 4 �� end",
+            "reply": "回复中文😀"
+          }
+        ],
+        "rea": "ev_edcb35ca2c7fb1f582f02b929939b25c64036f811f21de53c5bb37984efcb153"
+      },
+      "moss-after": {
+        "result": [
+          {
+            "text": "中",
+            "split": 1,
+            "expected": "UTF-PROBE 0 中 end",
+            "actual": "UTF-PROBE 0 中 end",
+            "reply": "回复中文😀"
+          },
+          {
+            "text": "中",
+            "split": 2,
+            "expected": "UTF-PROBE 1 中 end",
+            "actual": "UTF-PROBE 1 中 end",
+            "reply": "回复中文😀"
+          },
+          {
+            "text": "😀",
+            "split": 1,
+            "expected": "UTF-PROBE 2 😀 end",
+            "actual": "UTF-PROBE 2 😀 end",
+            "reply": "回复中文😀"
+          },
+          {
+            "text": "😀",
+            "split": 2,
+            "expected": "UTF-PROBE 3 😀 end",
+            "actual": "UTF-PROBE 3 😀 end",
+            "reply": "回复中文😀"
+          },
+          {
+            "text": "😀",
+            "split": 3,
+            "expected": "UTF-PROBE 4 😀 end",
+            "actual": "UTF-PROBE 4 😀 end",
+            "reply": "回复中文😀"
+          }
+        ],
+        "rea": "ev_97d0132d0958e0b455e7b0987b3e8259e0f49281290472150fd9529cb2222e56"
+      },
+      "guard-90": {
+        "result": {
+          "output": "{\"text\":\"����������\"}\n",
+          "diagnostic": "[stdout-guard] diagnostic �\n"
+        },
+        "rea": "ev_fcc492f9c234be0def0da4cf6a56f9c9adfcc94b9a86fe933aa78d8a74524138"
+      },
+      "guard-94": {
+        "result": {
+          "output": "{\"text\":\"中文😀\"}\n",
+          "diagnostic": "[stdout-guard] diagnostic �\n"
+        },
+        "rea": "ev_e459b7f5fbb27d388039f18f40558ee8204abdd5f122eaec8a3d1d37b5b31cdf"
+      },
+      "guard-moss": {
+        "result": {
+          "output": "{\"text\":\"中文😀\"}\n",
+          "diagnostic": "[stdout-guard] diagnostic �\n"
+        },
+        "rea": "ev_cf6c057d91ed14144ad9259835d58cd52a3bc1385d0bf59a9df6bd02be936f90"
+      },
+      "desktop": {
+        "result": {
+          "exit": 0,
+          "observed": [
+            "76f974fde8e87f6b47ffb9cf250e0897f998f68f4358172a823b117caf7dea4a"
+          ],
+          "expected": "76f974fde8e87f6b47ffb9cf250e0897f998f68f4358172a823b117caf7dea4a",
+          "bytes": 74100,
+          "ui": {
+            "reply": "回复中文😀",
+            "chars": 39900
+          }
+        },
+        "rea": "ev_cea941d284d2971e947d848f13fac2f57efcde834a098c657282a4638ad0d5fa"
+      }
+    }
+  },
+  "schemaKeys": {
+    "reference": {
+      "rea": "ev_137da6da4c07a35dc41dd948c03c933ec60bd0e87fb333b5db8e120417526fb1",
+      "ranges": [
+        {
+          "version": 89,
+          "branch": "key",
+          "offset": 11555491,
+          "bytes": 90,
+          "sha256": "6120b74a9b1848d67296f6353b85b580307e8f816c7c310ef74fe4c44fbf6876",
+          "prefix": "function key(q){",
+          "suffix": ";return _}"
+        },
+        {
+          "version": 89,
+          "branch": "call",
+          "offset": 11555467,
+          "bytes": 134,
+          "sha256": "ff83fb87b2445e6091fe6976565449b08313d7a336ef826b240e32535cb4bf17",
+          "prefix": "",
+          "suffix": "return Y}"
+        },
+        {
+          "version": 90,
+          "branch": "key",
+          "offset": 11594956,
+          "bytes": 91,
+          "sha256": "3b54bf75cb5acb5a06a3fbfee6cddecf81859c70eeb9b9e300b31b5afe1b30cd",
+          "prefix": "function key(q){",
+          "suffix": ";return _}"
+        },
+        {
+          "version": 90,
+          "branch": "call",
+          "offset": 11594932,
+          "bytes": 135,
+          "sha256": "ee928a56d884b19dfcc454cf83d96146a9d16f36e9f44bdee585bc72276c6ad7",
+          "prefix": "",
+          "suffix": "return Y}"
+        },
+        {
+          "version": 90,
+          "branch": "memo",
+          "offset": 11596300,
+          "bytes": 77,
+          "sha256": "6827abfa8e1960e682a5bdb2bda74376b279141fbe03a03d2de8251af10b7a3d",
+          "prefix": "",
+          "suffix": ""
+        },
+        {
+          "version": 90,
+          "branch": "store",
+          "offset": 11601171,
+          "bytes": 15,
+          "sha256": "89427ce3da6ac9605bbb0c1f5b3055fc604a9d69506deb758b2b8eca916171ee",
+          "prefix": "let ",
+          "suffix": ""
+        },
+        {
+          "version": 333,
+          "branch": "memo",
+          "offset": 327347202,
+          "bytes": 97,
+          "sha256": "52057646199cf276f65b1ec775706e2e9208ca3d8821ca56e240643b112b185d",
+          "prefix": "const serializer={",
+          "suffix": "}"
+        },
+        {
+          "version": 333,
+          "branch": "store",
+          "offset": 327346474,
+          "bytes": 22,
+          "sha256": "875dbf2138ca99bd10a04b9a9ad7f46d6cf6a11e42c89d1a7e520e5834b4a4ab",
+          "prefix": "let ",
+          "suffix": ""
+        },
+        {
+          "version": 333,
+          "branch": "key",
+          "offset": 327352883,
+          "bytes": 95,
+          "sha256": "0cffe414aaff09bf6741816b8731e622d81f4cf42db5cb89f1a25af175f86bd1",
+          "prefix": "function key(e,h){return ",
+          "suffix": "}"
+        }
+      ]
+    },
+    "cases": {
+      "89-reference-counted": {
+        "result": [
+          {
+            "name": "mcp__local__report",
+            "serial": 6,
+            "refs": [
+              "A",
+              "A",
+              "B",
+              "A",
+              "A",
+              "B"
+            ]
+          },
+          {
+            "name": "StructuredOutput",
+            "serial": 6,
+            "refs": [
+              "A",
+              "A",
+              "B",
+              "A",
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "rea": "ev_d9cb077f0e23c04a082bf5846816b030cacc121e7a5c2f5d7e9a88ab666368ed"
+      },
+      "90-reference-counted": {
+        "result": [
+          {
+            "name": "mcp__local__report",
+            "serial": 3,
+            "refs": [
+              "A",
+              "A",
+              "B",
+              "A",
+              "A",
+              "B"
+            ]
+          },
+          {
+            "name": "StructuredOutput",
+            "serial": 3,
+            "refs": [
+              "A",
+              "A",
+              "B",
+              "A",
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "rea": "ev_f087df876e90faa1fbd48ed7016a164a96fdc0024e3a625f186928dab140e518"
+      },
+      "333-reference-counted": {
+        "result": [
+          {
+            "name": "mcp__local__report",
+            "serial": 3,
+            "refs": [
+              "A",
+              "A",
+              "B",
+              "A",
+              "A",
+              "B"
+            ]
+          },
+          {
+            "name": "StructuredOutput",
+            "serial": 3,
+            "refs": [
+              "A",
+              "A",
+              "B",
+              "A",
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "rea": "ev_0f11c7e5aa44aafb4a615efebd9f4e445c04218dc0cf3a100035b7791449b919"
+      },
+      "moss-before-counted": {
+        "result": [
+          {
+            "name": "mcp__local__report",
+            "serial": 6,
+            "refs": [
+              "A",
+              "A",
+              "B",
+              "A",
+              "A",
+              "B"
+            ]
+          },
+          {
+            "name": "StructuredOutput",
+            "serial": 6,
+            "refs": [
+              "A",
+              "A",
+              "B",
+              "A",
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "rea": "ev_26348b5918a41f4ebb51c7920df605b916ae00b832d721a855312fb37e92e326"
+      },
+      "moss-after-counted": {
+        "result": [
+          {
+            "name": "mcp__local__report",
+            "serial": 3,
+            "refs": [
+              "A",
+              "A",
+              "B",
+              "A",
+              "A",
+              "B"
+            ]
+          },
+          {
+            "name": "StructuredOutput",
+            "serial": 3,
+            "refs": [
+              "A",
+              "A",
+              "B",
+              "A",
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "rea": "ev_e707d8127ed8861edf1544203d7bce203576242f81af94f079e5f306de7e3b22"
+      }
+    },
+    "localService": {
+      "346": {
+        "rea": "ev_92944f535e1ac7f2ffd05e7ab44a9f527ec436c41f35d6498a1d482030ebc675",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "city"
+          ]
+        },
+        "calls": [
+          {
+            "server": "yes",
+            "tool": "owntrue",
+            "args": {
+              "city": "北京"
+            }
+          },
+          {
+            "server": "yes",
+            "tool": "owntrue",
+            "args": {
+              "city": "上海"
+            }
+          }
+        ]
+      },
+      "moss": {
+        "rea": "ev_6a1951e5fb761196097014952f38165698e21fabfe274d3a64344f1eb2c79fd8",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "city"
+          ]
+        },
+        "calls": [
+          {
+            "server": "yes",
+            "tool": "owntrue",
+            "args": {
+              "city": "北京"
+            }
+          },
+          {
+            "server": "yes",
+            "tool": "owntrue",
+            "args": {
+              "city": "上海"
+            }
+          }
+        ]
+      },
+      "desktop": {
+        "rea": "ev_64c3e3a3155e2b1d80cae87f2198783f527af315c9f114a4a90646f5161e45db",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "city"
+          ]
+        },
+        "calls": [
+          {
+            "server": "yes",
+            "tool": "owntrue",
+            "args": {
+              "city": "北京"
+            }
+          },
+          {
+            "server": "yes",
+            "tool": "owntrue",
+            "args": {
+              "city": "上海"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "largeEdit": {
+    "88": {
+      "rea": "ev_bbf599444cb5e8899eba3cd83e7adfe486dd418576e8fcbc86790e85e2dba927",
+      "disk": {
+        "small": "first\nnew\n",
+        "largeBytes": 1073741834,
+        "prefix": "prefix old\n",
+        "tail": "tail\n",
+        "blocks": 16
+      },
+      "receipt": "<tool_use_error>File is too large to edit (1GB). Maximum editable file size is 1GB.</tool_use_error>"
+    },
+    "89": {
+      "rea": "ev_f5402286ee63970ddd9dac933a5fcf04bb7135cf2e691b1bd0d56327bed99e93",
+      "disk": {
+        "small": "first\nnew\n",
+        "largeBytes": 1073741834,
+        "prefix": "prefix old\n",
+        "tail": "tail\n",
+        "blocks": 16
+      },
+      "receipt": "<tool_use_error>File is too large to edit (1GB). Maximum editable file size is 1GB.</tool_use_error>"
+    },
+    "346": {
+      "rea": "ev_49c1b0c53968ce36eafe75ea1f3a3cb24d69352ddae6c86c55f65cb2dc28d839",
+      "disk": {
+        "small": "first\nnew\n",
+        "largeBytes": 1073741834,
+        "prefix": "prefix old\n",
+        "tail": "tail\n",
+        "blocks": 16
+      },
+      "receipt": "<tool_use_error>File is too large to edit (1GB). Maximum editable file size is 1GB.</tool_use_error>"
+    },
+    "moss": {
+      "rea": "ev_aaba1b996dcf48fa1980f148f24978ee8ca5175cfc3d132c3ca312d3d9c6f570",
+      "disk": {
+        "small": "first\nnew\n",
+        "largeBytes": 1073741834,
+        "prefix": "prefix old\n",
+        "tail": "tail\n",
+        "blocks": 16
+      },
+      "receipt": "<tool_use_error>File is too large to edit (1GB). Maximum editable file size is 1GB.</tool_use_error>"
+    },
+    "desktop": {
+      "rea": "ev_724934809a52bb2f2cc65baa559a3b281348067d4b250ed2c15d209ef600d5ac",
+      "disk": {
+        "small": "first\nnew\n",
+        "largeBytes": 1073741834,
+        "prefix": "prefix old\n",
+        "tail": "tail\n",
+        "blocks": 16
+      },
+      "receipt": "<tool_use_error>File is too large to edit (1GB). Maximum editable file size is 1GB.</tool_use_error>"
+    }
+  },
+  "jsonRetention": {
+    "reference": {
+      "rea": "ev_631f141c125c36ddd52ac6fab5bf8d2d2c892e32e1cdd1414f7b6824598dffb9",
+      "ranges": [
+        {
+          "version": 88,
+          "offset": 996843,
+          "bytes": 130,
+          "sha256": "d2741bd30fad186a9edc57948e4de6a382dbd4381b6ed7c78387e3b93c9f3036",
+          "constantOffset": 996749,
+          "constant": "rR5=8192",
+          "parse": "Wh7",
+          "cached": "Ph7",
+          "method": false
+        },
+        {
+          "version": 89,
+          "offset": 998514,
+          "bytes": 130,
+          "sha256": "e29c7b142a8fe25a01c1aaa0f779e64dae4ec9c7f2dd88adbbeb017d68d6a2a0",
+          "constantOffset": 998420,
+          "constant": "yS5=8192",
+          "parse": "XS7",
+          "cached": "MS7",
+          "method": false
+        },
+        {
+          "version": 333,
+          "offset": 314716796,
+          "bytes": 132,
+          "sha256": "0889090baa74251ba532d504282627ff9f235205c4f27e2fa0506c831f715aa3",
+          "constantOffset": 314716388,
+          "constant": "he=8192",
+          "parse": "re",
+          "cached": "ne",
+          "method": true
+        }
+      ]
+    },
+    "runs": {
+      "88": "ev_966ffa3e39e9917f6aa155cb9c9425714eaaafbaa0762330536d884b3a0e0be4",
+      "89": "ev_02926774e8a88b922e9e3e157b2df57b455a24a4b1048f7bce3c98fd6d008d85",
+      "333": "ev_2eb1f5d86016b77ddf28deab1c896b3b80b46ce67b47098f486f3b273154eb2d",
+      "moss": "ev_b702760c1d1783fe5ca2c87a807d772dbf3bfaf6c8e9400c6997d5ddd4aec154"
+    },
+    "cases": [
+      {
+        "char": "a",
+        "length": 8191,
+        "bytes": 8191,
+        "retained": true,
+        "same": true
+      },
+      {
+        "char": "a",
+        "length": 8192,
+        "bytes": 8192,
+        "retained": true,
+        "same": true
+      },
+      {
+        "char": "a",
+        "length": 8193,
+        "bytes": 8193,
+        "retained": false,
+        "same": false
+      },
+      {
+        "char": "a",
+        "length": 200000,
+        "bytes": 200000,
+        "retained": false,
+        "same": false
+      },
+      {
+        "char": "界",
+        "length": 8191,
+        "bytes": 24557,
+        "retained": true,
+        "same": true
+      },
+      {
+        "char": "界",
+        "length": 8192,
+        "bytes": 24560,
+        "retained": true,
+        "same": true
+      },
+      {
+        "char": "界",
+        "length": 8193,
+        "bytes": 24563,
+        "retained": false,
+        "same": false
+      },
+      {
+        "char": "界",
+        "length": 200000,
+        "bytes": 599984,
+        "retained": false,
+        "same": false
+      },
+      {
+        "char": "😀",
+        "length": 8191,
+        "bytes": 16373,
+        "retained": true,
+        "same": true
+      },
+      {
+        "char": "😀",
+        "length": 8192,
+        "bytes": 16376,
+        "retained": true,
+        "same": true
+      },
+      {
+        "char": "😀",
+        "length": 8193,
+        "bytes": 16377,
+        "retained": false,
+        "same": false
+      },
+      {
+        "char": "😀",
+        "length": 200000,
+        "bytes": 399992,
+        "retained": false,
+        "same": false
+      }
+    ]
+  },
+  "secondBatch": {
+    "编辑器标签、分组与跳转": [
+      3329,
+      3603,
+      3808,
+      3818,
+      3905,
+      4083,
+      4696,
+      6328,
+      7868,
+      8697,
+      8837,
+      9045
+    ],
+    "编辑器命令与链接": [
+      8074,
+      8556,
+      8705,
+      8988,
+      9164
+    ],
+    "终端绘制与重绘": [
+      99,
+      164,
+      222,
+      361,
+      411,
+      443,
+      683,
+      823,
+      1280,
+      1380,
+      1659,
+      1878,
+      2173,
+      2671,
+      2677,
+      3030,
+      3550,
+      3570,
+      5120,
+      5683,
+      7248,
+      7412,
+      7510,
+      7511
+    ],
+    "终端按键与协议": [
+      142,
+      254,
+      316,
+      510,
+      511,
+      611,
+      831,
+      1478,
+      3532,
+      7249,
+      7655
+    ],
+    "终端链接与剪贴板": [
+      185,
+      664,
+      1283,
+      1573,
+      1725,
+      1737,
+      2275,
+      3022
+    ],
+    "终端设置与状态指示": [
+      3300,
+      6902,
+      7239,
+      7250,
+      7253,
+      7796,
+      9069
+    ]
+  }
+}
