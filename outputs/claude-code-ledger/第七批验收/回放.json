@@ -1,0 +1,247 @@
+{
+  "base": "35c03aa2",
+  "platform": "macOS arm64",
+  "reaVersion": "7.1.0",
+  "static": [
+    {
+      "offset": 372681570,
+      "bytes": 118,
+      "sha256": "c19a38de7a48a341ccacaadf2a32e78a0432da61cb45d81b4cfad38faf05f968"
+    },
+    {
+      "offset": 372687786,
+      "bytes": 87,
+      "sha256": "8f4151c51b68767f82b48b0e35ddfbcc375f8edd271ada8269cbd7bd10478c05"
+    },
+    {
+      "offset": 358660538,
+      "bytes": 878,
+      "sha256": "321d130be939702c31115f00126a5446ef406740e5a0158fbc906af4ab5cc50e"
+    }
+  ],
+  "evidence": {
+    "mappingAndSdkInitialization": "ev_5e0b26a63908827fefc2efd780ad0e259c10f0e8ba80cd71c4d6e93b3d4d3a64",
+    "333-user": "ev_9d8f4202259323e60c4e9eb65b332e26f93eaf1f643a46a2763188138eb3a86a",
+    "333-dynamic": "ev_0c0a2ca9dcf913c76d755cab9f46d01fee0d5e46bb8dbf5480b6960f0702d041",
+    "333-sdk": "ev_1e57edcd379cc7e0e87576176e0d8accfd876c94d408db3799e44d43da2ad9bb",
+    "346-user": "ev_4eb5d126a47911f49ebd956ff722e4f6b5a61f3df95c59787148dd1edd678855",
+    "346-dynamic": "ev_9a6a5ae6a8fe476cff87b7dd2a6eb6481513c1cd0078ed3356459b16eac4f3f9",
+    "346-sdk": "ev_2c27b28b00e56d089852295ce70e3984ec4b52df44be89181450f3e0fc835a5e",
+    "346-plugin": "ev_0cea9fb38b6704825851fd0e5e20e7813c08545146f2729cf29990f2f11f7f90",
+    "346-http": "ev_8051d026ab86c9c608475677f402b2c63f8800fd82224f0cb5735d8a27acb45f",
+    "346-sse": "ev_72e488395d88a4726fdcc5ea3139cfab22bf76e7deed46946e828941fef2b18f"
+  },
+  "firstRequest": {
+    "333-user": [
+      "mcp__unset__owntrue",
+      "mcp__yes__default",
+      "mcp__yes__ownfalse",
+      "mcp__yes__owntrue"
+    ],
+    "333-dynamic": [
+      "mcp__unset__owntrue",
+      "mcp__yes__default",
+      "mcp__yes__owntrue"
+    ],
+    "333-sdk": [
+      "mcp__added__owntrue",
+      "mcp__unset__owntrue",
+      "mcp__yes__default",
+      "mcp__yes__owntrue"
+    ],
+    "346-user": [
+      "mcp__unset__owntrue",
+      "mcp__yes__default",
+      "mcp__yes__ownfalse",
+      "mcp__yes__owntrue"
+    ],
+    "346-dynamic": [
+      "mcp__unset__owntrue",
+      "mcp__yes__default",
+      "mcp__yes__owntrue"
+    ],
+    "346-sdk": [
+      "mcp__added__owntrue",
+      "mcp__unset__owntrue",
+      "mcp__yes__default",
+      "mcp__yes__owntrue"
+    ],
+    "346-plugin": [
+      "mcp__plugin_loadfixture_unset__owntrue",
+      "mcp__plugin_loadfixture_yes__default",
+      "mcp__plugin_loadfixture_yes__owntrue"
+    ],
+    "346-http": [
+      "mcp__unset__owntrue",
+      "mcp__yes__default",
+      "mcp__yes__owntrue"
+    ],
+    "346-sse": [
+      "mcp__unset__owntrue",
+      "mcp__yes__default",
+      "mcp__yes__owntrue"
+    ],
+    "moss-user": [
+      "mcp__unset__owntrue",
+      "mcp__yes__default",
+      "mcp__yes__ownfalse",
+      "mcp__yes__owntrue"
+    ],
+    "moss-dynamic": [
+      "mcp__unset__owntrue",
+      "mcp__yes__default",
+      "mcp__yes__owntrue"
+    ],
+    "moss-sdk": [
+      "mcp__added__owntrue",
+      "mcp__unset__owntrue",
+      "mcp__yes__default",
+      "mcp__yes__owntrue"
+    ],
+    "desktop-dynamic": [
+      "mcp__unset__owntrue",
+      "mcp__yes__default",
+      "mcp__yes__owntrue"
+    ],
+    "desktop-http": [
+      "mcp__unset__owntrue",
+      "mcp__yes__default",
+      "mcp__yes__owntrue"
+    ],
+    "desktop-sse": [
+      "mcp__unset__owntrue",
+      "mcp__yes__default",
+      "mcp__yes__owntrue"
+    ]
+  },
+  "loadedCall": {
+    "333-user": [
+      {
+        "server": "no",
+        "tool": "owntrue"
+      }
+    ],
+    "333-dynamic": [
+      {
+        "server": "no",
+        "tool": "owntrue"
+      }
+    ],
+    "333-sdk": [
+      {
+        "server": "no",
+        "tool": "owntrue"
+      }
+    ],
+    "346-user": [
+      {
+        "server": "no",
+        "tool": "owntrue"
+      }
+    ],
+    "346-dynamic": [
+      {
+        "server": "no",
+        "tool": "owntrue"
+      }
+    ],
+    "346-sdk": [
+      {
+        "server": "no",
+        "tool": "owntrue"
+      }
+    ],
+    "346-plugin": [
+      {
+        "server": "no",
+        "tool": "owntrue"
+      }
+    ],
+    "346-http": [
+      {
+        "server": "no",
+        "tool": "owntrue"
+      }
+    ],
+    "346-sse": [
+      {
+        "server": "no",
+        "tool": "owntrue"
+      }
+    ],
+    "moss-user": [
+      {
+        "server": "no",
+        "tool": "owntrue"
+      }
+    ],
+    "moss-dynamic": [
+      {
+        "server": "no",
+        "tool": "owntrue"
+      }
+    ],
+    "moss-sdk": [
+      {
+        "server": "no",
+        "tool": "owntrue"
+      }
+    ],
+    "desktop-dynamic": [
+      {
+        "server": "no",
+        "tool": "owntrue"
+      }
+    ],
+    "desktop-http": [
+      {
+        "server": "no",
+        "tool": "owntrue"
+      }
+    ],
+    "desktop-sse": [
+      {
+        "server": "no",
+        "tool": "owntrue"
+      }
+    ]
+  },
+  "appSelection": {
+    "app-selected": {
+      "savedAndReopenedAlwaysLoad": false,
+      "firstRequestOwnedTools": [
+        "ledger_default",
+        "ledger_ownfalse",
+        "ledger_owntrue"
+      ],
+      "result": "[{\"type\": \"text\", \"text\": \"default\"}]",
+      "serverCalls": [
+        {
+          "server": "no",
+          "tool": "default"
+        }
+      ]
+    },
+    "app-absent": {
+      "savedAndReopenedAlwaysLoad": false,
+      "firstRequestOwnedTools": [],
+      "result": "<tool_use_error>Error: No such tool available: ledger_default</tool_use_error>",
+      "serverCalls": []
+    }
+  },
+  "before-initial": [
+    "mcp__no__owntrue",
+    "mcp__unset__owntrue",
+    "mcp__yes__owntrue"
+  ],
+  "before-sdk-init": [
+    "mcp__no__owntrue",
+    "mcp__unset__owntrue",
+    "mcp__yes__owntrue"
+  ],
+  "releaseBinarySha256": {
+    "2.1.333": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12",
+    "2.1.346": "65f4f3b6c732e4207d2aec33a56242f7d56174de531c76ac7ac5af402dc62136"
+  },
+  "commit": "e35b4f89"
+}
