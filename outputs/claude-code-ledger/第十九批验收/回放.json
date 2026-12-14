@@ -1,0 +1,1362 @@
+{
+  "officialChangelogCommit": "893f3ddb7d81e4f69d56404760e73ce9845cf182",
+  "officialChangelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "scope": [
+    {
+      "row": 2934,
+      "id": "CC-247-4064c6ccc2",
+      "version": "2.1.247",
+      "sourceLines": [
+        7532
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Fixed first-run setup exiting with \"Unable to connect to Anthropic services\" when managed settings configure Claude apps gateway sign-in and Anthropic endpoints are unreachable"
+    },
+    {
+      "row": 2944,
+      "id": "CC-247-3271e922fe",
+      "version": "2.1.247",
+      "sourceLines": [
+        7542
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Changed Claude apps gateway sign-in requests to identify Claude Code (a `surface=claude_code` device-authorization parameter and a `claude-code/<version>` User-Agent)"
+    },
+    {
+      "row": 2970,
+      "id": "CC-248-344ccba370",
+      "version": "2.1.248",
+      "sourceLines": [
+        7483
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Fixed `/login` to a Claude apps gateway hanging when the managed-settings security approval dialog was required"
+    },
+    {
+      "row": 3014,
+      "id": "CC-251-a672400c8f",
+      "version": "2.1.251",
+      "sourceLines": [
+        7400
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Fixed Claude apps gateway sessions treating a stored Anthropic profile (e.g. a Console sign-in) as active: listing it in `/status` and retrying gateway 401s with it, though requests never use it"
+    },
+    {
+      "row": 3037,
+      "id": "CC-251-75f2fb6b3f",
+      "version": "2.1.251",
+      "sourceLines": [
+        7423
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Fixed the managed-settings approval prompt re-appearing after signing in again to the same Claude apps gateway when the settings are unchanged"
+    },
+    {
+      "row": 3134,
+      "id": "CC-257-1f5a93992d",
+      "version": "2.1.257",
+      "sourceLines": [
+        7331
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Fixed launching Claude Code after a Claude apps gateway expired or revoked your session: it now says the session ended and offers `/login` instead of reporting a network error"
+    },
+    {
+      "row": 3161,
+      "id": "CC-257-6586cf021b",
+      "version": "2.1.257",
+      "sourceLines": [
+        7358
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Changed Claude apps gateway sign-in and token refresh requests to verify the gateway's pinned TLS certificate, as the managed settings fetch already does"
+    },
+    {
+      "row": 3314,
+      "id": "CC-261-565ccdb785",
+      "version": "2.1.261",
+      "sourceLines": [
+        7119
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Changed a Claude apps gateway 403 on the managed settings load (at startup or after `/login`) to say Claude Code may not be enabled for the organization, instead of advising a new sign-in"
+    },
+    {
+      "row": 3315,
+      "id": "CC-261-2221f0a361",
+      "version": "2.1.261",
+      "sourceLines": [
+        7120
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Changed machines whose managed settings pin `forceLoginMethod: \"gateway\"` to ignore a leftover API key or claude.ai login and ask for `/login`; Bedrock, Vertex AI, and Foundry sessions are unaffected"
+    },
+    {
+      "row": 3368,
+      "id": "CC-265-f97d833aea",
+      "version": "2.1.265",
+      "sourceLines": [
+        7049
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Fixed `/login` showing \"no gateway URL is configured\" when re-run in a session that signed in to a Claude apps gateway set by managed settings"
+    },
+    {
+      "row": 3388,
+      "id": "CC-265-81a115b1dd",
+      "version": "2.1.265",
+      "sourceLines": [
+        7069
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Changed machines with `forceLoginGatewayUrl` in managed settings to be Claude apps gateway sessions from startup, like `forceLoginMethod: \"gateway\"`; a leftover claude.ai login or API key is not used"
+    },
+    {
+      "row": 3408,
+      "id": "CC-267-ba13f1505e",
+      "version": "2.1.267",
+      "sourceLines": [
+        6978
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Fixed `/login` on machines whose managed settings require Claude apps gateway sign-in: Esc now closes the dialog instead of doing nothing"
+    },
+    {
+      "row": 3445,
+      "id": "CC-268-15ca8af905",
+      "version": "2.1.268",
+      "sourceLines": [
+        6869
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Added the `gatewayInternalNetworks` managed setting, letting administrators allow `/login` to a Claude apps gateway on their organization's own public IPv4 block"
+    },
+    {
+      "row": 3798,
+      "id": "CC-274-193ee41786",
+      "version": "2.1.274",
+      "sourceLines": [
+        6540
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Improved Claude apps gateway sign-in rate limit errors: `/login` now explains the refusal, and the gateway log says which limit was hit and which setting to change"
+    },
+    {
+      "row": 3828,
+      "id": "CC-275-801f40af53",
+      "version": "2.1.275",
+      "sourceLines": [
+        6383
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Added the signed-in account to Claude apps gateway sign-in: when the gateway names it, you confirm it before the credential is saved, and `/status` shows it"
+    },
+    {
+      "row": 3874,
+      "id": "CC-275-352f4d5ee5",
+      "version": "2.1.275",
+      "sourceLines": [
+        6429
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Updated `/logout` for Claude apps gateway sign-ins to also end the session on gateways that advertise token revocation"
+    },
+    {
+      "row": 5224,
+      "id": "CC-295-1a62306190",
+      "version": "2.1.295",
+      "sourceLines": [
+        4742
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Added support for `forceLoginMethod: \"gateway\"` and `forceLoginGatewayUrl` in your own user settings on machines with no managed settings, so `/login` opens on that Claude apps gateway"
+    },
+    {
+      "row": 5353,
+      "id": "CC-296-026793338f",
+      "version": "2.1.296",
+      "sourceLines": [
+        4661
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Fixed a Claude apps gateway that serves `allowedProviders` with `\"gateway\"` locking out laptops that name that gateway in user settings"
+    },
+    {
+      "row": 5354,
+      "id": "CC-296-fed7d9a788",
+      "version": "2.1.296",
+      "sourceLines": [
+        4662
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Fixed a saved Claude apps gateway sign-in being ignored on machines whose managed settings set `forceLoginMethod` to `gateway` with no `forceLoginGatewayUrl` (regression in 2.1.295)"
+    },
+    {
+      "row": 5395,
+      "id": "CC-296-94fead2952",
+      "version": "2.1.296",
+      "sourceLines": [
+        4704
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Improved Claude Desktop's Code tab behind a Claude apps gateway: when a session can't start, including on a machine not set up for the gateway's `code` settings, the reason shows as a reply"
+    },
+    {
+      "row": 6218,
+      "id": "CC-316-dfba5569e7",
+      "version": "2.1.316",
+      "sourceLines": [
+        3655
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Fixed `claude auth login` refusing to run where managed settings require a Claude apps gateway; in a terminal it now shows the gateway sign-in"
+    },
+    {
+      "row": 6244,
+      "id": "CC-316-d9a9eec657",
+      "version": "2.1.316",
+      "sourceLines": [
+        3681
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "[VSCode] Added sign-in to a Claude apps gateway from the chat panel, with no terminal needed"
+    },
+    {
+      "row": 6308,
+      "id": "CC-317-d349e76f35",
+      "version": "2.1.317",
+      "sourceLines": [
+        3609
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Improved the startup error when a required Claude apps gateway can't be reached: it points to the network instead of a sign-in, and says when the gateway's TLS certificate can't be verified"
+    },
+    {
+      "row": 6415,
+      "id": "CC-319-c7ead686b5",
+      "version": "2.1.319",
+      "sourceLines": [
+        3324
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Added an optional `login_notice` setting to the Claude apps gateway that shows an operator-defined message on the gateway's browser verification page and on Claude Code's sign-in screen"
+    },
+    {
+      "row": 6539,
+      "id": "CC-319-ba1bb3d5a1",
+      "version": "2.1.319",
+      "sourceLines": [
+        3448
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "[VSCode] Improved the \"not signed in\" message behind a Claude apps gateway: it now looks like an error and has a Sign in link"
+    },
+    {
+      "row": 6623,
+      "id": "CC-321-c159f98f00",
+      "version": "2.1.321",
+      "sourceLines": [
+        3271
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Improved the Claude apps gateway's sign-in limit messages in Claude Code and on the `/device` page: they no longer name gateway settings, which the gateway's own log still names"
+    },
+    {
+      "row": 6703,
+      "id": "CC-323-0d38a1eebe",
+      "version": "2.1.323",
+      "sourceLines": [
+        2931
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Fixed sessions that kept failing after a Claude apps gateway sign-in expired: once you sign in again with `/login` in another terminal, they carry on at the next message"
+    },
+    {
+      "row": 7332,
+      "id": "CC-326-d6abd550b7",
+      "version": "2.1.326",
+      "sourceLines": [
+        2649
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "Improved the Claude apps gateway sign-in screens: the sign-in address is a link and `c` copies it"
+    },
+    {
+      "row": 8485,
+      "id": "CC-333-3dfb1c8db6",
+      "version": "2.1.333",
+      "sourceLines": [
+        1413
+      ],
+      "entry": "Claude apps gateway 账号与策略",
+      "official": "[VSCode] Added a Sign in link to the error shown when the Claude apps gateway no longer accepts your session"
+    },
+    {
+      "row": 2997,
+      "id": "CC-251-b79801a15d",
+      "version": "2.1.251",
+      "sourceLines": [
+        7383
+      ],
+      "entry": "Claude apps gateway 费用与身份遥测",
+      "official": "Added a Spend limit bar to `/usage` and a `rate_limits.spend_limit` status line field for developers behind a Claude apps gateway with spend limits"
+    },
+    {
+      "row": 3345,
+      "id": "CC-265-78c26ad26f",
+      "version": "2.1.265",
+      "sourceLines": [
+        7026
+      ],
+      "entry": "Claude apps gateway 费用与身份遥测",
+      "official": "Added `user.email` and `user.groups` to the telemetry Claude Desktop and Cowork send through a Claude apps gateway, matching terminal sessions"
+    },
+    {
+      "row": 3391,
+      "id": "CC-265-740807cf8e",
+      "version": "2.1.265",
+      "sourceLines": [
+        7072
+      ],
+      "entry": "Claude apps gateway 费用与身份遥测",
+      "official": "Changed Claude apps gateway sessions to export OpenTelemetry directly to a collector the gateway's managed settings name in `OTEL_EXPORTER_OTLP_ENDPOINT`, instead of through the gateway's relay; sessions without a named collector still use the relay"
+    },
+    {
+      "row": 3443,
+      "id": "CC-268-e75ee65afc",
+      "version": "2.1.268",
+      "sourceLines": [
+        6867
+      ],
+      "entry": "Claude apps gateway 费用与身份遥测",
+      "official": "Added to the Claude apps gateway: with `pricing:` set in `gateway.yaml`, signed-in Claude Code clients receive the same rates through managed settings, so `/cost` and telemetry match the spend meter"
+    },
+    {
+      "row": 3744,
+      "id": "CC-274-8533c08979",
+      "version": "2.1.274",
+      "sourceLines": [
+        6486
+      ],
+      "entry": "Claude apps gateway 费用与身份遥测",
+      "official": "Added `enduser.sub`, the IdP subject, to the telemetry Claude Desktop and Cowork send through a Claude apps gateway"
+    },
+    {
+      "row": 4404,
+      "id": "CC-284-d8e1a9696e",
+      "version": "2.1.284",
+      "sourceLines": [
+        5700
+      ],
+      "entry": "Claude apps gateway 费用与身份遥测",
+      "official": "Added dollar amounts to the Claude apps gateway spend limit in `/usage` and the status line (for example \"$271.40 / $500.00 spent this month\") when the gateway runs this version or later; the status line's `rate_limits.spend_limit` also gains `used_usd`, `limit_usd` and `period`"
+    },
+    {
+      "row": 5018,
+      "id": "CC-290-4741ad8639",
+      "version": "2.1.290",
+      "sourceLines": [
+        5153
+      ],
+      "entry": "Claude apps gateway 费用与身份遥测",
+      "official": "Fixed background commands, the agents view and daemon workers sending telemetry and a feature-flag request to Anthropic behind a Claude apps gateway when no managed settings on the machine force gateway login"
+    },
+    {
+      "row": 5248,
+      "id": "CC-295-242b978acc",
+      "version": "2.1.295",
+      "sourceLines": [
+        4767
+      ],
+      "entry": "Claude apps gateway 费用与身份遥测",
+      "official": "Fixed `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` hiding the Claude apps gateway spend limit in `/usage` and the status line. The spend limit request goes to the gateway the session is signed in to"
+    },
+    {
+      "row": 5299,
+      "id": "CC-295-840a532c5a",
+      "version": "2.1.295",
+      "sourceLines": [
+        4819
+      ],
+      "entry": "Claude apps gateway 费用与身份遥测",
+      "official": "Fixed the `claude_code.auth` OpenTelemetry login event not being emitted on Claude apps gateway sign-in. The event is exported when OpenTelemetry is configured on the machine or the session is already signed in to the gateway"
+    },
+    {
+      "row": 5424,
+      "id": "CC-299-737fa9d92d",
+      "version": "2.1.299",
+      "sourceLines": [
+        4471
+      ],
+      "entry": "Claude apps gateway 费用与身份遥测",
+      "official": "Added support for turning off the attribution block in Claude Desktop's Code tab: set `CLAUDE_CODE_ATTRIBUTION_HEADER=0` in the `env` of a Claude apps gateway's `code` policy"
+    },
+    {
+      "row": 5425,
+      "id": "CC-299-e753988244",
+      "version": "2.1.299",
+      "sourceLines": [
+        4472
+      ],
+      "entry": "Claude apps gateway 费用与身份遥测",
+      "official": "Added a field to the attribution block in Claude Code sessions behind a Claude apps gateway; remove the block with `CLAUDE_CODE_ATTRIBUTION_HEADER=0`"
+    },
+    {
+      "row": 5875,
+      "id": "CC-307-a37949d35b",
+      "version": "2.1.307",
+      "sourceLines": [
+        4085
+      ],
+      "entry": "Claude apps gateway 费用与身份遥测",
+      "official": "Fixed telemetry from Claude Desktop sessions behind a Claude apps gateway being rejected when `OTEL_EXPORTER_OTLP_HEADERS` is set"
+    },
+    {
+      "row": 6257,
+      "id": "CC-317-529e9d2d6e",
+      "version": "2.1.317",
+      "sourceLines": [
+        3558
+      ],
+      "entry": "Claude apps gateway 费用与身份遥测",
+      "official": "Added a daily record of each developer's IdP groups on Claude apps gateways with `admin:` set, kept for `admin.identity_retention_days`, which the cost report groups by"
+    },
+    {
+      "row": 6413,
+      "id": "CC-319-8ef6684a7f",
+      "version": "2.1.319",
+      "sourceLines": [
+        3322
+      ],
+      "entry": "Claude apps gateway 费用与身份遥测",
+      "official": "Added spend for today, this week and this month to `/usage` for developers behind a Claude apps gateway who have no spend limit, when the gateway runs this version or later"
+    },
+    {
+      "row": 6468,
+      "id": "CC-319-3520a01346",
+      "version": "2.1.319",
+      "sourceLines": [
+        3377
+      ],
+      "entry": "Claude apps gateway 费用与身份遥测",
+      "official": "Fixed a terminal whose Claude apps gateway sign-in had expired sending telemetry and managed-settings requests that the gateway refused and logged as `invalid_token`"
+    },
+    {
+      "row": 6507,
+      "id": "CC-319-28838d8eeb",
+      "version": "2.1.319",
+      "sourceLines": [
+        3416
+      ],
+      "entry": "Claude apps gateway 费用与身份遥测",
+      "official": "Improved the Claude apps gateway's spend limit error: it reads \"spend limit reached · resets Dec 1\", then `admin.blocked_message` if one is set"
+    },
+    {
+      "row": 6608,
+      "id": "CC-321-e7855ce7c1",
+      "version": "2.1.321",
+      "sourceLines": [
+        3256
+      ],
+      "entry": "Claude apps gateway 费用与身份遥测",
+      "official": "Fixed Claude Desktop not showing spend limit warnings behind a Claude apps gateway whose policy has no `code:` rules"
+    },
+    {
+      "row": 6634,
+      "id": "CC-321-258d6c4e45",
+      "version": "2.1.321",
+      "sourceLines": [
+        3282
+      ],
+      "entry": "Claude apps gateway 费用与身份遥测",
+      "official": "Improved the Claude apps gateway's spend limit error: the reset now shows in your local time, such as \"resets 4pm (America/Los_Angeles)\""
+    },
+    {
+      "row": 7437,
+      "id": "CC-327-7eb93939da",
+      "version": "2.1.327",
+      "sourceLines": [
+        2211
+      ],
+      "entry": "Claude apps gateway 费用与身份遥测",
+      "official": "Added support for naming a session's billing group with the `attributionProject` setting, for Claude apps gateways that set `admin.billing_group_tag`"
+    },
+    {
+      "row": 9536,
+      "id": "CC-346-7fad558449",
+      "version": "2.1.346",
+      "sourceLines": [
+        33
+      ],
+      "entry": "Claude apps gateway 费用与身份遥测",
+      "official": "Fixed an extra billed request at startup when `ANTHROPIC_AUTH_TOKEN` holds a Claude apps gateway token outside gateway mode; spend warnings in those sessions now wait for the first reply"
+    },
+    {
+      "row": 3159,
+      "id": "CC-257-be69180667",
+      "version": "2.1.257",
+      "sourceLines": [
+        7356
+      ],
+      "entry": "Claude apps gateway 模型目录与转发",
+      "official": "Changed `fable` and `best` in Claude apps gateway sessions to keep resolving to Fable 5 for now, since gateways not yet configured for Fable 5.1 reject it; pick Fable 5.1 in `/model` to use it"
+    },
+    {
+      "row": 4421,
+      "id": "CC-284-60c5b29420",
+      "version": "2.1.284",
+      "sourceLines": [
+        5717
+      ],
+      "entry": "Claude apps gateway 模型目录与转发",
+      "official": "Fixed Claude Desktop behind a Claude apps gateway offering no 1M context option: the gateway now marks each 1M-capable model for Desktop automatically"
+    },
+    {
+      "row": 5246,
+      "id": "CC-295-3f24d6c0af",
+      "version": "2.1.295",
+      "sourceLines": [
+        4765
+      ],
+      "entry": "Claude apps gateway 模型目录与转发",
+      "official": "Fixed Fable models listed in `availableModels` not appearing in the `/model` picker for sessions signed in to a Claude apps gateway; such a model now shows its built-in row in place of a `modelPicker` row added for the same model"
+    },
+    {
+      "row": 5316,
+      "id": "CC-295-70103fa8bc",
+      "version": "2.1.295",
+      "sourceLines": [
+        4837
+      ],
+      "entry": "Claude apps gateway 模型目录与转发",
+      "official": "Improved background requests behind a Claude apps gateway to use Haiku 4.5 instead of the session's model, falling back to the session's model where the gateway does not serve Haiku 4.5"
+    },
+    {
+      "row": 6282,
+      "id": "CC-317-3fd63d4faa",
+      "version": "2.1.317",
+      "sourceLines": [
+        3583
+      ],
+      "entry": "Claude apps gateway 模型目录与转发",
+      "official": "Fixed the Claude apps gateway hiding Amazon Bedrock's \"Input is too long.\" error, which left sessions failing every turn with \"upstream rejected the request\" instead of compacting"
+    },
+    {
+      "row": 6332,
+      "id": "CC-318-6aaba1ccd9",
+      "version": "2.1.318",
+      "sourceLines": [
+        3465
+      ],
+      "entry": "Claude apps gateway 模型目录与转发",
+      "official": "Added `assume_role` on `mantle` upstreams of the Claude apps gateway, for a role in another AWS account and for per-developer AWS cost attribution"
+    },
+    {
+      "row": 8244,
+      "id": "CC-332-f15d6edc2d",
+      "version": "2.1.332",
+      "sourceLines": [
+        1591
+      ],
+      "entry": "Claude apps gateway 模型目录与转发",
+      "official": "Changed the Claude apps gateway's built-in model list: Sonnet 5.5 replaces Sonnet 4.5 as its second model, and Claude Desktop starts on it where a policy allows no Opus 4.6"
+    },
+    {
+      "row": 3875,
+      "id": "CC-275-f6a8cab714",
+      "version": "2.1.275",
+      "sourceLines": [
+        6430
+      ],
+      "entry": "官方托管容器",
+      "official": "Changed hosted sessions to keep an unanswered permission prompt up after a container restart, instead of asking again"
+    },
+    {
+      "row": 6371,
+      "id": "CC-318-1e8a9d19e5",
+      "version": "2.1.318",
+      "sourceLines": [
+        3505
+      ],
+      "entry": "官方组织授权服务",
+      "official": "Fixed tokens from `setup-token` being refused at start on machines with `forceLoginOrgUUID`, when the token belongs to a permitted organization"
+    },
+    {
+      "row": 7361,
+      "id": "CC-326-f6fb1bed19",
+      "version": "2.1.326",
+      "sourceLines": [
+        2678
+      ],
+      "entry": "官方组织授权服务",
+      "official": "Changed auto mode for organizations with the Claude Code + Cowork HIPAA configuration: on a direct Anthropic API connection, the server-side classifier now checks actions, as for other organizations"
+    }
+  ],
+  "retainedLocalEntries": [
+    {
+      "row": 4116,
+      "id": "CC-281-5294176e98",
+      "official": "Fixed `--input-format stream-json` sessions (Agent SDK, VS Code extension) and scheduled cloud sessions failing every turn with an error when an earlier assistant message had plain-string content",
+      "sourceLines": [
+        6013
+      ]
+    },
+    {
+      "row": 3290,
+      "id": "CC-261-1af545ef3b",
+      "official": "Fixed SDK and cloud sessions ignoring a Stop or interrupt sent just after the first prompt, before the turn had started; the turn now stops instead of running to completion",
+      "sourceLines": [
+        7095
+      ]
+    },
+    {
+      "row": 5839,
+      "id": "CC-305-e380f53970",
+      "official": "Fixed cloud sessions and teammates not telling Claude when a compaction had to leave the oldest messages out of its summary to fit",
+      "sourceLines": [
+        4132
+      ]
+    },
+    {
+      "row": 6211,
+      "id": "CC-316-dcbfc5cc89",
+      "official": "Fixed shell commands being left running on macOS and Linux when Claude Code exits by itself, for example when credentials are refused or a cloud session is archived",
+      "sourceLines": [
+        3648
+      ]
+    },
+    {
+      "row": 8032,
+      "id": "CC-331-fbe511f8c8",
+      "official": "Fixed turns and subagents failing in cloud sessions, or timing out on long replies elsewhere, when a reply went silent while Claude was still thinking; Claude Code now tries the request once more",
+      "sourceLines": [
+        1661
+      ]
+    }
+  ],
+  "config": {
+    "row": 6372,
+    "commit": "fb944501",
+    "static": "ev_4b5f0508b72f49e64ee874276390ec368905172c6eda2cddbe28534ec5b91304",
+    "ranges": [
+      {
+        "version": "2.1.333",
+        "feature": "advice",
+        "offset": 318586477,
+        "bytes": 339,
+        "sha256": "935680d45acd131fbcf2c85edb7826101ccd001770f2a045202fae8296aecf14"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "guard",
+        "offset": 318557754,
+        "bytes": 745,
+        "sha256": "c7ae17a57abbb8655b1dac7ed3bdf47aa99a6433d60017108fe40b4d0ac01507"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "startup",
+        "offset": 333759036,
+        "bytes": 574,
+        "sha256": "d7ac8c95a010f7524447008538e8e2397d9a5b2324caa147cb0f57c61ad23faa"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "global-save",
+        "offset": 318559035,
+        "bytes": 54,
+        "sha256": "2009b9bac79bbd250eb7e036bb1c55c18e4a96cbf707e1794d5c02e5eeb0131f"
+      },
+      {
+        "version": "2.1.333",
+        "feature": "project-save",
+        "offset": 318593639,
+        "bytes": 54,
+        "sha256": "f569333098a6924f281255f25f225a422669ff608f9526255fc1bd9dc9f7dec2"
+      }
+    ],
+    "runs": {
+      "333-official2": {
+        "rea": "ev_4ed6fc836542744cfc297cec6e63a0ae8c0149017183e5924f7a0eb6d67d1166",
+        "cases": {
+          "valid-print": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 1,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "valid-list": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "valid-add": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": true,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "bad-print": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": true,
+            "corruptCopy": true
+          },
+          "bad-list": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": true,
+            "corruptCopy": true
+          },
+          "bad-add": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": true,
+            "corruptCopy": true
+          },
+          "bad-good-copy-print": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "bad-good-copy-list": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "bad-good-copy-add": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-print": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-list": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-add": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-ok-print": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 1,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "empty-ok-list": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "empty-ok-add": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": true,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          }
+        }
+      },
+      "346-official2": {
+        "rea": "ev_fcaa0c4172091e4b3f988f0ebdaeebcae5147ba5ecf3a8b181eff9226942c9b2",
+        "cases": {
+          "valid-print": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 1,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "valid-list": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "valid-add": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": true,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "bad-print": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": true,
+            "corruptCopy": true
+          },
+          "bad-list": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": true,
+            "corruptCopy": true
+          },
+          "bad-add": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": true,
+            "corruptCopy": true
+          },
+          "bad-good-copy-print": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "bad-good-copy-list": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "bad-good-copy-add": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-print": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-list": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-add": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-ok-print": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 1,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "empty-ok-list": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "empty-ok-add": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": true,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          }
+        }
+      },
+      "moss-before2": {
+        "rea": "ev_0385022b1b6007cf87b0685181a9789cfb923eb084a393b8f487c299f2b8b945",
+        "cases": {
+          "valid-print": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 1,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "valid-list": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "valid-add": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": true,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "bad-print": {
+            "exit": 1,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "bad-list": {
+            "exit": 1,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "bad-add": {
+            "exit": 1,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "bad-good-copy-print": {
+            "exit": 1,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "bad-good-copy-list": {
+            "exit": 1,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "bad-good-copy-add": {
+            "exit": 1,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-print": {
+            "exit": 1,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-list": {
+            "exit": 1,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-add": {
+            "exit": 1,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-ok-print": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 1,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "empty-ok-list": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "empty-ok-add": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": true,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          }
+        }
+      },
+      "moss-after2": {
+        "rea": "ev_a4b5f1f26c16b013ad9d7183581e7ff030f7b971bd397c5955809f7b2742d216",
+        "cases": {
+          "valid-print": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 1,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "valid-list": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "valid-add": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": true,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "bad-print": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": true,
+            "corruptCopy": true
+          },
+          "bad-list": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": true,
+            "corruptCopy": true
+          },
+          "bad-add": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": false,
+            "repairAdvice": true,
+            "corruptCopy": true
+          },
+          "bad-good-copy-print": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "bad-good-copy-list": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "bad-good-copy-add": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-print": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-list": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-good-copy-add": {
+            "exit": 1,
+            "unchanged": true,
+            "modelCalls": 0,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": true,
+            "restoreAdvice": true,
+            "repairAdvice": false,
+            "corruptCopy": true
+          },
+          "empty-ok-print": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 1,
+            "commandOutput": false,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "empty-ok-list": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": false,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          },
+          "empty-ok-add": {
+            "exit": 0,
+            "unchanged": false,
+            "modelCalls": 0,
+            "commandOutput": true,
+            "projectConfig": true,
+            "error": false,
+            "restoreAdvice": false,
+            "repairAdvice": false,
+            "corruptCopy": false
+          }
+        }
+      }
+    }
+  }
+}
