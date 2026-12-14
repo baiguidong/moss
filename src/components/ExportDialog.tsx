@@ -1,12 +1,10 @@
-import { join } from 'path';
 import React, { useCallback, useState } from 'react';
 import type { ExitState } from '../hooks/useExitOnCtrlCDWithKeybindings.js';
 import { useTerminalSize } from '../hooks/useTerminalSize.js';
 import { setClipboard } from '../ink/termio/osc.js';
 import { Box, Text } from '../ink.js';
 import { useKeybinding } from '../keybindings/useKeybinding.js';
-import { getCwd } from '../utils/cwd.js';
-import { writeFileSync_DEPRECATED } from '../utils/slowOperations.js';
+import { ExportFileExistsError, getExportFilePath, saveConversationExport } from '../utils/exportFile.js';
 import { ConfigurableShortcutHint } from './ConfigurableShortcutHint.js';
 import { Select } from './CustomSelect/select.js';
 import { Byline } from './design-system/Byline.js';
@@ -27,7 +25,7 @@ export function ExportDialog({
   defaultFilename,
   onDone
 }: ExportDialogProps): React.ReactNode {
-  const [, setSelectedOption] = useState<ExportOption | null>(null);
+  const [existingPath, setExistingPath] = useState<string | null>(null);
   const [filename, setFilename] = useState<string>(defaultFilename);
   const [cursorOffset, setCursorOffset] = useState<number>(defaultFilename.length);
   const [showFilenameInput, setShowFilenameInput] = useState(false);
@@ -38,7 +36,6 @@ export function ExportDialog({
   // Handle going back from filename input to option selection
   const handleGoBack = useCallback(() => {
     setShowFilenameInput(false);
-    setSelectedOption(null);
   }, []);
   const handleSelectOption = async (value: string): Promise<void> => {
     if (value === 'clipboard') {
@@ -50,23 +47,22 @@ export function ExportDialog({
         message: 'Conversation copied to clipboard'
       });
     } else if (value === 'file') {
-      setSelectedOption('file');
       setShowFilenameInput(true);
     }
   };
-  const handleFilenameSubmit = () => {
-    const finalFilename = filename.endsWith('.txt') ? filename : filename.replace(/\.[^.]+$/, '') + '.txt';
-    const filepath = join(getCwd(), finalFilename);
+  const saveFile = async (confirmedPath?: string) => {
     try {
-      writeFileSync_DEPRECATED(filepath, content, {
-        encoding: 'utf-8',
-        flush: true
-      });
+      const filepath = confirmedPath ?? getExportFilePath(filename);
+      await saveConversationExport(filepath, content, confirmedPath !== undefined);
       onDone({
         success: true,
         message: `Conversation exported to: ${filepath}`
       });
     } catch (error) {
+      if (error instanceof ExportFileExistsError) {
+        setExistingPath(error.filepath);
+        return;
+      }
       onDone({
         success: false,
         message: `Failed to export conversation: ${error instanceof Error ? error.message : 'Unknown error'}`
@@ -113,14 +109,27 @@ export function ExportDialog({
   // Use Settings context so 'n' key doesn't cancel (allows typing 'n' in filename input)
   useKeybinding('confirm:no', handleCancel, {
     context: 'Settings',
-    isActive: showFilenameInput
+    isActive: showFilenameInput && existingPath === null
   });
+  if (existingPath !== null) {
+    const changeName = () => setExistingPath(null);
+    return <Dialog title="Overwrite this file?" color="warning" onCancel={changeName}>
+      <Text>{existingPath}</Text>
+      <Select hideIndexes defaultFocusValue="rename" options={[
+        { label: 'No, change the name', value: 'rename' },
+        { label: 'Yes, overwrite', value: 'overwrite' },
+      ]} onCancel={changeName} onChange={(choice: 'rename' | 'overwrite') => {
+        if (choice === 'overwrite') void saveFile(existingPath);
+        else changeName();
+      }} />
+    </Dialog>;
+  }
   return <Dialog title="Export Conversation" subtitle="Select export method:" color="permission" onCancel={handleCancel} inputGuide={renderInputGuide} isCancelActive={!showFilenameInput}>
       {!showFilenameInput ? <Select options={options} onChange={handleSelectOption} onCancel={handleCancel} /> : <Box flexDirection="column">
           <Text>Enter filename:</Text>
           <Box flexDirection="row" gap={1} marginTop={1}>
             <Text>&gt;</Text>
-            <TextInput value={filename} onChange={setFilename} onSubmit={handleFilenameSubmit} focus={true} showCursor={true} columns={columns} cursorOffset={cursorOffset} onChangeCursorOffset={setCursorOffset} />
+            <TextInput value={filename} onChange={setFilename} onSubmit={() => void saveFile()} focus={true} showCursor={true} columns={columns} cursorOffset={cursorOffset} onChangeCursorOffset={setCursorOffset} />
           </Box>
         </Box>}
     </Dialog>;
