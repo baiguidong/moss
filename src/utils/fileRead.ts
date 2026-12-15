@@ -52,7 +52,7 @@ export function detectLineEndingsForString(content: string): LineEndingType {
  * detectLineEndings separately, which would each redo safeResolvePath +
  * readSync(4KB).
  */
-export function readFileSyncWithMetadata(filePath: string, intent?: 'edit' | 'write'): {
+export function readFileSyncWithMetadata(filePath: string, intent?: 'edit' | 'write', maxBytes?: number): {
   content: string
   encoding: BufferEncoding
   lineEndings: LineEndingType
@@ -74,7 +74,10 @@ export function readFileSyncWithMetadata(filePath: string, intent?: 'edit' | 'wr
       })
     }
   }
-  const bytes = fs.readFileBytesSync(resolvedPath, { regularFileOnly: !!intent })
+  const bytes = fs.readFileBytesSync(resolvedPath, {
+    regularFileOnly: !!intent || maxBytes !== undefined,
+    maxBytes,
+  })
   const encoding = textFileEncoding(bytes)
   if (intent) assertWritableText(bytes, encoding, intent)
   const raw = bytes.toString(encoding)
@@ -89,6 +92,6 @@ export function readFileSyncWithMetadata(filePath: string, intent?: 'edit' | 'wr
   }
 }
 
-export function readFileSync(filePath: string): string {
-  return readFileSyncWithMetadata(filePath).content
+export function readFileSync(filePath: string, maxBytes?: number): string {
+  return readFileSyncWithMetadata(filePath, undefined, maxBytes).content
 }

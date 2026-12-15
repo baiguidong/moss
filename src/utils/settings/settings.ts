@@ -196,13 +196,15 @@ export function parseSettingsFile(path: string): {
   }
 }
 
+export const MAX_SETTINGS_FILE_BYTES = 2 * 1024 * 1024
+
 function parseSettingsFileUncached(path: string): {
   settings: SettingsJson | null
   errors: ValidationError[]
 } {
   try {
     const { resolvedPath } = safeResolvePath(getFsImplementation(), path)
-    const content = readFileSync(resolvedPath)
+    const content = readFileSync(resolvedPath, MAX_SETTINGS_FILE_BYTES)
 
     if (content.trim() === '') {
       return { settings: {}, errors: [] }
@@ -432,7 +434,7 @@ export function updateSettingsForSource(
     if (!existingSettings) {
       let content: string | null = null
       try {
-        content = readFileSync(filePath)
+        content = readFileSync(filePath, MAX_SETTINGS_FILE_BYTES)
       } catch (e) {
         if (!isENOENT(e)) {
           throw e
@@ -876,7 +878,7 @@ export function rawSettingsContainsKey(key: string): boolean {
 
     try {
       const { resolvedPath } = safeResolvePath(getFsImplementation(), filePath)
-      const content = readFileSync(resolvedPath)
+      const content = readFileSync(resolvedPath, MAX_SETTINGS_FILE_BYTES)
       if (!content.trim()) {
         continue
       }
