@@ -1,0 +1,667 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 2730,
+      "id": "CC-238-a7b2de7504",
+      "version": "2.1.238",
+      "official": "MCP `headersHelper` in a project `.mcp.json`, and inline MCP servers in project or `--add-dir` agent files, now require that folder's trust dialog to have been accepted (also under `claude -p`)",
+      "lines": [
+        7785
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 2731,
+      "id": "CC-238-11e6f8b374",
+      "version": "2.1.238",
+      "official": "MCP `headersHelper` from a project `.mcp.json`, plugin, or agent file runs without inherited credential env vars; user, managed and claude.ai-scope helpers now run from the Claude config dir",
+      "lines": [
+        7786
+      ],
+      "status": "部分覆盖"
+    }
+  ],
+  "sessions": {
+    "346-ref": {
+      "rea": "ev_61fc27aca25983c1404d3dc28b685b0a0a30ac429b1ee7f47033ac2644eb3c4a",
+      "sample": {
+        "project": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/work",
+            "keys": [
+              "TEST_PUBLIC"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        },
+        "user": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/config",
+            "keys": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "MOSS_MODEL_AUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "GITHUB_TOKEN",
+              "OPENAI_API_KEY",
+              "TEST_PUBLIC",
+              "MOSS_TEST_TOKEN"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        },
+        "local": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/work",
+            "keys": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "MOSS_MODEL_AUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "GITHUB_TOKEN",
+              "OPENAI_API_KEY",
+              "TEST_PUBLIC",
+              "MOSS_TEST_TOKEN"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        }
+      }
+    },
+    "346-untrusted": {
+      "rea": "ev_93ff383537e544bc51b4729536b4cef2bc5717ffce986b9a2a0c8c60894918b6",
+      "sample": {
+        "project": {
+          "exit": 0,
+          "obs": {},
+          "listed": true
+        },
+        "user": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/config",
+            "keys": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "MOSS_MODEL_AUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "GITHUB_TOKEN",
+              "OPENAI_API_KEY",
+              "TEST_PUBLIC",
+              "MOSS_TEST_TOKEN"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        },
+        "local": {
+          "exit": 0,
+          "obs": {},
+          "listed": true
+        }
+      }
+    },
+    "346-matrix": {
+      "rea": "ev_83c19c9e7f0ff02a0f974443426704a60d5480ad1446781d294d4bc37b1eb1ba",
+      "sample": {
+        "project": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/work",
+            "keys": [
+              "TEST_PUBLIC",
+              "ANTHROPIC_BASE_URL",
+              "MOSS_MODEL_BASE_URL",
+              "AWS_REGION",
+              "NORMAL_NAME",
+              "MY_USERNAME",
+              "GIT_ASKPASS",
+              "DATABASE_URL",
+              "SAMPLE_ALIAS"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        },
+        "user": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/config",
+            "keys": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "MOSS_MODEL_AUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "GITHUB_TOKEN",
+              "OPENAI_API_KEY",
+              "TEST_PUBLIC",
+              "MOSS_TEST_TOKEN",
+              "ANTHROPIC_CUSTOM_HEADERS",
+              "ANTHROPIC_BASE_URL",
+              "CLAUDE_CODE_OAUTH_REFRESH_TOKEN",
+              "MOSS_MODEL_BASE_URL",
+              "AWS_ACCESS_KEY_ID",
+              "AWS_SESSION_TOKEN",
+              "AWS_REGION",
+              "MY_API_KEY",
+              "MY_APIKEY",
+              "MY_TOKEN",
+              "MY_PASSWORD",
+              "MY_SECRET",
+              "MY_CREDENTIALS",
+              "NORMAL_NAME",
+              "MY_KEY",
+              "MY_USERNAME",
+              "MY_AUTH",
+              "MY_PASS",
+              "MY_TOKEN_FILE",
+              "MY_TOKEN_PATH",
+              "MY_TOKEN_TTL",
+              "MY_TOKEN_TIMEOUT",
+              "MY_TOKEN_LENGTH",
+              "MY_SECRET_ALIAS",
+              "GH_TOKEN",
+              "GIT_ASKPASS",
+              "SSH_AUTH_SOCK",
+              "GOOGLE_APPLICATION_CREDENTIALS",
+              "NPM_TOKEN",
+              "DATABASE_URL",
+              "MY_SECRET_ID",
+              "MY_PUBLIC_KEY",
+              "MY_PRIVATE_KEY",
+              "SAMPLE_ALIAS"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        },
+        "local": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/work",
+            "keys": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "MOSS_MODEL_AUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "GITHUB_TOKEN",
+              "OPENAI_API_KEY",
+              "TEST_PUBLIC",
+              "MOSS_TEST_TOKEN",
+              "ANTHROPIC_CUSTOM_HEADERS",
+              "ANTHROPIC_BASE_URL",
+              "CLAUDE_CODE_OAUTH_REFRESH_TOKEN",
+              "MOSS_MODEL_BASE_URL",
+              "AWS_ACCESS_KEY_ID",
+              "AWS_SESSION_TOKEN",
+              "AWS_REGION",
+              "MY_API_KEY",
+              "MY_APIKEY",
+              "MY_TOKEN",
+              "MY_PASSWORD",
+              "MY_SECRET",
+              "MY_CREDENTIALS",
+              "NORMAL_NAME",
+              "MY_KEY",
+              "MY_USERNAME",
+              "MY_AUTH",
+              "MY_PASS",
+              "MY_TOKEN_FILE",
+              "MY_TOKEN_PATH",
+              "MY_TOKEN_TTL",
+              "MY_TOKEN_TIMEOUT",
+              "MY_TOKEN_LENGTH",
+              "MY_SECRET_ALIAS",
+              "GH_TOKEN",
+              "GIT_ASKPASS",
+              "SSH_AUTH_SOCK",
+              "GOOGLE_APPLICATION_CREDENTIALS",
+              "NPM_TOKEN",
+              "DATABASE_URL",
+              "MY_SECRET_ID",
+              "MY_PUBLIC_KEY",
+              "MY_PRIVATE_KEY",
+              "SAMPLE_ALIAS"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        }
+      }
+    },
+    "moss-ref": {
+      "rea": "ev_f6ac3981f8190372d21e3df8bfdf916805c3b913af3b12738ffae007016749f4",
+      "sample": {
+        "project": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/work",
+            "keys": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "MOSS_MODEL_AUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "GITHUB_TOKEN",
+              "OPENAI_API_KEY",
+              "TEST_PUBLIC",
+              "MOSS_TEST_TOKEN"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        },
+        "user": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/work",
+            "keys": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "MOSS_MODEL_AUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "GITHUB_TOKEN",
+              "OPENAI_API_KEY",
+              "TEST_PUBLIC",
+              "MOSS_TEST_TOKEN"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        },
+        "local": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/work",
+            "keys": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "MOSS_MODEL_AUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "GITHUB_TOKEN",
+              "OPENAI_API_KEY",
+              "TEST_PUBLIC",
+              "MOSS_TEST_TOKEN"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        }
+      }
+    },
+    "moss-untrusted": {
+      "rea": "ev_1587e99a624527062028617a18169714ce7dec47fc98191496252e364b0a7e83",
+      "sample": {
+        "project": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/work",
+            "keys": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "MOSS_MODEL_AUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "GITHUB_TOKEN",
+              "OPENAI_API_KEY",
+              "TEST_PUBLIC",
+              "MOSS_TEST_TOKEN"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        },
+        "user": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/work",
+            "keys": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "MOSS_MODEL_AUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "GITHUB_TOKEN",
+              "OPENAI_API_KEY",
+              "TEST_PUBLIC",
+              "MOSS_TEST_TOKEN"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        },
+        "local": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/work",
+            "keys": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "MOSS_MODEL_AUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "GITHUB_TOKEN",
+              "OPENAI_API_KEY",
+              "TEST_PUBLIC",
+              "MOSS_TEST_TOKEN"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        }
+      }
+    },
+    "moss-trustedfix": {
+      "rea": "ev_afa102124cbdbc0e0fe49e877e18f5e274163dae5f5aec29c3b2a19572d71371",
+      "sample": {
+        "project": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/work",
+            "keys": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "MOSS_MODEL_AUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "GITHUB_TOKEN",
+              "OPENAI_API_KEY",
+              "TEST_PUBLIC",
+              "MOSS_TEST_TOKEN"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        },
+        "user": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/work",
+            "keys": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "MOSS_MODEL_AUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "GITHUB_TOKEN",
+              "OPENAI_API_KEY",
+              "TEST_PUBLIC",
+              "MOSS_TEST_TOKEN"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        },
+        "local": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/work",
+            "keys": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "MOSS_MODEL_AUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "GITHUB_TOKEN",
+              "OPENAI_API_KEY",
+              "TEST_PUBLIC",
+              "MOSS_TEST_TOKEN"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        }
+      }
+    },
+    "moss-untrustedfix": {
+      "rea": "ev_16558c8cd794f37fe587fa57cbd4a1040bdcd1cafbf374078b27f79d1e9a30c0",
+      "sample": {
+        "project": {
+          "exit": 0,
+          "obs": {},
+          "listed": true
+        },
+        "user": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/work",
+            "keys": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "MOSS_MODEL_AUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "GITHUB_TOKEN",
+              "OPENAI_API_KEY",
+              "TEST_PUBLIC",
+              "MOSS_TEST_TOKEN"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        },
+        "local": {
+          "exit": 0,
+          "obs": {},
+          "listed": true
+        }
+      }
+    },
+    "moss-envfinal": {
+      "rea": "ev_c8a09316907bc661b1b645906decce74d8b3e3d96c71ad818ecf563b68645e98",
+      "sample": {
+        "project": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/work",
+            "keys": [
+              "TEST_PUBLIC"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        },
+        "user": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/config",
+            "keys": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "MOSS_MODEL_AUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "GITHUB_TOKEN",
+              "OPENAI_API_KEY",
+              "TEST_PUBLIC",
+              "MOSS_TEST_TOKEN"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        },
+        "local": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/work",
+            "keys": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "MOSS_MODEL_AUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "GITHUB_TOKEN",
+              "OPENAI_API_KEY",
+              "TEST_PUBLIC",
+              "MOSS_TEST_TOKEN"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        }
+      }
+    },
+    "moss-untrustedfinal": {
+      "rea": "ev_cc849fb06b644c0adda8c3f9360c20d4f64c284459628cc19f846bc5d6091573",
+      "sample": {
+        "project": {
+          "exit": 0,
+          "obs": {},
+          "listed": true
+        },
+        "user": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/config",
+            "keys": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "MOSS_MODEL_AUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "GITHUB_TOKEN",
+              "OPENAI_API_KEY",
+              "TEST_PUBLIC",
+              "MOSS_TEST_TOKEN"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        },
+        "local": {
+          "exit": 0,
+          "obs": {},
+          "listed": true
+        }
+      }
+    },
+    "moss-matrixfinal": {
+      "rea": "ev_4a9ee8db67caaeba26abfc2215d8d8eebca4819c095efbbb06ec4ed1233609d7",
+      "sample": {
+        "project": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/work",
+            "keys": [
+              "TEST_PUBLIC",
+              "ANTHROPIC_BASE_URL",
+              "MOSS_MODEL_BASE_URL",
+              "AWS_REGION",
+              "NORMAL_NAME",
+              "MY_USERNAME",
+              "GIT_ASKPASS",
+              "DATABASE_URL",
+              "SAMPLE_ALIAS"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        },
+        "user": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/config",
+            "keys": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "MOSS_MODEL_AUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "GITHUB_TOKEN",
+              "OPENAI_API_KEY",
+              "TEST_PUBLIC",
+              "MOSS_TEST_TOKEN",
+              "ANTHROPIC_CUSTOM_HEADERS",
+              "ANTHROPIC_BASE_URL",
+              "CLAUDE_CODE_OAUTH_REFRESH_TOKEN",
+              "MOSS_MODEL_BASE_URL",
+              "AWS_ACCESS_KEY_ID",
+              "AWS_SESSION_TOKEN",
+              "AWS_REGION",
+              "MY_API_KEY",
+              "MY_APIKEY",
+              "MY_TOKEN",
+              "MY_PASSWORD",
+              "MY_SECRET",
+              "MY_CREDENTIALS",
+              "NORMAL_NAME",
+              "MY_KEY",
+              "MY_USERNAME",
+              "MY_AUTH",
+              "MY_PASS",
+              "MY_TOKEN_FILE",
+              "MY_TOKEN_PATH",
+              "MY_TOKEN_TTL",
+              "MY_TOKEN_TIMEOUT",
+              "MY_TOKEN_LENGTH",
+              "MY_SECRET_ALIAS",
+              "GH_TOKEN",
+              "GIT_ASKPASS",
+              "SSH_AUTH_SOCK",
+              "GOOGLE_APPLICATION_CREDENTIALS",
+              "NPM_TOKEN",
+              "DATABASE_URL",
+              "MY_SECRET_ID",
+              "MY_PUBLIC_KEY",
+              "MY_PRIVATE_KEY",
+              "SAMPLE_ALIAS"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        },
+        "local": {
+          "exit": 0,
+          "obs": {
+            "cwd": "$root/work",
+            "keys": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "MOSS_MODEL_AUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "GITHUB_TOKEN",
+              "OPENAI_API_KEY",
+              "TEST_PUBLIC",
+              "MOSS_TEST_TOKEN",
+              "ANTHROPIC_CUSTOM_HEADERS",
+              "ANTHROPIC_BASE_URL",
+              "CLAUDE_CODE_OAUTH_REFRESH_TOKEN",
+              "MOSS_MODEL_BASE_URL",
+              "AWS_ACCESS_KEY_ID",
+              "AWS_SESSION_TOKEN",
+              "AWS_REGION",
+              "MY_API_KEY",
+              "MY_APIKEY",
+              "MY_TOKEN",
+              "MY_PASSWORD",
+              "MY_SECRET",
+              "MY_CREDENTIALS",
+              "NORMAL_NAME",
+              "MY_KEY",
+              "MY_USERNAME",
+              "MY_AUTH",
+              "MY_PASS",
+              "MY_TOKEN_FILE",
+              "MY_TOKEN_PATH",
+              "MY_TOKEN_TTL",
+              "MY_TOKEN_TIMEOUT",
+              "MY_TOKEN_LENGTH",
+              "MY_SECRET_ALIAS",
+              "GH_TOKEN",
+              "GIT_ASKPASS",
+              "SSH_AUTH_SOCK",
+              "GOOGLE_APPLICATION_CREDENTIALS",
+              "NPM_TOKEN",
+              "DATABASE_URL",
+              "MY_SECRET_ID",
+              "MY_PUBLIC_KEY",
+              "MY_PRIVATE_KEY",
+              "SAMPLE_ALIAS"
+            ],
+            "name": "sample"
+          },
+          "listed": true
+        }
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
