@@ -10696,7 +10696,7 @@ ipcMain.handle('agent:rewind-turn', async (_event, { sessionId, userMessageId } 
       }
 
       emitSessionMeta(sessionRecord);
-      emitSessionHistory(sessionRecord);
+      emitSessionHistory(sessionRecord, { replaceHistory: true });
       emitToRenderer('workspace:changed', {
         sessionId: sessionRecord.id,
         workspace: sessionRecord.workspace,
