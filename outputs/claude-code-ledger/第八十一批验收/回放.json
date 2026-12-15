@@ -1,0 +1,402 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 5108,
+      "id": "CC-292-8c09d38051",
+      "version": "2.1.292",
+      "official": "Fixed Grep and Glob reporting no matches when the file or folder they were given could not be read; Claude now retries once or tells you",
+      "lines": [
+        4965
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 5677,
+      "id": "CC-301-785d04bfc5",
+      "version": "2.1.301",
+      "official": "Fixed Grep and Glob reporting no matches when the search program failed unexpectedly before returning any results; they now return an error saying the search failed",
+      "lines": [
+        4323
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 6292,
+      "id": "CC-317-b16a160d17",
+      "version": "2.1.317",
+      "official": "Fixed Claude treating partial Grep and Glob results as complete when a search hit its time limit",
+      "lines": [
+        3593
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 948,
+      "id": "CC-139-4350fbf65c",
+      "version": "2.1.139",
+      "official": "Fixed Grep results not relativizing Windows drive-letter paths and count mode reporting wrong totals for single-file paths",
+      "lines": [
+        9825
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 3850,
+      "id": "CC-275-e24ebd94d2",
+      "version": "2.1.275",
+      "official": "Fixed Grep, Glob and @-file suggestions hanging or running out of memory on searches over the 20MB output cap, and system ripgrep reporting \"no matches\" instead of an error after a flood of warnings",
+      "lines": [
+        6405
+      ],
+      "status": "部分覆盖"
+    }
+  ],
+  "sessions": {
+    "346-search": {
+      "Grep-perm": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Search failed: ripgrep could not read the path it was given (permission denied, os error 13), so nothing was searched. This is not a \"no matches\" result. Tell the user that the path could not be read. Do not run a recursive search in the shell instead (for example grep -r, find or rg)."
+      },
+      "Glob-perm": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Search failed: ripgrep could not read the path it was given (permission denied, os error 13), so nothing was searched. This is not a \"no matches\" result. Tell the user that the path could not be read. Do not run a recursive search in the shell instead (for example grep -r, find or rg)."
+      },
+      "Grep-io": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Search failed: ripgrep could not read the path it was given (input/output error, os error 5), so nothing was searched. This is not a \"no matches\" result. Run the search once more. If it fails again, tell the user that the search is failing. Do not run a recursive search in the shell instead (for example grep -r, find or rg): it can also reach other files, which this tool is set to leave out."
+      },
+      "Grep-exit": {
+        "requests": 2,
+        "error": true,
+        "receipt": "The search failed, so this is not a \"no matches\" result: matches may exist. What happened to the search program (ripgrep) is not known, and no results were read. Run the search once more. If it fails again, tell the user that searches are failing. Do not run a recursive search in the shell instead (for example grep -r, find or rg): it can reach what this tool is set to leave out."
+      },
+      "Glob-exit": {
+        "requests": 2,
+        "error": true,
+        "receipt": "The search failed, so this is not a \"no matches\" result: matches may exist. What happened to the search program (ripgrep) is not known, and no results were read. Run the search once more. If it fails again, tell the user that searches are failing. Do not run a recursive search in the shell instead (for example grep -r, find or rg): it can reach what this tool is set to leave out."
+      },
+      "Grep-time": {
+        "requests": 2,
+        "error": false,
+        "receipt": "The search stopped before it finished, most likely at its time limit, so these results are incomplete: more matches may exist. Search a more specific path or pattern.\n\nFound 1 file\nfixture.txt"
+      },
+      "Glob-time": {
+        "requests": 2,
+        "error": false,
+        "receipt": "The search stopped before it finished, most likely at its time limit, so these results are incomplete: more matches may exist. Search a more specific path or pattern.\n\nfixture.txt"
+      },
+      "Grep-warn": {
+        "requests": 2,
+        "error": false,
+        "receipt": "No files found"
+      },
+      "Grep-no": {
+        "requests": 2,
+        "error": false,
+        "receipt": "No files found"
+      },
+      "Grep-ok": {
+        "requests": 2,
+        "error": false,
+        "receipt": "Found 1 file\nfixture.txt"
+      },
+      "Grep-count": {
+        "requests": 2,
+        "error": false,
+        "receipt": "fixture.txt:2\n\nFound 2 total occurrences across 1 file."
+      },
+      "Grep-bad": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Search failed — ripgrep rejected the pattern, glob, or file type without searching:\nrg: regex parse error:\n    (?:[NEEDLE)\n       ^\nerror: unclosed character class"
+      }
+    },
+    "moss-search": {
+      "Grep-perm": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search failed. The search did not complete; this does not mean there were no matches."
+      },
+      "Glob-perm": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search failed. The search did not complete; this does not mean there were no matches."
+      },
+      "Grep-io": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search failed. The search did not complete; this does not mean there were no matches."
+      },
+      "Grep-exit": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search failed. The search did not complete; this does not mean there were no matches."
+      },
+      "Glob-exit": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search failed. The search did not complete; this does not mean there were no matches."
+      },
+      "Grep-time": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search timed out (configured timeout 1s). The search did not complete; this does not mean there were no matches. Try a more specific path or pattern."
+      },
+      "Glob-time": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search timed out (configured timeout 1s). The search did not complete; this does not mean there were no matches. Try a more specific path or pattern."
+      },
+      "Grep-warn": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search exceeded its output limit. The search did not complete; this does not mean there were no matches."
+      },
+      "Grep-no": {
+        "requests": 2,
+        "error": false,
+        "receipt": "No files found"
+      },
+      "Grep-ok": {
+        "requests": 2,
+        "error": false,
+        "receipt": "Showing 1 of 1 matching files"
+      },
+      "Grep-count": {
+        "requests": 2,
+        "error": false,
+        "receipt": "fixture.txt:2"
+      },
+      "Grep-bad": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search failed. The search did not complete; this does not mean there were no matches."
+      }
+    },
+    "rg-root": {
+      "Grep-perm": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Search failed: ripgrep could not read the path it was given (permission denied, os error 13), so nothing was searched. This is not a \"no matches\" result. Tell the user that the path could not be read. Do not run a recursive search in the shell instead (for example grep -r, find or rg)."
+      },
+      "Glob-perm": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Search failed: ripgrep could not read the path it was given (permission denied, os error 13), so nothing was searched. This is not a \"no matches\" result. Tell the user that the path could not be read. Do not run a recursive search in the shell instead (for example grep -r, find or rg)."
+      },
+      "Grep-io": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Search failed: ripgrep could not read the path it was given (input/output error, os error 5), so nothing was searched. This is not a \"no matches\" result. Run the search once more. If it fails again, tell the user that the search is failing. Do not run a recursive search in the shell instead (for example grep -r, find or rg): it can also reach other files, which this tool is set to leave out."
+      },
+      "Grep-exit": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search failed. The search did not complete; this does not mean there were no matches."
+      },
+      "Glob-exit": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search failed. The search did not complete; this does not mean there were no matches."
+      },
+      "Grep-time": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search timed out (configured timeout 1s). The search did not complete; this does not mean there were no matches. Try a more specific path or pattern."
+      },
+      "Glob-time": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search timed out (configured timeout 1s). The search did not complete; this does not mean there were no matches. Try a more specific path or pattern."
+      },
+      "Grep-warn": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search exceeded its output limit. The search did not complete; this does not mean there were no matches."
+      },
+      "Grep-no": {
+        "requests": 2,
+        "error": false,
+        "receipt": "No files found"
+      },
+      "Grep-ok": {
+        "requests": 2,
+        "error": false,
+        "receipt": "Showing 1 of 1 matching files\nfixture.txt"
+      },
+      "Grep-count": {
+        "requests": 2,
+        "error": false,
+        "receipt": "fixture.txt:2\n\nShown: 2 matching lines across 1 files. Total: 2 matching lines across 1 files."
+      },
+      "Grep-bad": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search failed. The search did not complete; this does not mean there were no matches.\nrg: regex parse error:\n    (?:[NEEDLE)\n       ^\nerror: unclosed character class"
+      }
+    },
+    "346-unusual": {
+      "Grep-exit": {
+        "requests": 2,
+        "error": true,
+        "receipt": "The search failed, so this is not a \"no matches\" result: matches may exist. What happened to the search program (ripgrep) is not known, and no results were read. Run the search once more. If it fails again, tell the user that searches are failing. Do not run a recursive search in the shell instead (for example grep -r, find or rg): it can reach what this tool is set to leave out."
+      },
+      "Glob-exit": {
+        "requests": 2,
+        "error": true,
+        "receipt": "The search failed, so this is not a \"no matches\" result: matches may exist. What happened to the search program (ripgrep) is not known, and no results were read. Run the search once more. If it fails again, tell the user that searches are failing. Do not run a recursive search in the shell instead (for example grep -r, find or rg): it can reach what this tool is set to leave out."
+      },
+      "Grep-empty": {
+        "requests": 2,
+        "error": true,
+        "receipt": "The search failed, so this is not a \"no matches\" result: matches may exist. What happened to the search program (ripgrep) is not known, and no results were read. Run the search once more. If it fails again, tell the user that searches are failing. Do not run a recursive search in the shell instead (for example grep -r, find or rg): it can reach what this tool is set to leave out."
+      },
+      "Grep-signal": {
+        "requests": 2,
+        "error": false,
+        "receipt": "No files found"
+      },
+      "Grep-bad": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Search failed — ripgrep rejected the pattern, glob, or file type without searching:\nrg: regex parse error:\n    (?:[NEEDLE)\n       ^\nerror: unclosed character class"
+      },
+      "Grep-no": {
+        "requests": 2,
+        "error": false,
+        "receipt": "No files found"
+      }
+    },
+    "rg-exit": {
+      "Grep-exit": {
+        "requests": 2,
+        "error": true,
+        "receipt": "The search failed, so this is not a \"no matches\" result: matches may exist. What happened to the search program (ripgrep) is not known, and no results were read. Run the search once more. If it fails again, tell the user that searches are failing. Do not run a recursive search in the shell instead (for example grep -r, find or rg): it can reach what this tool is set to leave out."
+      },
+      "Glob-exit": {
+        "requests": 2,
+        "error": true,
+        "receipt": "The search failed, so this is not a \"no matches\" result: matches may exist. What happened to the search program (ripgrep) is not known, and no results were read. Run the search once more. If it fails again, tell the user that searches are failing. Do not run a recursive search in the shell instead (for example grep -r, find or rg): it can reach what this tool is set to leave out."
+      },
+      "Grep-empty": {
+        "requests": 2,
+        "error": true,
+        "receipt": "The search failed, so this is not a \"no matches\" result: matches may exist. What happened to the search program (ripgrep) is not known, and no results were read. Run the search once more. If it fails again, tell the user that searches are failing. Do not run a recursive search in the shell instead (for example grep -r, find or rg): it can reach what this tool is set to leave out."
+      },
+      "Grep-signal": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search failed. The search did not complete; this does not mean there were no matches."
+      },
+      "Grep-bad": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search failed. The search did not complete; this does not mean there were no matches.\nrg: regex parse error:\n    (?:[NEEDLE)\n       ^\nerror: unclosed character class"
+      },
+      "Grep-no": {
+        "requests": 2,
+        "error": false,
+        "receipt": "No files found"
+      }
+    },
+    "346-timed2": {
+      "Grep-time": {
+        "requests": 2,
+        "error": false,
+        "receipt": "The search stopped before it finished, most likely at its time limit, so these results are incomplete: more matches may exist. Search a more specific path or pattern.\n\nFound 1 file\nfixture.txt"
+      },
+      "Glob-time": {
+        "requests": 2,
+        "error": false,
+        "receipt": "The search stopped before it finished, most likely at its time limit, so these results are incomplete: more matches may exist. Search a more specific path or pattern.\n\nfixture.txt"
+      },
+      "Grep-none": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search timed out after 1 second. The search may have matched files but did not complete in time. Try searching a more specific path or pattern."
+      },
+      "Glob-none": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search timed out after 1 second. The search may have matched files but did not complete in time. Try searching a more specific path or pattern."
+      },
+      "Grep-torn": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search timed out after 1 second. The search may have matched files but did not complete in time. Try searching a more specific path or pattern."
+      },
+      "Glob-torn": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search timed out after 1 second. The search may have matched files but did not complete in time. Try searching a more specific path or pattern."
+      },
+      "Grep-count": {
+        "requests": 2,
+        "error": false,
+        "receipt": "The search stopped before it finished, most likely at its time limit, so these results are incomplete: more matches may exist. Search a more specific path or pattern.\n\nfixture.txt:2\n\nFound 2 total occurrences across 1 file."
+      },
+      "Grep-content": {
+        "requests": 2,
+        "error": false,
+        "receipt": "The search stopped before it finished, most likely at its time limit, so these results are incomplete: more matches may exist. Search a more specific path or pattern.\n\n1:NEEDLE NEEDLE\n2:NEEDLE"
+      }
+    },
+    "rg-complete": {
+      "Grep-time": {
+        "requests": 2,
+        "error": false,
+        "receipt": "The search stopped before it finished, most likely at its time limit, so these results are incomplete: more matches may exist. Search a more specific path or pattern.\n\nFound 1 file\nfixture.txt"
+      },
+      "Glob-time": {
+        "requests": 2,
+        "error": false,
+        "receipt": "The search stopped before it finished, most likely at its time limit, so these results are incomplete: more matches may exist. Search a more specific path or pattern.\n\nfixture.txt"
+      },
+      "Grep-none": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search timed out after 1 second. The search may have matched files but did not complete in time. Try searching a more specific path or pattern."
+      },
+      "Glob-none": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search timed out after 1 second. The search may have matched files but did not complete in time. Try searching a more specific path or pattern."
+      },
+      "Grep-torn": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search timed out after 1 second. The search may have matched files but did not complete in time. Try searching a more specific path or pattern."
+      },
+      "Glob-torn": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Ripgrep search timed out after 1 second. The search may have matched files but did not complete in time. Try searching a more specific path or pattern."
+      },
+      "Grep-count": {
+        "requests": 2,
+        "error": false,
+        "receipt": "The search stopped before it finished, most likely at its time limit, so these results are incomplete: more matches may exist. Search a more specific path or pattern.\n\nfixture.txt:2\n\nShown: 2 matching lines across 1 files."
+      },
+      "Grep-content": {
+        "requests": 2,
+        "error": false,
+        "receipt": "The search stopped before it finished, most likely at its time limit, so these results are incomplete: more matches may exist. Search a more specific path or pattern.\n\nfixture.txt:1:NEEDLE NEEDLE\nfixture.txt:2:NEEDLE"
+      }
+    },
+    "desktop-Grep-denied": {
+      "Grep-denied": {
+        "requests": 2,
+        "error": true,
+        "receipt": "Search failed: ripgrep could not read the path it was given (permission denied, os error 13), so nothing was searched. This is not a \"no matches\" result. Tell the user that the path could not be read. Do not run a recursive search in the shell instead (for example grep -r, find or rg)."
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
