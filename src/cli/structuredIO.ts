@@ -266,8 +266,8 @@ export class StructuredIO {
   private async processLine(
     line: string,
   ): Promise<StdinMessage | SDKMessage | undefined> {
-    // Skip empty lines (e.g. from double newlines in piped stdin)
-    if (!line) {
+    // Splitting on LF leaves a CR on blank lines from Windows hosts.
+    if (!line.trim()) {
       return undefined
     }
     try {
