@@ -3,6 +3,7 @@ import { once } from 'node:events';
 
 const recap = '已完成草稿，下一步是核对清单。';
 const history = [];
+const models = [];
 const summaries = [];
 const recapModels = [];
 let holdNext = false;
@@ -14,7 +15,10 @@ export async function onRequest(body, main, res) {
   if (!main && !isRecap) return;
   if (isRecap) recapModels.push(body.model);
   if (isRecap) summaries.push(text);
-  else history.push(text);
+  else {
+    history.push(text);
+    models.push(body.model);
+  }
   console.log('request', isRecap ? 'summary' : 'main', history.length, summaries.length);
   if (holdNext) {
     holdNext = false;
@@ -179,4 +183,19 @@ export async function testRestart({ page, capture }) {
   assert.match(summaries.at(-1), /重启后继续.*主对话回答8/);
   await capture('model');
   console.log('CDP PASS recap after model switch', recapModels);
+  await page.getByRole('button', { name: '关闭回顾' }).click();
+  await page.getByRole('button', { name: '从此处打开新会话' }).click();
+  await label('会话交互验收 (Fork)').first().waitFor();
+  await page.getByRole('button', { name: '选择模型：second-model' }).waitFor();
+  await field.fill('仅在分支中提交');
+  await field.press('Enter');
+  await label('主对话回答9').waitFor();
+  assert.deepEqual(models.slice(-2), ['test-model', 'second-model']);
+  assert.match(history.at(-1), /重启后继续.*主对话回答8.*仅在分支中提交/);
+  await capture('fork');
+  await label('会话交互验收').first().click();
+  await label('主对话回答9').waitFor({ state: 'hidden' });
+  await label('主对话回答8').waitFor();
+  assert.equal(await label('仅在分支中提交').count(), 0);
+  console.log('CDP PASS fork model, history and isolation');
 }
