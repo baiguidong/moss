@@ -1,8 +1,9 @@
 import { afterEach, expect, spyOn, test } from 'bun:test'
+import * as fs from 'fs'
 import * as fsp from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { getFsImplementation } from './fsOperations.js'
+import { getFsImplementation, MAX_UNSIZED_FILE_BYTES } from './fsOperations.js'
 
 const roots: string[] = []
 afterEach(async () => {
@@ -51,6 +52,41 @@ test('rejects directories, missing files and cancelled reads', async () => {
   await expect(getFsImplementation().readFileBytes(join(root, 'missing'), 10)).rejects.toThrow()
   const stop = new Error('stopped')
   await expect(getFsImplementation().readFileBytes(file, 10, AbortSignal.abort(stop))).rejects.toBe(stop)
+})
+
+test('sync and async edit reads bound data from files reporting size zero', async () => {
+  const { file } = await fixture('')
+  await fsp.writeFile(file, Buffer.alloc(MAX_UNSIZED_FILE_BYTES, 97))
+  const originalStat = fs.fstatSync
+  const originalOpen = fsp.open
+  const sync = spyOn(fs, 'fstatSync').mockImplementation(((fd: number) => {
+    const stats = originalStat(fd)
+    stats.size = 0
+    return stats
+  }) as typeof fs.fstatSync)
+  const asyncOpen = spyOn(fsp, 'open').mockImplementation(async (...args: Parameters<typeof fsp.open>) => {
+    const handle = await originalOpen(...args)
+    const stat = handle.stat.bind(handle)
+    handle.stat = (async () => {
+      const stats = await stat()
+      stats.size = 0
+      return stats
+    }) as typeof handle.stat
+    return handle
+  })
+  try {
+    const api = getFsImplementation()
+    const read = () => api.readFileBytes(file, 2 * MAX_UNSIZED_FILE_BYTES, undefined, { limitUnsized: true })
+    const readSync = () => api.readFileBytesSync(file, { regularFileOnly: true })
+    expect(readSync().length).toBe(MAX_UNSIZED_FILE_BYTES)
+    expect((await read()).length).toBe(MAX_UNSIZED_FILE_BYTES)
+    await fsp.appendFile(file, 'b')
+    expect(readSync).toThrow('File exceeds maxBytes limit')
+    await expect(read()).rejects.toMatchObject({ code: 'ERR_FILE_TOO_LARGE', maxBytes: MAX_UNSIZED_FILE_BYTES })
+  } finally {
+    sync.mockRestore()
+    asyncOpen.mockRestore()
+  }
 })
 
 test.skipIf(process.platform === 'win32')('a FIFO does not block the bounded read before its type is checked', async () => {

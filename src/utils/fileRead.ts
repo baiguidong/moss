@@ -74,7 +74,7 @@ export function readFileSyncWithMetadata(filePath: string, intent?: 'edit' | 'wr
       })
     }
   }
-  const bytes = fs.readFileBytesSync(resolvedPath)
+  const bytes = fs.readFileBytesSync(resolvedPath, { regularFileOnly: !!intent })
   const encoding = textFileEncoding(bytes)
   if (intent) assertWritableText(bytes, encoding, intent)
   const raw = bytes.toString(encoding)

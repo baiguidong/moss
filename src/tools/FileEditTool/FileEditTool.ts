@@ -17,7 +17,7 @@ import { getCwd } from '../../utils/cwd.js'
 import { logForDebugging } from '../../utils/debug.js'
 import { countLinesChanged } from '../../utils/diff.js'
 import { isEnvTruthy } from '../../utils/envUtils.js'
-import { isENOENT } from '../../utils/errors.js'
+import { getErrnoCode, isENOENT } from '../../utils/errors.js'
 import {
   FILE_NOT_FOUND_CWD_NOTE,
   findSimilarFile,
@@ -33,7 +33,7 @@ import {
 } from '../../utils/fileRead.js'
 import type { FileState } from '../../utils/fileStateCache.js'
 import { formatFileSize } from '../../utils/format.js'
-import { getFsImplementation } from '../../utils/fsOperations.js'
+import { getFsImplementation, MAX_UNSIZED_FILE_BYTES } from '../../utils/fsOperations.js'
 import { isInstructionFilename } from '../../utils/instructionFiles.js'
 import { logError } from '../../utils/log.js'
 import { expandPath } from '../../utils/path.js'
@@ -192,9 +192,16 @@ export const FileEditTool = buildTool({
     const fs = getFsImplementation()
 
     // Prevent OOM on multi-GB files.
+    const specialTarget = {
+      result: false as const,
+      message: `${file_path} exists but is not a regular file (a device, FIFO or socket). Edit only changes regular files.`,
+      errorCode: 16,
+    }
+    let unsized = true
     try {
       const stats = await fs.stat(fullFilePath)
       const { size } = stats
+      unsized = size === 0
       if (size > MAX_EDIT_FILE_SIZE) {
         return {
           result: false,
@@ -203,13 +210,7 @@ export const FileEditTool = buildTool({
           errorCode: 10,
         }
       }
-      if (!stats.isFile() && !stats.isDirectory()) {
-        return {
-          result: false,
-          message: `${file_path} exists but is not a regular file (a device, FIFO or socket). Edit only changes regular files.`,
-          errorCode: 16,
-        }
-      }
+      if (!stats.isFile() && !stats.isDirectory()) return specialTarget
     } catch (e) {
       if (!isENOENT(e)) {
         throw e
@@ -221,11 +222,24 @@ export const FileEditTool = buildTool({
     // and would fail with a wasted ENOENT when the file doesn't exist).
     let fileContent: string | null
     try {
-      const fileBuffer = await fs.readFileBytes(fullFilePath)
+      const fileBuffer = unsized
+        ? await fs.readFileBytes(fullFilePath, MAX_EDIT_FILE_SIZE, undefined, { limitUnsized: true })
+        : await fs.readFileBytes(fullFilePath)
       const encoding = textFileEncoding(fileBuffer)
       assertWritableText(fileBuffer, encoding)
       fileContent = fileBuffer.toString(encoding).replaceAll('\r\n', '\n')
     } catch (e) {
+      if (getErrnoCode(e) === 'ERR_NOT_REGULAR_FILE') return specialTarget
+      if (getErrnoCode(e) === 'ERR_FILE_TOO_LARGE') {
+        const zeroSize = e instanceof Error && 'maxBytes' in e && e.maxBytes === MAX_UNSIZED_FILE_BYTES
+        return {
+          result: false,
+          message: zeroSize
+            ? `File is too large to edit: it reports a size of 0 bytes and holds more than ${formatFileSize(MAX_UNSIZED_FILE_BYTES)}.`
+            : `File is too large to edit. Maximum editable file size is ${formatFileSize(MAX_EDIT_FILE_SIZE)}.`,
+          errorCode: 10,
+        }
+      }
       if (isENOENT(e)) {
         fileContent = null
       } else {

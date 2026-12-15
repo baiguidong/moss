@@ -15,6 +15,40 @@ import * as nodePath from 'path'
 import { getErrnoCode } from './errors.js'
 import { slowLogging } from './slowOperations.js'
 
+export const MAX_UNSIZED_FILE_BYTES = 10 * 1024 * 1024
+
+// Some virtual files report zero bytes but produce data until the reader stops.
+function readRegularFileBytesSync(path: string): Buffer {
+  const fd = fs.openSync(path, fs.constants.O_RDONLY | fs.constants.O_NONBLOCK)
+  try {
+    const stat = fs.fstatSync(fd)
+    if (!stat.isFile()) {
+      const directory = stat.isDirectory()
+      throw Object.assign(new Error(directory
+        ? 'EISDIR: illegal operation on a directory, read'
+        : 'Not a regular file (device, FIFO, or socket)'), {
+        path,
+        code: directory ? 'EISDIR' : 'ERR_NOT_REGULAR_FILE',
+      })
+    }
+    if (stat.size !== 0) return fs.readFileSync(fd)
+    let total = 0
+    const chunks: Buffer[] = []
+    while (total <= MAX_UNSIZED_FILE_BYTES) {
+      const chunk = Buffer.allocUnsafe(Math.min(65536, MAX_UNSIZED_FILE_BYTES + 8 - total))
+      const count = fs.readSync(fd, chunk, 0, chunk.length, null)
+      if (!count) return Buffer.concat(chunks, total)
+      total += count
+      chunks.push(chunk.subarray(0, count))
+    }
+    throw Object.assign(new Error('File exceeds maxBytes limit'), {
+      path, code: 'ERR_FILE_TOO_LARGE', maxBytes: MAX_UNSIZED_FILE_BYTES, size: total,
+    })
+  } finally {
+    fs.closeSync(fd)
+  }
+}
+
 /**
  * Simplified filesystem operations interface based on Node.js fs module.
  * Provides a subset of commonly used sync operations with type safety.
@@ -59,7 +93,7 @@ export type FsOperations = {
     },
   ): string
   /** Reads raw file bytes as Buffer */
-  readFileBytesSync(path: string): Buffer
+  readFileBytesSync(path: string, options?: { regularFileOnly: boolean }): Buffer
   /** Reads specified number of bytes from file start */
   readSync(
     path: string,
@@ -119,7 +153,7 @@ export type FsOperations = {
   createWriteStream(path: string): fs.WriteStream
   /** Reads raw file bytes. With maxBytes, requires a regular file and rejects
    *  overflow rather than returning a silently truncated file. */
-  readFileBytes(path: string, maxBytes?: number, signal?: AbortSignal): Promise<Buffer>
+  readFileBytes(path: string, maxBytes?: number, signal?: AbortSignal, options?: { limitUnsized: boolean }): Promise<Buffer>
 }
 
 /**
@@ -447,8 +481,9 @@ export const NodeFsOperations: FsOperations = {
     return fs.readFileSync(fsPath, { encoding: options.encoding })
   },
 
-  readFileBytesSync(fsPath) {
+  readFileBytesSync(fsPath, options) {
     using _ = slowLogging`fs.readFileBytesSync(${fsPath})`
+    if (options?.regularFileOnly) return readRegularFileBytesSync(fsPath)
     return fs.readFileSync(fsPath)
   },
 
@@ -575,7 +610,7 @@ export const NodeFsOperations: FsOperations = {
     return fs.createWriteStream(path)
   },
 
-  async readFileBytes(fsPath: string, maxBytes?: number, signal?: AbortSignal) {
+  async readFileBytes(fsPath: string, maxBytes?: number, signal?: AbortSignal, options?: { limitUnsized: boolean }) {
     signal?.throwIfAborted()
     if (maxBytes === undefined) {
       return readFilePromise(fsPath, { signal })
@@ -586,8 +621,17 @@ export const NodeFsOperations: FsOperations = {
     try {
       signal?.throwIfAborted()
       const stat = await handle.stat()
-      if (!stat.isFile()) throw new Error(`Cannot read non-regular file: ${fsPath}`)
-      const overflow = () => new Error(`File exceeds maximum read size (${maxBytes} bytes): ${fsPath}`)
+      if (!stat.isFile()) {
+        throw Object.assign(new Error(`Cannot read non-regular file: ${fsPath}`), {
+          code: stat.isDirectory() ? 'EISDIR' : 'ERR_NOT_REGULAR_FILE',
+        })
+      }
+      const unsized = options?.limitUnsized && stat.size === 0
+      if (unsized) maxBytes = Math.min(maxBytes, MAX_UNSIZED_FILE_BYTES)
+      const overflow = () => Object.assign(
+        new Error(`File exceeds maximum read size (${maxBytes} bytes): ${fsPath}`),
+        { code: 'ERR_FILE_TOO_LARGE', maxBytes },
+      )
       if (stat.size > maxBytes) throw overflow()
       const chunks: Buffer[] = []
       let total = 0
@@ -596,7 +640,7 @@ export const NodeFsOperations: FsOperations = {
       while (total <= maxBytes) {
         signal?.throwIfAborted()
         const buffer = Buffer.allocUnsafe(Math.min(64 * 1024, maxBytes - total + 1))
-        const { bytesRead } = await handle.read(buffer, 0, buffer.length, total)
+        const { bytesRead } = await handle.read(buffer, 0, buffer.length, unsized ? null : total)
         if (bytesRead === 0) break
         total += bytesRead
         if (total > maxBytes) throw overflow()
