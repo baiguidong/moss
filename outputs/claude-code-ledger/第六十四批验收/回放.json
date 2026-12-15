@@ -1,0 +1,173 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 1640,
+      "id": "CC-181-ff6847590c",
+      "version": "2.1.181",
+      "official": "Fixed `/recap` and conversation forks using the previous model immediately after a model switch",
+      "lines": [
+        8995
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 529,
+      "id": "CC-117-420f53a2f4",
+      "version": "2.1.117",
+      "official": "Advisor Tool (experimental): dialog now carries an \"experimental\" label, learn-more link, and startup notification when enabled; sessions no longer get stuck with \"Advisor tool result content could not be processed\" errors on every prompt and `/compact`",
+      "lines": [
+        10255
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1560,
+      "id": "CC-174-de369c04c9",
+      "version": "2.1.174",
+      "official": "Fixed the `/advisor` dialog pre-selecting a saved advisor model that is blocked by the `availableModels` allowlist",
+      "lines": [
+        9094
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2212,
+      "id": "CC-214-eedf20ab69",
+      "version": "2.1.214",
+      "official": "Fixed a spurious \"check your network\" warning that appeared while the advisor was thinking",
+      "lines": [
+        8371
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3111,
+      "id": "CC-257-853613dfed",
+      "version": "2.1.257",
+      "official": "Fixed sessions with an advisor model set missing the prompt cache on background requests (compaction, `/recap`, prompt suggestions) and re-sending the full conversation uncached each time",
+      "lines": [
+        7308
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3215,
+      "id": "CC-260-4602fc6b5e",
+      "version": "2.1.260",
+      "official": "Added a text form of `/advisor` (`/advisor`, `/advisor <model>`, `/advisor off`) for the desktop app, Remote Control, and other headless (`-p`/Agent SDK) sessions",
+      "lines": [
+        7156
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3360,
+      "id": "CC-265-92fb6c16d9",
+      "version": "2.1.265",
+      "official": "Fixed the advisor tool and its instructions being re-decided per request from the request's model; the decision is now made once and announced in the conversation when it changes",
+      "lines": [
+        7041
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3705,
+      "id": "CC-273-e4f72cccb2",
+      "version": "2.1.273",
+      "official": "Fixed the context meter and auto-compact counting advisor-tool turns at roughly twice their real context size, which made auto-compact fire at about half the real window",
+      "lines": [
+        6606
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4021,
+      "id": "CC-280-b0d9f2890d",
+      "version": "2.1.280",
+      "official": "Fixed conversations with the advisor on failing every turn with API Error 400 \"Input tag 'advisor_20260301'\" behind a proxy or gateway that doesn't support it; the request now retries without it",
+      "lines": [
+        6198
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4105,
+      "id": "CC-281-977b34079e",
+      "version": "2.1.281",
+      "official": "Fixed sessions with an earlier advisor result the API could no longer read failing one request every turn and repeatedly losing earlier reasoning; the history is now repaired once",
+      "lines": [
+        6002
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5266,
+      "id": "CC-295-897eb36705",
+      "version": "2.1.295",
+      "official": "Fixed the `/advisor` dialog showing a checkmark on a saved advisor model that is no longer available; it now opens on \"No advisor\"",
+      "lines": [
+        4785
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5592,
+      "id": "CC-300-59b9e5ee9c",
+      "version": "2.1.300",
+      "official": "Added `/advisor` on Claude Platform on AWS; no advisor runs until you pick one with `/advisor`, `advisorModel` or `--advisor`, and `CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1` turns it off",
+      "lines": [
+        4372
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8412,
+      "id": "CC-333-0dc1151a35",
+      "version": "2.1.333",
+      "official": "Fixed background requests such as prompt suggestions, `/btw` and `/recap` sometimes consulting the advisor on Opus 4.8, Sonnet 5.5 and later models",
+      "lines": [
+        1340
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9101,
+      "id": "CC-337-1c816c613a",
+      "version": "2.1.337",
+      "official": "Fixed conversations failing on every message when the API rejected the advisor's model; the request now retries without the advisor",
+      "lines": [
+        550
+      ],
+      "status": "范围外"
+    }
+  ],
+  "sessions": {
+    "platform": "macOS arm64",
+    "mode": "Electron CDP, local loopback fixture",
+    "steps": [
+      "recap",
+      "queued",
+      "restored",
+      "stopped",
+      "restart",
+      "model",
+      "fork"
+    ],
+    "mainRequests": 9,
+    "recapRequests": 5,
+    "recapModels": [
+      "test-model",
+      "test-model",
+      "test-model",
+      "test-model",
+      "second-model"
+    ],
+    "forkModel": "second-model",
+    "cancelled": 4
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
