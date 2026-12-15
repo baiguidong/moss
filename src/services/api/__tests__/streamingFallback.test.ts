@@ -124,6 +124,16 @@ async function runQuery(
 }
 
 describe('independent stream recovery policy', () => {
+  test.each(['max_tokens', 'model_context_window_exceeded'])(
+    'non-streaming %s keeps the recovered reply before the continuation signal',
+    async stop_reason => {
+      const result = await runQuery({}, sse([]), Response.json({ ...responseMessage, stop_reason }))
+      expect(result.fallbacks).toBe(1)
+      expect(result.assistants).toHaveLength(2)
+      expect(result.assistants[0]?.message.content).toEqual(responseMessage.content)
+      expect(result.assistants[1]?.apiError).toBe('max_output_tokens')
+    },
+  )
   const stop = { type: 'content_block_stop', index: 0 }
   test('a missing tool id triggers recovery before emitting an unpairable tool call', async () => {
     const result = await runQuery({}, sse([

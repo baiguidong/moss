@@ -636,6 +636,41 @@ export function assistantMessageToMessageParam(
   }
 }
 
+function outputLimitError(
+  stopReason: BetaStopReason | null,
+  maxOutputTokens: number,
+  outputTokens: number,
+  capped = false,
+) {
+  if (stopReason === 'max_tokens') {
+    logEvent('tengu_max_tokens_reached', {
+      max_tokens: maxOutputTokens,
+    })
+    return createAssistantAPIErrorMessage({
+      content: capped
+        ? `${API_ERROR_MESSAGE_PREFIX}: Claude's response exceeded the ${maxOutputTokens} output token maximum for a request sent without streaming. The CLAUDE_CODE_MAX_OUTPUT_TOKENS environment variable cannot raise this limit.`
+        : `${API_ERROR_MESSAGE_PREFIX}: Claude's response exceeded the ${maxOutputTokens} output token maximum. To configure this behavior, set the CLAUDE_CODE_MAX_OUTPUT_TOKENS environment variable.`,
+      apiError: 'max_output_tokens',
+      error: 'max_output_tokens',
+    })
+  }
+
+  if (stopReason === 'model_context_window_exceeded') {
+    logEvent('tengu_context_window_exceeded', {
+      max_tokens: maxOutputTokens,
+      output_tokens: outputTokens,
+    })
+    // Reuse the max_output_tokens recovery path — from the model's
+    // perspective, both mean "response was cut off, continue from
+    // where you left off."
+    return createAssistantAPIErrorMessage({
+      content: `${API_ERROR_MESSAGE_PREFIX}: The model has reached its context window limit.`,
+      apiError: 'max_output_tokens',
+      error: 'max_output_tokens',
+    })
+  }
+}
+
 export type Options = {
   plainConversation?: boolean
   /** Host-owned allowance for one logical request and its protocol recovery. */
@@ -2155,33 +2190,8 @@ async function* queryModel(
               yield refusalMessage
             }
 
-            if (stopReason === 'max_tokens') {
-              logEvent('tengu_max_tokens_reached', {
-                max_tokens: maxOutputTokens,
-              })
-              yield createAssistantAPIErrorMessage({
-                content: `${API_ERROR_MESSAGE_PREFIX}: Claude's response exceeded the ${
-                  maxOutputTokens
-                } output token maximum. To configure this behavior, set the CLAUDE_CODE_MAX_OUTPUT_TOKENS environment variable.`,
-                apiError: 'max_output_tokens',
-                error: 'max_output_tokens',
-              })
-            }
-
-            if (stopReason === 'model_context_window_exceeded') {
-              logEvent('tengu_context_window_exceeded', {
-                max_tokens: maxOutputTokens,
-                output_tokens: usage.output_tokens,
-              })
-              // Reuse the max_output_tokens recovery path — from the model's
-              // perspective, both mean "response was cut off, continue from
-              // where you left off."
-              yield createAssistantAPIErrorMessage({
-                content: `${API_ERROR_MESSAGE_PREFIX}: The model has reached its context window limit.`,
-                apiError: 'max_output_tokens',
-                error: 'max_output_tokens',
-              })
-            }
+            const limitError = outputLimitError(stopReason, maxOutputTokens, usage.output_tokens)
+            if (limitError) yield limitError
             break
           }
           case 'message_stop':
@@ -2497,6 +2507,8 @@ async function* queryModel(
       recordAssistantResponse(m)
       fallbackMessage = m
       yield m
+      const limitError = fallbackLimitError(result, maxOutputTokens)
+      if (limitError) yield limitError
     } finally {
       clearStreamIdleTimers()
     }
@@ -2595,6 +2607,8 @@ async function* queryModel(
         recordAssistantResponse(m)
         fallbackMessage = m
         yield m
+        const limitError = fallbackLimitError(result, maxOutputTokens)
+        if (limitError) yield limitError
 
         // Continue to success logging below
       } catch (fallbackError) {
@@ -3398,6 +3412,15 @@ export async function queryWithModel({
 // The SDK's 21333-token cap is derived from 10min × 128k tokens/hour, but we
 // bypass it by setting a client-level timeout, so we can cap higher.
 export const MAX_NON_STREAMING_TOKENS = 64_000
+
+function fallbackLimitError(message: BetaMessage, requested: number) {
+  return outputLimitError(
+    message.stop_reason,
+    Math.min(requested, MAX_NON_STREAMING_TOKENS),
+    message.usage?.output_tokens ?? 0,
+    requested > MAX_NON_STREAMING_TOKENS,
+  )
+}
 
 /**
  * Adjusts thinking budget when max_tokens is capped for non-streaming fallback.
