@@ -1,0 +1,1039 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 1043,
+      "id": "CC-142-8bdd617256",
+      "version": "2.1.142",
+      "official": "Fixed background agents crash-looping when the Claude-in-Chrome extension is connected without a shared tab",
+      "lines": [
+        9689
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1300,
+      "id": "CC-154-40c1c2b419",
+      "version": "2.1.154",
+      "official": "Claude in Chrome: pick which connected browser to use via `/chrome` → \"Select browser…\", or in-chat when a browser action runs with multiple connected",
+      "lines": [
+        9383
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1808,
+      "id": "CC-198-b57b9bfe00",
+      "version": "2.1.198",
+      "official": "Claude in Chrome is now generally available",
+      "lines": [
+        8763
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1859,
+      "id": "CC-199-9ad4da9f1b",
+      "version": "2.1.199",
+      "official": "Fixed Claude in Chrome repeatedly opening the reconnect page when sessions run from different builds or config directories",
+      "lines": [
+        8754
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2100,
+      "id": "CC-211-e87c123e96",
+      "version": "2.1.211",
+      "official": "Fixed a startup hang when the Claude in Chrome extension is enabled but Chrome is not running",
+      "lines": [
+        8445
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2108,
+      "id": "CC-211-2859c1c8b9",
+      "version": "2.1.211",
+      "official": "Fixed Claude in Chrome setup pages failing to open in the browser on Windows",
+      "lines": [
+        8453
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2375,
+      "id": "CC-221-b3da0bab05",
+      "version": "2.1.221",
+      "official": "Changed Claude in Chrome to close the browser tabs it opens once it no longer needs them",
+      "lines": [
+        8185
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2785,
+      "id": "CC-239-052a1d7a21",
+      "version": "2.1.239",
+      "official": "Claude in Chrome: `/clear` now closes the session's Chrome tab group, and empty groups are closed on `/resume` and when Claude Code exits",
+      "lines": [
+        7739
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2829,
+      "id": "CC-243-c061a332b3",
+      "version": "2.1.243",
+      "official": "Fixed Claude in Chrome losing its connection to Claude Code after an auto-update cleaned up the version it was set up with; the native host now launches via the stable `claude` launcher",
+      "lines": [
+        7653
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4077,
+      "id": "CC-280-a69c724bb4",
+      "version": "2.1.280",
+      "official": "[VSCode] Added a Claude in Chrome dialog (extension status, the install, reconnect and permissions pages, the enabled-by-default setting), opened from the panel menu or by typing `/chrome`",
+      "lines": [
+        6254
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4559,
+      "id": "CC-285-11199ad2fa",
+      "version": "2.1.285",
+      "official": "Improved Claude in Chrome: the native host now reports your computer's name, so connected browsers can be labeled by computer instead of \"Browser 1\" / \"Browser 2\"",
+      "lines": [
+        5627
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4593,
+      "id": "CC-285-a4868c704c",
+      "version": "2.1.285",
+      "official": "Changed `/config chrome=true` to direct you to the /config panel instead of enabling Claude in Chrome by default; `/config chrome=false` still turns it off when it was on",
+      "lines": [
+        5661
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4709,
+      "id": "CC-287-211a55075c",
+      "version": "2.1.287",
+      "official": "Fixed the Claude in Chrome browser picker showing a JSON parse error when Chrome could not be reached",
+      "lines": [
+        5371
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4795,
+      "id": "CC-287-cc6d72aff7",
+      "version": "2.1.287",
+      "official": "[VSCode] Changed the Claude in Chrome \"Enabled by default\" switch to also connect the editor's own sessions, which still ask before browser actions",
+      "lines": [
+        5457
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4977,
+      "id": "CC-290-043ae6977b",
+      "version": "2.1.290",
+      "official": "Fixed `/chrome` \"Reconnect extension\" not restoring browser tools after a failed Chrome connection, and added an explanation when it can't (anthropics/claude-code#98135)",
+      "lines": [
+        5112
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5016,
+      "id": "CC-290-bbe70fc4eb",
+      "version": "2.1.290",
+      "official": "Fixed Claude in Chrome's browser picker showing a message meant for Claude when the chosen browser is no longer connected, and the VS Code dialog's list going stale after a switch",
+      "lines": [
+        5151
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5172,
+      "id": "CC-293-4e0817c214",
+      "version": "2.1.293",
+      "official": "Fixed `/tui` disconnecting Claude in Chrome in a session started with `--chrome`, and ignoring `--no-chrome`",
+      "lines": [
+        4892
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5205,
+      "id": "CC-293-15b9245d83",
+      "version": "2.1.293",
+      "official": "Improved Claude in Chrome: fewer page actions are refused when the browser is slow to report its tabs",
+      "lines": [
+        4925
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5459,
+      "id": "CC-299-1c385df9cf",
+      "version": "2.1.299",
+      "official": "Fixed Claude in Chrome asking for permission while no browser is connected; it now says the extension is not connected",
+      "lines": [
+        4506
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6473,
+      "id": "CC-319-22ce1444ae",
+      "version": "2.1.319",
+      "official": "Fixed Claude in Chrome reporting the extension as not connected when the connection dropped mid-action; Claude now checks the page before repeating an action that may have run",
+      "lines": [
+        3382
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6500,
+      "id": "CC-319-d7dc28f6df",
+      "version": "2.1.319",
+      "official": "Improved Claude in Chrome after a brief disconnect: it waits up to 6 seconds for the session's own browser to return before picking another",
+      "lines": [
+        3409
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6771,
+      "id": "CC-323-283307a931",
+      "version": "2.1.323",
+      "official": "Fixed Claude in Chrome's policy message telling people to contact their admin when no admin setting can turn it on",
+      "lines": [
+        2999
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6800,
+      "id": "CC-323-2721827392",
+      "version": "2.1.323",
+      "official": "Fixed Claude in Chrome setup saying `/chrome` finishes the connection; it now tells you to restart with `claude --chrome`",
+      "lines": [
+        3028
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7525,
+      "id": "CC-327-dde88d50f3",
+      "version": "2.1.327",
+      "official": "Fixed Ctrl+C twice not closing `/chrome` from its browser list",
+      "lines": [
+        2303
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7895,
+      "id": "CC-330-9c86739eea",
+      "version": "2.1.330",
+      "official": "Fixed Claude in Chrome staying \"not connected\" after a brief connection problem, even though Chrome was open and signed in",
+      "lines": [
+        1802
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8131,
+      "id": "CC-331-613347c8b4",
+      "version": "2.1.331",
+      "official": "[VSCode] Fixed typing @ leaving a helper process running per tab when no browser is connected, except when Claude in Chrome's service can't be reached",
+      "lines": [
+        1761
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8498,
+      "id": "CC-333-ac80ba1733",
+      "version": "2.1.333",
+      "official": "[VSCode] Fixed the browser banner saying \"Browser connected\" after turning on Claude in Chrome with no browser open",
+      "lines": [
+        1426
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8532,
+      "id": "CC-333-1aea4270d3",
+      "version": "2.1.333",
+      "official": "[VSCode] Fixed a message with `@browser` being lost when Claude in Chrome could not connect or its install notice was left unanswered",
+      "lines": [
+        1460
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8775,
+      "id": "CC-335-3c05c4d3b6",
+      "version": "2.1.335",
+      "official": "Fixed Claude in Chrome not connecting on Windows when the path to Claude Code contains non-ASCII characters",
+      "lines": [
+        831
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9367,
+      "id": "CC-341-f1f1ae13b1",
+      "version": "2.1.341",
+      "official": "Fixed Claude in Chrome switching to another session's browser, and saying that no browser is connected when the connection had stopped answering",
+      "lines": [
+        229
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2098,
+      "id": "CC-211-163ad8666c",
+      "version": "2.1.211",
+      "official": "Fixed file uploads to Claude in Chrome from remote and CLI sessions",
+      "lines": [
+        8443
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2123,
+      "id": "CC-211-a82b960ab2",
+      "version": "2.1.211",
+      "official": "Claude in Chrome: hardened file-upload path validation",
+      "lines": [
+        8468
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3051,
+      "id": "CC-251-bfad535e10",
+      "version": "2.1.251",
+      "official": "Changed Claude in Chrome so browser actions always go through Claude Code's permission checks, including in sessions with telemetry disabled, which previously used the Chrome extension's own prompts",
+      "lines": [
+        7437
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3305,
+      "id": "CC-261-98243778dc",
+      "version": "2.1.261",
+      "official": "Fixed Claude in Chrome `file_upload` failing with \"paths: expected array, received undefined\" in local Cowork sessions run from the Claude Desktop app",
+      "lines": [
+        7110
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3473,
+      "id": "CC-268-b10ad375bb",
+      "version": "2.1.268",
+      "official": "Fixed Claude in Chrome asking to allow the host \"https\" when a navigation URL had a scheme but a host that could not be parsed",
+      "lines": [
+        6897
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3877,
+      "id": "CC-275-6e99cb4e5f",
+      "version": "2.1.275",
+      "official": "Changed Claude in Chrome in auto mode to skip the extension's per-site check for classifier-approved calls, as bypass mode does, fixing `browser_batch` \"Permission denied\" after a redirect",
+      "lines": [
+        6432
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4250,
+      "id": "CC-282-3616ff6294",
+      "version": "2.1.282",
+      "official": "Added the `allowClaudeInChromeWithManagedMcp` managed setting to let `claude --chrome` run alongside an exclusive `managed-mcp.json`; the error shown when Chrome is blocked now names it",
+      "lines": [
+        5900
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4841,
+      "id": "CC-288-369cb58cec",
+      "version": "2.1.288",
+      "official": "Fixed Claude in Chrome asking before every screenshot and page read on a site you allowed when auto mode is unavailable (such as with `disableAutoMode` or an older model); typing, navigation and JavaScript still ask",
+      "lines": [
+        5309
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5050,
+      "id": "CC-290-d15a96971a",
+      "version": "2.1.290",
+      "official": "Changed Claude in Chrome so that a project's settings files can no longer turn it on; use `--chrome`, `/chrome` or your user settings",
+      "lines": [
+        5185
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5237,
+      "id": "CC-295-c506c06a9a",
+      "version": "2.1.295",
+      "official": "Fixed Claude in Chrome not applying a site deny rule written with port 80 (`host:80`) to plain `http://` pages on that host",
+      "lines": [
+        4756
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5406,
+      "id": "CC-296-c22c02b7ce",
+      "version": "2.1.296",
+      "official": "[VSCode] Changed Claude in Chrome to ask before browser actions in every session, including one connected with `@browser`, as the terminal does; allowing a site for the session stops repeat asks",
+      "lines": [
+        4715
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7571,
+      "id": "CC-327-d35ccc28f2",
+      "version": "2.1.327",
+      "official": "Changed Claude in Chrome to refuse uploading some credential files; attach those to the page yourself",
+      "lines": [
+        2350
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7730,
+      "id": "CC-328-5ca5506174",
+      "version": "2.1.328",
+      "official": "Changed the Claude in Chrome welcome screen and `/chrome` to say that Claude Code asks before Claude acts on a site, unless your permission mode or a rule in `/permissions` answers",
+      "lines": [
+        2189
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1544,
+      "id": "CC-172-af38667058",
+      "version": "2.1.172",
+      "official": "Improved Claude in Chrome tool loading: browser tools now load in a single batched call instead of one per tool",
+      "lines": [
+        9131
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2124,
+      "id": "CC-211-1895817718",
+      "version": "2.1.211",
+      "official": "Claude in Chrome: `save_to_disk` on screenshot actions now writes the image to disk and returns the path; previously it did nothing",
+      "lines": [
+        8469
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3493,
+      "id": "CC-268-a47a118803",
+      "version": "2.1.268",
+      "official": "Improved Claude in Chrome: long page reads now stay inline instead of being saved to a file and read back",
+      "lines": [
+        6917
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3633,
+      "id": "CC-271-74e8820691",
+      "version": "2.1.271",
+      "official": "Fixed the Claude in Chrome prompt telling the model to load tools through ToolSearch when ToolSearch is unavailable",
+      "lines": [
+        6691
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4451,
+      "id": "CC-284-30afcfc5cb",
+      "version": "2.1.284",
+      "official": "Improved the \"No such tool available\" error for Claude in Chrome tools called without their prefix: it now names the tool to call",
+      "lines": [
+        5747
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5045,
+      "id": "CC-290-72f80ca9fe",
+      "version": "2.1.290",
+      "official": "Improved Claude in Chrome: a `browser_batch` call now gets 90 seconds, up from 60, before it is reported as timed out",
+      "lines": [
+        5180
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5751,
+      "id": "CC-302-ff7551bac5",
+      "version": "2.1.302",
+      "official": "Changed where the Claude in Chrome instructions sit in the system prompt so that new conversations can read them from the shared prompt cache",
+      "lines": [
+        4281
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6203,
+      "id": "CC-314-ef8b4dc88d",
+      "version": "2.1.314",
+      "official": "[VSCode] Changed `CLAUDE_CODE_DISABLE_CFC_PROMPT` to also stop the extension adding the Claude in Chrome instructions to a session's messages; the browser tools stay available",
+      "lines": [
+        3800
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6501,
+      "id": "CC-319-09ba90843a",
+      "version": "2.1.319",
+      "official": "Improved Claude in Chrome: `javascript_tool` results of up to 60,000 characters now stay in the conversation instead of being saved to a file",
+      "lines": [
+        3410
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6527,
+      "id": "CC-319-8ab3ff8978",
+      "version": "2.1.319",
+      "official": "Removed `shortcuts_list` and `shortcuts_execute`, which listed and started shortcuts saved in the extension, from Claude Code's built-in Claude in Chrome tools",
+      "lines": [
+        3436
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6782,
+      "id": "CC-323-92d26bb8cc",
+      "version": "2.1.323",
+      "official": "Fixed some Claude in Chrome tool calls, such as `browser_batch`, not showing the tool's name in the fullscreen transcript (ctrl+o) or in a subagent's progress",
+      "lines": [
+        3010
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7322,
+      "id": "CC-326-ee0cf8e828",
+      "version": "2.1.326",
+      "official": "Improved Claude in Chrome: a long `browser_batch` call now has 150 seconds to answer, up from 90, so fewer finished results are lost",
+      "lines": [
+        2639
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 855,
+      "id": "CC-133-de2e524505",
+      "version": "2.1.133",
+      "official": "[VSCode] Fixed `claudeCode.claudeProcessWrapper` failing with \"Unsupported platform\" when the extension build doesn't bundle a Claude binary",
+      "lines": [
+        9919
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3437,
+      "id": "CC-267-26f60fe979",
+      "version": "2.1.267",
+      "official": "[VSCode] Fixed chat diff blocks always rendering with a dark editor theme; they now follow the active VS Code color theme, including high contrast",
+      "lines": [
+        7007
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3512,
+      "id": "CC-268-a726fe74d1",
+      "version": "2.1.268",
+      "official": "[VSCode] Fixed resuming a session from the session list ignoring `claudeCode.preferredLocation: \"sidebar\"` (it always opened a panel), and programmatic opens resetting that setting to \"panel\"",
+      "lines": [
+        6936
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4489,
+      "id": "CC-284-8ba1a5d949",
+      "version": "2.1.284",
+      "official": "[VSCode] Changed `CLAUDE_CONFIG_DIR` in the `claudeCode.environmentVariables` setting to apply only when it is an absolute path, and passed it to terminals that continue the chat",
+      "lines": [
+        5785
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5405,
+      "id": "CC-296-8dc3ec6cda",
+      "version": "2.1.296",
+      "official": "[VSCode] Fixed `claudeCode.spinnerVerbs` missing from the extension's settings, so settings.json now completes and validates it; a malformed value no longer breaks the chat panel",
+      "lines": [
+        4714
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5654,
+      "id": "CC-300-f009d95fd3",
+      "version": "2.1.300",
+      "official": "[VSCode] Added the `claudeCode.attachSelection` setting to stop text selected in the editor from being added to your messages",
+      "lines": [
+        4434
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5659,
+      "id": "CC-300-01b57957c1",
+      "version": "2.1.300",
+      "official": "[VSCode] Fixed changes to VS Code's chat font size settings needing a window reload or being undone by a theme change; diffs and the plan preview now follow them too",
+      "lines": [
+        4439
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5826,
+      "id": "CC-304-0308b14a5f",
+      "version": "2.1.304",
+      "official": "[VSCode] Fixed Past conversations hiding sessions when `claudeCode.claudeProcessWrapper` is set",
+      "lines": [
+        4233
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5966,
+      "id": "CC-309-9b8f40d588",
+      "version": "2.1.309",
+      "official": "[VSCode] Fixed Ctrl+J in the chat input always inserting a newline: it is now left to VS Code and the OS when \"ctrl+j\" is set to null in the Chat context of ~/.claude/keybindings.json",
+      "lines": [
+        4049
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6070,
+      "id": "CC-311-df2e3427c1",
+      "version": "2.1.311",
+      "official": "[VSCode] Changed the extension to start Claude Code sessions with `DISABLE_TELEMETRY` set while VS Code's telemetry setting is off, so they send no usage metrics or error reports and fetch no feature flags",
+      "lines": [
+        3945
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8117,
+      "id": "CC-331-b997dd8896",
+      "version": "2.1.331",
+      "official": "[VSCode] Fixed Ctrl+J and Ctrl+O in the chat also opening VS Code's terminal or Open File dialog on Windows and Linux",
+      "lines": [
+        1747
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8276,
+      "id": "CC-332-88971b5f29",
+      "version": "2.1.332",
+      "official": "[VSCode] Fixed an empty, locked editor pane staying beside the next file or Claude tab after the last Claude tab was closed",
+      "lines": [
+        1623
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8480,
+      "id": "CC-333-7d0f0750ad",
+      "version": "2.1.333",
+      "official": "[VSCode] Added the `claudeCode.newLook` setting to try a new look for the panel; it applies after a reload",
+      "lines": [
+        1408
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8743,
+      "id": "CC-334-69a700be9e",
+      "version": "2.1.334",
+      "official": "[VSCode] Changed usage reset times to follow VS Code's display language when the time format setting is left at its default",
+      "lines": [
+        1127
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8866,
+      "id": "CC-335-9013028bd6",
+      "version": "2.1.335",
+      "official": "[VSCode] Changed the `claudeCode.newLook` setting to a checkbox",
+      "lines": [
+        923
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9005,
+      "id": "CC-336-eba43f6ca5",
+      "version": "2.1.336",
+      "official": "[VSCode] Fixed an empty Claude Code side bar in the first window of a new profile when VS Code's AI features are turned off",
+      "lines": [
+        753
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9239,
+      "id": "CC-339-b3928cc0b8",
+      "version": "2.1.339",
+      "official": "[VSCode] Changed new installs to start in the panel's new look; to go back, turn off `claudeCode.newLook` in the settings",
+      "lines": [
+        442
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3321,
+      "id": "CC-261-dd9338a432",
+      "version": "2.1.261",
+      "official": "[VSCode] Added a hollow ring in the session list for sessions open in a terminal, another VS Code window, or Claude Desktop, so they no longer look closed",
+      "lines": [
+        7126
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3332,
+      "id": "CC-261-1a8422270b",
+      "version": "2.1.261",
+      "official": "[VSCode] Fixed a tab opened from the session list jumping back to that session, and a tab opened from a Web session restarting its teleport or staying empty, after VS Code reloads the tab's view",
+      "lines": [
+        7137
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3341,
+      "id": "CC-261-e7e42180c7",
+      "version": "2.1.261",
+      "official": "[VSCode] Fixed the editor tab badge showing unread during a running turn or missing on a tab opened from the session list, and \"Add Session Tab to Group\" doing nothing for an archived session",
+      "lines": [
+        7146
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4244,
+      "id": "CC-281-9c9acf1b61",
+      "version": "2.1.281",
+      "official": "[VSCode] Fixed conversations in editor tabs hanging silently after the extension host restarts; the tab now tells you to reopen it from the session list",
+      "lines": [
+        6141
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4603,
+      "id": "CC-285-f9b5861fb2",
+      "version": "2.1.285",
+      "official": "[VSCode] Fixed restored tabs re-running an interrupted turn when VS Code was started with `CLAUDE_CODE_RESUME_INTERRUPTED_TURN` set, even with Continue After Reload off",
+      "lines": [
+        5671
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4793,
+      "id": "CC-287-c2a30244d9",
+      "version": "2.1.287",
+      "official": "[VSCode] Fixed opening a tool's input or output in an editor tab failing with \"Timeout waiting after 1000ms\" on remote hosts such as WSL when the tab is slow to appear",
+      "lines": [
+        5455
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5080,
+      "id": "CC-290-c19f0565fc",
+      "version": "2.1.290",
+      "official": "[VSCode] Improved Continue After Reload: tabs reopened after VS Code restarts its extensions now also finish a step the restart interrupted",
+      "lines": [
+        5215
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7992,
+      "id": "CC-330-ec6ce95e80",
+      "version": "2.1.330",
+      "official": "[VSCode] Fixed VS Code opening and focusing its terminal on every prompt of a connected terminal session",
+      "lines": [
+        1901
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9147,
+      "id": "CC-337-5d247c1925",
+      "version": "2.1.337",
+      "official": "[VSCode] Fixed \"Loading…\" staying for seconds in some sessions after moving or reloading a busy chat panel, and made the session list load sooner while VS Code starts on a busy machine",
+      "lines": [
+        596
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5662,
+      "id": "CC-300-1c74a42449",
+      "version": "2.1.300",
+      "official": "[VSCode] Fixed Shift+dragging a file from the Explorer or an editor tab onto the prompt inserting nothing in WSL, SSH and Dev Container windows",
+      "lines": [
+        4442
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7866,
+      "id": "CC-329-163c106180",
+      "version": "2.1.329",
+      "official": "[VSCode] Fixed dropping an Explorer folder onto the chat inserting nothing on VS Code 1.103 to 1.139 or in a floating chat window, and the drop highlight vanishing with a false \"Hold Shift\" hint",
+      "lines": [
+        2048
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8271,
+      "id": "CC-332-b4c8d03615",
+      "version": "2.1.332",
+      "official": "[VSCode] Fixed forking a conversation, opening and saving memories, and creating project output styles failing on NTFS drives in VS Code 1.101 and 1.102 on Windows 11 24H2 and later",
+      "lines": [
+        1618
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8534,
+      "id": "CC-333-e1187ba0ba",
+      "version": "2.1.333",
+      "official": "[VSCode] Fixed Claude Code restarting and re-running SessionStart hooks in a new chat with GitHub Copilot Chat on and OpenTelemetry export off, or when an extension sets a variable to the same value",
+      "lines": [
+        1462
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8720,
+      "id": "CC-334-1e32d81c77",
+      "version": "2.1.334",
+      "official": "[VSCode] Fixed chats losing your shell's `OTEL_EXPORTER_OTLP_ENDPOINT` when a window reopens on a Claude Code chat with GitHub Copilot Chat on and its OpenTelemetry export off",
+      "lines": [
+        1104
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9001,
+      "id": "CC-336-98b0e5cbb8",
+      "version": "2.1.336",
+      "official": "[VSCode] Fixed many faults when VS Code runs in a browser, such as Safari copies taking hidden text and, in the new look, Safari freezing at a theme change and edits to a card's command going wrong",
+      "lines": [
+        749
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9255,
+      "id": "CC-339-f12246fd0f",
+      "version": "2.1.339",
+      "official": "[VSCode] Fixed replies in remote windows (SSH, WSL, dev containers) appearing only once complete; they now show as Claude writes",
+      "lines": [
+        462
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4241,
+      "id": "CC-281-b6f2484b01",
+      "version": "2.1.281",
+      "official": "[VSCode] Added a Continue/Stop prompt in the VS Code and JetBrains panels when auto mode falls back to billed classifier requests, replacing the unanswerable warning line",
+      "lines": [
+        6138
+      ],
+      "status": "范围外"
+    }
+  ],
+  "source": "942a50c3",
+  "groups": [
+    [
+      "Chrome 扩展的安装、连接、原生宿主、标签选择和回收依赖官方浏览器桥接。",
+      [
+        1043,
+        1300,
+        1808,
+        1859,
+        2100,
+        2108,
+        2375,
+        2785,
+        2829,
+        4077,
+        4559,
+        4593,
+        4709,
+        4795,
+        4977,
+        5016,
+        5172,
+        5205,
+        5459,
+        6473,
+        6500,
+        6771,
+        6800,
+        7525,
+        7895,
+        8131,
+        8498,
+        8532,
+        8775,
+        9367
+      ]
+    ],
+    [
+      "官方 Claude in Chrome 的站点授权、开关、上传和扩展策略。Moss 未注册该浏览器插件。",
+      [
+        2098,
+        2123,
+        3051,
+        3305,
+        3473,
+        3877,
+        4250,
+        4841,
+        5050,
+        5237,
+        5406,
+        7571,
+        7730
+      ]
+    ],
+    [
+      "官方 Chrome 工具集的批量加载、动作时限、返回值或提示词。Moss 的通用 MCP 不使用该桥。",
+      [
+        1544,
+        2124,
+        3493,
+        3633,
+        4451,
+        5045,
+        5751,
+        6203,
+        6501,
+        6527,
+        6782,
+        7322
+      ]
+    ],
+    [
+      "VS Code 扩展的 claudeCode 设置、宿主快捷键、主题及编辑器布局。Moss 使用 Electron 与独立设置。",
+      [
+        855,
+        3437,
+        3512,
+        4489,
+        5405,
+        5654,
+        5659,
+        5826,
+        5966,
+        6070,
+        8117,
+        8276,
+        8480,
+        8743,
+        8866,
+        9005,
+        9239
+      ]
+    ],
+    [
+      "VS Code 扩展标签、宿主重载与跨窗口接续。依赖扩展自己的会话视图与工作台。",
+      [
+        3321,
+        3332,
+        3341,
+        4244,
+        4603,
+        4793,
+        5080,
+        7992,
+        9147
+      ]
+    ],
+    [
+      "依赖 VS Code 资源管理器、远程窗口、宿主版本或 Copilot 的扩展协作。",
+      [
+        5662,
+        7866,
+        8271,
+        8534,
+        8720,
+        9001,
+        9255
+      ]
+    ],
+    [
+      "VS Code 与 JetBrains 官方自动分类计费确认框。依赖官方计费和 IDE 面板。",
+      [
+        4241
+      ]
+    ]
+  ],
+  "checks": [
+    {
+      "scope": [
+        "src",
+        "ui/src"
+      ],
+      "pattern": "claude.?in.?chrome|claude.for.chrome|claude_ai_chrome|/chrome\\b",
+      "matches": 0
+    },
+    {
+      "scope": [
+        "ui/src"
+      ],
+      "pattern": "claudeCode\\.|vscode\\.window|vscode\\.workspace",
+      "matches": 0
+    }
+  ]
+}
