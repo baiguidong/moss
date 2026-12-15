@@ -2423,6 +2423,7 @@ function runHeadlessStreaming(
   const sendControlResponseError = function (
     message: SDKControlRequest,
     errorMessage: string,
+    details?: { error_code: string; model: string },
   ) {
     output.enqueue({
       type: 'control_response',
@@ -2430,6 +2431,7 @@ function runHeadlessStreaming(
         subtype: 'error',
         request_id: message.request_id,
         error: errorMessage,
+        ...details,
       },
     })
   }
@@ -2594,6 +2596,13 @@ function runHeadlessStreaming(
           // metadata notification is now fired by onChangeAppState.
         } else if (message.request.subtype === 'set_model') {
           const requestedModel = message.request.model ?? 'default'
+          if (typeof requestedModel !== 'string') {
+            sendControlResponseError(message, 'set_model: model must be a string', {
+              error_code: 'invalid_request',
+              model: getMainLoopModel(),
+            })
+            continue
+          }
           const model =
             requestedModel === 'default'
               ? getDefaultMainLoopModel()

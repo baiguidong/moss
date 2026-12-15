@@ -576,6 +576,8 @@ export const ControlErrorResponseSchema = lazySchema(() =>
     subtype: z.literal('error'),
     request_id: z.string(),
     error: z.string(),
+    error_code: z.string().optional(),
+    model: z.string().optional(),
     pending_permission_requests: z
       .array(z.lazy(() => SDKControlRequestSchema()))
       .optional(),

@@ -1,5 +1,20 @@
 import { expect, test } from 'bun:test'
 import { StructuredIO } from './structuredIO.js'
+import { SDKControlResponseSchema } from '../entrypoints/sdk/controlSchemas.js'
+
+test('model error responses preserve the request, rejection code and unchanged model', () => {
+  const reply = {
+    type: 'control_response',
+    response: {
+      subtype: 'error',
+      request_id: 'model-change',
+      error: 'set_model: model must be a string',
+      error_code: 'invalid_request',
+      model: 'local',
+    },
+  } as const
+  expect(SDKControlResponseSchema().parse(reply)).toEqual(reply)
+})
 
 test('blank CRLF and whitespace lines do not interrupt stream-json input', async () => {
   const request = {
