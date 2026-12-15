@@ -1,0 +1,662 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 4108,
+      "id": "CC-281-704f070244",
+      "version": "2.1.281",
+      "official": "Fixed responses failing with \"Content block not found\" when a proxy drops a stream event mid-response; the partial response is now kept, and web search keeps results that already arrived",
+      "lines": [
+        6005
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "346-drop": {
+      "rea": "ev_b3bc3de1ab64f88b554853a0ded337219956e622b81e9936fadaf74ed77d1480",
+      "cases": [
+        {
+          "kind": "textDelta",
+          "code": 0,
+          "count": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "kept": true,
+              "continued": true
+            }
+          ]
+        },
+        {
+          "kind": "textStop",
+          "code": 0,
+          "count": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "kept": true,
+              "continued": true
+            }
+          ]
+        },
+        {
+          "kind": "toolDelta",
+          "code": 0,
+          "count": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        },
+        {
+          "kind": "toolStop",
+          "code": 0,
+          "count": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        },
+        {
+          "kind": "noTextDelta",
+          "code": 0,
+          "count": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        },
+        {
+          "kind": "noTextStop",
+          "code": 0,
+          "count": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        },
+        {
+          "kind": "noTextStart",
+          "code": 0,
+          "count": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        },
+        {
+          "kind": "openMissing",
+          "code": 0,
+          "count": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        },
+        {
+          "kind": "unstartedAfterEnd",
+          "code": 0,
+          "count": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "kept": true,
+              "continued": true
+            }
+          ]
+        }
+      ]
+    },
+    "before-drop": {
+      "rea": "ev_6e51e72ebcbfcbbd1f659b54cd00d460e7cf0c83a136c1739d49ddfb5b3cf8f6",
+      "cases": [
+        {
+          "kind": "textDelta",
+          "code": 0,
+          "count": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        },
+        {
+          "kind": "textStop",
+          "code": 0,
+          "count": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        },
+        {
+          "kind": "toolDelta",
+          "code": 0,
+          "count": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        },
+        {
+          "kind": "toolStop",
+          "code": 0,
+          "count": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        },
+        {
+          "kind": "noTextDelta",
+          "code": 0,
+          "count": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        },
+        {
+          "kind": "noTextStop",
+          "code": 0,
+          "count": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        },
+        {
+          "kind": "noTextStart",
+          "code": 0,
+          "count": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        },
+        {
+          "kind": "openMissing",
+          "code": 0,
+          "count": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        },
+        {
+          "kind": "unstartedAfterEnd",
+          "code": 0,
+          "count": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        }
+      ]
+    },
+    "moss-drop": {
+      "rea": "ev_5eef726e55ba22b7872e1e66958f922f3efbfeb5085404bc97d1aa3f80be7b61",
+      "cases": [
+        {
+          "kind": "textDelta",
+          "code": 0,
+          "count": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "kept": true,
+              "continued": true
+            }
+          ]
+        },
+        {
+          "kind": "textStop",
+          "code": 0,
+          "count": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "kept": true,
+              "continued": true
+            }
+          ]
+        },
+        {
+          "kind": "toolDelta",
+          "code": 0,
+          "count": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        },
+        {
+          "kind": "toolStop",
+          "code": 0,
+          "count": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        },
+        {
+          "kind": "noTextDelta",
+          "code": 0,
+          "count": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        },
+        {
+          "kind": "noTextStop",
+          "code": 0,
+          "count": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        },
+        {
+          "kind": "noTextStart",
+          "code": 0,
+          "count": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        },
+        {
+          "kind": "openMissing",
+          "code": 0,
+          "count": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            }
+          ]
+        },
+        {
+          "kind": "unstartedAfterEnd",
+          "code": 0,
+          "count": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "seen": [
+            {
+              "stream": true,
+              "calls": [],
+              "kept": false,
+              "continued": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "kept": true,
+              "continued": true
+            }
+          ]
+        }
+      ]
+    },
+    "desktop": {
+      "kind": "textDelta",
+      "code": 0,
+      "count": 0,
+      "result": "",
+      "seen": [
+        {
+          "stream": true,
+          "calls": [],
+          "kept": false,
+          "continued": false
+        },
+        {
+          "stream": true,
+          "calls": [],
+          "kept": true,
+          "continued": true
+        }
+      ]
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
