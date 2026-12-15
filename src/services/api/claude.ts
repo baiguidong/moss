@@ -1837,7 +1837,9 @@ async function* queryModel(
           terminalDelta = false
         } else if (part.type === 'content_block_delta' || part.type === 'content_block_stop') {
           const block = contentBlocks[part.index]
-          if (block && closedBlocks.has(block)) {
+          // Keep completed blocks when a gateway loses the next start event.
+          // With no usable output the normal fallback still handles the gap.
+          if (block ? closedBlocks.has(block) : newMessages.length > 0) {
             malformed = true
             break
           }

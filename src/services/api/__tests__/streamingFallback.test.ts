@@ -168,6 +168,20 @@ describe('independent stream recovery policy', () => {
   test('recognize a duplicate stop for a completed text block', async () => {
     expect((await runQuery({}, sse([...text, stop]))).incomplete).toEqual(['malformed'])
   })
+  test.each([{ ...toolInput, index: 1 }, { ...stop, index: 1 }])(
+    'retain the completed text when the next $type lacks a start',
+    async event => {
+      const result = await runQuery({}, sse([...text, event]))
+      expect(result.fallbacks).toBe(0)
+      expect(result.assistants[0]?.message.content[0]).toMatchObject({ type: 'text', text: 'partial' })
+      expect(result.incomplete).toEqual(['malformed'])
+    },
+  )
+  test('a missing start before any output still falls back', async () => {
+    const result = await runQuery({}, sse([messageStart, toolInput]))
+    expect(result.fallbacks).toBe(1)
+    expect(result.incomplete).toEqual([])
+  })
   test('accept message_stop without a terminal delta', async () => {
     expect((await runQuery({}, sse([...text, { type: 'message_stop' }]))).incomplete).toEqual([])
   })
