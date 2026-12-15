@@ -1,0 +1,1552 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 3639,
+      "id": "CC-271-2bd4e67264",
+      "version": "2.1.271",
+      "official": "Fixed `/resume` and `/teleport` keeping the previous conversation's file-read tracking, so Claude could edit files the resumed conversation had never read",
+      "lines": [
+        6697
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 775,
+      "id": "CC-128-14f8c58bc7",
+      "version": "2.1.128",
+      "official": "Fixed stale \"remote-control is active\" status lines from prior sessions appearing after `--resume`/`--continue`",
+      "lines": [
+        10019
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2253,
+      "id": "CC-216-df30a84b06",
+      "version": "2.1.216",
+      "official": "Improved `/code-review ultra` empty-diff message to name the exact base ref and suggest passing an explicit base",
+      "lines": [
+        8318
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2450,
+      "id": "CC-224-6377d1b4f5",
+      "version": "2.1.224",
+      "official": "[VSCode] Fixed sessions not honoring `remoteControlAtStartup` when explicitly enabled",
+      "lines": [
+        8101
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2542,
+      "id": "CC-232-9d132195b1",
+      "version": "2.1.232",
+      "official": "Fixed Cloud gateway `/login` exiting silently or leaving an unresponsive terminal after \"Press Enter to continue\" when managed settings failed to load; the reason is now shown",
+      "lines": [
+        7951
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3199,
+      "id": "CC-259-452266487e",
+      "version": "2.1.259",
+      "official": "Fixed Stop not actually stopping background agents and workflows in remote-control sessions: killed tasks now stay visible and re-stoppable until their processes exit",
+      "lines": [
+        7245
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4225,
+      "id": "CC-281-7c3a418ef4",
+      "version": "2.1.281",
+      "official": "Changed `CLAUDE_CODE_AUTO_MODE_SERVER` to also apply on a direct Anthropic API connection: `0` opts out of the server-side auto mode classifier (the local classifier then counts toward usage), `1` opts in",
+      "lines": [
+        6122
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4467,
+      "id": "CC-284-140302bde3",
+      "version": "2.1.284",
+      "official": "Changed safety-related model switches in sessions that pin an Opus model with `ANTHROPIC_DEFAULT_OPUS_MODEL` or `modelOverrides`: on the Anthropic API, the API now picks the model to switch to for each kind of flag, not the pinned model",
+      "lines": [
+        5763
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6390,
+      "id": "CC-318-f09e34dc3d",
+      "version": "2.1.318",
+      "official": "Changed `deniedMcpServers` URL entries to also block Anthropic-provided servers whose upstream URL matches, and connectors in cloud sessions and on self-hosted runners, where the session is given the connector's own URL; otherwise deny a connector by name",
+      "lines": [
+        3524
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9104,
+      "id": "CC-337-62911b814a",
+      "version": "2.1.337",
+      "official": "Fixed the diff of an edit in cloud and `claude remote-control` sessions showing another file's changes when the file name holds brackets or a star",
+      "lines": [
+        553
+      ],
+      "status": "范围外"
+    }
+  ],
+  "sessions": {
+    "distribution": {
+      "version": "2.1.271",
+      "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/-/claude-code-darwin-arm64-2.1.271.tgz",
+      "verifiedIntegrity": "sha512-meCDp4DnH8dYLdxnGKvbEEi1IrUUVOoA1mqYjNcqs6Dz2rx7l7NwuByReT6EtCZWdDc8Haml9rql1nfDHniS/A==",
+      "bytes": 91040221,
+      "binarySha256": "87d119eb46782a1369d79d6e8cc00557f1b51bc9db7a51bd01fa2f909d8fe3dc"
+    },
+    "260-nb": {
+      "rea": "ev_f5e55e60484865a8d33967f2bffcd8f55f6603ac08dab22027f4165969064434",
+      "sample": {
+        "requests": [
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": [
+                "source-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target",
+                "check-control"
+              ]
+            }
+          ]
+        ],
+        "receipts": {
+          "target-read": {
+            "text": "[{'text': '<cell id=\"test\"><cell_type>markdown</cell_type>INITIAL_target</cell id=\"test\">', 'type': 'text'}]",
+            "error": false
+          },
+          "source-read": {
+            "text": "[{'text': '<cell id=\"test\"><cell_type>markdown</cell_type>INITIAL_source</cell id=\"test\">', 'type': 'text'}]",
+            "error": false
+          },
+          "check-source": {
+            "text": "Updated cell test with UPDATED_source\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+            "error": false
+          },
+          "check-target": {
+            "text": "<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+            "error": true
+          },
+          "check-control": {
+            "text": "<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+            "error": true
+          }
+        },
+        "files": {
+          "target": "INITIAL_target",
+          "source": "UPDATED_source",
+          "control": "INITIAL_control"
+        }
+      }
+    },
+    "271-nb": {
+      "rea": "ev_2b6a6f3ae8c58f780aefd3a69bf6214839cbd5d6ca7b866a2bdc63376a871ad2",
+      "sample": {
+        "requests": [
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": [
+                "source-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target",
+                "check-control"
+              ]
+            }
+          ]
+        ],
+        "receipts": {
+          "target-read": {
+            "text": "[{'text': '<cell id=\"test\"><cell_type>markdown</cell_type>INITIAL_target</cell id=\"test\">\\n', 'type': 'text'}, {'type': 'text', 'text': '<system-reminder>\\n<total_tokens>14999890 tokens left</total_tokens>\\n</system-reminder>'}]",
+            "error": false
+          },
+          "source-read": {
+            "text": "[{'text': '<cell id=\"test\"><cell_type>markdown</cell_type>INITIAL_source</cell id=\"test\">\\n', 'type': 'text'}, {'type': 'text', 'text': '<system-reminder>\\n<total_tokens>14999890 tokens left</total_tokens>\\n</system-reminder>'}]",
+            "error": false
+          },
+          "check-source": {
+            "text": "<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+            "error": true
+          },
+          "check-target": {
+            "text": "<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+            "error": true
+          },
+          "check-control": {
+            "text": "<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+            "error": true
+          }
+        },
+        "files": {
+          "target": "INITIAL_target",
+          "source": "INITIAL_source",
+          "control": "INITIAL_control"
+        }
+      }
+    },
+    "346-nb": {
+      "rea": "ev_bc5533ac2b535d56d743e46df121338565243141170322eca47805bfe22d062e",
+      "sample": {
+        "requests": [
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": [
+                "source-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target",
+                "check-control"
+              ]
+            }
+          ]
+        ],
+        "receipts": {
+          "target-read": {
+            "text": "[{'text': '<cell id=\"test\"><cell_type>markdown</cell_type>INITIAL_target</cell id=\"test\">\\n', 'type': 'text'}, {'type': 'text', 'text': '<system-reminder>\\n<total_tokens>14999890 tokens left</total_tokens>\\n</system-reminder>'}]",
+            "error": false
+          },
+          "source-read": {
+            "text": "[{'text': '<cell id=\"test\"><cell_type>markdown</cell_type>INITIAL_source</cell id=\"test\">\\n', 'type': 'text'}, {'type': 'text', 'text': '<system-reminder>\\n<total_tokens>14999890 tokens left</total_tokens>\\n</system-reminder>'}]",
+            "error": false
+          },
+          "check-source": {
+            "text": "<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+            "error": true
+          },
+          "check-target": {
+            "text": "<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+            "error": true
+          },
+          "check-control": {
+            "text": "<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+            "error": true
+          }
+        },
+        "files": {
+          "target": "INITIAL_target",
+          "source": "INITIAL_source",
+          "control": "INITIAL_control"
+        }
+      }
+    },
+    "moss-nb": {
+      "rea": "ev_1d678cc151594077120ecaf079f0600bde64446625a4ef5ded6bf576fd3d388d",
+      "sample": {
+        "requests": [
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": [
+                "source-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": [
+                "source-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target",
+                "check-control"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target",
+                "check-control"
+              ]
+            }
+          ]
+        ],
+        "receipts": {
+          "target-read": {
+            "text": "[{'text': '<cell id=\"test\"><cell_type>markdown</cell_type>INITIAL_target</cell id=\"test\">', 'type': 'text'}]",
+            "error": false
+          },
+          "source-read": {
+            "text": "[{'text': '<cell id=\"test\"><cell_type>markdown</cell_type>INITIAL_source</cell id=\"test\">', 'type': 'text'}]",
+            "error": false
+          },
+          "check-source": {
+            "text": "Updated cell test with UPDATED_source",
+            "error": false
+          },
+          "check-target": {
+            "text": "<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>",
+            "error": true
+          },
+          "check-control": {
+            "text": "<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>",
+            "error": true
+          }
+        },
+        "files": {
+          "target": "INITIAL_target",
+          "source": "UPDATED_source",
+          "control": "INITIAL_control"
+        }
+      }
+    },
+    "moss-nbretest": {
+      "rea": "ev_150b4382a0815ce34a629483196512975419f9b20f293b0d51bb87b0a331fbfe",
+      "sample": {
+        "requests": [
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": [
+                "source-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": [
+                "source-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target",
+                "check-control"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target",
+                "check-control"
+              ]
+            }
+          ]
+        ],
+        "receipts": {
+          "target-read": {
+            "text": "[{'text': '<cell id=\"test\"><cell_type>markdown</cell_type>INITIAL_target</cell id=\"test\">', 'type': 'text'}]",
+            "error": false
+          },
+          "source-read": {
+            "text": "[{'text': '<cell id=\"test\"><cell_type>markdown</cell_type>INITIAL_source</cell id=\"test\">', 'type': 'text'}]",
+            "error": false
+          },
+          "check-source": {
+            "text": "<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>",
+            "error": true
+          },
+          "check-target": {
+            "text": "<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>",
+            "error": true
+          },
+          "check-control": {
+            "text": "<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>",
+            "error": true
+          }
+        },
+        "files": {
+          "target": "INITIAL_target",
+          "source": "INITIAL_source",
+          "control": "INITIAL_control"
+        }
+      }
+    },
+    "moss-editretest": {
+      "rea": "ev_5a4489dbdcfcefab60864e68b572ca80b6cfe9db23324013246b721d9de128dd",
+      "sample": {
+        "requests": [
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": [
+                "source-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": [
+                "source-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target",
+                "check-control"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target",
+                "check-control"
+              ]
+            }
+          ]
+        ],
+        "receipts": {
+          "target-read": {
+            "text": "1\tINITIAL_target\n2\t\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze exist",
+            "error": false
+          },
+          "source-read": {
+            "text": "1\tINITIAL_source\n2\t\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze exist",
+            "error": false
+          },
+          "check-source": {
+            "text": "<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>",
+            "error": true
+          },
+          "check-target": {
+            "text": "The file target.txt has been updated successfully.",
+            "error": false
+          },
+          "check-control": {
+            "text": "<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>",
+            "error": true
+          }
+        },
+        "files": {
+          "target": "UPDATED_target\n",
+          "source": "INITIAL_source\n",
+          "control": "INITIAL_control\n"
+        }
+      }
+    },
+    "moss-writeretest": {
+      "rea": "ev_15eacfedd9f05b2db1102d26c7002de546cb06532c0b10750413c731e1fe1034",
+      "sample": {
+        "requests": [
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": [
+                "source-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": [
+                "source-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target",
+                "check-control"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target",
+                "check-control"
+              ]
+            }
+          ]
+        ],
+        "receipts": {
+          "target-read": {
+            "text": "1\tINITIAL_target\n2\t\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze exist",
+            "error": false
+          },
+          "source-read": {
+            "text": "1\tINITIAL_source\n2\t\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze exist",
+            "error": false
+          },
+          "check-source": {
+            "text": "<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>",
+            "error": true
+          },
+          "check-target": {
+            "text": "The file target.txt has been updated successfully.",
+            "error": false
+          },
+          "check-control": {
+            "text": "<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>",
+            "error": true
+          }
+        },
+        "files": {
+          "target": "UPDATED_target\n",
+          "source": "INITIAL_source\n",
+          "control": "INITIAL_control\n"
+        }
+      }
+    },
+    "346-ref": {
+      "rea": "ev_6b6f4f04ae5f4e256a5df54662de6b038bd02151868af8e2044d93598afd8502",
+      "sample": {
+        "requests": [
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": [
+                "source-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target",
+                "check-control"
+              ]
+            }
+          ]
+        ],
+        "receipts": {
+          "target-read": {
+            "text": "1\tINITIAL_target\n2\n\n<system-reminder>\n<total_tokens>14999890 tokens left</total_tokens>\n</system-reminder>",
+            "error": false
+          },
+          "source-read": {
+            "text": "1\tINITIAL_source\n2\n\n<system-reminder>\n<total_tokens>14999890 tokens left</total_tokens>\n</system-reminder>",
+            "error": false
+          },
+          "check-source": {
+            "text": "The file source.txt has been updated successfully.\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+            "error": false
+          },
+          "check-target": {
+            "text": "The file target.txt has been updated successfully. (file state is current in your context — no need to Read it back)\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n<",
+            "error": false
+          },
+          "check-control": {
+            "text": "The file control.txt has been updated successfully.\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n</system-reminder>",
+            "error": false
+          }
+        },
+        "files": {
+          "target": "UPDATED_target\n",
+          "source": "UPDATED_source\n",
+          "control": "UPDATED_control\n"
+        }
+      }
+    },
+    "346-write": {
+      "rea": "ev_54327905cde3602a497f69c8881d07677d90fd130aa2fd76ed5e19ebc61c963d",
+      "sample": {
+        "requests": [
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": [
+                "source-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target",
+                "check-control"
+              ]
+            }
+          ]
+        ],
+        "receipts": {
+          "target-read": {
+            "text": "1\tINITIAL_target\n2\n\n<system-reminder>\n<total_tokens>14999890 tokens left</total_tokens>\n</system-reminder>",
+            "error": false
+          },
+          "source-read": {
+            "text": "1\tINITIAL_source\n2\n\n<system-reminder>\n<total_tokens>14999890 tokens left</total_tokens>\n</system-reminder>",
+            "error": false
+          },
+          "check-source": {
+            "text": "The file source.txt has been updated successfully. (file state is current in your context — no need to Read it back)\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n<",
+            "error": false
+          },
+          "check-target": {
+            "text": "The file target.txt has been updated successfully. (file state is current in your context — no need to Read it back)\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n<",
+            "error": false
+          },
+          "check-control": {
+            "text": "The file control.txt has been updated successfully. (file state is current in your context — no need to Read it back)\n\n<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>\n",
+            "error": false
+          }
+        },
+        "files": {
+          "target": "UPDATED_target\n",
+          "source": "UPDATED_source\n",
+          "control": "UPDATED_control\n"
+        }
+      }
+    },
+    "moss-base": {
+      "rea": "ev_d9ca9c57c2d5fb2a33c9e38ac8368083dab06385206b8607e07eeeed2b2180a9",
+      "sample": {
+        "requests": [
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": [
+                "source-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": [
+                "source-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target",
+                "check-control"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target",
+                "check-control"
+              ]
+            }
+          ]
+        ],
+        "receipts": {
+          "target-read": {
+            "text": "1\tINITIAL_target\n2\t\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze exist",
+            "error": false
+          },
+          "source-read": {
+            "text": "1\tINITIAL_source\n2\t\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze exist",
+            "error": false
+          },
+          "check-source": {
+            "text": "The file source.txt has been updated successfully.",
+            "error": false
+          },
+          "check-target": {
+            "text": "The file target.txt has been updated successfully.",
+            "error": false
+          },
+          "check-control": {
+            "text": "<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>",
+            "error": true
+          }
+        },
+        "files": {
+          "target": "UPDATED_target\n",
+          "source": "UPDATED_source\n",
+          "control": "INITIAL_control\n"
+        }
+      }
+    },
+    "moss-write": {
+      "rea": "ev_0bccb9d4ab1f6959b92095e7f7de314eb65c4fcd1d6d540f456c6ed8e1f72c41",
+      "sample": {
+        "requests": [
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": []
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": [
+                "source-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": false,
+              "oldTurn": true,
+              "toolResults": [
+                "source-read"
+              ]
+            }
+          ],
+          [
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target",
+                "check-control"
+              ]
+            },
+            {
+              "keptExternal": false,
+              "discardedExternal": false,
+              "keptTurn": true,
+              "oldTurn": false,
+              "toolResults": [
+                "target-read",
+                "check-source",
+                "check-target",
+                "check-control"
+              ]
+            }
+          ]
+        ],
+        "receipts": {
+          "target-read": {
+            "text": "1\tINITIAL_target\n2\t\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze exist",
+            "error": false
+          },
+          "source-read": {
+            "text": "1\tINITIAL_source\n2\t\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze exist",
+            "error": false
+          },
+          "check-source": {
+            "text": "The file source.txt has been updated successfully.",
+            "error": false
+          },
+          "check-target": {
+            "text": "The file target.txt has been updated successfully.",
+            "error": false
+          },
+          "check-control": {
+            "text": "<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>",
+            "error": true
+          }
+        },
+        "files": {
+          "target": "UPDATED_target\n",
+          "source": "UPDATED_source\n",
+          "control": "INITIAL_control\n"
+        }
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
