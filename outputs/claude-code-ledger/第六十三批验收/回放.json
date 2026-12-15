@@ -1,0 +1,230 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 2256,
+      "id": "CC-216-2a1e917cc2",
+      "version": "2.1.216",
+      "official": "`/rewind` no longer restores or deletes files through symlinks or hard links at tracked paths and reports how many paths it skipped",
+      "lines": [
+        8321
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 6482,
+      "id": "CC-319-c8489d5ee5",
+      "version": "2.1.319",
+      "official": "Fixed a case where `/rewind` could restore or delete a file through a directory symlink",
+      "lines": [
+        3391
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 8346,
+      "id": "CC-333-0250bb8b63",
+      "version": "2.1.333",
+      "official": "Fixed an `asyncRewake` hook that keeps exiting quickly with code 2 waking Claude in an endless loop; wakes now stop after 8 in a row (`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` changes it)",
+      "lines": [
+        1273
+      ],
+      "status": "已迁移",
+      "previous": [
+        "已迁移",
+        "按会话限制快速异步唤醒，超限输出随下一轮交付。REA 及桌面运行时两轮对照通过。",
+        "需单验",
+        "需单验",
+        "ddbdf676",
+        "第六十一批验收/验收记录.md"
+      ]
+    },
+    {
+      "row": 1066,
+      "id": "CC-143-808a343066",
+      "version": "2.1.143",
+      "official": "Fixed stop hooks that block repeatedly looping forever — the turn now ends with a warning after 8 consecutive blocks (override via `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP`)",
+      "lines": [
+        9652
+      ],
+      "status": "已迁移",
+      "previous": [
+        "已迁移",
+        "同步阻止先查轮数，默认允许 8 次，第 9 次警告并结束。16 组 REA 对照通过。",
+        "需单验",
+        "需单验",
+        "22a7b0af",
+        "第六十批验收/验收记录.md"
+      ]
+    },
+    {
+      "row": 750,
+      "id": "CC-128-b432dc3430",
+      "version": "2.1.128",
+      "official": "Subprocesses (Bash, hooks, MCP, LSP) no longer inherit `OTEL_*` environment variables, so OTEL-instrumented apps run via the Bash tool no longer pick up the CLI's own OTLP endpoint",
+      "lines": [
+        9994
+      ],
+      "status": "已迁移",
+      "previous": [
+        "已迁移",
+        "共享子进程环境过滤继承的 OTEL 变量。5 组 Stop 钩子实测通过，Bash、MCP、LSP 核实调用点。",
+        "需单验",
+        "需单验",
+        "9568386b",
+        "第六十一批验收/验收记录.md"
+      ]
+    },
+    {
+      "row": 4025,
+      "id": "CC-280-38481db63c",
+      "version": "2.1.280",
+      "official": "Fixed Claude Code hanging when a settings file, or a file it re-reads after an edit, is replaced by a named pipe mid-read",
+      "lines": [
+        6202
+      ],
+      "status": "已迁移",
+      "previous": [
+        "已迁移",
+        "配置重读及编辑后自动检查、历史快照跳过管道。常规文本再次保存仍有差异提示。",
+        "需单验",
+        "需单验",
+        "ebbbe99b, 93a32d3c",
+        "第五十九批验收/验收记录.md"
+      ]
+    }
+  ],
+  "sessions": {
+    "346-links": {
+      "preManual": {
+        "normal.txt": "changed by agent\n",
+        "sym.txt": "changed by agent\n",
+        "hard.txt": "changed by agent\n",
+        "new-write-sym.txt": "changed by agent\n",
+        "new-write-hard.txt": "changed by agent\n",
+        "nested/old.txt": "changed by agent\n"
+      },
+      "apply": {
+        "subtype": "success",
+        "request_id": "apply",
+        "response": {
+          "canRewind": true,
+          "skippedLinks": 5
+        }
+      },
+      "after": {
+        "normal.txt": "original text\n",
+        "sym.txt": "second user change\n",
+        "hard.txt": "second user change\n",
+        "new-write-sym.txt": "second user change\n",
+        "new-write-hard.txt": "second user change\n",
+        "nested/old.txt": "second user change\n"
+      },
+      "controls": {
+        "control-new-write-hard.txt": "second user change\n",
+        "control-hard.txt": "second user change\n",
+        "control-new-write-sym.txt": "second user change\n",
+        "control-sym.txt": "second user change\n"
+      }
+    },
+    "moss-links": {
+      "preManual": {
+        "normal.txt": "changed by agent\n",
+        "sym.txt": "changed by agent\n",
+        "hard.txt": "changed by agent\n",
+        "new-write-sym.txt": "changed by agent\n",
+        "new-write-hard.txt": "changed by agent\n",
+        "nested/old.txt": "changed by agent\n"
+      },
+      "apply": {
+        "subtype": "success",
+        "request_id": "apply",
+        "response": {
+          "canRewind": true
+        }
+      },
+      "after": {
+        "normal.txt": "original text\n",
+        "sym.txt": "original text\n",
+        "hard.txt": "original text\n",
+        "new-write-sym.txt": null,
+        "new-write-hard.txt": null,
+        "nested/old.txt": "original text\n"
+      },
+      "controls": {
+        "control-new-write-hard.txt": "second user change\n",
+        "control-hard.txt": "original text\n",
+        "control-new-write-sym.txt": "second user change\n",
+        "control-sym.txt": "original text\n"
+      }
+    },
+    "moss-leaf": {
+      "preManual": {
+        "normal.txt": "changed by agent\n",
+        "sym.txt": "changed by agent\n",
+        "hard.txt": "changed by agent\n",
+        "new-write-sym.txt": "changed by agent\n",
+        "new-write-hard.txt": "changed by agent\n",
+        "nested/old.txt": "changed by agent\n"
+      },
+      "apply": {
+        "subtype": "success",
+        "request_id": "apply",
+        "response": {
+          "canRewind": true,
+          "skippedLinks": 4
+        }
+      },
+      "after": {
+        "normal.txt": "original text\n",
+        "sym.txt": "second user change\n",
+        "hard.txt": "second user change\n",
+        "new-write-sym.txt": "second user change\n",
+        "new-write-hard.txt": "second user change\n",
+        "nested/old.txt": "original text\n"
+      },
+      "controls": {
+        "control-new-write-hard.txt": "second user change\n",
+        "control-hard.txt": "second user change\n",
+        "control-new-write-sym.txt": "second user change\n",
+        "control-sym.txt": "second user change\n"
+      }
+    },
+    "moss-verified": {
+      "preManual": {
+        "normal.txt": "changed by agent\n",
+        "sym.txt": "changed by agent\n",
+        "hard.txt": "changed by agent\n",
+        "new-write-sym.txt": "changed by agent\n",
+        "new-write-hard.txt": "changed by agent\n",
+        "nested/old.txt": "changed by agent\n"
+      },
+      "apply": {
+        "subtype": "success",
+        "request_id": "apply",
+        "response": {
+          "canRewind": true,
+          "skippedLinks": 5
+        }
+      },
+      "after": {
+        "normal.txt": "original text\n",
+        "sym.txt": "second user change\n",
+        "hard.txt": "second user change\n",
+        "new-write-sym.txt": "second user change\n",
+        "new-write-hard.txt": "second user change\n",
+        "nested/old.txt": "second user change\n"
+      },
+      "controls": {
+        "control-new-write-hard.txt": "second user change\n",
+        "control-hard.txt": "second user change\n",
+        "control-new-write-sym.txt": "second user change\n",
+        "control-sym.txt": "second user change\n"
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
