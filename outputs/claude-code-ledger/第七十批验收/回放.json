@@ -1,0 +1,1551 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 182,
+      "id": "CC-94-a01e8bb03e",
+      "version": "2.1.94",
+      "official": "Fixed scrollback showing the same diff repeated and blank pages in long-running sessions",
+      "lines": [
+        10677
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 513,
+      "id": "CC-116-d0c7954f1e",
+      "version": "2.1.116",
+      "official": "Fixed scrollback duplication in inline mode where resizing the terminal or large output bursts would repeat earlier conversation history",
+      "lines": [
+        10295
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1097,
+      "id": "CC-144-f3f0ea40fe",
+      "version": "2.1.144",
+      "official": "Fixed garbled terminal output after a missed window-resize event (e.g. dragging a VS Code split-pane divider) — now self-heals on the next frame instead of requiring Ctrl+L",
+      "lines": [
+        9597
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1098,
+      "id": "CC-144-6b978b6b68",
+      "version": "2.1.144",
+      "official": "Fixed progressive terminal display corruption (stale/garbled glyphs) that could appear in very long sessions and only cleared on terminal resize or restart",
+      "lines": [
+        9598
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1150,
+      "id": "CC-145-3d4929b45a",
+      "version": "2.1.145",
+      "official": "Fixed the spinner and elapsed-time display freezing until a keypress after the terminal was resized or refocused",
+      "lines": [
+        9577
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1238,
+      "id": "CC-152-39e048b181",
+      "version": "2.1.152",
+      "official": "Fixed terminal styling degrading in very long sessions by recycling the renderer's style pool",
+      "lines": [
+        9476
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1355,
+      "id": "CC-157-4f0a6887cf",
+      "version": "2.1.157",
+      "official": "Fixed a rare duplicate line appearing in scrollback after the terminal UI redraws",
+      "lines": [
+        9353
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1415,
+      "id": "CC-161-9fe8bdf243",
+      "version": "2.1.161",
+      "official": "Improved terminal rendering performance by stabilizing the layout engine's JIT compilation profile",
+      "lines": [
+        9289
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1751,
+      "id": "CC-191-50a6bfafaa",
+      "version": "2.1.191",
+      "official": "Reduced long-session memory growth from terminal output cache",
+      "lines": [
+        8884
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1802,
+      "id": "CC-196-ca98145b86",
+      "version": "2.1.196",
+      "official": "Reduced per-frame rendering work in the terminal UI by skipping no-op subtree walks during streaming",
+      "lines": [
+        8825
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1926,
+      "id": "CC-203-e6541f99b3",
+      "version": "2.1.203",
+      "official": "Fixed the terminal flickering and jumping while typing in bash mode when a shell-history suggestion was shown",
+      "lines": [
+        8676
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2114,
+      "id": "CC-211-7876ef3de9",
+      "version": "2.1.211",
+      "official": "Improved terminal layout and rendering performance",
+      "lines": [
+        8459
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2439,
+      "id": "CC-224-c128e83ac6",
+      "version": "2.1.224",
+      "official": "Improved fullscreen mode to keep the full pre-compaction history in scrollback across repeated compactions, instead of only the most recent interval",
+      "lines": [
+        8090
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2493,
+      "id": "CC-229-9834f2e7cb",
+      "version": "2.1.229",
+      "official": "Fixed long responses partly disappearing while streaming and being printed twice in the terminal",
+      "lines": [
+        7991
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2553,
+      "id": "CC-232-8bb9fe000e",
+      "version": "2.1.232",
+      "official": "Improved fullscreen streaming: long sessions stay responsive because the whole conversation is no longer re-normalized on every update",
+      "lines": [
+        7962
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2897,
+      "id": "CC-246-8517e80176",
+      "version": "2.1.246",
+      "official": "Fixed memory growing with session length in the fullscreen and Ctrl+O transcript views: each rendered message row no longer retains a full copy of the transcript-wide tool lookups",
+      "lines": [
+        7592
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3205,
+      "id": "CC-259-1dfb221576",
+      "version": "2.1.259",
+      "official": "Improved terminal resize and first-render performance for long responses by reusing text measurements",
+      "lines": [
+        7251
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3653,
+      "id": "CC-271-89d125e690",
+      "version": "2.1.271",
+      "official": "Improved terminal rendering performance: large diffs and long transcripts render faster, with fewer slow frames",
+      "lines": [
+        6711
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3872,
+      "id": "CC-275-e50ccb83c0",
+      "version": "2.1.275",
+      "official": "Improved responsiveness when the terminal is slow or paused: output no longer falls further behind while the terminal catches up",
+      "lines": [
+        6427
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4522,
+      "id": "CC-285-1fa8f9473c",
+      "version": "2.1.285",
+      "official": "Fixed the fullscreen ctrl+o transcript freezing briefly when opened on turns with hundreds of file reads or searches; tool calls still running when the transcript opens now show their results when they finish",
+      "lines": [
+        5590
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4572,
+      "id": "CC-285-7c124077a2",
+      "version": "2.1.285",
+      "official": "Improved responsiveness when leaving the ctrl+o transcript view in long sessions when fullscreen rendering is off",
+      "lines": [
+        5640
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7197,
+      "id": "CC-326-3b76f171ac",
+      "version": "2.1.326",
+      "official": "Fixed a line of a long list or code block going missing from scrollback, and text jumping a row, while a response streams",
+      "lines": [
+        2514
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7198,
+      "id": "CC-326-5baeff7ad9",
+      "version": "2.1.326",
+      "official": "Fixed a long queued message hiding Claude's reply while it streams, and erasing it from scrollback in the classic renderer",
+      "lines": [
+        2515
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7820,
+      "id": "CC-329-b5549627b4",
+      "version": "2.1.329",
+      "official": "Fixed long code blocks losing a blank line and repeating another in scrollback",
+      "lines": [
+        2002
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 127,
+      "id": "CC-90-3296a047d4",
+      "version": "2.1.90",
+      "official": "Fixed click-to-expand hover text being nearly invisible on light terminal themes",
+      "lines": [
+        10743
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 236,
+      "id": "CC-97-8f5166b015",
+      "version": "2.1.97",
+      "official": "Improved footer indicators (Focus, notifications) to stay on the mode-indicator row instead of wrapping at narrow terminal widths",
+      "lines": [
+        10652,
+        10598
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 358,
+      "id": "CC-105-03a77dd424",
+      "version": "2.1.105",
+      "official": "Fixed `/help` dropping the tab bar, Shortcuts heading, and footer at short terminal heights",
+      "lines": [
+        10496
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 509,
+      "id": "CC-116-ee430c07b1",
+      "version": "2.1.116",
+      "official": "Fixed Devanagari and other Indic scripts rendering with broken column alignment in the terminal UI",
+      "lines": [
+        10291
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 514,
+      "id": "CC-116-5e9776bdfe",
+      "version": "2.1.116",
+      "official": "Fixed modal search dialogs overflowing the screen at short terminal heights, hiding the search box and keyboard hints",
+      "lines": [
+        10296
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 829,
+      "id": "CC-132-08a0f2eb5d",
+      "version": "2.1.132",
+      "official": "Fixed slash command autocomplete popup being capped at ~3–5 visible commands instead of scaling with terminal height",
+      "lines": [
+        9941
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 880,
+      "id": "CC-136-f6dd3900ba",
+      "version": "2.1.136",
+      "official": "Fixed trailing whitespace in copied terminal output during streaming",
+      "lines": [
+        9872
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 897,
+      "id": "CC-136-52e2d3e618",
+      "version": "2.1.136",
+      "official": "Fixed `/mcp` server list not scrolling when there are more servers than fit in the terminal",
+      "lines": [
+        9889
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1004,
+      "id": "CC-141-035c0cda49",
+      "version": "2.1.141",
+      "official": "Fixed light-ansi theme using invisible white for diff context lines on light backgrounds — now uses black",
+      "lines": [
+        9738
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1243,
+      "id": "CC-152-52e6fc3fcb",
+      "version": "2.1.152",
+      "official": "Fixed markdown table cell borders inheriting the color of inline code, wrapped continuation lines losing their style, and empty header cells showing a label in the narrow-terminal stacked layout",
+      "lines": [
+        9481
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1272,
+      "id": "CC-153-a52ab71002",
+      "version": "2.1.153",
+      "official": "Fixed `claude --help` rendering unwrapped output on terminals narrower than 92 columns",
+      "lines": [
+        9438
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1321,
+      "id": "CC-154-9b51eec6cc",
+      "version": "2.1.154",
+      "official": "Fixed a stray leading space on wrapped lines when the previous line ended exactly at the terminal width",
+      "lines": [
+        9404
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1324,
+      "id": "CC-154-093c8fd856",
+      "version": "2.1.154",
+      "official": "Fixed a phantom expand/click affordance on colored tool output: short ANSI-colored lines that fit on screen no longer show a \"ctrl+o to expand\" hint",
+      "lines": [
+        9407
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1487,
+      "id": "CC-166-3ed4e40b83",
+      "version": "2.1.166",
+      "official": "Fixed blank lines appearing between background agent rows in the task list on terminals without Unicode support",
+      "lines": [
+        9206
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1497,
+      "id": "CC-169-1cfad412a3",
+      "version": "2.1.169",
+      "official": "Fixed footer hints (e.g. \"esc to interrupt\") not showing for users with a custom statusline",
+      "lines": [
+        9154
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1743,
+      "id": "CC-191-2c1a5575df",
+      "version": "2.1.191",
+      "official": "Fixed the welcome splash art overflowing the default 80×24 macOS Terminal window",
+      "lines": [
+        8876
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2245,
+      "id": "CC-216-c4b3370e4d",
+      "version": "2.1.216",
+      "official": "Fixed the transcript-mode (Ctrl+O) footer hint wrapping on terminals narrower than 104 columns",
+      "lines": [
+        8310
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2643,
+      "id": "CC-235-f267ed44c7",
+      "version": "2.1.235",
+      "official": "Fixed nested markdown list items misaligning at depth 3+ and added a hanging indent to wrapped list items in the terminal UI",
+      "lines": [
+        7833
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2665,
+      "id": "CC-236-9dde76c3dc",
+      "version": "2.1.236",
+      "official": "Fixed the `/model` picker rendering taller than the terminal: it now shows only as many models as fit the window, with the rest reachable by scrolling",
+      "lines": [
+        7800
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3233,
+      "id": "CC-260-93d0dc6893",
+      "version": "2.1.260",
+      "official": "Fixed flags, joined emoji and accented letters splitting across wrapped lines, and stale text staying on screen when a flag or joined emoji falls in the terminal's last two columns (now shown as `…`)",
+      "lines": [
+        7174
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3474,
+      "id": "CC-268-f82fd79c04",
+      "version": "2.1.268",
+      "official": "Fixed the spinner wrapping onto several lines when the current task's label is long; the label and the \"Next:\" task line now stay within one terminal row",
+      "lines": [
+        6898
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3496,
+      "id": "CC-268-52b2946100",
+      "version": "2.1.268",
+      "official": "Improved the prompt footer: an editor or `/diff` selection now shows inside the prompt input, and fullscreen mode shows Remote Control status in the header instead of the footer",
+      "lines": [
+        6920
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3557,
+      "id": "CC-269-4fd4b7532c",
+      "version": "2.1.269",
+      "official": "Fixed the prompt box's top border splitting into extra lines when viewing a background agent whose name or description has line breaks or is wider than the terminal",
+      "lines": [
+        6800
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4186,
+      "id": "CC-281-1999825195",
+      "version": "2.1.281",
+      "official": "Fixed long list rows, such as in the /remote-control menu, wrapping onto a second line in narrow terminals; they're now cut with …",
+      "lines": [
+        6083
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4187,
+      "id": "CC-281-717e0b0d81",
+      "version": "2.1.281",
+      "official": "Fixed `/hooks` and `/mcp` detail views printing a long value over the row below it in narrow terminals",
+      "lines": [
+        6084
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4248,
+      "id": "CC-282-1223546b7f",
+      "version": "2.1.282",
+      "official": "Added a `maxProseWidth` setting that caps the width of Claude's prose in wide terminals while tables and code blocks keep the full width",
+      "lines": [
+        5898
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4427,
+      "id": "CC-284-a7f4226819",
+      "version": "2.1.284",
+      "official": "Fixed tab bars in dialogs such as `/config` and `/plugin` breaking the title and tab labels mid-word in a narrow terminal; a tab that doesn't fit now moves to the next line whole",
+      "lines": [
+        5723
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4555,
+      "id": "CC-285-5d774a0d94",
+      "version": "2.1.285",
+      "official": "Fixed `&nbsp;` showing as literal text in the terminal when a reply uses it to indent text, such as row labels in a markdown table",
+      "lines": [
+        5623
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4683,
+      "id": "CC-286-58e3a5b9df",
+      "version": "2.1.286",
+      "official": "Changed the theme picker to a scrolling list that fits your terminal instead of pushing the preview off screen; number keys no longer pick a theme",
+      "lines": [
+        5529
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5472,
+      "id": "CC-299-784f7fba66",
+      "version": "2.1.299",
+      "official": "Fixed wrapped text mixing CJK or emoji with Latin words losing its last line or leaving a blank row at some terminal widths",
+      "lines": [
+        4519
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5494,
+      "id": "CC-299-5492a059dd",
+      "version": "2.1.299",
+      "official": "Fixed blank rows appearing under CJK and emoji text squeezed into a one-cell column, as in a very narrow terminal",
+      "lines": [
+        4541
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5634,
+      "id": "CC-300-2753e0780c",
+      "version": "2.1.300",
+      "official": "Fixed secondary (dim) text looking the same as normal text under the dark ANSI theme and on 16-color terminals",
+      "lines": [
+        4414
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5691,
+      "id": "CC-301-bb986e0c03",
+      "version": "2.1.301",
+      "official": "Fixed a Markdown table with only a header row drawing nothing when too wide for the terminal, including in plans on the plan approval card",
+      "lines": [
+        4338
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5699,
+      "id": "CC-301-fe97784e7e",
+      "version": "2.1.301",
+      "official": "Fixed dim text on the dark ANSI theme and 16-color terminals: faint inside filled boxes, not faint under selection and search highlights, and list descriptions dimmed like other secondary text",
+      "lines": [
+        4346
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5842,
+      "id": "CC-305-23ca840c34",
+      "version": "2.1.305",
+      "official": "Fixed `/usage` rows being cut off in narrow terminals",
+      "lines": [
+        4136
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6014,
+      "id": "CC-311-7b2ad51a8c",
+      "version": "2.1.311",
+      "official": "Fixed the Write tool's file preview skipping rows and miscounting hidden lines when a line is wider than the terminal",
+      "lines": [
+        3889
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7279,
+      "id": "CC-326-558940c677",
+      "version": "2.1.326",
+      "official": "Fixed the `/context` grid, API errors such as \"Credit balance too low\", \"Waiting for API response\" and retry notices, \"esc to interrupt\" and \"Interrupted\" being cut off or jumbled in narrow terminals",
+      "lines": [
+        2596
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7281,
+      "id": "CC-326-e44b500733",
+      "version": "2.1.326",
+      "official": "Fixed code keywords, added diff lines, the slow-reply spinner and \"thinking\" being hard to read in some themes and terminals",
+      "lines": [
+        2598
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7282,
+      "id": "CC-326-7ff19e92f2",
+      "version": "2.1.326",
+      "official": "Fixed code in diffs and file previews being invisible when the theme and the terminal background differ",
+      "lines": [
+        2599
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7283,
+      "id": "CC-326-6a0a651b61",
+      "version": "2.1.326",
+      "official": "Fixed the unused part of `/usage` bars looking full in the light and ANSI themes",
+      "lines": [
+        2600
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7285,
+      "id": "CC-326-1d4ecbb2e1",
+      "version": "2.1.326",
+      "official": "Fixed text being drawn out of place after skin-tone or joined emoji, symbols such as ✌ and ☝, and Hindi, Tamil and other Indic vowel signs in terminals that draw them wider",
+      "lines": [
+        2602
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7553,
+      "id": "CC-327-994ec99e1a",
+      "version": "2.1.327",
+      "official": "Improved narrow terminals: `/status`, forms and detail screens lay out better, `/model` and `/effort` fit at about 40 columns, and key hints such as `←/→ to adjust` stay",
+      "lines": [
+        2332
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8027,
+      "id": "CC-331-f080a91b3b",
+      "version": "2.1.331",
+      "official": "Fixed `/bug` in fullscreen hiding its Yes and No answers behind a long report, and Yes staying out of view in very short windows",
+      "lines": [
+        1656
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8443,
+      "id": "CC-333-9247efa105",
+      "version": "2.1.333",
+      "official": "Improved showing very long diffs in screen reader mode and with syntax highlighting off, which could freeze for seconds and use a lot of memory",
+      "lines": [
+        1371
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8629,
+      "id": "CC-334-878641e93f",
+      "version": "2.1.334",
+      "official": "Fixed colors being lost in command output (some 256-color and true colors, or any sent with underline) and, for colors written with colons, on the later lines of a multi-line status line",
+      "lines": [
+        1006
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 344,
+      "id": "CC-105-e854f41ebd",
+      "version": "2.1.105",
+      "official": "Fixed alt+enter not inserting a newline in terminals using ESC-prefix alt encoding, and Ctrl+J not inserting a newline (regression in 2.1.100)",
+      "lines": [
+        10482
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 436,
+      "id": "CC-111-0cd9870a53",
+      "version": "2.1.111",
+      "official": "`Ctrl+L` now forces a full screen redraw in addition to clearing the prompt input",
+      "lines": [
+        10370
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 638,
+      "id": "CC-120-8cdbc5089e",
+      "version": "2.1.120",
+      "official": "Show a \"use PgUp/PgDn to scroll\" hint when the terminal sends arrow keys instead of scroll events",
+      "lines": [
+        10136
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 735,
+      "id": "CC-126-bf26a0d54a",
+      "version": "2.1.126",
+      "official": "Fixed `Ctrl+L` clearing the prompt input — it now only forces a screen redraw, matching readline behavior",
+      "lines": [
+        10051
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 822,
+      "id": "CC-132-46227ac331",
+      "version": "2.1.132",
+      "official": "Fixed pasting dumping stray escape sequences into the prompt when focus events or mouse-tracking reports interleave with the bracketed paste",
+      "lines": [
+        9934
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 873,
+      "id": "CC-136-610f594b75",
+      "version": "2.1.136",
+      "official": "Fixed Backspace and Ctrl+Backspace getting swapped after using Ctrl+G to open an external editor on terminals with persistent extended-key modes",
+      "lines": [
+        9865
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1189,
+      "id": "CC-147-6d87e752f2",
+      "version": "2.1.147",
+      "official": "Fixed GNOME Terminal right-click and middle-click paste not inserting text",
+      "lines": [
+        9560
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1460,
+      "id": "CC-163-f3202446b7",
+      "version": "2.1.163",
+      "official": "Fixed keyboard input becoming permanently unresponsive after a paste operation whose end marker is dropped by the terminal",
+      "lines": [
+        9228
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2236,
+      "id": "CC-216-87c8e06018",
+      "version": "2.1.216",
+      "official": "Fixed mouse and focus garbage in the terminal while a GUI editor from `/memory`, `/plan`, `/keybindings`, or Ctrl+G is open; `/memory` no longer waits for the editor to close",
+      "lines": [
+        8301
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2285,
+      "id": "CC-218-fb455c6cc1",
+      "version": "2.1.218",
+      "official": "Fixed multi-line paste collapsing into one line with `j` in place of newlines in terminals that encode pasted newlines as Ctrl+J",
+      "lines": [
+        8228
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2705,
+      "id": "CC-238-6273e2d6e6",
+      "version": "2.1.238",
+      "official": "Fixed held Backspace being ignored on terminals that send Ctrl+H for Backspace when keystrokes arrive in large bursts (slow SSH/mosh links)",
+      "lines": [
+        7760
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2757,
+      "id": "CC-239-501aff6c28",
+      "version": "2.1.239",
+      "official": "Fixed mouse movement in browser-based terminals inserting text like `\"35;150;7M\"` into the prompt when a mouse report arrived split across writes",
+      "lines": [
+        7711
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3534,
+      "id": "CC-269-b246f41225",
+      "version": "2.1.269",
+      "official": "Fixed the terminal's replies to capability queries (`^[[?1;2c`) appearing as stray text at startup in some terminals",
+      "lines": [
+        6777
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3566,
+      "id": "CC-269-e2d663954f",
+      "version": "2.1.269",
+      "official": "Fixed stray characters like `22c`, or a terminal's color or version reply, being typed into the prompt at startup over slow connections (ssh, browser terminals)",
+      "lines": [
+        6809
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3652,
+      "id": "CC-271-34b8f4cf0a",
+      "version": "2.1.271",
+      "official": "Fixed the terminal's replies to capability queries (`^[[?1;2c`) appearing at the shell prompt or in an editor when Claude Code exits, is suspended, or opens an editor right after starting",
+      "lines": [
+        6710
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4274,
+      "id": "CC-282-fbc3234072",
+      "version": "2.1.282",
+      "official": "Fixed pasted multi-line text being submitted line by line after the terminal's bracketed paste mode was reset mid-session",
+      "lines": [
+        5924
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4354,
+      "id": "CC-283-a937b50e1f",
+      "version": "2.1.283",
+      "official": "Fixed keys typed quickly together (type-ahead, key repeat, bursts over ssh or tmux) sometimes being handled against stale state",
+      "lines": [
+        5837
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5360,
+      "id": "CC-296-0fd3be02d2",
+      "version": "2.1.296",
+      "official": "Fixed a stray `52;c;…` escape sequence printed on screen after copying in older VTE-based terminals such as MATE Terminal",
+      "lines": [
+        4668
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5682,
+      "id": "CC-301-97850dfc8e",
+      "version": "2.1.301",
+      "official": "Fixed stray characters such as `>0q` covering the folder trust prompt, and `>4m` before the shell prompt at exit, in terminals built on VTE older than 0.53 such as MATE Terminal on RHEL 8",
+      "lines": [
+        4328
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7653,
+      "id": "CC-328-de0be8989f",
+      "version": "2.1.328",
+      "official": "Fixed Cmd+letter being typed into the prompt in terminals that report Cmd",
+      "lines": [
+        2112
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7661,
+      "id": "CC-328-80ba2f2cec",
+      "version": "2.1.328",
+      "official": "Fixed Ctrl+R search in fullscreen mode and the `/theme` color editor picking the wrong row when keys arrive together, and keys being dropped there and in the search of `/config` and `/plugin`",
+      "lines": [
+        2120
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 188,
+      "id": "CC-94-e74bae5539",
+      "version": "2.1.94",
+      "official": "Fixed native terminal cursor not tracking the selected tab in dialogs, so screen readers and magnifiers can follow tab navigation",
+      "lines": [
+        10683
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 486,
+      "id": "CC-113-6561b25491",
+      "version": "2.1.113",
+      "official": "Fixed prompt cursor disappearing when `NO_COLOR` is set",
+      "lines": [
+        10339
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 971,
+      "id": "CC-140-34de9b1cdb",
+      "version": "2.1.140",
+      "official": "Fixed native terminal cursor not staying at the input caret when the terminal loses focus",
+      "lines": [
+        9782
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2294,
+      "id": "CC-218-29f6952a2b",
+      "version": "2.1.218",
+      "official": "Fixed plugin and settings panels not moving the terminal cursor to the focused row, so screen readers and magnifiers can follow arrow-key navigation",
+      "lines": [
+        8237
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2584,
+      "id": "CC-233-6126af266b",
+      "version": "2.1.233",
+      "official": "Improved screen reader mode: the `/effort` selector renders as a numbered list with a typed-number prompt, and hint and dialog text is no longer clipped",
+      "lines": [
+        7921
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4287,
+      "id": "CC-282-8c91525b22",
+      "version": "2.1.282",
+      "official": "Fixed the terminal cursor jumping from the `/skills` search box to the skill list while typing, which could hide the caret and put IME input in the wrong place",
+      "lines": [
+        5937
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4723,
+      "id": "CC-287-2bcd020c27",
+      "version": "2.1.287",
+      "official": "Fixed screen reader mode leaving the cursor away from the typed text in search boxes (such as /resume and /permissions) and sign-in code fields",
+      "lines": [
+        5385
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4864,
+      "id": "CC-288-c53d2cd041",
+      "version": "2.1.288",
+      "official": "Improved screen reader mode: short announcements, such as a deleted word, now stay on screen until your next key press or until something above them on screen changes",
+      "lines": [
+        5332
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4865,
+      "id": "CC-288-05ec5058e4",
+      "version": "2.1.288",
+      "official": "Improved screen reader mode: answered questions in question dialogs now say \"answered\" beside their box",
+      "lines": [
+        5333
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5844,
+      "id": "CC-305-32fabf440f",
+      "version": "2.1.305",
+      "official": "Fixed screen reader mode: search boxes now say \"Search:\" instead of a symbol VoiceOver read as \"telephone recorder\", and highlighted prompt text, such as Ctrl+R search matches and \"ultrathink\", no longer has spaces inside words",
+      "lines": [
+        4138
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6051,
+      "id": "CC-311-0a333c31bd",
+      "version": "2.1.311",
+      "official": "Improved screen reader mode: Claude's questions are listed as \"Questions: Color (answered), Pages\", without arrows or symbols",
+      "lines": [
+        3926
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6271,
+      "id": "CC-317-34d591ed20",
+      "version": "2.1.317",
+      "official": "Fixed screen readers speaking a running subagent's elapsed time and token count on every change in screen reader mode",
+      "lines": [
+        3572
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6576,
+      "id": "CC-321-e31d872f07",
+      "version": "2.1.321",
+      "official": "Fixed screen reader mode delaying the prompt at startup when the system clock moved back while Claude Code was starting",
+      "lines": [
+        3224
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6789,
+      "id": "CC-323-299ae56df5",
+      "version": "2.1.323",
+      "official": "Fixed screen reader mode cutting off an announcement when the system clock moved forward while it was being read",
+      "lines": [
+        3017
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7293,
+      "id": "CC-326-e095680447",
+      "version": "2.1.326",
+      "official": "Fixed leftover hint text in screen reader mode on macOS and Linux after closing the `/permissions` search when the rule list was taller than the terminal",
+      "lines": [
+        2610
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8057,
+      "id": "CC-331-099c32a07e",
+      "version": "2.1.331",
+      "official": "Improved typing speed in screen reader mode, most of all in long sessions",
+      "lines": [
+        1687
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8600,
+      "id": "CC-334-ce0d2bcdf7",
+      "version": "2.1.334",
+      "official": "Fixed `/model` not naming the effort level in screen reader mode",
+      "lines": [
+        975
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9471,
+      "id": "CC-345-fb62db5fab",
+      "version": "2.1.345",
+      "official": "Improved screen reader mode: MCP questions and forms, tabs and `/diff` now say what's selected, and Ctrl+C clears the text field in prompts",
+      "lines": [
+        144
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9472,
+      "id": "CC-345-e4f0a5510f",
+      "version": "2.1.345",
+      "official": "Improved screen reader mode: Up and Down move through the `/` and `@` suggestions, and Enter runs a command only if you arrow to it or type its full name",
+      "lines": [
+        145
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 198,
+      "id": "CC-97-99d6084119",
+      "version": "2.1.97",
+      "official": "Added `refreshInterval` status line setting to re-run the status line command every N seconds",
+      "lines": [
+        10614
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 199,
+      "id": "CC-97-3ff181514d",
+      "version": "2.1.97",
+      "official": "Added `workspace.git_worktree` to the status line JSON input, set whenever the current directory is inside a linked git worktree",
+      "lines": [
+        10615,
+        10558
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 599,
+      "id": "CC-119-d66ff4ec84",
+      "version": "2.1.119",
+      "official": "Status line: stdin JSON now includes `effort.level` and `thinking.enabled`",
+      "lines": [
+        10172
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1003,
+      "id": "CC-141-a32afb9696",
+      "version": "2.1.141",
+      "official": "Fixed multi-line statusline output dropping or corrupting rows when any line exceeds terminal width",
+      "lines": [
+        9737
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1143,
+      "id": "CC-145-a4fee2157d",
+      "version": "2.1.145",
+      "official": "Status line JSON input now includes GitHub repo and PR information when detected",
+      "lines": [
+        9570
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1256,
+      "id": "CC-153-a46507792a",
+      "version": "2.1.153",
+      "official": "Status line commands now receive `COLUMNS` and `LINES` environment variables so scripts can size output to the terminal width",
+      "lines": [
+        9422
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2592,
+      "id": "CC-234-a550499a55",
+      "version": "2.1.234",
+      "official": "Added a GitLab merge request badge to the footer and statusline: repos with a GitLab remote and an authenticated glab CLI show MR !N with draft/pending/green states",
+      "lines": [
+        7855
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7262,
+      "id": "CC-326-2ba08175c5",
+      "version": "2.1.326",
+      "official": "Fixed the custom status line disappearing and the screen jumping on Ctrl+C, in `!` shell mode and while pasting an image",
+      "lines": [
+        2579
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7263,
+      "id": "CC-326-e5f7bc76dc",
+      "version": "2.1.326",
+      "official": "Fixed a custom status line keeping its old width, folder and session name after a terminal resize, `/cd` or `/rename` (anthropics/claude-code#107291)",
+      "lines": [
+        2580
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7264,
+      "id": "CC-326-3377a91aa3",
+      "version": "2.1.326",
+      "official": "Fixed \"esc to interrupt\" missing beside a custom status line and showing while Esc would go to a panel or footer item",
+      "lines": [
+        2581
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 793,
+      "id": "CC-129-92e75de6a0",
+      "version": "2.1.129",
+      "official": "Fixed `/clear` not resetting the terminal tab title after a conversation",
+      "lines": [
+        9970
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2485,
+      "id": "CC-228-b5ffdd7e28",
+      "version": "2.1.228",
+      "official": "Updated terminal title busy-spinner glyphs to reduce tab-bar jitter on some terminals",
+      "lines": [
+        8036
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 903,
+      "id": "CC-136-dc57ba819a",
+      "version": "2.1.136",
+      "official": "Fixed `/terminal-setup` only appearing in autocomplete on exact name match instead of partial prefixes",
+      "lines": [
+        9895
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7272,
+      "id": "CC-326-891434a65e",
+      "version": "2.1.326",
+      "official": "Fixed first-run terminal setup saying nothing about what it changed or could not set up",
+      "lines": [
+        2589
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7351,
+      "id": "CC-326-0ee4d81e97",
+      "version": "2.1.326",
+      "official": "Improved terminal setup to list every change before making it",
+      "lines": [
+        2668
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 453,
+      "id": "CC-111-1a70efac34",
+      "version": "2.1.111",
+      "official": "Fixed bare URLs in bash/PowerShell/MCP tool output being unclickable when the terminal wraps them across lines",
+      "lines": [
+        10387
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1271,
+      "id": "CC-153-b48bfd9780",
+      "version": "2.1.153",
+      "official": "Fixed malformed `file://` links in Claude's responses not being clickable in the terminal",
+      "lines": [
+        9437
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4348,
+      "id": "CC-283-ae41edd259",
+      "version": "2.1.283",
+      "official": "Fixed markdown links in the Warp terminal rendering as plain text instead of clickable hyperlinks",
+      "lines": [
+        5831
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5737,
+      "id": "CC-302-a118202d38",
+      "version": "2.1.302",
+      "official": "Fixed URLs written in backticks being clickable only on their first row when they wrap; the whole URL is now one link in terminals that support hyperlinks",
+      "lines": [
+        4267
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7276,
+      "id": "CC-326-f52fcbbd7c",
+      "version": "2.1.326",
+      "official": "Fixed URLs that wrap over several lines not being clickable in terminals with link support that Claude Code doesn't recognize, and labeled links in the Rex terminal",
+      "lines": [
+        2593
+      ],
+      "status": "待迁移（第二批）"
+    }
+  ],
+  "sessions": {
+    "reviewBase": "a30f00f7",
+    "groups": [
+      {
+        "name": "界面绘制",
+        "scope": "终端帧缓冲与重绘路径。桌面走 Chromium，第二批用 PTY 重放窗口和滚动变化。",
+        "boundary": {
+          "path": "src/ink/renderer.ts",
+          "line": 6,
+          "match": "renderNodeToOutput",
+          "sha256": "cbe029fd64ff15ef49c4124be526f53ad9ac023c2bf03f3d27c4369281a3678f"
+        },
+        "rows": [
+          182,
+          513,
+          1097,
+          1098,
+          1150,
+          1238,
+          1355,
+          1415,
+          1751,
+          1802,
+          1926,
+          2114,
+          2439,
+          2493,
+          2553,
+          2897,
+          3205,
+          3653,
+          3872,
+          4522,
+          4572,
+          7197,
+          7198,
+          7820
+        ]
+      },
+      {
+        "name": "字符与排版",
+        "scope": "终端列宽、换行与字符样式。桌面由 DOM 排版，第二批按原文对照窄屏或主题。",
+        "boundary": {
+          "path": "src/ink/wrap-text.ts",
+          "line": 4,
+          "match": "wrapAnsi",
+          "sha256": "f567f4ab6c18ac290cf70a17a1a30e5f69d33e4eed70562dbfe103f6a3e4d7b1"
+        },
+        "rows": [
+          127,
+          236,
+          358,
+          509,
+          514,
+          829,
+          880,
+          897,
+          1004,
+          1243,
+          1272,
+          1321,
+          1324,
+          1487,
+          1497,
+          1743,
+          2245,
+          2643,
+          2665,
+          3233,
+          3474,
+          3496,
+          3557,
+          4186,
+          4187,
+          4248,
+          4427,
+          4555,
+          4683,
+          5472,
+          5494,
+          5634,
+          5691,
+          5699,
+          5842,
+          6014,
+          7279,
+          7281,
+          7282,
+          7283,
+          7285,
+          7553,
+          8027,
+          8443,
+          8629
+        ]
+      },
+      {
+        "name": "键鼠与粘贴",
+        "scope": "终端按键、鼠标或转义序列。桌面采用 DOM 输入，第二批按原文复测 PTY 事件。",
+        "boundary": {
+          "path": "src/ink/parse-keypress.ts",
+          "line": 255,
+          "match": "parseKeypress",
+          "sha256": "ba376b867d7fffe8857c4bea640502be191a1a8bea3d751693d44648fedde07e"
+        },
+        "rows": [
+          344,
+          436,
+          638,
+          735,
+          822,
+          873,
+          1189,
+          1460,
+          2236,
+          2285,
+          2705,
+          2757,
+          3534,
+          3566,
+          3652,
+          4274,
+          4354,
+          5360,
+          5682,
+          7653,
+          7661
+        ]
+      },
+      {
+        "name": "读屏与光标",
+        "scope": "终端读屏和光标定位需用真实终端辅助技术验证。桌面使用 DOM 焦点，第二批单验。",
+        "boundary": {
+          "path": "src/ink/hooks/use-declared-cursor.ts",
+          "line": 25,
+          "match": "useDeclaredCursor",
+          "sha256": "0559f6765cb28de9e0fbb004773f6f5afa319e5c764589e2011829c8ac594b2b"
+        },
+        "rows": [
+          188,
+          486,
+          971,
+          2294,
+          2584,
+          4287,
+          4723,
+          4864,
+          4865,
+          5844,
+          6051,
+          6271,
+          6576,
+          6789,
+          7293,
+          8057,
+          8600,
+          9471,
+          9472
+        ]
+      },
+      {
+        "name": "状态行",
+        "scope": "自定义终端状态行与脚本输入。桌面没有同一渲染入口，第二批用脚本采样核验。",
+        "boundary": {
+          "path": "src/components/StatusLine.tsx",
+          "line": 29,
+          "match": "statusLineShouldDisplay",
+          "sha256": "521fea431eb8868c4ecd7d3b8dca52c4dd2d314547e5d18fd6a59b119a107889"
+        },
+        "rows": [
+          198,
+          199,
+          599,
+          1003,
+          1143,
+          1256,
+          2592,
+          7262,
+          7263,
+          7264
+        ]
+      },
+      {
+        "name": "标题",
+        "scope": "终端标签标题与忙碌标记。桌面窗口标题独立，第二批检查终端标题序列。",
+        "boundary": {
+          "path": "src/ink/hooks/use-terminal-title.ts",
+          "line": 17,
+          "match": "useTerminalTitle",
+          "sha256": "137fd51c2766892f9d14695ded9133017bfb831542b319b825c4a879ede78afb"
+        },
+        "rows": [
+          793,
+          2485
+        ]
+      },
+      {
+        "name": "终端设置",
+        "scope": "终端快捷键和首次引导入口，第二批在临时终端配置下验收。",
+        "boundary": {
+          "path": "src/commands/terminalSetup/terminalSetup.tsx",
+          "line": 47,
+          "match": "terminal",
+          "sha256": "b4a6545a6af05afdf017872733a281ce5def54570e3f86fff349f52a212aac66"
+        },
+        "rows": [
+          903,
+          7272,
+          7351
+        ]
+      },
+      {
+        "name": "终端链接",
+        "scope": "终端超链接与复制协议。桌面 Markdown 走独立渲染器，第二批校验链接或复制行为。",
+        "boundary": {
+          "path": "src/ink/termio/osc.ts",
+          "line": 2,
+          "match": "OSC",
+          "sha256": "7f319f82615ef8f96a14ac6c31fbcc939c333183505936eb9db1b6b31dac0f64"
+        },
+        "rows": [
+          453,
+          1271,
+          4348,
+          5737,
+          7276
+        ]
+      }
+    ],
+    "desktop": [
+      {
+        "path": "ui/src/renderer-react/components/chat-area.tsx",
+        "line": 1383,
+        "match": "data-session-composer-input=",
+        "sha256": "3686b0ed12718c42d5aee1003ed86bea4ea2f2b52c16c661b1b43d2ad1acdba3"
+      },
+      {
+        "path": "ui/src/renderer-react/components/chat-area.tsx",
+        "line": 1557,
+        "match": "onPaste=",
+        "sha256": "3686b0ed12718c42d5aee1003ed86bea4ea2f2b52c16c661b1b43d2ad1acdba3"
+      },
+      {
+        "path": "ui/src/renderer-react/components/markdown/markdown-renderer.tsx",
+        "line": 161,
+        "match": "<ReactMarkdown",
+        "sha256": "facd59e18d5f66fec620ee78d1f3374e7cadc73d97242aed165c03895f067bd4"
+      }
+    ]
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
