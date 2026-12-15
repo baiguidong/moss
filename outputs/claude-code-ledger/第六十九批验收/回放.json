@@ -1,0 +1,769 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 3629,
+      "id": "CC-271-b433e3ba8d",
+      "version": "2.1.271",
+      "official": "Fixed sustained high CPU usage and repeated tool-list requests when an MCP server sends `list_changed` notifications in a tight loop",
+      "lines": [
+        6687
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 9531,
+      "id": "CC-346-4be6ca72c7",
+      "version": "2.1.346",
+      "official": "Fixed Claude not seeing changes to an MCP server's tools until it reconnects, when the server doesn't declare `tools.listChanged`",
+      "lines": [
+        28
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "346-declared": {
+      "events": [
+        {
+          "method": "list",
+          "at": 1797325642878,
+          "revision": 0
+        },
+        {
+          "method": "notify",
+          "at": 1797325643230,
+          "revision": 1
+        },
+        {
+          "method": "list",
+          "at": 1797325643232,
+          "revision": 1
+        },
+        {
+          "method": "notify",
+          "at": 1797325643233,
+          "revision": 2
+        },
+        {
+          "method": "list",
+          "at": 1797325644234,
+          "revision": 2
+        },
+        {
+          "method": "notify",
+          "at": 1797325644249,
+          "revision": 3
+        },
+        {
+          "method": "list",
+          "at": 1797325646252,
+          "revision": 3
+        },
+        {
+          "method": "notify",
+          "at": 1797325646253,
+          "revision": 4
+        },
+        {
+          "method": "notify",
+          "at": 1797325647829,
+          "revision": 5
+        },
+        {
+          "method": "list",
+          "at": 1797325650257,
+          "revision": 5
+        },
+        {
+          "method": "notify",
+          "at": 1797325650257,
+          "revision": 6
+        }
+      ],
+      "intervalMs": [
+        354,
+        1002,
+        2018,
+        4005
+      ],
+      "rea": "ev_1dbd69bafef56b3c5e717530cda575b4dd8585b17a3943e3170483b2a3fc5d38"
+    },
+    "before-declared": {
+      "events": [
+        {
+          "method": "list",
+          "at": 1797325642240,
+          "revision": 0
+        },
+        {
+          "method": "notify",
+          "at": 1797325642592,
+          "revision": 1
+        },
+        {
+          "method": "list",
+          "at": 1797325642596,
+          "revision": 1
+        },
+        {
+          "method": "notify",
+          "at": 1797325642596,
+          "revision": 2
+        },
+        {
+          "method": "list",
+          "at": 1797325642598,
+          "revision": 2
+        },
+        {
+          "method": "notify",
+          "at": 1797325642598,
+          "revision": 3
+        },
+        {
+          "method": "list",
+          "at": 1797325642601,
+          "revision": 3
+        },
+        {
+          "method": "notify",
+          "at": 1797325642601,
+          "revision": 4
+        },
+        {
+          "method": "list",
+          "at": 1797325642602,
+          "revision": 4
+        },
+        {
+          "method": "notify",
+          "at": 1797325642602,
+          "revision": 5
+        },
+        {
+          "method": "list",
+          "at": 1797325642603,
+          "revision": 5
+        },
+        {
+          "method": "notify",
+          "at": 1797325642603,
+          "revision": 6
+        },
+        {
+          "method": "list",
+          "at": 1797325642604,
+          "revision": 6
+        },
+        {
+          "method": "notify",
+          "at": 1797325642604,
+          "revision": 7
+        },
+        {
+          "method": "list",
+          "at": 1797325642605,
+          "revision": 7
+        },
+        {
+          "method": "notify",
+          "at": 1797325642605,
+          "revision": 8
+        },
+        {
+          "method": "list",
+          "at": 1797325642605,
+          "revision": 8
+        },
+        {
+          "method": "notify",
+          "at": 1797325642605,
+          "revision": 9
+        },
+        {
+          "method": "list",
+          "at": 1797325642606,
+          "revision": 9
+        },
+        {
+          "method": "notify",
+          "at": 1797325642606,
+          "revision": 10
+        },
+        {
+          "method": "list",
+          "at": 1797325642606,
+          "revision": 10
+        },
+        {
+          "method": "notify",
+          "at": 1797325642606,
+          "revision": 11
+        },
+        {
+          "method": "list",
+          "at": 1797325642607,
+          "revision": 11
+        },
+        {
+          "method": "notify",
+          "at": 1797325642607,
+          "revision": 12
+        },
+        {
+          "method": "list",
+          "at": 1797325642607,
+          "revision": 12
+        },
+        {
+          "method": "notify",
+          "at": 1797325647192,
+          "revision": 13
+        },
+        {
+          "method": "list",
+          "at": 1797325647195,
+          "revision": 13
+        }
+      ],
+      "intervalMs": [
+        356,
+        2,
+        3,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        4588
+      ],
+      "rea": "ev_8c8efb968e895a8e10ad3f87288344340e2eb46ba7ecb3c72e2a2d14727b40eb"
+    },
+    "after-declared": {
+      "events": [
+        {
+          "method": "list",
+          "at": 1797325891888,
+          "revision": 0
+        },
+        {
+          "method": "notify",
+          "at": 1797325892239,
+          "revision": 1
+        },
+        {
+          "method": "list",
+          "at": 1797325892241,
+          "revision": 1
+        },
+        {
+          "method": "notify",
+          "at": 1797325892241,
+          "revision": 2
+        },
+        {
+          "method": "list",
+          "at": 1797325893242,
+          "revision": 2
+        },
+        {
+          "method": "notify",
+          "at": 1797325893242,
+          "revision": 3
+        },
+        {
+          "method": "list",
+          "at": 1797325895244,
+          "revision": 3
+        },
+        {
+          "method": "notify",
+          "at": 1797325895244,
+          "revision": 4
+        },
+        {
+          "method": "notify",
+          "at": 1797325896840,
+          "revision": 5
+        },
+        {
+          "method": "list",
+          "at": 1797325899245,
+          "revision": 5
+        },
+        {
+          "method": "notify",
+          "at": 1797325899246,
+          "revision": 6
+        }
+      ],
+      "intervalMs": [
+        353,
+        1001,
+        2002,
+        4001
+      ],
+      "rea": "ev_d2228a2f20e43f6f67f84c087444682cecf1d3c02f757ee820b29627f5140a12"
+    },
+    "346-implicit": {
+      "events": [
+        {
+          "method": "list",
+          "at": 1797325642878,
+          "revision": 0
+        },
+        {
+          "method": "notify",
+          "at": 1797325643230,
+          "revision": 1
+        },
+        {
+          "method": "list",
+          "at": 1797325643232,
+          "revision": 1
+        },
+        {
+          "method": "notify",
+          "at": 1797325643233,
+          "revision": 2
+        },
+        {
+          "method": "list",
+          "at": 1797325644234,
+          "revision": 2
+        },
+        {
+          "method": "notify",
+          "at": 1797325644249,
+          "revision": 3
+        },
+        {
+          "method": "list",
+          "at": 1797325646253,
+          "revision": 3
+        },
+        {
+          "method": "notify",
+          "at": 1797325646253,
+          "revision": 4
+        },
+        {
+          "method": "notify",
+          "at": 1797325647830,
+          "revision": 5
+        },
+        {
+          "method": "list",
+          "at": 1797325650257,
+          "revision": 5
+        },
+        {
+          "method": "notify",
+          "at": 1797325650257,
+          "revision": 6
+        }
+      ],
+      "intervalMs": [
+        354,
+        1002,
+        2019,
+        4004
+      ],
+      "rea": "ev_a892b65920e059482977ef18c0904bf622fecca785a005acb3f2423d18c906e6"
+    },
+    "before-implicit": {
+      "events": [
+        {
+          "method": "list",
+          "at": 1797325642380,
+          "revision": 0
+        },
+        {
+          "method": "notify",
+          "at": 1797325642730,
+          "revision": 1
+        },
+        {
+          "method": "notify",
+          "at": 1797325647331,
+          "revision": 2
+        }
+      ],
+      "intervalMs": [],
+      "rea": "ev_cc0c345022c27fe53c1785cb5c27c825f2ba678a0177efd4a262b5fb84777f1d"
+    },
+    "after-implicit": {
+      "events": [
+        {
+          "method": "list",
+          "at": 1797326241035,
+          "revision": 0
+        },
+        {
+          "method": "notify",
+          "at": 1797326241386,
+          "revision": 1
+        },
+        {
+          "method": "list",
+          "at": 1797326241422,
+          "revision": 1
+        },
+        {
+          "method": "notify",
+          "at": 1797326241423,
+          "revision": 2
+        },
+        {
+          "method": "list",
+          "at": 1797326242428,
+          "revision": 2
+        },
+        {
+          "method": "notify",
+          "at": 1797326242429,
+          "revision": 3
+        },
+        {
+          "method": "list",
+          "at": 1797326244432,
+          "revision": 3
+        },
+        {
+          "method": "notify",
+          "at": 1797326244433,
+          "revision": 4
+        },
+        {
+          "method": "notify",
+          "at": 1797326245986,
+          "revision": 5
+        },
+        {
+          "method": "list",
+          "at": 1797326248436,
+          "revision": 5
+        },
+        {
+          "method": "notify",
+          "at": 1797326248437,
+          "revision": 6
+        }
+      ],
+      "intervalMs": [
+        387,
+        1006,
+        2004,
+        4004
+      ],
+      "rea": "ev_82616314a6049d88f871259764a3772a7a5676898e6d6cf6be5cc9863c6647ea"
+    },
+    "346-false": {
+      "events": [
+        {
+          "method": "list",
+          "at": 1797326190718,
+          "revision": 0
+        },
+        {
+          "method": "notify",
+          "at": 1797326191070,
+          "revision": 1
+        },
+        {
+          "method": "list",
+          "at": 1797326191071,
+          "revision": 1
+        },
+        {
+          "method": "notify",
+          "at": 1797326191072,
+          "revision": 2
+        },
+        {
+          "method": "list",
+          "at": 1797326192073,
+          "revision": 2
+        },
+        {
+          "method": "notify",
+          "at": 1797326192073,
+          "revision": 3
+        },
+        {
+          "method": "list",
+          "at": 1797326194074,
+          "revision": 3
+        },
+        {
+          "method": "notify",
+          "at": 1797326194075,
+          "revision": 4
+        },
+        {
+          "method": "notify",
+          "at": 1797326195670,
+          "revision": 5
+        },
+        {
+          "method": "list",
+          "at": 1797326198076,
+          "revision": 5
+        },
+        {
+          "method": "notify",
+          "at": 1797326198076,
+          "revision": 6
+        }
+      ],
+      "intervalMs": [
+        353,
+        1002,
+        2001,
+        4002
+      ],
+      "rea": "ev_1e4797f8d7975f6b8c4d00c3233bf07ad7707ce8ac720f1e11e7c1035d9207c7"
+    },
+    "after-false": {
+      "events": [
+        {
+          "method": "list",
+          "at": 1797326241032,
+          "revision": 0
+        },
+        {
+          "method": "notify",
+          "at": 1797326241384,
+          "revision": 1
+        },
+        {
+          "method": "list",
+          "at": 1797326241396,
+          "revision": 1
+        },
+        {
+          "method": "notify",
+          "at": 1797326241396,
+          "revision": 2
+        },
+        {
+          "method": "list",
+          "at": 1797326242405,
+          "revision": 2
+        },
+        {
+          "method": "notify",
+          "at": 1797326242405,
+          "revision": 3
+        },
+        {
+          "method": "list",
+          "at": 1797326244409,
+          "revision": 3
+        },
+        {
+          "method": "notify",
+          "at": 1797326244409,
+          "revision": 4
+        },
+        {
+          "method": "notify",
+          "at": 1797326245983,
+          "revision": 5
+        },
+        {
+          "method": "list",
+          "at": 1797326248412,
+          "revision": 5
+        },
+        {
+          "method": "notify",
+          "at": 1797326248412,
+          "revision": 6
+        }
+      ],
+      "intervalMs": [
+        364,
+        1009,
+        2004,
+        4003
+      ],
+      "rea": "ev_e50c7e8addecb2b672718645f7e80ce822e1c8a4258831221712e1cdee8b49d0"
+    },
+    "desktop-live-declared": {
+      "events": [
+        {
+          "method": "list",
+          "at": 1797326123753,
+          "revision": 0
+        },
+        {
+          "method": "list",
+          "at": 1797326124432,
+          "revision": 0
+        },
+        {
+          "method": "call",
+          "at": 1797326124433,
+          "revision": 0
+        },
+        {
+          "method": "notify",
+          "at": 1797326124783,
+          "revision": 1
+        },
+        {
+          "method": "list",
+          "at": 1797326124785,
+          "revision": 1
+        },
+        {
+          "method": "notify",
+          "at": 1797326124785,
+          "revision": 2
+        },
+        {
+          "method": "list",
+          "at": 1797326125788,
+          "revision": 2
+        },
+        {
+          "method": "notify",
+          "at": 1797326125788,
+          "revision": 3
+        },
+        {
+          "method": "list",
+          "at": 1797326127793,
+          "revision": 3
+        },
+        {
+          "method": "notify",
+          "at": 1797326127793,
+          "revision": 4
+        },
+        {
+          "method": "notify",
+          "at": 1797326129383,
+          "revision": 5
+        },
+        {
+          "method": "list",
+          "at": 1797326131796,
+          "revision": 5
+        },
+        {
+          "method": "notify",
+          "at": 1797326131797,
+          "revision": 6
+        }
+      ],
+      "intervalMs": [
+        679,
+        353,
+        1003,
+        2005,
+        4003
+      ],
+      "receipt": {
+        "image_types": [],
+        "imgs": [],
+        "error": false,
+        "end": "",
+        "detail": "[{\"type\": \"text\", \"text\": \"fixture called\"}]"
+      }
+    },
+    "desktop-active-implicit": {
+      "events": [
+        {
+          "method": "list",
+          "at": 1797326269708,
+          "revision": 0
+        },
+        {
+          "method": "list",
+          "at": 1797326270391,
+          "revision": 0
+        },
+        {
+          "method": "call",
+          "at": 1797326270393,
+          "revision": 0
+        },
+        {
+          "method": "notify",
+          "at": 1797326270743,
+          "revision": 1
+        },
+        {
+          "method": "list",
+          "at": 1797326270745,
+          "revision": 1
+        },
+        {
+          "method": "notify",
+          "at": 1797326270745,
+          "revision": 2
+        },
+        {
+          "method": "list",
+          "at": 1797326271747,
+          "revision": 2
+        },
+        {
+          "method": "notify",
+          "at": 1797326271748,
+          "revision": 3
+        },
+        {
+          "method": "list",
+          "at": 1797326273750,
+          "revision": 3
+        },
+        {
+          "method": "notify",
+          "at": 1797326273750,
+          "revision": 4
+        },
+        {
+          "method": "notify",
+          "at": 1797326275342,
+          "revision": 5
+        },
+        {
+          "method": "list",
+          "at": 1797326277753,
+          "revision": 5
+        },
+        {
+          "method": "notify",
+          "at": 1797326277753,
+          "revision": 6
+        }
+      ],
+      "intervalMs": [
+        683,
+        354,
+        1002,
+        2003,
+        4003
+      ],
+      "receipt": {
+        "image_types": [],
+        "imgs": [],
+        "error": false,
+        "end": "",
+        "detail": "[{\"type\": \"text\", \"text\": \"fixture called\"}]"
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
