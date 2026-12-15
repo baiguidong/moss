@@ -1,0 +1,163 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 2486,
+      "id": "CC-228-ec1c6f9393",
+      "version": "2.1.228",
+      "official": "Changed the Write tool so newer models can overwrite an existing file they haven't read this session, matching the Edit tool's rules; older models still require the read first",
+      "lines": [
+        8037
+      ],
+      "status": "范围外",
+      "reason": "按模型代际放宽 Write 先读规则属于官方特例。Moss 保留统一的先读检查。原对照见第三批。",
+      "previous": [
+        "部分覆盖",
+        "同模型名对照中，旧 Haiku 都要求先读。Sonnet 4.6 仅官方允许直接覆盖。本地模型的写入策略待定。",
+        "共享回归",
+        "共享回归",
+        null,
+        "第三批验收/验收记录.md"
+      ]
+    },
+    {
+      "row": 5936,
+      "id": "CC-309-5601a3183b",
+      "version": "2.1.309",
+      "official": "Fixed a mod's `turn.step` hook that names a model by alias, such as `haiku`, failing every request with a model error: the alias now resolves to its model",
+      "lines": [
+        4019
+      ],
+      "status": "范围外",
+      "reason": "仅为官方 mod 的 turn.step 解析官方模型别名。保留第三方显式模型设置。",
+      "previous": [
+        "待迁移（第二批）",
+        "依赖官方 hooks 模块注册事件。Moss 本地无法加载同一模块；待有对应运行器后核验本行行为。",
+        "待判定",
+        "待判定",
+        null,
+        "第二十七批验收/验收记录.md"
+      ]
+    },
+    {
+      "row": 3152,
+      "id": "CC-257-2160c2f764",
+      "version": "2.1.257",
+      "official": "Changed `--effort` to lift a new model's default-effort hold for that session only rather than permanently; an effort picked on claude.ai for a Remote Control session now applies during the hold",
+      "lines": [
+        7349
+      ],
+      "status": "范围外",
+      "reason": "仅官方新型号发布时的默认推理强度锁定与云端会话切换。",
+      "previous": [
+        "待核对",
+        "第二批 · 功能与兼容。核对存储和会话恢复结果。可查 --effort。",
+        "待判定",
+        "待判定",
+        null,
+        "第五十二批验收/验收记录.md"
+      ]
+    },
+    {
+      "row": 6508,
+      "id": "CC-319-3ab2090a20",
+      "version": "2.1.319",
+      "official": "Improved the `/model` picker: older models are now grouped under a \"More models\" row instead of being listed after the current ones",
+      "lines": [
+        3417
+      ],
+      "status": "范围外",
+      "reason": "按官方发布代际分组展示旧型号。Moss 采用用户配置列表。",
+      "previous": [
+        "待核对",
+        "第三批 · 交互呈现。先确认本地触发入口，再比较请求与回执。可查 /model。",
+        "待判定",
+        "待判定",
+        null,
+        "第五十二批验收/验收记录.md"
+      ]
+    },
+    {
+      "row": 6621,
+      "id": "CC-321-d8efa0dca5",
+      "version": "2.1.321",
+      "official": "Improved the `/model` picker: \"More models\" is now an unnumbered row below every other, and older models open under it without renumbering the rest",
+      "lines": [
+        3269
+      ],
+      "status": "范围外",
+      "reason": "官方旧型号目录的展开与编号方式。Moss 采用用户配置列表。",
+      "previous": [
+        "待核对",
+        "第三批 · 交互呈现。先确认本地触发入口，再比较请求与回执。可查 /model。",
+        "待判定",
+        "待判定",
+        null,
+        "第五十二批验收/验收记录.md"
+      ]
+    },
+    {
+      "row": 2336,
+      "id": "CC-219-bb9efc95da",
+      "version": "2.1.219",
+      "official": "Changed the `/model` picker to highlight only the newest model's name, so the highlight marks the new release rather than an arbitrary subset of the list",
+      "lines": [
+        8216,
+        7818
+      ],
+      "status": "范围外",
+      "reason": "官方模型发布目录的最新版本高亮。Moss 采用用户配置列表。",
+      "previous": [
+        "待核对",
+        "第三批 · 交互呈现。先确认本地触发入口，再比较请求与回执。可查 /model。",
+        "待判定",
+        "待判定",
+        null,
+        "第五十二批验收/验收记录.md"
+      ]
+    },
+    {
+      "row": 6796,
+      "id": "CC-323-ff498fd8ce",
+      "version": "2.1.323",
+      "official": "Fixed the newest model's highlight missing from the `/model` picker",
+      "lines": [
+        3024
+      ],
+      "status": "范围外",
+      "reason": "官方模型发布目录的最新版本高亮缺失。Moss 采用用户配置列表。",
+      "previous": [
+        "待核对",
+        "第三批 · 交互呈现。先确认本地触发入口，再比较请求与回执。可查 /model。",
+        "待判定",
+        "待判定",
+        null,
+        "第五十二批验收/验收记录.md"
+      ]
+    },
+    {
+      "row": 1293,
+      "id": "CC-154-3ab764fa44",
+      "version": "2.1.154",
+      "official": "The lean system prompt is now the default for all models except Haiku, Sonnet, and Opus 4.7 and earlier",
+      "lines": [
+        9376
+      ],
+      "status": "范围外",
+      "reason": "按官方特定模型世代决定精简提示词默认值。Moss 不增加按型号切换规则。",
+      "previous": [
+        "待核对",
+        "第三批 · 交互呈现。核对终端与桌面的交互入口。",
+        "待判定",
+        "待判定",
+        null,
+        "第五十二批验收/验收记录.md"
+      ]
+    }
+  ],
+  "sessions": {},
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
