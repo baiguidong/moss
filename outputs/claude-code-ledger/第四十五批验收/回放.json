@@ -1,0 +1,164 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 3118,
+      "id": "CC-257-9baefdc94e",
+      "version": "2.1.257",
+      "official": "Fixed `claude mcp add/remove` hanging or exhausting memory when the project's `.mcp.json` is a FIFO or a device-file symlink; it now fails fast with an actionable message",
+      "lines": [
+        7315
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "before": {
+      "rea": "ev_d16001b0b03cfc3160d474951fbafdbc60f59cb15d1284d68f91ba9b5a47c3fd",
+      "sample": {
+        "offset": 317470223,
+        "length": 1853,
+        "sha256": "4340fa2b8e0b5f33ab2cfd8c91310a54c734b77df78c64b4287ab1c5199ccf29",
+        "results": {
+          "file": {
+            "ref": "read",
+            "attempted": true,
+            "ok": true
+          },
+          "link": {
+            "ref": "read",
+            "attempted": true,
+            "ok": true
+          },
+          "fifo": {
+            "ref": "skip",
+            "attempted": true,
+            "ok": false,
+            "error": "Failed to read file: Error: special file read intercepted"
+          },
+          "fifo-link": {
+            "ref": "skip",
+            "attempted": true,
+            "ok": false,
+            "error": "Failed to read file: Error: special file read intercepted"
+          },
+          "device-link": {
+            "ref": "skip",
+            "attempted": true,
+            "ok": false,
+            "error": "Failed to read file: Error: special file read intercepted"
+          },
+          "directory": {
+            "ref": "skip",
+            "attempted": true,
+            "ok": false,
+            "error": "Failed to read file: Error: special file read intercepted"
+          },
+          "missing": {
+            "ref": "ENOENT",
+            "attempted": true,
+            "ok": false,
+            "error": "MCP config file not found: ROOT/missing"
+          },
+          "dangling": {
+            "ref": "ENOENT",
+            "attempted": true,
+            "ok": false,
+            "error": "MCP config file not found: ROOT/dangling"
+          },
+          "edge": {
+            "ref": "read",
+            "attempted": true,
+            "ok": true
+          },
+          "over": {
+            "ref": "skip",
+            "attempted": true,
+            "ok": true
+          },
+          "dynamic": {
+            "ref": "read",
+            "attempted": true,
+            "ok": true
+          }
+        }
+      }
+    },
+    "after": {
+      "rea": "ev_45976f358e402aba1c06e718a5fe77ba47c6e40ce4d8ca1e6315f075207075bb",
+      "sample": {
+        "offset": 317470223,
+        "length": 1853,
+        "sha256": "4340fa2b8e0b5f33ab2cfd8c91310a54c734b77df78c64b4287ab1c5199ccf29",
+        "results": {
+          "file": {
+            "ref": "read",
+            "attempted": true,
+            "ok": true
+          },
+          "link": {
+            "ref": "read",
+            "attempted": true,
+            "ok": true
+          },
+          "fifo": {
+            "ref": "skip",
+            "attempted": false,
+            "ok": false,
+            "error": "MCP config is not a regular file or exceeds 2097152 bytes: ROOT/fifo"
+          },
+          "fifo-link": {
+            "ref": "skip",
+            "attempted": false,
+            "ok": false,
+            "error": "MCP config is not a regular file or exceeds 2097152 bytes: ROOT/fifo-link"
+          },
+          "device-link": {
+            "ref": "skip",
+            "attempted": false,
+            "ok": false,
+            "error": "MCP config is not a regular file or exceeds 2097152 bytes: ROOT/device-link"
+          },
+          "directory": {
+            "ref": "skip",
+            "attempted": false,
+            "ok": false,
+            "error": "MCP config is not a regular file or exceeds 2097152 bytes: ROOT/directory"
+          },
+          "missing": {
+            "ref": "ENOENT",
+            "attempted": false,
+            "ok": false,
+            "error": "MCP config file not found: ROOT/missing"
+          },
+          "dangling": {
+            "ref": "ENOENT",
+            "attempted": false,
+            "ok": false,
+            "error": "MCP config file not found: ROOT/dangling"
+          },
+          "edge": {
+            "ref": "read",
+            "attempted": true,
+            "ok": true
+          },
+          "over": {
+            "ref": "skip",
+            "attempted": false,
+            "ok": false,
+            "error": "MCP config is not a regular file or exceeds 2097152 bytes: ROOT/over"
+          },
+          "dynamic": {
+            "ref": "read",
+            "attempted": true,
+            "ok": true
+          }
+        }
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
