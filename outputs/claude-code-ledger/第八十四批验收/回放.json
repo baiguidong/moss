@@ -1,0 +1,81 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 5041,
+      "id": "CC-290-bc44864523",
+      "version": "2.1.290",
+      "official": "Improved the Read tool's message for binary files: it now points Claude to a skill or a shell command that can read the format",
+      "lines": [
+        5176
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 5723,
+      "id": "CC-302-3c2afc7a8f",
+      "version": "2.1.302",
+      "official": "Fixed the Read tool loading an image file of any size, or a pipe or device named like an image, entirely into memory; image sources over 128 MB are now refused",
+      "lines": [
+        4253
+      ],
+      "status": "部分覆盖"
+    }
+  ],
+  "sessions": {
+    "346-imgedge": {
+      "cap20": {
+        "error": false,
+        "hint": null
+      },
+      "cap128": {
+        "error": true,
+        "hint": null
+      },
+      "binary": {
+        "error": true,
+        "hint": "<tool_use_error>This tool cannot read binary files. The file appears to be a binary .zip file. Use a skill for this file type if one is available, or a shell command or script that can read the format.</tool_use_error>"
+      },
+      "normal": {
+        "error": false,
+        "hint": null
+      }
+    },
+    "moss-imlimit": {
+      "cap128": {
+        "error": true,
+        "hint": null
+      },
+      "binary": {
+        "error": true,
+        "hint": "<tool_use_error>This tool cannot read binary files. The file appears to be a binary .zip file. Please use appropriate tools for binary file analysis.</tool_use_error>"
+      },
+      "normal": {
+        "error": false,
+        "hint": null
+      }
+    },
+    "moss-imgedge": {
+      "cap20": {
+        "error": true,
+        "hint": null
+      },
+      "cap128": {
+        "error": true,
+        "hint": null
+      },
+      "binary": {
+        "error": true,
+        "hint": "<tool_use_error>This tool cannot read binary files. The file appears to be a binary .zip file. Use a skill for this file type if one is available, or a shell command or script that can read the format.</tool_use_error>"
+      },
+      "normal": {
+        "error": false,
+        "hint": null
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
