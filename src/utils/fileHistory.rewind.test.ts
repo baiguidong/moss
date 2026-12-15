@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, mock, spyOn, test } from 'bun:test'
 import { createHash, randomUUID, type UUID } from 'crypto'
 import { writeFileSync } from 'fs'
-import { mkdir, readdir, mkdtemp, readFile, rm, writeFile } from 'fs/promises'
+import { link, lstat, mkdir, readdir, mkdtemp, readFile, rm, symlink, writeFile } from 'fs/promises'
 import { tmpdir } from 'os'
 import { join } from 'path'
 
@@ -38,6 +38,43 @@ function backupName(filePath: string, version: number): string {
 }
 
 describe('file history rewind', () => {
+  for (const kind of ['hard', 'symbolic']) {
+    test.skipIf(kind === 'symbolic' && process.platform === 'win32')(`skips ${kind} links on restore and deletion`, async () => {
+      const messageId = randomUUID()
+      const dir = await mkdtemp(join(root, 'links-'))
+      const original = join(dir, 'original')
+      const restore = join(dir, 'restore')
+      const remove = join(dir, 'remove')
+      const plain = join(dir, 'plain')
+      await writeFile(original, 'untouched')
+      await writeFile(plain, 'new')
+      for (const file of [restore, remove]) {
+        if (kind === 'hard') await link(original, file)
+        else await symlink(original, file)
+      }
+      const created = { backupFileName: null, version: 1, backupTime: new Date() }
+      const trackedFileBackups = {
+        [restore]: { ...created, backupFileName: backupName(restore, 1) },
+        [remove]: created, [plain]: created,
+      }
+      const state = {
+        trackedFiles: new Set(Object.keys(trackedFileBackups)), snapshotSequence: 1,
+        snapshots: [{ messageId, timestamp: new Date(), trackedFileBackups }],
+      }
+      const skipped: number[] = []
+      await runWithSessionIdContext(asSessionId(randomUUID()), root, async () => {
+        expect(await fileHistoryRewind(fn => { fn(state) }, messageId, n => skipped.push(n))).toEqual([plain])
+      }, undefined, { CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING: '1' })
+      expect(skipped).toEqual([2])
+      expect(await readFile(original, 'utf8')).toBe('untouched')
+      for (const file of [restore, remove]) {
+        expect((await lstat(file)).isSymbolicLink()).toBe(kind === 'symbolic')
+        expect(await readFile(file, 'utf8')).toBe('untouched')
+      }
+      expect(await Bun.file(plain).exists()).toBe(false)
+    })
+  }
+
   test('publishes complete backups once and refuses to rewind from a truncated copy', async () => {
     const source = randomUUID()
     const target = asSessionId(randomUUID())

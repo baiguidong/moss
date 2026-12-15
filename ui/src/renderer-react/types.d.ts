@@ -1607,6 +1607,7 @@ declare global {
         ok: boolean;
         userMessageId: string;
         restoredFiles: string[];
+        skippedLinks?: number;
         removedHistoryEvents: number;
         sessionEventRecorded: boolean;
       }>;

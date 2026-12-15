@@ -4210,7 +4210,9 @@ export function REPL({
                 ...prev,
                 fileHistory: updater(prev.fileHistory)
               }));
-            }, message.uuid);
+            }, message.uuid, count => {
+              addNotification({ key: 'rewind-skipped', priority: 'immediate', text: `Rewind skipped ${count} linked or non-regular paths.` });
+            });
           }} onSummarize={async (message: UserMessage, feedback?: string, direction: PartialCompactDirection = 'from') => {
             const compactMessages = getMessagesAfterCompactBoundary(messages);
             const messageIndex = compactMessages.indexOf(message);

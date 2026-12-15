@@ -1195,6 +1195,7 @@ export const RewindFilesResultSchema = lazySchema(() =>
   z
     .object({
       canRewind: z.boolean(),
+      skippedLinks: z.number().optional(),
       error: z.string().optional(),
       filesChanged: z.array(z.string()).optional(),
       insertions: z.number().optional(),

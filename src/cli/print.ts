@@ -3831,6 +3831,7 @@ async function handleRewindFiles(
     }
   }
 
+  let skippedLinks = 0
   try {
     await fileHistoryRewind(
       updater =>
@@ -3839,6 +3840,7 @@ async function handleRewindFiles(
           fileHistory: updater(prev.fileHistory),
         })),
       userMessageId,
+      count => { skippedLinks = count },
     )
   } catch (error) {
     return {
@@ -3847,7 +3849,7 @@ async function handleRewindFiles(
     }
   }
 
-  return { canRewind: true }
+  return skippedLinks ? { canRewind: true, skippedLinks } : { canRewind: true }
 }
 
 function handleSetPermissionMode(

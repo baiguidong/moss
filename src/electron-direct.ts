@@ -1917,12 +1917,12 @@ export class ClaudeSession {
     })
   }
 
-  async rewindFiles(userMessageId: string) {
+  async rewindFiles(userMessageId: string, reportSkipped?: (count: number) => void) {
     return this.#runFileHistoryControl(async (state, update) => {
       if (!fileHistoryCanRestore(state, userMessageId as UUID)) {
         throw new Error('No file checkpoint found for this message')
       }
-      return fileHistoryRewind(update, userMessageId as UUID)
+      return fileHistoryRewind(update, userMessageId as UUID, reportSkipped)
     })
   }
 

@@ -401,6 +401,7 @@ export async function fileHistoryRewind(
     updater: (prev: FileHistoryState) => FileHistoryState,
   ) => void,
   messageId: UUID,
+  reportSkipped?: (count: number) => void,
 ): Promise<string[]> {
   if (!fileHistoryEnabled()) {
     return []
@@ -432,8 +433,10 @@ export async function fileHistoryRewind(
     logForDebugging(
       `FileHistory: [Rewind] Rewinding to snapshot for ${messageId}`,
     )
-    rollbackSnapshot = await captureRollbackSnapshot(captured)
-    const filesChanged = await applySnapshot(captured, targetSnapshot)
+    const skipped = new Set<string>()
+    rollbackSnapshot = await captureRollbackSnapshot(captured, skipped)
+    const filesChanged = await applySnapshot(captured, targetSnapshot, skipped)
+    if (skipped.size) reportSkipped?.(skipped.size)
 
     logForDebugging(`FileHistory: [Rewind] Finished rewinding to ${messageId}`)
     logEvent('tengu_file_history_rewind_success', {
@@ -482,8 +485,21 @@ type RollbackSnapshot = {
   files: RollbackFile[]
 }
 
+// Check the directory entry itself before copying, restoring or deleting.
+async function canRewindPath(filePath: string): Promise<boolean> {
+  try {
+    const entry = await lstat(filePath)
+    return entry.isFile() && entry.nlink === 1
+  } catch (error) {
+    if (isENOENT(error)) return true
+    if (['ENOTDIR', 'ELOOP'].includes(getErrnoCode(error) ?? '')) return false
+    throw error
+  }
+}
+
 async function captureRollbackSnapshot(
   state: FileHistoryState,
+  skipped: Set<string>,
 ): Promise<RollbackSnapshot> {
   const directory = await mkdtemp(join(tmpdir(), 'moss-file-rewind-'))
   const files: RollbackFile[] = []
@@ -491,6 +507,10 @@ async function captureRollbackSnapshot(
     let index = 0
     for (const trackingPath of state.trackedFiles) {
       const filePath = maybeExpandFilePath(trackingPath)
+      if (!(await canRewindPath(filePath))) {
+        skipped.add(filePath)
+        continue
+      }
       const backupPath = join(directory, String(index++))
       try {
         const sourceStats = await stat(filePath)
@@ -513,6 +533,9 @@ async function restoreRollbackSnapshot(snapshot: RollbackSnapshot): Promise<void
   const failures: unknown[] = []
   for (const file of snapshot.files) {
     try {
+      if (!(await canRewindPath(file.filePath))) {
+        throw new Error('FileHistory: rollback target is no longer a regular file')
+      }
       if (file.backupPath === null) {
         await unlink(file.filePath).catch((error: unknown) => {
           if (!isENOENT(error)) throw error
@@ -672,11 +695,16 @@ export async function fileHistoryHasAnyChanges(
 async function applySnapshot(
   state: FileHistoryState,
   targetSnapshot: FileHistorySnapshot,
+  skipped: Set<string>,
 ): Promise<string[]> {
   const filesChanged: string[] = []
   for (const trackingPath of state.trackedFiles) {
     try {
       const filePath = maybeExpandFilePath(trackingPath)
+      if (skipped.has(filePath) || !(await canRewindPath(filePath))) {
+        skipped.add(filePath)
+        continue
+      }
       const targetBackup = targetSnapshot.trackedFileBackups[trackingPath]
 
       const backupFileName: BackupFileName | undefined = targetBackup
@@ -709,7 +737,10 @@ async function applySnapshot(
 
       // File should exist at a specific version. Restore only if it differs.
       if (await checkOriginFileChanged(filePath, backupFileName)) {
-        await restoreBackup(filePath, backupFileName)
+        if (!(await restoreBackup(filePath, backupFileName))) {
+          skipped.add(filePath)
+          continue
+        }
         logForDebugging(
           `FileHistory: [Rewind] Restored ${filePath} from ${backupFileName}`,
         )
@@ -979,7 +1010,7 @@ async function createBackup(
 async function restoreBackup(
   filePath: string,
   backupFileName: string,
-): Promise<void> {
+): Promise<boolean> {
   const backupPath = await resolveStoredBackupPath(backupFileName)
 
   // Stat first: if the backup is missing, log and bail before attempting
@@ -999,16 +1030,19 @@ async function restoreBackup(
   }
 
   // Lazy mkdir: 99% of calls hit the fast path (destination dir exists).
+  if (!(await canRewindPath(filePath))) return false
   try {
     await copyFile(backupPath, filePath)
   } catch (e: unknown) {
     if (!isENOENT(e)) throw e
     await mkdir(dirname(filePath), { recursive: true })
+    if (!(await canRewindPath(filePath))) return false
     await copyFile(backupPath, filePath)
   }
 
   // Restore the file permissions
   await chmod(filePath, backupStats.mode)
+  return true
 }
 
 /**

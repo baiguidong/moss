@@ -10651,9 +10651,10 @@ ipcMain.handle('agent:rewind-turn', async (_event, { sessionId, userMessageId } 
       });
 
       let restoredFiles;
+      let skippedLinks = 0;
       let removedRuntimeMessages;
       try {
-        restoredFiles = await runtime.rewindFiles(targetId);
+        restoredFiles = await runtime.rewindFiles(targetId, count => { skippedLinks = count; });
         removedRuntimeMessages = await runtime.rewindConversation(targetId);
         sessionTaskInbox.cancel(sessionRecord);
       } catch (error) {
@@ -10680,6 +10681,7 @@ ipcMain.handle('agent:rewind-turn', async (_event, { sessionId, userMessageId } 
         sessionEventRecorded = await appSessionSourceHost?.updateEvent(sessionEvent, {
             status: 'completed',
             restoredFiles,
+            skippedLinks,
             removedHistoryEvents,
             removedRuntimeMessages,
             checkpointInsertions: preview.insertions || 0,
@@ -10701,10 +10703,18 @@ ipcMain.handle('agent:rewind-turn', async (_event, { sessionId, userMessageId } 
         reason: 'turn-reverted',
         paths: restoredFiles,
       });
+      if (skippedLinks) {
+        appNotificationBroker.create({
+          source: 'app', severity: 'warning', sessionId: sessionRecord.id,
+          title: '部分文件未撤销',
+          message: `已跳过 ${skippedLinks} 个链接或特殊路径，请检查工作区。`,
+        });
+      }
       return {
         ok: true,
         userMessageId: targetId,
         restoredFiles,
+        skippedLinks,
         removedHistoryEvents,
         sessionEventRecorded,
       };
