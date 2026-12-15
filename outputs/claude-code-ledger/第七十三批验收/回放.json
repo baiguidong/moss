@@ -1,0 +1,1139 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 2028,
+      "id": "CC-208-fd633dc3e3",
+      "version": "2.1.208",
+      "official": "Fixed stream-json input killing the session on blank CRLF or whitespace-only lines from Windows-style SDK hosts",
+      "lines": [
+        8532
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 2029,
+      "id": "CC-208-028d53f274",
+      "version": "2.1.208",
+      "official": "Fixed headless stream-json sessions hanging permanently when a `control_request` carried a non-string `set_model` payload; the CLI now answers with an error response",
+      "lines": [
+        8533
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 3119,
+      "id": "CC-257-d394c430be",
+      "version": "2.1.257",
+      "official": "Fixed unbounded memory growth when non-JSONL data is piped into `claude -p --input-format stream-json`; it now fails fast with a clear error",
+      "lines": [
+        7316
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "346": {
+      "cases": [
+        {
+          "kind": "valid",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "error",
+              "request_id": "next",
+              "error": "Network error. Please check your internet connection · model not changed",
+              "error_code": "check_unreachable",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "crlf",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "error",
+              "request_id": "next",
+              "error": "Network error. Please check your internet connection · model not changed",
+              "error_code": "check_unreachable",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "spaces",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "error",
+              "request_id": "next",
+              "error": "Network error. Please check your internet connection · model not changed",
+              "error_code": "check_unreachable",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "unicode",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "error",
+              "request_id": "next",
+              "error": "Network error. Please check your internet connection · model not changed",
+              "error_code": "check_unreachable",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "broken",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line (type=unknown, 9 chars): SyntaxError\n"
+        },
+        {
+          "kind": "object",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "error",
+              "request_id": "object",
+              "error": "set_model: model must be a string",
+              "error_code": "invalid_request",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "subtype": "error",
+              "request_id": "next",
+              "error": "Network error. Please check your internet connection · model not changed",
+              "error_code": "check_unreachable",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "number",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "error",
+              "request_id": "number",
+              "error": "set_model: model must be a string",
+              "error_code": "invalid_request",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "subtype": "error",
+              "request_id": "next",
+              "error": "Network error. Please check your internet connection · model not changed",
+              "error_code": "check_unreachable",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "bool",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "error",
+              "request_id": "bool",
+              "error": "set_model: model must be a string",
+              "error_code": "invalid_request",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "subtype": "error",
+              "request_id": "next",
+              "error": "Network error. Please check your internet connection · model not changed",
+              "error_code": "check_unreachable",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "array",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "error",
+              "request_id": "array",
+              "error": "set_model: model must be a string",
+              "error_code": "invalid_request",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "subtype": "error",
+              "request_id": "next",
+              "error": "Network error. Please check your internet connection · model not changed",
+              "error_code": "check_unreachable",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "empty",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "error",
+              "request_id": "empty",
+              "error": "Model \"(unrecognized model name)\" is not a recognized model id. Run /model to see available models.",
+              "error_code": "catalog_unknown",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "subtype": "error",
+              "request_id": "next",
+              "error": "Network error. Please check your internet connection · model not changed",
+              "error_code": "check_unreachable",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "missing",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "missing",
+              "response": {
+                "model": "claude-opus-5-5"
+              }
+            },
+            {
+              "subtype": "error",
+              "request_id": "next",
+              "error": "Network error. Please check your internet connection · model not changed",
+              "error_code": "check_unreachable",
+              "model": "claude-opus-5-5"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "null",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "null",
+              "response": {
+                "model": "claude-opus-5-5"
+              }
+            },
+            {
+              "subtype": "error",
+              "request_id": "next",
+              "error": "Network error. Please check your internet connection · model not changed",
+              "error_code": "check_unreachable",
+              "model": "claude-opus-5-5"
+            }
+          ],
+          "stderr": ""
+        }
+      ],
+      "rea": "ev_5bfc9f8018527a7383a7a4ab8d3e6675af274357f4d9f8527521f6eae15d69ae"
+    },
+    "before": {
+      "cases": [
+        {
+          "kind": "valid",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "crlf",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line: \r: SyntaxError: Unexpected end of JSON input\n"
+        },
+        {
+          "kind": "spaces",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line:    \t: SyntaxError: Unexpected end of JSON input\n"
+        },
+        {
+          "kind": "unicode",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line: 　: SyntaxError: Unexpected token '　', \"　\" is not valid JSON\n"
+        },
+        {
+          "kind": "broken",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line: {bad_json: SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)\n"
+        },
+        {
+          "kind": "object",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": ""
+        },
+        {
+          "kind": "number",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": ""
+        },
+        {
+          "kind": "bool",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": ""
+        },
+        {
+          "kind": "array",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": ""
+        },
+        {
+          "kind": "empty",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "empty"
+            },
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "missing",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "missing"
+            },
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "null",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "null"
+            },
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        }
+      ],
+      "rea": "ev_7c1a1f10fcd7330fb3a59b173946ab49f18cc5309699330395a323ff9ef06ab7"
+    },
+    "blank": {
+      "cases": [
+        {
+          "kind": "valid",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "crlf",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "spaces",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "unicode",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "broken",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line: {bad_json: SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)\n"
+        },
+        {
+          "kind": "object",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": ""
+        },
+        {
+          "kind": "number",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": ""
+        },
+        {
+          "kind": "bool",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": ""
+        },
+        {
+          "kind": "array",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": ""
+        },
+        {
+          "kind": "empty",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "empty"
+            },
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "missing",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "missing"
+            },
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "null",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "null"
+            },
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        }
+      ],
+      "rea": "ev_0d52bdf6574bca8fa583467b4ce4b3c04bcf2e0f13c5553fa38cf07da52f1060"
+    },
+    "model": {
+      "cases": [
+        {
+          "kind": "valid",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "crlf",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "spaces",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "unicode",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "broken",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line: {bad_json: SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)\n"
+        },
+        {
+          "kind": "object",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "error",
+              "request_id": "object",
+              "error": "set_model: model must be a string",
+              "error_code": "invalid_request",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "number",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "error",
+              "request_id": "number",
+              "error": "set_model: model must be a string",
+              "error_code": "invalid_request",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "bool",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "error",
+              "request_id": "bool",
+              "error": "set_model: model must be a string",
+              "error_code": "invalid_request",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "array",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "error",
+              "request_id": "array",
+              "error": "set_model: model must be a string",
+              "error_code": "invalid_request",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "empty",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "empty"
+            },
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "missing",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "missing"
+            },
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "null",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "null"
+            },
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        }
+      ],
+      "rea": "ev_a80a8392cba5dee7b7b3555d9878c9d3aba71cd7ee8f4d1c310d5ac6dd80ea7e"
+    },
+    "346-limits": {
+      "cases": [
+        {
+          "kind": "limit",
+          "code": 0,
+          "signal": null,
+          "stderr": "",
+          "gotNext": true
+        },
+        {
+          "kind": "excess",
+          "code": 1,
+          "signal": null,
+          "stderr": "Error: stream-json input carried over 256M characters with no newline. Each stream-json message must be a single newline-terminated JSON line: either the producer is not newline-terminating its messages, or one message exceeded this budget.\n",
+          "gotNext": false
+        },
+        {
+          "kind": "mixed",
+          "code": 0,
+          "signal": null,
+          "stderr": "",
+          "gotNext": true
+        }
+      ],
+      "rea": "ev_cdbbd211859022d4527542902725e4670d8b0f7e8cf5578369133853bcd7ffb8"
+    },
+    "moss-limits": {
+      "cases": [
+        {
+          "kind": "limit",
+          "code": 0,
+          "signal": null,
+          "stderr": "",
+          "gotNext": true
+        },
+        {
+          "kind": "excess",
+          "code": 1,
+          "signal": null,
+          "stderr": "Error: stream-json input carried over 256M characters with no newline. Each stream-json message must be a single newline-terminated JSON line: either the producer is not newline-terminating its messages, or one message exceeded this budget.\n",
+          "gotNext": false
+        },
+        {
+          "kind": "mixed",
+          "code": 0,
+          "signal": null,
+          "stderr": "",
+          "gotNext": true
+        }
+      ],
+      "rea": "ev_4b3837c51bb32bf2f69f7554c20cfe9cf911cc0af82016de9383508379d97dcb"
+    },
+    "limits-control": {
+      "cases": [
+        {
+          "kind": "valid",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "crlf",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "spaces",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "unicode",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "broken",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line: {bad_json: SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)\n"
+        },
+        {
+          "kind": "object",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "error",
+              "request_id": "object",
+              "error": "set_model: model must be a string",
+              "error_code": "invalid_request",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "number",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "error",
+              "request_id": "number",
+              "error": "set_model: model must be a string",
+              "error_code": "invalid_request",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "bool",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "error",
+              "request_id": "bool",
+              "error": "set_model: model must be a string",
+              "error_code": "invalid_request",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "array",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "error",
+              "request_id": "array",
+              "error": "set_model: model must be a string",
+              "error_code": "invalid_request",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "empty",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "empty"
+            },
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "missing",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "missing"
+            },
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        },
+        {
+          "kind": "null",
+          "exit": 0,
+          "signal": null,
+          "error": null,
+          "replies": [
+            {
+              "subtype": "success",
+              "request_id": "null"
+            },
+            {
+              "subtype": "success",
+              "request_id": "next"
+            }
+          ],
+          "stderr": ""
+        }
+      ],
+      "rea": "ev_e16f44d60cd7ced3dfb7125bb9a95c3b6895ffa3563a23a1d9168c60be1b657d"
+    },
+    "346-errors": {
+      "cases": [
+        {
+          "kind": "user",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line (type=user, 40 chars): SyntaxError\n"
+        },
+        {
+          "kind": "bad",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line (type=unknown, 50 chars): SyntaxError\n"
+        },
+        {
+          "kind": "unknown",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line (type=unknown, 15 chars): SyntaxError\n"
+        },
+        {
+          "kind": "long",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line (type=unknown, 77 chars): SyntaxError\n"
+        },
+        {
+          "kind": "notMessage",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line (type=unknown, 4 chars): TypeError\n"
+        }
+      ],
+      "rea": "ev_3b2e30621e27886f89a6a9120fc7f83dde83146d696b76bf426462f6320b18f7"
+    },
+    "before-errors": {
+      "cases": [
+        {
+          "kind": "user",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line: {\"type\":\"user\",\"text\":\"PRIVATE_FIXTURE\",: SyntaxError: Expected double-quoted property name in JSON at position 40 (line 1 column 41)\n"
+        },
+        {
+          "kind": "bad",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line: {\"type\":\"untrusted tag\",\"token\":\"PRIVATE_FIXTURE\",: SyntaxError: Expected double-quoted property name in JSON at position 50 (line 1 column 51)\n"
+        },
+        {
+          "kind": "unknown",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line: PRIVATE_FIXTURE: SyntaxError: Unexpected token 'P', \"PRIVATE_FIXTURE\" is not valid JSON\n"
+        },
+        {
+          "kind": "long",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "g streaming input line: {\"type\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"text\":\"PRIVATE_FIXTURE\",: SyntaxError: Expected double-quoted property name in JSON at position 77 (line 1 column 78)\n"
+        },
+        {
+          "kind": "notMessage",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line: null: TypeError: Cannot read properties of null (reading 'type')\n"
+        }
+      ],
+      "rea": "ev_68171fa45ba2cda7e182bf94added8b087bc7484ddd2c71e620fab035b57a23a"
+    },
+    "verified-errors": {
+      "cases": [
+        {
+          "kind": "user",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line (type=user, 40 chars): SyntaxError\n"
+        },
+        {
+          "kind": "bad",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line (type=unknown, 50 chars): SyntaxError\n"
+        },
+        {
+          "kind": "unknown",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line (type=unknown, 15 chars): SyntaxError\n"
+        },
+        {
+          "kind": "long",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line (type=unknown, 77 chars): SyntaxError\n"
+        },
+        {
+          "kind": "notMessage",
+          "exit": 1,
+          "signal": null,
+          "error": null,
+          "replies": [],
+          "stderr": "Error parsing streaming input line (type=unknown, 4 chars): TypeError\n"
+        }
+      ],
+      "rea": "ev_3d3eeceb02cf399c4669cdb2d241a8ec4dd553b77542e3f6e25e757d436e084b"
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
