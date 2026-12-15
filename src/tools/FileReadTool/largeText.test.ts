@@ -3,7 +3,7 @@ import { mkdtemp, rm, utimes, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import sharp from 'sharp'
-import type { ToolUseContext } from '../../Tool.js'
+import { getEmptyToolPermissionContext, type ToolUseContext } from '../../Tool.js'
 import * as tokenEstimation from '../../services/tokenEstimation.js'
 import { createFileStateCacheWithSizeLimit } from '../../utils/fileStateCache.js'
 import { extractReadFilesFromMessages } from '../../utils/queryHelpers.js'
@@ -14,6 +14,18 @@ import { FileReadTool, type Input } from './FileReadTool.js'
 let dir: string
 let path: string
 let ctx: ToolUseContext
+
+test('Read suggests format-aware alternatives for binary files and keeps native formats', async () => {
+  const context = { ...ctx, getAppState: () => ({ toolPermissionContext: getEmptyToolPermissionContext() }) } as ToolUseContext
+  expect(await FileReadTool.validateInput!({ file_path: join(dir, 'data.ZIP') }, context)).toMatchObject({
+    result: false, errorCode: 4,
+    message: expect.stringContaining('binary .zip file. Use a skill for this file type if one is available, or a shell command or script that can read the format.'),
+  })
+  for (const ext of ['png', 'pdf', 'svg']) {
+    expect(await FileReadTool.validateInput!({ file_path: join(dir, 'data.' + ext) }, context))
+      .toMatchObject({ result: true })
+  }
+})
 const originalMacro = Object.getOwnPropertyDescriptor(globalThis, 'MACRO')
 const originalSimple = process.env.CLAUDE_CODE_SIMPLE
 const read = (args: Partial<Input> = {}, parent?: Parameters<typeof FileReadTool.call>[3]) =>
