@@ -1,0 +1,199 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 4025,
+      "id": "CC-280-38481db63c",
+      "version": "2.1.280",
+      "official": "Fixed Claude Code hanging when a settings file, or a file it re-reads after an edit, is replaced by a named pipe mid-read",
+      "lines": [
+        6202
+      ],
+      "status": "部分覆盖"
+    }
+  ],
+  "sessions": {
+    "346-reference": {
+      "rea": "ev_4f87a7b3dfb27754e921844a33d59f0dade807979370a40e45136cce36bdd835",
+      "sample": {
+        "normal": [
+          0,
+          "",
+          "Usage: claude [options] [comma"
+        ],
+        "limit": [
+          0,
+          "",
+          "Usage: claude [options] [comma"
+        ],
+        "over": [
+          0,
+          "",
+          "Usage: claude [options] [comma"
+        ],
+        "empty": [
+          0,
+          "",
+          "Usage: claude [options] [comma"
+        ],
+        "pipe": [
+          0,
+          "",
+          "Usage: claude [options] [comma"
+        ],
+        "alias": [
+          0,
+          "",
+          "Usage: claude [options] [comma"
+        ],
+        "link": [
+          0,
+          "",
+          "Usage: claude [options] [comma"
+        ],
+        "missing": [
+          0,
+          "",
+          "Usage: claude [options] [comma"
+        ],
+        "/dev/null": [
+          0,
+          "",
+          "Usage: claude [options] [comma"
+        ],
+        ".": [
+          0,
+          "",
+          "Usage: claude [options] [comma"
+        ],
+        "{}": [
+          0,
+          "",
+          "Usage: claude [options] [comma"
+        ]
+      }
+    },
+    "moss-base": {
+      "rea": "ev_d9528a492432f55b8d7e4a73b5dd49fc6aaccc68afd9bba64a7108573c1a0ef3",
+      "sample": {
+        "normal": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "limit": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "over": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "empty": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "pipe": [
+          "timeout"
+        ],
+        "alias": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "link": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "missing": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "/dev/null": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        ".": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "{}": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ]
+      }
+    },
+    "moss-checked": {
+      "rea": "ev_cb5249ff9008d67d698efcda7ab17599301c923d2ed96e0906d5b5af27e9f8c8",
+      "sample": {
+        "normal": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "limit": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "over": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "empty": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "pipe": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "alias": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "link": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "missing": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "/dev/null": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        ".": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "{}": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ]
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
