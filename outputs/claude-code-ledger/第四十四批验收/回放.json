@@ -1,0 +1,146 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 8154,
+      "id": "CC-332-367f631359",
+      "version": "2.1.332",
+      "official": "Fixed Read, @-mentions and compaction hanging on a named pipe that nothing writes to, such as a `.env` mounted by a locked secrets manager; the read now fails after 20 seconds",
+      "lines": [
+        1498
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "333": {
+      "rea": "ev_3f8158288d2a86da4f206b0de44b3e49c99d90b64ce1d5d5ed675a302d664cd4",
+      "sample": {
+        "results": {
+          "delayed": {
+            "value": "MOSS_OK",
+            "elapsed": 242
+          },
+          "empty": {
+            "value": "",
+            "elapsed": 242
+          },
+          "abort": {
+            "value": "cancelled",
+            "elapsed": 300
+          },
+          "silent": {
+            "value": "cancelled",
+            "elapsed": 300
+          },
+          "late": {
+            "value": "MOSS_OK",
+            "elapsed": 20423
+          },
+          "timeout": {
+            "value": "Nothing is writing to this pipe. Check that the app serving it is running and unlocked.",
+            "elapsed": 20002
+          }
+        },
+        "offset": 325095273,
+        "length": 1011,
+        "sha256": "265840ffff5b52408846cf22ff7930d32cea5b800fd7b306c41f315d7666762d"
+      }
+    },
+    "bun": {
+      "rea": "ev_d55184bf67fd61c2885eb1c71a0f7ffd163fdb1b74b2954fb8fded9353e9cd08",
+      "sample": {
+        "results": {
+          "delayed": {
+            "value": "MOSS_OK",
+            "elapsed": 247
+          },
+          "empty": {
+            "value": "",
+            "elapsed": 242
+          },
+          "abort": {
+            "value": "cancelled",
+            "elapsed": 302
+          },
+          "silent": {
+            "value": "cancelled",
+            "elapsed": 301
+          },
+          "late": {
+            "value": "MOSS_OK",
+            "elapsed": 20421
+          },
+          "timeout": {
+            "value": "Nothing is writing to this pipe. Check that the app serving it is running and unlocked.",
+            "elapsed": 20002
+          }
+        },
+        "offset": 325095273,
+        "length": 1011,
+        "sha256": "265840ffff5b52408846cf22ff7930d32cea5b800fd7b306c41f315d7666762d"
+      }
+    },
+    "node": {
+      "rea": "ev_b289ea7d235658de936f0a1328d78bc97c6c5104c64ab07e5d4286892d77ad23",
+      "sample": {
+        "results": {
+          "delayed": {
+            "value": "MOSS_OK",
+            "elapsed": 243
+          },
+          "empty": {
+            "value": "",
+            "elapsed": 241
+          },
+          "abort": {
+            "value": "cancelled",
+            "elapsed": 301
+          },
+          "silent": {
+            "value": "cancelled",
+            "elapsed": 301
+          },
+          "late": {
+            "value": "MOSS_OK",
+            "elapsed": 20421
+          },
+          "timeout": {
+            "value": "Nothing is writing to this pipe. Check that the app serving it is running and unlocked.",
+            "elapsed": 20002
+          }
+        },
+        "offset": 325095273,
+        "length": 1011,
+        "sha256": "265840ffff5b52408846cf22ff7930d32cea5b800fd7b306c41f315d7666762d"
+      }
+    },
+    "entry": {
+      "rea": "ev_2fe640fde5d02b7da6ce7564e50b63a65bb36a635f51e642dd189ce77326932e",
+      "sample": [
+        {
+          "mode": "Read",
+          "value": "Nothing is writing to this pipe. Check that the app serving it is running and unlocked.",
+          "elapsed": 20012,
+          "cache": 0
+        },
+        {
+          "mode": "at-mention",
+          "value": null,
+          "elapsed": 20008,
+          "cache": 0
+        },
+        {
+          "mode": "compact",
+          "value": null,
+          "elapsed": 20006,
+          "cache": 0
+        }
+      ]
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
