@@ -1,0 +1,681 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 151,
+      "id": "CC-92-73a58d2ff1",
+      "version": "2.1.92",
+      "official": "Added interactive Bedrock setup wizard accessible from the login screen when selecting \"3rd-party platform\" — guides you through AWS authentication, region configuration, credential verification, and model pinning",
+      "lines": [
+        10695
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 243,
+      "id": "CC-98-eb1a35f6ca",
+      "version": "2.1.98",
+      "official": "Added interactive Google Vertex AI setup wizard accessible from the login screen when selecting \"3rd-party platform\", guiding you through GCP authentication, project and region configuration, credential verification, and model pinning",
+      "lines": [
+        10553
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 433,
+      "id": "CC-111-ae3afd9d17",
+      "version": "2.1.111",
+      "official": "Improved `/setup-vertex` and `/setup-bedrock` to show the actual `settings.json` path when `CLAUDE_CONFIG_DIR` is set, seed model candidates from existing pins on re-run, and offer a \"with 1M context\" option for supported models",
+      "lines": [
+        10367
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2297,
+      "id": "CC-218-01bdb69bb5",
+      "version": "2.1.218",
+      "official": "Fixed the Bedrock setup wizard failing profile verification for assume-role profiles in partitioned AWS regions and on proxy-only networks",
+      "lines": [
+        8240
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3284,
+      "id": "CC-261-413e425d3c",
+      "version": "2.1.261",
+      "official": "Fixed the Bedrock setup wizard hanging when AWS or an AWS credential helper never responds (it now times out with a clear error), and its model checks failing behind a TLS-inspecting proxy",
+      "lines": [
+        7089
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7677,
+      "id": "CC-328-e2231fd96d",
+      "version": "2.1.328",
+      "official": "Fixed Esc on the Bedrock access keys step closing `/login` instead of going back",
+      "lines": [
+        2136
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8652,
+      "id": "CC-334-59410ffd44",
+      "version": "2.1.334",
+      "official": "Fixed the Bedrock setup's profile picker listing `[services …]` and other sections of `~/.aws/config` that are not profiles",
+      "lines": [
+        1031
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8901,
+      "id": "CC-336-0943f0940e",
+      "version": "2.1.336",
+      "official": "Fixed `/setup-bedrock` failing to verify a profile or key pair when `AWS_BEARER_TOKEN_BEDROCK` is set but empty",
+      "lines": [
+        648
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 196,
+      "id": "CC-96-a0d71a0a6d",
+      "version": "2.1.96",
+      "official": "Fixed Bedrock requests failing with `403 \"Authorization header is missing\"` when using `AWS_BEARER_TOKEN_BEDROCK` or `CLAUDE_CODE_SKIP_BEDROCK_AUTH` (regression in 2.1.94)",
+      "lines": [
+        10662
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 229,
+      "id": "CC-97-7f55636cd6",
+      "version": "2.1.97",
+      "official": "Fixed Bedrock SigV4 authentication failing when `AWS_BEARER_TOKEN_BEDROCK` or `ANTHROPIC_BEDROCK_BASE_URL` are set to empty strings (as GitHub Actions does for unset inputs)",
+      "lines": [
+        10645
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 303,
+      "id": "CC-101-0b06afd34c",
+      "version": "2.1.101",
+      "official": "Fixed Bedrock SigV4 authentication failing with 403 when `ANTHROPIC_AUTH_TOKEN`, `apiKeyHelper`, or `ANTHROPIC_CUSTOM_HEADERS` set an Authorization header",
+      "lines": [
+        10527
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1028,
+      "id": "CC-141-16937cf828",
+      "version": "2.1.141",
+      "official": "Bedrock: `awsCredentialExport` now always runs when configured instead of being skipped when ambient AWS credentials resolve, fixing auth for cross-account access",
+      "lines": [
+        9762
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1521,
+      "id": "CC-172-940bf559af",
+      "version": "2.1.172",
+      "official": "Amazon Bedrock now reads the AWS region from `~/.aws` config files when `AWS_REGION` isn't set, matching AWS SDK precedence; `/status` shows where the region came from",
+      "lines": [
+        9108
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1568,
+      "id": "CC-176-cf98fa3df9",
+      "version": "2.1.176",
+      "official": "Improved Bedrock credential caching: credentials from `awsCredentialExport` are now cached until their `Expiration` instead of a fixed 1 hour",
+      "lines": [
+        9059
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1984,
+      "id": "CC-206-3d34f6401e",
+      "version": "2.1.206",
+      "official": "Bedrock: fixed a multi-minute startup hang when using an `awsCredentialExport` helper on networks with restricted egress",
+      "lines": [
+        8613
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2003,
+      "id": "CC-207-f9bb037c96",
+      "version": "2.1.207",
+      "official": "Fixed Bedrock repeatedly requesting fresh AWS SSO credentials from IAM Identity Center on every API request",
+      "lines": [
+        8578
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2055,
+      "id": "CC-208-69ddfec3d4",
+      "version": "2.1.208",
+      "official": "Fixed Bedrock auth failing with \"Session token not found or invalid\" for AWS SSO profiles whose sso_region differs from the Bedrock region (2.1.207 regression)",
+      "lines": [
+        8559
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2354,
+      "id": "CC-221-a0619c07ca",
+      "version": "2.1.221",
+      "official": "Fixed Bedrock authentication with AWS SSO named profiles failing in desktop-managed sessions on Windows machines that set a stray `HOME` environment variable",
+      "lines": [
+        8164
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2739,
+      "id": "CC-239-7761b01668",
+      "version": "2.1.239",
+      "official": "Fixed Claude Code hanging at startup behind an HTTPS proxy when using Bedrock with an SSO profile and `awsAuthRefresh` — the credential pre-check now honors `HTTPS_PROXY`",
+      "lines": [
+        7693
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8423,
+      "id": "CC-333-21e9129906",
+      "version": "2.1.333",
+      "official": "Fixed Bedrock sessions signed in with `aws login` running `awsAuthRefresh` again or reporting an expired session after a token refresh",
+      "lines": [
+        1351
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 668,
+      "id": "CC-121-34bb787699",
+      "version": "2.1.121",
+      "official": "Vertex AI: support X.509 certificate-based Workload Identity Federation (mTLS ADC)",
+      "lines": [
+        10102
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1453,
+      "id": "CC-163-4207defad3",
+      "version": "2.1.163",
+      "official": "Fixed `claude -p` failing with \"ANTHROPIC_API_KEY required\" on Bedrock/Vertex/Foundry when `CI=true` and no Anthropic API key is set",
+      "lines": [
+        9221
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2483,
+      "id": "CC-228-5e2f0bb672",
+      "version": "2.1.228",
+      "official": "Improved Vertex AI credential handling: expired or missing Google Cloud credentials now fail within seconds instead of retrying for minutes",
+      "lines": [
+        8034
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3310,
+      "id": "CC-261-f0254b43cc",
+      "version": "2.1.261",
+      "official": "Improved startup on Google Vertex AI when `GOOGLE_APPLICATION_CREDENTIALS` is set: API client creation no longer re-runs Google Cloud project discovery or spawns extra `gcloud` processes",
+      "lines": [
+        7115
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6306,
+      "id": "CC-317-8f6cb90ff5",
+      "version": "2.1.317",
+      "official": "Improved the error shown on Microsoft Foundry when Azure credentials can't be loaded: it now says to check or refresh them, and reports as `cloud_credential_error`",
+      "lines": [
+        3607
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 355,
+      "id": "CC-105-b095e48ee0",
+      "version": "2.1.105",
+      "official": "Fixed `/model` picker on AWS Bedrock in non-US regions persisting invalid `us.*` model IDs to `settings.json` when inference profile discovery is still in-flight",
+      "lines": [
+        10493
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 701,
+      "id": "CC-122-26a59a7c79",
+      "version": "2.1.122",
+      "official": "Fixed `/model` not showing the Effort option for Bedrock application inference profile ARNs, and those ARNs not receiving `output_config.effort`",
+      "lines": [
+        10075
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 771,
+      "id": "CC-128-2b13dfa1b0",
+      "version": "2.1.128",
+      "official": "Fixed Bedrock default model resolving to `global.*` instead of the region-appropriate prefix",
+      "lines": [
+        10015
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1533,
+      "id": "CC-172-86cba7ff08",
+      "version": "2.1.172",
+      "official": "Fixed the `/model` picker on Bedrock offering models the provider doesn't serve — selecting one silently switched the session model and lit the selection marker on multiple rows",
+      "lines": [
+        9120
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1556,
+      "id": "CC-174-a9a3ed2521",
+      "version": "2.1.174",
+      "official": "Fixed Bedrock GovCloud regions (`us-gov-*`) deriving the wrong inference profile prefix (`global` instead of `us-gov`), causing 400 errors on derived model IDs",
+      "lines": [
+        9090
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4567,
+      "id": "CC-285-31bbd83b31",
+      "version": "2.1.285",
+      "official": "Improved Bedrock and Vertex start-up model checks: models your account cannot use are now remembered for up to a day instead of being re-checked on every launch",
+      "lines": [
+        5635
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4573,
+      "id": "CC-285-f1be6ca02a",
+      "version": "2.1.285",
+      "official": "Improved Bedrock, Vertex and Mantle start-up model checks to send the same User-Agent, x-app and session ID headers as regular requests",
+      "lines": [
+        5641
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4590,
+      "id": "CC-285-8a9fee330d",
+      "version": "2.1.285",
+      "official": "Changed Bedrock, Vertex and Mantle start-up model checks to identify themselves as Claude Code, like other Claude Code requests",
+      "lines": [
+        5658
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4708,
+      "id": "CC-287-8e12bc2f66",
+      "version": "2.1.287",
+      "official": "Fixed Bedrock and Vertex startup model checks ignoring an enforced `availableModels` list, which could collapse `/model` to one Opus row",
+      "lines": [
+        5370
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4756,
+      "id": "CC-287-fdaa6be513",
+      "version": "2.1.287",
+      "official": "Bedrock, Vertex, Mantle: Fixed model availability checks under `CLAUDE_CODE_SKIP_*_AUTH` sending a different `Authorization` header than real requests when `ANTHROPIC_CUSTOM_HEADERS` repeats it",
+      "lines": [
+        5418
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6707,
+      "id": "CC-323-059519d265",
+      "version": "2.1.323",
+      "official": "Fixed the error shown when Amazon Bedrock refuses your account a model: it no longer says to refresh your AWS credentials, it says to enable the model",
+      "lines": [
+        2935
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8453,
+      "id": "CC-333-89b669d3bd",
+      "version": "2.1.333",
+      "official": "Improved the Amazon Bedrock \"model identifier is invalid\" error: when Claude Code can't confirm a region prefix such as `eu.`, it now says so and how to fix it",
+      "lines": [
+        1381
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9429,
+      "id": "CC-345-1252c0d5e0",
+      "version": "2.1.345",
+      "official": "Added warnings on Bedrock and Vertex when your region settings don't fit your model, or when only some of your model settings have `[1m]`",
+      "lines": [
+        100
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9436,
+      "id": "CC-345-e7dfca5f52",
+      "version": "2.1.345",
+      "official": "Fixed `/model` on Bedrock, Vertex and Foundry leaving you on a model that your account can't use, and hiding other versions of the model you're on",
+      "lines": [
+        108
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 609,
+      "id": "CC-119-2cdc47c300",
+      "version": "2.1.119",
+      "official": "Tool search is now disabled by default on Vertex AI to avoid an unsupported beta header error (opt in with `ENABLE_TOOL_SEARCH`)",
+      "lines": [
+        10182
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 681,
+      "id": "CC-121-3f53b45af6",
+      "version": "2.1.121",
+      "official": "Fixed `thinking.type.enabled is not supported` error when using Bedrock application inference profile ARNs",
+      "lines": [
+        10115
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 703,
+      "id": "CC-122-39c406e143",
+      "version": "2.1.122",
+      "official": "Fixed Vertex AI `count_tokens` endpoint returning 400 errors for users behind proxy gateways",
+      "lines": [
+        10077
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 838,
+      "id": "CC-132-a553dc7f1a",
+      "version": "2.1.132",
+      "official": "Fixed Bedrock and Vertex 400 errors when `ENABLE_PROMPT_CACHING_1H` is set",
+      "lines": [
+        9950
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1794,
+      "id": "CC-196-35c690190e",
+      "version": "2.1.196",
+      "official": "Fixed `/context` showing 0 tokens for all tool groups on Bedrock",
+      "lines": [
+        8817
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2026,
+      "id": "CC-208-c41fe85d68",
+      "version": "2.1.208",
+      "official": "Fixed Bedrock streaming requests failing with a misleading \"Truncated event message received\" when a gateway transforms the response — the error now names the content-type and points at the proxy",
+      "lines": [
+        8530
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3221,
+      "id": "CC-260-043a73232d",
+      "version": "2.1.260",
+      "official": "Fixed Bedrock model discovery, token counting and AWS SSO/STS credential calls failing with \"unable to get local issuer certificate\" when the corporate root CA is only in the OS certificate store",
+      "lines": [
+        7162
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3499,
+      "id": "CC-268-8dcde3cbfc",
+      "version": "2.1.268",
+      "official": "Changed the system prompt on Bedrock, Vertex and Foundry to deliver environment, model and settings details as attachments, matching first-party sessions",
+      "lines": [
+        6923
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4270,
+      "id": "CC-282-3f601ef7c0",
+      "version": "2.1.282",
+      "official": "Fixed safeguard block messages on Amazon Bedrock and Bedrock Mantle not showing a request ID; block messages now also show the message ID",
+      "lines": [
+        5920
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4271,
+      "id": "CC-282-33045f7b19",
+      "version": "2.1.282",
+      "official": "Vertex AI: Fixed web search not being offered for models Claude Code doesn't recognize yet, such as newly released ones",
+      "lines": [
+        5921
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4523,
+      "id": "CC-285-9bb6f810dd",
+      "version": "2.1.285",
+      "official": "Fixed Amazon Bedrock mid-stream `modelTimeoutException` and `serviceUnavailableException` errors showing a raw JSON body instead of the error message",
+      "lines": [
+        5591
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4712,
+      "id": "CC-287-8ebec003c8",
+      "version": "2.1.287",
+      "official": "Fixed Amazon Bedrock Guardrails blocks that arrive mid-response ending the turn with an API error instead of the guardrail's message when the reply began with thinking",
+      "lines": [
+        5374
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5940,
+      "id": "CC-309-49ca1cdf47",
+      "version": "2.1.309",
+      "official": "Fixed fine-grained tool streaming staying off on Amazon Bedrock when `ANTHROPIC_BEDROCK_BASE_URL` is set to the default `bedrock-runtime.<region>.amazonaws.com` endpoint",
+      "lines": [
+        4023
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9545,
+      "id": "CC-346-bfa525dc89",
+      "version": "2.1.346",
+      "official": "Fixed web search failing with a 400 error on Vertex AI when Claude Code doesn't recognize the model ID",
+      "lines": [
+        42
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9546,
+      "id": "CC-346-28877a4922",
+      "version": "2.1.346",
+      "official": "Fixed requests with tools failing on Bedrock when the endpoint refuses the `eager_input_streaming` field",
+      "lines": [
+        43
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9568,
+      "id": "CC-346-4e8e270e3d",
+      "version": "2.1.346",
+      "official": "Changed Bedrock on AWS GovCloud, where `ANTHROPIC_BEDROCK_BASE_URL` names its host, to show long file writes as they're made; `CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING=0` turns it off",
+      "lines": [
+        65
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1524,
+      "id": "CC-172-bc133e379c",
+      "version": "2.1.172",
+      "official": "Fixed sessions using 1M context without usage credits getting permanently stuck — the session now automatically compacts back under the standard context limit",
+      "lines": [
+        9111
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5471,
+      "id": "CC-299-7a2431ad11",
+      "version": "2.1.299",
+      "official": "Fixed `/usage`, the approaching-limit warning (terminal and VS Code) and the status line sometimes showing more than 100% used (anthropics/claude-code#92238)",
+      "lines": [
+        4518
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5992,
+      "id": "CC-311-5f16776615",
+      "version": "2.1.311",
+      "official": "Fixed standard-context sessions stopping with \"Usage credits required for 1M context\" when a request ran over 200K tokens; Claude Code now compacts the conversation and continues",
+      "lines": [
+        3867
+      ],
+      "status": "范围外"
+    }
+  ],
+  "sessions": {
+    "setup": {
+      "rows": [
+        151,
+        243,
+        433,
+        2297,
+        3284,
+        7677,
+        8652,
+        8901
+      ],
+      "revision": "b1b2c558",
+      "entry": "src/services/api/client.ts",
+      "reason": "依赖平台登录向导和配置文件。第二批独立验证向导与资料选择。"
+    },
+    "aws": {
+      "rows": [
+        196,
+        229,
+        303,
+        1028,
+        1521,
+        1568,
+        1984,
+        2003,
+        2055,
+        2354,
+        2739,
+        8423
+      ],
+      "revision": "b1b2c558",
+      "entry": "src/services/api/client.ts",
+      "reason": "专用 AWS 客户端的凭据或区域流程。第二批按 SDK 配置核验。"
+    },
+    "auth": {
+      "rows": [
+        668,
+        1453,
+        2483,
+        3310,
+        6306
+      ],
+      "revision": "b1b2c558",
+      "entry": "src/services/api/client.ts",
+      "reason": "托管 SDK 身份或启动检查。第二批核验平台配置和错误提示。"
+    },
+    "picker": {
+      "rows": [
+        355,
+        701,
+        771,
+        1533,
+        1556,
+        4567,
+        4573,
+        4590,
+        4708,
+        4756,
+        6707,
+        8453,
+        9429,
+        9436
+      ],
+      "revision": "b1b2c558",
+      "entry": "src/services/api/client.ts",
+      "reason": "托管平台的模型地区、可用性和选择。第二批复核，不改第三方自定义模型。"
+    },
+    "api": {
+      "rows": [
+        609,
+        681,
+        703,
+        838,
+        1794,
+        2026,
+        3221,
+        3499,
+        4270,
+        4271,
+        4523,
+        4712,
+        5940,
+        9545,
+        9546,
+        9568
+      ],
+      "revision": "b1b2c558",
+      "entry": "src/services/api/client.ts",
+      "reason": "专用平台协议和能力。第二批对照对应 SDK 的请求、响应及错误。"
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
