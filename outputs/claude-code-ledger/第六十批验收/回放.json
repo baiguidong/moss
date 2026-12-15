@@ -1,0 +1,602 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 1066,
+      "id": "CC-143-808a343066",
+      "version": "2.1.143",
+      "official": "Fixed stop hooks that block repeatedly looping forever — the turn now ends with a warning after 8 consecutive blocks (override via `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP`)",
+      "lines": [
+        9652
+      ],
+      "status": "已迁移",
+      "previous": [
+        "待迁移（第二批）",
+        "高优先级复验停止钩子循环上限。另核默认阈值。未检出 CLAUDE_CODE_STOP_HOOK_BLOCK_CAP  入口。",
+        "需单验",
+        "需单验",
+        null,
+        "第五十九批验收/验收记录.md"
+      ]
+    },
+    {
+      "row": 8346,
+      "id": "CC-333-0250bb8b63",
+      "version": "2.1.333",
+      "official": "Fixed an `asyncRewake` hook that keeps exiting quickly with code 2 waking Claude in an endless loop; wakes now stop after 8 in a row (`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` changes it)",
+      "lines": [
+        1273
+      ],
+      "status": "待迁移（第二批）",
+      "previous": [
+        "待迁移（第二批）",
+        "高优先级复验停止钩子循环上限。另核默认阈值。未检出 CLAUDE_CODE_STOP_HOOK_BLOCK_CAP  入口。",
+        "需单验",
+        "需单验",
+        null,
+        "第五十九批验收/验收记录.md"
+      ]
+    },
+    {
+      "row": 1147,
+      "id": "CC-145-4e4aa4319e",
+      "version": "2.1.145",
+      "official": "Stop and SubagentStop hook input now includes `background_tasks` and `session_crons` fields",
+      "lines": [
+        9574
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7854,
+      "id": "CC-329-9a6f7a920f",
+      "version": "2.1.329",
+      "official": "Changed Stop and SubagentStop hooks to list a Monitor's script as `monitor`, not `shell`, in `background_tasks`",
+      "lines": [
+        2036
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9427,
+      "id": "CC-345-a8bf16f790",
+      "version": "2.1.345",
+      "official": "Added `model` and `context_window.context_window_size` to what tool, permission and Stop hooks receive",
+      "lines": [
+        98
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4706,
+      "id": "CC-287-16e754f504",
+      "version": "2.1.287",
+      "official": "Fixed hooks configured with `asyncRewake` waking Claude over and over with \"found issues\" notifications when the hook's script file is missing; the broken hook is now reported once",
+      "lines": [
+        5368
+      ],
+      "status": "待迁移（第二批）"
+    }
+  ],
+  "sessions": {
+    "346-caps": {
+      "default": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 10
+      },
+      "two": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 4
+      },
+      "zero": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 5
+      },
+      "one": {
+        "exit": 1,
+        "flags": [
+          "false"
+        ],
+        "subtype": "error_max_turns",
+        "turns": 2
+      },
+      "bad": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 10
+      },
+      "negative": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 5
+      },
+      "decimal": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 3
+      },
+      "max": {
+        "exit": 1,
+        "flags": [
+          "false",
+          "true"
+        ],
+        "subtype": "error_max_turns",
+        "turns": 3
+      }
+    },
+    "346-parse": {
+      "default": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 10
+      },
+      "two": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 4
+      },
+      "zero": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 5
+      },
+      "one": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 6
+      },
+      "bad": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 12
+      },
+      "negative": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 5
+      },
+      "decimal": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 5
+      },
+      "max": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 4
+      }
+    },
+    "moss-before": {
+      "default": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 12
+      },
+      "two": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 6
+      },
+      "zero": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 5
+      },
+      "one": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 6
+      },
+      "bad": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 12
+      },
+      "negative": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 5
+      },
+      "decimal": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 5
+      },
+      "max": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 6
+      }
+    },
+    "moss-caps": {
+      "default": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 10
+      },
+      "two": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 4
+      },
+      "zero": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 5
+      },
+      "one": {
+        "exit": 1,
+        "flags": [
+          "false"
+        ],
+        "subtype": "error_max_turns",
+        "turns": 2
+      },
+      "bad": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 10
+      },
+      "negative": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 5
+      },
+      "decimal": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 3
+      },
+      "max": {
+        "exit": 1,
+        "flags": [
+          "false",
+          "true"
+        ],
+        "subtype": "error_max_turns",
+        "turns": 3
+      }
+    },
+    "moss-parse": {
+      "default": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 10
+      },
+      "two": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 4
+      },
+      "zero": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 5
+      },
+      "one": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 6
+      },
+      "bad": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 12
+      },
+      "negative": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 5
+      },
+      "decimal": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 5
+      },
+      "max": {
+        "exit": 0,
+        "flags": [
+          "false",
+          "true",
+          "true"
+        ],
+        "subtype": "success",
+        "turns": 4
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
