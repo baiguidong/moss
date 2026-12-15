@@ -1,0 +1,103 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 1813,
+      "id": "CC-198-176e4b1fd8",
+      "version": "2.1.198",
+      "official": "The built-in Explore agent now inherits the main session's model (capped at opus) instead of running on haiku",
+      "lines": [
+        8768
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 4444,
+      "id": "CC-284-74886d6a52",
+      "version": "2.1.284",
+      "official": "Fixed the Explore subagent switching to Opus on the Claude API when the session runs a model ID Claude Code doesn't recognize, such as a custom model behind a proxy; Explore now inherits that model",
+      "lines": [
+        5740
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "346-explore": {
+      "custom": {
+        "parent": "third-party-local",
+        "child": "third-party-local"
+      },
+      "fast": {
+        "parent": "third-party-local",
+        "child": "third-party-local"
+      },
+      "explicit": {
+        "parent": "third-party-local",
+        "child": "claude-haiku-5-5"
+      },
+      "env": {
+        "parent": "third-party-local",
+        "child": "third-party-local"
+      },
+      "normal": {
+        "parent": "claude-sonnet-4-6",
+        "child": "claude-sonnet-4-6"
+      }
+    },
+    "before-explore": {
+      "custom": {
+        "parent": "third-party-local",
+        "child": "claude-haiku-4-5-20251001"
+      },
+      "fast": {
+        "parent": "third-party-local",
+        "child": "fast-override"
+      },
+      "explicit": {
+        "parent": "third-party-local",
+        "child": "claude-haiku-4-5-20251001"
+      },
+      "env": {
+        "parent": "third-party-local",
+        "child": "sub-override"
+      },
+      "normal": {
+        "parent": "claude-sonnet-4-6",
+        "child": "claude-haiku-4-5-20251001"
+      }
+    },
+    "fixed-explore": {
+      "custom": {
+        "parent": "third-party-local",
+        "child": "third-party-local"
+      },
+      "fast": {
+        "parent": "third-party-local",
+        "child": "third-party-local"
+      },
+      "explicit": {
+        "parent": "third-party-local",
+        "child": "claude-haiku-4-5-20251001"
+      },
+      "env": {
+        "parent": "third-party-local",
+        "child": "sub-override"
+      },
+      "normal": {
+        "parent": "claude-sonnet-4-6",
+        "child": "claude-sonnet-4-6"
+      }
+    },
+    "desktop-boss": {
+      "boss": {
+        "parent": "third-party-local",
+        "child": "third-party-local"
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
