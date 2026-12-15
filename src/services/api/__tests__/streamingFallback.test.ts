@@ -91,6 +91,7 @@ async function runQuery(
     throw new Error('Unexpected extra recovery request')
   })
   let fallbacks = 0
+  const incomplete: string[] = []
   const output = []
   for await (const message of queryModelWithStreaming({
     messages: [
@@ -109,6 +110,7 @@ async function runQuery(
       querySource: 'sdk', agents: [], mcpTools: [], hasAppendSystemPrompt: false,
       getToolPermissionContext: async () => getEmptyToolPermissionContext(),
       onStreamingFallback: () => { fallbacks++ },
+      onIncompleteStream: reason => { incomplete.push(reason) },
       retryBudget,
     },
   })) output.push(message)
@@ -116,12 +118,54 @@ async function runQuery(
     throw new Error(`Fixture request was never sent: ${JSON.stringify(output)}`)
   }
   return {
-    requests, fallbacks,
+    requests, fallbacks, incomplete,
     assistants: output.filter(message => message.type === 'assistant'),
   }
 }
 
 describe('independent stream recovery policy', () => {
+  const stop = { type: 'content_block_stop', index: 0 }
+  const text = [
+    messageStart,
+    { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } },
+    { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: 'partial' } },
+    stop,
+  ]
+
+  test.each([stop, toolInput, toolStart])('never replays a closed tool after $type', async event => {
+    const result = await runQuery({}, sse([
+      messageStart, toolStart, toolInput, stop, event,
+      { ...toolStart, index: 1 }, { ...toolInput, index: 1 }, { ...stop, index: 1 },
+    ]))
+    expect(result.assistants).toHaveLength(1)
+    expect(result.requests).toHaveLength(1)
+    expect(result.incomplete).toEqual([])
+    expect(result.fallbacks).toBe(0)
+  })
+
+  test('a different tool id may reuse an index', async () => {
+    const result = await runQuery({}, sse([
+      messageStart, toolStart, toolInput, stop,
+      { ...toolStart, content_block: { ...toolStart.content_block, id: 'another' } },
+      toolInput, stop, { type: 'message_stop' },
+    ]))
+    expect(result.assistants).toHaveLength(2)
+  })
+
+  test('retain interrupted text for continuation', async () => {
+    expect((await runQuery({}, sse(text))).incomplete).toEqual(['truncated'])
+  })
+  test('recognize a duplicate stop for a completed text block', async () => {
+    expect((await runQuery({}, sse([...text, stop]))).incomplete).toEqual(['malformed'])
+  })
+  test('accept message_stop without a terminal delta', async () => {
+    expect((await runQuery({}, sse([...text, { type: 'message_stop' }]))).incomplete).toEqual([])
+  })
+  test('accept a terminal delta without message_stop', async () => {
+    expect((await runQuery({}, sse([...text, {
+      type: 'message_delta', delta: { stop_reason: 'end_turn' }, usage: { output_tokens: 5 },
+    }]))).incomplete).toEqual([])
+  })
   test('finalizes all streamed blocks with captured native usage despite zero billing placeholders', async () => {
     const finalUsage = { input_tokens: 3, cache_read_input_tokens: 191_863,
       cache_creation_input_tokens: 2565, output_tokens: 1122,

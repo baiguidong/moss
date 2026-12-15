@@ -649,6 +649,7 @@ export type Options = {
   maxOutputTokensOverride?: number
   fallbackModel?: string
   onStreamingFallback?: () => void
+  onIncompleteStream?: (reason: 'truncated' | 'malformed') => void
   querySource: QuerySource
   agents: AgentDefinition[]
   allowedAgentTypes?: string[]
@@ -1814,9 +1815,34 @@ async function* queryModel(
       const STALL_THRESHOLD_MS = 30_000 // 30 seconds
       let totalStallTime = 0
       let stallCount = 0
+      const closedBlocks = new WeakSet<object>()
+      let malformed = false
+      let messageOpen = false
+      let openBlock: number | undefined
+      let terminalDelta = false
 
       for await (const part of stream) {
         resetStreamIdleTimer()
+        if (part.type === 'content_block_start') {
+          const previous = contentBlocks[part.index]
+          const started = part.content_block
+          // Gateways may reuse an index for a different block. Replaying
+          // the same closed tool, however, could repeat a side effect.
+          if (previous && closedBlocks.has(previous) &&
+              'id' in previous && 'id' in started && previous.id === started.id) {
+            malformed = true
+            break
+          }
+          openBlock = part.index
+          terminalDelta = false
+        } else if (part.type === 'content_block_delta' || part.type === 'content_block_stop') {
+          const block = contentBlocks[part.index]
+          if (block && closedBlocks.has(block)) {
+            malformed = true
+            break
+          }
+          terminalDelta = false
+        }
         const now = Date.now()
         const isUnexpectedThinkingPart =
           dropUnexpectedThinkingBlocks &&
@@ -1871,6 +1897,7 @@ async function* queryModel(
 
         switch (part.type) {
           case 'message_start': {
+            messageOpen = true
             // Gateways may omit id. Every block from this response must share
             // one ID, and separate responses must never merge as undefined.
             part.message = ensureResponseId(part.message)
@@ -2034,6 +2061,7 @@ async function* queryModel(
             break
           }
           case 'content_block_stop': {
+            openBlock = undefined
             const contentBlock = contentBlocks[part.index]
             if (!contentBlock) {
               logEvent('tengu_streaming_error', {
@@ -2078,6 +2106,7 @@ async function* queryModel(
               timestamp: new Date().toISOString(),
               ...(advisorModel && { advisorModel }),
             }
+            closedBlocks.add(contentBlock)
             recordAssistantResponse(m)
             yield m
             break
@@ -2098,6 +2127,7 @@ async function* queryModel(
             // the queued reference; direct mutation ensures the transcript
             // captures the final values.
             stopReason = part.delta.stop_reason
+            terminalDelta = stopReason != null
 
             for (const assistant of newMessages) {
               assistant.message.usage = usage
@@ -2150,6 +2180,7 @@ async function* queryModel(
             break
           }
           case 'message_stop':
+            messageOpen = false
             break
         }
 
@@ -2206,7 +2237,9 @@ async function* queryModel(
       // structured output (--json-schema), the model calls a StructuredOutput tool
       // on turn 1, then on turn 2 responds with end_turn and no content blocks.
       // That's a legitimate empty response, not an incomplete stream.
-      if (!partialMessage || (newMessages.length === 0 && !stopReason)) {
+      const incomplete = malformed || (messageOpen && (openBlock !== undefined || !terminalDelta))
+      if (!partialMessage || (newMessages.length === 0 && !stopReason &&
+          !(openBlock !== undefined && contentBlocks[openBlock]?.type === 'text' && options.onIncompleteStream))) {
         logForDebugging(
           !partialMessage
             ? 'Stream completed without receiving message_start event - triggering non-streaming fallback'
@@ -2224,7 +2257,12 @@ async function* queryModel(
 
       // A 200 response alone is insufficient: wait for a valid completed stream
       // before teaching later requests to reuse the compatibility fallback.
-      if (stopReason) await confirmThinkingFallback(thinkingFallback)
+      if (incomplete) {
+        if (!newMessages.some(m => m.message.content.some((block: { type: string }) => block.type === 'tool_use'))) {
+          if (!options.onIncompleteStream) throw new Error('Stream ended before the response was complete')
+          options.onIncompleteStream(malformed ? 'malformed' : 'truncated')
+        }
+      } else if (stopReason) await confirmThinkingFallback(thinkingFallback)
 
       // Log summary if any stalls occurred during streaming
       if (stallCount > 0) {

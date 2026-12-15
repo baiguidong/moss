@@ -227,6 +227,7 @@ type State = {
   toolUseContext: ToolUseContext
   autoCompactTracking: AutoCompactTrackingState | undefined
   maxOutputTokensRecoveryCount: number
+  streamRecoveryCount?: number
   hasAttemptedReactiveCompact: boolean
   maxOutputTokensOverride: number | undefined
   pendingToolUseSummary: Promise<ToolUseSummaryMessage | null> | undefined
@@ -554,6 +555,7 @@ async function* queryLoop(
     // loop-exit signal. If false after streaming, we're done (modulo stop-hook retry).
     const toolUseBlocks: ToolUseBlock[] = []
     let needsFollowUp = false
+    let incompleteStream: 'truncated' | 'malformed' | undefined
 
     queryCheckpoint('query_setup_start')
     const useStreamingToolExecution = config.gates.streamingToolExecution
@@ -652,6 +654,9 @@ async function* queryLoop(
               isNonInteractiveSession:
                 toolUseContext.options.isNonInteractiveSession,
               fallbackModel,
+              onIncompleteStream: reason => {
+                incompleteStream = reason
+              },
               onStreamingFallback: () => {
                 streamingFallbackOccured = true
               },
@@ -1018,6 +1023,30 @@ async function* queryLoop(
 
     if (!needsFollowUp) {
       const lastMessage = assistantMessages.at(-1)
+      if (incompleteStream && !lastMessage?.isApiErrorMessage) {
+        const attempt = (state.streamRecoveryCount ?? 0) + 1
+        if (attempt > 3) {
+          const reason = incompleteStream === 'malformed'
+            ? 'The response stream was malformed.'
+            : 'Connection lost mid-response.'
+          const error = new Error(`${reason} The response above may be incomplete.`)
+          yield createAssistantAPIErrorMessage({ content: `API Error: ${error.message}` })
+          return { reason: 'model_error', error }
+        }
+        const messages = [...messagesForQuery, ...assistantMessages]
+        if (assistantMessages.length) {
+          messages.push(createUserMessage({
+            content: 'Your response above was cut off mid-stream. Resume directly from where it stops — no apology, no recap. If none of it survived, answer the request from the start.',
+            isMeta: true,
+          }))
+        }
+        state = {
+          ...state, messages, toolUseContext, autoCompactTracking: tracking,
+          streamRecoveryCount: attempt, pendingToolUseSummary: undefined,
+          transition: { reason: 'incomplete_stream', attempt },
+        }
+        continue
+      }
 
       // Prompt-too-long recovery: the streaming loop withheld the error
       // (see withheldByCollapse / withheldByReactive above). Try collapse
