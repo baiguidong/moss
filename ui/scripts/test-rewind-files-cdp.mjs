@@ -20,6 +20,8 @@ const calls = [],
 const hookMode = process.argv.includes('--async') ? 'async' : process.argv.includes('--sync') ? 'sync' : '';
 const log = path.join(root, 'hook.jsonl');
 const hooks = {};
+const conversation = process.argv.includes('--conversation');
+const flow = conversation ? await import('./session-flows-cdp.mjs') : null;
 await fs.mkdir(workspace);
 if (hookMode) {
   const script = path.join(root, 'stop.cjs');
@@ -48,6 +50,8 @@ const model = createServer(async (req, res) => {
   const body = JSON.parse(raw);
   if (req.url.includes('count_tokens')) return res.end('{"input_tokens":100}');
   const main = body.stream && body.tools?.some((t) => t.name === 'Read');
+  const reply = await flow?.onRequest(body, main, res);
+  if (res.destroyed) return;
   if (main) requests.push(body);
   const tool = main ? calls.shift() : undefined;
   const message = {
@@ -61,11 +65,15 @@ const model = createServer(async (req, res) => {
   if (!body.stream) {
     res.setHeader('Content-Type', 'application/json');
     res.end(
-      JSON.stringify({ ...message, content: [{ type: 'text', text: answer }], stop_reason: 'end_turn' }),
+      JSON.stringify({
+        ...message,
+        content: [{ type: 'text', text: reply || answer }],
+        stop_reason: 'end_turn',
+      }),
     );
     return;
   }
-  const response = answer;
+  const response = reply || answer;
   const events = [
     { type: 'message_start', message },
     ...[tool, ...(tool?.following ?? [])].flatMap((item, index) => [
@@ -119,6 +127,7 @@ async function launch() {
       agentMode: 'local',
       language: 'chinese',
       model: 'test-model',
+      ...(conversation ? { modelListMode: 'manual', availableModels: ['test-model', 'second-model'] } : {}),
       apiKey: 'fixture',
       url: 'http://127.0.0.1:' + model.address().port + '/v1',
     },
@@ -157,14 +166,23 @@ try {
   await launch();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  const title = hookMode ? '停止钩子验证' : '本地撤销验证';
+  const title = conversation ? '会话交互验收' : hookMode ? '停止钩子验证' : '本地撤销验证';
   const { summary: s } = await page.evaluate((o) => window.agentDesktop.createSession(o), {
     workspace,
     title,
     permissionMode: 'bypassPermissions',
   });
   await openSession(title);
-  if (hookMode) {
+  if (flow) {
+    await flow.testSession({ page, capture, reopen: () => openSession(title) });
+    await browser.close();
+    await target.close();
+    await launch();
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await openSession(title);
+    await flow.testRestart({ page, capture });
+    assert.deepEqual(errors, []);
+  } else if (hookMode) {
     const readLog = async () =>
       (await fs.readFile(log, 'utf8').catch(() => ''))
         .trim()
