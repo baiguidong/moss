@@ -1000,6 +1000,7 @@ async function callInner(
       limit,
       limit === undefined ? maxSizeBytes : undefined,
       context.abortController.signal,
+      { regularFileOnly: context.regularFileOnly },
     )
 
   const { totalLines, totalBytes, readBytes, mtimeMs } = range

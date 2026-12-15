@@ -1817,8 +1817,8 @@ export async function getChangedFiles(
       }
 
       try {
-        const mtime = await getFileModificationTimeAsync(normalizedPath)
-        if (mtime <= fileState.timestamp) {
+        const stats = await getFsImplementation().stat(normalizedPath)
+        if (!stats.isFile() || Math.floor(stats.mtimeMs) <= fileState.timestamp) {
           return null
         }
 
@@ -1833,7 +1833,10 @@ export async function getChangedFiles(
           return null
         }
 
-        const result = await readFileForAttachment(fileInput, toolUseContext)
+        const result = await readFileForAttachment(fileInput, {
+          ...toolUseContext,
+          regularFileOnly: true,
+        })
         // Extract only the changed section
         if (result.data.type === 'text') {
           const snippet = getSnippetForTwoFileDiff(

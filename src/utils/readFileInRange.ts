@@ -38,6 +38,7 @@
 // ---------------------------------------------------------------------------
 
 import { textFileEncoding } from './textFileEncoding.js'
+import { getFsImplementation } from './fsOperations.js'
 import { isUtf8 } from 'node:buffer'
 import { constants, createReadStream, fstat } from 'fs'
 import { stat as fsStat, open, readFile } from 'fs/promises'
@@ -83,7 +84,7 @@ export async function readFileInRange(
   maxLines?: number,
   maxBytes?: number,
   signal?: AbortSignal,
-  options?: { truncateOnByteLimit?: boolean; keepFirstLinePrefix?: boolean },
+  options?: { truncateOnByteLimit?: boolean; keepFirstLinePrefix?: boolean; regularFileOnly?: boolean },
 ): Promise<ReadFileRangeResult> {
   signal?.throwIfAborted()
   const truncateOnByteLimit = options?.truncateOnByteLimit ?? false
@@ -103,8 +104,15 @@ export async function readFileInRange(
     throw new FileTooLargeError(stats.size, maxBytes)
   }
 
-  if (stats.isFile() && stats.size < FAST_PATH_MAX_SIZE && !options?.keepFirstLinePrefix) {
-    const bytes = await readFile(filePath, { signal })
+  const boundedRefresh = options?.regularFileOnly
+  if (boundedRefresh && (!stats.isFile() || maxBytes === undefined)) {
+    throw new Error('Change detection requires a bounded regular file')
+  }
+  if (boundedRefresh || (stats.isFile() && stats.size < FAST_PATH_MAX_SIZE && !options?.keepFirstLinePrefix)) {
+    // A file can be replaced between stat and open. Check the same descriptor we read.
+    const bytes = boundedRefresh
+      ? await getFsImplementation().readFileBytes(filePath, maxBytes, signal)
+      : await readFile(filePath, { signal })
     const encoding = textFileEncoding(bytes)
     const result = readFileInRangeFast(
       bytes.toString(encoding),

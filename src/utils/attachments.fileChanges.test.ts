@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
+import { execFileSync } from 'node:child_process'
 import { mkdtemp, rm, utimes, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -9,6 +10,7 @@ import * as tokenEstimation from '../services/tokenEstimation.js'
 import { generateFileAttachment, getChangedFiles } from './attachments.js'
 import { getFileModificationTime } from './file.js'
 import { createFileStateCacheWithSizeLimit } from './fileStateCache.js'
+import { getFsImplementation } from './fsOperations.js'
 import { FileTooLargeError } from './readFileInRange.js'
 
 const initial = 'one\ntwo\nthree\nfour\nold owner\nsix'
@@ -73,6 +75,38 @@ test('ranged mentions and successive external saves each deliver the selected li
     expect(await getChangedFiles(context)).toEqual([])
   }
 })
+
+for (const timing of ['before stat', 'after stat']) {
+  test.skipIf(process.platform === 'win32')(`a pipe substituted ${timing} does not consume the edited file snapshot`, async () => {
+    recordWrite()
+    await save('intermediate')
+    const fs = getFsImplementation()
+    const readBytes = fs.readFileBytes.bind(fs)
+    const reads = spyOn(fs, 'readFileBytes')
+    async function replace() {
+      await rm(file)
+      execFileSync('mkfifo', [file])
+    }
+    try {
+      if (timing === 'before stat') await replace()
+      else reads.mockImplementationOnce(async (...args) => {
+        await replace()
+        return readBytes(...args)
+      })
+      expect(await getChangedFiles(context)).toEqual([])
+      expect(reads).toHaveBeenCalledTimes(timing === 'before stat' ? 0 : 1)
+      expect(context.readFileState.get(file)?.content).toBe(initial)
+    } finally {
+      reads.mockRestore()
+    }
+    await rm(file)
+    await save(initial.replace('old owner', 'restored owner'))
+    expect(await getChangedFiles(context)).toMatchObject([
+      { type: 'edited_text_file', snippet: expect.stringContaining('restored owner') },
+    ])
+    expect(await getChangedFiles(context)).toEqual([])
+  })
+}
 
 test('unchanged files, whole-file mentions and edits without a mention', async () => {
   recordWrite()

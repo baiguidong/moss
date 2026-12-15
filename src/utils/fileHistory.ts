@@ -941,6 +941,10 @@ async function createBackup(
     throw e
   }
 
+  if (!srcStats.isFile()) {
+    throw new Error('FileHistory: tracked path is not a regular file')
+  }
+
   // copyFile preserves content and avoids reading the whole file into the JS
   // heap (which the previous readFileSync+writeFileSync pipeline did, OOMing
   // on large tracked files). Lazy mkdir: 99% of calls hit the fast path

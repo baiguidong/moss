@@ -191,6 +191,8 @@ export type ToolUseContext = {
   /** Owning query lifetime, independent of a streamed tool call's cleanup. */
   taskAbortController?: AbortController
   readFileState: FileStateCache
+  /** Automatic change detection must never wait for a pipe writer. */
+  regularFileOnly?: boolean
   getAppState(): AppState
   setAppState(f: (prev: AppState) => AppState): void
   /**
