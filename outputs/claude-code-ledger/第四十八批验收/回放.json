@@ -1,0 +1,1694 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 5609,
+      "id": "CC-300-af075a2e28",
+      "version": "2.1.300",
+      "official": "Fixed the first transcript entry written after resuming a session being lost when a crash had cut the transcript's last line short",
+      "lines": [
+        4389
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "before": {
+      "rea": "ev_ae52d2bb1d26b325cc327bf55ac0242a298213a9b5f9c4cbbd104f9a88dad0b0",
+      "sample": {
+        "ok": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "user",
+              "assistant",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode"
+            ],
+            "bad": [],
+            "new": 1,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "user",
+              "assistant",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode",
+              "mode"
+            ],
+            "bad": [],
+            "new": 1,
+            "blank": false
+          }
+        ],
+        "noLF": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "user",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode"
+            ],
+            "bad": [
+              1
+            ],
+            "new": 1,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "user",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode",
+              "mode",
+              "queue-operation",
+              "queue-operation"
+            ],
+            "bad": [
+              1
+            ],
+            "new": 1,
+            "blank": false
+          }
+        ],
+        "torn": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "user",
+              "assistant",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode"
+            ],
+            "bad": [
+              2
+            ],
+            "new": 1,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "user",
+              "assistant",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode",
+              "mode",
+              "queue-operation"
+            ],
+            "bad": [
+              2
+            ],
+            "new": 1,
+            "blank": false
+          }
+        ],
+        "cr": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "user",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode"
+            ],
+            "bad": [
+              1
+            ],
+            "new": 1,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "user",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode",
+              "mode",
+              "queue-operation",
+              "queue-operation"
+            ],
+            "bad": [
+              1
+            ],
+            "new": 1,
+            "blank": false
+          }
+        ],
+        "title": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "user",
+              "assistant",
+              "custom-title",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "custom-title"
+            ],
+            "bad": [
+              3
+            ],
+            "new": 1,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "user",
+              "assistant",
+              "custom-title",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "custom-title"
+            ],
+            "bad": [
+              3
+            ],
+            "new": 1,
+            "blank": false
+          }
+        ],
+        "empty": [
+          {
+            "exit": 1,
+            "sent": [],
+            "error": "No conversation found with session ID: d2e0e980-1a98-47b2-a40c-a191fa8a516a\n",
+            "preserved": true,
+            "first": "",
+            "types": [],
+            "bad": [],
+            "new": 0,
+            "blank": false
+          }
+        ]
+      }
+    },
+    "official": {
+      "rea": "ev_a776f5e56f10ca79d99da8363bcfe8e4363d05f4b20095a2f1458635bac13f1d",
+      "sample": {
+        "ok": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "user",
+              "assistant",
+              "atis-latch",
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "api-request-route",
+              "user",
+              "attachment"
+            ],
+            "bad": [],
+            "new": 2,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "user",
+              "assistant",
+              "atis-latch",
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "api-request-route",
+              "user",
+              "attachment"
+            ],
+            "bad": [],
+            "new": 2,
+            "blank": false
+          }
+        ],
+        "noLF": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "atis-latch",
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "api-request-route",
+              "user",
+              "attachment"
+            ],
+            "bad": [],
+            "new": 2,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "atis-latch",
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "api-request-route",
+              "user",
+              "attachment"
+            ],
+            "bad": [],
+            "new": 2,
+            "blank": false
+          }
+        ],
+        "torn": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "atis-latch",
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "api-request-route",
+              "user",
+              "attachment"
+            ],
+            "bad": [
+              2
+            ],
+            "new": 2,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "atis-latch",
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "api-request-route",
+              "user",
+              "attachment"
+            ],
+            "bad": [
+              2
+            ],
+            "new": 2,
+            "blank": false
+          }
+        ],
+        "cr": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "atis-latch",
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "api-request-route",
+              "user",
+              "attachment"
+            ],
+            "bad": [],
+            "new": 2,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "atis-latch",
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "api-request-route",
+              "user",
+              "attachment"
+            ],
+            "bad": [],
+            "new": 2,
+            "blank": false
+          }
+        ],
+        "title": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "custom-title",
+              "atis-latch",
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "api-request-route",
+              "user"
+            ],
+            "bad": [
+              3
+            ],
+            "new": 2,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "custom-title",
+              "atis-latch",
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "api-request-route",
+              "user"
+            ],
+            "bad": [
+              3
+            ],
+            "new": 2,
+            "blank": false
+          }
+        ],
+        "empty": [
+          {
+            "exit": 1,
+            "sent": [],
+            "error": "No conversation found with session ID: 669b2fcb-fb94-455b-bfaa-ce243b655ae6\n",
+            "preserved": true,
+            "first": "",
+            "types": [],
+            "bad": [],
+            "new": 0,
+            "blank": false
+          }
+        ]
+      }
+    },
+    "officialContinue": {
+      "rea": "ev_48594e5189ec51803f890ca46132cef0d6353653aa10031f1ee34cbb5ac88e29",
+      "sample": {
+        "ok": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "user",
+              "assistant",
+              "atis-latch",
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "api-request-route",
+              "user",
+              "attachment"
+            ],
+            "bad": [],
+            "new": 2,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "user",
+              "assistant",
+              "atis-latch",
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "api-request-route",
+              "user",
+              "attachment"
+            ],
+            "bad": [],
+            "new": 2,
+            "blank": false
+          }
+        ],
+        "noLF": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "atis-latch",
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "api-request-route",
+              "user",
+              "attachment"
+            ],
+            "bad": [],
+            "new": 2,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "atis-latch",
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "api-request-route",
+              "user",
+              "attachment"
+            ],
+            "bad": [],
+            "new": 2,
+            "blank": false
+          }
+        ],
+        "torn": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "atis-latch",
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "api-request-route",
+              "user",
+              "attachment"
+            ],
+            "bad": [
+              2
+            ],
+            "new": 2,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "atis-latch",
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "api-request-route",
+              "user",
+              "attachment"
+            ],
+            "bad": [
+              2
+            ],
+            "new": 2,
+            "blank": false
+          }
+        ],
+        "cr": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "atis-latch",
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "api-request-route",
+              "user",
+              "attachment"
+            ],
+            "bad": [],
+            "new": 2,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "atis-latch",
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "api-request-route",
+              "user",
+              "attachment"
+            ],
+            "bad": [],
+            "new": 2,
+            "blank": false
+          }
+        ],
+        "title": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "custom-title",
+              "atis-latch",
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "api-request-route",
+              "user"
+            ],
+            "bad": [
+              3
+            ],
+            "new": 2,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "custom-title",
+              "atis-latch",
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "api-request-route",
+              "user"
+            ],
+            "bad": [
+              3
+            ],
+            "new": 2,
+            "blank": false
+          }
+        ],
+        "empty": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "user",
+              "attachment",
+              "attachment",
+              "attachment",
+              "attachment",
+              "attachment",
+              "attachment"
+            ],
+            "bad": [],
+            "new": 2,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "queue-operation",
+              "queue-operation",
+              "api-request-route",
+              "user",
+              "attachment",
+              "attachment",
+              "attachment",
+              "attachment",
+              "attachment",
+              "attachment"
+            ],
+            "bad": [],
+            "new": 2,
+            "blank": false
+          }
+        ]
+      }
+    },
+    "after": {
+      "rea": "ev_acbe01dc29ed1270fc9b34e5eba2a8387a603afc6adee3618122beb1c9c87e69",
+      "sample": {
+        "ok": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "user",
+              "assistant",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode"
+            ],
+            "bad": [],
+            "new": 1,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "user",
+              "assistant",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode",
+              "mode"
+            ],
+            "bad": [],
+            "new": 1,
+            "blank": false
+          }
+        ],
+        "noLF": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode"
+            ],
+            "bad": [],
+            "new": 1,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode",
+              "mode"
+            ],
+            "bad": [],
+            "new": 1,
+            "blank": false
+          }
+        ],
+        "torn": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode"
+            ],
+            "bad": [
+              2
+            ],
+            "new": 1,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode",
+              "mode"
+            ],
+            "bad": [
+              2
+            ],
+            "new": 1,
+            "blank": false
+          }
+        ],
+        "cr": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode"
+            ],
+            "bad": [],
+            "new": 1,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode",
+              "mode"
+            ],
+            "bad": [],
+            "new": 1,
+            "blank": false
+          }
+        ],
+        "title": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "custom-title",
+              "custom-title",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt"
+            ],
+            "bad": [
+              3
+            ],
+            "new": 1,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "custom-title",
+              "custom-title",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt"
+            ],
+            "bad": [
+              3
+            ],
+            "new": 1,
+            "blank": false
+          }
+        ],
+        "empty": [
+          {
+            "exit": 1,
+            "sent": [],
+            "error": "No conversation found with session ID: ff71c320-aa9b-4a3e-804f-a84aec7f955b\n",
+            "preserved": true,
+            "first": "",
+            "types": [],
+            "bad": [],
+            "new": 0,
+            "blank": false
+          }
+        ]
+      }
+    },
+    "afterContinue": {
+      "rea": "ev_a6a7de7f1f1761191cb0c737ce4cf862149c66616215e170b4549e29f6d22246",
+      "sample": {
+        "ok": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "user",
+              "assistant",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode"
+            ],
+            "bad": [],
+            "new": 1,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "user",
+              "assistant",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode",
+              "mode"
+            ],
+            "bad": [],
+            "new": 1,
+            "blank": false
+          }
+        ],
+        "noLF": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode"
+            ],
+            "bad": [],
+            "new": 1,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode",
+              "mode"
+            ],
+            "bad": [],
+            "new": 1,
+            "blank": false
+          }
+        ],
+        "torn": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode"
+            ],
+            "bad": [
+              2
+            ],
+            "new": 1,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode",
+              "mode"
+            ],
+            "bad": [
+              2
+            ],
+            "new": 1,
+            "blank": false
+          }
+        ],
+        "cr": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode"
+            ],
+            "bad": [],
+            "new": 1,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode",
+              "mode"
+            ],
+            "bad": [],
+            "new": 1,
+            "blank": false
+          }
+        ],
+        "title": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "custom-title",
+              "custom-title",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt"
+            ],
+            "bad": [
+              3
+            ],
+            "new": 1,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_ROOT",
+                "MOSS_LINK_REPLY",
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "\n{\"",
+            "types": [
+              "user",
+              "assistant",
+              "custom-title",
+              "custom-title",
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt"
+            ],
+            "bad": [
+              3
+            ],
+            "new": 1,
+            "blank": false
+          }
+        ],
+        "empty": [
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode"
+            ],
+            "bad": [],
+            "new": 1,
+            "blank": false
+          },
+          {
+            "exit": 0,
+            "sent": [
+              [
+                "MOSS_LINK_END",
+                "MOSS_LINK_NEW"
+              ]
+            ],
+            "error": "",
+            "preserved": true,
+            "first": "{\"t",
+            "types": [
+              "mode",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "assistant",
+              "last-prompt",
+              "mode",
+              "mode",
+              "queue-operation",
+              "queue-operation"
+            ],
+            "bad": [],
+            "new": 1,
+            "blank": false
+          }
+        ]
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
