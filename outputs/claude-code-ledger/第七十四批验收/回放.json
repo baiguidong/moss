@@ -1,0 +1,2683 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 4107,
+      "id": "CC-281-0eaa1fd86c",
+      "version": "2.1.281",
+      "official": "Fixed responses cut short by a proxy or gateway that closes the stream cleanly being shown as complete with no warning, and tool calls running twice on duplicated stream events",
+      "lines": [
+        6004
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 2886,
+      "id": "CC-246-f2f04cefdc",
+      "version": "2.1.246",
+      "official": "Fixed the UI stopping with a render error on the first tool call when a third-party Anthropic-compatible endpoint (`ANTHROPIC_BASE_URL`) streams a `tool_use` block without an `id`",
+      "lines": [
+        7581
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "346": {
+      "rea": "ev_133ab33059cbf9f54d15e521b97d96796c4dc4404e8c306b7895cbbd5b97a7a9",
+      "cases": [
+        {
+          "kind": "normal",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "missing",
+          "code": 0,
+          "tools": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "empty",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "",
+                  true
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "null",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  null,
+                  false
+                ],
+                [
+                  "tool_result",
+                  null,
+                  true
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "duplicateStop",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "duplicateBlock",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "repeatId",
+          "code": 0,
+          "tools": 2,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "two",
+          "code": 0,
+          "tools": 2,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_use",
+                  "toolu_second",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_second",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "duplicateStart",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "partial",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "noDelta",
+          "code": 0,
+          "tools": 0,
+          "result": "PARTIAL_BODY",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "noStop",
+          "code": 0,
+          "tools": 0,
+          "result": "PARTIAL_BODY",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "toolPartial",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "duplicateText",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        }
+      ]
+    },
+    "before": {
+      "rea": "ev_d3f1ea5b8acce04a12fe6100e719e688c9d5fefe2ede2c08c86b6dddf58202b6",
+      "cases": [
+        {
+          "kind": "normal",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "missing",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  null,
+                  false
+                ],
+                [
+                  "tool_result",
+                  null,
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "empty",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "null",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  null,
+                  false
+                ],
+                [
+                  "tool_result",
+                  null,
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "duplicateStop",
+          "code": 0,
+          "tools": 2,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "duplicateBlock",
+          "code": 0,
+          "tools": 2,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "repeatId",
+          "code": 0,
+          "tools": 2,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "two",
+          "code": 0,
+          "tools": 2,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_use",
+                  "toolu_second",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_second",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "duplicateStart",
+          "code": 0,
+          "tools": 2,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "partial",
+          "code": 0,
+          "tools": 0,
+          "result": "PARTIAL_BODY",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "noDelta",
+          "code": 0,
+          "tools": 0,
+          "result": "PARTIAL_BODY",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "noStop",
+          "code": 0,
+          "tools": 0,
+          "result": "PARTIAL_BODY",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "toolPartial",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "duplicateText",
+          "code": 0,
+          "tools": 0,
+          "result": "PARTIAL_BODY",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        }
+      ]
+    },
+    "guard": {
+      "rea": "ev_5ee78af396b91a5e19bcefa03b758446d19209deb9779e96e5c599cccdff7f83",
+      "cases": [
+        {
+          "kind": "normal",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "missing",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  null,
+                  false
+                ],
+                [
+                  "tool_result",
+                  null,
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "empty",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "null",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  null,
+                  false
+                ],
+                [
+                  "tool_result",
+                  null,
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "duplicateStop",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "duplicateBlock",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "repeatId",
+          "code": 0,
+          "tools": 2,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "two",
+          "code": 0,
+          "tools": 2,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_use",
+                  "toolu_second",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_second",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "duplicateStart",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "partial",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "noDelta",
+          "code": 0,
+          "tools": 0,
+          "result": "PARTIAL_BODY",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "noStop",
+          "code": 0,
+          "tools": 0,
+          "result": "PARTIAL_BODY",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "toolPartial",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "duplicateText",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        }
+      ]
+    },
+    "346-cut": {
+      "rea": "ev_37ac3e459f8c4d0be0dcda906e47356b4c878421adb5b3d957c9874afb67e801",
+      "cases": [
+        {
+          "kind": "repeatCut",
+          "code": 1,
+          "tools": 0,
+          "result": "API Error: Connection lost mid-response. The response above may be incomplete.",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": true
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": true
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": true
+            }
+          ]
+        },
+        {
+          "kind": "repeatDup",
+          "code": 1,
+          "tools": 0,
+          "result": "API Error: The response stream was malformed. The response above may be incomplete.",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": true
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": true
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": true
+            }
+          ]
+        },
+        {
+          "kind": "openText",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "partial",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": true
+            }
+          ]
+        },
+        {
+          "kind": "duplicateText",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": true
+            }
+          ]
+        },
+        {
+          "kind": "afterDelta",
+          "code": 0,
+          "tools": 0,
+          "result": "PARTIAL_BODY",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "emptyCut",
+          "code": 0,
+          "tools": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        }
+      ]
+    },
+    "guard-cut": {
+      "rea": "ev_eaf18d29673c55a275f98adca1e539a3f64b77d9194a6b3828257b1918c6f4c2",
+      "cases": [
+        {
+          "kind": "repeatCut",
+          "code": 1,
+          "tools": 0,
+          "result": "API Error: Connection lost mid-response. The response above may be incomplete.",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": true
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": true
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": true
+            }
+          ]
+        },
+        {
+          "kind": "repeatDup",
+          "code": 1,
+          "tools": 0,
+          "result": "API Error: The response stream was malformed. The response above may be incomplete.",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": true
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": true
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": true
+            }
+          ]
+        },
+        {
+          "kind": "openText",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "partial",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": true
+            }
+          ]
+        },
+        {
+          "kind": "duplicateText",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": true
+            }
+          ]
+        },
+        {
+          "kind": "afterDelta",
+          "code": 0,
+          "tools": 0,
+          "result": "PARTIAL_BODY",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "emptyCut",
+          "code": 0,
+          "tools": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        }
+      ]
+    },
+    "346-edge": {
+      "rea": "ev_0402ada37935998bbbbcc1eadfa0144af475b480ef9c0d606f9beb1390d02856",
+      "cases": [
+        {
+          "kind": "newId",
+          "code": 0,
+          "tools": 2,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_use",
+                  "toolu_second",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_second",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "lateDelta",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "duplicateThenNew",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "duplicateThenNewText",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "toolThenText",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "textThenTool",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "missing",
+          "code": 0,
+          "tools": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "empty",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "",
+                  true
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "null",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  null,
+                  false
+                ],
+                [
+                  "tool_result",
+                  null,
+                  true
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "toolPartial",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "partial",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": true
+            }
+          ]
+        }
+      ]
+    },
+    "guard-edge": {
+      "rea": "ev_6e2bc107ad19b64900579307541b98ed31ee7f353a9a1f3ca305849200dedec3",
+      "cases": [
+        {
+          "kind": "newId",
+          "code": 0,
+          "tools": 2,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_use",
+                  "toolu_second",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_second",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "lateDelta",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "duplicateThenNew",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "duplicateThenNewText",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "toolThenText",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "textThenTool",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "missing",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  null,
+                  false
+                ],
+                [
+                  "tool_result",
+                  null,
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "empty",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "null",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  null,
+                  false
+                ],
+                [
+                  "tool_result",
+                  null,
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "toolPartial",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "partial",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": true
+            }
+          ]
+        }
+      ]
+    },
+    "346-id": {
+      "rea": "ev_c8c8ab914029953c11b44052189bfba6c6b32a94c9e712f861c177cdb6f2d2e6",
+      "cases": [
+        {
+          "kind": "normal",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "missing",
+          "code": 0,
+          "tools": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "empty",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "",
+                  true
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "null",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  null,
+                  false
+                ],
+                [
+                  "tool_result",
+                  null,
+                  true
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "number",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  3,
+                  false
+                ],
+                [
+                  "tool_result",
+                  3,
+                  true
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "spaces",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  " ",
+                  false
+                ],
+                [
+                  "tool_result",
+                  " ",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "hyphen",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "foo-bar",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "foo-bar",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "idshort",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "a",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "a",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "object",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  {},
+                  false
+                ],
+                [
+                  "tool_result",
+                  {},
+                  true
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "reserved",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_mcp_call_abc",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_mcp_call_abc",
+                  true
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        }
+      ]
+    },
+    "moss-id": {
+      "rea": "ev_a5b07f3f1ec64ab8a38c8e071386da820643d46279b3b74431690572aa103d12",
+      "cases": [
+        {
+          "kind": "normal",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_fixture",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_fixture",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "missing",
+          "code": 0,
+          "tools": 0,
+          "result": "NONSTREAM_RECOVERY",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": false,
+              "calls": [],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "empty",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "",
+                  true
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "null",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  null,
+                  false
+                ],
+                [
+                  "tool_result",
+                  null,
+                  true
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "number",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  3,
+                  false
+                ],
+                [
+                  "tool_result",
+                  3,
+                  true
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "spaces",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  " ",
+                  false
+                ],
+                [
+                  "tool_result",
+                  " ",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "hyphen",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "foo-bar",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "foo-bar",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "idshort",
+          "code": 0,
+          "tools": 1,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "a",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "a",
+                  false
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "object",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  {},
+                  false
+                ],
+                [
+                  "tool_result",
+                  {},
+                  true
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        },
+        {
+          "kind": "reserved",
+          "code": 0,
+          "tools": 0,
+          "result": "CHECK_READ_PAGES_DONE",
+          "requests": [
+            {
+              "stream": true,
+              "calls": [],
+              "continuation": false
+            },
+            {
+              "stream": true,
+              "calls": [
+                [
+                  "tool_use",
+                  "toolu_mcp_call_abc",
+                  false
+                ],
+                [
+                  "tool_result",
+                  "toolu_mcp_call_abc",
+                  true
+                ]
+              ],
+              "continuation": false
+            }
+          ]
+        }
+      ]
+    },
+    "desktop-duplicateBlock": {
+      "case": {
+        "kind": "duplicateBlock",
+        "code": 0,
+        "tools": 1,
+        "result": "",
+        "requests": [
+          {
+            "stream": true,
+            "calls": [],
+            "continuation": false
+          },
+          {
+            "stream": true,
+            "calls": [
+              [
+                "tool_use",
+                "toolu_fixture",
+                false
+              ],
+              [
+                "tool_result",
+                "toolu_fixture",
+                false
+              ]
+            ],
+            "continuation": false
+          }
+        ]
+      },
+      "reply": "CHECK_READ_PAGES_DONE",
+      "screenshotSHA256": "122c40cf4310ee3ac76324d451da1f29ea4aec48c0792d17af9c2a33087275eb"
+    },
+    "desktop-missing": {
+      "case": {
+        "kind": "missing",
+        "code": 0,
+        "tools": 0,
+        "result": "",
+        "requests": [
+          {
+            "stream": true,
+            "calls": [],
+            "continuation": false
+          },
+          {
+            "stream": false,
+            "calls": [],
+            "continuation": false
+          }
+        ]
+      },
+      "reply": "NONSTREAM_RECOVERY",
+      "screenshotSHA256": "2cba3ee322dfb83ebdcabfa6ab634873e4914bf0195a62b2d96c3acccfab61a8"
+    },
+    "desktop-partial": {
+      "case": {
+        "kind": "partial",
+        "code": 0,
+        "tools": 0,
+        "result": "",
+        "requests": [
+          {
+            "stream": true,
+            "calls": [],
+            "continuation": false
+          },
+          {
+            "stream": true,
+            "calls": [],
+            "continuation": true
+          }
+        ]
+      },
+      "reply": "CHECK_READ_PAGES_DONE",
+      "screenshotSHA256": "acddf567125ad1a37a31d443dabc0d8febde9f88b35a2dfd1b0e8960f06c7a58"
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
