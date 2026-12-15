@@ -1,0 +1,451 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 3628,
+      "id": "CC-271-a40e7fc5ce",
+      "version": "2.1.271",
+      "official": "Fixed turns failing with \"API returned an empty or malformed response\" when an LLM gateway returns the non-streaming reply as `text/plain`",
+      "lines": [
+        6686
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 2598,
+      "id": "CC-234-9654d2776f",
+      "version": "2.1.234",
+      "official": "Fixed a crash when an API response on the non-streaming fallback path (typically via third-party gateways) contained a thinking block missing its thinking field or a text block missing its text field",
+      "lines": [
+        7861
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "346": {
+      "cases": [
+        {
+          "kind": "plain",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "json",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "html",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "API Error: API returned an empty or malformed response (HTTP 200) — check for a proxy or gateway intercepting the request. Response: content-type text, body is an HTML page, 24 bytes, request-id present but not Anthropic-issued, intermediary headers transfer-encoding. This was the non-streaming retry of streaming request (no Anthropic request-id), which failed with: no_events, StreamNoEventsError; 0 stream events received.",
+          "err": ""
+        },
+        {
+          "kind": "broken",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "API Error: API returned an empty or malformed response (HTTP 200) — check for a proxy or gateway intercepting the request. Response: content-type text, body looks like JSON but does not parse, 12 bytes, request-id present but not Anthropic-issued, intermediary headers transfer-encoding. This was the non-streaming retry of streaming request (no Anthropic request-id), which failed with: no_events, StreamNoEventsError; 0 stream events received.",
+          "err": ""
+        },
+        {
+          "kind": "array",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "API Error: API returned an empty or malformed response (HTTP 200) — check for a proxy or gateway intercepting the request. Response: content-type text, body is JSON but not a Message, size unknown, request-id present but not Anthropic-issued, intermediary headers transfer-encoding. This was the non-streaming retry of streaming request (no Anthropic request-id), which failed with: no_events, StreamNoEventsError; 0 stream events received.",
+          "err": ""
+        },
+        {
+          "kind": "missing",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "API Error: API returned an empty or malformed response (HTTP 200) — check for a proxy or gateway intercepting the request. Response: content-type text, body is JSON but not a Message, size unknown, request-id present but not Anthropic-issued, intermediary headers transfer-encoding. This was the non-streaming retry of streaming request (no Anthropic request-id), which failed with: no_events, StreamNoEventsError; 0 stream events received.",
+          "err": ""
+        },
+        {
+          "kind": "thinking",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "text",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        }
+      ],
+      "rea": "ev_5f3daa1a60b027b90ba226694f43f66d2a0afc69fdac101958ec081f02889da9"
+    },
+    "before": {
+      "cases": [
+        {
+          "kind": "plain",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+          "err": ""
+        },
+        {
+          "kind": "json",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "html",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+          "err": ""
+        },
+        {
+          "kind": "broken",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+          "err": ""
+        },
+        {
+          "kind": "array",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+          "err": ""
+        },
+        {
+          "kind": "missing",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+          "err": ""
+        },
+        {
+          "kind": "thinking",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+          "err": ""
+        },
+        {
+          "kind": "text",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+          "err": ""
+        }
+      ],
+      "rea": "ev_d84c5b3870cad32b69db4e6cef8583ffba6abc47d3fc2f3dae96c90d23cb58f6"
+    },
+    "verified": {
+      "cases": [
+        {
+          "kind": "plain",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "json",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "html",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+          "err": ""
+        },
+        {
+          "kind": "broken",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+          "err": ""
+        },
+        {
+          "kind": "array",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+          "err": ""
+        },
+        {
+          "kind": "missing",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+          "err": ""
+        },
+        {
+          "kind": "thinking",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "text",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "API Error: Cannot read properties of undefined (reading 'trim')",
+          "err": ""
+        }
+      ],
+      "rea": "ev_fa6ae627d065a6867d710663bbca1772136d5256067cdf2cdc7f2451eed4e8b8"
+    },
+    "final": {
+      "cases": [
+        {
+          "kind": "plain",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "json",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "html",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+          "err": ""
+        },
+        {
+          "kind": "broken",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+          "err": ""
+        },
+        {
+          "kind": "array",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+          "err": ""
+        },
+        {
+          "kind": "missing",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+          "err": ""
+        },
+        {
+          "kind": "thinking",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "text",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        }
+      ],
+      "rea": "ev_c5e75c93f907f752e9ab5458e22948a7c657258706baa15739533125b5e266ce"
+    },
+    "desktop": {
+      "cases": [
+        {
+          "kind": "plain",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "",
+          "err": ""
+        }
+      ],
+      "screenshotSHA256": "dd9cb1d696ae3ae8dab879e7be9afc6900c6232ee213a4bdac7ad7ef309a3cb5"
+    },
+    "desktop-text": {
+      "cases": [
+        {
+          "kind": "text",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "",
+          "err": ""
+        }
+      ],
+      "screenshotSHA256": "63110391cbd1ecbbf59fa691f16ae884e5d0bcb07aa15f8441c92831085a9c66"
+    },
+    "desktop-thinking": {
+      "cases": [
+        {
+          "kind": "thinking",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            true,
+            false
+          ],
+          "result": "",
+          "err": ""
+        }
+      ],
+      "screenshotSHA256": "e71cfa327d3a3bd51e1f0785ce3cfbbe0cf561c75b7844762319c4f3660d9180"
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
