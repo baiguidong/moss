@@ -1,0 +1,869 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 725,
+      "id": "CC-126-54a0228dfd",
+      "version": "2.1.126",
+      "official": "Fixed showing the login screen for \"OAuth not allowed for organization\" errors — now shows guidance to contact your admin",
+      "lines": [
+        10041
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 726,
+      "id": "CC-126-9b26fbcf27",
+      "version": "2.1.126",
+      "official": "Fixed OAuth login failing with timeout on slow or proxied connections, in IPv6-only devcontainers, and when the browser callback can't reach localhost",
+      "lines": [
+        10042
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1507,
+      "id": "CC-169-32ae3bbb62",
+      "version": "2.1.169",
+      "official": "Improved the error message shown when your organization has disabled API key authentication, with guidance based on where the active API key comes from",
+      "lines": [
+        9164
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1900,
+      "id": "CC-203-f27f468243",
+      "version": "2.1.203",
+      "official": "Added a warning when your login is about to expire, so you can re-authenticate before background sessions are interrupted",
+      "lines": [
+        8650
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2276,
+      "id": "CC-217-c6b8c99b90",
+      "version": "2.1.217",
+      "official": "Changed the login-expiry warning to appear 3 days before expiry instead of 5",
+      "lines": [
+        8278
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2945,
+      "id": "CC-247-249d0544f8",
+      "version": "2.1.247",
+      "official": "Changed organization sign-in enforcement to exit at start when the administrator's managed settings cannot be read, even if host-supplied or per-user Windows registry settings exist",
+      "lines": [
+        7543
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4545,
+      "id": "CC-285-e37df7169e",
+      "version": "2.1.285",
+      "official": "Fixed sign-in that could wait forever after the browser showed success",
+      "lines": [
+        5613
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5888,
+      "id": "CC-307-3a3b43e5f7",
+      "version": "2.1.307",
+      "official": "Improved browser sign-in: the success page now appears as soon as sign-in completes, without waiting for your account profile to load",
+      "lines": [
+        4098
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6049,
+      "id": "CC-311-589820869b",
+      "version": "2.1.311",
+      "official": "Improved the message shown when a pasted sign-in code is refused: it now says the code may have expired or been used, and to sign in again",
+      "lines": [
+        3924
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6958,
+      "id": "CC-325-883244bbe5",
+      "version": "2.1.325",
+      "official": "Fixed the browser showing the sign-in success page in some cases where sign-in failed or was canceled",
+      "lines": [
+        2781
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7129,
+      "id": "CC-326-d3a7cba573",
+      "version": "2.1.326",
+      "official": "Fixed Esc doing nothing while the first-run sign-in waits for the browser or a pasted code; it now goes back one screen",
+      "lines": [
+        2446
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7329,
+      "id": "CC-326-89270a27ec",
+      "version": "2.1.326",
+      "official": "Improved sign-in prompts: pasting a verification code or a web address now says what to do instead, and the prompt stays so you can paste the right code (anthropics/claude-code#97)",
+      "lines": [
+        2646
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7875,
+      "id": "CC-330-82ac273d05",
+      "version": "2.1.330",
+      "official": "Added `CLAUDE_CODE_FULL_SIGN_IN_LINK=1` to print the full sign-in link, if the short one shows an error or a script reads values from it",
+      "lines": [
+        1782
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8637,
+      "id": "CC-334-b5f3c8d758",
+      "version": "2.1.334",
+      "official": "Fixed sign-in waiting forever when its sign-in page could not be shown",
+      "lines": [
+        1014
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8910,
+      "id": "CC-336-a29fd7b65d",
+      "version": "2.1.336",
+      "official": "Fixed a certificate error during sign-in through your organization's identity provider being reported as a network problem",
+      "lines": [
+        657
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 712,
+      "id": "CC-123-b31de7b886",
+      "version": "2.1.123",
+      "official": "Fixed OAuth authentication failing with a 401 retry loop when `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1` is set",
+      "lines": [
+        10064
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 859,
+      "id": "CC-136-a6e37268ed",
+      "version": "2.1.136",
+      "official": "Fixed a rare login loop where a concurrent credential write could overwrite a freshly-rotated OAuth token and force re-login",
+      "lines": [
+        9851
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2453,
+      "id": "CC-225-b9323a78c7",
+      "version": "2.1.225",
+      "official": "Fixed a transient 401 replacing a long-lived `CLAUDE_CODE_OAUTH_TOKEN` with a stored login's short-lived token, breaking headless sessions until restart",
+      "lines": [
+        8056
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2956,
+      "id": "CC-248-7573ee7839",
+      "version": "2.1.248",
+      "official": "Fixed being sent to the login screen when another Claude Code process held the token refresh lock while the session token had expired; the request now fails with a retryable error instead",
+      "lines": [
+        7469
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3356,
+      "id": "CC-265-4f2efdd854",
+      "version": "2.1.265",
+      "official": "Fixed VS Code and SDK sessions occasionally requiring re-login when a session was closed while refreshing its token",
+      "lines": [
+        7037
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4262,
+      "id": "CC-282-d8cfc3174e",
+      "version": "2.1.282",
+      "official": "Fixed requests failing for up to a minute with an \"another Claude Code process is refreshing it\" login error after that other process was closed or killed mid-refresh",
+      "lines": [
+        5912
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4535,
+      "id": "CC-285-4da2da3076",
+      "version": "2.1.285",
+      "official": "Fixed a rare auth failure when two sessions recover a login refresh lock left by a crashed process at the same time",
+      "lines": [
+        5603
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5176,
+      "id": "CC-293-78b9e2062d",
+      "version": "2.1.293",
+      "official": "Fixed `claude logs`, `stop`, `kill`, `rm` and `claude daemon status`, `stop`, `uninstall` sometimes signing you out when your login had expired or was about to",
+      "lines": [
+        4896
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5676,
+      "id": "CC-301-091f2b887f",
+      "version": "2.1.301",
+      "official": "Fixed a misleading \"Please run /login\" error when a full disk keeps the login from being refreshed; the error now names the disk and says to delete files",
+      "lines": [
+        4322
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5685,
+      "id": "CC-301-a1703b961a",
+      "version": "2.1.301",
+      "official": "Fixed sign-in refresh timeouts and unexpected sign-outs after a short command such as `claude auth status` or `claude plugin list` exited in the middle of a token refresh",
+      "lines": [
+        4331
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6429,
+      "id": "CC-319-7d39271ded",
+      "version": "2.1.319",
+      "official": "Fixed a request that kept failing with a 401 refreshing your login on every retry and causing 401s in your other sessions",
+      "lines": [
+        3338
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6598,
+      "id": "CC-321-19a4073f29",
+      "version": "2.1.321",
+      "official": "Fixed sign-in, token refresh and logout waiting indefinitely when something on the network accepts the connection but never answers the TLS handshake",
+      "lines": [
+        3246
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7827,
+      "id": "CC-329-a2c4d21526",
+      "version": "2.1.329",
+      "official": "Improved `/tui` and other in-place restarts to wait briefly for a login refresh, so they are less likely to sign you out",
+      "lines": [
+        2009
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7852,
+      "id": "CC-329-f4748796b3",
+      "version": "2.1.329",
+      "official": "Changed macOS login renewal to test the Keychain with a `Claude Code-write-check` item",
+      "lines": [
+        2034
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2443,
+      "id": "CC-224-b3f50a2a36",
+      "version": "2.1.224",
+      "official": "Changed managed settings: the approval prompt no longer re-appears after re-login or org switching when the organization's settings are unchanged",
+      "lines": [
+        8094
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3006,
+      "id": "CC-251-e2ac4f9e16",
+      "version": "2.1.251",
+      "official": "Fixed the first launch on a fresh install starting in default mode instead of auto mode for accounts whose startup default is auto mode",
+      "lines": [
+        7392
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5243,
+      "id": "CC-295-304effd722",
+      "version": "2.1.295",
+      "official": "Fixed a rare failure to load managed settings at startup right after a login refresh",
+      "lines": [
+        4762
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5922,
+      "id": "CC-309-85741e66ed",
+      "version": "2.1.309",
+      "official": "Fixed features missing from Claude Code sessions in the Claude desktop app when the terminal on the same computer was signed in to a different account or organization",
+      "lines": [
+        4005
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6340,
+      "id": "CC-318-442ef5b082",
+      "version": "2.1.318",
+      "official": "Fixed jobs exiting with `Not logged in` when another terminal or host signs in again to the same account and organization on the same home",
+      "lines": [
+        3473
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6345,
+      "id": "CC-318-53a49a9b9f",
+      "version": "2.1.318",
+      "official": "Fixed sessions being refused at startup by an `allowedProviders` list that another login on the same machine had stored",
+      "lines": [
+        3478
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6700,
+      "id": "CC-323-47d46125e9",
+      "version": "2.1.323",
+      "official": "Fixed a background session's sign-in leaving the previous account's login or other credentials in place; it now clears them for every session on the computer, and a refused sign-in can leave no login",
+      "lines": [
+        2928
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6701,
+      "id": "CC-323-75c99b37b0",
+      "version": "2.1.323",
+      "official": "Fixed background sessions moving between a profile and the stored login when an update restarted them",
+      "lines": [
+        2929
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6702,
+      "id": "CC-323-2c545850d3",
+      "version": "2.1.323",
+      "official": "Fixed sessions opened before a sign-in keeping signed-out feature flags after the sign-in",
+      "lines": [
+        2930
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6961,
+      "id": "CC-325-00f763be5e",
+      "version": "2.1.325",
+      "official": "Fixed more cases of a session moving to another sign-in in the background; these moves are now refused, with a message saying what works",
+      "lines": [
+        2784
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7046,
+      "id": "CC-325-9528c62b5f",
+      "version": "2.1.325",
+      "official": "Changed `claude -p` with no cached account data to wait for that data before its first request, so a first run in a clean environment can start a few seconds later",
+      "lines": [
+        2869
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7124,
+      "id": "CC-326-5bce741f30",
+      "version": "2.1.326",
+      "official": "Fixed a past conversation resumed from agent view being sent on the background service's sign-in when the service doesn't have the terminal's API key or token",
+      "lines": [
+        2441
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7246,
+      "id": "CC-326-45af5edf23",
+      "version": "2.1.326",
+      "official": "Fixed a new account's first session using a different renderer from later ones",
+      "lines": [
+        2563
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7450,
+      "id": "CC-327-772cc0bb78",
+      "version": "2.1.327",
+      "official": "Changed some pre-started background sessions to be discarded after an account change",
+      "lines": [
+        2224
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7451,
+      "id": "CC-327-eaabcb1704",
+      "version": "2.1.327",
+      "official": "Changed a workflow paused at a usage limit in the terminal to stay paused after a login, until the earlier login returns or you type a prompt",
+      "lines": [
+        2225
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9132,
+      "id": "CC-337-1f2c0d980a",
+      "version": "2.1.337",
+      "official": "Changed ← and `/background` to refuse a session that uses `CLAUDE_CODE_OAUTH_TOKEN` from your shell when your saved login belongs to another organization",
+      "lines": [
+        581
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9168,
+      "id": "CC-339-6c5e48c5d4",
+      "version": "2.1.339",
+      "official": "Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy",
+      "lines": [
+        371
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9169,
+      "id": "CC-339-203ed57b9a",
+      "version": "2.1.339",
+      "official": "Added a \"don't ask again\" choice to the \"This session belongs to another account\" dialog, and `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` to turn the dialog off (anthropics/claude-code#113656)",
+      "lines": [
+        372
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2700,
+      "id": "CC-238-615c920656",
+      "version": "2.1.238",
+      "official": "Fixed `CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION=true` not keeping prompt suggestions on when your account is near, but not over, its usage limit",
+      "lines": [
+        7755
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2954,
+      "id": "CC-248-06a8ad4508",
+      "version": "2.1.248",
+      "official": "Fixed the `ScheduleWakeup` tool definition changing between a session and its `--resume` when the account had entered usage overage, causing a full prompt-cache miss on the resumed session's first turn",
+      "lines": [
+        7467
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3698,
+      "id": "CC-273-9081791d02",
+      "version": "2.1.273",
+      "official": "Fixed `/login`, `/upgrade`, and `/extra-usage` discarding earlier thinking from the conversation, which forced a full prompt-cache rewrite on the next request",
+      "lines": [
+        6599
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3873,
+      "id": "CC-275-445005ca63",
+      "version": "2.1.275",
+      "official": "Improved Write and Edit results for files in the synced account-skills folder: they now say the change is not saved to your account and how to save it",
+      "lines": [
+        6428
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4191,
+      "id": "CC-281-975627a581",
+      "version": "2.1.281",
+      "official": "Improved Claude Desktop sign-in and usage-limit error messages to point at the app instead of terminal commands",
+      "lines": [
+        6088
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5499,
+      "id": "CC-299-be8a69c653",
+      "version": "2.1.299",
+      "official": "Fixed `/config` push notification toggles sending your account the previous setting instead of the one you just chose",
+      "lines": [
+        4546
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7399,
+      "id": "CC-326-68a1acbffb",
+      "version": "2.1.326",
+      "official": "Changed \"Continue automatically at usage limit\" to stop with a notice, sending nothing, when your login changes or ends during the wait",
+      "lines": [
+        2716
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8799,
+      "id": "CC-335-72f79a0891",
+      "version": "2.1.335",
+      "official": "Fixed `claude plugin marketplace add --claudeai` refusing right after a first sign-in, until two sessions had been started",
+      "lines": [
+        855
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3507,
+      "id": "CC-268-9415952e25",
+      "version": "2.1.268",
+      "official": "[VSCode] Fixed the model pill, model picker and command menu going blank in open tabs for a few seconds after a login, logout or account switch",
+      "lines": [
+        6931
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3585,
+      "id": "CC-269-97a24be8df",
+      "version": "2.1.269",
+      "official": "[VSCode] Added a Cancel button to the Switch account screen that returns to your session as the current account",
+      "lines": [
+        6828
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3595,
+      "id": "CC-269-d9f316a316",
+      "version": "2.1.269",
+      "official": "[VSCode] Fixed Switch account making a tab forget its dismissed usage-limit warnings when you sign back in as the same account",
+      "lines": [
+        6838
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6404,
+      "id": "CC-318-e7e02d6298",
+      "version": "2.1.318",
+      "official": "[VSCode] Improved the sign-in screen to show what Claude Code printed when its sign-in status check fails",
+      "lines": [
+        3538
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6920,
+      "id": "CC-323-2b283a2d03",
+      "version": "2.1.323",
+      "official": "[VSCode] Fixed the sign-in screen showing the login choices again after a pasted code; it now shows \"Signing in…\" until the sign-in finishes",
+      "lines": [
+        3148
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7058,
+      "id": "CC-325-9eb4224bf6",
+      "version": "2.1.325",
+      "official": "[VSCode] Fixed the sign-in screen offering sign-ins that the managed `allowedProviders` setting refuses",
+      "lines": [
+        2881
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7063,
+      "id": "CC-325-ae262dbfa4",
+      "version": "2.1.325",
+      "official": "[VSCode] Improved the sign-in card to say what to do when the browser shows a connection error for localhost",
+      "lines": [
+        2886
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7417,
+      "id": "CC-326-9f037273d0",
+      "version": "2.1.326",
+      "official": "[VSCode] Fixed the saved sign-in being lost on some networks",
+      "lines": [
+        2734
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7418,
+      "id": "CC-326-f9d6373866",
+      "version": "2.1.326",
+      "official": "[VSCode] Fixed sign-in ending when a verification code, a web address or a code from another sign-in attempt is pasted; the panel now says what to paste instead",
+      "lines": [
+        2735
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7419,
+      "id": "CC-326-1eb81b6e75",
+      "version": "2.1.326",
+      "official": "[VSCode] Fixed the sign-in screen showing briefly each time a panel or window opened while signed in to Console without an API key",
+      "lines": [
+        2736
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8012,
+      "id": "CC-330-19f51eed60",
+      "version": "2.1.330",
+      "official": "[VSCode] Fixed signing in to an account on hold showing a generic failure instead of the on-hold notice and appeal link",
+      "lines": [
+        1921
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8511,
+      "id": "CC-333-08a7a47e1b",
+      "version": "2.1.333",
+      "official": "[VSCode] Fixed one cause of being signed out after opening a window on a slow connection: the login renewal now gets up to 25 seconds to finish",
+      "lines": [
+        1439
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9010,
+      "id": "CC-336-841aca98e1",
+      "version": "2.1.336",
+      "official": "[VSCode] Fixed most cases of being signed out on macOS and Linux after reloading or closing a window or tab while the login was being renewed",
+      "lines": [
+        758
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9154,
+      "id": "CC-337-1a1328c91a",
+      "version": "2.1.337",
+      "official": "[VSCode] Fixed most cases of being signed out on Windows after reloading or closing a window or tab while the login was being renewed",
+      "lines": [
+        603
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 652,
+      "id": "CC-120-b23fcfaab9",
+      "version": "2.1.120",
+      "official": "[VSCode] `/usage` now opens the native Account & Usage dialog instead of returning plain-text session cost",
+      "lines": [
+        10150
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3164,
+      "id": "CC-257-cc17fb204e",
+      "version": "2.1.257",
+      "official": "[VSCode] Added collapsible ACCOUNT & USAGE and SESSION MANAGER section headers to the session list panel, with the account email, the usage meter, and a View details link opening the usage dialog",
+      "lines": [
+        7361
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3599,
+      "id": "CC-269-ec1f817940",
+      "version": "2.1.269",
+      "official": "[VSCode] Fixed the session list jumping down when the Account & usage header appeared a moment after opening the Claude side bar",
+      "lines": [
+        6842
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7862,
+      "id": "CC-329-823dcedcda",
+      "version": "2.1.329",
+      "official": "[VSCode] Fixed screen readers not announcing a permission request that arrived while the Account & Usage dialog was open until that dialog was closed",
+      "lines": [
+        2044
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8859,
+      "id": "CC-335-1f2d832f4b",
+      "version": "2.1.335",
+      "official": "[VSCode] Fixed the Account & usage dialog vanishing when a permission request arrived",
+      "lines": [
+        916
+      ],
+      "status": "范围外"
+    }
+  ],
+  "source": "942ed37e",
+  "groups": [
+    [
+      "官方账户登录与组织授权、浏览器回调和验证码流程。Moss 本地模型使用配置的端点及凭据。",
+      [
+        725,
+        726,
+        1507,
+        1900,
+        2276,
+        2945,
+        4545,
+        5888,
+        6049,
+        6958,
+        7129,
+        7329,
+        7875,
+        8637,
+        8910
+      ]
+    ],
+    [
+      "官方 Claude 账户令牌续期、登录锁及系统钥匙串。Moss 本地 Agent 不维护该账户的登录状态。",
+      [
+        712,
+        859,
+        2453,
+        2956,
+        3356,
+        4262,
+        4535,
+        5176,
+        5676,
+        5685,
+        6429,
+        6598,
+        7827,
+        7852
+      ]
+    ],
+    [
+      "官方账户或组织切换触发的会话策略和后台登录同步，依赖官方身份服务。",
+      [
+        2443,
+        3006,
+        5243,
+        5922,
+        6340,
+        6345,
+        6700,
+        6701,
+        6702,
+        6961,
+        7046,
+        7124,
+        7246,
+        7450,
+        7451,
+        9132,
+        9168,
+        9169
+      ]
+    ],
+    [
+      "依赖官方订阅额度、登录状态、账户推送或云端技能同步。",
+      [
+        2700,
+        2954,
+        3698,
+        3873,
+        4191,
+        5499,
+        7399,
+        8799
+      ]
+    ],
+    [
+      "官方 VS Code 扩展的账户登录、切换、令牌续期或身份异常界面。",
+      [
+        3507,
+        3585,
+        3595,
+        6404,
+        6920,
+        7058,
+        7063,
+        7417,
+        7418,
+        7419,
+        8012,
+        8511,
+        9010,
+        9154
+      ]
+    ],
+    [
+      "官方 VS Code 账户与用量面板专属布局或焦点。Moss 的本地会话计量单独核查。",
+      [
+        652,
+        3164,
+        3599,
+        7862,
+        8859
+      ]
+    ]
+  ],
+  "anchors": {
+    "src/utils/auth.ts": [
+      "getSessionMossAuthToken()",
+      "getAuthTokenSource()",
+      "apiKeyHelper",
+      "ANTHROPIC_API_KEY"
+    ],
+    "src/services/api/client.ts": [
+      "process.env.MOSS_MODEL_AUTH_TOKEN",
+      "AnthropicBedrock",
+      "AnthropicFoundry",
+      "AnthropicVertex"
+    ],
+    "ui/tests/model-configuration.runtime.mjs": [
+      "model: 'probe-model'"
+    ]
+  }
+}
