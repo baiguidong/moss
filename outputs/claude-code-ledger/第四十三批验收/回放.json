@@ -1,0 +1,1183 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 288,
+      "id": "CC-101-fd46f556a6",
+      "version": "2.1.101",
+      "official": "Improved `claude -p --resume <name>` to accept session titles set via `/rename` or `--name`",
+      "lines": [
+        10512
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 8593,
+      "id": "CC-334-48ec1abc09",
+      "version": "2.1.334",
+      "official": "Fixed `claude -p --resume` failing with no message for a session title that contains a colon",
+      "lines": [
+        968
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 8937,
+      "id": "CC-336-ca1f446777",
+      "version": "2.1.336",
+      "official": "Fixed `claude -p --resume` and `--continue` failing when the session's saved name in its file isn't text",
+      "lines": [
+        684
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 8784,
+      "id": "CC-335-6859470e4c",
+      "version": "2.1.335",
+      "official": "Fixed `claude --resume <name>` and `/resume <name>` not finding a session whose name has zero-width characters, as in Persian and Hindi words and some emoji",
+      "lines": [
+        840
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 3435,
+      "id": "CC-267-7e4933d10b",
+      "version": "2.1.267",
+      "official": "[VSCode] Fixed the extension host hanging at 100% CPU when forking, editing an earlier message, or rewinding in a conversation whose saved transcript contains a cyclic parent link",
+      "lines": [
+        7005
+      ],
+      "status": "部分覆盖"
+    }
+  ],
+  "sessions": {
+    "346-links": {
+      "rea": "ev_4fe174a7b612e8c8cd046d82fc39795bf33a3ee6a140d11f75e69f09cdb53047",
+      "results": {
+        "ok": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "num": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "object": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "null": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "array": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "mixed": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "346-id": {
+      "rea": "ev_b7d70642c0ee26881a7f4e29c8cd4114c1da43225ea72a1928d4f4e60acc8ac5",
+      "results": {
+        "ok": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "num": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "object": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "null": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "array": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "mixed": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "346-continue": {
+      "rea": "ev_ed6afa18c2a2e199d931eca56d0644c0e32bf0b37e363d47272a822e5b2d7c68",
+      "results": {
+        "ok": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "num": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "object": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "null": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "array": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "mixed": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "346-uri": {
+      "rea": "ev_f40a7e37f5d205c93e7b4638a18a4f1ec12d4a921fbbc4f6e2f8697b2f958755",
+      "results": {
+        "0": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "1": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "2": {
+          "exit": 1,
+          "sent": [],
+          "error": ""
+        },
+        "3": {
+          "exit": 1,
+          "sent": [],
+          "error": ""
+        },
+        "4": {
+          "exit": 1,
+          "sent": [],
+          "error": ""
+        },
+        "5": {
+          "exit": 1,
+          "sent": [],
+          "error": "No conversation found with session ID: ID"
+        },
+        "6": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "7": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "8": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "9": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "10": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "11": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "346-ref": {
+      "rea": "ev_478689540144a5e2ed4245474fb2aae22fd4d4190808304603d3692ca2c13df5",
+      "results": {
+        "basic": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "case": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "duplicate": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume \"needle-session\" matches 2 sessions. Pass one of these session IDs to disambiguate:\n  ID  (modified TIME)\n  ID  (modified TIME)"
+        },
+        "partial": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID or session title when used with --print. Usage: moss -p --resume <session-id|title>. Provided value \"needle\" is not a UUID and does not match any session title."
+        },
+        "spaces": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "colon": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "zwj": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "normalized": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID or session title when used with --print. Usage: moss -p --resume <session-id|title>. Provided value \"abcd\" is not a UUID and does not match any session title."
+        },
+        "zwnj": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID or session title when used with --print. Usage: moss -p --resume <session-id|title>. Provided value \"no-match\" is not a UUID and does not match any session title."
+        },
+        "ai": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "bad": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_REPLY",
+              "TARGET_QUERY_SESSION",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "bad-last": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "moss-links": {
+      "rea": "ev_e77643afac565f86fef31be2f8ffc1bab8ef71a1c8acae4011b49f5adb67816d",
+      "results": {
+        "ok": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "num": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "object": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "null": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "array": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "mixed": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "moss-id": {
+      "rea": "ev_9645fbbb7953108f4f16e8b14984da4bfda470c6192d8860d42e090d52f58779",
+      "results": {
+        "ok": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "num": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "object": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "null": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "array": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "mixed": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "moss-continue": {
+      "rea": "ev_567fe0589473e6a4c05ff5f22f62434636472f8cc51b4450accfec56292f4aa3",
+      "results": {
+        "ok": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "num": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "object": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "null": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "array": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "mixed": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "moss-uri": {
+      "rea": "ev_765f6ef5bf808d4acbf02f7e04643af19a130d39da04c7ec3b959dde84c673b8",
+      "results": {
+        "0": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "1": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "2": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "3": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "4": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "5": {
+          "exit": 1,
+          "sent": [],
+          "error": "Failed to resume session: No messages found in JSONL file"
+        },
+        "6": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "7": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "8": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "9": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "10": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "11": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "moss-before": {
+      "rea": "ev_71709e28636cdac44a1f5f1643e31ad6b948f6969e21f4d348c4f2a0af732593",
+      "results": {
+        "basic": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID when used with --print. Usage: moss -p --resume <session-id>. Session IDs must be in UUID format (e.g., ID). Provided value \"needle-session\" is not a valid UUID"
+        },
+        "case": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID when used with --print. Usage: moss -p --resume <session-id>. Session IDs must be in UUID format (e.g., ID). Provided value \"needle-session\" is not a valid UUID"
+        },
+        "duplicate": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID when used with --print. Usage: moss -p --resume <session-id>. Session IDs must be in UUID format (e.g., ID). Provided value \"needle-session\" is not a valid UUID"
+        },
+        "partial": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID when used with --print. Usage: moss -p --resume <session-id>. Session IDs must be in UUID format (e.g., ID). Provided value \"needle\" is not a valid UUID"
+        },
+        "spaces": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID when used with --print. Usage: moss -p --resume <session-id>. Session IDs must be in UUID format (e.g., ID). Provided value \"  needle-session  \" is not a valid UUID"
+        },
+        "colon": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "zwj": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID when used with --print. Usage: moss -p --resume <session-id>. Session IDs must be in UUID format (e.g., ID). Provided value \"ab‍cd\" is not a valid UUID"
+        },
+        "normalized": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID when used with --print. Usage: moss -p --resume <session-id>. Session IDs must be in UUID format (e.g., ID). Provided value \"abcd\" is not a valid UUID"
+        },
+        "zwnj": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID when used with --print. Usage: moss -p --resume <session-id>. Session IDs must be in UUID format (e.g., ID). Provided value \"ab‌cd\" is not a valid UUID"
+        },
+        "missing": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID when used with --print. Usage: moss -p --resume <session-id>. Session IDs must be in UUID format (e.g., ID). Provided value \"no-match\" is not a valid UUID"
+        },
+        "ai": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID when used with --print. Usage: moss -p --resume <session-id>. Session IDs must be in UUID format (e.g., ID). Provided value \"test\" is not a valid UUID"
+        },
+        "bad": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID when used with --print. Usage: moss -p --resume <session-id>. Session IDs must be in UUID format (e.g., ID). Provided value \"needle-session\" is not a valid UUID"
+        },
+        "bad-last": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID when used with --print. Usage: moss -p --resume <session-id>. Session IDs must be in UUID format (e.g., ID). Provided value \"needle-session\" is not a valid UUID"
+        }
+      }
+    },
+    "moss-title": {
+      "rea": "ev_02fe7f49fc1eda4092dcafceda4659d1c13449e5204a1eafa9a4a7d6b59ef946",
+      "results": {
+        "basic": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "case": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "duplicate": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume \"needle-session\" matches 2 sessions. Pass one of these session IDs to disambiguate:\n  ID  (modified TIME)\n  ID  (modified TIME)"
+        },
+        "partial": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID or session title when used with --print. Usage: moss -p --resume <session-id|title>. Provided value \"needle\" is not a UUID and does not match any session title."
+        },
+        "spaces": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "colon": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "zwj": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "normalized": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID or session title when used with --print. Usage: moss -p --resume <session-id|title>. Provided value \"abcd\" is not a UUID and does not match any session title."
+        },
+        "zwnj": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID or session title when used with --print. Usage: moss -p --resume <session-id|title>. Provided value \"no-match\" is not a UUID and does not match any session title."
+        },
+        "ai": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "bad": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_REPLY",
+              "TARGET_QUERY_SESSION",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "bad-last": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    },
+    "moss-colon": {
+      "rea": "ev_aaad9508d4528b654aa0db0eed2589501b2817c1ffc8a50e59e5d56085235147",
+      "results": {
+        "basic": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "case": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "duplicate": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume \"needle-session\" matches 2 sessions. Pass one of these session IDs to disambiguate:\n  ID  (modified TIME)\n  ID  (modified TIME)"
+        },
+        "partial": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID or session title when used with --print. Usage: moss -p --resume <session-id|title>. Provided value \"needle\" is not a UUID and does not match any session title."
+        },
+        "spaces": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "colon": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "zwj": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "normalized": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID or session title when used with --print. Usage: moss -p --resume <session-id|title>. Provided value \"abcd\" is not a UUID and does not match any session title."
+        },
+        "zwnj": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "missing": {
+          "exit": 1,
+          "sent": [],
+          "error": "Error: --resume requires a valid session ID or session title when used with --print. Usage: moss -p --resume <session-id|title>. Provided value \"no-match\" is not a UUID and does not match any session title."
+        },
+        "ai": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "bad": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_REPLY",
+              "TARGET_QUERY_SESSION",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        },
+        "bad-last": {
+          "exit": 0,
+          "sent": [
+            [
+              "MOSS_LINK_ROOT",
+              "MOSS_LINK_REPLY",
+              "MOSS_LINK_NEW"
+            ]
+          ],
+          "error": ""
+        }
+      }
+    }
+  },
+  "uriInputs": [
+    "foo:bar",
+    "file:sample",
+    "foo://bar",
+    "http:title",
+    "https://example.invalid/test",
+    "foo.jsonl",
+    "foo: a b",
+    "file:///test",
+    "x:y",
+    "a:b:c",
+    "/folder:test",
+    "foo:"
+  ],
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
