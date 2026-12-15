@@ -1,4 +1,3 @@
-import { getIsNonInteractiveSession } from '../../bootstrap/state.js'
 import { checkHasTrustDialogAccepted } from '../../utils/config.js'
 import { errorMessage } from '../../utils/errors.js'
 import { execFileNoThrowWithCwd } from '../../utils/execFileNoThrow.js'
@@ -36,12 +35,10 @@ export async function getMcpHeadersFromHelper(
     return null
   }
 
-  // Security check for project/local settings
-  // Skip trust check in non-interactive mode (e.g., CI/CD, automation)
+  // A headless launch does not imply trust in workspace commands.
   if (
     'scope' in config &&
-    isMcpServerFromProjectOrLocalSettings(config as ScopedMcpServerConfig) &&
-    !getIsNonInteractiveSession()
+    isMcpServerFromProjectOrLocalSettings(config as ScopedMcpServerConfig)
   ) {
     // Check if trust has been established for this project
     const hasTrust = checkHasTrustDialogAccepted()
