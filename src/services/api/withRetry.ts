@@ -476,22 +476,24 @@ export function getRetryDelay(
   attempt: number,
   retryAfterHeader?: string | null,
   maxDelayMs = 32000,
+  random = Math.random,
 ): number {
-  if (retryAfterHeader) {
-    const seconds = Number(retryAfterHeader)
-    if (Number.isFinite(seconds) && seconds >= 0) {
-      return seconds * 1000
-    }
-    const date = /[a-z]/i.test(retryAfterHeader) ? Date.parse(retryAfterHeader) : NaN
-    if (Number.isFinite(date)) return Math.max(0, date - Date.now())
-  }
-
   const baseDelay = Math.min(
     BASE_DELAY_MS * Math.pow(2, attempt - 1),
     maxDelayMs,
   )
-  const jitter = Math.random() * 0.25 * baseDelay
-  return baseDelay + jitter
+  const jitter = (ms: number) => Math.round(ms * (1 + random() * 0.25))
+  const backoff = jitter(baseDelay)
+  // A gateway's Retry-After is a lower bound, even when it is zero.
+  if (retryAfterHeader) {
+    const seconds = Number(retryAfterHeader)
+    if (Number.isFinite(seconds) && seconds >= 0) {
+      return Math.max(backoff, jitter(seconds * 1000))
+    }
+    const date = /[a-z]/i.test(retryAfterHeader) ? Date.parse(retryAfterHeader) : NaN
+    if (Number.isFinite(date)) return Math.max(backoff, date - Date.now())
+  }
+  return backoff
 }
 
 export function parseMaxTokensContextOverflowError(error: APIError):

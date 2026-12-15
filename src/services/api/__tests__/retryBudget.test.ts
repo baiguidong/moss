@@ -25,10 +25,18 @@ test('long Retry-After ends immediately instead of sleeping or retrying earlier 
   await expect(returnValue(withRetry(async () => ({} as any), async () => { attempts++; throw failure(429, '121') }, defaults)))
     .rejects.toMatchObject({ originalError: { name: 'RetryBudgetExceededError', reason: 'wait' } })
   expect(attempts).toBe(1)
-  expect(getRetryDelay(1, '0.125')).toBe(125)
   const date = new Date(Date.now() + 300_000).toUTCString()
   expect(getRetryDelay(1, date)).toBeGreaterThan(298_000)
   expect(getRetryDelay(1, '-1')).toBeGreaterThanOrEqual(500)
+})
+test('short Retry-After values cannot defeat exponential backoff', () => {
+  for (const header of ['0', '0.125', 'invalid', 'Thu, 01 Jan 1970 00:00:00 GMT', null]) {
+    expect(getRetryDelay(1, header, 32000, () => 0)).toBe(500)
+    expect(getRetryDelay(2, header, 32000, () => 0.5)).toBe(1125)
+    expect(getRetryDelay(20, header, 32000, () => 0)).toBe(32000)
+  }
+  expect(getRetryDelay(1, '1.5', 32000, () => 0)).toBe(1500)
+  expect(getRetryDelay(2, '60', 32000, () => 0.5)).toBe(67500)
 })
 test('unattended persistent retry remains bounded and reports its actual attempts and allowance', async () => {
   const budget = new RetryBudget({ unattended: true, maxAttempts: 3 })
@@ -38,7 +46,7 @@ test('unattended persistent retry remains bounded and reports its actual attempt
     await expect((async () => { for await (const event of generator) events.push(event) })()).rejects.toMatchObject({ originalError: { reason: 'attempts' } })
   }, undefined, undefined, { executionEnvironment: 'desktop', unattended: true })
   expect(attempts).toBe(3)
-  // Zero-delay retries may emit no heartbeat, but they still consume attempts.
+  expect(events).toHaveLength(2)
   expect(budget.snapshot().maxWaitMs).toBe(600_000)
 })
 test('retry events contain bounded wait facts and cancellation prevents the next attempt', async () => {
