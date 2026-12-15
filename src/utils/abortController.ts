@@ -113,24 +113,27 @@ export function createBackgroundTaskAbortController(
   parent: AbortController,
   tool?: AbortController,
 ): AbortController {
-  const child = createChildAbortController(parent)
-  if (!tool || tool === parent || child.signal.aborted) return child
-
+  const child = createAbortController()
   const weakChild = new WeakRef(child)
-  const weakTool = new WeakRef(tool)
-  const onToolAbort = () => {
-    const reason = weakTool.deref()?.signal.reason
-    if (reason !== TOOL_EXECUTION_COMPLETED) weakChild.deref()?.abort(reason)
-  }
-  if (tool.signal.aborted) {
-    onToolAbort()
-  } else {
-    tool.signal.addEventListener('abort', onToolAbort, { once: true })
-    child.signal.addEventListener(
-      'abort',
-      removeAbortHandler.bind(weakTool, new WeakRef(onToolAbort)),
-      { once: true },
-    )
+  for (const source of new Set([parent, tool])) {
+    if (!source || child.signal.aborted) continue
+    const weakSource = new WeakRef(source)
+    const isTool = source !== parent
+    const onAbort = () => {
+      const reason = weakSource.deref()?.signal.reason
+      // Send now yields the foreground request without stopping its workers.
+      if (reason === 'send-queued-now' || (isTool && reason === TOOL_EXECUTION_COMPLETED)) return
+      weakChild.deref()?.abort(reason)
+    }
+    if (source.signal.aborted) onAbort()
+    else {
+      source.signal.addEventListener('abort', onAbort, { once: true })
+      child.signal.addEventListener(
+        'abort',
+        removeAbortHandler.bind(weakSource, new WeakRef(onAbort)),
+        { once: true },
+      )
+    }
   }
   return child
 }

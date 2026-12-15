@@ -1405,7 +1405,7 @@ export class ClaudeSession {
       yieldIfWaiting()
     }
     const interruptEngine = () => {
-      if (combinedSignal.reason === 'send-queued-now') this.#engine?.interrupt()
+      if (combinedSignal.reason === 'send-queued-now') this.#engine?.interrupt(combinedSignal.reason)
       else this.#interruptEngine()
     }
     combinedSignal.addEventListener('abort', interruptEngine, { once: true })

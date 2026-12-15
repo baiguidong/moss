@@ -1467,9 +1467,9 @@ export class QueryEngine {
     }
   }
 
-  interrupt(): void {
+  interrupt(reason?: 'send-queued-now'): void {
     this.turnInputs.close()
-    this.abortController.abort()
+    this.abortController.abort(reason)
   }
 
   /** Finish a trusted result-producing turn after its pending tool receipts. */
