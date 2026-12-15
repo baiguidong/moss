@@ -4,8 +4,28 @@ mock.module('color-diff-napi', () => ({
   ColorDiff: {}, ColorFile: {}, getSyntaxTheme: () => ({}),
 }))
 
-const { createAssistantMessage, createUserMessage, ensureToolResultPairing, normalizeMessagesForAPI } =
+const { createAssistantMessage, createUserMessage, ensureToolResultPairing, normalizeContentFromAPI, normalizeMessagesForAPI } =
   await import('./messages.js')
+
+test('discard malformed text but preserve valid text, thinking and signatures from a gateway', () => {
+  const text = { type: 'text', text: '  ', citations: null } as const
+  const thinking = { type: 'thinking', thinking: 'ok', signature: 'sig' } as const
+  const input = [
+    { type: 'text' }, { type: 'text', text: 0 }, text, thinking,
+    { type: 'thinking', signature: 'signed' },
+    { type: 'thinking', thinking: 'kept', signature: null },
+    { type: 'text', text: 'done', citations: null },
+  ]
+  const output = normalizeContentFromAPI(input as never, [])
+  expect(output).toEqual([
+    text, thinking,
+    { type: 'thinking', thinking: '', signature: 'signed' },
+    { type: 'thinking', thinking: 'kept', signature: '' },
+    { type: 'text', text: 'done', citations: null },
+  ])
+  expect(output[0]).toBe(text)
+  expect(output[1]).toBe(thinking)
+})
 
 function assistant(content: unknown[], id: unknown) {
   const message = createAssistantMessage({ content: content as never })

@@ -2121,7 +2121,7 @@ export function normalizeContentFromAPI(
   if (!contentBlocks) {
     return []
   }
-  return contentBlocks.map(contentBlock => {
+  return contentBlocks.flatMap<BetaMessage['content'][number]>(contentBlock => {
     switch (contentBlock.type) {
       case 'tool_use': {
         if (
@@ -2178,6 +2178,7 @@ export function normalizeContentFromAPI(
         }
       }
       case 'text':
+        if (typeof contentBlock.text !== 'string') return []
         if (contentBlock.text.trim().length === 0) {
           logEvent('tengu_model_whitespace_response', {
             length: contentBlock.text.length,
@@ -2187,6 +2188,15 @@ export function normalizeContentFromAPI(
         // Empty text blocks are handled at the display layer and must not be
         // altered here.
         return contentBlock
+      case 'thinking': {
+        const { thinking, signature } = contentBlock
+        if (typeof thinking === 'string' && typeof signature === 'string') return contentBlock
+        return {
+          ...contentBlock,
+          thinking: typeof thinking === 'string' ? thinking : '',
+          signature: typeof signature === 'string' ? signature : '',
+        }
+      }
       case 'code_execution_tool_result':
       case 'mcp_tool_use':
       case 'mcp_tool_result':
