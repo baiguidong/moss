@@ -2,13 +2,8 @@ import { z } from 'zod/v4'
 import type { ValidationResult } from '../../Tool.js'
 import { buildTool, type ToolDef } from '../../Tool.js'
 import { getCwd } from '../../utils/cwd.js'
-import { isENOENT } from '../../utils/errors.js'
-import {
-  FILE_NOT_FOUND_CWD_NOTE,
-  suggestPathUnderCwd,
-} from '../../utils/file.js'
-import { getFsImplementation } from '../../utils/fsOperations.js'
 import { glob } from '../../utils/glob.js'
+import { checkSearchPath } from '../searchPath.js'
 import { lazySchema } from '../../utils/lazySchema.js'
 import { expandPath, toRelativePath } from '../../utils/path.js'
 import { incompleteSearchNotice } from '../../utils/ripgrep.js'
@@ -101,44 +96,6 @@ export const GlobTool = buildTool({
         }
       }
     }
-    // If path is provided, validate that it exists and is a directory
-    if (path) {
-      const fs = getFsImplementation()
-      const absolutePath = expandPath(path)
-
-      // SECURITY: Skip filesystem operations for UNC paths to prevent NTLM credential leaks.
-      if (absolutePath.startsWith('\\\\') || absolutePath.startsWith('//')) {
-        return { result: true }
-      }
-
-      let stats
-      try {
-        stats = await fs.stat(absolutePath)
-      } catch (e: unknown) {
-        if (isENOENT(e)) {
-          const cwdSuggestion = await suggestPathUnderCwd(absolutePath)
-          let message = `Directory does not exist: ${path}. ${FILE_NOT_FOUND_CWD_NOTE} ${getCwd()}.`
-          if (cwdSuggestion) {
-            message += ` Did you mean ${cwdSuggestion}?`
-          }
-          return {
-            result: false,
-            message,
-            errorCode: 1,
-          }
-        }
-        throw e
-      }
-
-      if (!stats.isDirectory()) {
-        return {
-          result: false,
-          message: `Path is not a directory: ${path}`,
-          errorCode: 2,
-        }
-      }
-    }
-
     return { result: true }
   },
   async checkPermissions(input, context): Promise<PermissionDecision> {
@@ -161,6 +118,7 @@ export const GlobTool = buildTool({
     return filenames.join('\n')
   },
   async call(input, { abortController, getAppState, globLimits }) {
+    if (input.path) await checkSearchPath(input.path, true)
     const start = Date.now()
     const appState = getAppState()
     const limit = globLimits?.maxResults ?? 100

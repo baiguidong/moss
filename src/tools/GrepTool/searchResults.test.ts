@@ -37,6 +37,29 @@ async function grep(root: string, input: Record<string, unknown>) {
   })
 }
 
+test('search path errors are only raised during authorized execution', async () => {
+  const root = await fixture()
+  const path = join(root, 'not-there')
+  const input = { pattern: 'needle', path }
+  expect(await GrepTool.validateInput!(input, context())).toEqual({ result: true })
+  expect(await GlobTool.validateInput!(input, context())).toEqual({ result: true })
+  await expect(grep(root, input)).rejects.toThrow('Path does not exist')
+  const glob = (args: typeof input) => GlobTool.call(
+    args, context(), hasPermissionsToUseTool, createAssistantMessage({ content: [] }),
+  )
+  await expect(glob(input)).rejects.toThrow('Directory does not exist')
+  const file = { pattern: '*', path: join(root, 'a.txt') }
+  expect(await GlobTool.validateInput!(file, context())).toEqual({ result: true })
+  await expect(glob(file)).rejects.toThrow('Path is not a directory')
+})
+
+test('Grep rejects null bytes before path expansion', async () => {
+  for (const field of ['pattern', 'path', 'glob', 'type']) {
+    expect(await GrepTool.validateInput!({ pattern: 'x', [field]: 'x\0' }, context()))
+      .toMatchObject({ result: false, errorCode: 2, message: expect.stringContaining(`Grep ${field}`) })
+  }
+})
+
 test('search failure and partial stdout never become a successful empty or partial list', async () => {
   const root = await fixture()
   await expect(ripGrep(['['], root, new AbortController().signal)).rejects.toBeInstanceOf(RipgrepSearchError)

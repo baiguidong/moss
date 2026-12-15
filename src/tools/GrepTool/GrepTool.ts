@@ -4,12 +4,9 @@ import { z } from 'zod/v4'
 import type { ValidationResult } from '../../Tool.js'
 import { buildTool, type ToolDef } from '../../Tool.js'
 import { getCwd } from '../../utils/cwd.js'
-import { isENOENT } from '../../utils/errors.js'
-import {
-  FILE_NOT_FOUND_CWD_NOTE,
-  suggestPathUnderCwd,
-} from '../../utils/file.js'
 import { getFsImplementation } from '../../utils/fsOperations.js'
+import { checkSearchPath } from '../searchPath.js'
+import { nullByteError } from '../fileToolPath.js'
 import { lazySchema } from '../../utils/lazySchema.js'
 import { expandPath, toRelativePath } from '../../utils/path.js'
 import {
@@ -207,36 +204,13 @@ export const GrepTool = buildTool({
   async preparePermissionMatcher({ pattern }) {
     return rulePattern => matchWildcardPattern(rulePattern, pattern)
   },
-  async validateInput({ path }): Promise<ValidationResult> {
-    // If path is provided, validate that it exists
-    if (path) {
-      const fs = getFsImplementation()
-      const absolutePath = expandPath(path)
-
-      // SECURITY: Skip filesystem operations for UNC paths to prevent NTLM credential leaks.
-      if (absolutePath.startsWith('\\\\') || absolutePath.startsWith('//')) {
-        return { result: true }
-      }
-
-      try {
-        await fs.stat(absolutePath)
-      } catch (e: unknown) {
-        if (isENOENT(e)) {
-          const cwdSuggestion = await suggestPathUnderCwd(absolutePath)
-          let message = `Path does not exist: ${path}. ${FILE_NOT_FOUND_CWD_NOTE} ${getCwd()}.`
-          if (cwdSuggestion) {
-            message += ` Did you mean ${cwdSuggestion}?`
-          }
-          return {
-            result: false,
-            message,
-            errorCode: 1,
-          }
-        }
-        throw e
+  async validateInput({ pattern, path, glob, type }): Promise<ValidationResult> {
+    for (const [field, value] of [['pattern', pattern], ['path', path], ['glob', glob], ['type', type]] as const) {
+      if (value !== undefined) {
+        const invalid = nullByteError(GREP_TOOL_NAME, field, value)
+        if (invalid) return invalid
       }
     }
-
     return { result: true }
   },
   async checkPermissions(input, context): Promise<PermissionDecision> {
@@ -350,6 +324,7 @@ export const GrepTool = buildTool({
     },
     { abortController, getAppState },
   ) {
+    const pathStats = path ? await checkSearchPath(path, false) : undefined
     const absolutePath = path ? expandPath(path) : getCwd()
     const args = ['--hidden', '--with-filename']
     // CRLF is a line ending unless the expression explicitly searches for its CR byte.
@@ -412,7 +387,7 @@ export const GrepTool = buildTool({
       args.push('--type', type)
     }
 
-    const searchDir = !path || (await getFsImplementation().stat(absolutePath)).isDirectory()
+    const searchDir = !path || (pathStats ?? await getFsImplementation().stat(absolutePath)).isDirectory()
       ? absolutePath : dirname(absolutePath)
     const rules = getFileReadIgnorePatterns(getAppState().toolPermissionContext)
     const workspace = getCwd()
