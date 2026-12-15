@@ -1694,6 +1694,18 @@ export const SDKTaskStartedMessageSchema = lazySchema(() =>
   }),
 )
 
+export const SDKSessionWritesLostMessageSchema = lazySchema(() =>
+  z.object({
+    type: z.literal('system'),
+    subtype: z.literal('session_writes_lost'),
+    error_code: z.enum(['ENOSPC', 'EDQUOT']),
+    lost: z.array(z.enum(['transcript', 'global_config'])),
+    transcript_session_ids: z.array(z.string()).optional(),
+    uuid: UUIDPlaceholder(),
+    session_id: z.string(),
+  }),
+)
+
 export const SDKSessionStateChangedMessageSchema = lazySchema(() =>
   z
     .object({
@@ -1834,6 +1846,7 @@ export const SDKMessageSchema = lazySchema(() =>
     SDKTaskStartedMessageSchema(),
     SDKTaskProgressMessageSchema(),
     SDKSessionStateChangedMessageSchema(),
+    SDKSessionWritesLostMessageSchema(),
     SDKToolUseSummaryMessageSchema(),
     SDKRateLimitEventSchema(),
     SDKElicitationCompleteMessageSchema(),

@@ -65,6 +65,7 @@ import type {
 import type { QueueOperationMessage } from '../types/messageQueueTypes.js'
 import { uniq } from './array.js'
 import { DesktopTranscriptWrites } from './desktopTranscriptWrites.js'
+import { printWriteFailures } from './printWriteFailures.js'
 import { getSessionRuntimeContext } from './sessionIdContext.js'
 import { registerCleanup } from './cleanupRegistry.js'
 import { updateSessionName } from './concurrentSessions.js'
@@ -760,6 +761,7 @@ class Project {
         // A failed file must not strand the rest of this drain.
         try {
           const code = (error as NodeJS.ErrnoException)?.code
+          printWriteFailures?.record('transcript', code, filePath)
           logForDebugging(`Transcript write failed (${code ?? 'unknown'}): ${error}`, { level: 'error' })
         } catch {
           // The diagnostic volume can also be full.

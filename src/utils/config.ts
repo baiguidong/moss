@@ -16,6 +16,7 @@ import { logForDiagnosticsNoPII } from './diagLogs.js'
 import { getGlobalMossFile } from './env.js'
 import { getMossConfigHomeDir, isEnvTruthy } from './envUtils.js'
 import { ConfigParseError, getErrnoCode } from './errors.js'
+import { printWriteFailures } from './printWriteFailures.js'
 import { writeFileSyncAndFlush_DEPRECATED } from './file.js'
 import { getFsImplementation } from './fsOperations.js'
 import { findCanonicalGitRoot } from './git.js'
@@ -628,8 +629,7 @@ export function saveGlobalConfig(
       ...config,
       projects: removeProjectHistory(currentConfig.projects),
     }
-    saveConfig(getGlobalMossFile(), written, DEFAULT_GLOBAL_CONFIG)
-    writeThroughGlobalConfigCache(written)
+    saveFallbackConfig(written)
   }
 }
 
@@ -810,6 +810,20 @@ export function getCustomApiKeyStatus(
     return 'rejected'
   }
   return 'new'
+}
+
+function saveFallbackConfig(config: GlobalConfig): void {
+  const file = getGlobalMossFile()
+  try {
+    saveConfig(file, config, DEFAULT_GLOBAL_CONFIG)
+  } catch (error) {
+    const code = getErrnoCode(error)
+    if (!printWriteFailures || (code !== 'EIO' && code !== 'ENOSPC' && code !== 'EDQUOT')) throw error
+    printWriteFailures.record('global_config', code, file)
+    logForDebugging(`Config fallback write also failed; continuing without persisting: ${code}`, { level: 'error' })
+    return
+  }
+  writeThroughGlobalConfigCache(config)
 }
 
 function saveConfig<A extends object>(
@@ -1338,8 +1352,7 @@ export function saveCurrentProjectConfig(
         [absolutePath]: newProjectConfig,
       },
     }
-    saveConfig(getGlobalMossFile(), written, DEFAULT_GLOBAL_CONFIG)
-    writeThroughGlobalConfigCache(written)
+    saveFallbackConfig(written)
   }
 }
 

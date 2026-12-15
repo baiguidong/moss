@@ -56,6 +56,7 @@ import { getInMemoryErrors, logError, logMCPDebug } from 'src/utils/log.js'
 import {
   writeToStdout,
   registerProcessOutputErrorHandlers,
+  hasStdoutDiskError,
   markStdoutExitSignal,
 } from 'src/utils/process.js'
 import type { Stream } from 'src/utils/stream.js'
@@ -181,6 +182,7 @@ import { createSyntheticOutputTool } from 'src/tools/SyntheticOutputTool/Synthet
 import { parseSessionIdentifier } from 'src/utils/sessionUrl.js'
 import {
   getSessionIdFromLog,
+  flushSessionStorage,
   searchSessionsByCustomTitle,
   hydrateRemoteSession,
   resetSessionFilePointer,
@@ -266,6 +268,7 @@ import {
 import { runWithWorkload, WORKLOAD_CRON } from 'src/utils/workloadContext.js'
 import type { UUID } from 'crypto'
 import { randomUUID } from 'crypto'
+import { printWriteFailures } from 'src/utils/printWriteFailures.js'
 import type { ContentBlockParam } from '@anthropic-ai/sdk/resources/messages.mjs'
 import type { AppState } from 'src/state/AppStateStore.js'
 import {
@@ -893,9 +896,25 @@ export async function runHeadless(
     await extractMemoriesModule.drainPendingExtraction()
   }
 
-  gracefulShutdownSync(
-    lastMessage?.type === 'result' && lastMessage?.is_error ? 1 : 0,
-  )
+  let exitCode = lastMessage?.type === 'result' && lastMessage?.is_error ? 1 : 0
+  if (printWriteFailures && !isUsingSdkUrl) {
+    await flushSessionStorage()
+    const report = printWriteFailures.report(
+      getSessionId(),
+      options.outputFormat === 'stream-json' && !hasStdoutDiskError(),
+      exitCode,
+    )
+    if (report) {
+      exitCode = report.exitCode
+      try {
+        process.stderr.write(report.message)
+      } catch {
+        // Preserve the exit code and the client notification even if stderr closed.
+      }
+      if (report.event) await structuredIO.write(report.event)
+    }
+  }
+  gracefulShutdownSync(exitCode)
 }
 
 function runHeadlessStreaming(

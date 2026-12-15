@@ -37,6 +37,10 @@ const MAX_DRAIN_MS = 30_000
 let stdoutErrored = false
 let stdoutDiskError: 'ENOSPC' | 'EDQUOT' | undefined
 
+export function hasStdoutDiskError(): boolean {
+  return stdoutDiskError !== undefined
+}
+
 // Check after draining so an error from the final write is included.
 export function reportStdoutDiskError(exitCode: number): number {
   if (!stdoutDiskError || exitCode > 1) return exitCode
