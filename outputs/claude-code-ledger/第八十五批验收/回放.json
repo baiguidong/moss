@@ -1,0 +1,791 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 5236,
+      "id": "CC-295-43a342ff20",
+      "version": "2.1.295",
+      "official": "Fixed CSS, JavaScript and XML files returned by MCP tools being saved as .bin, which the Read tool refuses; font and icon files now get their own extension too",
+      "lines": [
+        4754
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 1110,
+      "id": "CC-144-c7377f85b1",
+      "version": "2.1.144",
+      "official": "Fixed MCP images with unsupported MIME types (e.g. SVG) breaking the conversation — now saved to disk and referenced in the tool result",
+      "lines": [
+        9610
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 7762,
+      "id": "CC-329-4887d13e25",
+      "version": "2.1.329",
+      "official": "Fixed PDFs, images and `.docx`, `.xlsx` or `.pptx` files that MCP servers or websites send as `application/octet-stream` being saved as .bin, which kept Claude from reading the PDFs and images",
+      "lines": [
+        1944
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "346-mismatch": {
+      "byteMatchedSuffix": {
+        "type0": [
+          ".css"
+        ],
+        "type1": [
+          ".js"
+        ],
+        "type2": [
+          ".js"
+        ],
+        "type3": [
+          ".xml"
+        ],
+        "type4": [
+          ".xml"
+        ],
+        "type5": [
+          ".webmanifest"
+        ],
+        "type6": [
+          ".ico"
+        ],
+        "type7": [
+          ".ico"
+        ],
+        "type8": [
+          ".woff2"
+        ],
+        "type9": [
+          ".woff2"
+        ],
+        "type10": [
+          ".woff"
+        ],
+        "type11": [
+          ".woff"
+        ],
+        "type12": [
+          ".ttf"
+        ],
+        "type13": [
+          ".otf"
+        ],
+        "type14": [
+          ".wasm"
+        ],
+        "type15": [
+          ".css"
+        ],
+        "type16": [
+          ".bin"
+        ],
+        "svg": [
+          ".svg"
+        ],
+        "png": [],
+        "other": [
+          ".bin"
+        ],
+        "pdf": [
+          ".pdf"
+        ],
+        "brokenpdf": [
+          ".bin"
+        ],
+        "rawpng": [],
+        "brokenpng": [
+          ".bin"
+        ],
+        "docx": [
+          ".docx"
+        ],
+        "pptx": [
+          ".pptx"
+        ],
+        "xlsx": [
+          ".xlsx"
+        ],
+        "otherzip": [
+          ".bin"
+        ]
+      },
+      "images": {
+        "types0": [],
+        "types1": [],
+        "types2": [],
+        "types3": [],
+        "svg": [],
+        "png": [
+          "image/png"
+        ],
+        "other": [],
+        "mismatch": [
+          "image/png"
+        ],
+        "caps": [
+          "image/png"
+        ],
+        "fake": [],
+        "pngparam": [
+          "image/png"
+        ],
+        "raw0": [
+          "image/png"
+        ],
+        "raw1": []
+      },
+      "fallback": true
+    },
+    "moss-before": {
+      "byteMatchedSuffix": {
+        "type0": [
+          ".bin"
+        ],
+        "type1": [
+          ".bin"
+        ],
+        "type2": [
+          ".bin"
+        ],
+        "type3": [
+          ".bin"
+        ],
+        "type4": [
+          ".bin"
+        ],
+        "type5": [
+          ".bin"
+        ],
+        "type6": [
+          ".bin"
+        ],
+        "type7": [
+          ".bin"
+        ],
+        "type8": [
+          ".bin"
+        ],
+        "type9": [
+          ".bin"
+        ],
+        "type10": [
+          ".bin"
+        ],
+        "type11": [
+          ".bin"
+        ],
+        "type12": [
+          ".bin"
+        ],
+        "type13": [
+          ".bin"
+        ],
+        "type14": [
+          ".bin"
+        ],
+        "type15": [
+          ".bin"
+        ],
+        "type16": [
+          ".bin"
+        ],
+        "svg": [],
+        "png": [
+          ".bin"
+        ],
+        "other": [],
+        "pdf": [
+          ".bin"
+        ],
+        "brokenpdf": [
+          ".bin"
+        ],
+        "rawpng": [
+          ".bin"
+        ],
+        "brokenpng": [
+          ".bin"
+        ],
+        "docx": [],
+        "pptx": [],
+        "xlsx": [],
+        "otherzip": []
+      },
+      "images": {
+        "types0": [],
+        "types1": [],
+        "types2": [],
+        "types3": [],
+        "svg": [
+          "image/svg"
+        ],
+        "png": [
+          "image/png"
+        ],
+        "other": [
+          "image/png"
+        ],
+        "raw0": [],
+        "raw1": []
+      },
+      "fallback": false
+    },
+    "moss-types": {
+      "byteMatchedSuffix": {
+        "type0": [
+          ".css"
+        ],
+        "type1": [
+          ".js"
+        ],
+        "type2": [
+          ".js"
+        ],
+        "type3": [
+          ".xml"
+        ],
+        "type4": [
+          ".xml"
+        ],
+        "type5": [
+          ".webmanifest"
+        ],
+        "type6": [
+          ".ico"
+        ],
+        "type7": [
+          ".ico"
+        ],
+        "type8": [
+          ".woff2"
+        ],
+        "type9": [
+          ".woff2"
+        ],
+        "type10": [
+          ".woff"
+        ],
+        "type11": [
+          ".woff"
+        ],
+        "type12": [
+          ".ttf"
+        ],
+        "type13": [
+          ".otf"
+        ],
+        "type14": [
+          ".wasm"
+        ],
+        "type15": [
+          ".css"
+        ],
+        "type16": [
+          ".bin"
+        ],
+        "svg": [],
+        "png": [
+          ".bin"
+        ],
+        "other": [],
+        "pdf": [
+          ".bin"
+        ],
+        "brokenpdf": [
+          ".bin"
+        ],
+        "rawpng": [
+          ".bin"
+        ],
+        "brokenpng": [
+          ".bin"
+        ],
+        "docx": [
+          ".bin"
+        ],
+        "pptx": [
+          ".bin"
+        ],
+        "xlsx": [
+          ".bin"
+        ],
+        "otherzip": [
+          ".bin"
+        ]
+      },
+      "images": {
+        "types0": [],
+        "types1": [],
+        "types2": [],
+        "types3": [],
+        "svg": [
+          "image/svg"
+        ],
+        "png": [
+          "image/png"
+        ],
+        "other": [
+          "image/png"
+        ],
+        "raw0": [],
+        "raw1": []
+      },
+      "fallback": false
+    },
+    "moss-image": {
+      "byteMatchedSuffix": {
+        "type0": [
+          ".css"
+        ],
+        "type1": [
+          ".js"
+        ],
+        "type2": [
+          ".js"
+        ],
+        "type3": [
+          ".xml"
+        ],
+        "type4": [
+          ".xml"
+        ],
+        "type5": [
+          ".webmanifest"
+        ],
+        "type6": [
+          ".ico"
+        ],
+        "type7": [
+          ".ico"
+        ],
+        "type8": [
+          ".woff2"
+        ],
+        "type9": [
+          ".woff2"
+        ],
+        "type10": [
+          ".woff"
+        ],
+        "type11": [
+          ".woff"
+        ],
+        "type12": [
+          ".ttf"
+        ],
+        "type13": [
+          ".otf"
+        ],
+        "type14": [
+          ".wasm"
+        ],
+        "type15": [
+          ".css"
+        ],
+        "type16": [
+          ".bin"
+        ],
+        "svg": [
+          ".svg"
+        ],
+        "png": [
+          ".bin"
+        ],
+        "other": [
+          ".bin"
+        ],
+        "pdf": [
+          ".bin"
+        ],
+        "brokenpdf": [
+          ".bin"
+        ],
+        "rawpng": [
+          ".bin"
+        ],
+        "brokenpng": [
+          ".bin"
+        ],
+        "docx": [
+          ".bin"
+        ],
+        "pptx": [
+          ".bin"
+        ],
+        "xlsx": [
+          ".bin"
+        ],
+        "otherzip": [
+          ".bin"
+        ]
+      },
+      "images": {
+        "types0": [],
+        "types1": [],
+        "types2": [],
+        "types3": [],
+        "svg": [],
+        "png": [
+          "image/png"
+        ],
+        "other": [],
+        "mismatch": [
+          "image/png"
+        ],
+        "caps": [
+          "image/png"
+        ],
+        "fake": [],
+        "pngparam": [
+          "image/png"
+        ],
+        "raw0": [],
+        "raw1": []
+      },
+      "fallback": true
+    },
+    "desktop-image2": {
+      "byteMatchedSuffix": {
+        "type0": [
+          ".css"
+        ],
+        "type1": [
+          ".js"
+        ],
+        "type2": [
+          ".js"
+        ],
+        "type3": [
+          ".xml"
+        ],
+        "type4": [
+          ".xml"
+        ],
+        "type5": [
+          ".webmanifest"
+        ],
+        "type6": [
+          ".ico"
+        ],
+        "type7": [
+          ".ico"
+        ],
+        "type8": [
+          ".woff2"
+        ],
+        "type9": [
+          ".woff2"
+        ],
+        "type10": [
+          ".woff"
+        ],
+        "type11": [
+          ".woff"
+        ],
+        "type12": [
+          ".ttf"
+        ],
+        "type13": [
+          ".otf"
+        ],
+        "type14": [
+          ".wasm"
+        ],
+        "type15": [
+          ".css"
+        ],
+        "type16": [
+          ".bin"
+        ],
+        "svg": [
+          ".svg"
+        ],
+        "png": [
+          ".bin"
+        ],
+        "other": [
+          ".bin"
+        ],
+        "pdf": [
+          ".bin"
+        ],
+        "brokenpdf": [
+          ".bin"
+        ],
+        "rawpng": [
+          ".bin"
+        ],
+        "brokenpng": [
+          ".bin"
+        ],
+        "docx": [
+          ".bin"
+        ],
+        "pptx": [
+          ".bin"
+        ],
+        "xlsx": [
+          ".bin"
+        ],
+        "otherzip": [
+          ".bin"
+        ]
+      },
+      "images": {
+        "types0": [],
+        "types1": [],
+        "types2": [],
+        "types3": [],
+        "svg": [],
+        "png": [
+          "image/png"
+        ],
+        "other": [],
+        "mismatch": [
+          "image/png"
+        ],
+        "caps": [
+          "image/png"
+        ],
+        "fake": [],
+        "pngparam": [
+          "image/png"
+        ],
+        "raw0": [],
+        "raw1": []
+      },
+      "fallback": true
+    },
+    "moss-auto": {
+      "byteMatchedSuffix": {
+        "type0": [
+          ".css"
+        ],
+        "type1": [
+          ".js"
+        ],
+        "type2": [
+          ".js"
+        ],
+        "type3": [
+          ".xml"
+        ],
+        "type4": [
+          ".xml"
+        ],
+        "type5": [
+          ".webmanifest"
+        ],
+        "type6": [
+          ".ico"
+        ],
+        "type7": [
+          ".ico"
+        ],
+        "type8": [
+          ".woff2"
+        ],
+        "type9": [
+          ".woff2"
+        ],
+        "type10": [
+          ".woff"
+        ],
+        "type11": [
+          ".woff"
+        ],
+        "type12": [
+          ".ttf"
+        ],
+        "type13": [
+          ".otf"
+        ],
+        "type14": [
+          ".wasm"
+        ],
+        "type15": [
+          ".css"
+        ],
+        "type16": [
+          ".bin"
+        ],
+        "svg": [
+          ".svg"
+        ],
+        "png": [],
+        "other": [
+          ".bin"
+        ],
+        "pdf": [
+          ".pdf"
+        ],
+        "brokenpdf": [
+          ".bin"
+        ],
+        "rawpng": [],
+        "brokenpng": [
+          ".bin"
+        ],
+        "docx": [
+          ".docx"
+        ],
+        "pptx": [
+          ".pptx"
+        ],
+        "xlsx": [
+          ".xlsx"
+        ],
+        "otherzip": [
+          ".bin"
+        ]
+      },
+      "images": {
+        "types0": [],
+        "types1": [],
+        "types2": [],
+        "types3": [],
+        "svg": [],
+        "png": [
+          "image/png"
+        ],
+        "other": [],
+        "mismatch": [
+          "image/png"
+        ],
+        "caps": [
+          "image/png"
+        ],
+        "fake": [],
+        "pngparam": [
+          "image/png"
+        ],
+        "raw0": [
+          "image/png"
+        ],
+        "raw1": []
+      },
+      "fallback": true
+    },
+    "desktop-auto": {
+      "byteMatchedSuffix": {
+        "type0": [
+          ".css"
+        ],
+        "type1": [
+          ".js"
+        ],
+        "type2": [
+          ".js"
+        ],
+        "type3": [
+          ".xml"
+        ],
+        "type4": [
+          ".xml"
+        ],
+        "type5": [
+          ".webmanifest"
+        ],
+        "type6": [
+          ".ico"
+        ],
+        "type7": [
+          ".ico"
+        ],
+        "type8": [
+          ".woff2"
+        ],
+        "type9": [
+          ".woff2"
+        ],
+        "type10": [
+          ".woff"
+        ],
+        "type11": [
+          ".woff"
+        ],
+        "type12": [
+          ".ttf"
+        ],
+        "type13": [
+          ".otf"
+        ],
+        "type14": [
+          ".wasm"
+        ],
+        "type15": [
+          ".css"
+        ],
+        "type16": [
+          ".bin"
+        ],
+        "svg": [
+          ".svg"
+        ],
+        "png": [],
+        "other": [
+          ".bin"
+        ],
+        "pdf": [
+          ".pdf"
+        ],
+        "brokenpdf": [
+          ".bin"
+        ],
+        "rawpng": [],
+        "brokenpng": [
+          ".bin"
+        ],
+        "docx": [
+          ".docx"
+        ],
+        "pptx": [
+          ".pptx"
+        ],
+        "xlsx": [
+          ".xlsx"
+        ],
+        "otherzip": [
+          ".bin"
+        ]
+      },
+      "images": {
+        "types0": [],
+        "types1": [],
+        "types2": [],
+        "types3": [],
+        "svg": [],
+        "png": [
+          "image/png"
+        ],
+        "other": [],
+        "mismatch": [
+          "image/png"
+        ],
+        "caps": [
+          "image/png"
+        ],
+        "fake": [],
+        "pngparam": [
+          "image/png"
+        ],
+        "raw0": [
+          "image/png"
+        ],
+        "raw1": []
+      },
+      "fallback": true
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
