@@ -1,0 +1,636 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 425,
+      "id": "CC-111-87a1907b29",
+      "version": "2.1.111",
+      "official": "Added \"Auto (match terminal)\" theme option that matches your terminal's dark/light mode — select it from `/theme`",
+      "lines": [
+        10359
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 756,
+      "id": "CC-128-94d0e2d4e7",
+      "version": "2.1.128",
+      "official": "Fixed focus mode briefly dimming the previous response when submitting a new prompt",
+      "lines": [
+        10000
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1401,
+      "id": "CC-161-4e52fa378a",
+      "version": "2.1.161",
+      "official": "Fixed the `/effort` dialog, workflow animations, and prompt keyword shimmer not honoring the \"Reduce motion\" setting",
+      "lines": [
+        9275
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2733,
+      "id": "CC-239-f84bb7afa4",
+      "version": "2.1.239",
+      "official": "Added the one-time fullscreen renderer offer on Bedrock, Vertex, Foundry and other previously excluded setups; new installs there now start in fullscreen",
+      "lines": [
+        7687
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2875,
+      "id": "CC-246-6b9cb9ecfc",
+      "version": "2.1.246",
+      "official": "Fixed `/rename` replacing the theme's prompt border color (including a custom theme's `promptBorder`) with the default cyan; the border now keeps your theme's color unless you pick one with `/color`",
+      "lines": [
+        7570
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4764,
+      "id": "CC-287-c2c9e514f8",
+      "version": "2.1.287",
+      "official": "Improved the contrast of the prompt input border in light themes and of the ❯ before your earlier messages",
+      "lines": [
+        5426
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7410,
+      "id": "CC-326-3d5e91ea61",
+      "version": "2.1.326",
+      "official": "Changed first-run setup to preselect the \"Auto (match terminal)\" theme instead of Dark mode",
+      "lines": [
+        2727
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1989,
+      "id": "CC-207-aaedde41d4",
+      "version": "2.1.207",
+      "official": "Fixed the terminal freezing and keystrokes lagging while streaming responses containing very long lists, tables, paragraphs, or code blocks",
+      "lines": [
+        8564
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2495,
+      "id": "CC-229-2caf2a706c",
+      "version": "2.1.229",
+      "official": "Fixed a RangeError crash when a progress bar or markdown table rendered in a very narrow terminal window (could also crash `claude --continue`/`--resume` at startup)",
+      "lines": [
+        7993
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2706,
+      "id": "CC-238-489bab1268",
+      "version": "2.1.238",
+      "official": "Fixed text-wrapping in permission prompt diffs: lines containing wide multi-code-point characters (such as emoji) or tabs are no longer clipped",
+      "lines": [
+        7761
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3126,
+      "id": "CC-257-f6fa583a2f",
+      "version": "2.1.257",
+      "official": "Fixed the Edit permission prompt's diff view rendering emoji and multi-code-point characters with incorrect widths",
+      "lines": [
+        7323
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3929,
+      "id": "CC-277-dadd0cbddb",
+      "version": "2.1.277",
+      "official": "Fixed a crash (\"unrecoverable interface error\") when the prompt held text containing terminal color codes, for example a prompt recalled from history or text loaded from the external editor",
+      "lines": [
+        6308
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4884,
+      "id": "CC-289-7268afa0c2",
+      "version": "2.1.289",
+      "official": "Fixed the terminal freezing on short code blocks with many unclosed `<script>` tags or deeply nested `${` substitutions",
+      "lines": [
+        5238
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5270,
+      "id": "CC-295-ab343f944b",
+      "version": "2.1.295",
+      "official": "Fixed the terminal freezing, with ctrl+c ignored, when a response ran to tens of thousands of lines",
+      "lines": [
+        4789
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5281,
+      "id": "CC-295-a6bc720751",
+      "version": "2.1.295",
+      "official": "Fixed replies whose quotes nest deeper every few lines freezing the terminal for seconds and using gigabytes of memory",
+      "lines": [
+        4800
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5303,
+      "id": "CC-295-e5c6372b73",
+      "version": "2.1.295",
+      "official": "Fixed the terminal freezing for seconds or minutes while syntax highlighting code with very long lines, long runs of blank lines, or unclosed strings and heredocs",
+      "lines": [
+        4824
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7269,
+      "id": "CC-326-d8e2cefba7",
+      "version": "2.1.326",
+      "official": "Fixed the \"Reading 1 file…\" line blinking out and the prompt jumping when a tool call finished streaming",
+      "lines": [
+        2586
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7823,
+      "id": "CC-329-2d11918e64",
+      "version": "2.1.329",
+      "official": "Fixed characters disappearing from the prompt when its text held a color code that sets several styles and a keyword or command was highlighted",
+      "lines": [
+        2005
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8427,
+      "id": "CC-333-f74cda202c",
+      "version": "2.1.333",
+      "official": "Fixed a crash in fullscreen mode when many long tool results collapsed at once, such as after turning verbose output off",
+      "lines": [
+        1355
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8384,
+      "id": "CC-333-b77f9ca68f",
+      "version": "2.1.333",
+      "official": "Fixed the model retirement warning being cut off in narrow terminals, and the top of the fullscreen view staying blank after repeated Ctrl+O on tall terminals",
+      "lines": [
+        1311
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 512,
+      "id": "CC-116-9dd1522a95",
+      "version": "2.1.116",
+      "official": "Fixed Ctrl+Z hanging the terminal when Claude Code is launched via a wrapper process (e.g. `npx`, `bun run`)",
+      "lines": [
+        10294
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2104,
+      "id": "CC-211-28b7e1cc4c",
+      "version": "2.1.211",
+      "official": "Fixed screen reader users losing the audible terminal bell after `/terminal-setup` or onboarding terminal setup",
+      "lines": [
+        8449
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2268,
+      "id": "CC-217-db977b52ce",
+      "version": "2.1.217",
+      "official": "Fixed screen reader mode's startup announcement being cut off by the first prompt render, and the thinking status row re-rendering every few seconds to update elapsed time and token counts",
+      "lines": [
+        8270
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2327,
+      "id": "CC-219-0e350b88bb",
+      "version": "2.1.219",
+      "official": "Fixed copy-on-select inside GNU screen printing base64 into the terminal instead of copying the selection",
+      "lines": [
+        8207
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2604,
+      "id": "CC-234-7410082959",
+      "version": "2.1.234",
+      "official": "Fixed modal text such as the `/login` OAuth URL losing characters when copied in fullscreen",
+      "lines": [
+        7867
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2922,
+      "id": "CC-247-09cb645485",
+      "version": "2.1.247",
+      "official": "Fixed text like `<35;150;7M` being inserted into the prompt when a mouse report arrived split across reads right after the escape prefix",
+      "lines": [
+        7520
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3999,
+      "id": "CC-280-da482b4265",
+      "version": "2.1.280",
+      "official": "Fixed a click that only brought the terminal window to the front also triggering the item under the pointer — in search pickers, tab bars, agent/workflow rows, slash-command links and suggestion dropdowns",
+      "lines": [
+        6176
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4161,
+      "id": "CC-281-1ae795642c",
+      "version": "2.1.281",
+      "official": "Fixed the terminal being left in a broken state (crash or garbled input) when `/setup-bedrock` or `/setup-vertex` restarts Claude Code to apply new settings",
+      "lines": [
+        6058
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4730,
+      "id": "CC-287-f9c791e0fb",
+      "version": "2.1.287",
+      "official": "Fixed screen reader mode leaving out the top lines of a second approval prompt, a changed /config row or the rejected-plan line when the previous screen was taller than the terminal window",
+      "lines": [
+        5392
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6128,
+      "id": "CC-314-3541c0bd71",
+      "version": "2.1.314",
+      "official": "Fixed pasting an image over SSH to a Linux machine doing nothing silently; the prompt now says to copy the file over and paste its path",
+      "lines": [
+        3725
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6797,
+      "id": "CC-323-ab220f7caa",
+      "version": "2.1.323",
+      "official": "Fixed `/upgrade` and Ctrl+clicked links in fullscreen failing silently when no browser can open: the address is now shown",
+      "lines": [
+        3025
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7240,
+      "id": "CC-326-31e5b46e75",
+      "version": "2.1.326",
+      "official": "Fixed `/copy` and `/export` saying \"copied to clipboard\" over SSH when the terminal may not have copied anything",
+      "lines": [
+        2557
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7617,
+      "id": "CC-328-c1d3742c9a",
+      "version": "2.1.328",
+      "official": "Fixed a paste or a terminal's reply being typed into the prompt when a slow connection cut it in two",
+      "lines": [
+        2076
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2644,
+      "id": "CC-235-04fa55cc21",
+      "version": "2.1.235",
+      "official": "Fixed prompt input highlights (slash commands, keywords, mentions) appearing shifted by one or more characters in some multi-line prompts",
+      "lines": [
+        7834
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4172,
+      "id": "CC-281-705df55b2a",
+      "version": "2.1.281",
+      "official": "Fixed the prompt cursor moving one character too far after an accent typed as its own key",
+      "lines": [
+        6069
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4279,
+      "id": "CC-282-6e37499ba7",
+      "version": "2.1.282",
+      "official": "Fixed the cursor landing before the end of a prompt recalled from history when the prompt contains a tab",
+      "lines": [
+        5929
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5269,
+      "id": "CC-295-8b76a626aa",
+      "version": "2.1.295",
+      "official": "Fixed the cursor landing one character too far after pasting accented text copied from macOS (such as a file name) into the middle of the prompt",
+      "lines": [
+        4788
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7207,
+      "id": "CC-326-d7c25b3ca8",
+      "version": "2.1.326",
+      "official": "Fixed Up, Down, End and mouse clicks putting the cursor on the wrong row of a prompt that wraps",
+      "lines": [
+        2524
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8619,
+      "id": "CC-334-5a663a18f6",
+      "version": "2.1.334",
+      "official": "Fixed the cursor landing one character off on wrapped prompt lines that start with a full-width space",
+      "lines": [
+        995
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 94,
+      "id": "CC-89-beb80aa320",
+      "version": "2.1.89",
+      "official": "Fixed prompt briefly disappearing after submit when background messages arrived during processing",
+      "lines": [
+        10784
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3142,
+      "id": "CC-257-f88ad66174",
+      "version": "2.1.257",
+      "official": "Improved prompt input responsiveness by reducing per-keystroke rendering work",
+      "lines": [
+        7339
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3430,
+      "id": "CC-267-24d19386b8",
+      "version": "2.1.267",
+      "official": "Improved prompt input responsiveness: keystrokes no longer occasionally wait a frame behind spinner or streaming repaints",
+      "lines": [
+        7000
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5220,
+      "id": "CC-295-4cab178a42",
+      "version": "2.1.295",
+      "official": "Added a line on stderr, when it is a terminal, that says what a `claude -p` run is waiting for when it stays open after its last turn",
+      "lines": [
+        4738
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6382,
+      "id": "CC-318-e8193a3879",
+      "version": "2.1.318",
+      "official": "Improved You should know toasts to say \"try again\" instead of \"press 2\", which only works in the terminal",
+      "lines": [
+        3516
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6945,
+      "id": "CC-325-de32747921",
+      "version": "2.1.325",
+      "official": "Fixed the red error shown when Claude tries a command only you can run: a dim line now says it runs only when you type it at the prompt",
+      "lines": [
+        2768
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7071,
+      "id": "CC-326-a4d55014b5",
+      "version": "2.1.326",
+      "official": "Added a hint in the empty prompt that says what to do after a request fails",
+      "lines": [
+        2387
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7232,
+      "id": "CC-326-4be042b5bc",
+      "version": "2.1.326",
+      "official": "Fixed \"Esc again to clear\" staying on screen after a second Esc would no longer clear the prompt",
+      "lines": [
+        2549
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7244,
+      "id": "CC-326-740d25bbbd",
+      "version": "2.1.326",
+      "official": "Fixed the effort level notice reappearing after every permission prompt or dialog, and the usage limit warning and other notices not appearing while the context warning showed",
+      "lines": [
+        2561
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7345,
+      "id": "CC-326-e7e198d993",
+      "version": "2.1.326",
+      "official": "Improved agent view and the agent rows under the prompt to mark the selected row with the same pointer and color as other lists",
+      "lines": [
+        2662
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7348,
+      "id": "CC-326-8fae69ee35",
+      "version": "2.1.326",
+      "official": "Improved `/autocompact` and `/scroll-speed` with a slider that shows every value, takes Home, End and (in fullscreen) clicks, and fits narrow terminals",
+      "lines": [
+        2665
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1360,
+      "id": "CC-157-aed0ff27fb",
+      "version": "2.1.157",
+      "official": "The Feature of the Week credit-claim status now appears as a notification in the status area instead of a line above the prompt",
+      "lines": [
+        9358
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4450,
+      "id": "CC-284-3b933c5906",
+      "version": "2.1.284",
+      "official": "Improved the usage-limit wait: the limit's state and the countdown with the usage-credits option now show as one block under the prompt, and limit messages no longer repeat the countdown",
+      "lines": [
+        5746
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4814,
+      "id": "CC-288-4ec55f2e27",
+      "version": "2.1.288",
+      "official": "Fixed auto mode on Bedrock and Mantle switching to the local classifier for the rest of the session after a request to an older model, such as a WebFetch summary or a `sonnet` subagent",
+      "lines": [
+        5282
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6738,
+      "id": "CC-323-f834c36bf2",
+      "version": "2.1.323",
+      "official": "Fixed documents created through the Claude Docs connector not opening in your browser when you work in a terminal",
+      "lines": [
+        2966
+      ],
+      "status": "范围外"
+    }
+  ],
+  "sessions": {
+    "theme": {
+      "rows": [
+        425,
+        756,
+        1401,
+        2733,
+        2875,
+        4764,
+        7410
+      ],
+      "entry": "ui/src/renderer-react/theme/appearance.ts",
+      "check": "终端主题、动画与全屏偏好。桌面有独立主题入口，第二批核对 CLI 设置。",
+      "revision": "34a75531"
+    },
+    "ink": {
+      "rows": [
+        1989,
+        2495,
+        2706,
+        3126,
+        3929,
+        4884,
+        5270,
+        5281,
+        5303,
+        7269,
+        7823,
+        8427,
+        8384
+      ],
+      "entry": "src/ink/wrap-text.ts",
+      "check": "终端排版和重绘。第二批用窄窗口或原文的长内容在 CLI 复测。",
+      "revision": "34a75531"
+    },
+    "terminal": {
+      "rows": [
+        512,
+        2104,
+        2268,
+        2327,
+        2604,
+        2922,
+        3999,
+        4161,
+        4730,
+        6128,
+        6797,
+        7240,
+        7617
+      ],
+      "entry": "src/ink/termio/parser.ts",
+      "check": "终端事件、辅助功能及复制输出。第二批按原文复测相应终端环境。",
+      "revision": "34a75531"
+    },
+    "cursor": {
+      "rows": [
+        2644,
+        4172,
+        4279,
+        5269,
+        7207,
+        8619
+      ],
+      "entry": "src/ink/measure-text.ts",
+      "check": "提示符字符宽度和光标定位。第二批在 CLI 复核字符序列与换行。",
+      "revision": "34a75531"
+    },
+    "status": {
+      "rows": [
+        94,
+        3142,
+        3430,
+        5220,
+        6382,
+        6945,
+        7071,
+        7232,
+        7244,
+        7345,
+        7348
+      ],
+      "entry": "ui/src/renderer-react/components/chat/message-list.tsx",
+      "check": "提示区刷新、选择或状态文案。桌面独立渲染，第二批对照交互。",
+      "revision": "34a75531"
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
