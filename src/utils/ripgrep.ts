@@ -113,6 +113,30 @@ export class RipgrepTimeoutError extends RipgrepSearchError {
   }
 }
 
+const avoidRecursiveSearch =
+  'Do not run a recursive search in the shell instead (for example grep -r, find or rg)'
+
+function unreadableTarget(target: string, stderr: string): RipgrepSearchError | undefined {
+  // A descendant warning does not mean that the search root itself was unreadable.
+  const diagnostic = stderr.trimEnd()
+  if (!diagnostic.startsWith(`rg: ${target}: `) || diagnostic.includes('\n')) return
+  const match = /\(os error (\d+)\)$/.exec(diagnostic)
+  if (!match) return
+  const code = Number(match[1])
+  const windows = process.platform === 'win32'
+  if (code === 2 || code === (windows ? 3 : 20)) return
+  const denied = windows ? code === 5 : code === 1 || code === 13
+  const reason = denied ? 'permission denied'
+    : !windows && code === 5 ? 'input/output error' : 'an operating system error'
+  const advice = denied
+    ? `Tell the user that the path could not be read. ${avoidRecursiveSearch}.`
+    : `Run the search once more. If it fails again, tell the user that the search is failing. ${avoidRecursiveSearch}: it can also reach other files, which this tool is set to leave out.`
+  return new RipgrepSearchError(
+    `Search failed: ripgrep could not read the path it was given (${reason}, os error ${code}), so nothing was searched. This is not a "no matches" result. ${advice}`,
+    [], 2,
+  )
+}
+
 function getRipgrepTimeoutMs(): number {
   const seconds = parseInt(process.env.CLAUDE_CODE_GLOB_TIMEOUT_SECONDS || '', 10)
   return seconds > 0 ? seconds * 1000 : getPlatform() === 'wsl' ? 60_000 : 20_000
@@ -465,6 +489,14 @@ export async function ripGrep(
       logForDebugging(
         `rg error (signal=${error.signal}, code=${error.code}, stderr: ${stderr}), ${lines.length} results`,
       )
+
+      if (error.code === 2 && !hasOutput) {
+        const failure = unreadableTarget(target, stderr)
+        if (failure) {
+          reject(failure)
+          return
+        }
+      }
 
       // Input/search failures are reported to the caller below, not as telemetry.
       if (error.code !== 2 && error.code !== 'ABORT_ERR') {

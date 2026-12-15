@@ -4,20 +4,42 @@ import { ripGrep, RipgrepSearchError, RipgrepTimeoutError } from './ripgrep.js'
 
 // Control process termination without creating a huge output file or waiting
 // for the production timeout. Successful/no-match paths use real rg elsewhere.
-async function withProcessResult(error: Partial<childProcess.ExecFileException>, stdout: string, run: () => Promise<void>) {
+async function withProcessResult(error: Partial<childProcess.ExecFileException>, stdout: string, run: () => Promise<void>, stderr = '') {
   const executionError = Object.assign(new Error('controlled process termination'), error)
   const spy = spyOn(childProcess, 'execFile').mockImplementation(((...args: any[]) => {
     const callback = args.at(-1)
     queueMicrotask(() => {
       if (typeof callback === 'function') {
         if (args[1]?.includes('--version')) callback(null, 'ripgrep 1\n', '')
-        else callback(executionError, stdout, '')
+        else callback(executionError, stdout, stderr)
       }
     })
     return new childProcess.ChildProcess()
   }) as typeof childProcess.execFile)
   try { await run() } finally { spy.mockRestore() }
 }
+
+test('an unreadable search root distinguishes permission failures from retryable errors', async () => {
+  const denied = process.platform === 'win32' ? 5 : 13
+  for (const [code, expected] of [[denied, 'Tell the user that the path could not be read'], [23, 'Run the search once more']] as const) {
+    await withProcessResult({ code: 2 }, '', async () => {
+      await expect(ripGrep(['x'], '/test', new AbortController().signal)).rejects.toThrow(expected)
+    }, `rg: /test: error (os error ${code})\r\n`)
+  }
+})
+
+test('other diagnostics do not imply an unreadable search root', async () => {
+  for (const [stdout, diagnostic] of [
+    ['', 'rg: /test: missing (os error 2)'],
+    ['', 'rg: /test/child: error (os error 13)'],
+    ['', 'rg: /test: error (os error 13)\nsecond warning'],
+    ['match\n', 'rg: /test: error (os error 13)'],
+  ] as const) {
+    await withProcessResult({ code: 2 }, stdout, async () => {
+      await expect(ripGrep(['x'], '/test', new AbortController().signal)).rejects.toThrow('did not complete')
+    }, diagnostic)
+  }
+})
 
 test('timeout with partial stdout is still an error, and preserves only complete lines', async () => {
   await withProcessResult({ signal: 'SIGKILL' }, 'complete\ntorn', async () => {
