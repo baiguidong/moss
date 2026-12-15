@@ -1,0 +1,1227 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 5536,
+      "id": "CC-299-d0def6ae07",
+      "version": "2.1.299",
+      "official": "Fixed replies cut off at the output token limit ending the turn silently, with no retry or error, after a request fell back to non-streaming mode",
+      "lines": [
+        4583
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 1670,
+      "id": "CC-183-7c51ad52be",
+      "version": "2.1.183",
+      "official": "Fixed turns silently completing with no visible output when the model returned only a thinking block; Claude now re-prompts once",
+      "lines": [
+        8966
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 4109,
+      "id": "CC-281-02eee99a94",
+      "version": "2.1.281",
+      "official": "Fixed an empty completed response being requested twice when the connection dropped before the stream's final event",
+      "lines": [
+        6006
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 731,
+      "id": "CC-126-1b3addcdb0",
+      "version": "2.1.126",
+      "official": "Fixed a hang where the assistant could finish thinking but show no output after a run of empty turns",
+      "lines": [
+        10047
+      ],
+      "status": "样本一致"
+    }
+  ],
+  "sessions": {
+    "346-limit": {
+      "normal": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "emptyEnd": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "emptyEndDrop": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "textEndDrop": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "fallbackLimit": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false,
+          true
+        ],
+        "nudge": [
+          false,
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "limit404": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false,
+          true
+        ],
+        "nudge": [
+          false,
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "limitContext": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false,
+          true
+        ],
+        "nudge": [
+          false,
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "alwaysLimit": {
+        "exit": 1,
+        "read": 0,
+        "stream": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "nudge": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "result": "error"
+      },
+      "streamLimit": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "fallbackEnd": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false
+        ],
+        "nudge": [
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "emptyLimit": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false,
+          true
+        ],
+        "nudge": [
+          false,
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      }
+    },
+    "before-limit": {
+      "normal": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "emptyEnd": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": ""
+      },
+      "emptyEndDrop": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": ""
+      },
+      "textEndDrop": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "fallbackLimit": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false
+        ],
+        "nudge": [
+          false,
+          false
+        ],
+        "result": "LIMIT_BODY"
+      },
+      "limit404": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false
+        ],
+        "nudge": [
+          false,
+          false
+        ],
+        "result": "LIMIT_BODY"
+      },
+      "limitContext": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false
+        ],
+        "nudge": [
+          false,
+          false
+        ],
+        "result": "LIMIT_BODY"
+      },
+      "alwaysLimit": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false
+        ],
+        "nudge": [
+          false,
+          false
+        ],
+        "result": "LIMIT_BODY"
+      },
+      "streamLimit": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "fallbackEnd": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false
+        ],
+        "nudge": [
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "emptyLimit": {
+        "exit": 1,
+        "read": 0,
+        "stream": [
+          true,
+          false
+        ],
+        "nudge": [
+          false,
+          false
+        ],
+        "result": "error"
+      }
+    },
+    "updated-limit": {
+      "normal": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "emptyEnd": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": ""
+      },
+      "emptyEndDrop": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": ""
+      },
+      "textEndDrop": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "fallbackLimit": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false,
+          true
+        ],
+        "nudge": [
+          false,
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "limit404": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false,
+          true
+        ],
+        "nudge": [
+          false,
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "limitContext": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false,
+          true
+        ],
+        "nudge": [
+          false,
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "alwaysLimit": {
+        "exit": 1,
+        "read": 0,
+        "stream": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "nudge": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "result": "error"
+      },
+      "streamLimit": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "fallbackEnd": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false
+        ],
+        "nudge": [
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "emptyLimit": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false,
+          true
+        ],
+        "nudge": [
+          false,
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      }
+    },
+    "verified-limit": {
+      "normal": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "emptyEnd": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "emptyEndDrop": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "textEndDrop": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "fallbackLimit": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false,
+          true
+        ],
+        "nudge": [
+          false,
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "limit404": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false,
+          true
+        ],
+        "nudge": [
+          false,
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "limitContext": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false,
+          true
+        ],
+        "nudge": [
+          false,
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "alwaysLimit": {
+        "exit": 1,
+        "read": 0,
+        "stream": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "nudge": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "result": "error"
+      },
+      "streamLimit": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "fallbackEnd": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false
+        ],
+        "nudge": [
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "emptyLimit": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false,
+          true
+        ],
+        "nudge": [
+          false,
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      }
+    },
+    "346-silent2": {
+      "stopSequence": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "refusal": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "afterTextRead": {
+        "exit": 0,
+        "read": 1,
+        "stream": [
+          true,
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "normal": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "emptyEnd": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "emptyEndDrop": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "thinking": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "thinkText": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "redacted": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "spaces": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "emptyString": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "repeatedThinking": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": ""
+      },
+      "repeatedEmpty": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": ""
+      },
+      "repeatedSpaces": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": "   "
+      },
+      "afterRead": {
+        "exit": 0,
+        "read": 1,
+        "stream": [
+          true,
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      }
+    },
+    "before-silent": {
+      "normal": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "emptyEnd": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": ""
+      },
+      "emptyEndDrop": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": ""
+      },
+      "thinking": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": ""
+      },
+      "thinkText": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "redacted": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": ""
+      },
+      "spaces": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": "   "
+      },
+      "emptyString": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": ""
+      },
+      "repeatedThinking": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": ""
+      },
+      "repeatedEmpty": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": ""
+      },
+      "repeatedSpaces": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": "   "
+      },
+      "afterRead": {
+        "exit": 0,
+        "read": 1,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          false
+        ],
+        "result": ""
+      }
+    },
+    "final-silent": {
+      "stopSequence": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "refusal": {
+        "exit": 1,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": "error"
+      },
+      "afterTextRead": {
+        "exit": 0,
+        "read": 1,
+        "stream": [
+          true,
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "normal": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "emptyEnd": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "emptyEndDrop": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "thinking": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "thinkText": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true
+        ],
+        "nudge": [
+          false
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "redacted": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "spaces": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "emptyString": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      },
+      "repeatedThinking": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": ""
+      },
+      "repeatedEmpty": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": ""
+      },
+      "repeatedSpaces": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": "   "
+      },
+      "afterRead": {
+        "exit": 0,
+        "read": 1,
+        "stream": [
+          true,
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          false,
+          true
+        ],
+        "result": "CHECK_READ_PAGES_DONE"
+      }
+    },
+    "desktop-thinking": {
+      "thinking": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          true
+        ],
+        "nudge": [
+          false,
+          true
+        ],
+        "result": ""
+      }
+    },
+    "desktop-fallbackLimit": {
+      "fallbackLimit": {
+        "exit": 0,
+        "read": 0,
+        "stream": [
+          true,
+          false,
+          true
+        ],
+        "nudge": [
+          false,
+          false,
+          false
+        ],
+        "result": ""
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
