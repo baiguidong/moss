@@ -1495,7 +1495,7 @@ export function REPL({
       void updateSessionName(log.agentName);
 
       // Restore read file state from the message history
-      restoreReadFileState(messages, log.projectPath ?? getOriginalCwd());
+      restoreReadFileState(messages, log.projectPath ?? getOriginalCwd(), entrypoint === 'fork');
 
       // Clear any active loading state (no queryId since we're not in a query)
       resetLoadingState();
@@ -1630,9 +1630,10 @@ export function REPL({
 
   // Helper to restore read file state from messages (used for resume flows)
   // This allows Claude to edit files that were read in previous sessions
-  const restoreReadFileState = useCallback((messages: MessageType[], cwd: string) => {
+  const restoreReadFileState = useCallback((messages: MessageType[], cwd: string, keepCurrent: boolean) => {
     const extracted = extractReadFilesFromMessages(messages, cwd, READ_FILE_STATE_CACHE_SIZE);
-    readFileState.current = mergeFileStateCaches(readFileState.current, extracted);
+    // Only startup and forks share context with the current file reads.
+    readFileState.current = keepCurrent ? mergeFileStateCaches(readFileState.current, extracted) : extracted;
     for (const tool of extractBashToolsFromMessages(messages)) {
       bashTools.current.add(tool);
     }
@@ -1643,7 +1644,7 @@ export function REPL({
   // where messages are passed as props rather than through the resume callback
   useEffect(() => {
     if (initialMessages && initialMessages.length > 0) {
-      restoreReadFileState(initialMessages, getOriginalCwd());
+      restoreReadFileState(initialMessages, getOriginalCwd(), true);
     }
     // Only run on mount - initialMessages shouldn't change during component lifetime
     // eslint-disable-next-line react-hooks/exhaustive-deps
