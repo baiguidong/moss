@@ -1,0 +1,199 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 2190,
+      "id": "CC-214-023f9c8f9b",
+      "version": "2.1.214",
+      "official": "Fixed unbounded memory growth when `--settings` points at a device file or multi-GB file; oversized (>2 MiB) settings files now fail at startup with a clear error",
+      "lines": [
+        8349
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "346-reference": {
+      "rea": "ev_cdfee849904dbd8b7409a2915ba59183fee99b51c38843f890c505c71b8f2b41",
+      "sample": {
+        "normal": [
+          0,
+          "",
+          "Usage: claude [options] [comma"
+        ],
+        "limit": [
+          0,
+          "",
+          "Usage: claude [options] [comma"
+        ],
+        "over": [
+          1,
+          "Error: Settings file exceeds the 2MiB limit: $dir/over\n",
+          ""
+        ],
+        "empty": [
+          0,
+          "",
+          "Usage: claude [options] [comma"
+        ],
+        "pipe": [
+          1,
+          "Error: Cannot use settings file (Not a regular file (device, FIFO, or socket)): $dir/pipe\n",
+          ""
+        ],
+        "alias": [
+          1,
+          "Error: Settings file exceeds the 2MiB limit: $dir/alias\n",
+          ""
+        ],
+        "link": [
+          0,
+          "",
+          "Usage: claude [options] [comma"
+        ],
+        "missing": [
+          1,
+          "Error: Settings file not found: $dir/missing\n",
+          ""
+        ],
+        "/dev/null": [
+          1,
+          "Error: Cannot use settings file (Not a regular file (device, FIFO, or socket)): /dev/null\n",
+          ""
+        ],
+        ".": [
+          1,
+          "Error: Cannot use settings file (EISDIR: illegal operation on a directory, read): $dir\n",
+          ""
+        ],
+        "{}": [
+          0,
+          "",
+          "Usage: claude [options] [comma"
+        ]
+      }
+    },
+    "moss-base": {
+      "rea": "ev_30e50ad6c176e0c17006306fdb003d8972d10e10833e6de24db2278d2c13eba6",
+      "sample": {
+        "normal": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "limit": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "over": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "empty": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "pipe": [
+          "timeout"
+        ],
+        "alias": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "link": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "missing": [
+          1,
+          "Error: Settings file not found: $dir/missing\n",
+          ""
+        ],
+        "/dev/null": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        ".": [
+          1,
+          "Error processing settings: EISDIR: illegal operation on a directory, read\n",
+          ""
+        ],
+        "{}": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ]
+      }
+    },
+    "moss-checked": {
+      "rea": "ev_5927d1354843571ed1d3e9296e3e9441f6f7128d3b246f56fb5282f1188682aa",
+      "sample": {
+        "normal": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "limit": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "over": [
+          1,
+          "Error: Settings file exceeds the 2MiB limit: $dir/over\n",
+          ""
+        ],
+        "empty": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "pipe": [
+          1,
+          "Error: Cannot use settings file (Not a regular file (device, FIFO, or socket)): $dir/pipe\n",
+          ""
+        ],
+        "alias": [
+          1,
+          "Error: Settings file exceeds the 2MiB limit: $dir/alias\n",
+          ""
+        ],
+        "link": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ],
+        "missing": [
+          1,
+          "Error: Settings file not found: $dir/missing\n",
+          ""
+        ],
+        "/dev/null": [
+          1,
+          "Error: Cannot use settings file (Not a regular file (device, FIFO, or socket)): /dev/null\n",
+          ""
+        ],
+        ".": [
+          1,
+          "Error: Cannot use settings file (EISDIR: illegal operation on a directory, read): $dir\n",
+          ""
+        ],
+        "{}": [
+          0,
+          "",
+          "Usage: moss [options] [command"
+        ]
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
