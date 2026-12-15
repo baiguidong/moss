@@ -77,7 +77,7 @@ import {
 } from '../../utils/errors.js'
 import { getMCPUserAgent } from '../../utils/http.js'
 import { maybeNotifyIDEConnected } from '../../utils/ide.js'
-import { maybeResizeAndDownsampleImageBuffer } from '../../utils/imageResizer.js'
+import { maybeResizeAndDownsampleImageBuffer, sniffImageFormat } from '../../utils/imageResizer.js'
 import { logMCPDebug, logMCPError } from '../../utils/log.js'
 import {
   getBinaryBlobSavedMessage,
@@ -2356,9 +2356,20 @@ export async function transformResultContent(
       )
     }
     case 'image': {
-      // Resize and compress image data, enforcing API dimension limits
       const imageBuffer = Buffer.from(String(resultContent.data), 'base64')
-      const ext = resultContent.mimeType?.split('/')[1] || 'png'
+      const format = sniffImageFormat(imageBuffer)
+      if (!format) {
+        if (!IMAGE_MIME_TYPES.has(resultContent.mimeType)) {
+          return persistBlobToTextBlock(
+            imageBuffer, resultContent.mimeType, serverName, `[Image from ${serverName}] `,
+          )
+        }
+        return [{
+          type: 'text',
+          text: '[Image could not be processed: Please convert the image to PNG, JPEG, GIF, or WebP.]',
+        }]
+      }
+      const ext = format.split('/')[1]!
       const resized = await maybeResizeAndDownsampleImageBuffer(
         imageBuffer,
         imageBuffer.length,
