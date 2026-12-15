@@ -11,6 +11,7 @@ import { getFsImplementation } from '../../utils/fsOperations.js'
 import { glob } from '../../utils/glob.js'
 import { lazySchema } from '../../utils/lazySchema.js'
 import { expandPath, toRelativePath } from '../../utils/path.js'
+import { incompleteSearchNotice } from '../../utils/ripgrep.js'
 import { checkReadPermissionForTool } from '../../utils/permissions/filesystem.js'
 import type { PermissionDecision } from '../../utils/permissions/PermissionResult.js'
 import { matchWildcardPattern } from '../../utils/permissions/shellRuleMatching.js'
@@ -189,14 +190,15 @@ export const GlobTool = buildTool({
       return {
         tool_use_id: toolUseID,
         type: 'tool_result',
-        content: 'No files found',
+        content: output.countIsComplete === false ? incompleteSearchNotice : 'No files found',
       }
     }
     return {
       tool_use_id: toolUseID,
       type: 'tool_result',
       content: [
-        ...(output.totalMatches !== undefined ? [`Showing ${output.numFiles} of ${output.totalMatches} matching files.`] : []),
+        ...(output.countIsComplete === false ? [incompleteSearchNotice, ''] :
+          output.totalMatches !== undefined ? [`Showing ${output.numFiles} of ${output.totalMatches} matching files.`] : []),
         ...output.filenames,
         ...(output.truncated
           ? [

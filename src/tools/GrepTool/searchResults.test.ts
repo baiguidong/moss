@@ -117,6 +117,22 @@ test('only-matching retrieves text from long lines, and content totals survive a
   expect(beyond.data).toMatchObject({ totalLines: 1 })
 })
 
+test('Grep and Glob explicitly warn about partial rows without claiming complete totals', () => {
+  const data = { numFiles: 1, filenames: ['a.txt'], totalFiles: 1, totalMatches: 1, countIsComplete: false }
+  const results = [
+    GlobTool.mapToolResultToToolResultBlockParam({ ...data, durationMs: 1, truncated: false }, 'test'),
+    GrepTool.mapToolResultToToolResultBlockParam({ ...data, mode: 'files_with_matches' }, 'test'),
+    GrepTool.mapToolResultToToolResultBlockParam({ ...data, mode: 'content', content: 'a.txt:1:needle', totalLines: 1 }, 'test'),
+    GrepTool.mapToolResultToToolResultBlockParam({ ...data, mode: 'count', content: 'a.txt:1', numMatches: 1 }, 'test'),
+  ]
+  for (const { content } of results) {
+    expect(content).toContain('results are incomplete')
+    expect(content).toContain('a.txt')
+    expect(content).not.toContain('Total:')
+    expect(content).not.toContain('of 1')
+  }
+})
+
 test('Glob reports the complete matching count before applying its display limit', async () => {
   const root = await fixture()
   const { data } = await runWithCwdOverride(root, () => GlobTool.call(

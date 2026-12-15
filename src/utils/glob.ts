@@ -6,7 +6,7 @@ import {
   normalizePatternsToPath,
 } from './permissions/filesystem.js'
 import { getPlatform } from './platform.js'
-import { ripGrep } from './ripgrep.js'
+import { searchForTool } from './ripgrep.js'
 
 // ripgrep treats a leading slash as relative to its working directory.
 export function anchorDotGlob(pattern: string): string {
@@ -133,7 +133,7 @@ export async function glob(
     args.push('--glob', `!${pattern}`)
   }
 
-  const allPaths = await ripGrep(args, '.', abortSignal, searchDir)
+  const { results: allPaths, countIsComplete } = await searchForTool(args, '.', abortSignal, searchDir)
 
   // ripgrep returns relative paths, convert to absolute
   const absolutePaths = allPaths.map(p =>
@@ -143,5 +143,5 @@ export async function glob(
   const truncated = absolutePaths.length > offset + limit
   const files = absolutePaths.slice(offset, offset + limit)
 
-  return { files, truncated, totalMatches: absolutePaths.length, countIsComplete: true }
+  return { files, truncated, totalMatches: absolutePaths.length, countIsComplete }
 }

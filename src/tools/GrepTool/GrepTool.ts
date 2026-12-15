@@ -19,7 +19,7 @@ import {
 } from '../../utils/permissions/filesystem.js'
 import type { PermissionDecision } from '../../utils/permissions/PermissionResult.js'
 import { matchWildcardPattern } from '../../utils/permissions/shellRuleMatching.js'
-import { ripGrep } from '../../utils/ripgrep.js'
+import { incompleteSearchNotice, searchForTool } from '../../utils/ripgrep.js'
 import { semanticBoolean } from '../../utils/semanticBoolean.js'
 import { semanticNumber } from '../../utils/semanticNumber.js'
 import { plural } from '../../utils/stringUtils.js'
@@ -279,6 +279,7 @@ export const GrepTool = buildTool({
     },
     toolUseID,
   ) {
+    const prefix = countIsComplete === false ? incompleteSearchNotice + '\n\n' : ''
     if (mode === 'content') {
       const limitInfo = formatLimitInfo(appliedLimit, appliedOffset)
       const resultContent = content || (totalLines ? 'No results on this page.' : 'No matches found')
@@ -288,7 +289,7 @@ export const GrepTool = buildTool({
       return {
         tool_use_id: toolUseID,
         type: 'tool_result',
-        content: finalContent + (totalLines !== undefined
+        content: prefix + finalContent + (countIsComplete !== false && totalLines !== undefined
           ? `\n[Showing ${_numLines ?? 0} of ${totalLines} output lines.]` : '') +
           (contentTruncated ? '\n[Long matching lines were omitted by the output width limit. Use -o or a narrower pattern to read matched text.]' : ''),
       }
@@ -307,7 +308,7 @@ export const GrepTool = buildTool({
       return {
         tool_use_id: toolUseID,
         type: 'tool_result',
-        content: rawContent + summary,
+        content: prefix + rawContent + summary,
       }
     }
 
@@ -317,11 +318,12 @@ export const GrepTool = buildTool({
       return {
         tool_use_id: toolUseID,
         type: 'tool_result',
-        content: totalFiles ? `No results on this page. Total: ${totalFiles} matching files.` : 'No files found',
+        content: prefix ? prefix + 'No results on this page.' :
+          totalFiles ? `No results on this page. Total: ${totalFiles} matching files.` : 'No files found',
       }
     }
     // head_limit has already been applied in call() method, so just show all filenames
-    const result = `${totalFiles !== undefined ? `Showing ${numFiles} of ${totalFiles} matching files` : `Found ${numFiles} ${plural(numFiles, 'file')}`}${limitInfo ? ` (${limitInfo})` : ''}\n${filenames.join('\n')}`
+    const result = `${prefix}${countIsComplete !== false && totalFiles !== undefined ? `Showing ${numFiles} of ${totalFiles} matching files` : `Found ${numFiles} ${plural(numFiles, 'file')}`}${limitInfo ? ` (${limitInfo})` : ''}\n${filenames.join('\n')}`
     return {
       tool_use_id: toolUseID,
       type: 'tool_result',
@@ -442,10 +444,8 @@ export const GrepTool = buildTool({
     // WSL has severe performance penalty for file reads (3-5x slower on WSL2)
     // The timeout is handled by ripgrep itself via execFile timeout option
     // We don't use AbortController for timeout to avoid interrupting the agent loop
-    // If ripgrep times out, it throws RipgrepTimeoutError which propagates up
-    // so Claude knows the search didn't complete (rather than thinking there were no matches)
     const target = relative(globRoot, absolutePath)
-    const results = await ripGrep(
+    const { results, countIsComplete } = await searchForTool(
       args, target ? '.' + sep + target : '.', abortController.signal, globRoot,
       output_mode === 'files_with_matches' ? undefined :
         stdout => sortedGrepResults(stdout, globRoot, output_mode === 'count', show_line_numbers),
@@ -464,7 +464,7 @@ export const GrepTool = buildTool({
         content: limitedResults.join('\n'),
         numLines: limitedResults.length,
         totalLines: results.length,
-        countIsComplete: true,
+        countIsComplete,
         contentTruncated: results.some(line => /\[Omitted long (?:matching|context) line\]/.test(line)),
         truncated: offset > 0 || appliedLimit !== undefined || results.some(line => /\[Omitted long (?:matching|context) line\]/.test(line)),
         ...(appliedLimit !== undefined && { appliedLimit }),
@@ -496,7 +496,7 @@ export const GrepTool = buildTool({
         totalMatches: sumCounts(results),
         totalFiles: results.length,
         countUnit: only_matching || multiline ? 'occurrences' as const : 'matching_lines' as const,
-        countIsComplete: true,
+        countIsComplete,
         truncated: offset > 0 || appliedLimit !== undefined,
         ...(appliedLimit !== undefined && { appliedLimit }),
         ...(offset > 0 && { appliedOffset: offset }),
@@ -548,7 +548,7 @@ export const GrepTool = buildTool({
       filenames: relativeMatches,
       numFiles: relativeMatches.length,
       totalFiles: sortedMatches.length,
-      countIsComplete: true,
+      countIsComplete,
       truncated: offset > 0 || appliedLimit !== undefined,
       ...(appliedLimit !== undefined && { appliedLimit }),
       ...(offset > 0 && { appliedOffset: offset }),

@@ -395,6 +395,21 @@ export async function ripGrepStream(
   })
 }
 
+export const incompleteSearchNotice =
+  'The search stopped before it finished, most likely at its time limit, so these results are incomplete: more matches may exist. Search a more specific path or pattern.'
+
+// Only the tools that display an explicit warning may consume incomplete rows.
+export async function searchForTool(...args: Parameters<typeof ripGrep>) {
+  try {
+    return { results: await ripGrep(...args), countIsComplete: true }
+  } catch (error) {
+    if (!(error instanceof RipgrepTimeoutError) || !error.partialResults.length || args[2].aborted) {
+      throw error
+    }
+    return { results: error.partialResults, countIsComplete: false }
+  }
+}
+
 export async function ripGrep(
   args: string[],
   target: string,
@@ -504,10 +519,19 @@ export async function ripGrep(
       }
 
       // Partial stdout is evidence of an incomplete search, never a success.
-      if (isTimeout) {
+      if (isTimeout && !isBufferOverflow) {
+        const seconds = getRipgrepTimeoutMs() / 1000
+        if (parseOutput && hasOutput) {
+          // Count and content use NUL-delimited filenames. Decode only complete records.
+          try {
+            lines = parseOutput(stdout.slice(0, stdout.lastIndexOf('\n') + 1))
+          } catch {
+            lines = []
+          }
+        }
         reject(
           new RipgrepTimeoutError(
-            `Ripgrep search timed out (configured timeout ${getRipgrepTimeoutMs() / 1000}s). The search did not complete; this does not mean there were no matches. Try a more specific path or pattern.`,
+            `Ripgrep search timed out after ${seconds} ${seconds === 1 ? 'second' : 'seconds'}. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.`,
             lines,
           ),
         )

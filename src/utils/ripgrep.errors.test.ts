@@ -1,6 +1,6 @@
 import { expect, spyOn, test } from 'bun:test'
 import * as childProcess from 'node:child_process'
-import { ripGrep, RipgrepSearchError, RipgrepTimeoutError } from './ripgrep.js'
+import { ripGrep, RipgrepSearchError, RipgrepTimeoutError, searchForTool } from './ripgrep.js'
 
 // Control process termination without creating a huge output file or waiting
 // for the production timeout. Successful/no-match paths use real rg elsewhere.
@@ -68,6 +68,34 @@ test('timeout with partial stdout is still an error, and preserves only complete
       expect(error).toBeInstanceOf(RipgrepTimeoutError)
       expect((error as RipgrepTimeoutError).partialResults).toEqual(['complete'])
     }
+  })
+})
+
+test('tool searches preserve only complete records and distinguish cancellation', async () => {
+  const controller = new AbortController()
+  await withProcessResult({ signal: 'SIGKILL' }, 'a\npartial', async () => {
+    expect(await searchForTool(['x'], '/test', controller.signal)).toEqual({
+      results: ['a'], countIsComplete: false,
+    })
+    controller.abort(new Error('cancelled'))
+    await expect(searchForTool(['x'], '/test', controller.signal)).rejects.toThrow('cancelled')
+  })
+})
+
+test('timeout without a complete line fails and partial count records use the normal parser', async () => {
+  const signal = new AbortController().signal
+  await withProcessResult({ signal: 'SIGKILL' }, 'partial', async () => {
+    await expect(searchForTool(['x'], '/test', signal)).rejects.toBeInstanceOf(RipgrepTimeoutError)
+  })
+  await withProcessResult({ signal: 'SIGKILL' }, 'a\0' + '2\nb\0', async () => {
+    expect(await searchForTool(['x'], '/test', signal, undefined, raw => [raw.replace('\0', ':').trim()]))
+      .toEqual({ results: ['a:2'], countIsComplete: false })
+  })
+})
+
+test('a buffer overflow with a kill signal does not turn into usable timeout results', async () => {
+  await withProcessResult({ code: 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER', signal: 'SIGKILL' }, 'first\n', async () => {
+    await expect(searchForTool(['x'], '/test', new AbortController().signal)).rejects.toThrow('output limit')
   })
 })
 
