@@ -3,6 +3,7 @@ import { mkdtemp, readFile, rm, stat } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { callDesktopAppMcpTool, listDesktopAppMcpTools } from './desktopAppToolBridge'
+import { inspectDesktopMcpServer } from './desktopProbe'
 
 const previousMacro = (globalThis as any).MACRO
 ;(globalThis as any).MACRO = { VERSION: '0.0.0-test', BUILD_TIME: '', FEEDBACK_CHANNEL: '', ISSUES_EXPLAINER: '', VERSION_CHANGELOG: '' }
@@ -39,6 +40,23 @@ test('Host bridge lists and invokes a real MCP tool in isolated short connection
     expect(pids).toHaveLength(2)
     expect(pids[0]).not.toBe(pids[1])
     await waitForExit(pids)
+  } finally { await rm(root, { recursive: true, force: true }) }
+}, 20_000)
+
+test('desktop discovery and App listing stop at a repeated cursor without losing unique tools', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'moss-app-mcp-cursor-'))
+  const log = path.join(root, 'lists')
+  const config = {
+    type: 'stdio' as const, command: 'node', args: [fixture],
+    env: { MCP_TEST_REPEAT_CURSOR: '1', MCP_TEST_LIST_LOG: log },
+  }
+  try {
+    const result = await inspectDesktopMcpServer('cursor_probe', config)
+    expect(result).toMatchObject({ state: 'connected', truncated: true })
+    expect(result.tools.map(tool => tool.name)).toEqual(['set_value', 'get_value'])
+    const tools = await listDesktopAppMcpTools('cursor_app', config)
+    expect(tools.map(tool => tool.name)).toEqual(['set_value', 'get_value'])
+    expect((await readFile(log, 'utf8')).trim().split('\n')).toHaveLength(4)
   } finally { await rm(root, { recursive: true, force: true }) }
 }, 20_000)
 

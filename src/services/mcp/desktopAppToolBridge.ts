@@ -58,8 +58,7 @@ async function liveTools(connection: ConnectedMCPServer, signal: AbortSignal): P
       names.add(tool.name)
       tools.push(tool)
     }
-    if (!page.nextCursor) return tools
-    if (cursors.has(page.nextCursor)) throw new Error('MCP 工具目录分页游标重复。')
+    if (!page.nextCursor || cursors.has(page.nextCursor)) return tools
     cursors.add(page.nextCursor)
     cursor = page.nextCursor
   }

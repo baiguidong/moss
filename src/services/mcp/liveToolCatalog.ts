@@ -56,8 +56,7 @@ export class LiveToolCatalog {
             names.add(tool.name); tools.push(tool)
           }
           cursor = result.nextCursor
-          if (cursor === undefined) break
-          if (cursors.has(cursor)) throw new Error('MCP tool catalog repeated a pagination cursor')
+          if (cursor === undefined || cursors.has(cursor)) break
           cursors.add(cursor)
         }
         signal.throwIfAborted(); this.options.assertOpen?.()

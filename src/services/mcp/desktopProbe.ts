@@ -22,6 +22,7 @@ export async function inspectDesktopMcpServer(name: string, config: McpServerCon
       let cursor: string | undefined
       let pages = 0
       if (connection.capabilities.tools) {
+        const cursors = new Set<string>()
         do {
           const page = await connection.client.listTools({ cursor }, { signal, timeout: 15_000 })
           for (const tool of page.tools) {
@@ -30,6 +31,8 @@ export async function inspectDesktopMcpServer(name: string, config: McpServerCon
           }
           cursor = page.nextCursor
           if (page.tools.length > 200 || tools.length >= 200) break
+          if (!cursor || cursors.has(cursor)) break
+          cursors.add(cursor)
         } while (cursor && ++pages < 20)
       }
       return { state: 'connected', serverInfo: connection.serverInfo, tools, truncated: Boolean(cursor || tools.length >= 200), durationMs: Date.now() - started, checkedAt: Date.now() }

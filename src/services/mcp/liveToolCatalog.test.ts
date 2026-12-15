@@ -18,7 +18,21 @@ test('complete pagination commits atomically; failure keeps old schema and revis
   expect(catalog.state().stale).toBe(false)
 })
 
-test('duplicate cursors/names and malformed schemas cannot replace a complete catalog', async () => {
+test('repeated cursors end discovery after the last unique page', async () => {
+  for (const cycle of [false, true]) {
+    const seen: string[] = []
+    const catalog = new LiveToolCatalog({ page: async cursor => {
+      const name = cursor ?? 'first'
+      seen.push(name)
+      return { tools: [tool(name)], nextCursor: cycle && cursor === 'a' ? 'b' : 'a' }
+    } })
+    const names = (await catalog.refresh()).tools.map(item => item.name)
+    expect(seen).toEqual(cycle ? ['first', 'a', 'b'] : ['first', 'a'])
+    expect(names).toEqual(seen)
+  }
+})
+
+test('duplicate names and malformed schemas cannot replace a complete catalog', async () => {
   for (const invalid of [
     { tools: [tool('same')], nextCursor: 'loop' },
     { tools: [tool('same'), tool('same')] },

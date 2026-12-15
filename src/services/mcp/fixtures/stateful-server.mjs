@@ -16,7 +16,9 @@ for await (const line of readline.createInterface({ input: process.stdin })) {
     { name: 'get_value', description: 'Read session value', inputSchema: { type: 'object', properties: {} } },
     ...(process.env.MCP_TEST_CATALOG_FILE ? JSON.parse(fs.readFileSync(process.env.MCP_TEST_CATALOG_FILE, 'utf8')) : []),
   ] }
-    if (process.env.MCP_TEST_PAGINATED) {
+    if (process.env.MCP_TEST_REPEAT_CURSOR) {
+      result = { tools: [result.tools[message.params?.cursor ? 1 : 0]], nextCursor: 'again' }
+    } else if (process.env.MCP_TEST_PAGINATED) {
       const page = Number(message.params?.cursor || 0), size = 2
       if (process.env.MCP_TEST_FAIL_PAGE_FILE && fs.existsSync(process.env.MCP_TEST_FAIL_PAGE_FILE) && page > 0) {
         process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: message.id, error: { code: -32603, message: 'fixture second-page failure' } }) + '\n')
