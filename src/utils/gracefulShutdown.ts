@@ -38,7 +38,7 @@ import { runCleanupFunctions } from './cleanupRegistry.js'
 import { logForDebugging } from './debug.js'
 import { logForDiagnosticsNoPII } from './diagLogs.js'
 import { isEnvTruthy } from './envUtils.js'
-import { drainStdoutBeforeExit, getStdoutDrainBudgetMs, markStdoutExitSignal } from './process.js'
+import { drainStdoutBeforeExit, getStdoutDrainBudgetMs, markStdoutExitSignal, reportStdoutDiskError } from './process.js'
 import { getCurrentSessionTitle, sessionIdExists } from './sessionStorage.js'
 import { profileReport } from './startupProfiler.js'
 
@@ -209,7 +209,7 @@ function forceExit(exitCode: number): never {
     // Terminal may be gone (SIGHUP). Ignore — we are about to exit.
   }
   try {
-    process.exit(exitCode)
+    process.exit(reportStdoutDiskError(exitCode))
   } catch (e) {
     // process.exit() threw. In tests, it's mocked to throw - re-throw so test sees it.
     // In production, it's likely EIO from dead terminal - use SIGKILL.

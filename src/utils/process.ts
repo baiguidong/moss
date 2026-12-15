@@ -11,9 +11,12 @@ function handleEPIPE(
 }
 
 // Prevents memory leak when pipe is broken (e.g., `claude -p | head -1`)
-export function registerProcessOutputErrorHandlers(): void {
+export function registerProcessOutputErrorHandlers(localPrint = true): void {
   process.stdout.on('error', handleEPIPE(process.stdout))
-  process.stdout.on('error', () => {
+  process.stdout.on('error', (error: NodeJS.ErrnoException) => {
+    if (localPrint && (error.code === 'ENOSPC' || error.code === 'EDQUOT')) {
+      stdoutDiskError ??= error.code
+    }
     stdoutErrored = true
     checkFlushed?.()
   })
@@ -32,6 +35,22 @@ function writeOut(stream: NodeJS.WriteStream, data: string, callback?: () => voi
 const MIN_DRAIN_BYTES_PER_SECOND = 256 * 1024
 const MAX_DRAIN_MS = 30_000
 let stdoutErrored = false
+let stdoutDiskError: 'ENOSPC' | 'EDQUOT' | undefined
+
+// Check after draining so an error from the final write is included.
+export function reportStdoutDiskError(exitCode: number): number {
+  if (!stdoutDiskError || exitCode > 1) return exitCode
+  const cause = stdoutDiskError === 'EDQUOT'
+    ? 'your disk quota is used up (EDQUOT). Free up space or request a larger quota'
+    : 'the disk is full (ENOSPC). Free up space on that disk'
+  try {
+    writeToStderr(`Error: Moss could not save all of the output sent to a file because ${cause} before the next run.\n`)
+  } catch {
+    // A closed diagnostic stream must not hide the output failure.
+  }
+  return 1
+}
+
 let exitWasSignalled = false
 let notifyExitSignal: () => void
 const exitSignal = new Promise<void>(resolve => {

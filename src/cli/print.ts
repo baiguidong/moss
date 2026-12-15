@@ -759,7 +759,7 @@ export async function runHeadless(
   }
 
   // Install errors handlers to gracefully handle broken pipes (e.g., when parent process dies)
-  registerProcessOutputErrorHandlers()
+  registerProcessOutputErrorHandlers(!isUsingSdkUrl)
 
   headlessProfilerCheckpoint('after_loadInitialMessages')
 
