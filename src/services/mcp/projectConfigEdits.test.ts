@@ -1,9 +1,53 @@
 import { expect, test } from 'bun:test'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { execFileSync } from 'node:child_process'
+import { lstat, mkdtemp, readFile, rm, symlink, unlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { runWithCwdOverride } from '../../utils/cwd.js'
-import { addMcpConfig, removeMcpConfig } from './config.js'
+import { addMcpConfig, parseMcpConfigFromFilePath, removeMcpConfig } from './config.js'
+
+test('discovered MCP configs enforce the project edit size limit, dynamic inputs are separate', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'moss-mcp-config-size-'))
+  const filePath = join(dir, '.mcp.json')
+  const parse = (scope: 'project' | 'dynamic') => parseMcpConfigFromFilePath({ filePath, scope, expandVars: false })
+  try {
+    const content = '{"mcpServers":{}}'.padEnd(2 * 1024 * 1024)
+    await writeFile(filePath, content)
+    expect(parse('project').config).toEqual({ mcpServers: {} })
+    await writeFile(filePath, content + ' ')
+    expect(parse('project').errors[0]?.message).toContain('2097152 bytes')
+    expect(parse('dynamic').config).toEqual({ mcpServers: {} })
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+})
+
+test.skipIf(process.platform === 'win32')('MCP discovery and edits refuse pipes and devices, preserving ordinary symlinks', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'moss-mcp-config-kind-'))
+  const filePath = join(dir, '.mcp.json')
+  const parse = () => parseMcpConfigFromFilePath({ filePath, scope: 'project', expandVars: false })
+  try {
+    const regular = join(dir, 'regular')
+    await writeFile(regular, '{"mcpServers":{}}')
+    await symlink(regular, filePath)
+    expect(parse().config).toEqual({ mcpServers: {} })
+    await unlink(filePath)
+    await runWithCwdOverride(dir, async () => {
+      for (const kind of ['fifo', 'device']) {
+        if (kind === 'fifo') execFileSync('mkfifo', [filePath])
+        else await symlink('/dev/null', filePath)
+        const original = await lstat(filePath)
+        expect(parse().errors[0]?.suggestion).toContain('plain JSON file')
+        await expect(addMcpConfig('fixture', { command: 'test', args: [] }, 'project')).rejects.toThrow('non-regular file')
+        await expect(removeMcpConfig('fixture', 'project')).rejects.toThrow('non-regular file')
+        expect((await lstat(filePath)).ino).toBe(original.ino)
+        await unlink(filePath)
+      }
+    })
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+})
 
 test('project MCP edits preserve unrelated raw settings and refuse malformed files', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'moss-project-mcp-'))

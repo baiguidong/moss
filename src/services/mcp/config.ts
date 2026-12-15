@@ -71,6 +71,8 @@ function isJsonObject(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
 }
 
+const maxMcpConfigBytes = 2 * 1024 * 1024
+
 // Editing the document must preserve fields and variable references that the
 // runtime's validated, expanded view of the server list does not contain.
 async function readProjectMcpDocument(): Promise<{
@@ -79,7 +81,7 @@ async function readProjectMcpDocument(): Promise<{
 }> {
   let text: string
   try {
-    const bytes = await getFsImplementation().readFileBytes(join(getCwd(), '.mcp.json'), 2 * 1024 * 1024)
+    const bytes = await getFsImplementation().readFileBytes(join(getCwd(), '.mcp.json'), maxMcpConfigBytes)
     text = bytes.toString('utf8')
   } catch (error) {
     if (getErrnoCode(error) === 'ENOENT') return { document: {}, servers: {} }
@@ -1059,10 +1061,27 @@ export function parseMcpConfigFromFilePath(params: {
 
   let configContent: string
   try {
+    // Explicit dynamic inputs can be streams. Discovered configuration files
+    // must be ordinary files, including when reached through a symlink.
+    if (scope !== 'dynamic') {
+      const stats = fs.statSync(filePath)
+      if (!stats.isFile() || stats.size > maxMcpConfigBytes) {
+        return {
+          config: null,
+          errors: [{
+            file: filePath,
+            path: '',
+            message: `MCP config is not a regular file or exceeds ${maxMcpConfigBytes} bytes: ${filePath}`,
+            suggestion: 'Check that the path is a plain JSON file (not a device, FIFO, or symlink to one)',
+            mcpErrorMetadata: { scope, severity: 'fatal' },
+          }],
+        }
+      }
+    }
     configContent = fs.readFileSync(filePath, { encoding: 'utf8' })
   } catch (error: unknown) {
     const code = getErrnoCode(error)
-    if (code === 'ENOENT') {
+    if (code === 'ENOENT' || code === 'ENOTDIR') {
       return {
         config: null,
         errors: [
