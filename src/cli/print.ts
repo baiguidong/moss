@@ -180,6 +180,8 @@ import {
 import { createSyntheticOutputTool } from 'src/tools/SyntheticOutputTool/SyntheticOutputTool.js'
 import { parseSessionIdentifier } from 'src/utils/sessionUrl.js'
 import {
+  getSessionIdFromLog,
+  searchSessionsByCustomTitle,
   hydrateRemoteSession,
   resetSessionFilePointer,
   doesMessageExistInSession,
@@ -4095,20 +4097,35 @@ async function loadInitialMessages(
     }
   }
 
-  // Handle resume in print mode (accepts session ID or URL)
+  // Handle resume in print mode.
   if (options.resume) {
     try {
       logEvent('tengu_resume_print', {})
 
-      // In print mode - we require a valid session ID, JSONL file or URL
-      const parsedSessionId = parseSessionIdentifier(
-        typeof options.resume === 'string' ? options.resume : '',
-      )
+      const target = typeof options.resume === 'string' ? options.resume.trim() : ''
+      let parsedSessionId = parseSessionIdentifier(target)
+      if (!parsedSessionId && target) {
+        const matches = await searchSessionsByCustomTitle(target, { exact: true })
+        if (matches.length === 1) {
+          const id = getSessionIdFromLog(matches[0]!)
+          if (id) parsedSessionId = parseSessionIdentifier(id)
+        } else if (matches.length > 1) {
+          const choices = matches.map(log =>
+            `  ${getSessionIdFromLog(log) ?? '(unknown)'}  (modified ${log.modified.toISOString()})`,
+          ).join('\n')
+          emitLoadError(
+            `Error: --resume "${target}" matches ${matches.length} sessions. Pass one of these session IDs to disambiguate:\n${choices}`,
+            options.outputFormat,
+          )
+          gracefulShutdownSync(1)
+          return { messages: [] }
+        }
+      }
       if (!parsedSessionId) {
         let errorMessage =
-          'Error: --resume requires a valid session ID when used with --print. Usage: claude -p --resume <session-id>'
-        if (typeof options.resume === 'string') {
-          errorMessage += `. Session IDs must be in UUID format (e.g., 550e8400-e29b-41d4-a716-446655440000). Provided value "${options.resume}" is not a valid UUID`
+          'Error: --resume requires a valid session ID or session title when used with --print. Usage: moss -p --resume <session-id|title>'
+        if (target) {
+          errorMessage += `. Provided value "${target}" is not a UUID and does not match any session title.`
         }
         emitLoadError(errorMessage, options.outputFormat)
         gracefulShutdownSync(1)
