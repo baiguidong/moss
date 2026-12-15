@@ -1,0 +1,1364 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 8346,
+      "id": "CC-333-0250bb8b63",
+      "version": "2.1.333",
+      "official": "Fixed an `asyncRewake` hook that keeps exiting quickly with code 2 waking Claude in an endless loop; wakes now stop after 8 in a row (`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` changes it)",
+      "lines": [
+        1273
+      ],
+      "status": "已迁移",
+      "previous": [
+        "待迁移（第二批）",
+        "高优先级。异步钩子退出码 2 直接入队，未经过同步阻止上限。需另验连续快速唤醒。",
+        "需单验",
+        "需单验",
+        null,
+        "第六十批验收/验收记录.md"
+      ]
+    },
+    {
+      "row": 750,
+      "id": "CC-128-b432dc3430",
+      "version": "2.1.128",
+      "official": "Subprocesses (Bash, hooks, MCP, LSP) no longer inherit `OTEL_*` environment variables, so OTEL-instrumented apps run via the Bash tool no longer pick up the CLI's own OTLP endpoint",
+      "lines": [
+        9994
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 241,
+      "id": "CC-97-54f8a25c1a",
+      "version": "2.1.97",
+      "official": "Added W3C `TRACEPARENT` env var to Bash tool subprocesses when OTEL tracing is enabled, so child-process spans correctly parent to Claude Code's trace tree",
+      "lines": [
+        10657,
+        10559
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 276,
+      "id": "CC-98-56b796942d",
+      "version": "2.1.98",
+      "official": "Improved OTEL tracing: interaction spans now correctly wrap full turns under concurrent SDK calls, and headless turns end spans per-turn",
+      "lines": [
+        10604
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1024,
+      "id": "CC-141-2f1fb40f6b",
+      "version": "2.1.141",
+      "official": "Fixed a race where early OTel spans could be silently dropped in SDK/headless mode with beta tracing enabled",
+      "lines": [
+        9758
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1142,
+      "id": "CC-145-d21c220b8c",
+      "version": "2.1.145",
+      "official": "Added `agent_id` and `parent_agent_id` attributes to `claude_code.tool` OTEL spans, and fixed trace parenting so background subagent spans nest under the dispatching Agent tool span",
+      "lines": [
+        9569
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2157,
+      "id": "CC-212-cb8faa9a80",
+      "version": "2.1.212",
+      "official": "Fixed OTLP event log records missing `trace_id`/`span_id` when `TRACEPARENT` is set in SDK/headless mode",
+      "lines": [
+        8414
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2214,
+      "id": "CC-214-00ac0d6d49",
+      "version": "2.1.214",
+      "official": "Fixed OTel log events emitted outside the turn's async context missing the interaction span's trace context",
+      "lines": [
+        8373
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2759,
+      "id": "CC-239-e782159fa0",
+      "version": "2.1.239",
+      "official": "Fixed OpenTelemetry trace fragmentation: tool executions deferred by a `PreToolUse` hook now resume in the original turn's trace instead of starting a new trace",
+      "lines": [
+        7713
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3741,
+      "id": "CC-274-2f0044a805",
+      "version": "2.1.274",
+      "official": "Added `effort` attribute to the `claude_code.llm_request` OpenTelemetry trace span, matching the `api_request` event",
+      "lines": [
+        6483
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4829,
+      "id": "CC-288-10c9040f40",
+      "version": "2.1.288",
+      "official": "Fixed OpenTelemetry `claude_code.tool.blocked_on_user` spans reporting `unknown` source or decision in `-p` and SDK sessions and for PreToolUse hook approvals",
+      "lines": [
+        5297
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5593,
+      "id": "CC-300-86b056c8af",
+      "version": "2.1.300",
+      "official": "Added OpenTelemetry GenAI semantic-convention attributes to trace spans, such as `gen_ai.provider.name`, `gen_ai.conversation.id`, `gen_ai.tool.name` and `error.type`",
+      "lines": [
+        4373
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8379,
+      "id": "CC-333-8f20f849cc",
+      "version": "2.1.333",
+      "official": "Fixed memory growing by gigabytes in long sessions with OpenTelemetry content logging on, most of all while the collector is slow or down",
+      "lines": [
+        1306
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9515,
+      "id": "CC-346-13d4ba4c65",
+      "version": "2.1.346",
+      "official": "Added `error.type`, request settings and tool names to OpenTelemetry spans. Failed turns now have the status error, so check dashboards and alerts that count it",
+      "lines": [
+        8
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 293,
+      "id": "CC-101-6b45750674",
+      "version": "2.1.101",
+      "official": "Improved beta tracing to honor `OTEL_LOG_USER_PROMPTS`, `OTEL_LOG_TOOL_DETAILS`, and `OTEL_LOG_TOOL_CONTENT`; sensitive span attributes are no longer emitted unless opted in",
+      "lines": [
+        10517
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1340,
+      "id": "CC-157-9e5ebd206b",
+      "version": "2.1.157",
+      "official": "`tool_decision` telemetry events now include `tool_parameters` (bash commands, MCP/skill names) when `OTEL_LOG_TOOL_DETAILS=1`",
+      "lines": [
+        9338
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1754,
+      "id": "CC-193-0e6a0e82b5",
+      "version": "2.1.193",
+      "official": "Added `claude_code.assistant_response` OpenTelemetry log event containing the model's response text. Redacted unless `OTEL_LOG_ASSISTANT_RESPONSES=1`; when that var is unset it follows `OTEL_LOG_USER_PROMPTS`, so deployments that already log prompt content will start receiving response content on upgrade — set `OTEL_LOG_ASSISTANT_RESPONSES=0` to keep prompts-only.",
+      "lines": [
+        8849
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2185,
+      "id": "CC-214-803e4aee8a",
+      "version": "2.1.214",
+      "official": "Added `CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH` to configure the 60 KB truncation limit on OpenTelemetry content attributes",
+      "lines": [
+        8344
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3526,
+      "id": "CC-269-17ee480b86",
+      "version": "2.1.269",
+      "official": "Added `OTEL_METRICS_INCLUDE_REPOSITORY` to tag OpenTelemetry metrics and events with `vcs.*` repository attributes; commit events get `vcs.ref.head.*` with `OTEL_LOG_TOOL_DETAILS`",
+      "lines": [
+        6769
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3727,
+      "id": "CC-273-88cd8898ce",
+      "version": "2.1.273",
+      "official": "Changed `OTEL_LOG_TOOL_DETAILS=1` to also include real agent, skill, plugin and MCP server names on cost and token metrics",
+      "lines": [
+        6628
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3993,
+      "id": "CC-280-2e02b0b006",
+      "version": "2.1.280",
+      "official": "Added hook output sizes and the number of oversized outputs saved to a file to the `hook_execution_complete` OpenTelemetry event",
+      "lines": [
+        6170
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4321,
+      "id": "CC-283-d276c0224c",
+      "version": "2.1.283",
+      "official": "Added MCP tool, WebFetch and WebSearch outputs to the `tool.output` OpenTelemetry span event when `OTEL_LOG_TOOL_CONTENT=1`",
+      "lines": [
+        5804
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4700,
+      "id": "CC-287-f81e14afae",
+      "version": "2.1.287",
+      "official": "Added `prompt_text` to the OpenTelemetry `user_prompt` event, a copy of `prompt` for backends that nest dotted keys; drop or mask it wherever you drop or mask `prompt` (anthropics/claude-code#70763)",
+      "lines": [
+        5362
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6097,
+      "id": "CC-312-394297ef8f",
+      "version": "2.1.312",
+      "official": "Changed OpenTelemetry `mcp_server.name` to report the real name of fixed-URL remote MCP servers declared by plugins from the official Anthropic marketplace, instead of `custom`",
+      "lines": [
+        3844
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6825,
+      "id": "CC-323-95acbf506d",
+      "version": "2.1.323",
+      "official": "Fixed OpenTelemetry `user_prompt` events and interaction spans recording a background agent's reply when `OTEL_LOG_ASSISTANT_RESPONSES=0`",
+      "lines": [
+        3053
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6827,
+      "id": "CC-323-876022e049",
+      "version": "2.1.323",
+      "official": "Fixed OpenTelemetry `agent.name` showing a user-defined subagent's name instead of `custom` when an official plugin's skill launched it",
+      "lines": [
+        3055
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6906,
+      "id": "CC-323-3fd59400d5",
+      "version": "2.1.323",
+      "official": "Changed which MCP servers are reported by name in OpenTelemetry exports to follow the current connector directory",
+      "lines": [
+        3134
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7073,
+      "id": "CC-326-7c6afba835",
+      "version": "2.1.326",
+      "official": "Added `OTEL_RESOURCE_INCLUDE_HOST` to include `host.name` and `host.id` in OpenTelemetry resource attributes (off by default)",
+      "lines": [
+        2389
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8151,
+      "id": "CC-332-a0a1f65b47",
+      "version": "2.1.332",
+      "official": "Added an OpenTelemetry `assistant_response` event for text Claude sends through SendUserMessage or Cowork's message tool, when response logging is on",
+      "lines": [
+        1493
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8248,
+      "id": "CC-332-ccb039c9be",
+      "version": "2.1.332",
+      "official": "Changed OpenTelemetry `tool_input` to show only the length of text sent through SendUserMessage or Cowork's message tool, unless response logging is on (`OTEL_LOG_ASSISTANT_RESPONSES=1`)",
+      "lines": [
+        1595
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8934,
+      "id": "CC-336-d447d36e0e",
+      "version": "2.1.336",
+      "official": "Fixed managed `OTEL_RESOURCE_INCLUDE_HOST=0` being ignored in some sessions started by the Claude desktop app",
+      "lines": [
+        681
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9514,
+      "id": "CC-346-bb8a03092f",
+      "version": "2.1.346",
+      "official": "Added `OTEL_LOG_SYSTEM_PROMPTS`, which puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default",
+      "lines": [
+        7
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9566,
+      "id": "CC-346-b1725c5f16",
+      "version": "2.1.346",
+      "official": "Changed `OTEL_LOG_TOOL_DETAILS` to also put the names of the tools offered to the model on OpenTelemetry trace spans",
+      "lines": [
+        63
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 531,
+      "id": "CC-117-5e71bdaf3e",
+      "version": "2.1.117",
+      "official": "OpenTelemetry: `user_prompt` events now include `command_name` and `command_source` for slash commands; `cost.usage`, `token.usage`, `api_request`, and `api_error` now include an `effort` attribute when the model supports effort levels. Custom/MCP command names are redacted unless `OTEL_LOG_TOOL_DETAILS=1` is set",
+      "lines": [
+        10257
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 598,
+      "id": "CC-119-5cb55bc1f7",
+      "version": "2.1.119",
+      "official": "OpenTelemetry: `tool_result` and `tool_decision` events now include `tool_use_id`; `tool_result` also includes `tool_input_size_bytes`",
+      "lines": [
+        10171
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 672,
+      "id": "CC-121-355f97ba5a",
+      "version": "2.1.121",
+      "official": "OpenTelemetry: added `stop_reason`, `gen_ai.response.finish_reasons`, and `user_system_prompt` (gated behind `OTEL_LOG_USER_PROMPTS`) to LLM request spans",
+      "lines": [
+        10106
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 698,
+      "id": "CC-122-86dec2ef35",
+      "version": "2.1.122",
+      "official": "OpenTelemetry: numeric attributes on `api_request`/`api_error` log events are now emitted as numbers, not strings",
+      "lines": [
+        10072
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 699,
+      "id": "CC-122-a3313521aa",
+      "version": "2.1.122",
+      "official": "OpenTelemetry: added `claude_code.at_mention` log event for `@`-mention resolution",
+      "lines": [
+        10073
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 717,
+      "id": "CC-126-7f75e3e48b",
+      "version": "2.1.126",
+      "official": "`claude_code.skill_activated` OpenTelemetry event now fires for user-typed slash commands and carries a new `invocation_trigger` attribute (`\"user-slash\"`, `\"claude-proactive\"`, or `\"nested-skill\"`)",
+      "lines": [
+        10033
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1408,
+      "id": "CC-161-fcbf8e723f",
+      "version": "2.1.161",
+      "official": "Fixed OpenTelemetry log events (`user_prompt`, `api_request`, `tool_result`, `tool_decision`) being silently dropped when emitted before telemetry initialization completed",
+      "lines": [
+        9282
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1883,
+      "id": "CC-202-f10953fc7f",
+      "version": "2.1.202",
+      "official": "Added `workflow.run_id` and `workflow.name` OpenTelemetry attributes to telemetry emitted by workflow-spawned agents, so a workflow run's activity can be reconstructed from OTel data",
+      "lines": [
+        8691
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2184,
+      "id": "CC-214-bdc9e2b804",
+      "version": "2.1.214",
+      "official": "Added `message.uuid`, `client_request_id`, and `tool_source` attributes to OpenTelemetry log events for message-level correlation and tool provenance",
+      "lines": [
+        8343
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3742,
+      "id": "CC-274-38bc811320",
+      "version": "2.1.274",
+      "official": "Added `claude_code.managed_settings_resolved` OTel event: managed-settings sources and policy helper state; redacted settings and digests with `OTEL_LOG_MANAGED_SETTINGS=1`",
+      "lines": [
+        6484
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5211,
+      "id": "CC-293-d6fb66afdd",
+      "version": "2.1.293",
+      "official": "Changed OpenTelemetry `claude_code.at_mention` logging to emit at most 100 agent and 100 MCP-resource events each time a prompt is read",
+      "lines": [
+        4931
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5386,
+      "id": "CC-296-ce929d3c6b",
+      "version": "2.1.296",
+      "official": "Fixed OpenTelemetry `tool_result` events missing `git_commit_id` after `git commit -q` or `git -C <dir> commit`",
+      "lines": [
+        4695
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5589,
+      "id": "CC-300-04e006a359",
+      "version": "2.1.300",
+      "official": "Added `cache_creation_5m_tokens` and `cache_creation_1h_tokens` to the OpenTelemetry `api_request` event, splitting cache writes by lifetime",
+      "lines": [
+        4369
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5612,
+      "id": "CC-300-e6620600e8",
+      "version": "2.1.300",
+      "official": "Fixed OpenTelemetry `tool_result` events missing `git_commit_id` after `git commit -q` in repositories using reftable ref storage",
+      "lines": [
+        4392
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5672,
+      "id": "CC-301-6929b7f694",
+      "version": "2.1.301",
+      "official": "Added `classifier_verdict` and `permission_mode` to OpenTelemetry `tool_decision` events, so auto mode classifier decisions can be told apart from permission rules",
+      "lines": [
+        4318
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5673,
+      "id": "CC-301-14dc94de0f",
+      "version": "2.1.301",
+      "official": "Added `classifier_category` to OpenTelemetry `tool_decision` events, naming the built-in rule a classifier block matched, when `OTEL_LOG_TOOL_DETAILS=1`",
+      "lines": [
+        4319
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5731,
+      "id": "CC-302-8809413419",
+      "version": "2.1.302",
+      "official": "Fixed `classifier_category` missing from OpenTelemetry `tool_decision` events for most auto mode classifier blocks, and new `tool_decision` attributes pushing out `tool_use_id`, `tool_source` and `tool_parameters` when `OTEL_LOGRECORD_ATTRIBUTE_COUNT_LIMIT` is low",
+      "lines": [
+        4261
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6646,
+      "id": "CC-321-c87a87087b",
+      "version": "2.1.321",
+      "official": "Changed OpenTelemetry hook events in non-interactive sessions to leave two built-in hooks out of `num_hooks` and `num_success` after Bash and PowerShell calls",
+      "lines": [
+        3294
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6987,
+      "id": "CC-325-39773482e1",
+      "version": "2.1.325",
+      "official": "Fixed a missing OpenTelemetry `user_prompt` event for a message sent while tool calls run. The event has `delivery.mode: \"mid_turn\"` and the running turn's `prompt.id`",
+      "lines": [
+        2810
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6988,
+      "id": "CC-325-369eea3f0f",
+      "version": "2.1.325",
+      "official": "Fixed the OpenTelemetry `user_prompt` event leaving out earlier messages' text when queued messages merged into one turn in VS Code, or when one message had an image",
+      "lines": [
+        2811
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7092,
+      "id": "CC-326-f153a58f54",
+      "version": "2.1.326",
+      "official": "Fixed PreToolUse hooks in managed settings leaving no OpenTelemetry `tool_decision` event or `permission_denials` entry when they refused a direct tool call",
+      "lines": [
+        2408
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8211,
+      "id": "CC-332-56f62f4557",
+      "version": "2.1.332",
+      "official": "Fixed OpenTelemetry reporting a failed `mcp_server_connection` event at each start for a built-in server that isn't turned on for the account",
+      "lines": [
+        1558
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9428,
+      "id": "CC-345-fb3dd9be15",
+      "version": "2.1.345",
+      "official": "Added to OpenTelemetry: `canonical_model`, which names a model the same way on every provider, each request's cost and context window size, and an event for plugins that don't load",
+      "lines": [
+        99
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 790,
+      "id": "CC-129-3835438ef6",
+      "version": "2.1.129",
+      "official": "The `claude_code.pull_request.count` OTel metric now counts PRs/MRs created via MCP tools, not just shell commands",
+      "lines": [
+        9967
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 957,
+      "id": "CC-139-01868c89cd",
+      "version": "2.1.139",
+      "official": "Fixed `claude_code.active_time.total` OpenTelemetry metric not being emitted in `--print` mode",
+      "lines": [
+        9834
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1237,
+      "id": "CC-152-a27f909b48",
+      "version": "2.1.152",
+      "official": "Added the session entrypoint as an OpenTelemetry metric attribute (`app.entrypoint`, opt-in via `OTEL_METRICS_INCLUDE_ENTRYPOINT=true`)",
+      "lines": [
+        9475
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1396,
+      "id": "CC-161-65cdb58a62",
+      "version": "2.1.161",
+      "official": "`OTEL_RESOURCE_ATTRIBUTES` values are now included as labels on metric datapoints, so you can slice usage metrics by custom dimensions like team or repo",
+      "lines": [
+        9270
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1523,
+      "id": "CC-172-1bd6fd93df",
+      "version": "2.1.172",
+      "official": "Added `model` attribute to the `claude_code.lines_of_code.count` OTEL metric",
+      "lines": [
+        9110
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2246,
+      "id": "CC-216-7a15b42320",
+      "version": "2.1.216",
+      "official": "Fixed the Prometheus metrics endpoint (`OTEL_METRICS_EXPORTER=prometheus`) emitting invalid `# UNIT` lines",
+      "lines": [
+        8311
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6466,
+      "id": "CC-319-3a20ba491f",
+      "version": "2.1.319",
+      "official": "Fixed the OpenTelemetry `claude_code.session.count` metric counting Agent SDK `prewarm()` processes that were never claimed; a pre-started process now counts once, when it is claimed",
+      "lines": [
+        3375
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6574,
+      "id": "CC-321-c2cdd4f089",
+      "version": "2.1.321",
+      "official": "Fixed OpenTelemetry repository attributes (`vcs.*`) missing from Claude Desktop sessions that start on a pre-started process",
+      "lines": [
+        3222
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6824,
+      "id": "CC-323-56d2424185",
+      "version": "2.1.323",
+      "official": "Fixed one malformed `OTEL_RESOURCE_ATTRIBUTES` entry dropping all of that variable's attributes from the OpenTelemetry resource; the others are now kept, and `/status` names the one left off",
+      "lines": [
+        3052
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7682,
+      "id": "CC-328-b76120d883",
+      "version": "2.1.328",
+      "official": "Fixed one malformed `OTEL_RESOURCE_ATTRIBUTES` entry dropping the variable's other labels from metric points, events, and spans. Now only that entry is left off",
+      "lines": [
+        2141
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8247,
+      "id": "CC-332-44c4943d9d",
+      "version": "2.1.332",
+      "official": "Changed the default OpenTelemetry `service.name` of desktop Code tab sessions to `claude-code-desktop`; update filters keyed on `claude-code`, or set `OTEL_SERVICE_NAME` to keep the old name",
+      "lines": [
+        1594
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9464,
+      "id": "CC-345-815f59b86d",
+      "version": "2.1.345",
+      "official": "Fixed OpenTelemetry's active time counting the time that a computer slept during a reply (anthropics/claude-code#109242)",
+      "lines": [
+        137
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2156,
+      "id": "CC-212-f8d2abefbf",
+      "version": "2.1.212",
+      "official": "Fixed OpenTelemetry HTTP exports being rejected with 411/400 by Azure Monitor and other endpoints that don't accept chunked transfer encoding",
+      "lines": [
+        8413
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2508,
+      "id": "CC-229-2d07f8a44d",
+      "version": "2.1.229",
+      "official": "Fixed OpenTelemetry export from Claude Desktop sessions being rejected by the Desktop-managed gateway when that gateway is also the telemetry endpoint",
+      "lines": [
+        8006
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6293,
+      "id": "CC-317-cafc59cb5d",
+      "version": "2.1.317",
+      "official": "Fixed OpenTelemetry exports to an `https://` endpoint through a proxy never being sent when they started while another export was still in progress",
+      "lines": [
+        3594
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6294,
+      "id": "CC-317-2f5e5356ce",
+      "version": "2.1.317",
+      "official": "Fixed a flood of connection attempts to a proxy that blocks (HTTP 403) OpenTelemetry exports to an `http://` endpoint",
+      "lines": [
+        3595
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6295,
+      "id": "CC-317-663df9e595",
+      "version": "2.1.317",
+      "official": "Fixed OpenTelemetry exports hanging indefinitely behind a proxy that never answers; they now time out after 10 seconds, or `OTEL_EXPORTER_OTLP_TIMEOUT` up to 30 seconds",
+      "lines": [
+        3596
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6822,
+      "id": "CC-323-ec3cb9cb53",
+      "version": "2.1.323",
+      "official": "Fixed OpenTelemetry export failing silently when an `otlp` exporter had an endpoint but no `OTEL_EXPORTER_OTLP_PROTOCOL`: it now defaults to `http/protobuf`",
+      "lines": [
+        3050
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6823,
+      "id": "CC-323-f57eb2aaab",
+      "version": "2.1.323",
+      "official": "Fixed OpenTelemetry export to the default `localhost:4318` endpoint going through a configured proxy",
+      "lines": [
+        3051
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6826,
+      "id": "CC-323-e02ce6834d",
+      "version": "2.1.323",
+      "official": "Fixed OpenTelemetry exports failing when a proxy took over 10 seconds to reach the collector; it now has 25 seconds, also the most that `OTEL_EXPORTER_OTLP_TIMEOUT` can allow (previously 30)",
+      "lines": [
+        3054
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8585,
+      "id": "CC-334-eb65be6bb7",
+      "version": "2.1.334",
+      "official": "Fixed OTLP/HTTP exports in Claude Desktop sessions still sending an expired sign-in token after the token was renewed",
+      "lines": [
+        960
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1206,
+      "id": "CC-149-c837de2648",
+      "version": "2.1.149",
+      "official": "Fixed `otelHeadersHelper` failing silently when the script path contains spaces; helper failures are now reported in `/doctor` and the debug log",
+      "lines": [
+        9510
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2269,
+      "id": "CC-217-609e4d010f",
+      "version": "2.1.217",
+      "official": "Fixed managed settings that set `OTEL_EXPORTER_OTLP_ENDPOINT` not governing all signals — lower-scope signal-specific overrides no longer redirect telemetry away from the managed endpoint",
+      "lines": [
+        8271
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3002,
+      "id": "CC-251-97d9244b93",
+      "version": "2.1.251",
+      "official": "Fixed project settings being able to enable detailed beta tracing or raw API body logging, and a lower-scope beta tracing endpoint bypassing an OTLP collector pinned by managed settings or a host app",
+      "lines": [
+        7388
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3830,
+      "id": "CC-275-6e70ea667d",
+      "version": "2.1.275",
+      "official": "Added a startup warning when a configured `otelHeadersHelper` fails, so sessions that silently export no telemetry are noticed",
+      "lines": [
+        6385
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7602,
+      "id": "CC-328-4487b2fcd8",
+      "version": "2.1.328",
+      "official": "Added a notice in `/status` and `claude doctor` when an OpenTelemetry exporter has no endpoint and its data would likely be lost",
+      "lines": [
+        2061
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5864,
+      "id": "CC-307-78a2e9e4e9",
+      "version": "2.1.307",
+      "official": "Added the `claude_code.safety_event` OpenTelemetry event for each tool call a permission rule, auto mode, a safety check, a hook or the sandbox stopped, prompted or sent back",
+      "lines": [
+        4074
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6098,
+      "id": "CC-312-3bef7dead6",
+      "version": "2.1.312",
+      "official": "Changed Claude Code to stop sending the `claude_code.safety_event` OpenTelemetry event",
+      "lines": [
+        3845
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 856,
+      "id": "CC-136-ae5c21030d",
+      "version": "2.1.136",
+      "official": "Added `CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL` to re-enable the session quality survey for enterprises capturing responses through OpenTelemetry",
+      "lines": [
+        9848
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6255,
+      "id": "CC-317-d5af0bdb1a",
+      "version": "2.1.317",
+      "official": "Added `anthropic.plan`, `anthropic.seat_type`, `anthropic.provider` and `anthropic.custom_base_url` to OTel metrics, events and spans",
+      "lines": [
+        3556
+      ],
+      "status": "待迁移（第二批）"
+    }
+  ],
+  "sessions": {
+    "ledger-wake": {
+      "346-baseline": {
+        "first": [
+          "false",
+          "true",
+          "true"
+        ],
+        "both": [
+          "false",
+          "true",
+          "true",
+          "false",
+          "true",
+          "true"
+        ],
+        "seen": [
+          [],
+          [
+            "WAKE_TEST_1"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3",
+            "WAKE_TEST_4"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3",
+            "WAKE_TEST_4",
+            "WAKE_TEST_5"
+          ]
+        ]
+      },
+      "moss-baseline": {
+        "first": [
+          "false",
+          "false",
+          "false",
+          "false",
+          "false",
+          "false",
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "both": [
+          "false",
+          "false",
+          "false",
+          "false",
+          "false",
+          "false",
+          "false",
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "seen": [
+          [],
+          [
+            "WAKE_TEST_1"
+          ],
+          [
+            "WAKE_TEST_1"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3",
+            "WAKE_TEST_4"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3",
+            "WAKE_TEST_4"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3",
+            "WAKE_TEST_4",
+            "WAKE_TEST_5"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3",
+            "WAKE_TEST_4",
+            "WAKE_TEST_5"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3",
+            "WAKE_TEST_4",
+            "WAKE_TEST_5",
+            "WAKE_TEST_6"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3",
+            "WAKE_TEST_4",
+            "WAKE_TEST_5",
+            "WAKE_TEST_6"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3",
+            "WAKE_TEST_4",
+            "WAKE_TEST_5",
+            "WAKE_TEST_6",
+            "WAKE_TEST_7"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3",
+            "WAKE_TEST_4",
+            "WAKE_TEST_5",
+            "WAKE_TEST_6",
+            "WAKE_TEST_7"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3",
+            "WAKE_TEST_4",
+            "WAKE_TEST_5",
+            "WAKE_TEST_6",
+            "WAKE_TEST_7",
+            "WAKE_TEST_8"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3",
+            "WAKE_TEST_4",
+            "WAKE_TEST_5",
+            "WAKE_TEST_6",
+            "WAKE_TEST_7",
+            "WAKE_TEST_8"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3",
+            "WAKE_TEST_4",
+            "WAKE_TEST_5",
+            "WAKE_TEST_6",
+            "WAKE_TEST_7",
+            "WAKE_TEST_8",
+            "WAKE_TEST_9"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3",
+            "WAKE_TEST_4",
+            "WAKE_TEST_5",
+            "WAKE_TEST_6",
+            "WAKE_TEST_7",
+            "WAKE_TEST_8",
+            "WAKE_TEST_9"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3",
+            "WAKE_TEST_4",
+            "WAKE_TEST_5",
+            "WAKE_TEST_6",
+            "WAKE_TEST_7",
+            "WAKE_TEST_8",
+            "WAKE_TEST_9"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3",
+            "WAKE_TEST_4",
+            "WAKE_TEST_5",
+            "WAKE_TEST_6",
+            "WAKE_TEST_7",
+            "WAKE_TEST_8",
+            "WAKE_TEST_9"
+          ]
+        ]
+      },
+      "moss-notice": {
+        "first": [
+          "false",
+          "true",
+          "true"
+        ],
+        "both": [
+          "false",
+          "true",
+          "true",
+          "false",
+          "true",
+          "true"
+        ],
+        "seen": [
+          [],
+          [
+            "WAKE_TEST_1"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3",
+            "WAKE_TEST_4"
+          ],
+          [
+            "WAKE_TEST_1",
+            "WAKE_TEST_2",
+            "WAKE_TEST_3",
+            "WAKE_TEST_4",
+            "WAKE_TEST_5"
+          ]
+        ]
+      }
+    },
+    "ledger-otel-env": {
+      "346-edge": {
+        "ordinary": {
+          "exit": 0,
+          "seen": [
+            "TRACEPARENT",
+            "NORMAL_FIXTURE",
+            "OTEL",
+            "PROFILE_OTEL_URL",
+            "OTEL-LOG-TOOL",
+            "INPUT_INPUT_OTEL_X",
+            "ANT_OTEL_FIXTURE",
+            "INPUT_ANT_OTEL_X",
+            "OTELISH_TEST"
+          ]
+        },
+        "scrub": {
+          "exit": 0,
+          "seen": [
+            "TRACEPARENT",
+            "NORMAL_FIXTURE",
+            "OTEL",
+            "PROFILE_OTEL_URL",
+            "OTEL-LOG-TOOL",
+            "INPUT_INPUT_OTEL_X",
+            "ANT_OTEL_FIXTURE",
+            "INPUT_ANT_OTEL_X",
+            "OTELISH_TEST"
+          ]
+        },
+        "project": {
+          "exit": 0,
+          "seen": [
+            "TRACEPARENT",
+            "NORMAL_FIXTURE",
+            "OTEL",
+            "PROFILE_OTEL_URL",
+            "OTEL-LOG-TOOL",
+            "INPUT_INPUT_OTEL_X",
+            "ANT_OTEL_FIXTURE",
+            "INPUT_ANT_OTEL_X",
+            "OTELISH_TEST"
+          ]
+        },
+        "explicit": {
+          "exit": 0,
+          "seen": [
+            "TRACEPARENT",
+            "NORMAL_FIXTURE",
+            "OTEL",
+            "PROFILE_OTEL_URL",
+            "OTEL-LOG-TOOL",
+            "INPUT_INPUT_OTEL_X",
+            "ANT_OTEL_FIXTURE",
+            "INPUT_ANT_OTEL_X",
+            "OTELISH_TEST"
+          ]
+        },
+        "user": {
+          "exit": 0,
+          "seen": [
+            "TRACEPARENT",
+            "NORMAL_FIXTURE",
+            "OTEL",
+            "PROFILE_OTEL_URL",
+            "OTEL-LOG-TOOL",
+            "INPUT_INPUT_OTEL_X",
+            "ANT_OTEL_FIXTURE",
+            "INPUT_ANT_OTEL_X",
+            "OTELISH_TEST"
+          ]
+        }
+      },
+      "moss-baseline": {
+        "ordinary": {
+          "exit": 0,
+          "seen": [
+            "OTEL_EXPORTER_OTLP_ENDPOINT",
+            "OTEL_SERVICE_NAME",
+            "OTEL_LOG_TOOL_DETAILS",
+            "OTEL_CUSTOM_FIXTURE",
+            "INPUT_OTEL_CUSTOM_FIXTURE",
+            "otel_lower_case",
+            "TRACEPARENT",
+            "NORMAL_FIXTURE"
+          ]
+        },
+        "scrub": {
+          "exit": 0,
+          "seen": [
+            "OTEL_EXPORTER_OTLP_ENDPOINT",
+            "OTEL_SERVICE_NAME",
+            "OTEL_LOG_TOOL_DETAILS",
+            "OTEL_CUSTOM_FIXTURE",
+            "INPUT_OTEL_CUSTOM_FIXTURE",
+            "otel_lower_case",
+            "TRACEPARENT",
+            "NORMAL_FIXTURE"
+          ]
+        },
+        "project": {
+          "exit": 0,
+          "seen": [
+            "OTEL_EXPORTER_OTLP_ENDPOINT",
+            "OTEL_SERVICE_NAME",
+            "OTEL_LOG_TOOL_DETAILS",
+            "OTEL_CUSTOM_FIXTURE",
+            "INPUT_OTEL_CUSTOM_FIXTURE",
+            "otel_lower_case",
+            "TRACEPARENT",
+            "NORMAL_FIXTURE"
+          ]
+        },
+        "explicit": {
+          "exit": 0,
+          "seen": [
+            "OTEL_EXPORTER_OTLP_ENDPOINT",
+            "OTEL_SERVICE_NAME",
+            "OTEL_LOG_TOOL_DETAILS",
+            "OTEL_CUSTOM_FIXTURE",
+            "INPUT_OTEL_CUSTOM_FIXTURE",
+            "otel_lower_case",
+            "TRACEPARENT",
+            "NORMAL_FIXTURE"
+          ]
+        },
+        "user": {
+          "exit": 0,
+          "seen": [
+            "OTEL_EXPORTER_OTLP_ENDPOINT",
+            "OTEL_SERVICE_NAME",
+            "OTEL_LOG_TOOL_DETAILS",
+            "OTEL_CUSTOM_FIXTURE",
+            "INPUT_OTEL_CUSTOM_FIXTURE",
+            "otel_lower_case",
+            "TRACEPARENT",
+            "NORMAL_FIXTURE"
+          ]
+        }
+      },
+      "moss-edge": {
+        "ordinary": {
+          "exit": 0,
+          "seen": [
+            "TRACEPARENT",
+            "NORMAL_FIXTURE",
+            "OTEL",
+            "PROFILE_OTEL_URL",
+            "OTEL-LOG-TOOL",
+            "INPUT_INPUT_OTEL_X",
+            "ANT_OTEL_FIXTURE",
+            "INPUT_ANT_OTEL_X",
+            "OTELISH_TEST"
+          ]
+        },
+        "scrub": {
+          "exit": 0,
+          "seen": [
+            "TRACEPARENT",
+            "NORMAL_FIXTURE",
+            "OTEL",
+            "PROFILE_OTEL_URL",
+            "OTEL-LOG-TOOL",
+            "INPUT_INPUT_OTEL_X",
+            "ANT_OTEL_FIXTURE",
+            "INPUT_ANT_OTEL_X",
+            "OTELISH_TEST"
+          ]
+        },
+        "project": {
+          "exit": 0,
+          "seen": [
+            "TRACEPARENT",
+            "NORMAL_FIXTURE",
+            "OTEL",
+            "PROFILE_OTEL_URL",
+            "OTEL-LOG-TOOL",
+            "INPUT_INPUT_OTEL_X",
+            "ANT_OTEL_FIXTURE",
+            "INPUT_ANT_OTEL_X",
+            "OTELISH_TEST"
+          ]
+        },
+        "explicit": {
+          "exit": 0,
+          "seen": [
+            "TRACEPARENT",
+            "NORMAL_FIXTURE",
+            "OTEL",
+            "PROFILE_OTEL_URL",
+            "OTEL-LOG-TOOL",
+            "INPUT_INPUT_OTEL_X",
+            "ANT_OTEL_FIXTURE",
+            "INPUT_ANT_OTEL_X",
+            "OTELISH_TEST"
+          ]
+        },
+        "user": {
+          "exit": 0,
+          "seen": [
+            "TRACEPARENT",
+            "NORMAL_FIXTURE",
+            "OTEL",
+            "PROFILE_OTEL_URL",
+            "OTEL-LOG-TOOL",
+            "INPUT_INPUT_OTEL_X",
+            "ANT_OTEL_FIXTURE",
+            "INPUT_ANT_OTEL_X",
+            "OTELISH_TEST"
+          ]
+        }
+      }
+    },
+    "telemetry": {
+      "revision": "9568386b",
+      "tracing": "src/utils/telemetry/sessionTracing.ts",
+      "events": "src/services/analytics/index.ts"
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
