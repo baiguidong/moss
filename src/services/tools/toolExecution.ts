@@ -357,6 +357,15 @@ export async function* runToolUse(
     runToolUseImpl(toolUse, assistantMessage, canUseTool, toolUseContext))
 }
 
+function isValidToolUseId(id: unknown): boolean {
+  if (typeof id !== 'string' || id === '') return false
+  if (id.endsWith(':inner') || id.includes(':preamble-')) return false
+  // The bare names and their underscored variants identify internal calls.
+  return !['toolu_plugin_', 'toolu_mcp_call_', 'confirm_'].some(prefix =>
+    `${id}_`.startsWith(prefix),
+  )
+}
+
 async function* runToolUseImpl(
   toolUse: ToolUseBlock,
   assistantMessage: AssistantMessage,
@@ -427,6 +436,23 @@ async function* runToolUseImpl(
           },
         ],
         toolUseResult: `Error: No such tool available: ${toolName}`,
+        sourceToolAssistantUUID: assistantMessage.uuid,
+      }),
+    }
+    return
+  }
+
+  if (!isValidToolUseId(toolUse.id)) {
+    const reason = 'Error: this call did not run. It came with no tool_use id, or with one that Moss keeps for its own calls.'
+    yield {
+      message: createUserMessage({
+        content: [{
+          type: 'tool_result',
+          content: `<tool_use_error>${reason}</tool_use_error>`,
+          is_error: true,
+          tool_use_id: toolUse.id,
+        }],
+        toolUseResult: reason,
         sourceToolAssistantUUID: assistantMessage.uuid,
       }),
     }

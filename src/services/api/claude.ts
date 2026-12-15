@@ -1909,6 +1909,9 @@ async function* queryModel(
           case 'content_block_start':
             switch (part.content_block.type) {
               case 'tool_use':
+                if (!('id' in part.content_block)) {
+                  throw new Error('Streamed tool_use block is missing its id')
+                }
                 contentBlocks[part.index] = {
                   ...part.content_block,
                   input: '',

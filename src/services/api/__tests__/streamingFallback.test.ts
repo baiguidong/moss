@@ -125,6 +125,16 @@ async function runQuery(
 
 describe('independent stream recovery policy', () => {
   const stop = { type: 'content_block_stop', index: 0 }
+  test('a missing tool id triggers recovery before emitting an unpairable tool call', async () => {
+    const result = await runQuery({}, sse([
+      messageStart,
+      { ...toolStart, content_block: { type: 'tool_use', name: 'Read', input: {} } },
+      toolInput, stop, { type: 'message_stop' },
+    ]))
+    expect(result.fallbacks).toBe(1)
+    expect(result.assistants).toHaveLength(1)
+    expect(result.assistants[0]?.message.content).toEqual(responseMessage.content)
+  })
   const text = [
     messageStart,
     { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } },
