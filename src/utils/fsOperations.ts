@@ -18,7 +18,10 @@ import { slowLogging } from './slowOperations.js'
 export const MAX_UNSIZED_FILE_BYTES = 10 * 1024 * 1024
 
 // Some virtual files report zero bytes but produce data until the reader stops.
-function readRegularFileBytesSync(path: string): Buffer {
+function readRegularFileBytesSync(path: string, maxBytes?: number): Buffer {
+  if (maxBytes !== undefined && (!Number.isSafeInteger(maxBytes) || maxBytes < 0)) {
+    throw new Error('Invalid file byte limit')
+  }
   const fd = fs.openSync(path, fs.constants.O_RDONLY | fs.constants.O_NONBLOCK)
   try {
     const stat = fs.fstatSync(fd)
@@ -31,19 +34,22 @@ function readRegularFileBytesSync(path: string): Buffer {
         code: directory ? 'EISDIR' : 'ERR_NOT_REGULAR_FILE',
       })
     }
-    if (stat.size !== 0) return fs.readFileSync(fd)
+    if (maxBytes === undefined && stat.size !== 0) return fs.readFileSync(fd)
+    const limit = maxBytes ?? MAX_UNSIZED_FILE_BYTES
+    const overflow = (size: number) => Object.assign(new Error('File exceeds maxBytes limit'), {
+      path, code: 'ERR_FILE_TOO_LARGE', maxBytes: limit, size,
+    })
+    if (stat.size > limit) throw overflow(stat.size)
     let total = 0
     const chunks: Buffer[] = []
-    while (total <= MAX_UNSIZED_FILE_BYTES) {
-      const chunk = Buffer.allocUnsafe(Math.min(65536, MAX_UNSIZED_FILE_BYTES + 8 - total))
+    while (total <= limit) {
+      const chunk = Buffer.allocUnsafe(Math.min(65536, limit + 1 - total))
       const count = fs.readSync(fd, chunk, 0, chunk.length, null)
       if (!count) return Buffer.concat(chunks, total)
       total += count
       chunks.push(chunk.subarray(0, count))
     }
-    throw Object.assign(new Error('File exceeds maxBytes limit'), {
-      path, code: 'ERR_FILE_TOO_LARGE', maxBytes: MAX_UNSIZED_FILE_BYTES, size: total,
-    })
+    throw overflow(total)
   } finally {
     fs.closeSync(fd)
   }
@@ -93,7 +99,7 @@ export type FsOperations = {
     },
   ): string
   /** Reads raw file bytes as Buffer */
-  readFileBytesSync(path: string, options?: { regularFileOnly: boolean }): Buffer
+  readFileBytesSync(path: string, options?: { regularFileOnly: boolean; maxBytes?: number }): Buffer
   /** Reads specified number of bytes from file start */
   readSync(
     path: string,
@@ -483,7 +489,9 @@ export const NodeFsOperations: FsOperations = {
 
   readFileBytesSync(fsPath, options) {
     using _ = slowLogging`fs.readFileBytesSync(${fsPath})`
-    if (options?.regularFileOnly) return readRegularFileBytesSync(fsPath)
+    if (options?.regularFileOnly || options?.maxBytes !== undefined) {
+      return readRegularFileBytesSync(fsPath, options.maxBytes)
+    }
     return fs.readFileSync(fsPath)
   },
 

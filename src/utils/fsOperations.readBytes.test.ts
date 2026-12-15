@@ -26,6 +26,26 @@ test('bounded byte reads accept the exact limit and reject overflow instead of r
   expect(await getFsImplementation().readFileBytes(empty.file, 0)).toEqual(Buffer.alloc(0))
 })
 
+test('sync settings reads enforce both the reported and actual byte limit', async () => {
+  const { file } = await fixture('{}')
+  const read = (maxBytes: number) => getFsImplementation().readFileBytesSync(file, {
+    regularFileOnly: true, maxBytes,
+  })
+  expect(read(2)).toEqual(Buffer.from('{}'))
+  expect(() => read(1)).toThrow('File exceeds maxBytes limit')
+  const stat = fs.fstatSync
+  const mock = spyOn(fs, 'fstatSync').mockImplementation(((fd: number) => {
+    const info = stat(fd)
+    fs.appendFileSync(file, ' ')
+    return info
+  }) as typeof fs.fstatSync)
+  try {
+    expect(() => read(2)).toThrow('File exceeds maxBytes limit')
+  } finally {
+    mock.mockRestore()
+  }
+})
+
 test('reads are bounded even when the file grows after fstat', async () => {
   const { file } = await fixture('a')
   const originalOpen = fsp.open
@@ -94,5 +114,8 @@ test.skipIf(process.platform === 'win32')('a FIFO does not block the bounded rea
   const fifo = join(root, 'pipe')
   const child = Bun.spawn(['mkfifo', fifo], { stdout: 'ignore', stderr: 'pipe' })
   expect(await child.exited).toBe(0)
+  expect(() => getFsImplementation().readFileBytesSync(fifo, {
+    regularFileOnly: true, maxBytes: 10,
+  })).toThrow('Not a regular file')
   await expect(getFsImplementation().readFileBytes(fifo, 10)).rejects.toThrow('non-regular file')
 }, 2000)

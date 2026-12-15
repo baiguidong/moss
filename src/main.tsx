@@ -300,10 +300,19 @@ function loadSettingsFromFlag(settingsFile: string): void {
         resolvedPath: resolvedSettingsPath
       } = safeResolvePath(getFsImplementation(), settingsFile);
       try {
-        readFileSync(resolvedSettingsPath, 'utf8');
+        getFsImplementation().readFileBytesSync(resolvedSettingsPath, { regularFileOnly: true, maxBytes: 2 * 1024 * 1024 });
       } catch (e) {
         if (isENOENT(e)) {
           process.stderr.write(chalk.red(`Error: Settings file not found: ${resolvedSettingsPath}\n`));
+          process.exit(1);
+        }
+        const code = getErrnoCode(e);
+        if (code === 'ERR_FILE_TOO_LARGE') {
+          process.stderr.write(chalk.red(`Error: Settings file exceeds the 2MiB limit: ${resolve(settingsFile)}\n`));
+          process.exit(1);
+        }
+        if (code === 'ERR_NOT_REGULAR_FILE' || code === 'EISDIR') {
+          process.stderr.write(chalk.red(`Error: Cannot use settings file (${errorMessage(e)}): ${resolve(settingsFile)}\n`));
           process.exit(1);
         }
         throw e;
