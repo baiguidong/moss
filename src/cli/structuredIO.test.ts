@@ -2,6 +2,19 @@ import { expect, test } from 'bun:test'
 import { StructuredIO } from './structuredIO.js'
 import { SDKControlResponseSchema } from '../entrypoints/sdk/controlSchemas.js'
 
+test('malformed stream input reports the type and size without echoing the payload', () => {
+  const line = '{"type":"user","text":"PRIVATE_FIXTURE",'
+  const child = Bun.spawnSync([process.execPath, '-e', `
+    import { StructuredIO } from './structuredIO.ts'
+    async function* input() { yield ${JSON.stringify(line)} }
+    await new StructuredIO(input()).structuredInput.next()
+  `], { cwd: import.meta.dir })
+  expect(child.exitCode).toBe(1)
+  expect(child.stderr.toString().trim()).toBe(
+    `Error parsing streaming input line (type=user, ${line.length} chars): SyntaxError`,
+  )
+})
+
 test('model error responses preserve the request, rejection code and unchanged model', () => {
   const reply = {
     type: 'control_response',

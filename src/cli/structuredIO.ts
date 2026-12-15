@@ -401,8 +401,11 @@ export class StructuredIO {
       }
       return message
     } catch (error) {
+      // Both the raw line and the parser's error message may contain secrets.
+      const type = /"type"\s*:\s*"([\w-]{1,40})"/.exec(line)?.[1] ?? 'unknown'
+      const kind = error instanceof Error ? error.name : typeof error
       // biome-ignore lint/suspicious/noConsole:: intentional console output
-      console.error(`Error parsing streaming input line: ${line}: ${error}`)
+      console.error(`Error parsing streaming input line (type=${type}, ${line.length} chars): ${kind}`)
       // eslint-disable-next-line custom-rules/no-process-exit
       process.exit(1)
     }
