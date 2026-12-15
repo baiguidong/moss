@@ -193,13 +193,21 @@ export const FileEditTool = buildTool({
 
     // Prevent OOM on multi-GB files.
     try {
-      const { size } = await fs.stat(fullFilePath)
+      const stats = await fs.stat(fullFilePath)
+      const { size } = stats
       if (size > MAX_EDIT_FILE_SIZE) {
         return {
           result: false,
           behavior: 'ask',
           message: `File is too large to edit (${formatFileSize(size)}). Maximum editable file size is ${formatFileSize(MAX_EDIT_FILE_SIZE)}.`,
           errorCode: 10,
+        }
+      }
+      if (!stats.isFile() && !stats.isDirectory()) {
+        return {
+          result: false,
+          message: `${file_path} exists but is not a regular file (a device, FIFO or socket). Edit only changes regular files.`,
+          errorCode: 16,
         }
       }
     } catch (e) {

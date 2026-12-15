@@ -64,6 +64,16 @@ export function readFileSyncWithMetadata(filePath: string, intent?: 'edit' | 'wr
     logForDebugging(`Reading through symlink: ${filePath} -> ${resolvedPath}`)
   }
 
+  // The target can change while an edit is waiting for approval.
+  if (intent) {
+    const stats = fs.statSync(resolvedPath)
+    if (!stats.isFile() && !stats.isDirectory()) {
+      throw Object.assign(new Error('Not a regular file (device, FIFO, or socket)'), {
+        code: 'ERR_NOT_REGULAR_FILE',
+        path: filePath,
+      })
+    }
+  }
   const bytes = fs.readFileBytesSync(resolvedPath)
   const encoding = textFileEncoding(bytes)
   if (intent) assertWritableText(bytes, encoding, intent)
