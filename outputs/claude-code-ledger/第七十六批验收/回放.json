@@ -1,0 +1,1046 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 237,
+      "id": "CC-97-63d9c84e36",
+      "version": "2.1.97",
+      "official": "Improved context-low warning to show as a transient footer notification instead of a persistent row",
+      "lines": [
+        10653
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 437,
+      "id": "CC-111-e36a186410",
+      "version": "2.1.111",
+      "official": "Transcript view footer now shows `[` (dump to scrollback) and `v` (open in editor) shortcuts",
+      "lines": [
+        10371
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 813,
+      "id": "CC-132-ea742a5314",
+      "version": "2.1.132",
+      "official": "Added a \"Pasting…\" footer hint while a Ctrl+V image paste is being read from the clipboard",
+      "lines": [
+        9925
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1155,
+      "id": "CC-145-e15b22ae1e",
+      "version": "2.1.145",
+      "official": "Fixed the PR badge in the footer not updating immediately after `gh pr create` and other PR-state-changing commands run in-session",
+      "lines": [
+        9582
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1618,
+      "id": "CC-179-2591425997",
+      "version": "2.1.179",
+      "official": "Fixed clicking the prompt input not returning focus from the subagent/footer panel",
+      "lines": [
+        9024
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1627,
+      "id": "CC-181-bd043fbc4e",
+      "version": "2.1.181",
+      "official": "Improved the subagent panel: idle subagents auto-hide after 30s, the list caps at 5 rows with scroll hints, and keyboard hints now show in the footer",
+      "lines": [
+        8982
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1901,
+      "id": "CC-203-9a8a8c36ec",
+      "version": "2.1.203",
+      "official": "Added a grey ⏸ badge to the footer when in manual permission mode, making the active mode always visible",
+      "lines": [
+        8651
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2086,
+      "id": "CC-210-8d94aa8308",
+      "version": "2.1.210",
+      "official": "The agents footer hint now shows how many background agents are waiting on your input, with a brief color emphasis when the count changes",
+      "lines": [
+        8504
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2152,
+      "id": "CC-212-852de20edc",
+      "version": "2.1.212",
+      "official": "Fixed the plan-approval dialog footer splitting \"ctrl+g to edit in <editor>\" apart when the file path is long",
+      "lines": [
+        8409
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2166,
+      "id": "CC-212-a75fa8759d",
+      "version": "2.1.212",
+      "official": "Changed the `←` footer hint to pulse `N done` for a moment when a background agent finishes while nothing needs your input",
+      "lines": [
+        8423
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2561,
+      "id": "CC-232-88a0ea43ed",
+      "version": "2.1.232",
+      "official": "Updated agent panel: completed subagents hide immediately with a `/tasks` footer hint, and the \"↓ N more\" overflow indicator moved left for visibility",
+      "lines": [
+        7970
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2688,
+      "id": "CC-236-8f082835e2",
+      "version": "2.1.236",
+      "official": "Aligned the session title chip on the prompt border with the footer's right edge",
+      "lines": [
+        7825
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2689,
+      "id": "CC-236-da8eedb088",
+      "version": "2.1.236",
+      "official": "Right-aligned footer items (goal indicator, session state, background agent status) and truncated notices now share a consistent right margin with the rest of the prompt area",
+      "lines": [
+        7826
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2942,
+      "id": "CC-247-74c04755d2",
+      "version": "2.1.247",
+      "official": "Changed the prompt-footer PR badge to skip its GitHub re-check on terminal refocus when the last check is under a minute old",
+      "lines": [
+        7540
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2986,
+      "id": "CC-248-96dfd4c194",
+      "version": "2.1.248",
+      "official": "Improved the prompt-footer PR badge to check GitHub less often while the pull request is unchanged; a push or a `gh pr` command still refreshes it right away",
+      "lines": [
+        7499
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4175,
+      "id": "CC-281-b77b681e88",
+      "version": "2.1.281",
+      "official": "Fixed the agent panel's footer hint ignoring keys rebound in `keybindings.json`, and showing a stray ` · ` when the stop-all-agents shortcut is unbound",
+      "lines": [
+        6072
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4176,
+      "id": "CC-281-f6b08486d4",
+      "version": "2.1.281",
+      "official": "Fixed the agent panel footer offering \"Enter to view\" and \"x to stop\" on the agent you are already viewing (where x types into its input), and \"Enter to view\" on the main row when main is already shown",
+      "lines": [
+        6073
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4289,
+      "id": "CC-282-756131bce5",
+      "version": "2.1.282",
+      "official": "Fixed the agent panel footer wrapping onto two lines with long rebound keys, and its \"Esc to collapse\" hint ignoring a rebound collapse key",
+      "lines": [
+        5939
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4290,
+      "id": "CC-282-322c3b4cff",
+      "version": "2.1.282",
+      "official": "Fixed a doubled ` · ` separator in the `/tasks` dialog footer when the stop-all-agents shortcut is unbound in `keybindings.json`",
+      "lines": [
+        5940
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5177,
+      "id": "CC-293-e51dd98f44",
+      "version": "2.1.293",
+      "official": "Fixed the footer's agents count disappearing after a momentary failure to read the sessions folder (for example, too many open files)",
+      "lines": [
+        4897
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5750,
+      "id": "CC-302-503b880f71",
+      "version": "2.1.302",
+      "official": "Changed the `← for agents` footer hint to hide 10 seconds after a session opens; the count of agents waiting on you still shows",
+      "lines": [
+        4280
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6156,
+      "id": "CC-314-83cb97367d",
+      "version": "2.1.314",
+      "official": "Fixed ↓ selecting footer items hidden by the ? help menu, the command list or a paste hint",
+      "lines": [
+        3753
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7072,
+      "id": "CC-326-94bac33a07",
+      "version": "2.1.326",
+      "official": "Added an `esc to stop` footer hint in a subagent's view where Esc would stop it",
+      "lines": [
+        2388
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7274,
+      "id": "CC-326-a14cd34721",
+      "version": "2.1.326",
+      "official": "Fixed the footer's PR badge showing the previous branch's pull request after switching branches",
+      "lines": [
+        2591
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7346,
+      "id": "CC-326-63e2bb82ff",
+      "version": "2.1.326",
+      "official": "Improved the footer after Ctrl+C stops background agents: it now offers `↓ to resume subagent` while a stopped subagent is listed",
+      "lines": [
+        2663
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7853,
+      "id": "CC-329-4785c65651",
+      "version": "2.1.329",
+      "official": "Changed the `/tasks` header and the footer's background count to one number covering shells, monitors, MCP calls, agents, workflows and scheduled tasks",
+      "lines": [
+        2035
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 901,
+      "id": "CC-136-7c15539395",
+      "version": "2.1.136",
+      "official": "Fixed keyboard shortcut hints not reflecting rebound keys from `keybindings.json`",
+      "lines": [
+        9893
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1835,
+      "id": "CC-198-4790460d73",
+      "version": "2.1.198",
+      "official": "Keyboard shortcut hints now show opt/cmd instead of alt/super when connected from a Mac over SSH",
+      "lines": [
+        8790
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4351,
+      "id": "CC-283-420a0d58f8",
+      "version": "2.1.283",
+      "official": "Fixed Claude's built-in keybindings guide saying chords time out after 1 second instead of 3, and calling `cmd` an alias of `meta`, which could produce `cmd+` shortcuts most terminals never send",
+      "lines": [
+        5834
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4353,
+      "id": "CC-283-dfb1c718c8",
+      "version": "2.1.283",
+      "official": "Fixed footer hints still saying \"Enter to view\" after `footer:openSelected` was rebound or unbound in `keybindings.json`",
+      "lines": [
+        5836
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6801,
+      "id": "CC-323-1a803a89f1",
+      "version": "2.1.323",
+      "official": "Fixed the Option-key hint appearing while typing ø or π inside words on Danish, Norwegian, Faroese and Greek keyboard layouts",
+      "lines": [
+        3029
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7291,
+      "id": "CC-326-9ea6a83ded",
+      "version": "2.1.326",
+      "official": "Fixed the \"Switch model?\" and \"Change effort level?\" questions showing no key hints",
+      "lines": [
+        2608
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7339,
+      "id": "CC-326-cee2e79ad4",
+      "version": "2.1.326",
+      "official": "Improved key hints in many dialogs and the `?` lists: they show the keys that work, in one order and wording, and fit narrow windows; deeper screens in `/hooks` and `/permissions` say Esc goes back",
+      "lines": [
+        2656
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7810,
+      "id": "CC-329-767fd806ad",
+      "version": "2.1.329",
+      "official": "Fixed key hints in permission prompts, questions, `/model` and `/rewind` ignoring `keybindings.json`",
+      "lines": [
+        1992
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9125,
+      "id": "CC-337-c933bf7a6f",
+      "version": "2.1.337",
+      "official": "Improved key hints in many dialogs: one order and wording, and the first Ctrl+C says what a second one does",
+      "lines": [
+        574
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9394,
+      "id": "CC-341-b54efa2c61",
+      "version": "2.1.341",
+      "official": "Changed key hints in dialogs to lower case, such as `enter to confirm`; update any scripts that look for the old text",
+      "lines": [
+        256
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 321,
+      "id": "CC-101-6425c85f73",
+      "version": "2.1.101",
+      "official": "Fixed custom keybindings (`~/.claude/keybindings.json`) not loading on Bedrock, Vertex, and other third-party providers",
+      "lines": [
+        10545
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 359,
+      "id": "CC-105-75dbf2ded1",
+      "version": "2.1.105",
+      "official": "Fixed malformed keybinding entry values in `keybindings.json` being silently loaded instead of rejected with a clear error",
+      "lines": [
+        10497
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 956,
+      "id": "CC-139-be935def98",
+      "version": "2.1.139",
+      "official": "Fixed keybindings using only the cmd/super/win modifier being flagged as unparseable",
+      "lines": [
+        9833
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1025,
+      "id": "CC-141-1648e60837",
+      "version": "2.1.141",
+      "official": "Fixed custom `voice:pushToTalk` keybindings and `\"space\": null` unbinds being silently ignored",
+      "lines": [
+        9759
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1289,
+      "id": "CC-153-6de6e8c0d1",
+      "version": "2.1.153",
+      "official": "If you customized the `modelPicker:setAsDefault` keybinding, rename it to `modelPicker:thisSessionOnly` in keybindings.json (the `d` action was replaced by `s`)",
+      "lines": [
+        9455
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2591,
+      "id": "CC-234-a25e7602bc",
+      "version": "2.1.234",
+      "official": "Added the `selection:clear` keybinding action, so a key can be bound to clear an in-app text selection; also works in the agents view",
+      "lines": [
+        7854
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2877,
+      "id": "CC-246-feb1c0d08a",
+      "version": "2.1.246",
+      "official": "Fixed a `keybindings.json` binding with an unknown action name silently deadening that key; it is now skipped so the default binding keeps working, and a warning is logged under `--debug`",
+      "lines": [
+        7572
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4352,
+      "id": "CC-283-e31a016663",
+      "version": "2.1.283",
+      "official": "Fixed `keybindings.json` silently accepting a misspelled modifier such as `ctl+k`; it now warns in the debug log and suggests the fix",
+      "lines": [
+        5835
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4429,
+      "id": "CC-284-06920fa8d8",
+      "version": "2.1.284",
+      "official": "Fixed `/keybindings` writing Backspace and Delete bindings for a footer action that does nothing into the generated `keybindings.json`",
+      "lines": [
+        5725
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5198,
+      "id": "CC-293-c981cd211a",
+      "version": "2.1.293",
+      "official": "Fixed keybindings.json checks: a lone \" \" (space key) is no longer reported as an error, and keys like \"ctrl+ k\" now get a warning",
+      "lines": [
+        4918
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6775,
+      "id": "CC-323-2c205397bd",
+      "version": "2.1.323",
+      "official": "Fixed a misspelled keybinding modifier, such as `ctl+k`, binding the bare key; the binding is now ignored",
+      "lines": [
+        3003
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8209,
+      "id": "CC-332-95c6d2fba4",
+      "version": "2.1.332",
+      "official": "Fixed unbinding a chord in `keybindings.json` still leaving its first key waiting for a second when it was spelled `meta` and bound as `alt`, or the reverse",
+      "lines": [
+        1556
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3952,
+      "id": "CC-277-c6c8895f17",
+      "version": "2.1.277",
+      "official": "Fixed Enter on a selected agent panel row doing nothing when `keybindings.json` rebinds Enter in the Chat context, for example to `chat:queueSubmit`",
+      "lines": [
+        6331
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4167,
+      "id": "CC-281-abb6016f66",
+      "version": "2.1.281",
+      "official": "Fixed Ctrl+C or Ctrl+D pressed twice quitting Claude Code instead of closing the dialog in the remaining dialogs and pickers, such as `/memory`, `/hooks`, `/mcp` (including a server's sign-in screen), `/export`, `/copy`, `/theme`, and `/teleport`'s uncommitted-changes and login prompts (where Esc also quit)",
+      "lines": [
+        6064
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4210,
+      "id": "CC-281-d7af6a4c73",
+      "version": "2.1.281",
+      "official": "Improved keyboard navigation in tabbed dialogs such as `/permissions` and `/usage`: ↑/↓ move focus between the tab row and the content, and a list responds to keys only while it has focus",
+      "lines": [
+        6107
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4211,
+      "id": "CC-281-81af586740",
+      "version": "2.1.281",
+      "official": "Improved `/help` and `/sandbox`: ←/→ and Tab switch tabs from inside a tab's list, and ↓ on an empty Custom commands tab in `/help` no longer leaves the keys stuck until Esc",
+      "lines": [
+        6108
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4386,
+      "id": "CC-283-86c72e882f",
+      "version": "2.1.283",
+      "official": "Changed `/rewind` and `/diff` lists to move on the same keybinding actions as every other list (`select:*`); `messageSelector:*`/`diff:*` rebinds still work",
+      "lines": [
+        5869
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4430,
+      "id": "CC-284-07f1cea694",
+      "version": "2.1.284",
+      "official": "Fixed a rebound agent panel close key (`footer:close`) typing \"x\" instead of itself on the row of the agent you're viewing",
+      "lines": [
+        5726
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9107,
+      "id": "CC-337-6b7da92887",
+      "version": "2.1.337",
+      "official": "Fixed Ctrl+C twice exiting Claude Code from the thinking mode picker instead of closing the picker",
+      "lines": [
+        556
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 595,
+      "id": "CC-119-d7393cb72c",
+      "version": "2.1.119",
+      "official": "Slash command picker now wraps long descriptions onto a second line instead of truncating",
+      "lines": [
+        10168
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 650,
+      "id": "CC-120-6e231c5f78",
+      "version": "2.1.120",
+      "official": "Fixed slash command picker jumping while typing, and improved highlight to only match contiguous substrings in blue",
+      "lines": [
+        10148
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 898,
+      "id": "CC-136-05c5e9479d",
+      "version": "2.1.136",
+      "official": "Fixed mid-input slash command autocomplete not working after an initial slash command",
+      "lines": [
+        9890
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1755,
+      "id": "CC-193-56778c3604",
+      "version": "2.1.193",
+      "official": "Added live file path autocomplete to bash mode (`!`)",
+      "lines": [
+        8850
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2261,
+      "id": "CC-217-3baa236f64",
+      "version": "2.1.217",
+      "official": "Added emoji shortcode autocomplete in the prompt input: type `:heart:` to insert ❤️, or `:hea` for suggestions — disable with the `emojiCompletionEnabled` setting",
+      "lines": [
+        8263
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2373,
+      "id": "CC-221-97e6bd5ce3",
+      "version": "2.1.221",
+      "official": "Changed emoji autocomplete to accept common alternate shortcodes like `:thumbsup:`, `:thumbsdown:`, and `:love:`",
+      "lines": [
+        8183
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2881,
+      "id": "CC-246-2408d46762",
+      "version": "2.1.246",
+      "official": "Fixed the `@` file picker staying open after the typed text stopped matching a real path",
+      "lines": [
+        7576
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3151,
+      "id": "CC-257-8b51befc48",
+      "version": "2.1.257",
+      "official": "Improved emoji autocomplete to accept the remaining GitHub/Slack shortcode aliases (`:satisfied:`, `:telephone:`, `:collision:`, …)",
+      "lines": [
+        7348
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 153,
+      "id": "CC-92-79a5c043e5",
+      "version": "2.1.92",
+      "official": "`/release-notes` is now an interactive version picker",
+      "lines": [
+        10697
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 866,
+      "id": "CC-136-966fffa13b",
+      "version": "2.1.136",
+      "official": "Improved visual consistency across slash command dialogs: standardized footer hints, dialog spacing, and arrow-key styling, and the dialog frame now appears immediately during loading instead of popping in after",
+      "lines": [
+        9858
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1663,
+      "id": "CC-183-c8c78c5360",
+      "version": "2.1.183",
+      "official": "Added `/config --help` to list all available shorthand keys for `/config key=value`",
+      "lines": [
+        8959
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4240,
+      "id": "CC-281-f73dee060d",
+      "version": "2.1.281",
+      "official": "Removed the leftover \"(removed)\" `/agents` entry from the command menu and `/help`; typing `/agents` still explains where the wizard went",
+      "lines": [
+        6137
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4367,
+      "id": "CC-283-3429716c6f",
+      "version": "2.1.283",
+      "official": "Improved `/tasks`: rows show a status icon, the name and whole facts, the title and key hints stay on screen with many tasks, and the list gains paging keys, the mouse wheel and clicks",
+      "lines": [
+        5850
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4368,
+      "id": "CC-283-9c946342f8",
+      "version": "2.1.283",
+      "official": "Improved lists in `/help`, `/hooks`, `/copy`, `/chrome`, `/memory`, `/ide`, `/release-notes`, `/rewind`, `/diff`, `/remote-env`, `/plugin` and other pickers with page keys, mouse wheel and clicks",
+      "lines": [
+        5851
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4428,
+      "id": "CC-284-1e55de0fc3",
+      "version": "2.1.284",
+      "official": "Fixed the `/model` picker showing \"+1 model\" below the list after scrolling to the last model; the count now covers only the models below the visible rows",
+      "lines": [
+        5724
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4669,
+      "id": "CC-286-e92f5203a0",
+      "version": "2.1.286",
+      "official": "Improved the output style picker: it now opens on your current style instead of Default, with each style's description on the line under its name; number keys no longer pick a style",
+      "lines": [
+        5515
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5877,
+      "id": "CC-307-344a627bdc",
+      "version": "2.1.307",
+      "official": "Fixed `/help` and the `/` command menu showing long model-facing descriptions for bundled skills such as `/claude-api` instead of their short descriptions",
+      "lines": [
+        4087
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6088,
+      "id": "CC-312-d8955f1fdc",
+      "version": "2.1.312",
+      "official": "Fixed `/verify` showing a long description meant for Claude in `/help` and the `/` command menu instead of a short one",
+      "lines": [
+        3835
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6173,
+      "id": "CC-314-0b55478bf7",
+      "version": "2.1.314",
+      "official": "Improved `/permissions` review tab, now called Recently blocked: the footer says what Esc will do with marked rows",
+      "lines": [
+        3770
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7338,
+      "id": "CC-326-93198506b0",
+      "version": "2.1.326",
+      "official": "Improved wording across the terminal: `/plugin`, `/mcp`, sign-in, setup, settings, the agent view, `/teleport`, Remote Control, update messages, spinner tips, `/powerup` and `claude --help`",
+      "lines": [
+        2655
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7352,
+      "id": "CC-326-940c9d2b0d",
+      "version": "2.1.326",
+      "official": "Improved alignment and spacing in `/btw`, `/help`, `/scroll-speed`, the settings error dialog and dialogs that suggest a plugin or setting",
+      "lines": [
+        2669
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8877,
+      "id": "CC-336-4fdcf5f51b",
+      "version": "2.1.336",
+      "official": "Added search to the command lists in `/help`, and changed search fields to one line instead of a box",
+      "lines": [
+        624
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 431,
+      "id": "CC-111-e2f90ead9f",
+      "version": "2.1.111",
+      "official": "Suggest the closest matching subcommand when `claude <word>` is invoked with a near-miss typo (e.g. `claude udpate` → \"Did you mean `claude update`?\")",
+      "lines": [
+        10365
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1704,
+      "id": "CC-186-719bce98d3",
+      "version": "2.1.186",
+      "official": "Improved `claude mcp get` and `claude mcp remove` to suggest the closest configured server name on a typo and truncate long server lists",
+      "lines": [
+        8942
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3031,
+      "id": "CC-251-1894f72245",
+      "version": "2.1.251",
+      "official": "Fixed `claude mcp add --header` and `claude mcp add-json` help text naming the wrong transports",
+      "lines": [
+        7417
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5599,
+      "id": "CC-300-40556f7ba2",
+      "version": "2.1.300",
+      "official": "Fixed `claude --help` naming a removed tool in its description of `--restricted`",
+      "lines": [
+        4379
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5786,
+      "id": "CC-304-a77e70ce94",
+      "version": "2.1.304",
+      "official": "Fixed `claude --help` text for `--tools`, `--resume`, `--debug`, `--json-schema`, `--disable-slash-commands`, `--system-prompt-snapshot` and `claude update` to match actual behavior",
+      "lines": [
+        4193
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6883,
+      "id": "CC-323-ffdb113bc8",
+      "version": "2.1.323",
+      "official": "Changed the `claude mcp add --help` example to a local command",
+      "lines": [
+        3111
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7409,
+      "id": "CC-326-6f9da41dfc",
+      "version": "2.1.326",
+      "official": "Changed the wording of some messages that `claude` subcommands print; JSON output is unchanged",
+      "lines": [
+        2726
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 155,
+      "id": "CC-92-d051853665",
+      "version": "2.1.92",
+      "official": "Pro users now see a footer hint when returning to a session after the prompt cache has expired, showing roughly how many tokens the next turn will send uncached",
+      "lines": [
+        10699
+      ],
+      "status": "范围外"
+    }
+  ],
+  "sessions": {
+    "base": "481659c4",
+    "groups": [
+      {
+        "name": "底栏提示",
+        "entry": {
+          "path": "src/components/PromptInput/PromptInputFooter.tsx",
+          "line": 52,
+          "needle": "function PromptInputFooter",
+          "sha256": "74695de9898c5eb8895c3f74e243142c03bea2b517d121e26d72b1a9d63ed4d4"
+        },
+        "review": "终端底栏独立于桌面输入区。第二批比对窄屏、焦点切换和状态提示。",
+        "rows": [
+          237,
+          437,
+          813,
+          1155,
+          1618,
+          1627,
+          1901,
+          2086,
+          2152,
+          2166,
+          2561,
+          2688,
+          2689,
+          2942,
+          2986,
+          4175,
+          4176,
+          4289,
+          4290,
+          5177,
+          5750,
+          6156,
+          7072,
+          7274,
+          7346,
+          7853
+        ]
+      },
+      {
+        "name": "终端键位显示",
+        "entry": {
+          "path": "src/keybindings/useShortcutDisplay.ts",
+          "line": 29,
+          "needle": "function useShortcutDisplay",
+          "sha256": "56fc898a683bde4ea452bb0969477b63aeb58e11094043480ae50aa8625e9f4a"
+        },
+        "review": "终端键位提示。第二批在默认和重绑环境检查显示与按键一致。",
+        "rows": [
+          901,
+          1835,
+          4351,
+          4353,
+          6801,
+          7291,
+          7339,
+          7810,
+          9125,
+          9394
+        ]
+      },
+      {
+        "name": "自定义快捷键",
+        "entry": {
+          "path": "src/keybindings/parser.ts",
+          "line": 13,
+          "needle": "function parseKeystroke",
+          "sha256": "606bfb927cd8caa502e6b7f27eb1397170f796c6362976c6c72d8d284af78f93"
+        },
+        "review": "终端 keybindings.json 的解析与提示。第二批用临时键位文件检查警告与实际绑定。",
+        "rows": [
+          321,
+          359,
+          956,
+          1025,
+          1289,
+          2591,
+          2877,
+          4352,
+          4429,
+          5198,
+          6775,
+          8209
+        ]
+      },
+      {
+        "name": "列表按键",
+        "entry": {
+          "path": "src/keybindings/resolver.ts",
+          "line": 32,
+          "needle": "function resolveKey",
+          "sha256": "be50c30006dd3cf92b87be4aec75a95b07d71c150d3df39287d9cf6d5ea69c79"
+        },
+        "review": "终端列表与对话框按键。第二批在 PTY 复测选择、焦点和退出。",
+        "rows": [
+          3952,
+          4167,
+          4210,
+          4211,
+          4386,
+          4430,
+          9107
+        ]
+      },
+      {
+        "name": "补全显示",
+        "entry": {
+          "path": "src/components/PromptInput/PromptInputFooterSuggestions.tsx",
+          "line": 213,
+          "needle": "function PromptInputFooterSuggestions",
+          "sha256": "151e6f095516d11ebb845e1b950cbbbc975ad99625ebfd6d35e9bb3a8d122f2a"
+        },
+        "review": "终端候选行独立绘制。第二批检查补全内容、换行与高亮。",
+        "rows": [
+          595,
+          650,
+          898,
+          1755,
+          2261,
+          2373,
+          2881,
+          3151
+        ]
+      },
+      {
+        "name": "帮助和对话框",
+        "entry": {
+          "path": "src/components/HelpV2/HelpV2.tsx",
+          "line": 20,
+          "needle": "function HelpV2",
+          "sha256": "7cfd18233c9e61164c61a6338d06318b979d528b0fe6277cd6febe88cf5890f0"
+        },
+        "review": "终端命令帮助或对话框呈现。第二批对照命令和选项列表、提示及选中状态。",
+        "rows": [
+          153,
+          866,
+          1663,
+          4240,
+          4367,
+          4368,
+          4428,
+          4669,
+          5877,
+          6088,
+          6173,
+          7338,
+          7352,
+          8877
+        ]
+      },
+      {
+        "name": "命令说明",
+        "entry": {
+          "path": "src/main.tsx",
+          "line": 575,
+          "needle": "--resume",
+          "sha256": "3e579b2918faba37179c214a8033e464c7f446f8ad7bac1e53938baca0d25f05"
+        },
+        "review": "CLI 命令说明和建议。第二批对照帮助输出，确保示例可用、机器可读输出不变。",
+        "rows": [
+          431,
+          1704,
+          3031,
+          5599,
+          5786,
+          6883,
+          7409
+        ]
+      }
+    ],
+    "desktop": [
+      {
+        "path": "ui/src/renderer-react/components/chat-area.tsx",
+        "line": 566,
+        "needle": "const slashCommands =",
+        "sha256": "3686b0ed12718c42d5aee1003ed86bea4ea2f2b52c16c661b1b43d2ad1acdba3"
+      },
+      {
+        "path": "ui/src/renderer-react/components/chat-area.tsx",
+        "line": 998,
+        "needle": "const onKeyDown =",
+        "sha256": "3686b0ed12718c42d5aee1003ed86bea4ea2f2b52c16c661b1b43d2ad1acdba3"
+      }
+    ]
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
