@@ -97,7 +97,8 @@ import { runTools } from './services/tools/toolOrchestration.js'
 import { applyToolResultBudget } from './utils/toolResultStorage.js'
 import { recordContentReplacement } from './utils/sessionStorage.js'
 import { handleStopHooks } from './query/stopHooks.js'
-import { countAfterTools, stopHookBlockLimit } from './query/stopHookLimit.js'
+import { onlyGoalTools, stopHookBlockLimit } from './query/stopHookLimit.js'
+import { hookWakeState } from './query/hookWake.js'
 import { buildQueryConfig } from './query/config.js'
 import { productionDeps, type QueryDeps } from './query/deps.js'
 import type { Terminal, Continue } from './query/transitions.js'
@@ -297,12 +298,21 @@ async function* queryLoop(
   // Mutable cross-iteration state. The loop body destructures this at the top
   // of each iteration so reads stay bare-name (`messages`, `toolUseContext`).
   // Continue sites write `state = { ... }` instead of 9 separate assignments.
+  const wakes = params.toolUseContext.agentId ? undefined : hookWakeState()
+  const wake = wakes?.beginTurn(params.messages, params.toolUseContext.addNotification)
+  const held = wake?.held.map(({ uuid, value }) =>
+    createUserMessage({ uuid, content: value, isMeta: true, origin: { kind: 'task-notification' } }),
+  ) ?? []
+  // Desktop appends yielded user messages to params.messages. Take the turn
+  // snapshot before handing those messages back to the host.
+  const initialMessages = held.length ? [...params.messages, ...held] : params.messages
+  for (const message of held) yield message
   let state: State = {
-    messages: params.messages,
+    messages: initialMessages,
     toolUseContext: params.toolUseContext,
     maxOutputTokensOverride: params.maxOutputTokensOverride,
     autoCompactTracking: undefined,
-    stopHookActive: undefined,
+    stopHookActive: wake?.active || undefined,
     maxOutputTokensRecoveryCount: 0,
     hasAttemptedReactiveCompact: false,
     turnCount: 1,
@@ -1657,6 +1667,8 @@ async function* queryLoop(
     }
 
     queryCheckpoint('query_recursive_call')
+    const goalOnly = onlyGoalTools(toolUseBlocks)
+    if (!goalOnly) wakes?.resetCounts()
     const next: State = {
       messages: [...messagesForQuery, ...assistantMessages, ...toolResults],
       toolUseContext: toolUseContextWithQueryTracking,
@@ -1667,7 +1679,7 @@ async function* queryLoop(
       pendingToolUseSummary: nextPendingToolUseSummary,
       maxOutputTokensOverride: undefined,
       stopHookActive,
-      stopHookBlockingCount: countAfterTools(stopHookBlockingCount, toolUseBlocks),
+      stopHookBlockingCount: goalOnly ? stopHookBlockingCount : 0,
       transition: { reason: 'next_turn' },
     }
     state = next

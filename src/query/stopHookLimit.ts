@@ -17,7 +17,7 @@ export function stopHookBlockLimit(value: string | undefined): number {
 
 const goalTools = new Set(['SetGoal', 'ProposeGoal', 'PauseGoal', 'GetGoal'])
 
-export function countAfterTools(count: number, tools: readonly { name: string }[]): number {
+export function onlyGoalTools(tools: readonly { name: string }[]): boolean {
   // Goal bookkeeping alone does not break a sequence of blocked stops.
-  return tools.length && tools.every(tool => goalTools.has(tool.name)) ? count : 0
+  return tools.length > 0 && tools.every(tool => goalTools.has(tool.name))
 }

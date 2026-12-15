@@ -19,6 +19,7 @@ export type SessionRuntime = {
   getMcpFormContext?: () => { signal: AbortSignal; respond: import('../services/mcp/desktopForm.js').DesktopMcpFormHandler } | undefined
   onTranscriptSave?: import('./desktopTranscriptWrites.js').TranscriptSaveListener
   taskInbox?: SessionTaskInbox
+  hookWakes?: import('../query/hookWake.js').HookWakeState
   /** Explicit host capability; a desktop execution environment alone is insufficient. */
   presentationEnabled?: boolean
   presentationTurn?: { id: string; sessionId: string; epoch?: string }

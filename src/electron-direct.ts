@@ -12,6 +12,7 @@ export { assertWorkflowAppPolicy } from './services/appExecution/policy.js'
  */
 
 import type { SessionRuntime, SessionExecutionEnvironment } from './utils/sessionIdContext.js'
+import { HookWakeState } from './query/hookWake.js'
 export { inspectDesktopMcpServer } from './services/mcp/desktopProbe.js'
 export { listDesktopAppMcpTools, callDesktopAppMcpTool } from './services/mcp/desktopAppToolBridge.js'
 export { onMcpToolCatalog } from './services/mcp/catalogUpdates.js'
@@ -918,6 +919,7 @@ export class ClaudeSession {
         } : undefined,
         executionEnvironment: opts.executionEnvironment ?? 'desktop',
         presentationEnabled: opts.presentationEnabled === true && Boolean(opts.onAppEvent),
+        hookWakes: new HookWakeState(),
         mcpLifetime: { id: this.#mcpLifetime.id, signal: this.#mcpLifetime.controller.signal, revokedServers: this.#mcpLifetime.revokedServers },
         image: { model: opts.image?.model?.trim() || 'gpt-image-2' },
         modelConnection: { url: opts.url, apiKey: opts.apiKey },

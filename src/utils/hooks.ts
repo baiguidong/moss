@@ -9,6 +9,7 @@ import { wrapSpawn } from './ShellCommand.js'
 import { TaskOutput } from './task/TaskOutput.js'
 import { getCwd } from './cwd.js'
 import { randomUUID } from 'crypto'
+import { hookWakeState } from '../query/hookWake.js'
 import { formatShellPrefixCommand } from './bash/shellPrefix.js'
 import {
   getHookEnvFilePath,
@@ -243,6 +244,9 @@ function executeInBackground({
   asyncRewake?: boolean
 }): boolean {
   if (asyncRewake) {
+    const wakes = hookWakeState()
+    const started = performance.now()
+    const sessionId = getSessionId()
     // asyncRewake hooks bypass the registry entirely. On completion, if exit
     // code 2 (blocking error), enqueue as a task-notification so it wakes the
     // model via useQueueProcessor (idle) or gets injected mid-query via
@@ -273,11 +277,16 @@ function executeInBackground({
         exitCode: result.code,
         outcome: result.code === 0 ? 'success' : 'error',
       })
-      if (result.code === 2) {
+      if (result.code === 2 && sessionId === getSessionId()) {
+        const value = wrapInSystemReminder(
+          `Stop hook blocking error from command "${hookName}": ${stderr || stdout}`,
+        )
+        const uuid = randomUUID()
+        if (!wakes.register(hookEvent, command, performance.now() - started, uuid, value)) return
         enqueuePendingNotification({
-          value: wrapInSystemReminder(
-            `Stop hook blocking error from command "${hookName}": ${stderr || stdout}`,
-          ),
+          uuid,
+          value,
+          backgroundTaskId: processId,
           mode: 'task-notification',
         })
       }

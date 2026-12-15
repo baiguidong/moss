@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { countAfterTools, stopHookBlockLimit } from './stopHookLimit.js'
+import { onlyGoalTools, stopHookBlockLimit } from './stopHookLimit.js'
 
 test('stop hook cap uses the integer environment setting, including disabled limits', () => {
   for (const raw of [undefined, '', ' ', 'abc', '.5', '1e-1']) {
@@ -17,7 +17,7 @@ test('stop hook cap uses the integer environment setting, including disabled lim
 
 test('only goal bookkeeping preserves consecutive stop blocks across tools', () => {
   const goals = ['SetGoal', 'ProposeGoal', 'GetGoal', 'PauseGoal'].map(name => ({ name }))
-  expect(countAfterTools(3, goals)).toBe(3)
-  expect(countAfterTools(3, [...goals, { name: 'Read' }])).toBe(0)
-  expect(countAfterTools(3, [])).toBe(0)
+  expect(onlyGoalTools(goals)).toBe(true)
+  expect(onlyGoalTools([...goals, { name: 'Read' }])).toBe(false)
+  expect(onlyGoalTools([])).toBe(false)
 })
