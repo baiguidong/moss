@@ -57,6 +57,7 @@ import { errorMessage } from '../../utils/errors.js'
 /* eslint-enable @typescript-eslint/no-require-imports */
 import { logMCPDebug, logMCPError } from '../../utils/log.js'
 import { registerElicitationHandler } from './elicitationHandler.js'
+import { listChangeHandler } from './listChangeHandler.js'
 import { toolBelongsToMcpServer } from './mcpStringUtils.js'
 import { commandBelongsToServer, excludeStaleMcpClients } from './utils.js'
 
@@ -356,7 +357,7 @@ export function useManageMCPConnections(
           if (client.capabilities?.tools?.listChanged) {
             client.client.setNotificationHandler(
               ToolListChangedNotificationSchema,
-              async () => {
+              listChangeHandler(client.client, async () => {
                 logMCPDebug(
                   client.name,
                   `Received tools/list_changed notification, refreshing tools`,
@@ -398,14 +399,14 @@ export function useManageMCPConnections(
                     `Failed to refresh tools after list_changed notification: ${errorMessage(error)}`,
                   )
                 }
-              },
+              }),
             )
           }
 
           if (client.capabilities?.prompts?.listChanged) {
             client.client.setNotificationHandler(
               PromptListChangedNotificationSchema,
-              async () => {
+              listChangeHandler(client.client, async () => {
                 logMCPDebug(
                   client.name,
                   `Received prompts/list_changed notification, refreshing prompts`,
@@ -437,14 +438,14 @@ export function useManageMCPConnections(
                     `Failed to refresh prompts after list_changed notification: ${errorMessage(error)}`,
                   )
                 }
-              },
+              }),
             )
           }
 
           if (client.capabilities?.resources?.listChanged) {
             client.client.setNotificationHandler(
               ResourceListChangedNotificationSchema,
-              async () => {
+              listChangeHandler(client.client, async () => {
                 logMCPDebug(
                   client.name,
                   `Received resources/list_changed notification, refreshing resources`,
@@ -486,7 +487,7 @@ export function useManageMCPConnections(
                     `Failed to refresh resources after list_changed notification: ${errorMessage(error)}`,
                   )
                 }
-              },
+              }),
             )
           }
           break

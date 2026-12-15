@@ -1,6 +1,7 @@
 import { validateFormContent } from './desktopForm.js'
 import { AsyncResource } from 'node:async_hooks'
 import { LiveToolCatalog, catalogRevision } from './liveToolCatalog.js'
+import { listChangeHandler } from './listChangeHandler.js'
 import { McpConnectionPool, type ConnectionControls } from './connectionPool.js'
 import { mcpToolCatalogCache, McpToolCatalogCache } from './toolCatalogCache.js'
 import { publishMcpToolCatalog } from './catalogUpdates.js'
@@ -1420,10 +1421,13 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
       }
       const catalog = liveCatalogFor(connection, controls.signal)
       if (connection.capabilities.tools?.listChanged) {
-        client.setNotificationHandler(ToolListChangedNotificationSchema, AsyncResource.bind(async () => {
-          try { await catalog.refresh({ invalidated: true }) }
-          catch (error) { logMCPError(name, `Tool catalog refresh failed; retaining previous snapshot: ${errorMessage(error)}`) }
-        }))
+        client.setNotificationHandler(
+          ToolListChangedNotificationSchema,
+          listChangeHandler(client, AsyncResource.bind(async () => {
+            try { await catalog.refresh({ invalidated: true }) }
+            catch (error) { logMCPError(name, `Tool catalog refresh failed; retaining previous snapshot: ${errorMessage(error)}`) }
+          })),
+        )
       }
       return connection
     } catch (error) {
