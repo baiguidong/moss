@@ -43,8 +43,10 @@ import {
   isPromptTooLongMessage,
 } from './services/api/errors.js'
 import { logForDebugging } from './utils/debug.js'
+import { shouldRetrySilentReply } from './query/silentReply.js'
 import {
   createUserMessage,
+  wrapInSystemReminder,
   createUserInterruptionMessage,
   normalizeMessagesForAPI,
   normalizeAttachmentForAPI,
@@ -336,6 +338,7 @@ async function* queryLoop(
   // Snapshot immutable env/feature/session state once at entry. See QueryConfig
   // for what's included and why feature() gates are intentionally excluded.
   const config = buildQueryConfig()
+  let silentReplyRetried = false
 
   // eslint-disable-next-line no-constant-condition
   while (true) {
@@ -556,6 +559,7 @@ async function* queryLoop(
     const toolUseBlocks: ToolUseBlock[] = []
     let needsFollowUp = false
     let incompleteStream: 'truncated' | 'malformed' | undefined
+    let streamStopReason: string | null = null
 
     queryCheckpoint('query_setup_start')
     const useStreamingToolExecution = config.gates.streamingToolExecution
@@ -699,6 +703,7 @@ async function* queryLoop(
               // Only the first fallback event replaces the abandoned stream.
               // A later limit error must not discard the recovered text.
               streamingFallbackOccured = false
+              streamStopReason = null
               // Yield tombstones for orphaned messages so they're removed from UI and transcript.
               // These partial messages (especially thinking blocks) have invalid signatures
               // that would cause "thinking blocks cannot be modified" API errors.
@@ -727,6 +732,10 @@ async function* queryLoop(
                   toolUseContext,
                 )
               }
+            }
+            // Empty completions have a terminal delta but no assistant block.
+            if (message.type === 'stream_event' && message.event.type === 'message_delta') {
+              streamStopReason = message.event.delta.stop_reason
             }
             // Backfill tool_use inputs on a cloned message before yield so
             // SDK stream output and transcript serialization see legacy/derived
@@ -1227,6 +1236,27 @@ async function* queryLoop(
             ? 'prompt_too_long'
             : 'api_error',
         }
+      }
+
+      if (!silentReplyRetried && !toolUseContext.abortController.signal.aborted &&
+          shouldRetrySilentReply(querySource, messagesForQuery, assistantMessages, streamStopReason)) {
+        silentReplyRetried = true
+        const reminder = createUserMessage({
+          content: wrapInSystemReminder(
+            '[Your previous response had no visible output. Please continue and produce a user-visible response.]',
+          ),
+          isMeta: true,
+        })
+        yield reminder
+        state = {
+          ...state,
+          messages: [...messagesForQuery, reminder],
+          toolUseContext,
+          autoCompactTracking: tracking,
+          pendingToolUseSummary: undefined,
+          transition: { reason: 'thinking_only_retry' },
+        }
+        continue
       }
 
       const stopHookResult = yield* handleStopHooks(

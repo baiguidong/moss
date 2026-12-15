@@ -1913,6 +1913,17 @@ function isToolResultMessage(msg: Message): boolean {
   return content.some(block => block.type === 'tool_result')
 }
 
+export function hasToolCallInCurrentTurn(messages: readonly Message[], name: string): boolean {
+  for (let i = messages.length - 1; i >= 0; i--) {
+    const msg = messages[i]!
+    if (msg.type === 'user' && !msg.isMeta && !isToolResultMessage(msg)) break
+    if (msg.type === 'assistant' && msg.message.content.some(
+      (block: ContentBlock) => block.type === 'tool_use' && block.name === name,
+    )) return true
+  }
+  return false
+}
+
 export function mergeUserMessages(a: UserMessage, b: UserMessage): UserMessage {
   const lastContent = normalizeUserTextContent(a.message.content)
   const currentContent = normalizeUserTextContent(b.message.content)
