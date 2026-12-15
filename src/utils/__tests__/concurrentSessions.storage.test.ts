@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it, mock } from 'bun:test'
 import { randomUUID } from 'crypto'
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs'
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 
@@ -22,6 +22,7 @@ import type { TranscriptMessage } from '../../types/logs.js'
 import type { Message } from '../../types/message.js'
 
 const {
+  adoptResumedSessionFile,
   buildConversationChain,
   flushSessionStorage,
   loadTranscriptFile,
@@ -29,6 +30,7 @@ const {
   recordTranscript,
   removeTranscriptMessage,
   resetProjectForTesting,
+  saveCustomTitle,
 } = await import('../sessionStorage.js')
 
 // Minimal user message (avoids importing utils/messages.ts and its heavy
@@ -65,6 +67,62 @@ beforeAll(() => {
 
 afterAll(() => {
   rmSync(baseDir, { recursive: true, force: true })
+})
+
+it('separates the first queued record from an unterminated tail only on append', async () => {
+  for (const tail of ['', '{}\n', '{}', '{}\r', '{"type":']) {
+    const id = asSessionId(randomUUID())
+    const file = join(projectDirA, id + '.jsonl')
+    writeFileSync(file, tail)
+    await runWithSessionIdContext(id, projectDirA, async () => {
+      adoptResumedSessionFile()
+      expect(readFileSync(file, 'utf8')).toBe(tail)
+      await recordTranscript([userMessage('first')])
+      await flushSessionStorage()
+      await recordTranscript([userMessage('second')])
+      await flushSessionStorage()
+    })
+    const prefix = tail && !tail.endsWith('\n') ? tail + '\n' : tail
+    const data = readFileSync(file, 'utf8')
+    expect(data.startsWith(prefix + '{')).toBe(true)
+    expect(data.slice(prefix.length).trimEnd().split('\n').map(s => JSON.parse(s).message.content))
+      .toEqual(['first', 'second'])
+  }
+})
+
+it('keeps the separator through desktop retry and isolates synchronous metadata writes', async () => {
+  const id = randomUUID()
+  const file = join(projectDirA, id + '.jsonl')
+  const other = randomUUID()
+  const otherFile = join(projectDirB, other + '.jsonl')
+  writeFileSync(file, '{"cut":')
+  writeFileSync(otherFile, '{}')
+  let retry: (() => Promise<void>) | undefined
+  await runWithSessionIdContext(asSessionId(id), projectDirA, async () => {
+    adoptResumedSessionFile()
+    renameSync(file, file + '.saved')
+    mkdirSync(file)
+    await saveCustomTitle(id, 'first', file)
+    await flushSessionStorage()
+    expect(retry).toBeDefined()
+    await saveCustomTitle(id, 'second', file)
+    await runWithSessionIdContext(asSessionId(other), projectDirB, async () => {
+      adoptResumedSessionFile()
+      await saveCustomTitle(other, 'other', otherFile)
+    })
+    rmSync(file, { recursive: true })
+    renameSync(file + '.saved', file)
+    await retry!()
+  }, undefined, undefined, {
+    executionEnvironment: 'desktop',
+    onTranscriptSave: (_, fn) => { retry = fn },
+  })
+  expect(retry).toBeUndefined()
+  const lines = readFileSync(file, 'utf8').split('\n')
+  expect(lines).toHaveLength(4)
+  expect(lines[0]).toBe('{"cut":')
+  expect(lines.slice(1, 3).map(s => JSON.parse(s).customTitle)).toEqual(['first', 'second'])
+  expect(readEntries(otherFile)).toEqual([{}, expect.objectContaining({ customTitle: 'other' })])
 })
 
 describe('concurrent session storage isolation', () => {

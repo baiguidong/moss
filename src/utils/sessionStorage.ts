@@ -110,7 +110,9 @@ function appendDesktopTranscript(filePath: string, entry: object): boolean {
     writer = new DesktopTranscriptWrites(filePath, listener, () => desktopTranscriptWrites.delete(filePath))
     desktopTranscriptWrites.set(filePath, writer)
   }
-  writer.append(jsonStringify(entry) + '\n')
+  const line = jsonStringify(entry) + '\n'
+  // The desktop queue retains the entire unwritten suffix across retries.
+  writer.append(project?.tornTails.delete(filePath) ? '\n' + line : line)
   return true
 }
 
@@ -589,6 +591,7 @@ type SessionStorageRecord = {
 
 class Project {
   private sessionRecords = new Map<string, SessionStorageRecord>()
+  readonly tornTails = new Set<string>()
 
   private recordFor(sessionId: string = getSessionId()): SessionStorageRecord {
     let record = this.sessionRecords.get(sessionId)
@@ -720,6 +723,8 @@ class Project {
   }
 
   private async appendToFile(filePath: string, data: string): Promise<void> {
+    const seal = this.tornTails.has(filePath)
+    if (seal) data = '\n' + data
     try {
       await fsAppendFile(filePath, data, { mode: 0o600 })
     } catch {
@@ -728,6 +733,7 @@ class Project {
       await mkdir(dirname(filePath), { recursive: true, mode: 0o700 })
       await fsAppendFile(filePath, data, { mode: 0o600 })
     }
+    if (seal) this.tornTails.delete(filePath)
   }
 
   private async drainWriteQueue(): Promise<void> {
@@ -809,6 +815,7 @@ class Project {
   reAppendSessionMetadata(
     skipTitleRefresh = false,
     forSessionId?: string,
+    opening = false,
   ): void {
     const sessionId = (forSessionId ?? getSessionId()) as UUID
     if (!sessionId) return
@@ -820,6 +827,12 @@ class Project {
     // LITE_READ_BUF_SIZE window readLiteMetadata uses. Empty string on
     // failure → extract returns null → cache is the only source of truth.
     const tail = readFileTailSync(sessionFile)
+    // Only inspect the boundary on adoption or first materialization. A
+    // later metadata refresh could observe our own in-flight partial write.
+    if (opening && !desktopTranscriptWrites.has(sessionFile)) {
+      if (tail && !tail.endsWith('\n')) this.tornTails.add(sessionFile)
+      else this.tornTails.delete(sessionFile)
+    }
 
     // Absorb any fresher SDK-written title/tag into our cache. If the SDK
     // wrote while we had the session open, our cache is stale — the tail
@@ -937,6 +950,8 @@ class Project {
    * (and so the exit cleanup doesn't re-append stale metadata for them).
    */
   discardSessionRecord(sessionId: string): void {
+    const file = this.sessionRecords.get(sessionId)?.sessionFile
+    if (file) this.tornTails.delete(file)
     this.sessionRecords.delete(sessionId)
   }
 
@@ -1095,7 +1110,7 @@ class Project {
     if (this.shouldSkipPersistence()) return
     this.ensureCurrentSessionFile()
     // mode/agentSetting are cache-only pre-materialization; write them now.
-    this.reAppendSessionMetadata()
+    this.reAppendSessionMetadata(false, undefined, true)
     if (this.pendingEntries.length > 0) {
       const buffered = this.pendingEntries
       this.pendingEntries = []
@@ -1586,7 +1601,7 @@ export async function resetSessionFilePointer() {
 export function adoptResumedSessionFile(): void {
   const project = getProject()
   project.sessionFile = getTranscriptPath()
-  project.reAppendSessionMetadata(true)
+  project.reAppendSessionMetadata(true, undefined, true)
 }
 
 export async function flushSessionStorage(): Promise<void> {
@@ -2516,13 +2531,15 @@ function appendEntryToFile(
 ): void {
   if (appendDesktopTranscript(fullPath, entry)) return
   const fs = getFsImplementation()
-  const line = jsonStringify(entry) + '\n'
+  const seal = project?.tornTails.has(fullPath)
+  const line = (seal ? '\n' : '') + jsonStringify(entry) + '\n'
   try {
     fs.appendFileSync(fullPath, line, { mode: 0o600 })
   } catch {
     fs.mkdirSync(dirname(fullPath), { mode: 0o700 })
     fs.appendFileSync(fullPath, line, { mode: 0o600 })
   }
+  if (seal) project?.tornTails.delete(fullPath)
 }
 
 /**
