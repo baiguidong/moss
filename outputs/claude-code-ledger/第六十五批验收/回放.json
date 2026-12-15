@@ -1,0 +1,207 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 5113,
+      "id": "CC-292-7cafb170c6",
+      "version": "2.1.292",
+      "official": "Fixed Send now in the desktop app ending the subagent a turn was waiting on when another message was already queued",
+      "lines": [
+        4971
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 1639,
+      "id": "CC-181-c4b9b42571",
+      "version": "2.1.181",
+      "official": "Fixed foreground subagents spawning unbounded nested chains; they now respect the same 5-level depth limit as background subagents",
+      "lines": [
+        8994
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1723,
+      "id": "CC-187-d4cc49e9e7",
+      "version": "2.1.187",
+      "official": "Fixed subagent depth tracking: resumed subagents now restore their original spawn depth, and forked subagents now count toward the depth cap",
+      "lines": [
+        8904
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2322,
+      "id": "CC-219-dc1ed73f9d",
+      "version": "2.1.219",
+      "official": "Added nested subagent forwarding in stream-json: subagents spawned at depth-2+ now appear when `--forward-subagent-text` is set, keyed by their spawning Agent `tool_use` id",
+      "lines": [
+        8202
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3209,
+      "id": "CC-259-f372c7de94",
+      "version": "2.1.259",
+      "official": "Improved nested background subagent results to be saved in the parent subagent's transcript, so resumed subagents keep them and shared transcripts show the delivery",
+      "lines": [
+        7255
+      ],
+      "status": "待迁移（第二批）"
+    }
+  ],
+  "sessions": {
+    "sendnow-output": [
+      "waiting",
+      "child started",
+      "{'type': 'control_response', 'response': {'subtype': 'success', 'request_id': 'sendnow', 'response': {'still_queued': ['7aa66da4-9075-40fc-b954-2ba460b8b3ea', '1dcf3a16-6778-4b70-b4af-9c17cb47c29a'], 'send_now': 'stopped'}}}",
+      [
+        "QUEUED_ONE",
+        "QUEUED_TWO"
+      ],
+      "delivered"
+    ],
+    "346-fgdefault": {
+      "mode": "fgdefault",
+      "version": "346",
+      "seen": [
+        [
+          0,
+          true
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          2,
+          true
+        ],
+        [
+          3,
+          false
+        ],
+        [
+          4,
+          false
+        ],
+        [
+          3,
+          true
+        ],
+        [
+          2,
+          true
+        ],
+        [
+          1,
+          true
+        ]
+      ],
+      "receipts": {
+        "3": {
+          "error": true,
+          "text": "<tool_use_error>Error: No such tool available: Agent. Agent is not among the tools available here. Continue with the tools you have.</tool_use_error>\n\n<system-reminder>\n<total_tokens>14999880 tokens left</total_tokens>\n<"
+        },
+        "2": {
+          "error": false,
+          "text": "[{'type': 'text', 'text': \"  <tools-used-before-summary>Agent</tools-used-before-summary>\\n  \\n[Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NOT a me"
+        },
+        "1": {
+          "error": false,
+          "text": "[{'type': 'text', 'text': \"  <tools-used-before-summary>Agent</tools-used-before-summary>\\n  \\n[Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NOT a me"
+        },
+        "0": {
+          "error": false,
+          "text": "[{'type': 'text', 'text': \"  <tools-used-before-summary>Agent</tools-used-before-summary>\\n  \\n[Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NOT a me"
+        }
+      },
+      "exit": 0,
+      "text": "REWIND_FINISHED\n",
+      "err": ""
+    },
+    "346-fg1": {
+      "mode": "fg1",
+      "version": "346",
+      "seen": [
+        [
+          0,
+          true
+        ],
+        [
+          1,
+          false
+        ],
+        [
+          2,
+          false
+        ],
+        [
+          1,
+          true
+        ]
+      ],
+      "receipts": {
+        "1": {
+          "error": true,
+          "text": "<tool_use_error>Error: No such tool available: Agent. Agent is not among the tools available here. Continue with the tools you have.</tool_use_error>\n\n<system-reminder>\n<total_tokens>14999880 tokens left</total_tokens>\n<"
+        },
+        "0": {
+          "error": false,
+          "text": "[{'type': 'text', 'text': \"  <tools-used-before-summary>Agent</tools-used-before-summary>\\n  \\n[Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NOT a me"
+        }
+      },
+      "exit": 0,
+      "text": "REWIND_FINISHED\n",
+      "err": ""
+    },
+    "moss-fgdefault": {
+      "mode": "fgdefault",
+      "version": "moss",
+      "seen": [
+        [
+          0,
+          true
+        ],
+        [
+          1,
+          false
+        ],
+        [
+          2,
+          false
+        ],
+        [
+          1,
+          true
+        ]
+      ],
+      "receipts": {
+        "1": {
+          "error": true,
+          "text": "<tool_use_error>Error: No such tool available: Agent</tool_use_error>"
+        },
+        "0": {
+          "error": false,
+          "text": "[{'type': 'text', 'text': 'REWIND_FINISHED'}, {'type': 'text', 'text': \"agentId: a2f9c535f162b1e62 (use SendMessage with to: 'a2f9c535f162b1e62' to continue this agent)\\n<usage>total_tokens: 120\\ntool_uses: 1\\nduration_m"
+        }
+      },
+      "exit": 0,
+      "text": "REWIND_FINISHED\n",
+      "err": ""
+    },
+    "rea": {
+      "346-fgdefault-rea.json": "ev_0c206603c5d178b7802b242eb1bfc3ec0edf36f9f4f715b52dd7c43d0a69c06c",
+      "346-fg1-rea.json": "ev_09298398fb8fb9db14b985e792fc1489e1b9d2ab631fe7a70174d46cd8b826a2",
+      "check-sendnow-rea.json": "ev_09826a13fbcad1dc4052cc8c2013267a6318a9fe5650f6aae8f959608cbb60bc",
+      "moss-fgdefault-rea.json": "ev_caceadb789256631ba281f38df8cb31e54ec9593062f6ffc27c6067dd238835b",
+      "346-sendnow-rea.json": "ev_614692c548bf48d7722d2b74d419ec3eac76e329188e308cace8b68db7865260"
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
