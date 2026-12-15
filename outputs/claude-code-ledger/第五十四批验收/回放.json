@@ -1,0 +1,1286 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 189,
+      "id": "CC-94-d8d352c609",
+      "version": "2.1.94",
+      "official": "Fixed Bedrock invocation of Sonnet 3.5 v2 by using the `us.` inference profile ID",
+      "lines": [
+        10684
+      ],
+      "status": "范围外",
+      "reason": "官方型号的别名、版本映射或后缀规则。Moss 使用第三方配置中的模型 ID。"
+    },
+    {
+      "row": 1534,
+      "id": "CC-172-365fe35028",
+      "version": "2.1.172",
+      "official": "Fixed model IDs getting a doubled 1M-context suffix (e.g. `[1M][1m]`) when `ANTHROPIC_DEFAULT_OPUS_MODEL` already includes one",
+      "lines": [
+        9121
+      ],
+      "status": "范围外",
+      "reason": "官方型号的别名、版本映射或后缀规则。Moss 使用第三方配置中的模型 ID。"
+    },
+    {
+      "row": 1535,
+      "id": "CC-172-6aa91ddd83",
+      "version": "2.1.172",
+      "official": "Fixed `opusplan` model setting not shipping with 1M context in plan mode for entitled users; the `opusplan[1m]` workaround now also correctly switches to Opus in plan mode",
+      "lines": [
+        9122
+      ],
+      "status": "范围外",
+      "reason": "官方型号的别名、版本映射或后缀规则。Moss 使用第三方配置中的模型 ID。"
+    },
+    {
+      "row": 1550,
+      "id": "CC-173-4197ef7094",
+      "version": "2.1.173",
+      "official": "Fixed Fable 5 model names with a `[1m]` suffix not being normalized — Fable 5 includes 1M context by default, so the suffix is now stripped automatically",
+      "lines": [
+        9102
+      ],
+      "status": "范围外",
+      "reason": "官方型号的别名、版本映射或后缀规则。Moss 使用第三方配置中的模型 ID。"
+    },
+    {
+      "row": 2387,
+      "id": "CC-222-f454aa4ac1",
+      "version": "2.1.222",
+      "official": "Fixed org-restricted `model: opus`-style subagent and teammate family aliases dropping to the parent model instead of stepping down to the newest org-allowed model in the family",
+      "lines": [
+        8134
+      ],
+      "status": "范围外",
+      "reason": "官方型号的别名、版本映射或后缀规则。Moss 使用第三方配置中的模型 ID。"
+    },
+    {
+      "row": 2410,
+      "id": "CC-223-071c7b3f15",
+      "version": "2.1.223",
+      "official": "Fixed `modelOverrides` keys that aren't Anthropic model IDs being treated as the session's canonical model ID; unknown keys are now ignored as documented",
+      "lines": [
+        8114
+      ],
+      "status": "范围外",
+      "reason": "官方型号的别名、版本映射或后缀规则。Moss 使用第三方配置中的模型 ID。"
+    },
+    {
+      "row": 3226,
+      "id": "CC-260-0cefdc4826",
+      "version": "2.1.260",
+      "official": "Fixed `model: fable` agents ignoring the `[1m]` tag on an `ANTHROPIC_DEFAULT_FABLE_MODEL` pin and silently running with a 200K context window",
+      "lines": [
+        7167
+      ],
+      "status": "范围外",
+      "reason": "官方型号的别名、版本映射或后缀规则。Moss 使用第三方配置中的模型 ID。"
+    },
+    {
+      "row": 3351,
+      "id": "CC-265-3420cc44d7",
+      "version": "2.1.265",
+      "official": "Fixed `/model opusplan[1m]` being rejected with \"Model not found\"",
+      "lines": [
+        7032
+      ],
+      "status": "范围外",
+      "reason": "官方型号的别名、版本映射或后缀规则。Moss 使用第三方配置中的模型 ID。"
+    },
+    {
+      "row": 3756,
+      "id": "CC-274-7e3f26f968",
+      "version": "2.1.274",
+      "official": "Fixed subagents with `model: \"opus\"` on Bedrock, Vertex or Foundry leaving the session's model when its id has no recognizable model family (unless `ANTHROPIC_DEFAULT_OPUS_MODEL` is set)",
+      "lines": [
+        6498
+      ],
+      "status": "范围外",
+      "reason": "官方型号的别名、版本映射或后缀规则。Moss 使用第三方配置中的模型 ID。"
+    },
+    {
+      "row": 4333,
+      "id": "CC-283-a8b18873a3",
+      "version": "2.1.283",
+      "official": "Fixed `/model` accepting Sonnet 4.6 or Sonnet 5 with `[1m]` when the id carried a date or `-v1:0` suffix, in the cases where the plain id was refused",
+      "lines": [
+        5816
+      ],
+      "status": "范围外",
+      "reason": "官方型号的别名、版本映射或后缀规则。Moss 使用第三方配置中的模型 ID。"
+    },
+    {
+      "row": 5865,
+      "id": "CC-307-c564e053c2",
+      "version": "2.1.307",
+      "official": "Fixed requests failing with a model-not-found error when `CLAUDE_CODE_DISABLE_1M_CONTEXT` is set and the model is an alias with the `[1m]` suffix, such as `opus[1m]`",
+      "lines": [
+        4075
+      ],
+      "status": "范围外",
+      "reason": "官方型号的别名、版本映射或后缀规则。Moss 使用第三方配置中的模型 ID。"
+    },
+    {
+      "row": 6290,
+      "id": "CC-317-f1a8ea50eb",
+      "version": "2.1.317",
+      "official": "Fixed `DISABLE_PROMPT_CACHING_OPUS` and `DISABLE_PROMPT_CACHING_SONNET` having no effect on `[1m]`, other-region and undated spellings of the default model",
+      "lines": [
+        3591
+      ],
+      "status": "范围外",
+      "reason": "官方型号的别名、版本映射或后缀规则。Moss 使用第三方配置中的模型 ID。"
+    },
+    {
+      "row": 6939,
+      "id": "CC-325-c7b8fd0272",
+      "version": "2.1.325",
+      "official": "Fixed a saved `sonnet[1m]` model setting being rewritten on a new install to a model id the API rejects",
+      "lines": [
+        2762
+      ],
+      "status": "范围外",
+      "reason": "官方型号的别名、版本映射或后缀规则。Moss 使用第三方配置中的模型 ID。"
+    },
+    {
+      "row": 7816,
+      "id": "CC-329-5dc6289218",
+      "version": "2.1.329",
+      "official": "Fixed `/status` not naming the model that opusplan and haiku use in plan mode",
+      "lines": [
+        1998
+      ],
+      "status": "范围外",
+      "reason": "官方型号的别名、版本映射或后缀规则。Moss 使用第三方配置中的模型 ID。"
+    },
+    {
+      "row": 7982,
+      "id": "CC-330-84fddb57b6",
+      "version": "2.1.330",
+      "official": "Changed prompt hooks to accept model aliases such as `haiku` or `sonnet` in their `model` field",
+      "lines": [
+        1891
+      ],
+      "status": "范围外",
+      "reason": "官方型号的别名、版本映射或后缀规则。Moss 使用第三方配置中的模型 ID。"
+    },
+    {
+      "row": 8170,
+      "id": "CC-332-6511d5bb47",
+      "version": "2.1.332",
+      "official": "Fixed a family name such as `sonnet` in `--fallback-model` being dropped when `availableModels` allows only an older version of it",
+      "lines": [
+        1514
+      ],
+      "status": "范围外",
+      "reason": "官方型号的别名、版本映射或后缀规则。Moss 使用第三方配置中的模型 ID。"
+    },
+    {
+      "row": 8178,
+      "id": "CC-332-e7b89230c2",
+      "version": "2.1.332",
+      "official": "Fixed the `sonnet` alias on Bedrock Mantle resolving to Haiku 4.5: it now means Sonnet 5, not Sonnet 5.5, and an account without Sonnet 5 gets an error, so enable it first",
+      "lines": [
+        1522
+      ],
+      "status": "范围外",
+      "reason": "官方型号的别名、版本映射或后缀规则。Moss 使用第三方配置中的模型 ID。"
+    },
+    {
+      "row": 8239,
+      "id": "CC-332-751abd0828",
+      "version": "2.1.332",
+      "official": "Changed the `sonnet` model alias on Google Cloud's Agent Platform and Microsoft Foundry to Sonnet 5.5, and Foundry's `opus` alias to Opus 5.5; `sonnet` on Amazon Bedrock stays at Sonnet 4.5",
+      "lines": [
+        1586
+      ],
+      "status": "范围外",
+      "reason": "官方型号的别名、版本映射或后缀规则。Moss 使用第三方配置中的模型 ID。"
+    },
+    {
+      "row": 8241,
+      "id": "CC-332-d3531ce8f2",
+      "version": "2.1.332",
+      "official": "Changed `sonnet` and background requests on Google Cloud's Agent Platform to read `VERTEX_REGION_CLAUDE_5_5_SONNET`; with only the `4_5` variable set they go to `CLOUD_ML_REGION` or `us-east5`",
+      "lines": [
+        1588
+      ],
+      "status": "范围外",
+      "reason": "官方型号的别名、版本映射或后缀规则。Moss 使用第三方配置中的模型 ID。"
+    },
+    {
+      "row": 9463,
+      "id": "CC-345-91425c2f3a",
+      "version": "2.1.345",
+      "official": "Fixed an `opusplan` row from the `modelPicker` setting not showing in `/model` (anthropics/claude-code#89690)",
+      "lines": [
+        136
+      ],
+      "status": "范围外",
+      "reason": "官方型号的别名、版本映射或后缀规则。Moss 使用第三方配置中的模型 ID。"
+    },
+    {
+      "row": 421,
+      "id": "CC-111-b9cb230a18",
+      "version": "2.1.111",
+      "official": "Claude Opus 4.7 xhigh is now available! Use /effort to tune speed vs. intelligence",
+      "lines": [
+        10355
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 1290,
+      "id": "CC-154-692d451fdc",
+      "version": "2.1.154",
+      "official": "Opus 4.8 is here! Now defaults to high effort · /effort xhigh for your hardest tasks",
+      "lines": [
+        9373
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 1570,
+      "id": "CC-176-cc47e98927",
+      "version": "2.1.176",
+      "official": "Fixed auto mode failing on Fable 5 for organizations without Opus 4.8 enabled — the classifier now falls back to the best available Opus model",
+      "lines": [
+        9061
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 2006,
+      "id": "CC-207-21d16c2351",
+      "version": "2.1.207",
+      "official": "Changed Bedrock, Vertex, and Claude Platform on AWS to default to Claude Opus 4.8",
+      "lines": [
+        8581
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 2082,
+      "id": "CC-210-8c02182e48",
+      "version": "2.1.210",
+      "official": "Improved auto mode: the permission classifier now defaults to Sonnet 5 for external sessions, validated on the session's first request and pinned for the session",
+      "lines": [
+        8500
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 4630,
+      "id": "CC-286-b9f2d91931",
+      "version": "2.1.286",
+      "official": "Fixed every turn failing when the Anthropic API refuses the model your default or a model alias resolves to: Claude Code now retries once on the previous model of the same tier",
+      "lines": [
+        5476
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 4874,
+      "id": "CC-288-235d2ae91e",
+      "version": "2.1.288",
+      "official": "Changed the client-side auto mode classifier to ignore an `ANTHROPIC_DEFAULT_SONNET_MODEL` pin that names Claude Sonnet 5.5 or Opus 5.5 and use Claude Sonnet 5 instead",
+      "lines": [
+        5342
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 5675,
+      "id": "CC-301-7a3e575c30",
+      "version": "2.1.301",
+      "official": "Fixed the `fable` (and `best`) model alias erroring on the Anthropic API when the newest Fable model is not available to your organization: Claude Code now retries once on the previous Fable model",
+      "lines": [
+        4321
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 6109,
+      "id": "CC-314-e4ea002162",
+      "version": "2.1.314",
+      "official": "Fixed Microsoft Foundry sessions failing when the resource has no deployment for the default Sonnet, Opus or Haiku model: Claude Code now falls back to an older model of that family",
+      "lines": [
+        3706
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 6118,
+      "id": "CC-314-eef02f02ee",
+      "version": "2.1.314",
+      "official": "Fixed the Bedrock and Vertex model upgrade offer coming back at every start when managed settings pin the model",
+      "lines": [
+        3715
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 6193,
+      "id": "CC-314-33a813a8dc",
+      "version": "2.1.314",
+      "official": "Changed flagged requests to retry on another model, not end in a refusal, when `ANTHROPIC_DEFAULT_OPUS_MODEL`, `availableModels` or `deniedModels` leaves only an older Opus model, or none",
+      "lines": [
+        3790
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 6216,
+      "id": "CC-316-7914666cd8",
+      "version": "2.1.316",
+      "official": "Fixed `sonnet`, `opus` and `haiku` on Vertex AI and Amazon Bedrock showing an error mid-session instead of switching to an older model when the newest is not yet available to the account or region",
+      "lines": [
+        3653
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 8172,
+      "id": "CC-332-18d53a96cc",
+      "version": "2.1.332",
+      "official": "Fixed a session failing when the cloud refused its default model and an `availableModels` list that isn't enforced named neither it nor an older model of that family",
+      "lines": [
+        1516
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 8173,
+      "id": "CC-332-b9c9311900",
+      "version": "2.1.332",
+      "official": "Fixed an enforced list of older models failing on Google Cloud's Agent Platform and Foundry when the first is refused: it now steps down to the next in that family, if listed newest first",
+      "lines": [
+        1517
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 8174,
+      "id": "CC-332-2199b4f030",
+      "version": "2.1.332",
+      "official": "Fixed `opus` failing on Bedrock, Google Cloud's Agent Platform and Foundry behind a gateway that refuses a model in its own words: it now steps down to an older model that answers",
+      "lines": [
+        1518
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 8175,
+      "id": "CC-332-e7146b26c9",
+      "version": "2.1.332",
+      "official": "Fixed the start-up model upgrade offer on Bedrock and Google Cloud's Agent Platform naming a model that your `availableModels` list leaves out",
+      "lines": [
+        1519
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 8177,
+      "id": "CC-332-60a1e66bed",
+      "version": "2.1.332",
+      "official": "Fixed Foundry sessions leaving a model family when an admin's list blocks the version `sonnet`, `opus` or `haiku` points to: they now use its newest allowed version under a built-in or mapped name",
+      "lines": [
+        1521
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 8240,
+      "id": "CC-332-5ffde59004",
+      "version": "2.1.332",
+      "official": "Changed the default model on Microsoft Foundry to Sonnet 5.5: deploy `claude-sonnet-5-5`, or set `ANTHROPIC_DEFAULT_SONNET_MODEL` to a model you have deployed",
+      "lines": [
+        1587
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 8242,
+      "id": "CC-332-13c3a45111",
+      "version": "2.1.332",
+      "official": "Changed `--model default` and a Default pick to move to an older model when that model isn't available, instead of stopping with an error; in auto mode, only to a model auto mode accepts",
+      "lines": [
+        1589
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 8243,
+      "id": "CC-332-0ea7971338",
+      "version": "2.1.332",
+      "official": "Changed Microsoft Foundry: Claude Sonnet 4, Opus 4 and Opus 4.1 now count as retired, so step-downs stop above them and a pin to one warns that it was retired",
+      "lines": [
+        1590
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 8343,
+      "id": "CC-333-e4c63c471d",
+      "version": "2.1.333",
+      "official": "Fixed background sessions failing with a model error after `/background` or a wake, when `--model default` or a blocked `--model sonnet` had resolved to a model the account lacks",
+      "lines": [
+        1270
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 8963,
+      "id": "CC-336-75dd04e7d0",
+      "version": "2.1.336",
+      "official": "Changed `/model` to leave out retired models, except the one in use",
+      "lines": [
+        711
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 9103,
+      "id": "CC-337-ecab1121d2",
+      "version": "2.1.337",
+      "official": "Fixed `--model default` failing on Amazon Bedrock (Mantle) in headless runs when the newest Opus model is not enabled",
+      "lines": [
+        552
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 9423,
+      "id": "CC-345-a92cb049c4",
+      "version": "2.1.345",
+      "official": "Added automatic model switching for messages that safeguards flag as cryptanalysis: Fable 5.2 switches to Fable 5.1, and Opus 5.5 to Opus 5",
+      "lines": [
+        94
+      ],
+      "status": "范围外",
+      "reason": "官方型号默认选择、发布、退役、升级或同系列回退策略。Moss 不按官方版本表替换配置。"
+    },
+    {
+      "row": 423,
+      "id": "CC-111-92d4ce7f68",
+      "version": "2.1.111",
+      "official": "Added `xhigh` effort level for Opus 4.7, sitting between `high` and `max`. Available via `/effort`, `--effort`, and the model picker; other models fall back to `high`",
+      "lines": [
+        10357
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 456,
+      "id": "CC-112-1fd9468ca9",
+      "version": "2.1.112",
+      "official": "Fixed \"claude-opus-4-7 is temporarily unavailable\" for auto mode",
+      "lines": [
+        10351
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 494,
+      "id": "CC-113-7a2b97aa2e",
+      "version": "2.1.113",
+      "official": "Fixed `thinking.type.enabled is not supported` 400 error when using Opus 4.7 via a Bedrock Application Inference Profile ARN",
+      "lines": [
+        10347
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 543,
+      "id": "CC-117-bd6c86279e",
+      "version": "2.1.117",
+      "official": "Fixed Bedrock application-inference-profile requests failing with 400 when backed by Opus 4.7 with thinking disabled",
+      "lines": [
+        10269
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 1368,
+      "id": "CC-158-af005ce80c",
+      "version": "2.1.158",
+      "official": "Auto mode is now available on Bedrock, Vertex, and Foundry for Opus 4.7 and Opus 4.8. Opt in by setting `CLAUDE_CODE_ENABLE_AUTO_MODE=1`",
+      "lines": [
+        9329
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 1471,
+      "id": "CC-166-e5323caa6c",
+      "version": "2.1.166",
+      "official": "`MAX_THINKING_TOKENS=0`, `--thinking disabled`, and the per-model thinking toggle now disable thinking on models that think by default via the Claude API (3P providers unchanged)",
+      "lines": [
+        9189
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 1881,
+      "id": "CC-201-8319321ed5",
+      "version": "2.1.201",
+      "official": "Claude Sonnet 5 sessions no longer use the mid-conversation system role for harness reminders",
+      "lines": [
+        8711
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 1985,
+      "id": "CC-206-b8a7b77775",
+      "version": "2.1.206",
+      "official": "Improved `/code-review` findings quality on claude-opus-4-8 across all effort levels",
+      "lines": [
+        8614
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 2362,
+      "id": "CC-221-a0092824f2",
+      "version": "2.1.221",
+      "official": "Improved tool search on Google Vertex AI: re-enabled for Claude 4.5-generation and newer models",
+      "lines": [
+        8172
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 2587,
+      "id": "CC-233-e10ebb1ac9",
+      "version": "2.1.233",
+      "official": "Todo/task-tracking tools (TaskCreate/Get/Update/List, TodoWrite) are no longer available on Opus 4.8, Sonnet 5, Fable 5, Mythos 5, and newer models; set `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` to bring them back",
+      "lines": [
+        7924
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 3007,
+      "id": "CC-251-47a03a6802",
+      "version": "2.1.251",
+      "official": "Fixed Opus 5 requests failing with \"effort … is not supported when thinking is disabled\" when effort was xhigh/max and thinking was turned off; effort is now sent as `high` in that case",
+      "lines": [
+        7393
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 3260,
+      "id": "CC-260-d5a673dde4",
+      "version": "2.1.260",
+      "official": "Improved `/effort` on Claude Fable 5.1 so changing effort mid-session no longer invalidates the prompt cache",
+      "lines": [
+        7201
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 3410,
+      "id": "CC-267-49453c18af",
+      "version": "2.1.267",
+      "official": "Fixed `effort:` frontmatter on custom commands, skills, and subagents being ignored on models whose default effort is still pinned (Opus 4.7, Opus 4.8, Fable 5)",
+      "lines": [
+        6980
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 3501,
+      "id": "CC-268-1e0ff93faa",
+      "version": "2.1.268",
+      "official": "Changed the task-tracking tools (TaskCreate/Get/Update/List, TodoWrite) to be offered only on Claude 3.x, Opus 4.0–4.7, Sonnet 4.0–4.6, Haiku 4.5; set `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` elsewhere",
+      "lines": [
+        6925
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 4069,
+      "id": "CC-280-660f32a689",
+      "version": "2.1.280",
+      "official": "Changed Opus 4.7, Opus 4.8 and Fable 5 to stop holding their launch-default effort over `/effort` in `-p` or the Agent SDK, a project, managed or `--settings` `effortLevel`, or a per-model level",
+      "lines": [
+        6246
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 4336,
+      "id": "CC-283-7947430ce9",
+      "version": "2.1.283",
+      "official": "Fixed `DISABLE_PROMPT_CACHING_HAIKU` having no effect when Haiku is the session's main model",
+      "lines": [
+        5819
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 4717,
+      "id": "CC-287-4fc92c6344",
+      "version": "2.1.287",
+      "official": "Fixed `/advisor` pairing checks: Sonnet 5.5 can now advise Opus 4.7 and 4.8, and advisors the API would refuse are flagged up front instead of being silently dropped",
+      "lines": [
+        5379
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 4847,
+      "id": "CC-288-cb6c3799e5",
+      "version": "2.1.288",
+      "official": "Fixed sessions on Claude 3 Opus and Claude 3 Sonnet failing on every turn after a whole PDF entered the conversation",
+      "lines": [
+        5315
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 5288,
+      "id": "CC-295-e250e62909",
+      "version": "2.1.295",
+      "official": "Fixed Claude 3 Opus and Claude 3.x Sonnet sessions being offered tool search, which those models reject, where feature flags are unavailable",
+      "lines": [
+        4807
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 5640,
+      "id": "CC-300-70f7f76079",
+      "version": "2.1.300",
+      "official": "Improved the note Claude 3 models get about an @-mentioned PDF, so they less often answer without reading it",
+      "lines": [
+        4420
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 6052,
+      "id": "CC-311-f884188a9e",
+      "version": "2.1.311",
+      "official": "Changed `ultrathink` in the interactive terminal to run its turn at xhigh effort on Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.1 through Anthropic's API; typed while Claude is working, it raises the rest of that turn",
+      "lines": [
+        3927
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 6720,
+      "id": "CC-323-dcc939c61d",
+      "version": "2.1.323",
+      "official": "Fixed auto mode running behind a gateway at `ANTHROPIC_BASE_URL` on a model whose gateway name contains \"haiku\"; such a model, other than `claude-haiku-5-5`, is now refused, as Haiku 4.5 is",
+      "lines": [
+        2948
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 7599,
+      "id": "CC-328-1689132690",
+      "version": "2.1.328",
+      "official": "Added auto mode for Claude Opus 4.6 and Sonnet 4.6 on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude apps gateway; interactive sessions with no permission mode start in it",
+      "lines": [
+        2058
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 7720,
+      "id": "CC-328-bf1e0deacb",
+      "version": "2.1.328",
+      "official": "Changed plan mode and Bash prompts for Opus 4.6 and Sonnet 4.6 on third-party providers to use and offer auto mode, as on newer models; `disableAutoMode` turns both off",
+      "lines": [
+        2179
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 7772,
+      "id": "CC-329-825413fb2f",
+      "version": "2.1.329",
+      "official": "Fixed Claude sometimes failing to send you a file on its first try on Opus 4.8 and Opus 5",
+      "lines": [
+        1954
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 8238,
+      "id": "CC-332-aaed839b4e",
+      "version": "2.1.332",
+      "official": "Changed terminal and VS Code sessions moved to Sonnet 5 or 5.5 on Bedrock Mantle, Agent Platform and Foundry to start in auto mode if no mode is set; set `disableAutoMode` to `\"disable\"` to stop it",
+      "lines": [
+        1585
+      ],
+      "status": "范围外",
+      "reason": "官方型号的专用能力或请求参数。Moss 按接入配置核对通用协议。"
+    },
+    {
+      "row": 548,
+      "id": "CC-117-6542daad2b",
+      "version": "2.1.117",
+      "official": "Fixed Opus 4.7 sessions showing inflated `/context` percentages and autocompacting too early — Claude Code was computing against a 200K context window instead of Opus 4.7's native 1M",
+      "lines": [
+        10274
+      ],
+      "status": "范围外",
+      "reason": "官方型号专用上下文窗口、缓存或压缩阈值。自定义模型上下文配置另验。"
+    },
+    {
+      "row": 2266,
+      "id": "CC-217-84e41be041",
+      "version": "2.1.217",
+      "official": "Fixed auto-compact never triggering for Claude Opus 4.8 on Bedrock and `/compact` failing once over the limit",
+      "lines": [
+        8268
+      ],
+      "status": "范围外",
+      "reason": "官方型号专用上下文窗口、缓存或压缩阈值。自定义模型上下文配置另验。"
+    },
+    {
+      "row": 2416,
+      "id": "CC-223-46a9c05dbd",
+      "version": "2.1.223",
+      "official": "Changed `CLAUDE_CODE_DISABLE_1M_CONTEXT` to hold every Claude model with a native 1M window to 200K via auto-compaction, not just a fixed list; a startup warning now appears when auto-compaction isn't holding the session to 200K",
+      "lines": [
+        8120
+      ],
+      "status": "范围外",
+      "reason": "官方型号专用上下文窗口、缓存或压缩阈值。自定义模型上下文配置另验。"
+    },
+    {
+      "row": 2939,
+      "id": "CC-247-85a937d748",
+      "version": "2.1.247",
+      "official": "Changed Sonnet 5's default auto-compact window to its full 1M context, so sessions on the 1M window now auto-compact at about 967K tokens instead of about 934K",
+      "lines": [
+        7537
+      ],
+      "status": "范围外",
+      "reason": "官方型号专用上下文窗口、缓存或压缩阈值。自定义模型上下文配置另验。"
+    },
+    {
+      "row": 3228,
+      "id": "CC-260-9abc973395",
+      "version": "2.1.260",
+      "official": "Fixed prompt caching on Claude Fable 5.1 not covering the context attached after tool results, so it was re-sent as uncached input on every tool-call turn",
+      "lines": [
+        7169
+      ],
+      "status": "范围外",
+      "reason": "官方型号专用上下文窗口、缓存或压缩阈值。自定义模型上下文配置另验。"
+    },
+    {
+      "row": 4775,
+      "id": "CC-287-785fcf8a27",
+      "version": "2.1.287",
+      "official": "Changed Opus 4.7+ and Fable to use a 1M context window by default on Bedrock, Vertex, Foundry and the Claude apps gateway, with no `[1m]` suffix (`CLAUDE_CODE_DISABLE_1M_CONTEXT=1` keeps 200K)",
+      "lines": [
+        5437
+      ],
+      "status": "范围外",
+      "reason": "官方型号专用上下文窗口、缓存或压缩阈值。自定义模型上下文配置另验。"
+    },
+    {
+      "row": 770,
+      "id": "CC-128-ee3b3c6546",
+      "version": "2.1.128",
+      "official": "Fixed `/fast` on 3P providers fuzzy-matching to an unrelated skill instead of showing \"not available\"",
+      "lines": [
+        10014
+      ],
+      "status": "范围外",
+      "reason": "官方快速模式的开关、计费、版本和服务回退。普通请求的重试逻辑另验。"
+    },
+    {
+      "row": 1035,
+      "id": "CC-142-153b14fbd4",
+      "version": "2.1.142",
+      "official": "Fast mode now uses Opus 4.7 by default (previously Opus 4.6). Set `CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE=1` to pin fast mode to Opus 4.6",
+      "lines": [
+        9681
+      ],
+      "status": "范围外",
+      "reason": "官方快速模式的开关、计费、版本和服务回退。普通请求的重试逻辑另验。"
+    },
+    {
+      "row": 1308,
+      "id": "CC-154-5e38a2cfbe",
+      "version": "2.1.154",
+      "official": "Deprecated `CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE` (will be removed on 06/01). To use fast mode on Opus 4.6, switch with `/model claude-opus-4-6[1m]` and then `/fast on`",
+      "lines": [
+        9391
+      ],
+      "status": "范围外",
+      "reason": "官方快速模式的开关、计费、版本和服务回退。普通请求的重试逻辑另验。"
+    },
+    {
+      "row": 1365,
+      "id": "CC-157-e51335d87f",
+      "version": "2.1.157",
+      "official": "[VSCode] Fixed the fast mode indicator not appearing on Opus 4.8",
+      "lines": [
+        9363
+      ],
+      "status": "范围外",
+      "reason": "官方快速模式的开关、计费、版本和服务回退。普通请求的重试逻辑另验。"
+    },
+    {
+      "row": 1393,
+      "id": "CC-160-a347db3ee9",
+      "version": "2.1.160",
+      "official": "Removed `CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE`; the environment variable is now a no-op",
+      "lines": [
+        9319
+      ],
+      "status": "范围外",
+      "reason": "官方快速模式的开关、计费、版本和服务回退。普通请求的重试逻辑另验。"
+    },
+    {
+      "row": 2017,
+      "id": "CC-208-02e8ca4aac",
+      "version": "2.1.208",
+      "official": "Fixed fast mode staying off after switching back to a model that supports it — it now restores automatically when enabled in settings",
+      "lines": [
+        8519
+      ],
+      "status": "范围外",
+      "reason": "官方快速模式的开关、计费、版本和服务回退。普通请求的重试逻辑另验。"
+    },
+    {
+      "row": 2311,
+      "id": "CC-218-6aaf90abd4",
+      "version": "2.1.218",
+      "official": "Added an announcement when fast mode changes as a result of switching models via `/config model=<x>` or Remote Control",
+      "lines": [
+        8254
+      ],
+      "status": "范围外",
+      "reason": "官方快速模式的开关、计费、版本和服务回退。普通请求的重试逻辑另验。"
+    },
+    {
+      "row": 2338,
+      "id": "CC-219-107c5a5d6b",
+      "version": "2.1.219",
+      "official": "Removed Opus 4.7 from fast mode; `/fast` now applies to Opus 5 and Opus 4.8",
+      "lines": [
+        8218
+      ],
+      "status": "范围外",
+      "reason": "官方快速模式的开关、计费、版本和服务回退。普通请求的重试逻辑另验。"
+    },
+    {
+      "row": 3619,
+      "id": "CC-271-5786dc776a",
+      "version": "2.1.271",
+      "official": "Fixed sessions started with `CLAUDE_CODE_SKIP_FAST_MODE_ORG_CHECK` re-sending fast requests every turn after the API rejected fast mode; the rejection now stands and its reason is shown",
+      "lines": [
+        6677
+      ],
+      "status": "范围外",
+      "reason": "官方快速模式的开关、计费、版本和服务回退。普通请求的重试逻辑另验。"
+    },
+    {
+      "row": 3620,
+      "id": "CC-271-849fb27c5f",
+      "version": "2.1.271",
+      "official": "Fixed fast mode under `CLAUDE_CODE_RETRY_WATCHDOG` failing the turn on a usage-credits limit, or retrying an overload at fast speed, instead of falling back to standard speed",
+      "lines": [
+        6678
+      ],
+      "status": "范围外",
+      "reason": "官方快速模式的开关、计费、版本和服务回退。普通请求的重试逻辑另验。"
+    },
+    {
+      "row": 3987,
+      "id": "CC-277-1cfbb036cc",
+      "version": "2.1.277",
+      "official": "[VSCode] Fixed `/fast` not saving fast mode as the default, so it was lost when the extension relaunched Claude Code",
+      "lines": [
+        6366
+      ],
+      "status": "范围外",
+      "reason": "官方快速模式的开关、计费、版本和服务回退。普通请求的重试逻辑另验。"
+    },
+    {
+      "row": 4071,
+      "id": "CC-280-228019155e",
+      "version": "2.1.280",
+      "official": "Changed `/fast`'s footer to name Space as the toggle key",
+      "lines": [
+        6248
+      ],
+      "status": "范围外",
+      "reason": "官方快速模式的开关、计费、版本和服务回退。普通请求的重试逻辑另验。"
+    },
+    {
+      "row": 4112,
+      "id": "CC-281-26a80bd442",
+      "version": "2.1.281",
+      "official": "Fixed fast mode retrying rate-limited requests back to back when the server sent `Retry-After: 0`",
+      "lines": [
+        6009
+      ],
+      "status": "范围外",
+      "reason": "官方快速模式的开关、计费、版本和服务回退。普通请求的重试逻辑另验。"
+    },
+    {
+      "row": 5821,
+      "id": "CC-304-0410e13776",
+      "version": "2.1.304",
+      "official": "Removed the \"(research preview)\" label from the `/fast` dialog title on Opus 5.5",
+      "lines": [
+        4228
+      ],
+      "status": "范围外",
+      "reason": "官方快速模式的开关、计费、版本和服务回退。普通请求的重试逻辑另验。"
+    },
+    {
+      "row": 6210,
+      "id": "CC-316-e0e993f7b6",
+      "version": "2.1.316",
+      "official": "Deprecated fast mode for Opus 4.8 as of October 30, 2026; it will be removed on November 30, 2026. After removal, fast mode requests on Opus 4.8 return an error and do not fall back to standard Opus 4.8. Migrate to Opus 5.5 to keep the speedup",
+      "lines": [
+        3647
+      ],
+      "status": "范围外",
+      "reason": "官方快速模式的开关、计费、版本和服务回退。普通请求的重试逻辑另验。"
+    },
+    {
+      "row": 6581,
+      "id": "CC-321-04d5597f79",
+      "version": "2.1.321",
+      "official": "Fixed fast mode losing replies, switching models or retrying for minutes when fast serving is rate-limited, overloaded or failing; it now tries standard speed on the same model first",
+      "lines": [
+        3229
+      ],
+      "status": "范围外",
+      "reason": "官方快速模式的开关、计费、版本和服务回退。普通请求的重试逻辑另验。"
+    },
+    {
+      "row": 6642,
+      "id": "CC-321-ac0d28492b",
+      "version": "2.1.321",
+      "official": "Changed the fast mode labels in `/fast`, `/config` and `/model` to name your current model when it supports fast mode, and removed \"(Opus only)\" from the VS Code row",
+      "lines": [
+        3290
+      ],
+      "status": "范围外",
+      "reason": "官方快速模式的开关、计费、版本和服务回退。普通请求的重试逻辑另验。"
+    },
+    {
+      "row": 6664,
+      "id": "CC-322-ece6c1241b",
+      "version": "2.1.322",
+      "official": "Added fast mode on Vertex in the global, us and eu regions, falling back to standard speed if Vertex refuses it",
+      "lines": [
+        3190
+      ],
+      "status": "范围外",
+      "reason": "官方快速模式的开关、计费、版本和服务回退。普通请求的重试逻辑另验。"
+    },
+    {
+      "row": 7935,
+      "id": "CC-330-fb35c156a7",
+      "version": "2.1.330",
+      "official": "Fixed `claude -p` on Google Cloud's Agent Platform ignoring `--settings '{\"fastMode\":true}'` when the model comes from `ANTHROPIC_MODEL` or a settings file; such runs now bill at the fast mode price",
+      "lines": [
+        1844
+      ],
+      "status": "范围外",
+      "reason": "官方快速模式的开关、计费、版本和服务回退。普通请求的重试逻辑另验。"
+    },
+    {
+      "row": 9350,
+      "id": "CC-341-81fec2230e",
+      "version": "2.1.341",
+      "official": "Fixed `/model` and `/fast` sometimes saying that fast mode is on when it isn't",
+      "lines": [
+        212
+      ],
+      "status": "范围外",
+      "reason": "官方快速模式的开关、计费、版本和服务回退。普通请求的重试逻辑另验。"
+    },
+    {
+      "row": 749,
+      "id": "CC-128-aa450acbc3",
+      "version": "2.1.128",
+      "official": "Updated `/model` picker: collapsed duplicate Opus 4.7 entries, and current Opus now shows as \"Opus\" instead of \"Opus 4.7\"",
+      "lines": [
+        9993
+      ],
+      "status": "范围外",
+      "reason": "官方型号的菜单条目、引导、可用性展示或内置价格。Moss 不同步官方型号目录。"
+    },
+    {
+      "row": 934,
+      "id": "CC-139-a103d5408c",
+      "version": "2.1.139",
+      "official": "Fixed `/model` picker \"Default\" row not reflecting `ANTHROPIC_DEFAULT_OPUS_MODEL`/`ANTHROPIC_DEFAULT_SONNET_MODEL` overrides",
+      "lines": [
+        9811
+      ],
+      "status": "范围外",
+      "reason": "官方型号的菜单条目、引导、可用性展示或内置价格。Moss 不同步官方型号目录。"
+    },
+    {
+      "row": 942,
+      "id": "CC-139-dc2f3db489",
+      "version": "2.1.139",
+      "official": "Fixed model picker showing a redundant \"Current model\" row for third-party users whose model is set to the `opus` alias",
+      "lines": [
+        9819
+      ],
+      "status": "范围外",
+      "reason": "官方型号的菜单条目、引导、可用性展示或内置价格。Moss 不同步官方型号目录。"
+    },
+    {
+      "row": 943,
+      "id": "CC-139-e18c4acbea",
+      "version": "2.1.139",
+      "official": "Fixed legacy Opus picker entry on PAYG 3P providers resolving to the same model as the default entry",
+      "lines": [
+        9820
+      ],
+      "status": "范围外",
+      "reason": "官方型号的菜单条目、引导、可用性展示或内置价格。Moss 不同步官方型号目录。"
+    },
+    {
+      "row": 1057,
+      "id": "CC-142-ff8cb5bd67",
+      "version": "2.1.142",
+      "official": "Removed stale `/model claude-sonnet-4-20250514` suggestion from Usage Policy refusal messages",
+      "lines": [
+        9703
+      ],
+      "status": "范围外",
+      "reason": "官方型号的菜单条目、引导、可用性展示或内置价格。Moss 不同步官方型号目录。"
+    },
+    {
+      "row": 1107,
+      "id": "CC-144-a35f9c7294",
+      "version": "2.1.144",
+      "official": "Fixed Bedrock and Vertex users unable to select \"Opus (1M context)\" from the `/model` picker (regression in v2.1.129)",
+      "lines": [
+        9607
+      ],
+      "status": "范围外",
+      "reason": "官方型号的菜单条目、引导、可用性展示或内置价格。Moss 不同步官方型号目录。"
+    },
+    {
+      "row": 1532,
+      "id": "CC-172-99107467d4",
+      "version": "2.1.172",
+      "official": "Fixed `availableModels` allowlists hiding the `/model` picker's Opus and Sonnet 1M rows when entries use version-specific IDs like `claude-opus-4-8`",
+      "lines": [
+        9119
+      ],
+      "status": "范围外",
+      "reason": "官方型号的菜单条目、引导、可用性展示或内置价格。Moss 不同步官方型号目录。"
+    },
+    {
+      "row": 1554,
+      "id": "CC-174-5b1e991d80",
+      "version": "2.1.174",
+      "official": "Fixed `/model` picker showing a hardcoded Sonnet version label when `ANTHROPIC_DEFAULT_SONNET_MODEL` pins a different Sonnet",
+      "lines": [
+        9088
+      ],
+      "status": "范围外",
+      "reason": "官方型号的菜单条目、引导、可用性展示或内置价格。Moss 不同步官方型号目录。"
+    },
+    {
+      "row": 2088,
+      "id": "CC-210-7d64b391c2",
+      "version": "2.1.210",
+      "official": "Fable temporarily shows as unavailable in the advisor picker while a server-side issue causing Fable advisor failures is fixed",
+      "lines": [
+        8506
+      ],
+      "status": "范围外",
+      "reason": "官方型号的菜单条目、引导、可用性展示或内置价格。Moss 不同步官方型号目录。"
+    },
+    {
+      "row": 2326,
+      "id": "CC-219-3e5278f5e9",
+      "version": "2.1.219",
+      "official": "Fixed the `/model` picker showing the merged Opus row as plain \"Opus\" instead of \"Opus (1M context)\"",
+      "lines": [
+        8206
+      ],
+      "status": "范围外",
+      "reason": "官方型号的菜单条目、引导、可用性展示或内置价格。Moss 不同步官方型号目录。"
+    },
+    {
+      "row": 2552,
+      "id": "CC-232-1f76bae35c",
+      "version": "2.1.232",
+      "official": "Fixed the consent message for interactive `--advisor fable` launches, which told you to run `/model fable` in an interactive session that had just exited",
+      "lines": [
+        7961
+      ],
+      "status": "范围外",
+      "reason": "官方型号的菜单条目、引导、可用性展示或内置价格。Moss 不同步官方型号目录。"
+    },
+    {
+      "row": 2842,
+      "id": "CC-243-d147543745",
+      "version": "2.1.243",
+      "official": "Updated the `/model` picker and the bundled `claude-api` skill to show Sonnet 5's $2/$10 per Mtok pricing as its standard list price rather than a limited-time promo",
+      "lines": [
+        7666
+      ],
+      "status": "范围外",
+      "reason": "官方型号的菜单条目、引导、可用性展示或内置价格。Moss 不同步官方型号目录。"
+    },
+    {
+      "row": 3013,
+      "id": "CC-251-5b30d6d001",
+      "version": "2.1.251",
+      "official": "Fixed a \"switch to Opus 1M for 5x more context\" tip that appeared even when the current Opus model already has a 1M context window",
+      "lines": [
+        7399
+      ],
+      "status": "范围外",
+      "reason": "官方型号的菜单条目、引导、可用性展示或内置价格。Moss 不同步官方型号目录。"
+    },
+    {
+      "row": 3227,
+      "id": "CC-260-9f86293b30",
+      "version": "2.1.260",
+      "official": "Fixed the `/model` picker not showing Fable 5.1 for organizations that can use it, which was only accepted when typed as `/model claude-fable-5-1`",
+      "lines": [
+        7168
+      ],
+      "status": "范围外",
+      "reason": "官方型号的菜单条目、引导、可用性展示或内置价格。Moss 不同步官方型号目录。"
+    },
+    {
+      "row": 4334,
+      "id": "CC-283-9208063dbc",
+      "version": "2.1.283",
+      "official": "Fixed `/model` picker showing a hardcoded Haiku version and price when `ANTHROPIC_DEFAULT_HAIKU_MODEL` pins a different model",
+      "lines": [
+        5817
+      ],
+      "status": "范围外",
+      "reason": "官方型号的菜单条目、引导、可用性展示或内置价格。Moss 不同步官方型号目录。"
+    },
+    {
+      "row": 4382,
+      "id": "CC-283-ef388ae5ca",
+      "version": "2.1.283",
+      "official": "Changed the `/model` picker's Opus row and the Default model's name to drop \"(1M context)\" where Opus already has a 1M context window; the window is unchanged",
+      "lines": [
+        5865
+      ],
+      "status": "范围外",
+      "reason": "官方型号的菜单条目、引导、可用性展示或内置价格。Moss 不同步官方型号目录。"
+    },
+    {
+      "row": 4466,
+      "id": "CC-284-fdb591e4a1",
+      "version": "2.1.284",
+      "official": "Changed the notice shown when a Sonnet model's safeguards flag a message to explain why it happened and to offer editing and retrying",
+      "lines": [
+        5762
+      ],
+      "status": "范围外",
+      "reason": "官方型号的菜单条目、引导、可用性展示或内置价格。Moss 不同步官方型号目录。"
+    },
+    {
+      "row": 5401,
+      "id": "CC-296-cac48d0bcb",
+      "version": "2.1.296",
+      "official": "Updated `/cost`, the status line, `--max-budget-usd` and the SDK's cost figures to price Sonnet 5.5 cache reads at $0.10 per million tokens (was $0.20)",
+      "lines": [
+        4710
+      ],
+      "status": "范围外",
+      "reason": "官方型号的菜单条目、引导、可用性展示或内置价格。Moss 不同步官方型号目录。"
+    },
+    {
+      "row": 9167,
+      "id": "CC-339-f2ec0ad13d",
+      "version": "2.1.339",
+      "official": "Added Haiku 5.5 to `/model` on Bedrock, Vertex and Foundry",
+      "lines": [
+        370
+      ],
+      "status": "范围外",
+      "reason": "官方型号的菜单条目、引导、可用性展示或内置价格。Moss 不同步官方型号目录。"
+    },
+    {
+      "row": 9481,
+      "id": "CC-345-5e2348a6b0",
+      "version": "2.1.345",
+      "official": "Changed `/model` on Bedrock and Vertex to also list versions older than one pinned with a setting such as `ANTHROPIC_DEFAULT_OPUS_MODEL`; use `modelPicker` to set your own list",
+      "lines": [
+        155
+      ],
+      "status": "范围外",
+      "reason": "官方型号的菜单条目、引导、可用性展示或内置价格。Moss 不同步官方型号目录。"
+    }
+  ],
+  "sessions": {},
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
