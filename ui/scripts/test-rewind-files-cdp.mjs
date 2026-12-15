@@ -22,6 +22,7 @@ const log = path.join(root, 'hook.jsonl');
 const hooks = {};
 const conversation = process.argv.includes('--conversation');
 const flow = conversation ? await import('./session-flows-cdp.mjs') : null;
+const agent = process.argv.includes('--agent') ? await import('./queued-agent-cdp.mjs') : null;
 await fs.mkdir(workspace);
 if (hookMode) {
   const script = path.join(root, 'stop.cjs');
@@ -49,8 +50,9 @@ const model = createServer(async (req, res) => {
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw);
   if (req.url.includes('count_tokens')) return res.end('{"input_tokens":100}');
-  const main = body.stream && body.tools?.some((t) => t.name === 'Read');
+  const main = body.stream && body.tools?.some((t) => t.name === 'Read' || (agent && t.name === 'Agent'));
   const reply = await flow?.onRequest(body, main, res);
+  const agentReply = await agent?.respond(body, res);
   if (res.destroyed) return;
   if (main) requests.push(body);
   const tool = main ? calls.shift() : undefined;
@@ -73,7 +75,7 @@ const model = createServer(async (req, res) => {
     );
     return;
   }
-  const response = reply || answer;
+  const response = agentReply || reply || answer;
   const events = [
     { type: 'message_start', message },
     ...[tool, ...(tool?.following ?? [])].flatMap((item, index) => [
@@ -166,14 +168,24 @@ try {
   await launch();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  const title = conversation ? '会话交互验收' : hookMode ? '停止钩子验证' : '本地撤销验证';
+  const title = agent
+    ? '委派队列验收'
+    : conversation
+      ? '会话交互验收'
+      : hookMode
+        ? '停止钩子验证'
+        : '本地撤销验证';
   const { summary: s } = await page.evaluate((o) => window.agentDesktop.createSession(o), {
     workspace,
     title,
+    ...(agent ? { mode: 'boss' } : {}),
     permissionMode: 'bypassPermissions',
   });
   await openSession(title);
-  if (flow) {
+  if (agent) {
+    await agent.run({ page, capture, calls });
+    assert.deepEqual(errors, []);
+  } else if (flow) {
     await flow.testSession({ page, capture, reopen: () => openSession(title) });
     await browser.close();
     await target.close();

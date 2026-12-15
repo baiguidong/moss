@@ -40,6 +40,13 @@ test('accepts the original prefix once, retaining independent IDs even when text
   assert.equal(f.yields(), 1);
 });
 
+test('groups adjacent plain boss messages without crossing mode changes or commands', async () => {
+  const f = fixture();
+  const boss = (id, prompt = id) => item(id, { mode: 'boss', prompt });
+  await f.submit([item('a'), boss('b'), boss('c'), boss('d', '/help'), boss('e'), item('f')]);
+  assert.deepEqual(f.calls.map(group => group.map(e => e.clientMessageId)), [['a'], ['b', 'c'], ['d'], ['e'], ['f']]);
+});
+
 test('respects session, workspace, capability, target and confirmation before interrupting', async () => {
   const f = fixture();
   await assert.rejects(f.submit(undefined, { workspace: '/other' }), /工作区/);

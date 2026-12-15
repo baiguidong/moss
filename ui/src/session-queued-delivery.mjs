@@ -38,7 +38,9 @@ export function createQueuedDelivery({ getRecord, blocked, schedule, send }) {
           // Plain adjacent chat messages share a model request. Other inputs
           // go through the full foreground command/resource preparation path.
           if (canGroup(group[0])) {
-            while (i < waiting.length && canGroup(waiting[i])) group.push(waiting[i++]);
+            while (i < waiting.length && waiting[i].mode === group[0].mode && canGroup(waiting[i])) {
+              group.push(waiting[i++]);
+            }
           }
           const existing = received();
           const pending = group.filter(item => !existing.has(item.clientMessageId));
@@ -65,7 +67,7 @@ export function createQueuedDelivery({ getRecord, blocked, schedule, send }) {
 }
 
 function canGroup(item) {
-  return item.mode === 'chat' && item.prompt.trim() && item.prompt.length < 10_000 && !/^[!/@#]/.test(item.prompt.trim()) &&
+  return (item.mode === 'chat' || item.mode === 'boss') && item.prompt.trim() && item.prompt.length < 10_000 && !/^[!/@#]/.test(item.prompt.trim()) &&
     !item.prompt.includes('@') && !item.files?.length && !item.resources?.length && !item.skills?.length &&
     !item.agentType && !item.appContext && !item.visualizationAnnotation;
 }
