@@ -233,6 +233,7 @@ import {
   confirmThinkingFallback,
   type ThinkingFallbackState,
 } from './thinkingFallback.js'
+import { parseNonStreamingReply } from './nonStreamingReply.js'
 import {
   CannotRetryError,
   createRequestRetryBudget,
@@ -866,7 +867,7 @@ export async function* executeNonStreamingRequest(
     }
   } while (!e.done)
 
-  return e.value as BetaMessage
+  return parseNonStreamingReply(e.value) as BetaMessage
 }
 
 /**
