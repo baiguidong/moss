@@ -1,0 +1,199 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 3923,
+      "id": "CC-277-0fc381e60b",
+      "version": "2.1.277",
+      "official": "Fixed the Edit tool treating an escaped backslash followed by `uXXXX` text as a `\\uXXXX` escape, which could make an edit of a non-ASCII character rewrite an escaped backslash sequence instead",
+      "lines": [
+        6302
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 3925,
+      "id": "CC-277-1a00b7c3b1",
+      "version": "2.1.277",
+      "official": "Fixed a turn ending early with \"Path contains null bytes\" when a tool call's file path contained `\\u0000` written as an escape sequence; escaped control characters now stay as literal text",
+      "lines": [
+        6304
+      ],
+      "status": "样本一致"
+    }
+  ],
+  "sessions": {
+    "346-literal": {
+      "u0000": {
+        "exit": 0,
+        "reads": 1,
+        "requests": 2,
+        "lastError": false,
+        "readFixture": true,
+        "after": null
+      },
+      "u000d": {
+        "exit": 0,
+        "reads": 1,
+        "requests": 2,
+        "lastError": false,
+        "readFixture": true,
+        "after": null
+      },
+      "u001f": {
+        "exit": 0,
+        "reads": 1,
+        "requests": 2,
+        "lastError": false,
+        "readFixture": true,
+        "after": null
+      },
+      "u007f": {
+        "exit": 0,
+        "reads": 1,
+        "requests": 2,
+        "lastError": false,
+        "readFixture": true,
+        "after": null
+      },
+      "u4e2d": {
+        "exit": 0,
+        "reads": 1,
+        "requests": 2,
+        "lastError": true,
+        "readFixture": false,
+        "after": null
+      },
+      "normal": {
+        "exit": 0,
+        "reads": 1,
+        "requests": 2,
+        "lastError": false,
+        "readFixture": true,
+        "after": null
+      }
+    },
+    "moss-literal": {
+      "u0000": {
+        "exit": 0,
+        "reads": 1,
+        "requests": 2,
+        "lastError": false,
+        "readFixture": true,
+        "after": null
+      },
+      "u000d": {
+        "exit": 0,
+        "reads": 1,
+        "requests": 2,
+        "lastError": false,
+        "readFixture": true,
+        "after": null
+      },
+      "u001f": {
+        "exit": 0,
+        "reads": 1,
+        "requests": 2,
+        "lastError": false,
+        "readFixture": true,
+        "after": null
+      },
+      "u007f": {
+        "exit": 0,
+        "reads": 1,
+        "requests": 2,
+        "lastError": false,
+        "readFixture": true,
+        "after": null
+      },
+      "u4e2d": {
+        "exit": 0,
+        "reads": 1,
+        "requests": 2,
+        "lastError": false,
+        "readFixture": true,
+        "after": null
+      },
+      "normal": {
+        "exit": 0,
+        "reads": 1,
+        "requests": 2,
+        "lastError": false,
+        "readFixture": true,
+        "after": null
+      }
+    },
+    "346-escape": {
+      "double": {
+        "exit": 0,
+        "reads": 1,
+        "requests": 3,
+        "lastError": false,
+        "readFixture": false,
+        "after": "\\\\u4e2d\nCHANGED\n"
+      },
+      "single": {
+        "exit": 0,
+        "reads": 1,
+        "requests": 3,
+        "lastError": false,
+        "readFixture": false,
+        "after": "\\u4e2d\nCHANGED\n"
+      },
+      "literal": {
+        "exit": 0,
+        "reads": 1,
+        "requests": 3,
+        "lastError": false,
+        "readFixture": false,
+        "after": "CHANGED\n中\n"
+      },
+      "normal": {
+        "exit": 0,
+        "reads": 1,
+        "requests": 3,
+        "lastError": false,
+        "readFixture": false,
+        "after": "CHANGED"
+      }
+    },
+    "moss-escape": {
+      "double": {
+        "exit": 0,
+        "reads": 1,
+        "requests": 3,
+        "lastError": false,
+        "readFixture": false,
+        "after": "\\\\u4e2d\nCHANGED\n"
+      },
+      "single": {
+        "exit": 0,
+        "reads": 1,
+        "requests": 3,
+        "lastError": false,
+        "readFixture": false,
+        "after": "\\u4e2d\nCHANGED\n"
+      },
+      "literal": {
+        "exit": 0,
+        "reads": 1,
+        "requests": 3,
+        "lastError": false,
+        "readFixture": false,
+        "after": "CHANGED\n中\n"
+      },
+      "normal": {
+        "exit": 0,
+        "reads": 1,
+        "requests": 3,
+        "lastError": false,
+        "readFixture": false,
+        "after": "CHANGED"
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
