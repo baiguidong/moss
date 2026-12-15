@@ -1,0 +1,2791 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 3523,
+      "id": "CC-269-bd5d1df310",
+      "version": "2.1.269",
+      "official": "Added `claude plugin eval`: run a plugin's eval suite against Claude Code and get scored, reproducible results (JSON + HTML report); see `claude plugin eval --help`",
+      "lines": [
+        6766
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin eval",
+      "topic": "插件评估命令和用例格式"
+    },
+    {
+      "row": 4388,
+      "id": "CC-283-cff4b3bcb6",
+      "version": "2.1.283",
+      "official": "Changed `claude plugin eval` to require git 2.31 or later when git is installed; a run on an older git is refused with a message naming the version",
+      "lines": [
+        5871
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin eval",
+      "topic": "插件评估命令和用例格式"
+    },
+    {
+      "row": 5187,
+      "id": "CC-293-d6dbd7af90",
+      "version": "2.1.293",
+      "official": "Fixed `claude plugin eval` refusing every Bash-granting run on Macs with Docker Desktop (links under `~/.docker/bin`); the refusal now names which part of a credential store held the link",
+      "lines": [
+        4907
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin eval",
+      "topic": "插件评估命令和用例格式"
+    },
+    {
+      "row": 5423,
+      "id": "CC-299-d9670c2ea0",
+      "version": "2.1.299",
+      "official": "Added `--disallow-tools` and a `disallowed_tools` case field to `claude plugin eval` to keep specific built-in tools, such as Agent, out of eval runs",
+      "lines": [
+        4470
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin eval",
+      "topic": "插件评估命令和用例格式"
+    },
+    {
+      "row": 5506,
+      "id": "CC-299-4d30bd322e",
+      "version": "2.1.299",
+      "official": "Fixed `claude plugin eval` passing runs that the API refused: a run that ends on an API error now scores 0 without grading and makes the suite exit 1",
+      "lines": [
+        4553
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin eval",
+      "topic": "插件评估命令和用例格式"
+    },
+    {
+      "row": 6455,
+      "id": "CC-319-ce31207ab5",
+      "version": "2.1.319",
+      "official": "Fixed `claude plugin eval` warnings suggesting `max: 0` for a tool that must not be called, which could never pass",
+      "lines": [
+        3364
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin eval",
+      "topic": "插件评估命令和用例格式"
+    },
+    {
+      "row": 6952,
+      "id": "CC-325-f8f12ef122",
+      "version": "2.1.325",
+      "official": "Fixed `claude plugin eval --output-dir ''` writing the report into the current folder; it now exits with an error",
+      "lines": [
+        2775
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin eval",
+      "topic": "插件评估命令和用例格式"
+    },
+    {
+      "row": 7576,
+      "id": "CC-327-babb42cacb",
+      "version": "2.1.327",
+      "official": "Changed `claude plugin eval` to keep its deny rules over a plugin's permission hook, and to flag calls the hook let through",
+      "lines": [
+        2355
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin eval",
+      "topic": "插件评估命令和用例格式"
+    },
+    {
+      "row": 8911,
+      "id": "CC-336-80b9b85ae1",
+      "version": "2.1.336",
+      "official": "Fixed `claude plugin eval` scoring a plugin that managed settings require without loading it; the plugin now loads, or the case fails with an error",
+      "lines": [
+        658
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin eval",
+      "topic": "插件评估命令和用例格式"
+    },
+    {
+      "row": 528,
+      "id": "CC-117-3e226ac48d",
+      "version": "2.1.117",
+      "official": "Managed-settings `blockedMarketplaces` and `strictKnownMarketplaces` are now enforced on plugin install, update, refresh, and autoupdate",
+      "lines": [
+        10254
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 597,
+      "id": "CC-119-ea4e956305",
+      "version": "2.1.119",
+      "official": "Security: `blockedMarketplaces` now correctly enforces `hostPattern` and `pathPattern` entries",
+      "lines": [
+        10170
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 651,
+      "id": "CC-120-42e2f1a471",
+      "version": "2.1.120",
+      "official": "Fixed `/plugin` marketplace failing to load when one entry uses an unrecognized source format — that entry is shown but installing it prompts you to update",
+      "lines": [
+        10149
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 921,
+      "id": "CC-139-0d909c62f0",
+      "version": "2.1.139",
+      "official": "`claude plugin install <name>@<marketplace>` now auto-refreshes the marketplace and retries before reporting a plugin as not found",
+      "lines": [
+        9798
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 967,
+      "id": "CC-140-e9750ed45d",
+      "version": "2.1.140",
+      "official": "Fixed managed `extraKnownMarketplaces` auto-update policy not being persisted to `known_marketplaces.json`",
+      "lines": [
+        9778
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 1228,
+      "id": "CC-152-e7c93be0b5",
+      "version": "2.1.152",
+      "official": "`claude plugin marketplace remove` now accepts `--scope user|project|local` for symmetry with `marketplace add`, `install`, and `uninstall`",
+      "lines": [
+        9466
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 1254,
+      "id": "CC-153-3863614009",
+      "version": "2.1.153",
+      "official": "Added `skipLfs` option to `github`/`git` plugin marketplace sources to skip Git LFS downloads during clone and update",
+      "lines": [
+        9420
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 2369,
+      "id": "CC-221-c990ad3209",
+      "version": "2.1.221",
+      "official": "Changed `/plugin install` to refresh a stale marketplace catalog and retry before reporting a plugin not found",
+      "lines": [
+        8179
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 2401,
+      "id": "CC-223-ef521a8c36",
+      "version": "2.1.223",
+      "official": "Added owner wildcard entries (`\"owner/*\"`) to the `strictKnownMarketplaces` and `blockedMarketplaces` managed settings for allowing or blocking all marketplace repos under a GitHub org",
+      "lines": [
+        8105
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 2491,
+      "id": "CC-229-568fcfbdfe",
+      "version": "2.1.229",
+      "official": "Added plugin marketplace `command` sources: a local command (e.g. an IDE) prints the plugin directory, which is re-resolved each session and applied without a restart; `mode: \"link\"` uses it in place",
+      "lines": [
+        7989
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 2528,
+      "id": "CC-232-ba15bb6c2d",
+      "version": "2.1.232",
+      "official": "Settings: `additionalMarketplaces` and `allowedMarketplaces` are now accepted as friendlier aliases for `extraKnownMarketplaces` and `strictKnownMarketplaces`",
+      "lines": [
+        7937
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 2529,
+      "id": "CC-232-e7b98a1e52",
+      "version": "2.1.232",
+      "official": "Enterprise policy: a url-typed `blockedMarketplaces` entry for a bare repo URL keeps blocking that URL when the CLI classifies it as a git clone",
+      "lines": [
+        7938
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 2549,
+      "id": "CC-232-d5fc194b08",
+      "version": "2.1.232",
+      "official": "Fixed a startup race that could silently unregister a plugin marketplace due to concurrent writes to `known_marketplaces.json`",
+      "lines": [
+        7958
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 2556,
+      "id": "CC-232-fda8395d1a",
+      "version": "2.1.232",
+      "official": "`/plugin install plugin@marketplace` now refreshes the marketplace first, so newly published plugins install without a manual marketplace update",
+      "lines": [
+        7965
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 2603,
+      "id": "CC-234-7d0109b5cc",
+      "version": "2.1.234",
+      "official": "Fixed `strictKnownMarketplaces` allowlists accepting SCP-style git marketplace sources whose host differs from the one git would actually connect to",
+      "lines": [
+        7866
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 2888,
+      "id": "CC-246-60f1317c5d",
+      "version": "2.1.246",
+      "official": "Fixed `claude plugin install <name>` exiting silently (or hanging in a terminal) instead of reporting an error when `~/.claude/plugins/known_marketplaces.json` is empty or corrupted",
+      "lines": [
+        7583
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 2937,
+      "id": "CC-247-825da444ef",
+      "version": "2.1.247",
+      "official": "Improved plugin marketplace hardening: names containing control or invisible characters are rejected, and marketplace-supplied text in `/plugin` and `claude plugin` output is escape-safe",
+      "lines": [
+        7535
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 3832,
+      "id": "CC-275-2ab8bc950e",
+      "version": "2.1.275",
+      "official": "Added `/plugin install <plugin> --marketplace <source>`, which offers to add the marketplace before installing the plugin",
+      "lines": [
+        6387
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 3837,
+      "id": "CC-275-ee347bd4e5",
+      "version": "2.1.275",
+      "official": "Fixed `claude plugin marketplace update` deleting a GitHub marketplace's local copy when the fetch failed and the marketplace was named after its repository",
+      "lines": [
+        6392
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 3838,
+      "id": "CC-275-62300cdbe7",
+      "version": "2.1.275",
+      "official": "Fixed plugin and marketplace messages, logs and `claude plugin marketplace list` showing a password or token stored in a git, ssh or marketplace URL",
+      "lines": [
+        6393
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 3940,
+      "id": "CC-277-ae9d7ba79b",
+      "version": "2.1.277",
+      "official": "Fixed one malformed `strictKnownMarketplaces` or `blockedMarketplaces` entry silently disabling the whole enterprise marketplace policy",
+      "lines": [
+        6319
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 4038,
+      "id": "CC-280-9792f19f3a",
+      "version": "2.1.280",
+      "official": "Fixed background plugin marketplace auto-update ignoring git credential helpers, so private-repo marketplaces were re-cloned every run or never updated",
+      "lines": [
+        6215
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 4340,
+      "id": "CC-283-ec5e9dd332",
+      "version": "2.1.283",
+      "official": "Fixed `claude plugin marketplace remove` not saying which installed plugins it uninstalled with the marketplace; it now lists them",
+      "lines": [
+        5823
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 4424,
+      "id": "CC-284-adbfc8e275",
+      "version": "2.1.284",
+      "official": "Fixed `sparsePaths` plugin marketplaces cloning empty and replacing a working local copy on older git (before 2.39), which failed every refresh with \"marketplace.json file is no longer present\"",
+      "lines": [
+        5720
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 4457,
+      "id": "CC-284-d21776d7c5",
+      "version": "2.1.284",
+      "official": "Improved `claude plugin marketplace add` to say when it replaces a marketplace already added under the same name from a different source, and how to undo it",
+      "lines": [
+        5753
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 4561,
+      "id": "CC-285-a3078676b1",
+      "version": "2.1.285",
+      "official": "Improved plugin marketplace errors to name why a git address is refused instead of citing enterprise policy",
+      "lines": [
+        5629
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 4742,
+      "id": "CC-287-ed4788b7d8",
+      "version": "2.1.287",
+      "official": "Fixed `claude plugin marketplace add --sparse` and `git-subdir` plugin installs failing with \"transport 'http' not allowed\" when the repository is served over plain http",
+      "lines": [
+        5404
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 4758,
+      "id": "CC-287-4fa2f2065b",
+      "version": "2.1.287",
+      "official": "Improved plugin marketplace errors to say in plain words why a marketplace was ignored or refused, and what to do",
+      "lines": [
+        5420
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 5087,
+      "id": "CC-292-8d159c04fe",
+      "version": "2.1.292",
+      "official": "Added `--marketplace <source>` to `claude plugin install`: adds the marketplace if needed, under the same policy checks as `claude plugin marketplace add`, then installs the plugin from it",
+      "lines": [
+        4944
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 5239,
+      "id": "CC-295-a0ede7de5e",
+      "version": "2.1.295",
+      "official": "Fixed `claude plugin marketplace add` reporting success for a marketplace whose name no plugin can be installed under; such an add is now refused",
+      "lines": [
+        4758
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 5370,
+      "id": "CC-296-33a1026397",
+      "version": "2.1.296",
+      "official": "Fixed `claude plugin marketplace add`, `marketplace update` and `plugin install` failing with an internal error for a marketplace named like `constructor`; `add` now refuses such names clearly",
+      "lines": [
+        4678
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 6562,
+      "id": "CC-321-8972ec64a4",
+      "version": "2.1.321",
+      "official": "Fixed plugin auto-updates and `/plugin` marketplace updates downloading a plugin again for each worktree or folder of a repository",
+      "lines": [
+        3210
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 6649,
+      "id": "CC-321-f5b6b4b03c",
+      "version": "2.1.321",
+      "official": "Changed managed `extraKnownMarketplaces`: a declared name can't be added from another source, an entry from elsewhere is hidden, and plugins the declared marketplace lists are reinstalled from it",
+      "lines": [
+        3297
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 6661,
+      "id": "CC-321-d7faac1d8f",
+      "version": "2.1.321",
+      "official": "Changed managed `extraKnownMarketplaces` take-overs from an undeclared source: saved data is set aside for `cleanupPeriodDays`, and options and secrets until `claude plugin restore-set-aside`",
+      "lines": [
+        3309
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 6746,
+      "id": "CC-323-e629e4ba63",
+      "version": "2.1.323",
+      "official": "Fixed one malformed entry in a plugin marketplace's `renames` map making Claude Code ignore the marketplace's other renames",
+      "lines": [
+        2974
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 7049,
+      "id": "CC-325-59c3d8bbe6",
+      "version": "2.1.325",
+      "official": "Changed plugin marketplace and plugin downloads to use a CONNECT tunnel when `ALL_PROXY` is the only proxy set; a proxy that refuses CONNECT now fails them",
+      "lines": [
+        2872
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 8220,
+      "id": "CC-332-51158ea18d",
+      "version": "2.1.332",
+      "official": "Improved `claude plugin marketplace add` on Windows to wait and try again in some cases when another program, such as a virus scanner, briefly holds the downloaded files",
+      "lines": [
+        1567
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 8360,
+      "id": "CC-333-2c7d1db53c",
+      "version": "2.1.333",
+      "official": "Fixed plugin marketplace adds and updates failing, removing the marketplace or leaving it incomplete when two sessions download it at once",
+      "lines": [
+        1287
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 8418,
+      "id": "CC-333-6c5abe7abc",
+      "version": "2.1.333",
+      "official": "Fixed `/reload-plugins`, `plugin marketplace add` and most background updates installing only one of a plugin's optional dependencies in the first session on a new machine",
+      "lines": [
+        1346
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 8613,
+      "id": "CC-334-a4699f6da5",
+      "version": "2.1.334",
+      "official": "Windows: Fixed official plugin marketplace updates failing when another program briefly held one of its files",
+      "lines": [
+        989
+      ],
+      "status": "范围外",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 8896,
+      "id": "CC-336-9d48180bb4",
+      "version": "2.1.336",
+      "official": "Fixed `claude plugin update` failing for GitHub plugins where SSH isn't set up: it now falls back to HTTPS (anthropics/claude-code#103638)",
+      "lines": [
+        643
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 9112,
+      "id": "CC-337-daa0eaaf77",
+      "version": "2.1.337",
+      "official": "Fixed removing a marketplace in `/plugin` turning off its plugins when the removal was refused, or uninstalling a plugin that the confirmation didn't list",
+      "lines": [
+        561
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 9433,
+      "id": "CC-345-94c7245c92",
+      "version": "2.1.345",
+      "official": "Fixed plugins being uninstalled after a rename when their marketplace can't be read, and no longer loading after a marketplace's update brought a bad `marketplace.json`",
+      "lines": [
+        105
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin marketplace",
+      "topic": "官方市场源、拉取与策略"
+    },
+    {
+      "row": 405,
+      "id": "CC-110-4f2ce42d0f",
+      "version": "2.1.110",
+      "official": "Fixed plugin install not honoring dependencies declared in `plugin.json` when the marketplace entry omits them; `/plugin` install now lists auto-installed dependencies",
+      "lines": [
+        10410
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "插件依赖、版本约束与孤立依赖清理"
+    },
+    {
+      "row": 449,
+      "id": "CC-111-2c1d54ce78",
+      "version": "2.1.111",
+      "official": "Improved plugin error handling: dependency errors now distinguish conflicting, invalid, and overly complex version requirements; fixed stale resolved versions after `plugin update`; `plugin install` now recovers from interrupted prior installs",
+      "lines": [
+        10383
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "插件依赖、版本约束与孤立依赖清理"
+    },
+    {
+      "row": 489,
+      "id": "CC-113-6fd6761b5b",
+      "version": "2.1.113",
+      "official": "Fixed `plugin install` succeeding when a dependency version conflicts with an already-installed plugin — now reports `range-conflict`",
+      "lines": [
+        10342
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "插件依赖、版本约束与孤立依赖清理"
+    },
+    {
+      "row": 502,
+      "id": "CC-116-4ad38c34ee",
+      "version": "2.1.116",
+      "official": "`/reload-plugins` and background plugin auto-update now auto-install missing plugin dependencies from marketplaces you've already added",
+      "lines": [
+        10284
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "插件依赖、版本约束与孤立依赖清理"
+    },
+    {
+      "row": 526,
+      "id": "CC-117-0e2afb51af",
+      "version": "2.1.117",
+      "official": "`plugin install` on an already-installed plugin now installs any missing dependencies instead of stopping at \"already installed\"",
+      "lines": [
+        10252
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "插件依赖、版本约束与孤立依赖清理"
+    },
+    {
+      "row": 527,
+      "id": "CC-117-c1dfce05d0",
+      "version": "2.1.117",
+      "official": "Plugin dependency errors now say \"not installed\" with an install hint, and `claude plugin marketplace add` now auto-resolves missing dependencies from configured marketplaces",
+      "lines": [
+        10253
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "插件依赖、版本约束与孤立依赖清理"
+    },
+    {
+      "row": 561,
+      "id": "CC-118-9d49f05ec7",
+      "version": "2.1.118",
+      "official": "When auto-update skips a plugin due to another plugin's version constraint, the skip now appears in `/doctor` and the `/plugin` Errors tab",
+      "lines": [
+        10222
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "插件依赖、版本约束与孤立依赖清理"
+    },
+    {
+      "row": 579,
+      "id": "CC-118-83a558d9c1",
+      "version": "2.1.118",
+      "official": "Fixed `plugin install` on an already-installed plugin not re-resolving a dependency installed at the wrong version",
+      "lines": [
+        10240
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "插件依赖、版本约束与孤立依赖清理"
+    },
+    {
+      "row": 656,
+      "id": "CC-121-c668e83d35",
+      "version": "2.1.121",
+      "official": "Added `claude plugin prune` to remove orphaned auto-installed plugin dependencies; `plugin uninstall --prune` cascades",
+      "lines": [
+        10090
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "插件依赖、版本约束与孤立依赖清理"
+    },
+    {
+      "row": 954,
+      "id": "CC-139-6ecfbbef4c",
+      "version": "2.1.139",
+      "official": "Fixed plugin dependency resolution leaving a stale count when the manifest name differs from the source identifier",
+      "lines": [
+        9831
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "插件依赖、版本约束与孤立依赖清理"
+    },
+    {
+      "row": 1058,
+      "id": "CC-143-b0ebb91967",
+      "version": "2.1.143",
+      "official": "Added plugin dependency enforcement: `claude plugin disable` now refuses when another enabled plugin depends on the target (with a copy-pasteable disable-chain hint), and `claude plugin enable` force-enables transitive dependencies",
+      "lines": [
+        9644
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "插件依赖、版本约束与孤立依赖清理"
+    },
+    {
+      "row": 1796,
+      "id": "CC-196-97bf24f311",
+      "version": "2.1.196",
+      "official": "Fixed plugin dependency version pins not being honored when the marketplace was added as a local folder path backed by a git repo",
+      "lines": [
+        8819
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "插件依赖、版本约束与孤立依赖清理"
+    },
+    {
+      "row": 2817,
+      "id": "CC-243-c1f148dd37",
+      "version": "2.1.243",
+      "official": "Fixed plugin dependencies declared with a `marketplace` field never resolving when both plugins are loaded together via `--plugin-dir`",
+      "lines": [
+        7641
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "插件依赖、版本约束与孤立依赖清理"
+    },
+    {
+      "row": 3965,
+      "id": "CC-277-a25a18c30d",
+      "version": "2.1.277",
+      "official": "Improved `claude plugin install` on an already-installed plugin: it now says when the marketplace offers a newer version and names the `claude plugin update` command",
+      "lines": [
+        6344
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "插件依赖、版本约束与孤立依赖清理"
+    },
+    {
+      "row": 776,
+      "id": "CC-128-1008f53d6b",
+      "version": "2.1.128",
+      "official": "Fixed stale `installed_plugins.json` entries pointing at deleted cache directories polluting PATH",
+      "lines": [
+        10020
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 1052,
+      "id": "CC-142-f92d404f10",
+      "version": "2.1.142",
+      "official": "Fixed plugin cache cleanup deleting the active plugin version directory when no installation metadata is present",
+      "lines": [
+        9698
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 2071,
+      "id": "CC-210-85e408393c",
+      "version": "2.1.210",
+      "official": "Fixed plugin cache writes leaving temp files behind on failure and failing on locked-file renames on Windows and network filesystems",
+      "lines": [
+        8489
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 2432,
+      "id": "CC-224-e821033e62",
+      "version": "2.1.224",
+      "official": "Fixed plugin install records being silently corrupted when the same plugin is installed in multiple projects",
+      "lines": [
+        8083
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 2478,
+      "id": "CC-228-5c0df68b49",
+      "version": "2.1.228",
+      "official": "Fixed background plugin-cache cleanup deleting a plugin's cache when its only version is a symlinked development checkout",
+      "lines": [
+        8029
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 2869,
+      "id": "CC-246-954df11646",
+      "version": "2.1.246",
+      "official": "Fixed the plugin cache creating duplicate SHA-named directories for the same plugin",
+      "lines": [
+        7564
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 3778,
+      "id": "CC-274-760df5e892",
+      "version": "2.1.274",
+      "official": "Fixed `installed_plugins.json` being rewritten on nearly every start-up when plugin policy comes from remote managed settings, which made Claude Desktop reload every open session's plugins",
+      "lines": [
+        6520
+      ],
+      "status": "范围外",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 3920,
+      "id": "CC-277-896ea27d3b",
+      "version": "2.1.277",
+      "official": "Fixed `claude plugin install` sometimes failing and breaking the installed copy when reinstalling a plugin version that a session or another program was using; an unchanged copy is now left alone",
+      "lines": [
+        6299
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 4008,
+      "id": "CC-280-d0614e9ffc",
+      "version": "2.1.280",
+      "official": "Fixed `installed_plugins.json` keeping the install-time commit after updating a plugin from a GitHub repository or git URL that tracks a branch or tag",
+      "lines": [
+        6185
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 4039,
+      "id": "CC-280-1dca3cec9d",
+      "version": "2.1.280",
+      "official": "Fixed `claude plugin update` clearing a plugin's recorded commit and moving it to version \"unknown\" when the official marketplace's snapshot file is a link or too large",
+      "lines": [
+        6216
+      ],
+      "status": "范围外",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 4146,
+      "id": "CC-281-4a77701cd2",
+      "version": "2.1.281",
+      "official": "Fixed `claude plugin uninstall` refusing to remove a project-scope plugin that isn't enabled, saying it is \"enabled at project scope\" while `claude plugin disable` says it is already disabled",
+      "lines": [
+        6043
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 4147,
+      "id": "CC-281-1b016805e5",
+      "version": "2.1.281",
+      "official": "Fixed `claude plugin update` failing for project-scoped plugins when `--scope` is omitted — it now resolves the scope the plugin is installed at instead of assuming user",
+      "lines": [
+        6044
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 4285,
+      "id": "CC-282-55f581861b",
+      "version": "2.1.282",
+      "official": "Fixed plugin uninstall deleting a plugin's saved options and secrets when the list of installed plugins could not be read after the removal; they are now kept and the uninstall says so",
+      "lines": [
+        5935
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 4341,
+      "id": "CC-283-457387d7e9",
+      "version": "2.1.283",
+      "official": "Fixed `claude plugin uninstall` removing the other of two installed plugins whose ids differ only in case, with its options and secrets, when the one named had no `enabledPlugins` entry at that scope",
+      "lines": [
+        5824
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 4344,
+      "id": "CC-283-a169fb9a77",
+      "version": "2.1.283",
+      "official": "Fixed `installed_plugins.json` showing no plugins when it holds a record under an invalid plugin id; such a file loads again",
+      "lines": [
+        5827
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 4345,
+      "id": "CC-283-267fea5cac",
+      "version": "2.1.283",
+      "official": "Fixed `installed_plugins.json` being rewritten, losing records, when it holds a record this version cannot read; `claude plugin` commands now name the record and say how to recover",
+      "lines": [
+        5828
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 4374,
+      "id": "CC-283-ff83355c6c",
+      "version": "2.1.283",
+      "official": "Improved recovery from an `installed_plugins.json` that cannot be read at all: its contents are kept in a file beside it before it is rebuilt, and `claude plugin list` names that file",
+      "lines": [
+        5857
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 4437,
+      "id": "CC-284-52c232d410",
+      "version": "2.1.284",
+      "official": "Fixed a failed first `claude plugin install` leaving the plugin enabled and recorded when a dependency's version range could not be met",
+      "lines": [
+        5733
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 5294,
+      "id": "CC-295-a9e6c069e8",
+      "version": "2.1.295",
+      "official": "Fixed `plugin install` and `uninstall` at project or local scope on Windows missing the install record, or adding a second one, when only the drive letter's case differs",
+      "lines": [
+        4814
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 7392,
+      "id": "CC-326-059c88eed1",
+      "version": "2.1.326",
+      "official": "Changed plugin uninstall to also delete the files extracted from the plugin's MCP bundles (`.mcpb`, `.dxt`), unless another plugin uses the same bundle",
+      "lines": [
+        2709
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 8036,
+      "id": "CC-331-773d07c52a",
+      "version": "2.1.331",
+      "official": "Fixed an interrupted or failed plugin update leaving a partial plugin folder that later loaded with skills or other components missing (anthropics/claude-code#102186)",
+      "lines": [
+        1665
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 8602,
+      "id": "CC-334-c479c4f488",
+      "version": "2.1.334",
+      "official": "Fixed plugin install records: a failed read of the list during an install no longer drops other plugins' records, and project or local installs are recorded for the launch folder after a shell `cd`",
+      "lines": [
+        977
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 9513,
+      "id": "CC-346-4972a14b8c",
+      "version": "2.1.346",
+      "official": "Added a warning to `claude plugin uninstall` and `/plugin` when a plugin's saved options or secrets may not have been deleted, with what to do next",
+      "lines": [
+        6
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "installed_plugins.json",
+      "topic": "官方安装记录、作用域与版本缓存"
+    },
+    {
+      "row": 219,
+      "id": "CC-97-38f3e18d37",
+      "version": "2.1.97",
+      "official": "Fixed `claude plugin update` reporting \"already at the latest version\" for git-based marketplace plugins when the remote had newer commits",
+      "lines": [
+        10635
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 291,
+      "id": "CC-101-8fc2f639ae",
+      "version": "2.1.101",
+      "official": "Improved `/plugin` and `claude plugin update` to show a warning when the marketplace could not be refreshed, instead of silently reporting a stale version",
+      "lines": [
+        10515
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 557,
+      "id": "CC-118-8b17002ea4",
+      "version": "2.1.118",
+      "official": "Added `claude plugin tag` to create release git tags for plugins with version validation",
+      "lines": [
+        10218
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 738,
+      "id": "CC-126-9919b8bc84",
+      "version": "2.1.126",
+      "official": "Fixed `/plugin` Uninstall reporting \"Enabled\" instead of \"Uninstalled\"",
+      "lines": [
+        10054
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 779,
+      "id": "CC-128-36f80b2630",
+      "version": "2.1.128",
+      "official": "Fixed `/plugin update` never detecting new versions of npm-sourced plugins",
+      "lines": [
+        10023
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 881,
+      "id": "CC-136-96cb258f02",
+      "version": "2.1.136",
+      "official": "Fixed plugin uninstall and enable/disable not matching slugs case-insensitively",
+      "lines": [
+        9873
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 958,
+      "id": "CC-139-3b53a8abf5",
+      "version": "2.1.139",
+      "official": "Fixed `claude plugin update` not preserving cross-plugin symlinks inside a marketplace",
+      "lines": [
+        9835
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 1016,
+      "id": "CC-141-0e76c767b9",
+      "version": "2.1.141",
+      "official": "Fixed `claude plugin install` failing for plugins whose marketplace `ref` no longer exists upstream when a `sha` is also pinned",
+      "lines": [
+        9750
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 1772,
+      "id": "CC-195-5278b5af56",
+      "version": "2.1.195",
+      "official": "Fixed `/plugin` Enable/Disable not working when a plugin's `plugin.json` `name` differs from its marketplace entry name",
+      "lines": [
+        8837
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 2370,
+      "id": "CC-221-3d395b4d75",
+      "version": "2.1.221",
+      "official": "Changed plugins installed from `/plugin` to activate immediately when safe, instead of always requiring `/reload-plugins`",
+      "lines": [
+        8180
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 2871,
+      "id": "CC-246-ff75fa988c",
+      "version": "2.1.246",
+      "official": "Fixed `claude plugin update` failing for an installed plugin given its bare name (only the fully-qualified name worked)",
+      "lines": [
+        7566
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 3448,
+      "id": "CC-268-468f43e331",
+      "version": "2.1.268",
+      "official": "Added `--json` to `claude plugin install`, `uninstall`, `update`, `enable` and `disable`, and `errorDetails`/`noteDetails` to each row of `claude plugin list --json`",
+      "lines": [
+        6872
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 3498,
+      "id": "CC-268-12d5070a08",
+      "version": "2.1.268",
+      "official": "Improved `/plugin`: installing, enabling or disabling a plugin now takes effect when you close the menu; `/reload-plugins` is no longer needed afterwards",
+      "lines": [
+        6922
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 3610,
+      "id": "CC-271-f57ec55e2c",
+      "version": "2.1.271",
+      "official": "Added `--accept-command <sha256>` to `claude plugin install` and `claude plugin update` to accept exactly the command a previous `--json` run displayed, instead of `-y`",
+      "lines": [
+        6668
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 4151,
+      "id": "CC-281-e966bfa388",
+      "version": "2.1.281",
+      "official": "Fixed `/plugin` starting a second uninstall or update of the same plugin when Enter was pressed again while the first was still running",
+      "lines": [
+        6048
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 4238,
+      "id": "CC-281-8c3d078010",
+      "version": "2.1.281",
+      "official": "Changed `claude plugin uninstall --json` and the /plugin dialog to say a plugin's data was kept when its folder stays because another installed plugin uses it or install records cannot be read",
+      "lines": [
+        6135
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 4494,
+      "id": "CC-285-20e540f0e8",
+      "version": "2.1.285",
+      "official": "Added `<server>.<key>=<value>` to `claude plugin install --config`, so a bundled `.mcpb` MCP server's own settings can be set at install time and it starts without visiting `/plugin` → Configure",
+      "lines": [
+        5562
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 4501,
+      "id": "CC-285-b8075d4354",
+      "version": "2.1.285",
+      "official": "Fixed `claude plugin disable` and `enable` with a full `name@marketplace` id changing a settings entry in another letter case instead of the installed plugin's own",
+      "lines": [
+        5569
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 4515,
+      "id": "CC-285-cd068773f9",
+      "version": "2.1.285",
+      "official": "Fixed installing a plugin with `claude plugin install` or `/plugin` putting it into an installed plugin's cache or data folder when their ids differ only in `.`, `-`, `@` or (macOS, Windows) capitals; the install is now refused",
+      "lines": [
+        5583
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 4679,
+      "id": "CC-286-b724f7ee2e",
+      "version": "2.1.286",
+      "official": "Changed plugin installs to refuse npm sources that are git repositories or folders, and to install plugin dependencies only from registry packages",
+      "lines": [
+        5525
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 4842,
+      "id": "CC-288-a44ec92c4e",
+      "version": "2.1.288",
+      "official": "Fixed `claude plugin install` failing for GitHub-source plugins on macOS and Linux machines with no GitHub SSH key: the clone now falls back to HTTPS and prints a notice",
+      "lines": [
+        5310
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 4888,
+      "id": "CC-289-5205175b68",
+      "version": "2.1.289",
+      "official": "Fixed `plugin list`, `plugin eval` and `plugin update` showing a stale copy of a plugin installed from a local folder marketplace, and hot reload for a symlinked `--plugin-dir`",
+      "lines": [
+        5242
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 5068,
+      "id": "CC-290-20a6ad10b4",
+      "version": "2.1.290",
+      "official": "Changed `claude plugin update` on a plugin loaded from a directory to print just its reason, without the \"Failed to update plugin\" prefix, as for built-in plugins",
+      "lines": [
+        5203
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 5103,
+      "id": "CC-292-5836ee45ed",
+      "version": "2.1.292",
+      "official": "Fixed `claude plugin` commands such as `marketplace add` and `install` running before an organization's managed settings had loaded on a first run",
+      "lines": [
+        4960
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 5219,
+      "id": "CC-295-6c92db8a5d",
+      "version": "2.1.295",
+      "official": "Added a warning to `claude plugin install`, `enable`, `disable` and `marketplace add` when the settings file they write to does not load",
+      "lines": [
+        4737
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 5391,
+      "id": "CC-296-c768ba5832",
+      "version": "2.1.296",
+      "official": "Windows: Fixed `claude plugin install` failing for GitHub `owner/repo` plugin sources on machines with no GitHub SSH key; the clone is now retried over HTTPS",
+      "lines": [
+        4700
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 6496,
+      "id": "CC-319-2bf07935a5",
+      "version": "2.1.319",
+      "official": "Fixed `claude plugin update` and `/plugin` \"Update now\" not installing dependencies added by the new plugin version",
+      "lines": [
+        3405
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 6679,
+      "id": "CC-323-522b38b33b",
+      "version": "2.1.323",
+      "official": "Added `unsetOptionCount` to the `claude plugin install --json` result: how many `userConfig` options are not yet set",
+      "lines": [
+        2907
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 6890,
+      "id": "CC-323-6171b5dca6",
+      "version": "2.1.323",
+      "official": "Changed `claude plugin install` and `/plugin` to show a warning instead of success when a plugin's install command writes to stderr",
+      "lines": [
+        3118
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 7879,
+      "id": "CC-330-c4de821d93",
+      "version": "2.1.330",
+      "official": "Added `commandPrinted` to `claude plugin install --json` results, true when the plugin's install command wrote to stderr, and `commandFailed` when it exited with an error, was killed or timed out",
+      "lines": [
+        1786
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 8042,
+      "id": "CC-331-c799cb8073",
+      "version": "2.1.331",
+      "official": "Fixed `claude plugin install`, `marketplace add` and similar commands hanging with no output when managed settings needed an approval that could not be asked for",
+      "lines": [
+        1672
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 8584,
+      "id": "CC-334-798a405b94",
+      "version": "2.1.334",
+      "official": "Fixed `claude plugin update` not saying that a plugin's npm or bun packages could not be installed when the plugin is a folder of its marketplace's repository",
+      "lines": [
+        959
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 8622,
+      "id": "CC-334-884ff46528",
+      "version": "2.1.334",
+      "official": "Fixed the git commands printed by `claude plugin tag` failing when the repository path has a space",
+      "lines": [
+        998
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 8930,
+      "id": "CC-336-7ec37d8314",
+      "version": "2.1.336",
+      "official": "Fixed `claude plugin update` saying a plugin was at the latest version when its marketplace couldn't be refreshed",
+      "lines": [
+        677
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 9048,
+      "id": "CC-337-2381f3c386",
+      "version": "2.1.337",
+      "official": "Added `/plugin install <git address>` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away",
+      "lines": [
+        497
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 9131,
+      "id": "CC-337-b0351c2a7a",
+      "version": "2.1.337",
+      "official": "Changed `claude plugin configure`, `claude plugin install --config` and `/plugin install` to refuse options for a plugin that your organization blocks",
+      "lines": [
+        580
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 9224,
+      "id": "CC-339-d2dff7284a",
+      "version": "2.1.339",
+      "official": "Changed `/plugin install <name>@<marketplace>` to install at user scope right away when you type it, instead of opening the details screen",
+      "lines": [
+        427
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin install",
+      "topic": "命令行插件安装、启停与更新"
+    },
+    {
+      "row": 747,
+      "id": "CC-128-f1ef185122",
+      "version": "2.1.128",
+      "official": "`--plugin-dir` now accepts `.zip` plugin archives in addition to directories",
+      "lines": [
+        9991
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 782,
+      "id": "CC-129-b2f9c57c90",
+      "version": "2.1.129",
+      "official": "Added `--plugin-url <url>` flag to fetch a plugin `.zip` archive from a URL for the current session",
+      "lines": [
+        9959
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 878,
+      "id": "CC-136-93b628159c",
+      "version": "2.1.136",
+      "official": "Fixed a `skills` entry in `plugin.json` hiding the plugin's default `skills/` directory, and listing a file path now shows an error instead of failing silently",
+      "lines": [
+        9870
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 972,
+      "id": "CC-140-c016ec8b55",
+      "version": "2.1.140",
+      "official": "Plugins now warn when a default component folder (e.g. `commands/`) is silently ignored because `plugin.json` sets the matching key. Shown in `/doctor`, `claude plugin list`, and `/plugin`.",
+      "lines": [
+        9783
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 1054,
+      "id": "CC-142-0c41b40a75",
+      "version": "2.1.142",
+      "official": "Fixed plugin advisories not naming every `plugin.json` key that shadows a default folder",
+      "lines": [
+        9700
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 1301,
+      "id": "CC-154-c2997aa297",
+      "version": "2.1.154",
+      "official": "Plugins can now declare `defaultEnabled: false` in `plugin.json` or a marketplace entry; enable them with `/plugin` or `claude plugin enable`. Dependencies of enabled plugins are still enabled automatically",
+      "lines": [
+        9384
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 2872,
+      "id": "CC-246-da7d8c002c",
+      "version": "2.1.246",
+      "official": "Fixed plugin installation failing when `plugin.json` was saved with a UTF-8 byte-order mark (BOM)",
+      "lines": [
+        7567
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 3346,
+      "id": "CC-265-a20c6ca4c5",
+      "version": "2.1.265",
+      "official": "Added support for pointing `--plugin-dir` at a folder of plugins: each child folder with a manifest loads, and children added or removed while running are picked up",
+      "lines": [
+        7027
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 3365,
+      "id": "CC-265-542f8c3e3e",
+      "version": "2.1.265",
+      "official": "Fixed a plugin's default component folder that the OS cannot check, such as a symlink loop, being silently skipped; it is now reported in `/plugin` with the error code",
+      "lines": [
+        7046
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 3390,
+      "id": "CC-265-f216af3320",
+      "version": "2.1.265",
+      "official": "Changed plugin display metadata to prefer the marketplace entry over `plugin.json` on the Installed tab and `claude plugin details`, filling gaps from `plugin.json`",
+      "lines": [
+        7071
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 3857,
+      "id": "CC-275-32014f1f10",
+      "version": "2.1.275",
+      "official": "Fixed plugin reload previews replacing a running session's extracted plugin files when the plugin was loaded from a `--plugin-dir` or `--plugin-url` archive",
+      "lines": [
+        6412
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 3947,
+      "id": "CC-277-fc4d564096",
+      "version": "2.1.277",
+      "official": "Fixed plugin reload previews keeping every previewed copy of a plugin archive unpacked until exit, and overwriting the cached `--plugin-url` archive a reload falls back to when its download fails",
+      "lines": [
+        6326
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 4145,
+      "id": "CC-281-47d37b9573",
+      "version": "2.1.281",
+      "official": "Fixed `--plugin-dir` on a folder of plugins that also has a `.claude-plugin/marketplace.json` loading one empty plugin instead of the plugins in it",
+      "lines": [
+        6042
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 4324,
+      "id": "CC-283-8c3a63e23d",
+      "version": "2.1.283",
+      "official": "Added `path` to `--plugin-dir` load-failure entries in the stream-json `system/init` `plugin_errors`, naming the directory that did not load",
+      "lines": [
+        5807
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 4744,
+      "id": "CC-287-0643f9139c",
+      "version": "2.1.287",
+      "official": "Fixed a plugin reload that overlapped the startup `--plugin-url` download corrupting the session's cached copy of the plugin archive",
+      "lines": [
+        5406
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 4823,
+      "id": "CC-288-3cc8b0b953",
+      "version": "2.1.288",
+      "official": "Fixed plugins loaded with `--plugin-dir` not showing \"Configure options\" in `/plugin`",
+      "lines": [
+        5291
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 6030,
+      "id": "CC-311-ba66490042",
+      "version": "2.1.311",
+      "official": "Fixed a `--plugin-dir` folder of plugins loading as one plugin when an empty `.mcp.json` was at its top",
+      "lines": [
+        3905
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 6559,
+      "id": "CC-321-48f6806d0e",
+      "version": "2.1.321",
+      "official": "Fixed `--plugin-dir .` and `--plugin-dir ./builtin` writing generated type files for Claude Code's built-in plugins into a `builtin` folder",
+      "lines": [
+        3207
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 6666,
+      "id": "CC-323-8e4c8cf44a",
+      "version": "2.1.323",
+      "official": "Added `engines[\"claude-code\"]` to `plugin.json`: plugins outside their stated Claude Code version range are not installed, updated or loaded, and install and update pick the newest version that fits",
+      "lines": [
+        2894
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 6750,
+      "id": "CC-323-a7c9d99e59",
+      "version": "2.1.323",
+      "official": "Fixed plugins with a version list in `enabledPlugins` staying off with no message: `/plugin` and `claude plugin list` now say why",
+      "lines": [
+        2978
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 6912,
+      "id": "CC-323-c351b5aef7",
+      "version": "2.1.323",
+      "official": "Deprecated a plugin's `agent` setting: it still applies, and now warns at startup, in `claude plugin list` and in `claude plugin validate`",
+      "lines": [
+        3140
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 7032,
+      "id": "CC-325-12eef68f0f",
+      "version": "2.1.325",
+      "official": "Changed plugin loading to skip, and `claude plugin validate` to report, some unsafe paths and links in a plugin's folder",
+      "lines": [
+        2855
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 7069,
+      "id": "CC-326-f5f2d13a73",
+      "version": "2.1.326",
+      "official": "Added a note in `/plugin` and `claude plugin list` when a malformed `plugin.json` field such as `author` or `homepage` is ignored",
+      "lines": [
+        2385
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 7389,
+      "id": "CC-326-d382102594",
+      "version": "2.1.326",
+      "official": "Changed enabled plugins that were refused for a malformed `plugin.json` display field: they now load, with their hooks and MCP servers; administrators should check the plugins they deploy",
+      "lines": [
+        2706
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 8623,
+      "id": "CC-334-d96ca3544d",
+      "version": "2.1.334",
+      "official": "Fixed `claude plugin details` not listing agents that `plugin.json` names by file (anthropics/claude-code#99999)",
+      "lines": [
+        999
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "plugin.json",
+      "topic": "插件清单、目录或压缩包加载"
+    },
+    {
+      "row": 393,
+      "id": "CC-110-f11064ba7a",
+      "version": "2.1.110",
+      "official": "Improved `/plugin` Installed tab — items needing attention and favorites appear at the top, disabled items are hidden behind a fold, and `f` favorites the selected item",
+      "lines": [
+        10398
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 519,
+      "id": "CC-116-dd79815c04",
+      "version": "2.1.116",
+      "official": "Fixed `/plugin` Installed tab showing the same item twice when it appears under Needs attention or Favorites",
+      "lines": [
+        10301
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 762,
+      "id": "CC-128-b3e2c8c03e",
+      "version": "2.1.128",
+      "official": "Fixed `/plugin` Components panel showing \"Marketplace 'inline' not found\" for plugins loaded via `--plugin-dir`",
+      "lines": [
+        10006
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 907,
+      "id": "CC-136-f475a4103a",
+      "version": "2.1.136",
+      "official": "Changed plugin marketplace removal key to `d` (matching delete elsewhere) instead of `r` which collided with retry",
+      "lines": [
+        9899
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 913,
+      "id": "CC-139-eaeda4c691",
+      "version": "2.1.139",
+      "official": "Added `claude plugin details <name>` to show a plugin's component inventory and projected per-session token cost",
+      "lines": [
+        9790
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 922,
+      "id": "CC-139-94114d4afc",
+      "version": "2.1.139",
+      "official": "`/plugin` installed-plugin details now show hook event names and MCP server names cleanly",
+      "lines": [
+        9799
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 933,
+      "id": "CC-139-30be384eae",
+      "version": "2.1.139",
+      "official": "Fixed plugin details failing to load when the marketplace key differs from the manifest name",
+      "lines": [
+        9810
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 1017,
+      "id": "CC-141-5886328c0e",
+      "version": "2.1.141",
+      "official": "Fixed plugin details pane showing 0 MCP servers for plugins that declare them via `.mcp.json`",
+      "lines": [
+        9751
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 1037,
+      "id": "CC-142-08ece2e486",
+      "version": "2.1.142",
+      "official": "The `/plugin` details pane and `claude plugin details` now show LSP servers a plugin provides",
+      "lines": [
+        9683
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 1053,
+      "id": "CC-142-d5b3e93f56",
+      "version": "2.1.142",
+      "official": "Fixed `/plugin` browse pane showing \"0 installs\" for newly published plugins",
+      "lines": [
+        9699
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 1059,
+      "id": "CC-143-60c17a1382",
+      "version": "2.1.143",
+      "official": "Added projected context cost (per-turn and per-invocation token estimates) to the `/plugin` marketplace browse pane",
+      "lines": [
+        9645
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 1093,
+      "id": "CC-144-70b2d1d79d",
+      "version": "2.1.144",
+      "official": "The `/plugin` browse and discover panes now show when a plugin was last updated",
+      "lines": [
+        9593
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 1114,
+      "id": "CC-144-9d098b5f33",
+      "version": "2.1.144",
+      "official": "Fixed plugins enabled in your own settings showing \"not cached\" errors after first load on a fresh machine; plugins enabled only by a project's `.claude/settings.json` now show an actionable `claude plugin install` hint",
+      "lines": [
+        9614
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 1135,
+      "id": "CC-144-e39e1bdd47",
+      "version": "2.1.144",
+      "official": "`/plugin` now returns to the Installed list after enabling, disabling, or uninstalling a plugin",
+      "lines": [
+        9635
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 1144,
+      "id": "CC-145-af7c2486a4",
+      "version": "2.1.145",
+      "official": "`/plugin` Discover and Browse screens now show a plugin's commands, agents, skills, hooks, and MCP/LSP servers before installation",
+      "lines": [
+        9571
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 1187,
+      "id": "CC-147-8e4cc6a6b5",
+      "version": "2.1.147",
+      "official": "Fixed plugin component counts in `claude plugin details` and `/plugin` being doubled when a plugin's manifest listed paths overlapping its default directories",
+      "lines": [
+        9558
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 1302,
+      "id": "CC-154-fff4205c38",
+      "version": "2.1.154",
+      "official": "The `/plugin` Discover tab now pins plugins whose relevance signals match the current directory with a \"suggested for this directory\" annotation",
+      "lines": [
+        9385
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 1337,
+      "id": "CC-157-5fa8ba204b",
+      "version": "2.1.157",
+      "official": "Added autocomplete for `/plugin` arguments: subcommands, installed plugin names, and plugins from known marketplaces",
+      "lines": [
+        9335
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 1447,
+      "id": "CC-163-c816eb337a",
+      "version": "2.1.163",
+      "official": "Added `/plugin list` command to list installed plugins, with `--enabled`/`--disabled` filters",
+      "lines": [
+        9215
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 1522,
+      "id": "CC-172-124693c0ac",
+      "version": "2.1.172",
+      "official": "Added a search bar when browsing a marketplace's plugins in `/plugin`",
+      "lines": [
+        9109
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 1541,
+      "id": "CC-172-8bff29aacc",
+      "version": "2.1.172",
+      "official": "Fixed the `/plugin` marketplace list losing its cursor after backing out of a long plugin list, and Esc from the plugin browser returning to the wrong tab",
+      "lines": [
+        9128
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 1680,
+      "id": "CC-186-d171f5291a",
+      "version": "2.1.186",
+      "official": "Added a \"Skills\" section to the `/plugin` Installed tab",
+      "lines": [
+        8918
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 1695,
+      "id": "CC-186-27a75aba73",
+      "version": "2.1.186",
+      "official": "Fixed `/plugin` Installed showing a \"more above\" indicator when already scrolled to the top",
+      "lines": [
+        8933
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 1730,
+      "id": "CC-187-f869eef888",
+      "version": "2.1.187",
+      "official": "Improved `/plugin` to surface plugins you haven't used recently so you can clean them up",
+      "lines": [
+        8911
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 3367,
+      "id": "CC-265-c4349e4416",
+      "version": "2.1.265",
+      "official": "Fixed `/plugin` Discover/Browse and `claude plugin list --json --available` showing no description or display name for marketplace plugins whose metadata lives only in their `plugin.json`",
+      "lines": [
+        7048
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 3942,
+      "id": "CC-277-ee800e06f0",
+      "version": "2.1.277",
+      "official": "Fixed `/plugin` not stripping terminal control characters from messages on the Installed tab, such as the error of a failed plugin update",
+      "lines": [
+        6321
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 3944,
+      "id": "CC-277-78b8673b36",
+      "version": "2.1.277",
+      "official": "Fixed `/plugin` closing with no message when every install in a multi-select failed",
+      "lines": [
+        6323
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 3945,
+      "id": "CC-277-85f7a9f917",
+      "version": "2.1.277",
+      "official": "Fixed uninstalled plugins reappearing as \"failed to load\" rows in `/plugin` Installed, and Remove not clearing such a row",
+      "lines": [
+        6324
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 3964,
+      "id": "CC-277-eaa876dc2e",
+      "version": "2.1.277",
+      "official": "Improved `/plugin` Installed: an MCP server listed apart from its plugin now shows which plugin it belongs to",
+      "lines": [
+        6343
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 4150,
+      "id": "CC-281-24d34fa66e",
+      "version": "2.1.281",
+      "official": "Fixed the `/plugin` Errors tab showing no confirmation after its last error is resolved",
+      "lines": [
+        6047
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 4152,
+      "id": "CC-281-5c71c8b26b",
+      "version": "2.1.281",
+      "official": "Fixed a `y` held while `/plugin` checks a marketplace source adding the marketplace the instant the \"Add marketplace?\" question appears, before it can be read",
+      "lines": [
+        6049
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 4184,
+      "id": "CC-281-b6463d6471",
+      "version": "2.1.281",
+      "official": "Fixed the mouse wheel over the `/plugin` Installed list scrolling the pane behind it instead of the list",
+      "lines": [
+        6081
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 4188,
+      "id": "CC-281-b5e0517dc4",
+      "version": "2.1.281",
+      "official": "Fixed lists such as a skill's state options in `/plugin` not being answerable by typing a number in screen-reader mode",
+      "lines": [
+        6085
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 4216,
+      "id": "CC-281-43c84bc292",
+      "version": "2.1.281",
+      "official": "Improved the /plugin Installed list: rows now line up in columns (status, name, type, details) across every section",
+      "lines": [
+        6113
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 4339,
+      "id": "CC-283-e8d3fc2d57",
+      "version": "2.1.283",
+      "official": "Fixed `claude plugin details` showing 0 MCP servers for plugins that declare their servers in `plugin.json`",
+      "lines": [
+        5822
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 4419,
+      "id": "CC-284-96abad17aa",
+      "version": "2.1.284",
+      "official": "Fixed the `/plugin` configure screen: boolean options are now a true/false choice instead of free text, number options refuse invalid input, and ←/→ change an options field instead of switching tabs",
+      "lines": [
+        5715
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 4659,
+      "id": "CC-286-db13c81be8",
+      "version": "2.1.286",
+      "official": "Fixed `/plugin`'s Discover tab showing a marketplace name unquoted in its \"Checking … for new plugins\" line when its rows already show that name in quotes",
+      "lines": [
+        5505
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 5037,
+      "id": "CC-290-5e09de1970",
+      "version": "2.1.290",
+      "official": "Improved the reply to `/plugin` in the desktop app's Code tab: it now says where to install and manage plugins there",
+      "lines": [
+        5172
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 5132,
+      "id": "CC-292-c23b3e5ed9",
+      "version": "2.1.292",
+      "official": "Fixed `claude plugin validate` listing a `$.state` value read through a top-level `var` that was declared again or reassigned; such a module is now refused",
+      "lines": [
+        4990
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 5238,
+      "id": "CC-295-0ea2bc43ed",
+      "version": "2.1.295",
+      "official": "Fixed `/plugin`'s Errors tab removing a marketplace that failed to load, and uninstalling its plugins, on Enter without asking first",
+      "lines": [
+        4757
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 5349,
+      "id": "CC-296-6dd3443951",
+      "version": "2.1.296",
+      "official": "Added a note in `/plugin` on a plugin whose hooks are left out because another enabled plugin has the same name",
+      "lines": [
+        4656
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 5738,
+      "id": "CC-302-757a6ef018",
+      "version": "2.1.302",
+      "official": "Fixed `claude plugin details <name>@builtin` suggesting `claude plugin list`, which never shows built-in plugins, when the plugin isn't found; it now points to `/plugin`",
+      "lines": [
+        4268
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 7189,
+      "id": "CC-326-1a45c46224",
+      "version": "2.1.326",
+      "official": "Fixed the cursor disappearing after clearing a search on the `/plugin` Installed tab",
+      "lines": [
+        2506
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 7333,
+      "id": "CC-326-3ba5512ef5",
+      "version": "2.1.326",
+      "official": "Improved `/plugin` Discover and marketplace lists: they fit short windows with the cursor and key hints on screen, and Home, End, PgUp, PgDn, the mouse wheel and clicks now work",
+      "lines": [
+        2650
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 7334,
+      "id": "CC-326-006a5b3ea7",
+      "version": "2.1.326",
+      "official": "Improved `/plugin` Marketplaces and Add marketplace: a compact list, a clearer remove confirmation, a clear text field and shorter errors when adding fails",
+      "lines": [
+        2651
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 7335,
+      "id": "CC-326-29417d96ee",
+      "version": "2.1.326",
+      "official": "Improved `/plugin` Installed tab: Home, End, PgUp, PgDn and clicks now work, and hidden rows are counted",
+      "lines": [
+        2652
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 7336,
+      "id": "CC-326-c3af774439",
+      "version": "2.1.326",
+      "official": "Improved `/plugin` Errors and Stats tabs: long errors no longer fill the screen, uninstalling from an error asks first, and long skill names no longer break the table",
+      "lines": [
+        2653
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 7394,
+      "id": "CC-326-8feb0ce9f9",
+      "version": "2.1.326",
+      "official": "Changed `/plugin` uninstall, remove and switch questions to lists answered with the arrow keys and Enter, or Esc to cancel; `y`, `n` and `u` no longer answer them",
+      "lines": [
+        2711
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 7445,
+      "id": "CC-327-a7608e2e38",
+      "version": "2.1.327",
+      "official": "Fixed a click followed by Enter in `/plugin` installing or disabling a plugin",
+      "lines": [
+        2219
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 7473,
+      "id": "CC-327-66b5df51c2",
+      "version": "2.1.327",
+      "official": "Fixed a crash when a burst of keys reached the search box in `/plugin`",
+      "lines": [
+        2247
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 7542,
+      "id": "CC-327-a0e6ef1d3f",
+      "version": "2.1.327",
+      "official": "Improved `/plugin`: the question before removing a marketplace now says that its plugins' settings and saved data are deleted, and a marketplace's page no longer shows another marketplace's error",
+      "lines": [
+        2321
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 7672,
+      "id": "CC-328-98fc255903",
+      "version": "2.1.328",
+      "official": "Fixed `/plugin` reopening a skill, or closing the open page, when a slow save or removal finished after you went back",
+      "lines": [
+        2131
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 7673,
+      "id": "CC-328-3ab5ad8481",
+      "version": "2.1.328",
+      "official": "Fixed `/plugin` asking to uninstall the wrong plugin, or ignoring Esc, after leaving a plugin while a change was still running",
+      "lines": [
+        2132
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 7674,
+      "id": "CC-328-eba0d078bd",
+      "version": "2.1.328",
+      "official": "Fixed typing and arrow keys not working on the `/plugin` Installed tab after a search with no results or a click on the tab row",
+      "lines": [
+        2133
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 7675,
+      "id": "CC-328-14a4e87977",
+      "version": "2.1.328",
+      "official": "Fixed holding Enter in `/plugin` turning off several installed plugins",
+      "lines": [
+        2134
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 8193,
+      "id": "CC-332-5f75113cd5",
+      "version": "2.1.332",
+      "official": "Fixed the plugin \"not cached\" error pointing to `/plugin` instead of `/reload-plugins`, the command that reloads plugins",
+      "lines": [
+        1537
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 8298,
+      "id": "CC-333-fe59cd63ac",
+      "version": "2.1.333",
+      "official": "Added a Built-in tab to `/plugin` that lists built-in plugins by group with plain names, and shows the ones your organization's settings lock on or off",
+      "lines": [
+        1225
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 8630,
+      "id": "CC-334-3dde7469e5",
+      "version": "2.1.334",
+      "official": "Fixed `/plugin list` marking a working plugin as \"couldn't load\" when a namesake from another marketplace failed, and a disabled favorite being listed twice in the Installed tab",
+      "lines": [
+        1007
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 8758,
+      "id": "CC-335-fc6d198375",
+      "version": "2.1.335",
+      "official": "Added `requiredByOrganization` to `claude plugin list --json` for plugins your organization requires",
+      "lines": [
+        813
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 8787,
+      "id": "CC-335-7927be6ee1",
+      "version": "2.1.335",
+      "official": "Fixed `claude plugin list` and VS Code's Manage plugins showing the wrong on or off state for a plugin that managed settings decide",
+      "lines": [
+        843
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 8895,
+      "id": "CC-336-bb881091ff",
+      "version": "2.1.336",
+      "official": "Fixed `/plugin` showing no error when a plugin's MCP servers file can't be loaded (for example, one saved with a byte-order mark) or one of its server entries is invalid",
+      "lines": [
+        642
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 8945,
+      "id": "CC-336-d68687c9f3",
+      "version": "2.1.336",
+      "official": "Fixed `/plugin install`, `/plugin list` and `claude plugin list` saying that a plugin couldn't load when only part of it didn't load",
+      "lines": [
+        692
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 8954,
+      "id": "CC-336-6e58d40507",
+      "version": "2.1.336",
+      "official": "Improved `/plugin` to stop offering Configure options for plugin options whose one choice is already the default, unless the plugin has command hooks",
+      "lines": [
+        702
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 9085,
+      "id": "CC-337-34cad14255",
+      "version": "2.1.337",
+      "official": "Fixed `/plugin help` closing without leaving its list of commands on screen",
+      "lines": [
+        534
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 9087,
+      "id": "CC-337-bc305aef6a",
+      "version": "2.1.337",
+      "official": "Fixed `/plugin tag` hanging on \"Preparing the tag…\" after an unexpected error, and drawing parts of its report as Markdown",
+      "lines": [
+        536
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    },
+    {
+      "row": 9093,
+      "id": "CC-337-e7b32feb74",
+      "version": "2.1.337",
+      "official": "Fixed the `/plugin` usage page leaving out a plugin's skills: it now lists them and counts their context cost as the skill listing does",
+      "lines": [
+        542
+      ],
+      "status": "待迁移（第二批）",
+      "dependency": "/plugin",
+      "topic": "官方插件管理面板和明细命令"
+    }
+  ],
+  "sessions": {
+    "help": [
+      {
+        "version": "346",
+        "cmd": "",
+        "status": 0,
+        "usage": "Usage: claude [options] [command] [prompt]",
+        "plugin": [
+          "in settings and by installed plugins;",
+          "plugins are unaffected), LSP, plugin",
+          "--settings, --agents, --plugin-dir.",
+          "--plugin-dir <path>                   Load a plugin from a directory or .zip",
+          "plugins loads each child (repeatable:",
+          "--plugin-dir A --plugin-dir B.zip)",
+          "--plugin-url <url>                    Fetch a plugin .zip from a URL for this",
+          "session only (repeatable: --plugin-url A",
+          "--plugin-url B) (default: [])",
+          "too). Also starts no plugin language",
+          "(CLAUDE.md, skills, installed plugins,",
+          "plugins still apply. Auth, model",
+          "selection, built-in tools and plugins,",
+          "installed program, such as git or bwrap.",
+          "installation. Reads settings files in",
+          "install [options] [target]            Install the Claude Code native build.",
+          "plugin|plugins                        Manage Claude Code plugins",
+          "update|upgrade                        Check for updates and install if",
+          "available; package-manager installs"
+        ]
+      },
+      {
+        "version": "346",
+        "cmd": "plugin",
+        "status": 0,
+        "usage": "Usage: claude plugin|plugins [options] [command]",
+        "plugin": [
+          "Usage: claude plugin|plugins [options] [command]",
+          "Manage Claude Code plugins",
+          "configure [options] <plugin>          Show a plugin's options and which are",
+          "details [options] <name>              Show a plugin's component inventory and",
+          "disable [options] [plugin]            Disable an enabled plugin",
+          "enable [options] <plugin>             Enable a disabled plugin",
+          "plugin and report scored results. Target",
+          "is a path, a plugin name, or a",
+          "`plugin@marketplace` id — installed and",
+          "skills-dir plugins both resolve (and add",
+          "a no-plugin baseline arm). It loads the",
+          "plugin and runs its eval suite (prompts,",
+          "machine, as you: only evaluate plugins",
+          "what a malicious plugin can reach but is",
+          "first run in an untrusted plugin",
+          "(--trust-plugin answers for CI)",
+          "init|new [options] <name>             Scaffold a new plugin at",
+          "install|i [options] <plugin>          Install a plugin from available",
+          "marketplaces (use plugin@marketplace for",
+          "specific marketplace)",
+          "list [options]                        List installed plugins",
+          "marketplace                           Manage Claude Code marketplaces",
+          "prune|autoremove [options]            Remove auto-installed dependencies that",
+          "restore-set-aside [options] <plugin>  Give a plugin id back the options and",
+          "secrets set aside when a marketplace"
+        ]
+      },
+      {
+        "version": "346",
+        "cmd": "plugin marketplace",
+        "status": 0,
+        "usage": "Usage: claude plugin marketplace [options] [command]",
+        "plugin": [
+          "Usage: claude plugin marketplace [options] [command]",
+          "Manage Claude Code marketplaces",
+          "add [options] <source>      Add a marketplace from a URL, path, or GitHub repo",
+          "list [options]              List all configured marketplaces",
+          "remove|rm [options] <name>  Remove a configured marketplace",
+          "update [options] [name]     Update marketplace(s) from their source - updates"
+        ]
+      },
+      {
+        "version": "346",
+        "cmd": "plugin eval",
+        "status": 0,
+        "usage": "Usage: claude plugin eval [options] [command] [target]",
+        "plugin": [
+          "Usage: claude plugin eval [options] [command] [target]",
+          "dir is evals/ unless --eval-dir or the manifest says otherwise) against a plugin",
+          "and report scored results. Target is a path, a plugin name, or a",
+          "`plugin@marketplace` id — installed and skills-dir plugins both resolve (and add",
+          "a no-plugin baseline arm). It loads the plugin and runs its eval suite (prompts,",
+          "machine, as you: only evaluate plugins you trust — the run's sandboxing limits",
+          "what a malicious plugin can reach but is not a guarantee, and a bundled suite",
+          "passing is not a security vetting. The first run in an untrusted plugin",
+          "directory asks you to confirm (--trust-plugin answers for CI)",
+          "--ablation <mode>            Run a no-plugin baseline arm and report the score",
+          "whenever a plugin resolves — by name, or from the",
+          "`tool_used: Skill`, are a plugin-fired indicator",
+          "--allow-real-servers         With --mocks record: also start the plugin's REAL",
+          "that confines shell tools; use only on plugins",
+          "--eval-dir <dir>             Directory name (below the plugin) that holds the",
+          "eval cases; results go to <plugin>/<dir>/results/",
+          "— for an installed-plugin target,",
+          "record: a plugin server with no mock is NOT",
+          "--trust-plugin               Assert that you trust this plugin's code and eval",
+          "pass it for plugins you would run yourself). Does"
+        ]
+      },
+      {
+        "version": "346",
+        "cmd": "plugin install",
+        "status": 0,
+        "usage": "Usage: claude plugin install|i [options] <plugin>",
+        "plugin": [
+          "Usage: claude plugin install|i [options] <plugin>",
+          "Install a plugin from available marketplaces (use plugin@marketplace for",
+          "specific marketplace)",
+          "--accept-command <sha256>  Accept the marketplace-declared command (a",
+          "command-source install, or the headersHelper that",
+          "for exactly that command, for that plugin and",
+          "marketplace catalog, and nothing else. If either",
+          "--config <key=value>       Set a userConfig option declared in the plugin's",
+          "interactive /plugin configure flow.",
+          "marketplace-declared command is still shown and",
+          "--marketplace <source>     Install <plugin> (its bare name) from the",
+          "marketplace at this source: owner/repo, a git or",
+          "https URL, or a path. A marketplace not added yet",
+          "checks as 'plugin marketplace add'",
+          "-s, --scope <scope>        Installation scope: user, project, or local",
+          "-y, --yes                  Accept the displayed marketplace-declared command",
+          "without the confirmation prompt — a plugin",
+          "installed by running a command, or one whose"
+        ]
+      },
+      {
+        "version": "moss",
+        "cmd": "",
+        "status": 0,
+        "usage": "Usage: moss [options] [command] [prompt]",
+        "plugin": [
+          "doctor                                            Check the health of your Moss installation. Note: The workspace trust dialog is skipped and stdio servers from .mcp.json are spawned for health checks. Only use this command in directories you trust."
+        ]
+      },
+      {
+        "version": "moss",
+        "cmd": "plugin",
+        "status": 0,
+        "usage": "Usage: moss [options] [command] [prompt]",
+        "plugin": [
+          "doctor                                            Check the health of your Moss installation. Note: The workspace trust dialog is skipped and stdio servers from .mcp.json are spawned for health checks. Only use this command in directories you trust."
+        ]
+      },
+      {
+        "version": "moss",
+        "cmd": "plugin marketplace",
+        "status": 0,
+        "usage": "Usage: moss [options] [command] [prompt]",
+        "plugin": [
+          "doctor                                            Check the health of your Moss installation. Note: The workspace trust dialog is skipped and stdio servers from .mcp.json are spawned for health checks. Only use this command in directories you trust."
+        ]
+      },
+      {
+        "version": "moss",
+        "cmd": "plugin eval",
+        "status": 0,
+        "usage": "Usage: moss [options] [command] [prompt]",
+        "plugin": [
+          "doctor                                            Check the health of your Moss installation. Note: The workspace trust dialog is skipped and stdio servers from .mcp.json are spawned for health checks. Only use this command in directories you trust."
+        ]
+      },
+      {
+        "version": "moss",
+        "cmd": "plugin install",
+        "status": 0,
+        "usage": "Usage: moss [options] [command] [prompt]",
+        "plugin": [
+          "doctor                                            Check the health of your Moss installation. Note: The workspace trust dialog is skipped and stdio servers from .mcp.json are spawned for health checks. Only use this command in directories you trust."
+        ]
+      }
+    ],
+    "rea": "ev_107f072056cd5edfbf759f7b1e5d7f045a7447a6d48e82053d8a2ff00ef51abc"
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
