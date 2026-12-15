@@ -50,16 +50,20 @@ const GHA_SUBPROCESS_SCRUB = [
  * spawning subprocesses (Bash tool, shell snapshot, MCP stdio servers, LSP
  * servers, shell hooks).
  *
- * Gated on CLAUDE_CODE_SUBPROCESS_ENV_SCRUB. GitHub Actions set this
+ * Telemetry settings belong to the host, not programs it runs.
+ * Additional credential filtering is gated on CLAUDE_CODE_SUBPROCESS_ENV_SCRUB. GitHub Actions set this
  * automatically when `allowed_non_write_users` is configured — the flag that
  * exposes a workflow to untrusted content (prompt injection surface).
  */
 export function subprocessEnv(): NodeJS.ProcessEnv {
-  const sessionEnvironment = getSessionEnvironmentContext()
-  if (!isEnvTruthy(process.env.CLAUDE_CODE_SUBPROCESS_ENV_SCRUB)) {
-    return sessionEnvironment ? { ...process.env, ...sessionEnvironment } : process.env
+  const env = { ...process.env, ...getSessionEnvironmentContext() }
+  for (const key of Object.keys(env)) {
+    const name = key.toUpperCase().replace(/^INPUT_/, '')
+    if (name.startsWith('OTEL_') || name === 'CLAUDE_CODE_OTEL_DIAG_STDERR') {
+      delete env[key]
+    }
   }
-  const env = { ...process.env, ...sessionEnvironment }
+  if (!isEnvTruthy(process.env.CLAUDE_CODE_SUBPROCESS_ENV_SCRUB)) return env
   for (const k of GHA_SUBPROCESS_SCRUB) {
     delete env[k]
     // GitHub Actions auto-creates INPUT_<NAME> for `with:` inputs, duplicating

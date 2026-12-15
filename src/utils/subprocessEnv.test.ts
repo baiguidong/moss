@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
 import { asSessionId } from '../types/ids.js'
 import {
   runWithSessionContextOverridesGenerator,
@@ -53,3 +54,32 @@ describe('session subprocess environment', () => {
     ])
   })
 })
+
+for (const scrub of ['0', '1']) {
+  test(`child telemetry filtering is independent of the credential scrub flag (${scrub})`, () => {
+    const flag = process.env.CLAUDE_CODE_SUBPROCESS_ENV_SCRUB
+    const parent = process.env.OTEL_FIXTURE
+    const remove = ['OTEL_', 'otel_service_name', 'Input_Otel_Config', 'OTEL_EXPORTER_OTLP_ENDPOINT',
+      'CLAUDE_CODE_OTEL_DIAG_STDERR', 'INPUT_CLAUDE_CODE_OTEL_DIAG_STDERR']
+    const keep = ['TRACEPARENT', 'ANT_OTEL_X', 'INPUT_INPUT_OTEL_URL', 'OTEL', 'OTEL-LOG-TOOL', 'OTELISH_TEST']
+    const session = Object.fromEntries([...remove, ...keep, 'ANTHROPIC_API_KEY'].map(k => [k, 'fixture']))
+    try {
+      process.env.CLAUDE_CODE_SUBPROCESS_ENV_SCRUB = scrub
+      process.env.OTEL_FIXTURE = 'host'
+      expect(subprocessEnv().OTEL_FIXTURE).toBeUndefined()
+      const env = runWithSessionIdContext(asSessionId(randomUUID()), undefined, subprocessEnv, undefined, session)
+      for (const name of remove) {
+        expect(env[name]).toBeUndefined()
+        expect(session[name]).toBe('fixture')
+      }
+      for (const name of keep) expect(env[name]).toBe('fixture')
+      expect(env.ANTHROPIC_API_KEY).toBe(scrub === '1' ? undefined : 'fixture')
+      expect(process.env.OTEL_FIXTURE).toBe('host')
+    } finally {
+      if (parent === undefined) delete process.env.OTEL_FIXTURE
+      else process.env.OTEL_FIXTURE = parent
+      if (flag === undefined) delete process.env.CLAUDE_CODE_SUBPROCESS_ENV_SCRUB
+      else process.env.CLAUDE_CODE_SUBPROCESS_ENV_SCRUB = flag
+    }
+  })
+}
