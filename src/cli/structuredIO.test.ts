@@ -32,3 +32,33 @@ test('blank CRLF and whitespace lines do not interrupt stream-json input', async
   for await (const message of io.structuredInput) messages.push(message)
   expect(messages).toEqual([request])
 })
+
+test('measure the unfinished line, not the whole chunk, and drain a final line without LF', async () => {
+  const request = { type: 'control_request', request_id: 'tail', request: { subtype: 'interrupt' } }
+  const line = JSON.stringify(request)
+  async function* chunks() {
+    yield line + '\n' + line + '\n' + line.slice(0, 4)
+    yield line.slice(4, 6)
+    yield line.slice(6)
+  }
+  const io = new StructuredIO(chunks(), false, line.length)
+  const messages = []
+  for await (const message of io.structuredInput) messages.push(message)
+  expect(messages).toEqual([request, request, request])
+})
+
+test('prepend during a fragmented message keeps the original input intact', async () => {
+  const request = { type: 'control_request', request_id: 'old', request: { subtype: 'interrupt' } }
+  const line = JSON.stringify(request)
+  async function* chunks() {
+    yield line.slice(0, 10)
+    io.prependUserMessage('first')
+    yield line.slice(10, 12)
+    yield line.slice(12) + '\n'
+  }
+  const io = new StructuredIO(chunks())
+  const messages = []
+  for await (const message of io.structuredInput) messages.push(message)
+  expect(messages[0]).toMatchObject({ type: 'user', message: { content: 'first' } })
+  expect(messages[1]).toEqual(request)
+})

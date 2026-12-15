@@ -155,6 +155,7 @@ export class StructuredIO {
   constructor(
     private readonly input: AsyncIterable<string>,
     private readonly replayUserMessages?: boolean,
+    private readonly maxLineChars = 256 * 1024 * 1024,
   ) {
     this.input = input
     this.structuredInput = this.read()
@@ -232,10 +233,31 @@ export class StructuredIO {
 
     yield* splitAndProcess()
 
-    for await (const block of this.input) {
-      content += block
-      yield* splitAndProcess()
+    // Keep fragments until a newline arrives. Joining on every chunk would
+    // repeatedly copy and scan the entire unfinished line.
+    const fragments: string[] = []
+    let length = 0
+    const checkTail = () => {
+      if (length > this.maxLineChars) {
+        exitWithMessage(
+          `Error: stream-json input carried over ${Math.round(this.maxLineChars / 1024 / 1024)}M characters with no newline. ` +
+          'Each stream-json message must be a single newline-terminated JSON line: either the producer is not newline-terminating its messages, or one message exceeded this budget.',
+        )
+      }
     }
+    for await (const block of this.input) {
+      length += block.length
+      const hasNewline = block.includes('\n')
+      if (!hasNewline) checkTail()
+      if (block) fragments.push(block)
+      if (!hasNewline && !this.prependedLines.length) continue
+      content += fragments.join('')
+      fragments.length = 0
+      yield* splitAndProcess()
+      length = content.length
+      checkTail()
+    }
+    content += fragments.join('')
     if (content) {
       const message = await this.processLine(content)
       if (message) {
