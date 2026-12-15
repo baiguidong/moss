@@ -514,6 +514,18 @@ export async function ripGrep(
         return
       }
 
+      // An unexplained exit is distinct from invalid search input (exit 2).
+      if (!hasOutput && typeof error.code === 'number' && error.code > 2 && !isEagainError(stderr)) {
+        reject(new RipgrepSearchError(
+          'The search failed, so this is not a "no matches" result: matches may exist. ' +
+          'What happened to the search program (ripgrep) is not known, and no results were read. ' +
+          'Run the search once more. If it fails again, tell the user that searches are failing. ' +
+          `${avoidRecursiveSearch}: it can reach what this tool is set to leave out.`,
+          [], error.code,
+        ))
+        return
+      }
+
       reject(new RipgrepSearchError(
         `Ripgrep search ${isBufferOverflow ? 'exceeded its output limit' : 'failed'}. The search did not complete; this does not mean there were no matches.\n${(stderr.trim() || error.message).slice(0, 4000)}`,
         lines,

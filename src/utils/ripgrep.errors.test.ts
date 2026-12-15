@@ -41,6 +41,24 @@ test('other diagnostics do not imply an unreadable search root', async () => {
   }
 })
 
+test('unexpected exit with no results requests a retry without quoting process diagnostics', async () => {
+  await withProcessResult({ code: 37 }, '', async () => {
+    await expect(ripGrep(['x'], '/test', new AbortController().signal)).rejects.toMatchObject({
+      code: 37, partialResults: [],
+      message: expect.stringMatching(/no results were read\. Run the search once more/),
+    })
+  }, 'unrelated diagnostic')
+})
+
+test('an unexpected exit after output does not claim no results were read', async () => {
+  await withProcessResult({ code: 37 }, 'complete\n', async () => {
+    await expect(ripGrep(['x'], '/test', new AbortController().signal)).rejects.toMatchObject({
+      code: 37, partialResults: ['complete'],
+      message: expect.stringContaining('did not complete'),
+    })
+  })
+})
+
 test('timeout with partial stdout is still an error, and preserves only complete lines', async () => {
   await withProcessResult({ signal: 'SIGKILL' }, 'complete\ntorn', async () => {
     try {
