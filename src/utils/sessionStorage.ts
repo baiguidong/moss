@@ -743,31 +743,29 @@ class Project {
       }
       const batch = queue.splice(0)
 
-      let content = ''
-      const resolvers: Array<() => void> = []
-
-      for (const { entry, resolve } of batch) {
-        const line = jsonStringify(entry) + '\n'
-
-        if (content.length + line.length >= this.MAX_CHUNK_BYTES) {
-          // Flush chunk and resolve its entries before starting a new one
-          await this.appendToFile(filePath, content)
-          for (const r of resolvers) {
-            r()
+      let firstPending = 0
+      try {
+        let content = ''
+        for (const [index, { entry }] of batch.entries()) {
+          const line = jsonStringify(entry) + '\n'
+          if (content && content.length + line.length >= this.MAX_CHUNK_BYTES) {
+            await this.appendToFile(filePath, content)
+            while (firstPending < index) batch[firstPending++]!.resolve()
+            content = ''
           }
-          resolvers.length = 0
-          content = ''
+          content += line
         }
-
-        content += line
-        resolvers.push(resolve)
-      }
-
-      if (content.length > 0) {
         await this.appendToFile(filePath, content)
-        for (const r of resolvers) {
-          r()
+      } catch (error) {
+        // A failed file must not strand the rest of this drain.
+        try {
+          const code = (error as NodeJS.ErrnoException)?.code
+          logForDebugging(`Transcript write failed (${code ?? 'unknown'}): ${error}`, { level: 'error' })
+        } catch {
+          // The diagnostic volume can also be full.
         }
+      } finally {
+        while (firstPending < batch.length) batch[firstPending++]!.resolve()
       }
     }
 

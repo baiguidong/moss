@@ -31,6 +31,7 @@ const {
   removeTranscriptMessage,
   resetProjectForTesting,
   saveCustomTitle,
+  setSessionFileForTesting,
 } = await import('../sessionStorage.js')
 
 // Minimal user message (avoids importing utils/messages.ts and its heavy
@@ -67,6 +68,22 @@ beforeAll(() => {
 
 afterAll(() => {
   rmSync(baseDir, { recursive: true, force: true })
+})
+
+it('continues draining other sessions when one transcript cannot be appended', async () => {
+  const bad = asSessionId(randomUUID())
+  const good = asSessionId(randomUUID())
+  const file = join(projectDirB, good + '.jsonl')
+  await runWithSessionIdContext(bad, projectDirA, async () => {
+    setSessionFileForTesting(projectDirA) // A directory cannot be appended to.
+    await recordTranscript([userMessage('failed')])
+  })
+  await runWithSessionIdContext(good, projectDirB, async () => {
+    setSessionFileForTesting(file)
+    await recordTranscript([userMessage('saved')])
+  })
+  await flushSessionStorage()
+  expect(readEntries(file).map(row => row.message)).toEqual([{ role: 'user', content: 'saved' }])
 })
 
 it('separates the first queued record from an unterminated tail only on append', async () => {
