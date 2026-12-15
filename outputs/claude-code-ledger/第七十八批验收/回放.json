@@ -1,0 +1,141 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 4129,
+      "id": "CC-281-8659a51af8",
+      "version": "2.1.281",
+      "official": "Fixed Read, Write, Edit and NotebookEdit: a file path containing a null byte now fails that tool call with a clear error instead of ending the whole turn",
+      "lines": [
+        6026
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "346-nul": {
+      "Read": {
+        "exit": 0,
+        "requests": 2,
+        "read": 0,
+        "error": "<tool_use_error>Read file_path cannot contain null bytes (\\\\0). Remove the null byte and try again.</tool_use_error>",
+        "unchanged": true
+      },
+      "Write": {
+        "exit": 0,
+        "requests": 2,
+        "read": 0,
+        "error": "<tool_use_error>Write file_path cannot contain null bytes (\\\\0). Remove the null byte and try again.</tool_use_error>",
+        "unchanged": true
+      },
+      "Edit": {
+        "exit": 0,
+        "requests": 2,
+        "read": 0,
+        "error": "<tool_use_error>Edit file_path cannot contain null bytes (\\\\0). Remove the null byte and try again.</tool_use_error>",
+        "unchanged": true
+      },
+      "NotebookEdit": {
+        "exit": 0,
+        "requests": 2,
+        "read": 0,
+        "error": "<tool_use_error>NotebookEdit notebook_path cannot contain null bytes (\\\\0). Remove the null byte and try again.</tool_use_error>",
+        "unchanged": true
+      },
+      "normal": {
+        "exit": 0,
+        "requests": 2,
+        "read": 1,
+        "error": null,
+        "unchanged": true
+      }
+    },
+    "before-nul": {
+      "Read": {
+        "exit": 1,
+        "requests": 1,
+        "read": 0,
+        "error": null,
+        "unchanged": true
+      },
+      "Write": {
+        "exit": 1,
+        "requests": 1,
+        "read": 0,
+        "error": null,
+        "unchanged": true
+      },
+      "Edit": {
+        "exit": 1,
+        "requests": 1,
+        "read": 0,
+        "error": null,
+        "unchanged": true
+      },
+      "NotebookEdit": {
+        "exit": 0,
+        "requests": 2,
+        "read": 0,
+        "error": "<tool_use_error>File must be a Jupyter notebook (.ipynb file). For editing other file types, use the FileEdit tool.</tool_use_error>",
+        "unchanged": true
+      },
+      "normal": {
+        "exit": 0,
+        "requests": 2,
+        "read": 1,
+        "error": null,
+        "unchanged": true
+      }
+    },
+    "updated-nul": {
+      "Read": {
+        "exit": 0,
+        "requests": 2,
+        "read": 0,
+        "error": "<tool_use_error>Read file_path cannot contain null bytes (\\\\0). Remove the null byte and try again.</tool_use_error>",
+        "unchanged": true
+      },
+      "Write": {
+        "exit": 0,
+        "requests": 2,
+        "read": 0,
+        "error": "<tool_use_error>Write file_path cannot contain null bytes (\\\\0). Remove the null byte and try again.</tool_use_error>",
+        "unchanged": true
+      },
+      "Edit": {
+        "exit": 0,
+        "requests": 2,
+        "read": 0,
+        "error": "<tool_use_error>Edit file_path cannot contain null bytes (\\\\0). Remove the null byte and try again.</tool_use_error>",
+        "unchanged": true
+      },
+      "NotebookEdit": {
+        "exit": 0,
+        "requests": 2,
+        "read": 0,
+        "error": "<tool_use_error>NotebookEdit notebook_path cannot contain null bytes (\\\\0). Remove the null byte and try again.</tool_use_error>",
+        "unchanged": true
+      },
+      "normal": {
+        "exit": 0,
+        "requests": 2,
+        "read": 1,
+        "error": null,
+        "unchanged": true
+      }
+    },
+    "desktop-Read": {
+      "Read": {
+        "exit": 0,
+        "requests": 2,
+        "read": 0,
+        "error": "<tool_use_error>Read file_path cannot contain null bytes (\\\\0). Remove the null byte and try again.</tool_use_error>",
+        "unchanged": true
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
