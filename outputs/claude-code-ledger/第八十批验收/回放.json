@@ -1,0 +1,73 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 3924,
+      "id": "CC-277-8c737b9b85",
+      "version": "2.1.277",
+      "official": "Fixed the Edit tool reporting \"Invalid regular expression: regular expression too large\" instead of \"String not found in file\" when a very large edit containing non-ASCII text did not match the file",
+      "lines": [
+        6303
+      ],
+      "status": "样本一致"
+    }
+  ],
+  "sessions": {
+    "346-long": {
+      "short": {
+        "exit": 0,
+        "reads": 1,
+        "missing": true,
+        "regex": false,
+        "after": "\\\\u4e2d\n中\n",
+        "error": true
+      },
+      "large": {
+        "exit": 0,
+        "reads": 1,
+        "missing": true,
+        "regex": false,
+        "after": "\\\\u4e2d\n中\n",
+        "error": true
+      },
+      "normal": {
+        "exit": 0,
+        "reads": 1,
+        "missing": false,
+        "regex": false,
+        "after": "CHANGED",
+        "error": false
+      }
+    },
+    "moss-long": {
+      "short": {
+        "exit": 0,
+        "reads": 1,
+        "missing": true,
+        "regex": false,
+        "after": "\\\\u4e2d\n中\n",
+        "error": true
+      },
+      "large": {
+        "exit": 0,
+        "reads": 1,
+        "missing": true,
+        "regex": false,
+        "after": "\\\\u4e2d\n中\n",
+        "error": true
+      },
+      "normal": {
+        "exit": 0,
+        "reads": 1,
+        "missing": false,
+        "regex": false,
+        "after": "CHANGED",
+        "error": false
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
