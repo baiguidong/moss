@@ -46,6 +46,8 @@ export function parseSessionIdentifier(
   // Check if it's a URL
   try {
     const url = new URL(resumeIdentifier)
+    // A title such as "task: test" parses as a URL with no host.
+    if (!url.hostname) return null
 
     // Use the entire URL as the ingress URL
     // Always generate a random session ID
