@@ -120,6 +120,36 @@ test('real idle recycling reconnects stateless services while preserving statefu
   expect(getMcpRuntimeStats().entries).toBe(0)
 }, 10_000)
 
+test('tools change on a live connection even without the optional listChanged flag', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'moss-mcp-implicit-'))
+  const a = session(root)
+  const catalog = path.join(root, 'tools.json')
+  const config: ScopedMcpServerConfig = {
+    type: 'stdio', command: 'node', args: [fixture],
+    env: { MCP_TEST_CATALOG_FILE: catalog }, scope: 'dynamic',
+  }
+  try {
+    await writeFile(catalog, '[]')
+    await a.run(async () => {
+      const conn = await connectToServer('fixture', config) as ConnectedMCPServer
+      expect(conn.capabilities.tools).toEqual({})
+      expect(await fetchToolsForClient(conn)).toHaveLength(2)
+      const previous = getMcpToolCatalogState(conn).revision
+      const { pid } = await call(conn, 'get_value')
+      await writeFile(catalog, JSON.stringify([{
+        name: 'added', description: 'New tool', inputSchema: { type: 'object', properties: {} },
+      }]))
+      await call(conn, 'notify_catalog')
+      await waitFor(() => getMcpToolCatalogState(conn).revision !== previous)
+      expect((await fetchToolsForClient(conn)).map(tool => tool.mcpInfo?.toolName)).toContain('added')
+      expect((await call(conn, 'get_value')).pid).toBe(pid)
+    })
+  } finally {
+    await a.dispose()
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
 test('real paginated catalogs refresh on the same transport, retain failures, and reject stale tool adapters', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'moss-mcp-pagination-')), a = session(root)
   const catalog = path.join(root, 'tools.json'), failPage = path.join(root, 'fail-page')

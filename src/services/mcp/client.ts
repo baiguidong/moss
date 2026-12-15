@@ -1420,7 +1420,8 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         cleanup: wrappedCleanup,
       }
       const catalog = liveCatalogFor(connection, controls.signal)
-      if (connection.capabilities.tools?.listChanged) {
+      // Some servers send valid notifications without advertising listChanged.
+      if (connection.capabilities.tools) {
         client.setNotificationHandler(
           ToolListChangedNotificationSchema,
           listChangeHandler(client, AsyncResource.bind(async () => {

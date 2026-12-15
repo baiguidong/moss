@@ -354,7 +354,7 @@ export function useManageMCPConnections(
 
           // Register notification handlers for list_changed notifications
           // These allow the server to notify us when tools, prompts, or resources change
-          if (client.capabilities?.tools?.listChanged) {
+          if (client.capabilities?.tools) {
             client.client.setNotificationHandler(
               ToolListChangedNotificationSchema,
               listChangeHandler(client.client, async () => {
