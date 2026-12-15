@@ -1,0 +1,342 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 4557,
+      "id": "CC-285-8bd3642884",
+      "version": "2.1.285",
+      "official": "Fixed an approved Edit never going through when its target is a device, such as a file symlinked to /dev/null, and the approval came from the IDE diff view or changed the edit",
+      "lines": [
+        5625
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 6686,
+      "id": "CC-323-1b3eff1880",
+      "version": "2.1.323",
+      "official": "Fixed Edit and Bash running out of memory on certain `/proc` files, and Edit hanging or running out of memory on devices and named pipes",
+      "lines": [
+        2914
+      ],
+      "status": "部分覆盖"
+    }
+  ],
+  "sessions": {
+    "before": {
+      "rea": "ev_5ec2b621efdb2e8f47e4fea4e102da2914a05033be713456428b0cd3e6b1688b",
+      "sample": {
+        "parts": [
+          {
+            "offset": 314724212,
+            "length": 457,
+            "sha256": "95170a48e39c300f6c4ea0539717ccfbcd4bc5d5454ed4ac75638c4a86794035"
+          },
+          {
+            "offset": 331570651,
+            "length": 141,
+            "sha256": "7f1085da0742f3ddc6e259b223426fb33c478f05260ab01cb906a1e782acbd85"
+          },
+          {
+            "offset": 331571064,
+            "length": 45,
+            "sha256": "f34609124ee7f83af01a9e6a49ad05b7b634326402faae3b477b140f739f29a9"
+          },
+          {
+            "offset": 327241729,
+            "length": 334,
+            "sha256": "04e8fea18bce925ada8d954325a4c04943ed7ac5c7d9d035a75784ec869e22e7"
+          }
+        ],
+        "results": [
+          {
+            "name": "pipe",
+            "op": "edit",
+            "ref": {
+              "result": false,
+              "message": "TEMP/pipe exists but is not a regular file (a device, FIFO or socket). Edit only changes regular files.",
+              "errorCode": 16
+            },
+            "observed": "would read special file"
+          },
+          {
+            "name": "pipe",
+            "op": "write",
+            "ref": {
+              "result": false,
+              "message": "TEMP/pipe exists but is not a regular file (a device, FIFO or socket). Write only creates or overwrites regular files.",
+              "errorCode": 18
+            },
+            "observed": null
+          },
+          {
+            "name": "link-file",
+            "op": "edit",
+            "ref": null,
+            "observed": null
+          },
+          {
+            "name": "link-file",
+            "op": "write",
+            "ref": null,
+            "observed": null
+          },
+          {
+            "name": "link-pipe",
+            "op": "edit",
+            "ref": {
+              "result": false,
+              "message": "TEMP/link-pipe exists but is not a regular file (a device, FIFO or socket). Edit only changes regular files.",
+              "errorCode": 16
+            },
+            "observed": "would read special file"
+          },
+          {
+            "name": "link-pipe",
+            "op": "write",
+            "ref": {
+              "result": false,
+              "message": "TEMP/link-pipe exists but is not a regular file (a device, FIFO or socket). Write only creates or overwrites regular files.",
+              "errorCode": 18
+            },
+            "observed": null
+          },
+          {
+            "name": "device",
+            "op": "edit",
+            "ref": {
+              "result": false,
+              "message": "TEMP/device exists but is not a regular file (a device, FIFO or socket). Edit only changes regular files.",
+              "errorCode": 16
+            },
+            "observed": "would read special file"
+          },
+          {
+            "name": "device",
+            "op": "write",
+            "ref": {
+              "result": false,
+              "message": "TEMP/device exists but is not a regular file (a device, FIFO or socket). Write only creates or overwrites regular files.",
+              "errorCode": 18
+            },
+            "observed": null
+          },
+          {
+            "name": "regular",
+            "op": "edit",
+            "ref": null,
+            "observed": null
+          },
+          {
+            "name": "regular",
+            "op": "write",
+            "ref": null,
+            "observed": null
+          }
+        ]
+      }
+    },
+    "after": {
+      "rea": "ev_44567b9d0cda0e556eeaa1c2e86181832be93897aa73f5248c7a2dbc5415ff0d",
+      "sample": {
+        "parts": [
+          {
+            "offset": 314724212,
+            "length": 457,
+            "sha256": "95170a48e39c300f6c4ea0539717ccfbcd4bc5d5454ed4ac75638c4a86794035"
+          },
+          {
+            "offset": 331570651,
+            "length": 141,
+            "sha256": "7f1085da0742f3ddc6e259b223426fb33c478f05260ab01cb906a1e782acbd85"
+          },
+          {
+            "offset": 331571064,
+            "length": 45,
+            "sha256": "f34609124ee7f83af01a9e6a49ad05b7b634326402faae3b477b140f739f29a9"
+          },
+          {
+            "offset": 327241729,
+            "length": 334,
+            "sha256": "04e8fea18bce925ada8d954325a4c04943ed7ac5c7d9d035a75784ec869e22e7"
+          }
+        ],
+        "results": [
+          {
+            "name": "pipe",
+            "op": "edit",
+            "ref": {
+              "result": false,
+              "message": "TEMP/pipe exists but is not a regular file (a device, FIFO or socket). Edit only changes regular files.",
+              "errorCode": 16
+            },
+            "observed": {
+              "result": false,
+              "message": "TEMP/pipe exists but is not a regular file (a device, FIFO or socket). Edit only changes regular files.",
+              "errorCode": 16
+            }
+          },
+          {
+            "name": "pipe",
+            "op": "write",
+            "ref": {
+              "result": false,
+              "message": "TEMP/pipe exists but is not a regular file (a device, FIFO or socket). Write only creates or overwrites regular files.",
+              "errorCode": 18
+            },
+            "observed": {
+              "result": false,
+              "message": "TEMP/pipe exists but is not a regular file (a device, FIFO or socket). Write only creates or overwrites regular files.",
+              "errorCode": 18
+            }
+          },
+          {
+            "name": "link-file",
+            "op": "edit",
+            "ref": null,
+            "observed": null
+          },
+          {
+            "name": "link-file",
+            "op": "write",
+            "ref": null,
+            "observed": null
+          },
+          {
+            "name": "link-pipe",
+            "op": "edit",
+            "ref": {
+              "result": false,
+              "message": "TEMP/link-pipe exists but is not a regular file (a device, FIFO or socket). Edit only changes regular files.",
+              "errorCode": 16
+            },
+            "observed": {
+              "result": false,
+              "message": "TEMP/link-pipe exists but is not a regular file (a device, FIFO or socket). Edit only changes regular files.",
+              "errorCode": 16
+            }
+          },
+          {
+            "name": "link-pipe",
+            "op": "write",
+            "ref": {
+              "result": false,
+              "message": "TEMP/link-pipe exists but is not a regular file (a device, FIFO or socket). Write only creates or overwrites regular files.",
+              "errorCode": 18
+            },
+            "observed": {
+              "result": false,
+              "message": "TEMP/link-pipe exists but is not a regular file (a device, FIFO or socket). Write only creates or overwrites regular files.",
+              "errorCode": 18
+            }
+          },
+          {
+            "name": "device",
+            "op": "edit",
+            "ref": {
+              "result": false,
+              "message": "TEMP/device exists but is not a regular file (a device, FIFO or socket). Edit only changes regular files.",
+              "errorCode": 16
+            },
+            "observed": {
+              "result": false,
+              "message": "TEMP/device exists but is not a regular file (a device, FIFO or socket). Edit only changes regular files.",
+              "errorCode": 16
+            }
+          },
+          {
+            "name": "device",
+            "op": "write",
+            "ref": {
+              "result": false,
+              "message": "TEMP/device exists but is not a regular file (a device, FIFO or socket). Write only creates or overwrites regular files.",
+              "errorCode": 18
+            },
+            "observed": {
+              "result": false,
+              "message": "TEMP/device exists but is not a regular file (a device, FIFO or socket). Write only creates or overwrites regular files.",
+              "errorCode": 18
+            }
+          },
+          {
+            "name": "regular",
+            "op": "edit",
+            "ref": null,
+            "observed": null
+          },
+          {
+            "name": "regular",
+            "op": "write",
+            "ref": null,
+            "observed": null
+          }
+        ]
+      }
+    },
+    "size": {
+      "rea": "ev_af5f72d7a1008f113c3c6c86150d40da6ef476c70c47a0dd60ffc51903331ffa",
+      "sample": {
+        "parts": [
+          {
+            "offset": 314724212,
+            "length": 474,
+            "sha256": "a5ed82a1a290eec90889c245939af9bc5887d13e3de8faa7c395db79ebad9365"
+          },
+          {
+            "offset": 314724805,
+            "length": 519,
+            "sha256": "826a83c7092a69d50afb216dc9daa36f5a3a6717b9b2b320d69424a1b8999326"
+          },
+          {
+            "offset": 314725654,
+            "length": 86,
+            "sha256": "f32e018cb6becfcdf8bae1e443d7a77388af1026a54c92169bb175433c10aa1c"
+          },
+          {
+            "offset": 314725889,
+            "length": 159,
+            "sha256": "16745a7bf1438e24663f45c1a4445c0db8a8214e3bf29b2bb8f8015723d7d3dc"
+          }
+        ],
+        "results": [
+          {
+            "mode": "empty",
+            "official": 0,
+            "moss": 0
+          },
+          {
+            "mode": "exact",
+            "official": 10485760,
+            "moss": 10485760
+          },
+          {
+            "mode": "over",
+            "official": "ERR_FILE_TOO_LARGE",
+            "moss": "ERR_FILE_TOO_LARGE"
+          },
+          {
+            "mode": "regular",
+            "official": 10485761,
+            "moss": 10485761
+          },
+          {
+            "mode": "pipe",
+            "official": "ERR_NOT_REGULAR_FILE",
+            "moss": "ERR_NOT_REGULAR_FILE"
+          },
+          {
+            "mode": "device",
+            "official": "ERR_NOT_REGULAR_FILE",
+            "moss": "ERR_NOT_REGULAR_FILE"
+          }
+        ],
+        "opened": 12,
+        "closed": 12
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
