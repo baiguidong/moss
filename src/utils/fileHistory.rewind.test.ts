@@ -38,6 +38,44 @@ function backupName(filePath: string, version: number): string {
 }
 
 describe('file history rewind', () => {
+  test.skipIf(process.platform === 'win32')('rewind checks real parents before restoring or removing files', async () => {
+    const messageId = randomUUID()
+    const dir = await mkdtemp(join(root, 'rewind-parent-'))
+    const nested = join(dir, 'nested')
+    const other = join(dir, 'other')
+    const file = join(nested, 'old')
+    const created = join(nested, 'new')
+    let state: FileHistoryState = {
+      snapshots: [{ messageId, timestamp: new Date(), trackedFileBackups: {} }],
+      trackedFiles: new Set(), snapshotSequence: 1,
+    }
+    const update = (fn: (prev: FileHistoryState) => FileHistoryState) => { state = fn(state) }
+    await mkdir(nested)
+    await writeFile(file, 'original')
+    await runWithSessionIdContext(asSessionId(randomUUID()), root, async () => {
+      await writeWithFileHistory(update, file, messageId, false, () => writeFileSync(file, 'changed'))
+      await writeWithFileHistory(update, created, messageId, true, () => writeFileSync(created, 'new'))
+      await rm(nested, { recursive: true })
+      await symlink(other, nested)
+      const skipped: number[] = []
+      const restore = () => fileHistoryRewind(update, messageId, n => skipped.push(n))
+      expect(await restore()).toEqual([])
+      await mkdir(other)
+      await writeFile(file, 'keep old')
+      await writeFile(created, 'keep new')
+      expect(await restore()).toEqual([])
+      const earlier = randomUUID()
+      state.snapshots.unshift({ messageId: earlier, timestamp: new Date(), trackedFileBackups: {} })
+      expect(await fileHistoryRewind(update, earlier, n => skipped.push(n))).toEqual([])
+      expect(await readFile(file, 'utf8')).toBe('keep old')
+      expect(await readFile(created, 'utf8')).toBe('keep new')
+      await rm(nested)
+      expect(await restore()).toEqual([file])
+      expect(await readFile(file, 'utf8')).toBe('original')
+      expect(skipped).toEqual([2, 2, 2])
+    }, undefined, { MOSS_CONFIG_DIR: root, CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING: '1' })
+  })
+
   for (const kind of ['hard', 'symbolic']) {
     test.skipIf(kind === 'symbolic' && process.platform === 'win32')(`skips ${kind} links on restore and deletion`, async () => {
       const messageId = randomUUID()

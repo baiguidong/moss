@@ -10,6 +10,7 @@ import {
   mkdtemp,
   mkdir,
   readFile,
+  realpath,
   rename,
   rm,
   stat,
@@ -43,6 +44,7 @@ import { validateUuid } from './uuid.js'
 type BackupFileName = string | null // The null value means the file does not exist in this version
 
 export type FileHistoryBackup = {
+  realParentDir?: string
   backupFileName: BackupFileName
   version: number
   backupTime: Date
@@ -149,7 +151,11 @@ export async function writeWithFileHistory(
   let backup: FileHistoryBackup | undefined
   let published = false
   if (!before) {
-    if (canCreateFile) registerEdit({ backupFileName: null, version: 1, backupTime: new Date() })
+    if (canCreateFile) {
+      const realParentDir = await resolveHistoryParent(filePath)
+      if (readIdentity()) throw new Error(FILE_UNEXPECTEDLY_MODIFIED_ERROR)
+      registerEdit({ backupFileName: null, version: 1, backupTime: new Date(), realParentDir })
+    }
     return write()
   }
   try {
@@ -293,6 +299,7 @@ export async function fileHistoryMakeSnapshot(
           if (!fileStats) {
             trackedFileBackups[trackingPath] = {
               backupFileName: null, // Use null to denote missing tracked file
+              realParentDir: await resolveHistoryParent(filePath),
               version: nextVersion,
               backupTime: new Date(),
             }
@@ -434,7 +441,7 @@ export async function fileHistoryRewind(
       `FileHistory: [Rewind] Rewinding to snapshot for ${messageId}`,
     )
     const skipped = new Set<string>()
-    rollbackSnapshot = await captureRollbackSnapshot(captured, skipped)
+    rollbackSnapshot = await captureRollbackSnapshot(captured, targetSnapshot, skipped)
     const filesChanged = await applySnapshot(captured, targetSnapshot, skipped)
     if (skipped.size) reportSkipped?.(skipped.size)
 
@@ -475,6 +482,7 @@ export async function fileHistoryRewind(
 }
 
 type RollbackFile = {
+  realParentDir?: string
   filePath: string
   backupPath: string | null
   mode: number | null
@@ -485,13 +493,43 @@ type RollbackSnapshot = {
   files: RollbackFile[]
 }
 
+// Reconstruct missing directories from the nearest existing ancestor. A
+// dangling symlink must not be mistaken for a directory we can recreate.
+async function resolveHistoryParent(filePath: string): Promise<string> {
+  const parent = dirname(filePath)
+  let cursor = parent
+  for (;;) {
+    try {
+      const resolved = await realpath(cursor)
+      return join(resolved, relative(cursor, parent))
+    } catch (error) {
+      if (!isENOENT(error) || cursor === dirname(cursor)) throw error
+      const entry = await lstat(cursor).catch(err => {
+        if (!isENOENT(err)) throw err
+        return undefined
+      })
+      if (entry) throw error
+      cursor = dirname(cursor)
+    }
+  }
+}
+
 // Check the directory entry itself before copying, restoring or deleting.
-async function canRewindPath(filePath: string): Promise<boolean> {
+async function canRewindPath(filePath: string, realParentDir?: string): Promise<boolean> {
   try {
-    const entry = await lstat(filePath)
-    return entry.isFile() && entry.nlink === 1
+    const entry = await lstat(filePath).catch(error => {
+      if (!isENOENT(error)) throw error
+      return undefined
+    })
+    if (entry && (!entry.isFile() || entry.nlink !== 1)) return false
+    if (realParentDir === undefined) return true
+    if (await resolveHistoryParent(filePath) !== realParentDir) return false
+    return await stat(dirname(filePath)).then(s => s.isDirectory(), error => {
+      if (!isENOENT(error)) throw error
+      return true
+    })
   } catch (error) {
-    if (isENOENT(error)) return true
+    if (isENOENT(error)) return false
     if (['ENOTDIR', 'ELOOP'].includes(getErrnoCode(error) ?? '')) return false
     throw error
   }
@@ -499,6 +537,7 @@ async function canRewindPath(filePath: string): Promise<boolean> {
 
 async function captureRollbackSnapshot(
   state: FileHistoryState,
+  target: FileHistorySnapshot,
   skipped: Set<string>,
 ): Promise<RollbackSnapshot> {
   const directory = await mkdtemp(join(tmpdir(), 'moss-file-rewind-'))
@@ -507,7 +546,9 @@ async function captureRollbackSnapshot(
     let index = 0
     for (const trackingPath of state.trackedFiles) {
       const filePath = maybeExpandFilePath(trackingPath)
-      if (!(await canRewindPath(filePath))) {
+      const backup = target.trackedFileBackups[trackingPath] ?? firstBackup(trackingPath, state)
+      const realParentDir = backup?.realParentDir
+      if (!(await canRewindPath(filePath, realParentDir))) {
         skipped.add(filePath)
         continue
       }
@@ -516,10 +557,10 @@ async function captureRollbackSnapshot(
         const sourceStats = await stat(filePath)
         await copyFile(filePath, backupPath)
         await chmod(backupPath, sourceStats.mode)
-        files.push({ filePath, backupPath, mode: sourceStats.mode })
+        files.push({ filePath, backupPath, mode: sourceStats.mode, realParentDir })
       } catch (error) {
         if (!isENOENT(error)) throw error
-        files.push({ filePath, backupPath: null, mode: null })
+        files.push({ filePath, backupPath: null, mode: null, realParentDir })
       }
     }
     return { directory, files }
@@ -533,7 +574,7 @@ async function restoreRollbackSnapshot(snapshot: RollbackSnapshot): Promise<void
   const failures: unknown[] = []
   for (const file of snapshot.files) {
     try {
-      if (!(await canRewindPath(file.filePath))) {
+      if (!(await canRewindPath(file.filePath, file.realParentDir))) {
         throw new Error('FileHistory: rollback target is no longer a regular file')
       }
       if (file.backupPath === null) {
@@ -701,16 +742,14 @@ async function applySnapshot(
   for (const trackingPath of state.trackedFiles) {
     try {
       const filePath = maybeExpandFilePath(trackingPath)
-      if (skipped.has(filePath) || !(await canRewindPath(filePath))) {
+      const targetBackup = targetSnapshot.trackedFileBackups[trackingPath] ?? firstBackup(trackingPath, state)
+      const realParentDir = targetBackup?.realParentDir
+      if (skipped.has(filePath) || !(await canRewindPath(filePath, realParentDir))) {
         skipped.add(filePath)
         continue
       }
-      const targetBackup = targetSnapshot.trackedFileBackups[trackingPath]
 
-      const backupFileName: BackupFileName | undefined = targetBackup
-        ? targetBackup.backupFileName
-        : getBackupFileNameFirstVersion(trackingPath, state)
-
+      const backupFileName = targetBackup?.backupFileName
       if (backupFileName === undefined) {
         // Error resolving the backup, so don't touch the file
         logError(
@@ -737,7 +776,7 @@ async function applySnapshot(
 
       // File should exist at a specific version. Restore only if it differs.
       if (await checkOriginFileChanged(filePath, backupFileName)) {
-        if (!(await restoreBackup(filePath, backupFileName))) {
+        if (!(await restoreBackup(filePath, backupFileName, realParentDir))) {
           skipped.add(filePath)
           continue
         }
@@ -956,6 +995,7 @@ async function createBackup(
   }
 
   const backupFileName = getBackupFileName(filePath, version)
+  const realParentDir = await resolveHistoryParent(filePath)
   const backupPath = pendingPath ?? resolveBackupPath(backupFileName)
 
   // Stat first: if the source is missing, record a null backup and skip the
@@ -967,7 +1007,7 @@ async function createBackup(
     srcStats = await stat(filePath)
   } catch (e: unknown) {
     if (isENOENT(e)) {
-      return { backupFileName: null, version, backupTime: new Date() }
+      return { backupFileName: null, version, backupTime: new Date(), realParentDir }
     }
     throw e
   }
@@ -998,6 +1038,7 @@ async function createBackup(
 
   return {
     backupFileName,
+    realParentDir,
     version,
     backupTime: new Date(),
   }
@@ -1010,6 +1051,7 @@ async function createBackup(
 async function restoreBackup(
   filePath: string,
   backupFileName: string,
+  realParentDir?: string,
 ): Promise<boolean> {
   const backupPath = await resolveStoredBackupPath(backupFileName)
 
@@ -1030,13 +1072,13 @@ async function restoreBackup(
   }
 
   // Lazy mkdir: 99% of calls hit the fast path (destination dir exists).
-  if (!(await canRewindPath(filePath))) return false
+  if (!(await canRewindPath(filePath, realParentDir))) return false
   try {
     await copyFile(backupPath, filePath)
   } catch (e: unknown) {
     if (!isENOENT(e)) throw e
     await mkdir(dirname(filePath), { recursive: true })
-    if (!(await canRewindPath(filePath))) return false
+    if (!(await canRewindPath(filePath, realParentDir))) return false
     await copyFile(backupPath, filePath)
   }
 
@@ -1057,12 +1099,14 @@ function getBackupFileNameFirstVersion(
   trackingPath: string,
   state: FileHistoryState,
 ): BackupFileName | undefined {
+  return firstBackup(trackingPath, state)?.backupFileName
+}
+
+function firstBackup(trackingPath: string, state: FileHistoryState): FileHistoryBackup | undefined {
   for (const snapshot of state.snapshots) {
     const backup = snapshot.trackedFileBackups[trackingPath]
     if (backup !== undefined && backup.version === 1) {
-      // This can be either a file name or null, with null meaning the file
-      // did not exist in the first version.
-      return backup.backupFileName
+      return backup
     }
   }
 
