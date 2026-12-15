@@ -1,0 +1,2224 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 4025,
+      "id": "CC-280-38481db63c",
+      "official": "Fixed Claude Code hanging when a settings file, or a file it re-reads after an edit, is replaced by a named pipe mid-read",
+      "lines": [
+        6202
+      ],
+      "previous": [
+        "部分覆盖",
+        "设置加载、写回前重读与键检查均限常规文件，超限和管道不会被覆盖。编辑后变更检测仍需单独对照。",
+        "需单验",
+        "需单验",
+        "ebbbe99b",
+        "第五十一批验收/验收记录.md"
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 985,
+      "id": "CC-141-89b7b70c35",
+      "version": "2.1.141",
+      "official": "Fixed background side-queries sending an unavailable Haiku model ID on Bedrock/Vertex/Foundry/gateway when no `ANTHROPIC_SMALL_FAST_MODEL` override is set — now falls back to the main-loop model",
+      "lines": [
+        9719
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 1116,
+      "id": "CC-144-bea1d5a73b",
+      "version": "2.1.144",
+      "official": "Fixed background side-queries on custom `ANTHROPIC_BASE_URL` setups and Bedrock Mantle not using Haiku — now falls back correctly when a first-party API key is configured or no Haiku model is set",
+      "lines": [
+        9616
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 70,
+      "id": "CC-89-b69aead899",
+      "version": "2.1.89",
+      "official": "Added `MCP_CONNECTION_NONBLOCKING=true` for `-p` mode to skip the MCP connection wait entirely, and bounded `--mcp-config` server connections at 5s instead of blocking on the slowest server",
+      "lines": [
+        10760
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "MCP_CONNECTION_NONBLOCKING"
+      ],
+      "checked": [
+        "MCP_CONNECTION_NONBLOCKING"
+      ]
+    },
+    {
+      "row": 3740,
+      "id": "CC-274-d523f4ce8d",
+      "version": "2.1.274",
+      "official": "Added `CLAUDE_CODE_MCP_STARTUP_WAIT_MS` to bound how long the first non-interactive turn waits for connecting MCP servers (`0` = don't wait)",
+      "lines": [
+        6482
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_MCP_STARTUP_WAIT_MS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_MCP_STARTUP_WAIT_MS",
+        "MOSS_CODE_MCP_STARTUP_WAIT_MS",
+        "MOSS_MCP_STARTUP_WAIT_MS"
+      ]
+    },
+    {
+      "row": 4468,
+      "id": "CC-284-71ba98ff1d",
+      "version": "2.1.284",
+      "official": "Changed the non-interactive first turn to still wait up to 2s for connecting MCP servers named by `--allowedTools` or an `mcp_tool` hook, even when `CLAUDE_CODE_MCP_STARTUP_WAIT_MS` is `0`",
+      "lines": [
+        5764
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_MCP_STARTUP_WAIT_MS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_MCP_STARTUP_WAIT_MS",
+        "MOSS_CODE_MCP_STARTUP_WAIT_MS",
+        "MOSS_MCP_STARTUP_WAIT_MS"
+      ]
+    },
+    {
+      "row": 6755,
+      "id": "CC-323-7b3ddcd9fc",
+      "version": "2.1.323",
+      "official": "Fixed SDK sessions giving an MCP server named by `--allowedTools` or an `mcp_tool` hook less than 2s before the first turn when settings lowered `CLAUDE_CODE_MCP_STARTUP_WAIT_MS` after start-up",
+      "lines": [
+        2983
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_MCP_STARTUP_WAIT_MS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_MCP_STARTUP_WAIT_MS",
+        "MOSS_CODE_MCP_STARTUP_WAIT_MS",
+        "MOSS_MCP_STARTUP_WAIT_MS"
+      ]
+    },
+    {
+      "row": 119,
+      "id": "CC-90-d562d6452a",
+      "version": "2.1.90",
+      "official": "Added `CLAUDE_CODE_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE` env var to keep the existing marketplace cache when `git pull` fails, useful in offline environments",
+      "lines": [
+        10735
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE"
+      ],
+      "checked": [
+        "CLAUDE_CODE_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE",
+        "MOSS_CODE_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE",
+        "MOSS_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE"
+      ]
+    },
+    {
+      "row": 1607,
+      "id": "CC-178-464a05a689",
+      "version": "2.1.178",
+      "official": "Fixed `CLAUDE_CODE_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE=1` preventing fresh marketplace installs from cloning",
+      "lines": [
+        9049
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE"
+      ],
+      "checked": [
+        "CLAUDE_CODE_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE",
+        "MOSS_CODE_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE",
+        "MOSS_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE"
+      ]
+    },
+    {
+      "row": 4149,
+      "id": "CC-281-f7b41587c5",
+      "version": "2.1.281",
+      "official": "Fixed `known_marketplaces.json` recording a marketplace as refreshed when its remote could not be reached and `CLAUDE_CODE_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE` kept the existing clone",
+      "lines": [
+        6046
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE"
+      ],
+      "checked": [
+        "CLAUDE_CODE_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE",
+        "MOSS_CODE_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE",
+        "MOSS_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE"
+      ]
+    },
+    {
+      "row": 974,
+      "id": "CC-141-f881029385",
+      "version": "2.1.141",
+      "official": "Added `CLAUDE_CODE_PLUGIN_PREFER_HTTPS` to clone GitHub plugin sources over HTTPS instead of SSH, for environments without a GitHub SSH key",
+      "lines": [
+        9708
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_PLUGIN_PREFER_HTTPS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_PLUGIN_PREFER_HTTPS",
+        "MOSS_CODE_PLUGIN_PREFER_HTTPS",
+        "MOSS_PLUGIN_PREFER_HTTPS"
+      ]
+    },
+    {
+      "row": 1134,
+      "id": "CC-144-603d0787bb",
+      "version": "2.1.144",
+      "official": "Plugin marketplace add/update now respects `CLAUDE_CODE_PLUGIN_PREFER_HTTPS`",
+      "lines": [
+        9634
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_PLUGIN_PREFER_HTTPS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_PLUGIN_PREFER_HTTPS",
+        "MOSS_CODE_PLUGIN_PREFER_HTTPS",
+        "MOSS_PLUGIN_PREFER_HTTPS"
+      ]
+    },
+    {
+      "row": 171,
+      "id": "CC-94-1d695b1a77",
+      "version": "2.1.94",
+      "official": "Added support for Amazon Bedrock powered by Mantle, set `CLAUDE_CODE_USE_MANTLE=1`",
+      "lines": [
+        10666
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_USE_MANTLE"
+      ],
+      "checked": [
+        "CLAUDE_CODE_USE_MANTLE",
+        "MOSS_CODE_USE_MANTLE",
+        "MOSS_USE_MANTLE"
+      ]
+    },
+    {
+      "row": 244,
+      "id": "CC-98-682baff55f",
+      "version": "2.1.98",
+      "official": "Added `CLAUDE_CODE_PERFORCE_MODE` env var: when set, Edit/Write/NotebookEdit fail on read-only files with a `p4 edit` hint instead of silently overwriting them",
+      "lines": [
+        10554
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_PERFORCE_MODE"
+      ],
+      "checked": [
+        "CLAUDE_CODE_PERFORCE_MODE",
+        "MOSS_CODE_PERFORCE_MODE",
+        "MOSS_PERFORCE_MODE"
+      ]
+    },
+    {
+      "row": 6676,
+      "id": "CC-323-01acf64dc0",
+      "version": "2.1.323",
+      "official": "Added a one-time startup notice naming `CLAUDE_CODE_PERFORCE_MODE` when Perforce settings are found and the mode is off",
+      "lines": [
+        2904
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_PERFORCE_MODE"
+      ],
+      "checked": [
+        "CLAUDE_CODE_PERFORCE_MODE",
+        "MOSS_CODE_PERFORCE_MODE",
+        "MOSS_PERFORCE_MODE"
+      ]
+    },
+    {
+      "row": 246,
+      "id": "CC-98-1a4ea2a022",
+      "version": "2.1.98",
+      "official": "Added subprocess sandboxing with PID namespace isolation on Linux when `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` is set, and `CLAUDE_CODE_SCRIPT_CAPS` env var to limit per-session script invocations",
+      "lines": [
+        10556
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_SCRIPT_CAPS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_SCRIPT_CAPS",
+        "MOSS_CODE_SCRIPT_CAPS",
+        "MOSS_SCRIPT_CAPS"
+      ]
+    },
+    {
+      "row": 278,
+      "id": "CC-98-5e8efb33e3",
+      "version": "2.1.98",
+      "official": "Fixed `CLAUDE_CODE_MAX_CONTEXT_TOKENS` to honor `DISABLE_COMPACT` when it is set.",
+      "lines": [
+        10608
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_MAX_CONTEXT_TOKENS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_MAX_CONTEXT_TOKENS",
+        "MOSS_CODE_MAX_CONTEXT_TOKENS",
+        "MOSS_MAX_CONTEXT_TOKENS"
+      ]
+    },
+    {
+      "row": 3186,
+      "id": "CC-259-daab504129",
+      "version": "2.1.259",
+      "official": "Fixed `CLAUDE_CODE_MAX_CONTEXT_TOKENS` being ignored for Vertex-style model IDs (`@YYYYMMDD` suffix) of model versions Claude Code doesn't recognize",
+      "lines": [
+        7232
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_MAX_CONTEXT_TOKENS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_MAX_CONTEXT_TOKENS",
+        "MOSS_CODE_MAX_CONTEXT_TOKENS",
+        "MOSS_MAX_CONTEXT_TOKENS"
+      ]
+    },
+    {
+      "row": 7038,
+      "id": "CC-325-e6161d1ded",
+      "version": "2.1.325",
+      "official": "Changed `CLAUDE_CODE_MAX_CONTEXT_TOKENS` to also set the context window of unrecognized model IDs that start with `claude-`, such as a gateway's `claude-sonnet-latest`",
+      "lines": [
+        2861
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_MAX_CONTEXT_TOKENS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_MAX_CONTEXT_TOKENS",
+        "MOSS_CODE_MAX_CONTEXT_TOKENS",
+        "MOSS_MAX_CONTEXT_TOKENS"
+      ]
+    },
+    {
+      "row": 281,
+      "id": "CC-101-e4c267de51",
+      "version": "2.1.101",
+      "official": "Added OS CA certificate store trust by default, so enterprise TLS proxies work without extra setup (set `CLAUDE_CODE_CERT_STORE=bundled` to use only bundled CAs)",
+      "lines": [
+        10505
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_CERT_STORE"
+      ],
+      "checked": [
+        "CLAUDE_CODE_CERT_STORE",
+        "MOSS_CERT_STORE",
+        "MOSS_CODE_CERT_STORE"
+      ]
+    },
+    {
+      "row": 6206,
+      "id": "CC-316-b05504365e",
+      "version": "2.1.316",
+      "official": "Added `CLAUDE_CODE_DISABLE_LOOPED_CROSS_CERT_DROP` to keep system cross-certificates that certify each other in a loop, for servers whose private CA needs one",
+      "lines": [
+        3643
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_DISABLE_LOOPED_CROSS_CERT_DROP"
+      ],
+      "checked": [
+        "CLAUDE_CODE_DISABLE_LOOPED_CROSS_CERT_DROP",
+        "MOSS_CODE_DISABLE_LOOPED_CROSS_CERT_DROP",
+        "MOSS_DISABLE_LOOPED_CROSS_CERT_DROP"
+      ]
+    },
+    {
+      "row": 440,
+      "id": "CC-111-f44767b6b1",
+      "version": "2.1.111",
+      "official": "Added `OTEL_LOG_RAW_API_BODIES` environment variable to emit full API request and response bodies as OpenTelemetry log events for debugging",
+      "lines": [
+        10374
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "OTEL_LOG_RAW_API_BODIES"
+      ],
+      "checked": [
+        "OTEL_LOG_RAW_API_BODIES"
+      ]
+    },
+    {
+      "row": 3795,
+      "id": "CC-274-a480a212e5",
+      "version": "2.1.274",
+      "official": "Improved `OTEL_LOG_RAW_API_BODIES=file:<dir>` output: a new `index.jsonl` and `request_body_id` / `message.id` event attributes link each response to its request file and transcript message",
+      "lines": [
+        6537
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "OTEL_LOG_RAW_API_BODIES"
+      ],
+      "checked": [
+        "OTEL_LOG_RAW_API_BODIES"
+      ]
+    },
+    {
+      "row": 521,
+      "id": "CC-117-99ecc76fb9",
+      "version": "2.1.117",
+      "official": "Forked subagents can now be enabled on external builds by setting `CLAUDE_CODE_FORK_SUBAGENT=1`",
+      "lines": [
+        10247
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_FORK_SUBAGENT"
+      ],
+      "checked": [
+        "CLAUDE_CODE_FORK_SUBAGENT",
+        "MOSS_CODE_FORK_SUBAGENT",
+        "MOSS_FORK_SUBAGENT"
+      ]
+    },
+    {
+      "row": 662,
+      "id": "CC-121-755bc38cb1",
+      "version": "2.1.121",
+      "official": "SDK and `claude -p`: `CLAUDE_CODE_FORK_SUBAGENT=1` now works in non-interactive sessions",
+      "lines": [
+        10096
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_FORK_SUBAGENT"
+      ],
+      "checked": [
+        "CLAUDE_CODE_FORK_SUBAGENT",
+        "MOSS_CODE_FORK_SUBAGENT",
+        "MOSS_FORK_SUBAGENT"
+      ]
+    },
+    {
+      "row": 4497,
+      "id": "CC-285-e74c9ce28b",
+      "version": "2.1.285",
+      "official": "Fixed `claude -p` with `CLAUDE_CODE_FORK_SUBAGENT=1`: a subagent's own Agent call now runs in the foreground, so the subagent gets the child's result",
+      "lines": [
+        5565
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_FORK_SUBAGENT"
+      ],
+      "checked": [
+        "CLAUDE_CODE_FORK_SUBAGENT",
+        "MOSS_CODE_FORK_SUBAGENT",
+        "MOSS_FORK_SUBAGENT"
+      ]
+    },
+    {
+      "row": 5748,
+      "id": "CC-302-e7e42cb793",
+      "version": "2.1.302",
+      "official": "Changed fork subagents (`subagent_type: \"fork\"`) to be on by default in `claude -p`, the Agent SDK, the desktop app and VS Code, as they already are in the terminal; `CLAUDE_CODE_FORK_SUBAGENT=0` turns them off, and `claude mcp serve` never offers them",
+      "lines": [
+        4278
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_FORK_SUBAGENT"
+      ],
+      "checked": [
+        "CLAUDE_CODE_FORK_SUBAGENT",
+        "MOSS_CODE_FORK_SUBAGENT",
+        "MOSS_FORK_SUBAGENT"
+      ]
+    },
+    {
+      "row": 7727,
+      "id": "CC-328-288eb2e145",
+      "version": "2.1.328",
+      "official": "Changed subagents in `claude -p`, the Agent SDK, desktop and VS Code to wait for their own subagents by default when `CLAUDE_CODE_FORK_SUBAGENT=0` is set",
+      "lines": [
+        2186
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_FORK_SUBAGENT"
+      ],
+      "checked": [
+        "CLAUDE_CODE_FORK_SUBAGENT",
+        "MOSS_CODE_FORK_SUBAGENT",
+        "MOSS_FORK_SUBAGENT"
+      ]
+    },
+    {
+      "row": 7728,
+      "id": "CC-328-f134171b3e",
+      "version": "2.1.328",
+      "official": "Changed `claude -p` with `CLAUDE_CODE_FORK_SUBAGENT=0` to count a background subagent and those it waits for against one 10-minute wait; raise `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS` for longer chains",
+      "lines": [
+        2187
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_FORK_SUBAGENT",
+        "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_FORK_SUBAGENT",
+        "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS",
+        "MOSS_CODE_FORK_SUBAGENT",
+        "MOSS_CODE_PRINT_BG_WAIT_CEILING_MS",
+        "MOSS_FORK_SUBAGENT",
+        "MOSS_PRINT_BG_WAIT_CEILING_MS"
+      ]
+    },
+    {
+      "row": 585,
+      "id": "CC-119-12fe203363",
+      "version": "2.1.119",
+      "official": "Added `CLAUDE_CODE_HIDE_CWD` environment variable to hide the working directory in the startup logo",
+      "lines": [
+        10158
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_HIDE_CWD"
+      ],
+      "checked": [
+        "CLAUDE_CODE_HIDE_CWD",
+        "MOSS_CODE_HIDE_CWD",
+        "MOSS_HIDE_CWD"
+      ]
+    },
+    {
+      "row": 635,
+      "id": "CC-120-5f39feac08",
+      "version": "2.1.120",
+      "official": "Skills can now reference the current effort level with `${CLAUDE_EFFORT}` in their content",
+      "lines": [
+        10133
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_EFFORT"
+      ],
+      "checked": [
+        "CLAUDE_EFFORT",
+        "MOSS_EFFORT"
+      ]
+    },
+    {
+      "row": 842,
+      "id": "CC-133-7025de670f",
+      "version": "2.1.133",
+      "official": "Hooks now receive the active effort level via the `effort.level` JSON input field and the `$CLAUDE_EFFORT` environment variable, and Bash tool commands can read `$CLAUDE_EFFORT`",
+      "lines": [
+        9906
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_EFFORT"
+      ],
+      "checked": [
+        "CLAUDE_EFFORT",
+        "MOSS_EFFORT"
+      ]
+    },
+    {
+      "row": 694,
+      "id": "CC-122-4bc960d9cc",
+      "version": "2.1.122",
+      "official": "Added `ANTHROPIC_BEDROCK_SERVICE_TIER` environment variable to select a Bedrock service tier (`default`, `flex`, or `priority`), sent as the `X-Amzn-Bedrock-Service-Tier` header",
+      "lines": [
+        10068
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "ANTHROPIC_BEDROCK_SERVICE_TIER"
+      ],
+      "checked": [
+        "ANTHROPIC_BEDROCK_SERVICE_TIER"
+      ]
+    },
+    {
+      "row": 2423,
+      "id": "CC-224-cec1080b16",
+      "version": "2.1.224",
+      "official": "Added `ANTHROPIC_BEDROCK_REGION_PREFIX` env var for Bedrock to prefer a specific cross-region inference profile over the `AWS_REGION`-derived one",
+      "lines": [
+        8074
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "ANTHROPIC_BEDROCK_REGION_PREFIX"
+      ],
+      "checked": [
+        "ANTHROPIC_BEDROCK_REGION_PREFIX"
+      ]
+    },
+    {
+      "row": 786,
+      "id": "CC-129-297ed47c34",
+      "version": "2.1.129",
+      "official": "Gateway `/v1/models` discovery for the `/model` picker is now opt-in via `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1` (was automatic in 2.1.126–2.1.128)",
+      "lines": [
+        9963
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY"
+      ],
+      "checked": [
+        "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY",
+        "MOSS_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY",
+        "MOSS_ENABLE_GATEWAY_MODEL_DISCOVERY"
+      ]
+    },
+    {
+      "row": 2971,
+      "id": "CC-248-817cc43ec1",
+      "version": "2.1.248",
+      "official": "Fixed gateway model discovery (`CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY`) never running when `apiKeyHelper` is the only credential",
+      "lines": [
+        7484
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY"
+      ],
+      "checked": [
+        "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY",
+        "MOSS_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY",
+        "MOSS_ENABLE_GATEWAY_MODEL_DISCOVERY"
+      ]
+    },
+    {
+      "row": 3077,
+      "id": "CC-257-37d519408b",
+      "version": "2.1.257",
+      "official": "Added support for a gateway-supplied `description` on discovered `/model` picker entries (`CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY`); entries without one still read \"From gateway\"",
+      "lines": [
+        7274
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY"
+      ],
+      "checked": [
+        "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY",
+        "MOSS_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY",
+        "MOSS_ENABLE_GATEWAY_MODEL_DISCOVERY"
+      ]
+    },
+    {
+      "row": 3155,
+      "id": "CC-257-e64ad7a7d6",
+      "version": "2.1.257",
+      "official": "Changed gateway model discovery (`CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1`) to run even when `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` is set, since it only queries your gateway",
+      "lines": [
+        7352
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY"
+      ],
+      "checked": [
+        "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY",
+        "MOSS_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY",
+        "MOSS_ENABLE_GATEWAY_MODEL_DISCOVERY"
+      ]
+    },
+    {
+      "row": 3527,
+      "id": "CC-269-c5e6bc79ab",
+      "version": "2.1.269",
+      "official": "Added `CLAUDE_CODE_GATEWAY_MODEL_DISCOVERY_TIMEOUT_MS` to extend the LLM gateway `/v1/models` discovery timeout (default 3s)",
+      "lines": [
+        6770
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_GATEWAY_MODEL_DISCOVERY_TIMEOUT_MS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_GATEWAY_MODEL_DISCOVERY_TIMEOUT_MS",
+        "MOSS_CODE_GATEWAY_MODEL_DISCOVERY_TIMEOUT_MS",
+        "MOSS_GATEWAY_MODEL_DISCOVERY_TIMEOUT_MS"
+      ]
+    },
+    {
+      "row": 811,
+      "id": "CC-132-f946dcc691",
+      "version": "2.1.132",
+      "official": "Added `CLAUDE_CODE_SESSION_ID` environment variable to the Bash tool subprocess environment, matching the `session_id` passed to hooks",
+      "lines": [
+        9923
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_SESSION_ID"
+      ],
+      "checked": [
+        "CLAUDE_CODE_SESSION_ID",
+        "MOSS_CODE_SESSION_ID",
+        "MOSS_SESSION_ID"
+      ]
+    },
+    {
+      "row": 1304,
+      "id": "CC-154-81779354c0",
+      "version": "2.1.154",
+      "official": "Stdio MCP server subprocesses now receive `CLAUDE_CODE_SESSION_ID` and `CLAUDECODE=1` in their environment",
+      "lines": [
+        9387
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_SESSION_ID"
+      ],
+      "checked": [
+        "CLAUDE_CODE_SESSION_ID",
+        "MOSS_CODE_SESSION_ID",
+        "MOSS_SESSION_ID"
+      ]
+    },
+    {
+      "row": 1451,
+      "id": "CC-163-302cf0b918",
+      "version": "2.1.163",
+      "official": "stdio MCP servers now receive the same `CLAUDE_CODE_SESSION_ID` as hooks/Bash on `--resume`",
+      "lines": [
+        9219
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_SESSION_ID"
+      ],
+      "checked": [
+        "CLAUDE_CODE_SESSION_ID",
+        "MOSS_CODE_SESSION_ID",
+        "MOSS_SESSION_ID"
+      ]
+    },
+    {
+      "row": 1061,
+      "id": "CC-143-fe5e50ff12",
+      "version": "2.1.143",
+      "official": "PowerShell tool now passes `-ExecutionPolicy Bypass`. Opt out with `CLAUDE_CODE_POWERSHELL_RESPECT_EXECUTION_POLICY=1`",
+      "lines": [
+        9647
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_POWERSHELL_RESPECT_EXECUTION_POLICY"
+      ],
+      "checked": [
+        "CLAUDE_CODE_POWERSHELL_RESPECT_EXECUTION_POLICY",
+        "MOSS_CODE_POWERSHELL_RESPECT_EXECUTION_POLICY",
+        "MOSS_POWERSHELL_RESPECT_EXECUTION_POLICY"
+      ]
+    },
+    {
+      "row": 1066,
+      "id": "CC-143-808a343066",
+      "version": "2.1.143",
+      "official": "Fixed stop hooks that block repeatedly looping forever — the turn now ends with a warning after 8 consecutive blocks (override via `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP`)",
+      "lines": [
+        9652
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_STOP_HOOK_BLOCK_CAP"
+      ],
+      "checked": [
+        "CLAUDE_CODE_STOP_HOOK_BLOCK_CAP",
+        "MOSS_CODE_STOP_HOOK_BLOCK_CAP",
+        "MOSS_STOP_HOOK_BLOCK_CAP"
+      ]
+    },
+    {
+      "row": 8346,
+      "id": "CC-333-0250bb8b63",
+      "version": "2.1.333",
+      "official": "Fixed an `asyncRewake` hook that keeps exiting quickly with code 2 waking Claude in an endless loop; wakes now stop after 8 in a row (`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` changes it)",
+      "lines": [
+        1273
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_STOP_HOOK_BLOCK_CAP"
+      ],
+      "checked": [
+        "CLAUDE_CODE_STOP_HOOK_BLOCK_CAP",
+        "MOSS_CODE_STOP_HOOK_BLOCK_CAP",
+        "MOSS_STOP_HOOK_BLOCK_CAP"
+      ]
+    },
+    {
+      "row": 1488,
+      "id": "CC-169-d3a241bd92",
+      "version": "2.1.169",
+      "official": "Added `--safe-mode` flag (and `CLAUDE_CODE_SAFE_MODE`) to start Claude Code with all customizations (CLAUDE.md, plugins, skills, hooks, MCP servers) disabled for troubleshooting",
+      "lines": [
+        9145
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_SAFE_MODE"
+      ],
+      "checked": [
+        "CLAUDE_CODE_SAFE_MODE",
+        "MOSS_CODE_SAFE_MODE",
+        "MOSS_SAFE_MODE"
+      ]
+    },
+    {
+      "row": 1490,
+      "id": "CC-169-32edac3dcf",
+      "version": "2.1.169",
+      "official": "Added a `disableBundledSkills` setting and `CLAUDE_CODE_DISABLE_BUNDLED_SKILLS` environment variable to hide bundled skills, workflows, and built-in slash commands from the model",
+      "lines": [
+        9147
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS",
+        "MOSS_CODE_DISABLE_BUNDLED_SKILLS",
+        "MOSS_DISABLE_BUNDLED_SKILLS"
+      ]
+    },
+    {
+      "row": 1708,
+      "id": "CC-186-86453178d4",
+      "version": "2.1.186",
+      "official": "Changed `CLAUDE_CODE_MAX_RETRIES` to cap at 15; for unattended sessions, use `CLAUDE_CODE_RETRY_WATCHDOG` instead",
+      "lines": [
+        8946
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_RETRY_WATCHDOG"
+      ],
+      "checked": [
+        "CLAUDE_CODE_RETRY_WATCHDOG",
+        "MOSS_CODE_RETRY_WATCHDOG",
+        "MOSS_RETRY_WATCHDOG"
+      ]
+    },
+    {
+      "row": 1862,
+      "id": "CC-199-c7aa2e11bd",
+      "version": "2.1.199",
+      "official": "`CLAUDE_CODE_RETRY_WATCHDOG` now raises the default retry count for non-capacity transient errors to 300 and lifts the cap of 15 on `CLAUDE_CODE_MAX_RETRIES`",
+      "lines": [
+        8757
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_RETRY_WATCHDOG"
+      ],
+      "checked": [
+        "CLAUDE_CODE_RETRY_WATCHDOG",
+        "MOSS_CODE_RETRY_WATCHDOG",
+        "MOSS_RETRY_WATCHDOG"
+      ]
+    },
+    {
+      "row": 2784,
+      "id": "CC-239-e0fd6b2738",
+      "version": "2.1.239",
+      "official": "Persistent retry mode (`CLAUDE_CODE_RETRY_WATCHDOG`) now fails immediately on organization spend-limit and out-of-credits errors instead of waiting indefinitely for a reset",
+      "lines": [
+        7738
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_RETRY_WATCHDOG"
+      ],
+      "checked": [
+        "CLAUDE_CODE_RETRY_WATCHDOG",
+        "MOSS_CODE_RETRY_WATCHDOG",
+        "MOSS_RETRY_WATCHDOG"
+      ]
+    },
+    {
+      "row": 4111,
+      "id": "CC-281-ec1f0eb43d",
+      "version": "2.1.281",
+      "official": "Fixed `CLAUDE_CODE_RETRY_WATCHDOG` sessions failing on the first 5xx or dropped connection after a run of 429/529 waits, and sleeping uncapped and silently on a long `Retry-After` from a 5xx",
+      "lines": [
+        6008
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_RETRY_WATCHDOG"
+      ],
+      "checked": [
+        "CLAUDE_CODE_RETRY_WATCHDOG",
+        "MOSS_CODE_RETRY_WATCHDOG",
+        "MOSS_RETRY_WATCHDOG"
+      ]
+    },
+    {
+      "row": 4832,
+      "id": "CC-288-905e40096b",
+      "version": "2.1.288",
+      "official": "Fixed unattended sessions (`CLAUDE_CODE_RETRY_WATCHDOG`) retrying for hours after a very long response stream failed; Claude Code now streams again, and gives up after three timeouts",
+      "lines": [
+        5300
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_RETRY_WATCHDOG"
+      ],
+      "checked": [
+        "CLAUDE_CODE_RETRY_WATCHDOG",
+        "MOSS_CODE_RETRY_WATCHDOG",
+        "MOSS_RETRY_WATCHDOG"
+      ]
+    },
+    {
+      "row": 5229,
+      "id": "CC-295-d46ac52af8",
+      "version": "2.1.295",
+      "official": "Added `CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS` to limit how long unattended retry mode (`CLAUDE_CODE_RETRY_WATCHDOG`) waits out 429 and 529 errors",
+      "lines": [
+        4747
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_RETRY_WATCHDOG",
+        "CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_RETRY_WATCHDOG",
+        "CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS",
+        "MOSS_CODE_RETRY_WATCHDOG",
+        "MOSS_CODE_RETRY_WATCHDOG_MAX_WAIT_MS",
+        "MOSS_RETRY_WATCHDOG",
+        "MOSS_RETRY_WATCHDOG_MAX_WAIT_MS"
+      ]
+    },
+    {
+      "row": 5668,
+      "id": "CC-301-e6ed8ebb39",
+      "version": "2.1.301",
+      "official": "Added `CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS` so unattended retry mode (`CLAUDE_CODE_RETRY_WATCHDOG`) ends a request at a usage limit that resets too far away instead of waiting",
+      "lines": [
+        4314
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_RETRY_WATCHDOG",
+        "CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_RETRY_WATCHDOG",
+        "CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS",
+        "MOSS_CODE_RETRY_WATCHDOG",
+        "MOSS_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS",
+        "MOSS_RETRY_WATCHDOG",
+        "MOSS_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS"
+      ]
+    },
+    {
+      "row": 5832,
+      "id": "CC-305-3010abb679",
+      "version": "2.1.305",
+      "official": "Added `CLAUDE_CODE_RETRY_WATCHDOG_USAGE_LIMIT_RECHECK_MS` so unattended retry mode (`CLAUDE_CODE_RETRY_WATCHDOG`) notices a usage limit that was lifted before its reset",
+      "lines": [
+        4125
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_RETRY_WATCHDOG",
+        "CLAUDE_CODE_RETRY_WATCHDOG_USAGE_LIMIT_RECHECK_MS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_RETRY_WATCHDOG",
+        "CLAUDE_CODE_RETRY_WATCHDOG_USAGE_LIMIT_RECHECK_MS",
+        "MOSS_CODE_RETRY_WATCHDOG",
+        "MOSS_CODE_RETRY_WATCHDOG_USAGE_LIMIT_RECHECK_MS",
+        "MOSS_RETRY_WATCHDOG",
+        "MOSS_RETRY_WATCHDOG_USAGE_LIMIT_RECHECK_MS"
+      ]
+    },
+    {
+      "row": 8883,
+      "id": "CC-336-1f07d8d482",
+      "version": "2.1.336",
+      "official": "Added `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` so unattended retry mode can end a subagent's wait at some usage limits instead of sleeping until they reset",
+      "lines": [
+        630
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS",
+        "MOSS_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS",
+        "MOSS_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS"
+      ]
+    },
+    {
+      "row": 1716,
+      "id": "CC-187-2f0ceacf79",
+      "version": "2.1.187",
+      "official": "Fixed remote MCP tool calls that hang with no response for 5 minutes — they now abort with an error instead of blocking indefinitely (override with `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT`)",
+      "lines": [
+        8897
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT"
+      ],
+      "checked": [
+        "CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT",
+        "MOSS_CODE_MCP_TOOL_IDLE_TIMEOUT",
+        "MOSS_MCP_TOOL_IDLE_TIMEOUT"
+      ]
+    },
+    {
+      "row": 2130,
+      "id": "CC-212-194da0504e",
+      "version": "2.1.212",
+      "official": "MCP tool calls running longer than 2 minutes now move to the background automatically so the session stays usable; configure the threshold or disable with `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS`",
+      "lines": [
+        8387
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS",
+        "MOSS_CODE_MCP_AUTO_BACKGROUND_MS",
+        "MOSS_MCP_AUTO_BACKGROUND_MS"
+      ]
+    },
+    {
+      "row": 6409,
+      "id": "CC-319-19d5c0364c",
+      "version": "2.1.319",
+      "official": "Added the `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND` environment variable to make Claude Code wait for an MCP task inside its tool call instead of moving it to the background right away",
+      "lines": [
+        3318
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND"
+      ],
+      "checked": [
+        "CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND",
+        "MOSS_CODE_DISABLE_MCP_TASK_BACKGROUND",
+        "MOSS_DISABLE_MCP_TASK_BACKGROUND"
+      ]
+    },
+    {
+      "row": 6512,
+      "id": "CC-319-175ec9d2d4",
+      "version": "2.1.319",
+      "official": "Changed MCP tasks to work in the terminal without feature-flag fetching (Bedrock, Vertex, Foundry, LLM gateways, `DISABLE_TELEMETRY`); set `CLAUDE_CODE_DISABLE_MCP_TASKS=1` to turn them off",
+      "lines": [
+        3421
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_DISABLE_MCP_TASKS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_DISABLE_MCP_TASKS",
+        "MOSS_CODE_DISABLE_MCP_TASKS",
+        "MOSS_DISABLE_MCP_TASKS"
+      ]
+    },
+    {
+      "row": 1757,
+      "id": "CC-193-0a7bc12033",
+      "version": "2.1.193",
+      "official": "Added automatic memory-pressure reaping for idle background shell commands (disable with `CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1`)",
+      "lines": [
+        8852
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP"
+      ],
+      "checked": [
+        "CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP",
+        "MOSS_CODE_DISABLE_BG_SHELL_PRESSURE_REAP",
+        "MOSS_DISABLE_BG_SHELL_PRESSURE_REAP"
+      ]
+    },
+    {
+      "row": 2012,
+      "id": "CC-208-23da908ac5",
+      "version": "2.1.208",
+      "official": "Added screen reader mode: opt-in plain-text rendering for screen reader users. Run `claude --ax-screen-reader`, set CLAUDE_AX_SCREEN_READER=1, or add \"axScreenReader\": true to settings.",
+      "lines": [
+        8514
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_AX_SCREEN_READER"
+      ],
+      "checked": [
+        "CLAUDE_AX_SCREEN_READER",
+        "MOSS_AX_SCREEN_READER"
+      ]
+    },
+    {
+      "row": 4780,
+      "id": "CC-287-c9dfc57f74",
+      "version": "2.1.287",
+      "official": "Changed screen reader mode to write new or changed lines without first pausing with the cursor at the start of the line; set `CLAUDE_AX_PREPARK_MS=50` to restore the pause",
+      "lines": [
+        5442
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_AX_PREPARK_MS"
+      ],
+      "checked": [
+        "CLAUDE_AX_PREPARK_MS",
+        "MOSS_AX_PREPARK_MS"
+      ]
+    },
+    {
+      "row": 5893,
+      "id": "CC-307-a31ff4f9d2",
+      "version": "2.1.307",
+      "official": "Changed the `axScreenReader` setting and `CLAUDE_AX_SCREEN_READER` in a settings `env` block to apply only from user, managed or `--settings` settings (since 2.1.305)",
+      "lines": [
+        4103
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_AX_SCREEN_READER"
+      ],
+      "checked": [
+        "CLAUDE_AX_SCREEN_READER",
+        "MOSS_AX_SCREEN_READER"
+      ]
+    },
+    {
+      "row": 2014,
+      "id": "CC-208-1327b21c89",
+      "version": "2.1.208",
+      "official": "Added `CLAUDE_CODE_PROCESS_WRAPPER`: agent view and the background service now honor a corporate launcher by running every Claude Code self-spawn through a required wrapper executable",
+      "lines": [
+        8516
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_PROCESS_WRAPPER"
+      ],
+      "checked": [
+        "CLAUDE_CODE_PROCESS_WRAPPER",
+        "MOSS_CODE_PROCESS_WRAPPER",
+        "MOSS_PROCESS_WRAPPER"
+      ]
+    },
+    {
+      "row": 2089,
+      "id": "CC-211-6874b5d4ae",
+      "version": "2.1.211",
+      "official": "Added `--forward-subagent-text` flag and `CLAUDE_CODE_FORWARD_SUBAGENT_TEXT` environment variable to include subagent text and thinking in stream-json output",
+      "lines": [
+        8434
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_FORWARD_SUBAGENT_TEXT"
+      ],
+      "checked": [
+        "CLAUDE_CODE_FORWARD_SUBAGENT_TEXT",
+        "MOSS_CODE_FORWARD_SUBAGENT_TEXT",
+        "MOSS_FORWARD_SUBAGENT_TEXT"
+      ]
+    },
+    {
+      "row": 2128,
+      "id": "CC-212-8813159ef0",
+      "version": "2.1.212",
+      "official": "Added a session-wide limit on WebSearch tool calls (default 200, tunable via `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION`) to stop runaway search loops",
+      "lines": [
+        8385
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION"
+      ],
+      "checked": [
+        "CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION",
+        "MOSS_CODE_MAX_WEB_SEARCHES_PER_SESSION",
+        "MOSS_MAX_WEB_SEARCHES_PER_SESSION"
+      ]
+    },
+    {
+      "row": 5066,
+      "id": "CC-290-c9d5ed725b",
+      "version": "2.1.290",
+      "official": "Changed the interactive session's WebSearch budget to refill over time (100 calls/hour; `CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR` sets the rate, 0 turns it off) instead of ending after 200 calls",
+      "lines": [
+        5201
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR"
+      ],
+      "checked": [
+        "CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR",
+        "MOSS_CODE_WEB_SEARCH_REFILLS_PER_HOUR",
+        "MOSS_WEB_SEARCH_REFILLS_PER_HOUR"
+      ]
+    },
+    {
+      "row": 2129,
+      "id": "CC-212-5e925d14b2",
+      "version": "2.1.212",
+      "official": "Added a per-session cap on subagent spawns (default 200, override with `CLAUDE_CODE_MAX_SUBAGENTS_PER_SESSION`) to stop runaway delegation loops; `/clear` resets the budget",
+      "lines": [
+        8386
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_MAX_SUBAGENTS_PER_SESSION"
+      ],
+      "checked": [
+        "CLAUDE_CODE_MAX_SUBAGENTS_PER_SESSION",
+        "MOSS_CODE_MAX_SUBAGENTS_PER_SESSION",
+        "MOSS_MAX_SUBAGENTS_PER_SESSION"
+      ]
+    },
+    {
+      "row": 2278,
+      "id": "CC-217-b28b1c656b",
+      "version": "2.1.217",
+      "official": "Added a cap on concurrently-running subagents (default 20, override with `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`) so one message can't fan out unbounded background agents",
+      "lines": [
+        8280
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS",
+        "MOSS_CODE_MAX_CONCURRENT_SUBAGENTS",
+        "MOSS_MAX_CONCURRENT_SUBAGENTS"
+      ]
+    },
+    {
+      "row": 2279,
+      "id": "CC-217-fe482e02a6",
+      "version": "2.1.217",
+      "official": "Changed subagents to no longer spawn nested subagents by default; set `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` to allow deeper nesting",
+      "lines": [
+        8281
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH"
+      ],
+      "checked": [
+        "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH",
+        "MOSS_CODE_MAX_SUBAGENT_SPAWN_DEPTH",
+        "MOSS_MAX_SUBAGENT_SPAWN_DEPTH"
+      ]
+    },
+    {
+      "row": 2340,
+      "id": "CC-219-72880ccbb3",
+      "version": "2.1.219",
+      "official": "Subagents can now spawn nested subagents up to depth 3 by default (was 1); set CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1 to disable nesting",
+      "lines": [
+        8220
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH"
+      ],
+      "checked": [
+        "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH",
+        "MOSS_CODE_MAX_SUBAGENT_SPAWN_DEPTH",
+        "MOSS_MAX_SUBAGENT_SPAWN_DEPTH"
+      ]
+    },
+    {
+      "row": 2417,
+      "id": "CC-223-2b32cfd1bb",
+      "version": "2.1.223",
+      "official": "Changed auto-compact to keep sessions on unrecognized model IDs within the assumed context window instead of letting them grow past it; set `CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1` to restore the previous behavior",
+      "lines": [
+        8121
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT"
+      ],
+      "checked": [
+        "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT",
+        "MOSS_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT",
+        "MOSS_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT"
+      ]
+    },
+    {
+      "row": 5798,
+      "id": "CC-304-5432d2de47",
+      "version": "2.1.304",
+      "official": "Fixed `CLAUDE_CODE_AUTO_COMPACT_WINDOW=200k` silently setting a 100K window: the variable now accepts `k` and `M` suffixes like `--autocompact`, and warns when a value is out of range or ignored",
+      "lines": [
+        4205
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_AUTO_COMPACT_WINDOW"
+      ],
+      "checked": [
+        "CLAUDE_CODE_AUTO_COMPACT_WINDOW",
+        "MOSS_AUTO_COMPACT_WINDOW",
+        "MOSS_CODE_AUTO_COMPACT_WINDOW"
+      ]
+    },
+    {
+      "row": 6096,
+      "id": "CC-312-f770fff102",
+      "version": "2.1.312",
+      "official": "Changed a subagent's `autoCompactWindow` to lower the window set by `CLAUDE_CODE_AUTO_COMPACT_WINDOW`, where it had no effect before; it still never raises that window",
+      "lines": [
+        3843
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_AUTO_COMPACT_WINDOW"
+      ],
+      "checked": [
+        "CLAUDE_CODE_AUTO_COMPACT_WINDOW",
+        "MOSS_AUTO_COMPACT_WINDOW",
+        "MOSS_CODE_AUTO_COMPACT_WINDOW"
+      ]
+    },
+    {
+      "row": 5414,
+      "id": "CC-299-7d54a58adf",
+      "version": "2.1.299",
+      "official": "Added `CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS` to change idle compaction's 200K-token minimum; `\"idleCompaction\": false` in settings.json turns it off. Both need v2.1.290 or later",
+      "lines": [
+        4461
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS",
+        "MOSS_CODE_IDLE_COMPACT_MIN_TOKENS",
+        "MOSS_IDLE_COMPACT_MIN_TOKENS"
+      ]
+    },
+    {
+      "row": 2572,
+      "id": "CC-233-b78c22f270",
+      "version": "2.1.233",
+      "official": "Added opt-in memory cgroup support for Bash tool commands on Linux (`CLAUDE_CODE_TOOL_MEMORY_LIMIT`) so a runaway build can't stall the session",
+      "lines": [
+        7909
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_TOOL_MEMORY_LIMIT"
+      ],
+      "checked": [
+        "CLAUDE_CODE_TOOL_MEMORY_LIMIT",
+        "MOSS_CODE_TOOL_MEMORY_LIMIT",
+        "MOSS_TOOL_MEMORY_LIMIT"
+      ]
+    },
+    {
+      "row": 2590,
+      "id": "CC-234-c304933146",
+      "version": "2.1.234",
+      "official": "Added the optional `CLAUDE_CODE_PROJECT_DIR_NAME` environment variable: hosts that give each session its own config directory can choose a short name for the per-project transcript directory",
+      "lines": [
+        7853
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_PROJECT_DIR_NAME"
+      ],
+      "checked": [
+        "CLAUDE_CODE_PROJECT_DIR_NAME",
+        "MOSS_CODE_PROJECT_DIR_NAME",
+        "MOSS_PROJECT_DIR_NAME"
+      ]
+    },
+    {
+      "row": 2660,
+      "id": "CC-236-6a1a4ccd68",
+      "version": "2.1.236",
+      "official": "Added `ANTHROPIC_DEFAULT_MODEL` environment variable: sets the model new sessions start on, while a `/model` pick still overrides it and persists across restarts (unlike `ANTHROPIC_MODEL`)",
+      "lines": [
+        7795
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "ANTHROPIC_DEFAULT_MODEL"
+      ],
+      "checked": [
+        "ANTHROPIC_DEFAULT_MODEL"
+      ]
+    },
+    {
+      "row": 3073,
+      "id": "CC-257-5b6e0b5199",
+      "version": "2.1.257",
+      "official": "Added `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` to apply `CLAUDE_CODE_SUBAGENT_MODEL` (or the main model) to every subagent, ignoring per-spawn and agent-definition model overrides",
+      "lines": [
+        7270
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_SUBAGENT_MODEL_FORCE"
+      ],
+      "checked": [
+        "CLAUDE_CODE_SUBAGENT_MODEL_FORCE",
+        "MOSS_CODE_SUBAGENT_MODEL_FORCE",
+        "MOSS_SUBAGENT_MODEL_FORCE"
+      ]
+    },
+    {
+      "row": 6207,
+      "id": "CC-316-5c89035716",
+      "version": "2.1.316",
+      "official": "Added `CLAUDE_CODE_SUBAGENT_EFFORT` to set the effort level subagents run at when nothing else names one, instead of inheriting the session's",
+      "lines": [
+        3644
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_SUBAGENT_EFFORT"
+      ],
+      "checked": [
+        "CLAUDE_CODE_SUBAGENT_EFFORT",
+        "MOSS_CODE_SUBAGENT_EFFORT",
+        "MOSS_SUBAGENT_EFFORT"
+      ]
+    },
+    {
+      "row": 2946,
+      "id": "CC-248-0254a9ecac",
+      "version": "2.1.248",
+      "official": "Added `--restricted` (or `CLAUDE_CODE_RESTRICTED=1`): removes the built-in tools that run commands or code and `WebFetch` (unless named in `--tools`), keeps file tools inside the working directory, refuses `bypassPermissions`, and ignores user, project and local settings files",
+      "lines": [
+        7459
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_RESTRICTED"
+      ],
+      "checked": [
+        "CLAUDE_CODE_RESTRICTED",
+        "MOSS_CODE_RESTRICTED",
+        "MOSS_RESTRICTED"
+      ]
+    },
+    {
+      "row": 5019,
+      "id": "CC-290-06dc4b65c2",
+      "version": "2.1.290",
+      "official": "Fixed `--restricted` (and `CLAUDE_CODE_RESTRICTED=1`) sessions opening the cross-session messaging socket",
+      "lines": [
+        5154
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_RESTRICTED"
+      ],
+      "checked": [
+        "CLAUDE_CODE_RESTRICTED",
+        "MOSS_CODE_RESTRICTED",
+        "MOSS_RESTRICTED"
+      ]
+    },
+    {
+      "row": 3533,
+      "id": "CC-269-2da03f6429",
+      "version": "2.1.269",
+      "official": "Fixed remote and headless sessions reporting \"waiting for your input\" while background agents were still running (set `CLAUDE_CODE_BG_TASKS_REPORT_RUNNING=0` to restore the old behavior)",
+      "lines": [
+        6776
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_BG_TASKS_REPORT_RUNNING"
+      ],
+      "checked": [
+        "CLAUDE_CODE_BG_TASKS_REPORT_RUNNING",
+        "MOSS_BG_TASKS_REPORT_RUNNING",
+        "MOSS_CODE_BG_TASKS_REPORT_RUNNING"
+      ]
+    },
+    {
+      "row": 3562,
+      "id": "CC-269-d01d9930a7",
+      "version": "2.1.269",
+      "official": "Fixed `CLAUDE_CODE_RESUME_INTERRUPTED_TURN` re-running a turn that had failed with an API error over 6 hours earlier, or longer ago than `CLAUDE_CODE_RESUME_INTERRUPTED_TURN_MAX_AGE_MS` when set",
+      "lines": [
+        6805
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_RESUME_INTERRUPTED_TURN_MAX_AGE_MS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_RESUME_INTERRUPTED_TURN_MAX_AGE_MS",
+        "MOSS_CODE_RESUME_INTERRUPTED_TURN_MAX_AGE_MS",
+        "MOSS_RESUME_INTERRUPTED_TURN_MAX_AGE_MS"
+      ]
+    },
+    {
+      "row": 7603,
+      "id": "CC-328-049fa9e2bc",
+      "version": "2.1.328",
+      "official": "Added `CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME`, which lets a host stop `claude -p --resume` and `--continue` from running a tool call that a hook deferred",
+      "lines": [
+        2062
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME"
+      ],
+      "checked": [
+        "CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME",
+        "MOSS_CODE_DISABLE_DEFERRED_TOOL_RESUME",
+        "MOSS_DISABLE_DEFERRED_TOOL_RESUME"
+      ]
+    },
+    {
+      "row": 8463,
+      "id": "CC-333-db489ef8d3",
+      "version": "2.1.333",
+      "official": "Changed SDK sessions to end background commands, monitors and wakeups once the host is gone and no subagent runs; `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` opts out; stream-json adds `keep_alive` lines",
+      "lines": [
+        1391
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS",
+        "MOSS_CODE_PRINT_BG_WAIT_CEILING_MS",
+        "MOSS_PRINT_BG_WAIT_CEILING_MS"
+      ]
+    },
+    {
+      "row": 3691,
+      "id": "CC-273-ae2c50b209",
+      "version": "2.1.273",
+      "official": "Added `x-claude-code-request-class`, `x-claude-code-agent-type`, `x-claude-code-prev-tool-durations`, `x-claude-code-compaction` and `x-claude-code-context-compacted` request headers for LLM gateways; opt in with `CLAUDE_CODE_GATEWAY_HINT_HEADERS=1`",
+      "lines": [
+        6592
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_GATEWAY_HINT_HEADERS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_GATEWAY_HINT_HEADERS",
+        "MOSS_CODE_GATEWAY_HINT_HEADERS",
+        "MOSS_GATEWAY_HINT_HEADERS"
+      ]
+    },
+    {
+      "row": 4318,
+      "id": "CC-283-abe7e9c00b",
+      "version": "2.1.283",
+      "official": "Added `x-claude-code-prompt-id` to the gateway hint headers so LLM gateways can group the requests that serve one user prompt; opt in with `CLAUDE_CODE_GATEWAY_HINT_HEADERS=1`",
+      "lines": [
+        5801
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_GATEWAY_HINT_HEADERS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_GATEWAY_HINT_HEADERS",
+        "MOSS_CODE_GATEWAY_HINT_HEADERS",
+        "MOSS_GATEWAY_HINT_HEADERS"
+      ]
+    },
+    {
+      "row": 7436,
+      "id": "CC-327-227e60cc3f",
+      "version": "2.1.327",
+      "official": "Added `x-claude-code-managed-settings-checksum` to the gateway hint headers; sent where managed settings set `CLAUDE_CODE_GATEWAY_HINT_HEADERS=1`, including where they already do",
+      "lines": [
+        2210
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_GATEWAY_HINT_HEADERS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_GATEWAY_HINT_HEADERS",
+        "MOSS_CODE_GATEWAY_HINT_HEADERS",
+        "MOSS_GATEWAY_HINT_HEADERS"
+      ]
+    },
+    {
+      "row": 3992,
+      "id": "CC-280-b82f7a1f80",
+      "version": "2.1.280",
+      "official": "Added `CLAUDE_CODE_MAX_MCP_DESCRIPTION_LENGTH` to change the 2,048-character cap on MCP tool descriptions and server instructions for every MCP server in the session",
+      "lines": [
+        6169
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_MAX_MCP_DESCRIPTION_LENGTH"
+      ],
+      "checked": [
+        "CLAUDE_CODE_MAX_MCP_DESCRIPTION_LENGTH",
+        "MOSS_CODE_MAX_MCP_DESCRIPTION_LENGTH",
+        "MOSS_MAX_MCP_DESCRIPTION_LENGTH"
+      ]
+    },
+    {
+      "row": 4491,
+      "id": "CC-285-d217ebec28",
+      "version": "2.1.285",
+      "official": "Added `CLAUDE_CODE_DISABLE_WEB_FETCH` environment variable to turn off the WebFetch tool",
+      "lines": [
+        5559
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_DISABLE_WEB_FETCH"
+      ],
+      "checked": [
+        "CLAUDE_CODE_DISABLE_WEB_FETCH",
+        "MOSS_CODE_DISABLE_WEB_FETCH",
+        "MOSS_DISABLE_WEB_FETCH"
+      ]
+    },
+    {
+      "row": 6766,
+      "id": "CC-323-cdca671952",
+      "version": "2.1.323",
+      "official": "Fixed WebFetch not rechecking organization policy and `CLAUDE_CODE_DISABLE_WEB_FETCH` at each call",
+      "lines": [
+        2994
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_DISABLE_WEB_FETCH"
+      ],
+      "checked": [
+        "CLAUDE_CODE_DISABLE_WEB_FETCH",
+        "MOSS_CODE_DISABLE_WEB_FETCH",
+        "MOSS_DISABLE_WEB_FETCH"
+      ]
+    },
+    {
+      "row": 8955,
+      "id": "CC-336-9f5e520b8d",
+      "version": "2.1.336",
+      "official": "Improved WebFetch to give up after 30 seconds with no data from a site, instead of a minute or more. Set `CLAUDE_CODE_WEBFETCH_SILENCE_MS` to change the limit (0 turns it off)",
+      "lines": [
+        703
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_WEBFETCH_SILENCE_MS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_WEBFETCH_SILENCE_MS",
+        "MOSS_CODE_WEBFETCH_SILENCE_MS",
+        "MOSS_WEBFETCH_SILENCE_MS"
+      ]
+    },
+    {
+      "row": 4496,
+      "id": "CC-285-e2a44f294a",
+      "version": "2.1.285",
+      "official": "Added `CLAUDE_CODE_NONSTREAMING_TIMEOUT_RETRIES` environment variable to cap re-sends of a non-streaming fallback request that timed out",
+      "lines": [
+        5564
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_NONSTREAMING_TIMEOUT_RETRIES"
+      ],
+      "checked": [
+        "CLAUDE_CODE_NONSTREAMING_TIMEOUT_RETRIES",
+        "MOSS_CODE_NONSTREAMING_TIMEOUT_RETRIES",
+        "MOSS_NONSTREAMING_TIMEOUT_RETRIES"
+      ]
+    },
+    {
+      "row": 5089,
+      "id": "CC-292-2ca2e6f9c2",
+      "version": "2.1.292",
+      "official": "Added `CLAUDE_CODE_OVERLOADED_RETRY_BASE_DELAY_MS` environment variable to set a longer base delay for the backoff when retrying an overloaded (529) request",
+      "lines": [
+        4946
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_OVERLOADED_RETRY_BASE_DELAY_MS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_OVERLOADED_RETRY_BASE_DELAY_MS",
+        "MOSS_CODE_OVERLOADED_RETRY_BASE_DELAY_MS",
+        "MOSS_OVERLOADED_RETRY_BASE_DELAY_MS"
+      ]
+    },
+    {
+      "row": 5348,
+      "id": "CC-296-df49d9b28d",
+      "version": "2.1.296",
+      "official": "Added `CLAUDE_CODE_OVERLOADED_RETRY_MAX_DELAY_MS` environment variable to set a longer maximum delay for the backoff when retrying an overloaded (529) request",
+      "lines": [
+        4655
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_OVERLOADED_RETRY_MAX_DELAY_MS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_OVERLOADED_RETRY_MAX_DELAY_MS",
+        "MOSS_CODE_OVERLOADED_RETRY_MAX_DELAY_MS",
+        "MOSS_OVERLOADED_RETRY_MAX_DELAY_MS"
+      ]
+    },
+    {
+      "row": 6903,
+      "id": "CC-323-1eb5296587",
+      "version": "2.1.323",
+      "official": "Changed the maximum of `CLAUDE_CODE_OVERLOADED_RETRY_MAX_DELAY_MS` from 64000 to 300000",
+      "lines": [
+        3131
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_OVERLOADED_RETRY_MAX_DELAY_MS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_OVERLOADED_RETRY_MAX_DELAY_MS",
+        "MOSS_CODE_OVERLOADED_RETRY_MAX_DELAY_MS",
+        "MOSS_OVERLOADED_RETRY_MAX_DELAY_MS"
+      ]
+    },
+    {
+      "row": 4812,
+      "id": "CC-288-a64bd397cf",
+      "version": "2.1.288",
+      "official": "Fixed session titles, memory recall and prompt hooks failing on Mantle or behind gateways that reject structured outputs; added `CLAUDE_CODE_DISABLE_STRUCTURED_OUTPUTS` to turn structured outputs off",
+      "lines": [
+        5280
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_DISABLE_STRUCTURED_OUTPUTS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_DISABLE_STRUCTURED_OUTPUTS",
+        "MOSS_CODE_DISABLE_STRUCTURED_OUTPUTS",
+        "MOSS_DISABLE_STRUCTURED_OUTPUTS"
+      ]
+    },
+    {
+      "row": 5013,
+      "id": "CC-290-6cdb88b448",
+      "version": "2.1.290",
+      "official": "Fixed `CLAUDE_CODE_USER_DIALOG_TIMEOUT_MS=5m` being read as 5 ms and cancelling remote dialogs at once; values with a unit suffix now fall back to `dialogExpiry`",
+      "lines": [
+        5148
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_USER_DIALOG_TIMEOUT_MS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_USER_DIALOG_TIMEOUT_MS",
+        "MOSS_CODE_USER_DIALOG_TIMEOUT_MS",
+        "MOSS_USER_DIALOG_TIMEOUT_MS"
+      ]
+    },
+    {
+      "row": 5387,
+      "id": "CC-296-29a956d43d",
+      "version": "2.1.296",
+      "official": "Fixed `CLAUDE_CODE_TRANSCRIPT_LOCAL_GC` dropping a message from the saved transcript when its text held a Unicode line or paragraph separator (U+2028, U+2029)",
+      "lines": [
+        4696
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_TRANSCRIPT_LOCAL_GC"
+      ],
+      "checked": [
+        "CLAUDE_CODE_TRANSCRIPT_LOCAL_GC",
+        "MOSS_CODE_TRANSCRIPT_LOCAL_GC",
+        "MOSS_TRANSCRIPT_LOCAL_GC"
+      ]
+    },
+    {
+      "row": 5400,
+      "id": "CC-296-941c49c16a",
+      "version": "2.1.296",
+      "official": "Improved `CLAUDE_CODE_TRANSCRIPT_LOCAL_GC`: a large transcript file is no longer rewritten when that would free under 10% of it",
+      "lines": [
+        4709
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_TRANSCRIPT_LOCAL_GC"
+      ],
+      "checked": [
+        "CLAUDE_CODE_TRANSCRIPT_LOCAL_GC",
+        "MOSS_CODE_TRANSCRIPT_LOCAL_GC",
+        "MOSS_TRANSCRIPT_LOCAL_GC"
+      ]
+    },
+    {
+      "row": 5768,
+      "id": "CC-304-122b75622f",
+      "version": "2.1.304",
+      "official": "Fixed `CLAUDE_CODE_TRANSCRIPT_LOCAL_GC` dropping messages from the saved transcript when the disk filled up while the file was being trimmed",
+      "lines": [
+        4175
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_TRANSCRIPT_LOCAL_GC"
+      ],
+      "checked": [
+        "CLAUDE_CODE_TRANSCRIPT_LOCAL_GC",
+        "MOSS_CODE_TRANSCRIPT_LOCAL_GC",
+        "MOSS_TRANSCRIPT_LOCAL_GC"
+      ]
+    },
+    {
+      "row": 6805,
+      "id": "CC-323-be30c0d84d",
+      "version": "2.1.323",
+      "official": "Fixed `CLAUDE_CODE_TRANSCRIPT_LOCAL_GC` dropping messages from the saved transcript when another process rewrote the file while it was being trimmed",
+      "lines": [
+        3033
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_TRANSCRIPT_LOCAL_GC"
+      ],
+      "checked": [
+        "CLAUDE_CODE_TRANSCRIPT_LOCAL_GC",
+        "MOSS_CODE_TRANSCRIPT_LOCAL_GC",
+        "MOSS_TRANSCRIPT_LOCAL_GC"
+      ]
+    },
+    {
+      "row": 5412,
+      "id": "CC-299-f34de09e4d",
+      "version": "2.1.299",
+      "official": "Added `CLAUDE_CODE_DISABLE_FILE_MENTIONS` environment variable: Claude gets the paths of `@` file mentions to read with its file tools, not the files' contents",
+      "lines": [
+        4459
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_DISABLE_FILE_MENTIONS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_DISABLE_FILE_MENTIONS",
+        "MOSS_CODE_DISABLE_FILE_MENTIONS",
+        "MOSS_DISABLE_FILE_MENTIONS"
+      ]
+    },
+    {
+      "row": 5718,
+      "id": "CC-302-d5b5e10300",
+      "version": "2.1.302",
+      "official": "Added `CLAUDE_CODE_AUTO_MODE_MODEL` to choose the model the client-side auto mode classifier uses; it does not change the model for server-side auto mode",
+      "lines": [
+        4248
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_AUTO_MODE_MODEL"
+      ],
+      "checked": [
+        "CLAUDE_CODE_AUTO_MODE_MODEL",
+        "MOSS_AUTO_MODE_MODEL",
+        "MOSS_CODE_AUTO_MODE_MODEL"
+      ]
+    },
+    {
+      "row": 6669,
+      "id": "CC-323-80dfaa3df5",
+      "version": "2.1.323",
+      "official": "Added support for `CLAUDE_CODE_AUTO_MODE_MODEL` in managed settings for Claude Desktop sessions on third-party providers (takes effect once Claude Desktop includes this version)",
+      "lines": [
+        2897
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_AUTO_MODE_MODEL"
+      ],
+      "checked": [
+        "CLAUDE_CODE_AUTO_MODE_MODEL",
+        "MOSS_AUTO_MODE_MODEL",
+        "MOSS_CODE_AUTO_MODE_MODEL"
+      ]
+    },
+    {
+      "row": 6204,
+      "id": "CC-316-cc9457a299",
+      "version": "2.1.316",
+      "official": "Added `CLAUDE_CODE_DISABLE_ULTRATHINK`, which turns the `ultrathink` keyword off",
+      "lines": [
+        3641
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_DISABLE_ULTRATHINK"
+      ],
+      "checked": [
+        "CLAUDE_CODE_DISABLE_ULTRATHINK",
+        "MOSS_CODE_DISABLE_ULTRATHINK",
+        "MOSS_DISABLE_ULTRATHINK"
+      ]
+    },
+    {
+      "row": 6520,
+      "id": "CC-319-403f4b5bd2",
+      "version": "2.1.319",
+      "official": "Changed self-paced `/loop` to end when a turn finishes without rescheduling, instead of scheduling a fallback wakeup; set `CLAUDE_CODE_LOOP_KEEPALIVE=1` to keep the old behavior",
+      "lines": [
+        3429
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_LOOP_KEEPALIVE"
+      ],
+      "checked": [
+        "CLAUDE_CODE_LOOP_KEEPALIVE",
+        "MOSS_CODE_LOOP_KEEPALIVE",
+        "MOSS_LOOP_KEEPALIVE"
+      ]
+    },
+    {
+      "row": 6677,
+      "id": "CC-323-4bea15c6cc",
+      "version": "2.1.323",
+      "official": "Added `CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES` (available since 2.1.318): set it to `1` to turn off subagent progress summaries and the requests that write them (anthropics/claude-code#86879)",
+      "lines": [
+        2905
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES"
+      ],
+      "checked": [
+        "CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES",
+        "MOSS_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES",
+        "MOSS_DISABLE_AGENT_PROGRESS_SUMMARIES"
+      ]
+    },
+    {
+      "row": 6678,
+      "id": "CC-323-ffdaaf6dec",
+      "version": "2.1.323",
+      "official": "Added `CLAUDE_CODE_RESUME_HINT_COMMAND`, which a program that starts Claude Code can set to have the exit hint name its own resume command",
+      "lines": [
+        2906
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_RESUME_HINT_COMMAND"
+      ],
+      "checked": [
+        "CLAUDE_CODE_RESUME_HINT_COMMAND",
+        "MOSS_CODE_RESUME_HINT_COMMAND",
+        "MOSS_RESUME_HINT_COMMAND"
+      ]
+    },
+    {
+      "row": 6862,
+      "id": "CC-323-50721e5faa",
+      "version": "2.1.323",
+      "official": "Improved start-up on Linux when `/home` is an autofs map: Claude Code no longer looks up files in `/home` itself. Set `CLAUDE_CODE_AUTOMOUNT_ROOTS` for a map root deeper than one folder below `/`",
+      "lines": [
+        3090
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_AUTOMOUNT_ROOTS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_AUTOMOUNT_ROOTS",
+        "MOSS_AUTOMOUNT_ROOTS",
+        "MOSS_CODE_AUTOMOUNT_ROOTS"
+      ]
+    },
+    {
+      "row": 6969,
+      "id": "CC-325-2f3fe00137",
+      "version": "2.1.325",
+      "official": "Fixed `--worktree` skipping a `WorktreeCreate` hook from a plugin in `CLAUDE_CODE_PLUGIN_SEED_DIR` on the first run in a new home directory",
+      "lines": [
+        2792
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_PLUGIN_SEED_DIR"
+      ],
+      "checked": [
+        "CLAUDE_CODE_PLUGIN_SEED_DIR",
+        "MOSS_CODE_PLUGIN_SEED_DIR",
+        "MOSS_PLUGIN_SEED_DIR"
+      ]
+    },
+    {
+      "row": 7533,
+      "id": "CC-327-4f70105a57",
+      "version": "2.1.327",
+      "official": "Improved the speed of a session's first Bash command: shell start-up files may now run before it's approved, even if it's refused; set `CLAUDE_CODE_DISABLE_SHELL_HEAD_START=1` to turn this off",
+      "lines": [
+        2312
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_DISABLE_SHELL_HEAD_START"
+      ],
+      "checked": [
+        "CLAUDE_CODE_DISABLE_SHELL_HEAD_START",
+        "MOSS_CODE_DISABLE_SHELL_HEAD_START",
+        "MOSS_DISABLE_SHELL_HEAD_START"
+      ]
+    },
+    {
+      "row": 9560,
+      "id": "CC-346-faa7f3ca95",
+      "version": "2.1.346",
+      "official": "Windows: Improved how soon PowerShell commands start on Bedrock, Vertex and Foundry, and with telemetry off; `CLAUDE_CODE_DISABLE_SHELL_HEAD_START=1` turns this off",
+      "lines": [
+        57
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_DISABLE_SHELL_HEAD_START"
+      ],
+      "checked": [
+        "CLAUDE_CODE_DISABLE_SHELL_HEAD_START",
+        "MOSS_CODE_DISABLE_SHELL_HEAD_START",
+        "MOSS_DISABLE_SHELL_HEAD_START"
+      ]
+    },
+    {
+      "row": 8017,
+      "id": "CC-331-1ea7841d40",
+      "version": "2.1.331",
+      "official": "Added `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` to ask for uncompressed model responses behind a proxy that cuts compressed ones off; not advised yet for self-hosted runners or Remote Control",
+      "lines": [
+        1646
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION"
+      ],
+      "checked": [
+        "CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION",
+        "MOSS_CODE_DISABLE_RESPONSE_COMPRESSION",
+        "MOSS_DISABLE_RESPONSE_COMPRESSION"
+      ]
+    },
+    {
+      "row": 8294,
+      "id": "CC-333-8e66fcecbf",
+      "version": "2.1.333",
+      "official": "Added `CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1` to stop a slow PowerShell parser before its retry starts, so the two don't run together",
+      "lines": [
+        1221
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP"
+      ],
+      "checked": [
+        "CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP",
+        "MOSS_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP",
+        "MOSS_DISABLE_POWERSHELL_PARSER_OVERLAP"
+      ]
+    },
+    {
+      "row": 8571,
+      "id": "CC-334-a123d9db54",
+      "version": "2.1.334",
+      "official": "Fixed sessions stuck behind a gateway that rewrites API errors: an unknown 400 or 422 is silently resent, then without earlier thinking; `CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE=1` turns it off",
+      "lines": [
+        946
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE"
+      ],
+      "checked": [
+        "CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE",
+        "MOSS_CODE_DISABLE_REPLAYED_THINKING_PROBE",
+        "MOSS_DISABLE_REPLAYED_THINKING_PROBE"
+      ]
+    },
+    {
+      "row": 8884,
+      "id": "CC-336-b9a8394e2b",
+      "version": "2.1.336",
+      "official": "Added `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` to lengthen the default time limit of background shell commands in Agent SDK and cloud sessions, leaving foreground timeouts alone",
+      "lines": [
+        631
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "BASH_DEFAULT_BACKGROUND_TIMEOUT_MS"
+      ],
+      "checked": [
+        "BASH_DEFAULT_BACKGROUND_TIMEOUT_MS"
+      ]
+    },
+    {
+      "row": 9135,
+      "id": "CC-337-6125c4d574",
+      "version": "2.1.337",
+      "official": "Changed `claude -p` and SDK runs to end with `is_error: true` and exit 1 when auto mode could not check an action; set `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` to opt out",
+      "lines": [
+        584
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR"
+      ],
+      "checked": [
+        "CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR",
+        "MOSS_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR",
+        "MOSS_DISABLE_UNCHECKED_ACTIONS_ERROR"
+      ]
+    },
+    {
+      "row": 9362,
+      "id": "CC-341-c88b42d294",
+      "version": "2.1.341",
+      "official": "Fixed Vertex requests being refused since 2.1.340 when your credential file names your own token service; if they still are, set `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS` to its host in the environment",
+      "lines": [
+        224
+      ],
+      "status": "待迁移（第二批）",
+      "missingKeys": [
+        "CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS"
+      ],
+      "checked": [
+        "CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS",
+        "MOSS_CODE_GOOGLE_CREDENTIAL_HOSTS",
+        "MOSS_GOOGLE_CREDENTIAL_HOSTS"
+      ]
+    }
+  ],
+  "sessions": {
+    "4025": {
+      "346-watch": {
+        "exit": 0,
+        "reader": false,
+        "seconds": [
+          0.14919191703666002,
+          0.04540862503927201
+        ],
+        "external": true
+      },
+      "moss-both": {
+        "exit": 0,
+        "reader": false,
+        "seconds": [
+          0.06509187491610646,
+          0.05232504103332758
+        ],
+        "external": true
+      },
+      "moss-paired": {
+        "reader": null,
+        "wait": 1.0613714159699157,
+        "accepted": false
+      },
+      "moss-watch": {
+        "reader": true,
+        "wait": 0.08651366690173745,
+        "accepted": false
+      },
+      "moss-fixed": {
+        "reader": true,
+        "wait": 0.0538496250519529,
+        "accepted": false
+      }
+    },
+    "modelRequests": [
+      {
+        "host": "a.invalid",
+        "model": "provider/a.invalid"
+      },
+      {
+        "host": "a.invalid",
+        "model": "lite-configured"
+      },
+      {
+        "host": "b.invalid",
+        "model": "provider/b.invalid"
+      },
+      {
+        "host": "b.invalid",
+        "model": "provider/b.invalid"
+      }
+    ],
+    "buildSHA256": "a4096098099b99d19ca5c7e1a9660b020fe7718352eae4ad1c67bf8338a058c9",
+    "revision": "93a32d3c"
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
