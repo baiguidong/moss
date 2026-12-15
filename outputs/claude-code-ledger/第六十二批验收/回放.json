@@ -1,0 +1,3820 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 964,
+      "id": "CC-140-2e3dacacf7",
+      "version": "2.1.140",
+      "official": "Fixed `claude --bg` failing with \"connection dropped mid-request\" when the background service was about to idle-exit",
+      "lines": [
+        9775
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务启动、冷启动及目录访问"
+    },
+    {
+      "row": 965,
+      "id": "CC-140-b17b10224f",
+      "version": "2.1.140",
+      "official": "Fixed background service startup failing on machines with enterprise endpoint security by allowing more time",
+      "lines": [
+        9776
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务启动、冷启动及目录访问"
+    },
+    {
+      "row": 1089,
+      "id": "CC-143-b590fcd696",
+      "version": "2.1.143",
+      "official": "Fixed: background daemon spawn now falls back to the running binary when the `~/.local/bin/claude` launcher is missing or non-executable",
+      "lines": [
+        9675
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务启动、冷启动及目录访问"
+    },
+    {
+      "row": 1100,
+      "id": "CC-144-89d40fd35e",
+      "version": "2.1.144",
+      "official": "Fixed macOS background sessions crashing with \"exit 1 before init\" when the project lives under a Full Disk Access-protected folder (regression in 2.1.143)",
+      "lines": [
+        9600
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务启动、冷启动及目录访问"
+    },
+    {
+      "row": 1375,
+      "id": "CC-160-7bd93a5f5c",
+      "version": "2.1.160",
+      "official": "Fixed `claude --bg` occasionally failing with \"socket missing\" when the background daemon was cold-starting on a loaded machine",
+      "lines": [
+        9301
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务启动、冷启动及目录访问"
+    },
+    {
+      "row": 1376,
+      "id": "CC-160-0baef8ca5f",
+      "version": "2.1.160",
+      "official": "Fixed an issue on Windows where the directory a background session was started in could not be deleted after `claude rm` until the background daemon exited",
+      "lines": [
+        9302
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务启动、冷启动及目录访问"
+    },
+    {
+      "row": 1585,
+      "id": "CC-176-dbbd18741a",
+      "version": "2.1.176",
+      "official": "Fixed the Windows background-service daemon not starting when `~/.claude/daemon` has the ReadOnly attribute set",
+      "lines": [
+        9076
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务启动、冷启动及目录访问"
+    },
+    {
+      "row": 2136,
+      "id": "CC-212-16578b6253",
+      "version": "2.1.212",
+      "official": "Fixed `/background` and `claude --bg` failing with \"EUNKNOWN: unknown error, uv_spawn\" on Windows when Group Policy blocks PowerShell 5.1; the daemon now prefers PowerShell 7",
+      "lines": [
+        8393
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务启动、冷启动及目录访问"
+    },
+    {
+      "row": 2858,
+      "id": "CC-246-663385d126",
+      "version": "2.1.246",
+      "official": "Fixed background sessions failing to open after 45 seconds when Claude Code's starting directory had been deleted, the machine had slept, or the host is slow to start processes",
+      "lines": [
+        7553
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务启动、冷启动及目录访问"
+    },
+    {
+      "row": 2859,
+      "id": "CC-246-3ee625b1f0",
+      "version": "2.1.246",
+      "official": "Fixed background sessions failing to open with \"Couldn't start the background service … EACCES\" when another Claude Code process was re-installing the npm package at that moment",
+      "lines": [
+        7554
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务启动、冷启动及目录访问"
+    },
+    {
+      "row": 3085,
+      "id": "CC-257-cc01e1d336",
+      "version": "2.1.257",
+      "official": "Fixed `claude --bg` from a directory that was just deleted reporting \"backgrounded\" and leaving a crashed session row; it now prints the reason and exits 1",
+      "lines": [
+        7282
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务启动、冷启动及目录访问"
+    },
+    {
+      "row": 3128,
+      "id": "CC-257-139aa32d2e",
+      "version": "2.1.257",
+      "official": "Fixed background sessions failing to open with \"Couldn't start the background service\" while another Claude Code process was downloading an npm update; the start now waits for it",
+      "lines": [
+        7325
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务启动、冷启动及目录访问"
+    },
+    {
+      "row": 6010,
+      "id": "CC-311-bc6b98e3c1",
+      "version": "2.1.311",
+      "official": "Fixed the \"background service did not respond\" error suggesting the disabled `claude daemon restart`; it now suggests `claude daemon stop --any` and says it ends background sessions",
+      "lines": [
+        3885
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务启动、冷启动及目录访问"
+    },
+    {
+      "row": 6011,
+      "id": "CC-311-9688c95b82",
+      "version": "2.1.311",
+      "official": "Fixed `claude respawn <id>` starting the background service before reporting that no background session matches the id",
+      "lines": [
+        3886
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务启动、冷启动及目录访问"
+    },
+    {
+      "row": 6165,
+      "id": "CC-314-fc215616e0",
+      "version": "2.1.314",
+      "official": "Fixed background sessions that fail to start being reported as a deleted daemon binary when the binary is still on disk",
+      "lines": [
+        3762
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务启动、冷启动及目录访问"
+    },
+    {
+      "row": 8912,
+      "id": "CC-336-89d6517acf",
+      "version": "2.1.336",
+      "official": "Fixed one cause of background sessions on macOS losing folder access after updates",
+      "lines": [
+        659
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务启动、冷启动及目录访问"
+    },
+    {
+      "row": 9345,
+      "id": "CC-341-c131ade982",
+      "version": "2.1.341",
+      "official": "Fixed background sessions on macOS losing their sign-in and network access after you log out of your Mac; they now restart the next time you open `claude agents`",
+      "lines": [
+        207
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务启动、冷启动及目录访问"
+    },
+    {
+      "row": 1041,
+      "id": "CC-142-b8f1217d1a",
+      "version": "2.1.142",
+      "official": "Fixed background sessions disappearing and daemon reconnect failing after macOS sleep/wake — the daemon now detects clock jumps instead of treating them as elapsed idle time",
+      "lines": [
+        9687
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 1042,
+      "id": "CC-142-9cb693653c",
+      "version": "2.1.142",
+      "official": "Fixed daemon not exiting cleanly after the binary is upgraded (e.g. `brew upgrade`), causing dispatched agents to crash-loop on the deleted path",
+      "lines": [
+        9688
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 1315,
+      "id": "CC-154-b84b7bcbde",
+      "version": "2.1.154",
+      "official": "Fixed pinned background sessions respawning every minute after a Claude Code update, causing repeated agent-start notifications and process churn at idle",
+      "lines": [
+        9398
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 1318,
+      "id": "CC-154-190365dd70",
+      "version": "2.1.154",
+      "official": "Fixed orphaned `claude --bg-pty-host` processes spinning at 100% CPU after the daemon dies while connected on macOS",
+      "lines": [
+        9401,
+        9198
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 1443,
+      "id": "CC-162-6afa5ae116",
+      "version": "2.1.162",
+      "official": "Improved background service startup and `claude update` verification to wait out endpoint-security scanning of new binaries instead of failing after 5 seconds",
+      "lines": [
+        9264
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 1845,
+      "id": "CC-199-a3575f4bd3",
+      "version": "2.1.199",
+      "official": "Fixed the background-agent daemon on Linux killing itself and every running agent every ~50 seconds after an unclean shutdown left a corrupted worker record",
+      "lines": [
+        8740
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 1869,
+      "id": "CC-200-06e4949d6e",
+      "version": "2.1.200",
+      "official": "Fixed background agents never starting again after a crash left a stale `daemon.lock` whose PID the OS reused",
+      "lines": [
+        8720
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 1870,
+      "id": "CC-200-edb5389876",
+      "version": "2.1.200",
+      "official": "Fixed background-agent daemon handover so a reinstalled older build can no longer take over the daemon; build recency is now judged by the version's embedded build timestamp",
+      "lines": [
+        8721
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 1871,
+      "id": "CC-200-4a033fffab",
+      "version": "2.1.200",
+      "official": "Fixed background-agent roster issues: transient corruption permanently disabling orphan cleanup, older binaries not preserving fields written by newer versions, and socket auth tokens being stripped during daemon restarts",
+      "lines": [
+        8722
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 1913,
+      "id": "CC-203-9b8497f570",
+      "version": "2.1.203",
+      "official": "Fixed a background daemon auto-upgrade failure silently killing all running background sessions",
+      "lines": [
+        8663
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 2049,
+      "id": "CC-208-3e89abe76a",
+      "version": "2.1.208",
+      "official": "Background sessions: an older daemon no longer silently restarts workers spawned by a newer version onto the older binary",
+      "lines": [
+        8553
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 2199,
+      "id": "CC-214-0c3a3c2c9f",
+      "version": "2.1.214",
+      "official": "Fixed a displaced background daemon deleting its successor's control socket on shutdown, which made the next client kill the healthy replacement daemon",
+      "lines": [
+        8358
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 2231,
+      "id": "CC-216-db0b7cf9d0",
+      "version": "2.1.216",
+      "official": "Fixed `claude daemon stop --any` potentially terminating an unrelated process via a stale legacy daemon lockfile",
+      "lines": [
+        8296
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 3081,
+      "id": "CC-257-201a183fa0",
+      "version": "2.1.257",
+      "official": "Fixed background sessions failing to start on macOS npm installs during a self-update, and on Windows when a stale daemon lock file pointed at a reused process id",
+      "lines": [
+        7278
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 3106,
+      "id": "CC-257-4357a7b398",
+      "version": "2.1.257",
+      "official": "Fixed background sessions left running an older Claude Code binary piling up across auto-updates instead of being retired",
+      "lines": [
+        7303
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 3136,
+      "id": "CC-257-645cd7c36f",
+      "version": "2.1.257",
+      "official": "Fixed leftover `cc-daemon-*` folders in the system temp directory after an interrupted background daemon start; the `cleanupPeriodDays` retention sweep now removes them",
+      "lines": [
+        7333
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 5309,
+      "id": "CC-295-b3bd3c8830",
+      "version": "2.1.295",
+      "official": "Fixed macOS background sessions that restart together after an update sometimes running outside the stable app wrapper, so folder-access prompts could reappear",
+      "lines": [
+        4830
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 5630,
+      "id": "CC-300-e64d63d6aa",
+      "version": "2.1.300",
+      "official": "Fixed `claude daemon stop --any` printing \"stopped\" while a stuck background service kept running: it now waits, force-kills the service, and says so with exit 1 if it is still there",
+      "lines": [
+        4410
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 5631,
+      "id": "CC-300-244723a640",
+      "version": "2.1.300",
+      "official": "Fixed `claude daemon stop` exiting with no output, and leaving sessions listed as running, when telemetry is turned off",
+      "lines": [
+        4411
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 7079,
+      "id": "CC-326-116e3dda16",
+      "version": "2.1.326",
+      "official": "Fixed the background service ending your own processes, such as an SSH login, when a process number on its list had been reused by another user's process",
+      "lines": [
+        2395
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 8774,
+      "id": "CC-335-76a2f76e3e",
+      "version": "2.1.335",
+      "official": "Fixed `claude stop` and `claude rm` sometimes exiting with no output and no effect right after the background service died",
+      "lines": [
+        830
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "服务交接、锁和进程归属"
+    },
+    {
+      "row": 1033,
+      "id": "CC-141-396d36257f",
+      "version": "2.1.141",
+      "official": "Empty idle background sessions left over from `←` are now automatically retired by the daemon after 5 minutes",
+      "lines": [
+        9767
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "空闲回收、保活及定时唤醒"
+    },
+    {
+      "row": 1316,
+      "id": "CC-154-bd2c58fcb0",
+      "version": "2.1.154",
+      "official": "Fixed background sessions stuck at \"blocked\", \"running\", or \"working\" not retiring after the idle grace period",
+      "lines": [
+        9399
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "空闲回收、保活及定时唤醒"
+    },
+    {
+      "row": 1344,
+      "id": "CC-157-5f3fee7792",
+      "version": "2.1.157",
+      "official": "Fixed `claude agents` completed sessions not retiring when an idle subagent was still parked or had leaked a backgrounded shell",
+      "lines": [
+        9342
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "空闲回收、保活及定时唤醒"
+    },
+    {
+      "row": 1347,
+      "id": "CC-157-dcd65f6da1",
+      "version": "2.1.157",
+      "official": "Fixed background sessions re-attached after a sleep/wake not telling the model the correct date",
+      "lines": [
+        9345
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "空闲回收、保活及定时唤醒"
+    },
+    {
+      "row": 1799,
+      "id": "CC-196-0ad1a40374",
+      "version": "2.1.196",
+      "official": "Improved background session reliability: long-running commands and workflows now survive the session's process being stopped, restarted, or updated — including on Windows, where background shells are handed off instead of being killed",
+      "lines": [
+        8822
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "空闲回收、保活及定时唤醒"
+    },
+    {
+      "row": 2200,
+      "id": "CC-214-f9ac475bd8",
+      "version": "2.1.214",
+      "official": "Fixed background sessions parked with `←` or `/background` and left idle keeping the background daemon and a worker process alive indefinitely",
+      "lines": [
+        8359
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "空闲回收、保活及定时唤醒"
+    },
+    {
+      "row": 2962,
+      "id": "CC-248-eeeb1b362a",
+      "version": "2.1.248",
+      "official": "Fixed agent view resurrecting a weeks-old background session after the machine was off: such a session now shows as stopped at its real end, and opening it asks before resuming its saved conversation",
+      "lines": [
+        7475
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "空闲回收、保活及定时唤醒"
+    },
+    {
+      "row": 3358,
+      "id": "CC-265-a4eaff0cc9",
+      "version": "2.1.265",
+      "official": "Fixed background (`--bg`) sessions occasionally being retired mid-turn when a message arrived just before the idle timeout",
+      "lines": [
+        7039
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "空闲回收、保活及定时唤醒"
+    },
+    {
+      "row": 5058,
+      "id": "CC-290-017f9ac49d",
+      "version": "2.1.290",
+      "official": "Changed background sessions whose scheduled task is gone: they now move to Completed about 20 seconds later and can be updated or shut down when idle",
+      "lines": [
+        5193
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "空闲回收、保活及定时唤醒"
+    },
+    {
+      "row": 5063,
+      "id": "CC-290-e7ca922902",
+      "version": "2.1.290",
+      "official": "Changed background sessions waiting on a scheduled wakeup (`/loop`): they are now left running through updates and low memory, where being restarted or shut down could silently lose the wakeup",
+      "lines": [
+        5198
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "空闲回收、保活及定时唤醒"
+    },
+    {
+      "row": 5107,
+      "id": "CC-292-0738633d21",
+      "version": "2.1.292",
+      "official": "Fixed a background session's `/loop` silently stopping when the session's process restarted (for example after a crash), because its pending wakeup was lost",
+      "lines": [
+        4964
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "空闲回收、保活及定时唤醒"
+    },
+    {
+      "row": 5263,
+      "id": "CC-295-f1dfa5d9ac",
+      "version": "2.1.295",
+      "official": "Fixed a background session's `/loop` stopping without notice when its next wakeup came due while the session's process was down; the session now says so and Claude is told",
+      "lines": [
+        4782
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "空闲回收、保活及定时唤醒"
+    },
+    {
+      "row": 5325,
+      "id": "CC-295-3fb2a7290d",
+      "version": "2.1.295",
+      "official": "Changed Ctrl+C at the idle prompt of an attached background session to leave a pending `/loop` wakeup alone, so pressing it twice detaches and the loop keeps running; press Esc to stop it",
+      "lines": [
+        4847
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "空闲回收、保活及定时唤醒"
+    },
+    {
+      "row": 8433,
+      "id": "CC-333-a65702d011",
+      "version": "2.1.333",
+      "official": "Fixed idle background sessions woken by a finished task never being retired, which left their processes running for days",
+      "lines": [
+        1361
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "空闲回收、保活及定时唤醒"
+    },
+    {
+      "row": 1123,
+      "id": "CC-144-e7c48675c2",
+      "version": "2.1.144",
+      "official": "Fixed `claude respawn <id>` on a stopped background session showing \"stopped\" instead of running",
+      "lines": [
+        9623
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "会话工作进程重启与接管"
+    },
+    {
+      "row": 1127,
+      "id": "CC-144-d059858c42",
+      "version": "2.1.144",
+      "official": "Fixed completed or stopped background sessions briefly failing to wake being permanently marked as a startup crash",
+      "lines": [
+        9627
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "会话工作进程重启与接管"
+    },
+    {
+      "row": 1800,
+      "id": "CC-196-ac2c6289a6",
+      "version": "2.1.196",
+      "official": "Improved background agents: workers killed by a daemon restart are now automatically resumed from where they left off the next time the agents view opens",
+      "lines": [
+        8823
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "会话工作进程重启与接管"
+    },
+    {
+      "row": 1867,
+      "id": "CC-200-106077e8f1",
+      "version": "2.1.200",
+      "official": "Fixed background sessions silently stopping mid-turn after sleep/wake or when reopening a stalled session",
+      "lines": [
+        8718
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "会话工作进程重启与接管"
+    },
+    {
+      "row": 1890,
+      "id": "CC-202-8a576c83b2",
+      "version": "2.1.202",
+      "official": "Fixed opening a chat from `claude agents` sometimes failing with \"currently running as a background agent\" followed by a worker crash/respawn loop",
+      "lines": [
+        8698
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "会话工作进程重启与接管"
+    },
+    {
+      "row": 1904,
+      "id": "CC-203-2523dfc5f2",
+      "version": "2.1.203",
+      "official": "Fixed background sessions becoming permanently unresponsive to attach, replies, and stop when the daemon's session token went stale — the session now recovers automatically",
+      "lines": [
+        8654
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "会话工作进程重启与接管"
+    },
+    {
+      "row": 1944,
+      "id": "CC-205-fb3f2ac7d7",
+      "version": "2.1.205",
+      "official": "Fixed `claude attach` erroring when a background agent was mid-upgrade restart instead of waiting for it to come back",
+      "lines": [
+        8626
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "会话工作进程重启与接管"
+    },
+    {
+      "row": 2063,
+      "id": "CC-210-38960bfdb8",
+      "version": "2.1.210",
+      "official": "Fixed `claude attach` sometimes failing with \"job not found\" or \"agent is still starting\" errors during session transitions — attach now waits for the daemon to settle, and terminal resizes during a slow attach are applied once it completes",
+      "lines": [
+        8480
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "会话工作进程重启与接管"
+    },
+    {
+      "row": 2072,
+      "id": "CC-210-ac4e927c76",
+      "version": "2.1.210",
+      "official": "Fixed background workers crash-looping when a client resets its connection to the background service",
+      "lines": [
+        8490
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "会话工作进程重启与接管"
+    },
+    {
+      "row": 2150,
+      "id": "CC-212-b5392d88c0",
+      "version": "2.1.212",
+      "official": "Fixed reopening a stopped background session from the agent view failing silently — it now resumes the session, or shows why it can't and lets you force a restart",
+      "lines": [
+        8407
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "会话工作进程重启与接管"
+    },
+    {
+      "row": 3853,
+      "id": "CC-275-4c7d1d3f80",
+      "version": "2.1.275",
+      "official": "Fixed background sessions crashing and restarting their worker when a command fed through stdin ran on a machine that had run out of file descriptors",
+      "lines": [
+        6408
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "会话工作进程重启与接管"
+    },
+    {
+      "row": 3926,
+      "id": "CC-277-2c16e6ad4e",
+      "version": "2.1.277",
+      "official": "Fixed background sessions (`claude --bg`) exiting when a plugin's LSP server exited or closed its stdin",
+      "lines": [
+        6305
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "会话工作进程重启与接管"
+    },
+    {
+      "row": 4716,
+      "id": "CC-287-6c352f36a5",
+      "version": "2.1.287",
+      "official": "Fixed background sessions that could not be reopened from `claude agents` after the agent exited and removed the worktree the session was started in",
+      "lines": [
+        5378
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "会话工作进程重启与接管"
+    },
+    {
+      "row": 4824,
+      "id": "CC-288-f6147b01d7",
+      "version": "2.1.288",
+      "official": "Fixed background sessions ending when a plugin was reloaded or disabled while one of its timers or reads was still running",
+      "lines": [
+        5292
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "会话工作进程重启与接管"
+    },
+    {
+      "row": 6009,
+      "id": "CC-311-57c7922139",
+      "version": "2.1.311",
+      "official": "Fixed a background session that crashed between turns not being restarted while it was attached, pinned, or had a scheduled task or wake-up set",
+      "lines": [
+        3884
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "会话工作进程重启与接管"
+    },
+    {
+      "row": 6041,
+      "id": "CC-311-12e49fb2ea",
+      "version": "2.1.311",
+      "official": "Improved the messages shown when a background session's process exits: they no longer promise a restart that isn't coming, and they say how to resume the session",
+      "lines": [
+        3916
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "会话工作进程重启与接管"
+    },
+    {
+      "row": 9057,
+      "id": "CC-337-7c015ee86f",
+      "version": "2.1.337",
+      "official": "Fixed background sessions being restarted with \"Session not responding\" when they were only slow to start",
+      "lines": [
+        506
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "会话工作进程重启与接管"
+    },
+    {
+      "row": 9450,
+      "id": "CC-345-119b1e14a5",
+      "version": "2.1.345",
+      "official": "Fixed long background sessions stalling on the first turn after a restart",
+      "lines": [
+        123
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "会话工作进程重启与接管"
+    },
+    {
+      "row": 1091,
+      "id": "CC-144-c899998d23",
+      "version": "2.1.144",
+      "official": "Added `/resume` support for background sessions — sessions started via `claude --bg` or agent view now appear alongside interactive ones, marked with `bg`",
+      "lines": [
+        9591
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "重启后的上下文、版本及恢复定位"
+    },
+    {
+      "row": 1124,
+      "id": "CC-144-f9cccecf20",
+      "version": "2.1.144",
+      "official": "Fixed `/resume` picker not showing sessions forked from a background session",
+      "lines": [
+        9624
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "重启后的上下文、版本及恢复定位"
+    },
+    {
+      "row": 1373,
+      "id": "CC-160-458907a175",
+      "version": "2.1.160",
+      "official": "Fixed restoring a completed session from `claude agents` dropping chat history and re-running the original prompt",
+      "lines": [
+        9299
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "重启后的上下文、版本及恢复定位"
+    },
+    {
+      "row": 1374,
+      "id": "CC-160-a140516e56",
+      "version": "2.1.160",
+      "official": "Fixed background sessions re-attached after overnight retire losing their conversation and re-running the original prompt",
+      "lines": [
+        9300
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "重启后的上下文、版本及恢复定位"
+    },
+    {
+      "row": 1773,
+      "id": "CC-195-04c3f9e648",
+      "version": "2.1.195",
+      "official": "Fixed background jobs disappearing from `claude agents` or losing data when written by a newer Claude Code version",
+      "lines": [
+        8838
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "重启后的上下文、版本及恢复定位"
+    },
+    {
+      "row": 1905,
+      "id": "CC-203-1491530e09",
+      "version": "2.1.203",
+      "official": "Fixed returning to `claude agents` silently stopping running subagents and re-running the prompt from scratch — their work now carries over",
+      "lines": [
+        8655
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "重启后的上下文、版本及恢复定位"
+    },
+    {
+      "row": 1999,
+      "id": "CC-207-996bd141e7",
+      "version": "2.1.207",
+      "official": "Fixed background sessions that entered a git worktree resuming blank after a cold reopen from the agent list",
+      "lines": [
+        8574
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "重启后的上下文、版本及恢复定位"
+    },
+    {
+      "row": 2102,
+      "id": "CC-211-1b8b92f3b7",
+      "version": "2.1.211",
+      "official": "Fixed reopening a just-stopped background session from the agents view starting a blank conversation under the same session id",
+      "lines": [
+        8447
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "重启后的上下文、版本及恢复定位"
+    },
+    {
+      "row": 2203,
+      "id": "CC-214-55f80e064c",
+      "version": "2.1.214",
+      "official": "Fixed reopening a stopped background session failing to restore its saved conversation when an unreadable folder exists in the session store",
+      "lines": [
+        8362
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "重启后的上下文、版本及恢复定位"
+    },
+    {
+      "row": 2866,
+      "id": "CC-246-db252ce2dc",
+      "version": "2.1.246",
+      "official": "Fixed `claude agents` listing a backgrounded named session twice; backgrounding the same conversation again now numbers the new row (e.g. `my-session (2)`)",
+      "lines": [
+        7561
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "重启后的上下文、版本及恢复定位"
+    },
+    {
+      "row": 2963,
+      "id": "CC-248-e0e635119f",
+      "version": "2.1.248",
+      "official": "Fixed agent view sometimes opening an older conversation, and dropping the typed prompt, when starting a new session",
+      "lines": [
+        7476
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "重启后的上下文、版本及恢复定位"
+    },
+    {
+      "row": 2964,
+      "id": "CC-248-2eecf31716",
+      "version": "2.1.248",
+      "official": "Fixed `claude agents`: opening a stopped session that you already resumed in another terminal no longer starts a second process on that conversation; the row now says it is open in a terminal",
+      "lines": [
+        7477
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "重启后的上下文、版本及恢复定位"
+    },
+    {
+      "row": 3104,
+      "id": "CC-257-d2008a94d2",
+      "version": "2.1.257",
+      "official": "Fixed `--resume` listing a backgrounded conversation twice and `--continue` reopening its stalled pre-background copy; `--continue` now also opens finished background sessions",
+      "lines": [
+        7301
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "重启后的上下文、版本及恢复定位"
+    },
+    {
+      "row": 3156,
+      "id": "CC-257-97835241fc",
+      "version": "2.1.257",
+      "official": "Changed `claude --resume <session-id> --bg` to continue that session under its own ID when nothing is running it, instead of silently starting a copy; a copy is now announced",
+      "lines": [
+        7353
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "重启后的上下文、版本及恢复定位"
+    },
+    {
+      "row": 3482,
+      "id": "CC-268-2261c8b6e3",
+      "version": "2.1.268",
+      "official": "Fixed `/resume` listing a `/fork` background session under its parent's name instead of its own `⑂` fork name",
+      "lines": [
+        6906
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "重启后的上下文、版本及恢复定位"
+    },
+    {
+      "row": 9540,
+      "id": "CC-346-c50c481c96",
+      "version": "2.1.346",
+      "official": "Fixed `claude agents` showing a resumed background session twice, and the error for an outdated session not giving the `claude respawn` command that restarts it",
+      "lines": [
+        37
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "重启后的上下文、版本及恢复定位"
+    },
+    {
+      "row": 1275,
+      "id": "CC-153-711062a86e",
+      "version": "2.1.153",
+      "official": "`/bg` while Claude is responding now continues the response in the background session instead of dropping it",
+      "lines": [
+        9441
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "移交期间避免遗失、误发或重复执行"
+    },
+    {
+      "row": 1435,
+      "id": "CC-162-c3beac6170",
+      "version": "2.1.162",
+      "official": "Fixed backgrounding a session with ← silently losing the conversation when the background service cannot start; the session stays in the list as a failed row you can wake with Enter",
+      "lines": [
+        9256
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "移交期间避免遗失、误发或重复执行"
+    },
+    {
+      "row": 1436,
+      "id": "CC-162-366091da86",
+      "version": "2.1.162",
+      "official": "Fixed replies from the agents view that fail to send being lost; they are now queued for delivery on the next session start",
+      "lines": [
+        9257
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "移交期间避免遗失、误发或重复执行"
+    },
+    {
+      "row": 1847,
+      "id": "CC-199-19933aa313",
+      "version": "2.1.199",
+      "official": "Fixed `claude stop` being silently undone when it raced a background-agent respawn — the respawn now honors the stop",
+      "lines": [
+        8742
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "移交期间避免遗失、误发或重复执行"
+    },
+    {
+      "row": 1868,
+      "id": "CC-200-ef08f3895e",
+      "version": "2.1.200",
+      "official": "Fixed background sessions re-running a turn cancelled with Esc after a stall respawn",
+      "lines": [
+        8719
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "移交期间避免遗失、误发或重复执行"
+    },
+    {
+      "row": 3092,
+      "id": "CC-257-5608dd04b8",
+      "version": "2.1.257",
+      "official": "Fixed a prompt stashed with Ctrl+S inside an opened background session being lost when the session went idle or was stopped and then reopened",
+      "lines": [
+        7289
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "移交期间避免遗失、误发或重复执行"
+    },
+    {
+      "row": 3120,
+      "id": "CC-257-d276d611f3",
+      "version": "2.1.257",
+      "official": "Fixed backgrounding a turn (`←` or Ctrl+B) while a subagent or other tool was running occasionally making the background session treat that tool as rejected instead of re-running it",
+      "lines": [
+        7317
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "移交期间避免遗失、误发或重复执行"
+    },
+    {
+      "row": 4548,
+      "id": "CC-285-9539b85bad",
+      "version": "2.1.285",
+      "official": "Fixed a reply sent from `claude agents` to a background session waiting on a permission prompt sometimes approving the pending command",
+      "lines": [
+        5616
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "移交期间避免遗失、误发或重复执行"
+    },
+    {
+      "row": 4970,
+      "id": "CC-290-e6e72b0fd0",
+      "version": "2.1.290",
+      "official": "Fixed `claude agents` saving a slash command it could not deliver to a stopped session and then running it by itself the next time that session restarted",
+      "lines": [
+        5105
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "移交期间避免遗失、误发或重复执行"
+    },
+    {
+      "row": 4980,
+      "id": "CC-290-393096a291",
+      "version": "2.1.290",
+      "official": "Fixed slash commands and answers to a multiple-choice question that `claude agents` could not deliver to a running session being saved and sent by themselves the next time it was restarted",
+      "lines": [
+        5115
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "移交期间避免遗失、误发或重复执行"
+    },
+    {
+      "row": 4983,
+      "id": "CC-290-2f4bac9338",
+      "version": "2.1.290",
+      "official": "Fixed agent view's \"restart this session fresh\" re-sending an earlier message from the session instead of starting with an empty conversation",
+      "lines": [
+        5118
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "移交期间避免遗失、误发或重复执行"
+    },
+    {
+      "row": 5375,
+      "id": "CC-296-60eab5c9df",
+      "version": "2.1.296",
+      "official": "Fixed a prompt sent just after `←` being run twice, once unseen in the foreground, when the background service was slow to answer",
+      "lines": [
+        4684
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "移交期间避免遗失、误发或重复执行"
+    },
+    {
+      "row": 6023,
+      "id": "CC-311-40155da452",
+      "version": "2.1.311",
+      "official": "Fixed a finished `/code-review`, or another skill that runs in a sub-agent, running a second time when a cloud or background session restarts",
+      "lines": [
+        3898
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "移交期间避免遗失、误发或重复执行"
+    },
+    {
+      "row": 7096,
+      "id": "CC-326-2223529095",
+      "version": "2.1.326",
+      "official": "Fixed a background session being killed and its request lost when you opened, stopped or removed the older session whose conversation it had resumed",
+      "lines": [
+        2413
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "移交期间避免遗失、误发或重复执行"
+    },
+    {
+      "row": 7940,
+      "id": "CC-330-00437c2e44",
+      "version": "2.1.330",
+      "official": "Fixed a running MCP task being reported as stopped when you move a session to the background; the background session can now follow the task, but not if its server uses stdio or sets headers",
+      "lines": [
+        1849
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "移交期间避免遗失、误发或重复执行"
+    },
+    {
+      "row": 8807,
+      "id": "CC-335-572e28f585",
+      "version": "2.1.335",
+      "official": "Fixed `/background` leaving its own command in the conversation that the background session continues",
+      "lines": [
+        863
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "移交期间避免遗失、误发或重复执行"
+    },
+    {
+      "row": 8890,
+      "id": "CC-336-89caa94594",
+      "version": "2.1.336",
+      "official": "Fixed a background session repeating work after a restart: a turn you stopped with Esc, a prompt you took back with Esc, or a turn that ended on purpose, such as a `/goal` at its Stop-hook limit",
+      "lines": [
+        637
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "移交期间避免遗失、误发或重复执行"
+    },
+    {
+      "row": 9095,
+      "id": "CC-337-ff141b1055",
+      "version": "2.1.337",
+      "official": "Fixed a background session running a turn again after a restart when the turn had been cancelled before Claude's reply began",
+      "lines": [
+        544
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "移交期间避免遗失、误发或重复执行"
+    },
+    {
+      "row": 9303,
+      "id": "CC-340-e0642e8a57",
+      "version": "2.1.340",
+      "official": "Fixed `claude respawn --all` repeating shell commands that had already run, and leaving finished background sessions on the old version after an update",
+      "lines": [
+        318
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "移交期间避免遗失、误发或重复执行"
+    },
+    {
+      "row": 9344,
+      "id": "CC-341-0ddafe0737",
+      "version": "2.1.341",
+      "official": "Fixed background sessions sometimes repeating their first prompt or a tool call after a restart",
+      "lines": [
+        206
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "移交期间避免遗失、误发或重复执行"
+    },
+    {
+      "row": 1040,
+      "id": "CC-142-6966f3eafd",
+      "version": "2.1.142",
+      "official": "Fixed background sessions not recognizing pre-existing git worktrees, blocking Edit while EnterWorktree refused to create a duplicate",
+      "lines": [
+        9686
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 1060,
+      "id": "CC-143-ad2dba5102",
+      "version": "2.1.143",
+      "official": "Added `worktree.bgIsolation: \"none\"` setting to let background sessions edit the working copy directly without `EnterWorktree`, for repos where worktrees are impractical",
+      "lines": [
+        9646
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 1122,
+      "id": "CC-144-3eb1873909",
+      "version": "2.1.144",
+      "official": "Fixed Edit/Write refusing with \"background session hasn't isolated its changes yet\" right after detaching a session that was already editing in place",
+      "lines": [
+        9622
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 1133,
+      "id": "CC-144-f79daf2a5d",
+      "version": "2.1.144",
+      "official": "Background session worktree isolation guard now applies for non-git VCS users with `WorktreeCreate` hooks configured",
+      "lines": [
+        9633
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 1277,
+      "id": "CC-153-fceef76f11",
+      "version": "2.1.153",
+      "official": "Fixed background sessions writing temp files to `$CLAUDE_JOB_DIR` triggering a \"sensitive file\" permission prompt",
+      "lines": [
+        9443
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 1279,
+      "id": "CC-153-26b5048a66",
+      "version": "2.1.153",
+      "official": "Fixed `EnterWorktree` not being available immediately in background sessions (previously required `ToolSearch` first)",
+      "lines": [
+        9445
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 1317,
+      "id": "CC-154-791aaa8189",
+      "version": "2.1.154",
+      "official": "Fixed subagents in background sessions bypassing the worktree-isolation guard and writing to the shared checkout",
+      "lines": [
+        9400
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 1483,
+      "id": "CC-166-532a7525d0",
+      "version": "2.1.166",
+      "official": "Fixed background agent sessions that entered a git worktree crash-looping with \"No conversation found\" when reopened from `claude agents`",
+      "lines": [
+        9202
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 1512,
+      "id": "CC-169-c34825083c",
+      "version": "2.1.169",
+      "official": "Background sessions are now told that shared-checkout edits are blocked until they enter a worktree, avoiding a wasted rejected edit before `EnterWorktree`",
+      "lines": [
+        9169
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 1922,
+      "id": "CC-203-9614ba7185",
+      "version": "2.1.203",
+      "official": "Fixed background sessions started from a non-git directory unable to edit files when a `WorktreeCreate` hook was configured",
+      "lines": [
+        8672
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 2050,
+      "id": "CC-208-de0e08a8b2",
+      "version": "2.1.208",
+      "official": "Agent view: Ctrl+X now deletes renamed-branch worktrees, never destroys unpushed commits, keeps the session row when a worktree is kept, and reused worktree names reset to the current base",
+      "lines": [
+        8554
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 2076,
+      "id": "CC-210-564f7eab08",
+      "version": "2.1.210",
+      "official": "Fixed killed background sessions leaving a permanent `git worktree lock` behind; the periodic sweep now releases locks whose owning process is gone",
+      "lines": [
+        8494
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 2106,
+      "id": "CC-211-8f2ba1edb5",
+      "version": "2.1.211",
+      "official": "Fixed `claude agents` jobs becoming permanently undeletable when git no longer recognizes their worktree — the row now shows why the delete was refused instead of silently reappearing",
+      "lines": [
+        8451
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 2201,
+      "id": "CC-214-e07e21a80c",
+      "version": "2.1.214",
+      "official": "Fixed completed background sessions being impossible to remove via `claude rm` or the agent view once the background service had gone idle",
+      "lines": [
+        8360
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 2202,
+      "id": "CC-214-353b7b3bb4",
+      "version": "2.1.214",
+      "official": "Fixed background sessions dispatched from a non-git folder being impossible to delete from the agents view",
+      "lines": [
+        8361
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 2230,
+      "id": "CC-216-b0ef721a08",
+      "version": "2.1.216",
+      "official": "Fixed background sessions whose worktree has no git repository being undeletable",
+      "lines": [
+        8295
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 2265,
+      "id": "CC-217-c7de62ce5b",
+      "version": "2.1.217",
+      "official": "Fixed background session isolation not canonicalizing symlinked working directories, which could let sessions escape their workspace folder",
+      "lines": [
+        8267
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 2965,
+      "id": "CC-248-9d19a77362",
+      "version": "2.1.248",
+      "official": "Fixed `claude agents` and `claude rm` refusing to delete a session (\"has commits that are not pushed anywhere\") when its worktree branch was already merged into your checked-out default branch (e.g. local `main`) but not yet pushed",
+      "lines": [
+        7478
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 2980,
+      "id": "CC-248-a4eed3c293",
+      "version": "2.1.248",
+      "official": "Fixed a backgrounded worktree session losing its checkout: the background session now holds the worktree's lock while it runs, so cleanup and `git worktree remove` leave it alone",
+      "lines": [
+        7493
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 3020,
+      "id": "CC-251-c3734aa8ac",
+      "version": "2.1.251",
+      "official": "Fixed background sessions and their subagents being unable to edit files inside a git worktree they created with `git worktree add`",
+      "lines": [
+        7406
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 3253,
+      "id": "CC-260-97eb291cb0",
+      "version": "2.1.260",
+      "official": "Improved deleting a background session whose worktree has unpushed commits: the message now names the branch and commit count, and deleting again discards the worktree",
+      "lines": [
+        7194
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 3470,
+      "id": "CC-268-c8e255ea11",
+      "version": "2.1.268",
+      "official": "Fixed `claude agents` session delete getting stuck when a worktree can't be removed: the message names the cause and next step, and for a git worktree ctrl+x again deletes the directory anyway",
+      "lines": [
+        6894
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 6628,
+      "id": "CC-321-8dfc14a973",
+      "version": "2.1.321",
+      "official": "Improved the agent view's row for a `claude --bg --worktree` session that couldn't set up its worktree: it now shows the error from its beginning, not an internal tag or its last 200 characters",
+      "lines": [
+        3276
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 7498,
+      "id": "CC-327-eab9acc691",
+      "version": "2.1.327",
+      "official": "Fixed `claude agents` and `claude rm` refusing to remove a fully pushed session (\"The worktree has unpushed commits\") when its worktree has a file or folder named `HEAD` at the top level",
+      "lines": [
+        2276
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 9520,
+      "id": "CC-346-98b2bc6f16",
+      "version": "2.1.346",
+      "official": "Fixed deleting a background session in `claude agents` also deleting a worktree that another session uses, with its uncommitted changes",
+      "lines": [
+        13
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业的独立工作树、隔离与删除"
+    },
+    {
+      "row": 1048,
+      "id": "CC-142-f1feb7cf43",
+      "version": "2.1.142",
+      "official": "Fixed `claude --bg --dangerously-skip-permissions` not persisting across retire/wake",
+      "lines": [
+        9694
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "作业启动与唤醒时的信任和权限"
+    },
+    {
+      "row": 1080,
+      "id": "CC-143-e0c6f248fb",
+      "version": "2.1.143",
+      "official": "`claude --bg --dangerously-skip-permissions` now persists across retire→wake",
+      "lines": [
+        9666
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "作业启动与唤醒时的信任和权限"
+    },
+    {
+      "row": 1085,
+      "id": "CC-143-aa823f6f94",
+      "version": "2.1.143",
+      "official": "Background sessions launched from `claude agents` now honor `permissions.defaultMode` from settings.json (was previously overridden to auto mode)",
+      "lines": [
+        9671
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "作业启动与唤醒时的信任和权限"
+    },
+    {
+      "row": 1250,
+      "id": "CC-152-ae1fbd08b5",
+      "version": "2.1.152",
+      "official": "Fixed a background worker crash in `claude agents` when accepting a stale permission prompt after a subagent was cancelled",
+      "lines": [
+        9488
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "作业启动与唤醒时的信任和权限"
+    },
+    {
+      "row": 1788,
+      "id": "CC-196-8425c55424",
+      "version": "2.1.196",
+      "official": "Fixed `claude agents --dangerously-skip-permissions` silently falling back to auto mode instead of showing the bypass disclaimer and applying bypass mode to spawned agents",
+      "lines": [
+        8811
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "作业启动与唤醒时的信任和权限"
+    },
+    {
+      "row": 2452,
+      "id": "CC-225-5ae4f7c9c3",
+      "version": "2.1.225",
+      "official": "Added a workspace trust prompt to `claude agents` for untrusted directories, matching the behavior of `claude`",
+      "lines": [
+        8055
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "作业启动与唤醒时的信任和权限"
+    },
+    {
+      "row": 2960,
+      "id": "CC-248-4b87ce772c",
+      "version": "2.1.248",
+      "official": "Fixed `claude agents` skipping the workspace trust prompt when the `CI` environment variable is set",
+      "lines": [
+        7473
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "作业启动与唤醒时的信任和权限"
+    },
+    {
+      "row": 2966,
+      "id": "CC-248-1dec98d974",
+      "version": "2.1.248",
+      "official": "Fixed background sessions waiting silently when a `PermissionRequest` or `PreToolUse` hook prints an invalid answer: the `claude agents` row now names the hook and the schema error",
+      "lines": [
+        7479
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "作业启动与唤醒时的信任和权限"
+    },
+    {
+      "row": 4127,
+      "id": "CC-281-7f28e0237b",
+      "version": "2.1.281",
+      "official": "Fixed `claude --bg` starting a background session, and running its project hooks, in a directory that had not passed the workspace trust prompt; it now asks for trust first, or exits when not run interactively",
+      "lines": [
+        6024
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "作业启动与唤醒时的信任和权限"
+    },
+    {
+      "row": 4687,
+      "id": "CC-286-5d4e9fab3f",
+      "version": "2.1.286",
+      "official": "Windows: Fixed `claude --bg` and the agents view refusing a folder that `claude` already trusts when its trust record was saved with different letter case",
+      "lines": [
+        5533
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "作业启动与唤醒时的信任和权限"
+    },
+    {
+      "row": 4959,
+      "id": "CC-290-44a9ca4923",
+      "version": "2.1.290",
+      "official": "Fixed `claude agents` sessions in manual permission mode asking for approval to read an image pasted into a reply or a new agent's prompt",
+      "lines": [
+        5094
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "作业启动与唤醒时的信任和权限"
+    },
+    {
+      "row": 5189,
+      "id": "CC-293-1c295e32f1",
+      "version": "2.1.293",
+      "official": "Fixed `claude agents` offering bypass permissions that background sessions then ignored when consent was saved only in `.claude/settings.local.json` or a `--settings` file; it now asks for consent first, and a session that ignores bypass shows a short notice that stays",
+      "lines": [
+        4909
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "作业启动与唤醒时的信任和权限"
+    },
+    {
+      "row": 5512,
+      "id": "CC-299-2e7144599e",
+      "version": "2.1.299",
+      "official": "Fixed background sessions started with `--safe-mode` silently leaving safe mode when the session was woken or restarted",
+      "lines": [
+        4559
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "作业启动与唤醒时的信任和权限"
+    },
+    {
+      "row": 6300,
+      "id": "CC-317-eb2d072195",
+      "version": "2.1.317",
+      "official": "Fixed a background session sometimes losing a just-made change of permission mode when it was upgraded or retired",
+      "lines": [
+        3601
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "作业启动与唤醒时的信任和权限"
+    },
+    {
+      "row": 6747,
+      "id": "CC-323-0f263d4294",
+      "version": "2.1.323",
+      "official": "Fixed `claude --bg --safe-mode` sessions stopping at startup to ask about project MCP servers that safe mode never starts",
+      "lines": [
+        2975
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "作业启动与唤醒时的信任和权限"
+    },
+    {
+      "row": 7398,
+      "id": "CC-326-fd448266c9",
+      "version": "2.1.326",
+      "official": "Changed `--bare` sessions on an unapproved API key: moving one to the background is now refused in most setups, and `claude --bare --bg` exits with an error if the background service lacks the key",
+      "lines": [
+        2715
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "作业启动与唤醒时的信任和权限"
+    },
+    {
+      "row": 7910,
+      "id": "CC-330-1bb48ad378",
+      "version": "2.1.330",
+      "official": "Fixed background sessions sometimes waking in their previous permission mode after approving a plan",
+      "lines": [
+        1817
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "作业启动与唤醒时的信任和权限"
+    },
+    {
+      "row": 1062,
+      "id": "CC-143-650808bc64",
+      "version": "2.1.143",
+      "official": "Background sessions now preserve the model and effort level you set after waking from idle",
+      "lines": [
+        9648
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "工作进程的提供方、凭据与选项传递"
+    },
+    {
+      "row": 1511,
+      "id": "CC-169-bbd01687cb",
+      "version": "2.1.169",
+      "official": "Background sessions now preserve `--ide`, `--chrome`, `--bare`, `--remote-control`, and other flags across retire→wake, and respawn state validation was hardened",
+      "lines": [
+        9168
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "工作进程的提供方、凭据与选项传递"
+    },
+    {
+      "row": 1557,
+      "id": "CC-174-8192152626",
+      "version": "2.1.174",
+      "official": "Fixed background sessions inheriting another session's `ANTHROPIC_*` provider env (gateway URL, custom headers, `/model` aliases) from the shell that started the background daemon",
+      "lines": [
+        9091
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "工作进程的提供方、凭据与选项传递"
+    },
+    {
+      "row": 1583,
+      "id": "CC-176-47de4ae0bf",
+      "version": "2.1.176",
+      "official": "Fixed background sessions to neutralize Windows network paths in persisted state before respawn",
+      "lines": [
+        9074
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "工作进程的提供方、凭据与选项传递"
+    },
+    {
+      "row": 1602,
+      "id": "CC-178-735184fcad",
+      "version": "2.1.178",
+      "official": "Fixed `claude agents` workers failing with `401 Invalid bearer token` when the daemon was started from a shell with a custom API gateway via `ANTHROPIC_BASE_URL` and `ANTHROPIC_AUTH_TOKEN`",
+      "lines": [
+        9044
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "工作进程的提供方、凭据与选项传递"
+    },
+    {
+      "row": 1907,
+      "id": "CC-203-0706109f10",
+      "version": "2.1.203",
+      "official": "Fixed background agents inheriting a stale `PATH` from the daemon instead of the dispatching shell, causing missing tools on Windows",
+      "lines": [
+        8657
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "工作进程的提供方、凭据与选项传递"
+    },
+    {
+      "row": 1919,
+      "id": "CC-203-4f31d9eaf0",
+      "version": "2.1.203",
+      "official": "Fixed background sessions ignoring `effortLevel` changes in settings.json when forked through the daemon",
+      "lines": [
+        8669
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "工作进程的提供方、凭据与选项传递"
+    },
+    {
+      "row": 2105,
+      "id": "CC-211-b2133a3249",
+      "version": "2.1.211",
+      "official": "Fixed background jobs on LLM gateway auth (`ANTHROPIC_AUTH_TOKEN` + `ANTHROPIC_BASE_URL`) coming back \"Not logged in\" after the daemon respawns them",
+      "lines": [
+        8450
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "工作进程的提供方、凭据与选项传递"
+    },
+    {
+      "row": 3021,
+      "id": "CC-251-a7fb6c6a83",
+      "version": "2.1.251",
+      "official": "Fixed background sessions occasionally starting without any plugin skills (and staying that way) when another Claude Code process was refreshing the plugin marketplace at the same moment",
+      "lines": [
+        7407
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "工作进程的提供方、凭据与选项传递"
+    },
+    {
+      "row": 3034,
+      "id": "CC-251-05c0df2016",
+      "version": "2.1.251",
+      "official": "Fixed backgrounded sessions (`←`, `/background`, `--bg`) losing a Vertex/Bedrock gateway (`ANTHROPIC_*_BASE_URL` + `CLAUDE_CODE_SKIP_*_AUTH`) exported in the shell, so every request failed",
+      "lines": [
+        7420
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "工作进程的提供方、凭据与选项传递"
+    },
+    {
+      "row": 4032,
+      "id": "CC-280-a9d4700505",
+      "version": "2.1.280",
+      "official": "Fixed background sessions (`claude --bg`) being unable to run git, hooks, plugins and other helper programs when an environment variable handed to the session contained a NUL character",
+      "lines": [
+        6209
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "工作进程的提供方、凭据与选项传递"
+    },
+    {
+      "row": 5255,
+      "id": "CC-295-ada887e3f1",
+      "version": "2.1.295",
+      "official": "Fixed commands and hooks in background sessions inheriting `FORCE_COLOR=3`, which put color escape codes into the output Claude reads",
+      "lines": [
+        4774
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "工作进程的提供方、凭据与选项传递"
+    },
+    {
+      "row": 5496,
+      "id": "CC-299-6acfdca783",
+      "version": "2.1.299",
+      "official": "Fixed bare mode notices in background sessions telling you to restart without `--bare`, which keeps the mode; they now name `/stop` and `claude --resume`, as safe mode ones do",
+      "lines": [
+        4543
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "工作进程的提供方、凭据与选项传递"
+    },
+    {
+      "row": 5746,
+      "id": "CC-302-c0155abab6",
+      "version": "2.1.302",
+      "official": "Improved the message when a background session reopened from another folder has no LLM gateway: it now says why, instead of \"Not logged in\"",
+      "lines": [
+        4276
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "工作进程的提供方、凭据与选项传递"
+    },
+    {
+      "row": 6489,
+      "id": "CC-319-233d339660",
+      "version": "2.1.319",
+      "official": "Fixed a case where idle background sessions started through a shell-exported LLM gateway left the gateway after an update",
+      "lines": [
+        3398
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "工作进程的提供方、凭据与选项传递"
+    },
+    {
+      "row": 6832,
+      "id": "CC-323-20c1dbc671",
+      "version": "2.1.323",
+      "official": "Fixed background sessions ignoring a `DISABLE_ERROR_REPORTING` set only in your shell when the background service started without it",
+      "lines": [
+        3060
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "工作进程的提供方、凭据与选项传递"
+    },
+    {
+      "row": 7021,
+      "id": "CC-325-df37b77935",
+      "version": "2.1.325",
+      "official": "Improved the messages shown when a background session can't use its session's API key or token: they no longer suggest adding the key to settings",
+      "lines": [
+        2844
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "工作进程的提供方、凭据与选项传递"
+    },
+    {
+      "row": 7078,
+      "id": "CC-326-8965fa610f",
+      "version": "2.1.326",
+      "official": "Fixed background sessions losing the LLM gateway your shell exported after a crash, after a reopen from another folder, or when the background service lacks it: they now stop before any model request",
+      "lines": [
+        2394
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "工作进程的提供方、凭据与选项传递"
+    },
+    {
+      "row": 982,
+      "id": "CC-141-b988ffe820",
+      "version": "2.1.141",
+      "official": "`claude agents`: agents that finish work but leave a background shell running now move to Completed instead of staying under Working",
+      "lines": [
+        9716
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 1032,
+      "id": "CC-141-e76f4dd859",
+      "version": "2.1.141",
+      "official": "`claude agents` no longer shows empty placeholder sessions left over from backgrounding a fresh REPL, and shows onboarding text when entered via ← with no other agents",
+      "lines": [
+        9766
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 1070,
+      "id": "CC-143-56e1182b9e",
+      "version": "2.1.143",
+      "official": "Fixed agent view spawning repeated PowerShell processes on Windows when listing sessions",
+      "lines": [
+        9656
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 1390,
+      "id": "CC-160-27655a0f82",
+      "version": "2.1.160",
+      "official": "Improved performance of opening recently-inactive background agent sessions in `claude agents`",
+      "lines": [
+        9316
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 1397,
+      "id": "CC-161-c8af121500",
+      "version": "2.1.161",
+      "official": "`claude agents` rows now show `done/total` before the detail when work is fanned out; peek shows the longest-running item",
+      "lines": [
+        9271
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 1526,
+      "id": "CC-172-549c4ce1e4",
+      "version": "2.1.172",
+      "official": "Fixed the agents view keeping a session under Working with a busy spinner for up to 30 seconds after the worker replied",
+      "lines": [
+        9113
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 1605,
+      "id": "CC-178-5b2cee9cf6",
+      "version": "2.1.178",
+      "official": "Fixed background sessions created with `/bg` or `←←` after a turn finished showing \"Working\" forever in the agents list",
+      "lines": [
+        9047
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 1698,
+      "id": "CC-186-58c0ae81aa",
+      "version": "2.1.186",
+      "official": "Fixed background job status in `claude agents` showing a stale \"needs input\" message after replying",
+      "lines": [
+        8936
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 1720,
+      "id": "CC-187-74ad32691b",
+      "version": "2.1.187",
+      "official": "Fixed background jobs in the agents view getting stuck in \"working\" indefinitely when the agent ended a turn without producing structured output",
+      "lines": [
+        8901
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 1797,
+      "id": "CC-196-4e04bc50e6",
+      "version": "2.1.196",
+      "official": "Fixed `claude agents` session status: completed rows no longer flip between \"Done\" and \"Needs your input\", stalled agents are now labeled \"Needs attention\", and results that mention a PR show a clickable link",
+      "lines": [
+        8820
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 1809,
+      "id": "CC-198-210fc3501a",
+      "version": "2.1.198",
+      "official": "Added background agent notifications in `claude agents` — sessions that need input or finish now fire the `Notification` hook (`agent_needs_input` / `agent_completed`)",
+      "lines": [
+        8764
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 1917,
+      "id": "CC-203-6d19cc609c",
+      "version": "2.1.203",
+      "official": "Fixed background sessions showing \"Needs input\" in the agent list after the question was already answered",
+      "lines": [
+        8667
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 1933,
+      "id": "CC-203-400593e537",
+      "version": "2.1.203",
+      "official": "Changed the empty `claude agents` view to always show the organized sections (Needs input / Working / Completed) with descriptions",
+      "lines": [
+        8683
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 1957,
+      "id": "CC-205-0e361ca0e4",
+      "version": "2.1.205",
+      "official": "Improved agent view: rows now show a colored state word and a classifier-written headline instead of raw tool call text, and the peek opens with full status including the exact ask for blocked sessions",
+      "lines": [
+        8639
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 2005,
+      "id": "CC-207-6b5c466cc8",
+      "version": "2.1.207",
+      "official": "Improved agent view: blocked session peeks now lead with the question and show a worded staleness clock (`waiting 3m`) instead of the same timestamp twice",
+      "lines": [
+        8580
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 2171,
+      "id": "CC-212-c473e04e83",
+      "version": "2.1.212",
+      "official": "Changed agent view / `claude agents --json`: sessions waiting on a sandbox, MCP-input, or managed-settings prompt now show as \"Needs input\" instead of \"Working\"",
+      "lines": [
+        8428
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 3083,
+      "id": "CC-257-c631f1c2cf",
+      "version": "2.1.257",
+      "official": "Fixed a background session's `state.json` `detail` repeating its own dispatch prompt after a scheduled wake-up",
+      "lines": [
+        7280
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 3084,
+      "id": "CC-257-a4371c58e8",
+      "version": "2.1.257",
+      "official": "Fixed `claude agents` keeping a background session you re-prompted buried in Completed after it finished again; Completed now orders by the latest finish",
+      "lines": [
+        7281
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 3091,
+      "id": "CC-257-eac29ef5fd",
+      "version": "2.1.257",
+      "official": "Fixed `claude agents` not saying that a background session is waiting for you to approve a message from another session, or who sent it",
+      "lines": [
+        7288
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 4732,
+      "id": "CC-287-0ff59164fe",
+      "version": "2.1.287",
+      "official": "Fixed `claude agents` sometimes not showing the permission prompt a background session is waiting on",
+      "lines": [
+        5394
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 4958,
+      "id": "CC-290-b5b7f99dd3",
+      "version": "2.1.290",
+      "official": "Fixed agent view losing a background session's `/loop` run count, countdown and live status line after the session enters a worktree that it creates",
+      "lines": [
+        5093
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 4975,
+      "id": "CC-290-bad2d32fb6",
+      "version": "2.1.290",
+      "official": "Fixed agent view's `/loop` run count freezing and its countdown disappearing after `/clear`; the count now restarts with the new conversation",
+      "lines": [
+        5110
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 5192,
+      "id": "CC-293-32bac937a9",
+      "version": "2.1.293",
+      "official": "Fixed the agents view briefly replacing the session list with placeholder rows when the sessions folder could not be read (for example, too many open files)",
+      "lines": [
+        4912
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 6828,
+      "id": "CC-323-8cf5004506",
+      "version": "2.1.323",
+      "official": "Fixed `claude agents` showing a status from an earlier turn after a session resumes",
+      "lines": [
+        3056
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 6833,
+      "id": "CC-323-44c51d3162",
+      "version": "2.1.323",
+      "official": "Fixed false \"needs input\" notifications in `claude agents` after replying to a blocked session, and repeated ones after a background turn ended with no text and only basic tools such as Bash or Read",
+      "lines": [
+        3061
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 8655,
+      "id": "CC-334-96f910d3a1",
+      "version": "2.1.334",
+      "official": "Fixed an agents view row going back to \"needs input\" when a suggested reply was saved while its question was being answered",
+      "lines": [
+        1036
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 8660,
+      "id": "CC-334-8c5e438eb1",
+      "version": "2.1.334",
+      "official": "Fixed a background session's status being undone by a `/clear` or `/cd` saved at the same moment",
+      "lines": [
+        1041
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表状态、分组与通知"
+    },
+    {
+      "row": 1258,
+      "id": "CC-153-0501707a5c",
+      "version": "2.1.153",
+      "official": "`claude agents`: PR column now shows `PR #N` for a single PR or `N PRs` for multiple",
+      "lines": [
+        9424
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业名称、摘要及合并请求关联"
+    },
+    {
+      "row": 1285,
+      "id": "CC-153-9b88f58cb8",
+      "version": "2.1.153",
+      "official": "Fixed `/rename` in background sessions not updating the session banner immediately",
+      "lines": [
+        9451
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业名称、摘要及合并请求关联"
+    },
+    {
+      "row": 1132,
+      "id": "CC-144-1f2063b86f",
+      "version": "2.1.144",
+      "official": "`claude agents`: renaming a background session with Ctrl+R now updates the attached session's banner immediately",
+      "lines": [
+        9632
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业名称、摘要及合并请求关联"
+    },
+    {
+      "row": 1580,
+      "id": "CC-176-3998fdc8d1",
+      "version": "2.1.176",
+      "official": "Fixed background agent search by PR URL: PRs opened during scheduled wakeups or while a job was blocked now appear in `claude agents` search",
+      "lines": [
+        9071
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业名称、摘要及合并请求关联"
+    },
+    {
+      "row": 1582,
+      "id": "CC-176-4fc5db0971",
+      "version": "2.1.176",
+      "official": "Fixed `claude --bg -cn <name>` not seeding the session name",
+      "lines": [
+        9073
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业名称、摘要及合并请求关联"
+    },
+    {
+      "row": 1688,
+      "id": "CC-186-440e0bbd07",
+      "version": "2.1.186",
+      "official": "Fixed background session recaps being duplicated; the agent's own end-of-turn summary now shows as the recap line",
+      "lines": [
+        8926
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业名称、摘要及合并请求关联"
+    },
+    {
+      "row": 1785,
+      "id": "CC-196-984a4adbeb",
+      "version": "2.1.196",
+      "official": "Fixed duplicate recap lines after a background session's turn: a schema-rejected StructuredOutput attempt no longer renders alongside its retry",
+      "lines": [
+        8808
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业名称、摘要及合并请求关联"
+    },
+    {
+      "row": 1863,
+      "id": "CC-199-62eba0208b",
+      "version": "2.1.199",
+      "official": "`claude agents` session rows now show pull-request links as bare `#N` without the redundant \"PR\" label",
+      "lines": [
+        8758
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业名称、摘要及合并请求关联"
+    },
+    {
+      "row": 1885,
+      "id": "CC-202-3a1aa94ba1",
+      "version": "2.1.202",
+      "official": "Fixed `/rename` on background sessions being reverted when the job restarts, which broke addressing the session by its new name",
+      "lines": [
+        8693
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业名称、摘要及合并请求关联"
+    },
+    {
+      "row": 1956,
+      "id": "CC-205-e916586976",
+      "version": "2.1.205",
+      "official": "Improved agent view: sessions that edit, merge, comment on, or push to an existing PR now link it in `claude agents`",
+      "lines": [
+        8638
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业名称、摘要及合并请求关联"
+    },
+    {
+      "row": 1998,
+      "id": "CC-207-112b26a132",
+      "version": "2.1.207",
+      "official": "Fixed background sessions auto-named by accepting a plan not showing that name on their agent-view row",
+      "lines": [
+        8573
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业名称、摘要及合并请求关联"
+    },
+    {
+      "row": 2110,
+      "id": "CC-211-a5feaf2041",
+      "version": "2.1.211",
+      "official": "Fixed background session titles in the agents view showing the naming model's refusal text when the prompt contains a link",
+      "lines": [
+        8455
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业名称、摘要及合并请求关联"
+    },
+    {
+      "row": 2164,
+      "id": "CC-212-4d026fe9bc",
+      "version": "2.1.212",
+      "official": "Changed `/fork` to name the copy after your prompt when the session has no title, so the row is recognizable in the agent view",
+      "lines": [
+        8421
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业名称、摘要及合并请求关联"
+    },
+    {
+      "row": 5600,
+      "id": "CC-300-3a224ec55d",
+      "version": "2.1.300",
+      "official": "Fixed `claude agents` not refreshing any pull request's status when the data for one of them came back incomplete",
+      "lines": [
+        4380
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台作业名称、摘要及合并请求关联"
+    },
+    {
+      "row": 1257,
+      "id": "CC-153-ff3ed0c6cc",
+      "version": "2.1.153",
+      "official": "`claude agents`: autocomplete in the dispatch input now suggests native slash commands and bundled skills, not just project skills",
+      "lines": [
+        9423
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 1361,
+      "id": "CC-157-a4ed206af0",
+      "version": "2.1.157",
+      "official": "`claude agents`: slash-command autocomplete in the dispatch input now matches substrings",
+      "lines": [
+        9359
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 1434,
+      "id": "CC-162-0e2e3eefdc",
+      "version": "2.1.162",
+      "official": "Fixed `claude agents` Ctrl+V image paste doing nothing in the dispatch input and the session reply box; pasting with no image now shows a hint",
+      "lines": [
+        9255
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 1474,
+      "id": "CC-166-58553267a7",
+      "version": "2.1.166",
+      "official": "`claude agents`: typing a URL into the list now filters to the session whose first prompt contained it",
+      "lines": [
+        9192
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 1530,
+      "id": "CC-172-7777140fd3",
+      "version": "2.1.172",
+      "official": "Fixed `/model` suggestions in the `claude agents` dispatch input rendering with a misleading slash prefix and showing models disabled for your org",
+      "lines": [
+        9117
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 1700,
+      "id": "CC-186-a90e76b8ec",
+      "version": "2.1.186",
+      "official": "Fixed mouse-selected text staying highlighted after deleting it in `claude agents`",
+      "lines": [
+        8938
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 1739,
+      "id": "CC-191-721f379a89",
+      "version": "2.1.191",
+      "official": "Fixed `claude agents` job rows showing full filesystem paths for pasted images instead of the `[Image #N]` placeholder",
+      "lines": [
+        8872
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 1915,
+      "id": "CC-203-3914e8474d",
+      "version": "2.1.203",
+      "official": "Fixed the `claude agents` composer discarding your typed message when a slash command isn't available there",
+      "lines": [
+        8665
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 1923,
+      "id": "CC-203-fefdc14f7f",
+      "version": "2.1.203",
+      "official": "Fixed the `@` directory picker in `claude agents` not showing registered git worktrees",
+      "lines": [
+        8673
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 2004,
+      "id": "CC-207-3a90e54b34",
+      "version": "2.1.207",
+      "official": "Improved agent view: pasting the same text again now expands the collapsed `[Pasted text #N]` placeholder instead of adding a second one",
+      "lines": [
+        8579
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 2037,
+      "id": "CC-208-48eccdf40b",
+      "version": "2.1.208",
+      "official": "Fixed a memory leak in the agent view where pasted images were retained for the screen's lifetime after sending peek replies",
+      "lines": [
+        8541
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 2990,
+      "id": "CC-248-e1f50eeb7b",
+      "version": "2.1.248",
+      "official": "Changed shift+enter in the agent view dispatch input to insert a newline (matching the prompt); ctrl+enter now dispatches and attaches",
+      "lines": [
+        7503
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 3079,
+      "id": "CC-257-025503dc3c",
+      "version": "2.1.257",
+      "official": "Fixed sessions dispatched from an agent view opened with `←` always starting in the original session's permission mode, overriding the target directory's `defaultMode` and the agent's `permissionMode`",
+      "lines": [
+        7276
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 3412,
+      "id": "CC-267-c3f456043d",
+      "version": "2.1.267",
+      "official": "Fixed `claude agents` `@` directory menu not listing repositories created after the session started",
+      "lines": [
+        6982
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 3950,
+      "id": "CC-277-ade0d5c253",
+      "version": "2.1.277",
+      "official": "Fixed typed or pasted text occasionally coming out scrambled in the `claude agents` dispatch input during key repeat or very fast input",
+      "lines": [
+        6329
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 4699,
+      "id": "CC-287-7b32954a69",
+      "version": "2.1.287",
+      "official": "Added an `n:<text>` filter to the agents view that matches session names and tasks; a filter now shows matches in collapsed sections and Enter opens the first match",
+      "lines": [
+        5361
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 4804,
+      "id": "CC-288-60f5239884",
+      "version": "2.1.288",
+      "official": "Added Ctrl+F to find a session by name and Alt+↑/↓ to jump between groups in the agents view; both, and rename, can be rebound in keybindings.json",
+      "lines": [
+        5272
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 4876,
+      "id": "CC-288-a4efbaef51",
+      "version": "2.1.288",
+      "official": "Changed the agents view `n:` filter (and Ctrl+F search) so Enter opens the session whose name matches best instead of the top row",
+      "lines": [
+        5344
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 6085,
+      "id": "CC-312-ca3ef491de",
+      "version": "2.1.312",
+      "official": "Fixed agent view restoring input text on the next launch after it was cleared with Ctrl+C just before exiting",
+      "lines": [
+        3832
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 6470,
+      "id": "CC-319-1f6e4e01b4",
+      "version": "2.1.319",
+      "official": "Fixed agent view removing a draft saved by another agent view in the same directory when exiting",
+      "lines": [
+        3379
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 6471,
+      "id": "CC-319-f7f898603d",
+      "version": "2.1.319",
+      "official": "Fixed a case where agent view came back with another agent view's input text after restarting itself for an update",
+      "lines": [
+        3380
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 6605,
+      "id": "CC-321-a5c6b7b9c9",
+      "version": "2.1.321",
+      "official": "Fixed agent view erasing another agent view's saved input text when it restarted for an update with nothing typed",
+      "lines": [
+        3253
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 6830,
+      "id": "CC-323-f8519a5012",
+      "version": "2.1.323",
+      "official": "Fixed `claude agents` losing a typed prompt: Esc now needs a second press to clear it, and ctrl+y restores it",
+      "lines": [
+        3058
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发面板输入、补全与草稿"
+    },
+    {
+      "row": 988,
+      "id": "CC-141-d8432f5177",
+      "version": "2.1.141",
+      "official": "Fixed `claude agents` opening a crashed session firing redundant dispatches when the working directory was deleted",
+      "lines": [
+        9722
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 1281,
+      "id": "CC-153-de4b46e5d3",
+      "version": "2.1.153",
+      "official": "Fixed the IME candidate window appearing at the bottom of the screen instead of next to the input caret in attached background sessions on Windows",
+      "lines": [
+        9447
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 1345,
+      "id": "CC-157-5be823d5c8",
+      "version": "2.1.157",
+      "official": "Fixed `claude agents` pressing Esc not cancelling a slow \"opening…\", leaving the list unresponsive",
+      "lines": [
+        9343
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 1517,
+      "id": "CC-169-77d05a66b9",
+      "version": "2.1.169",
+      "official": "Added a tip suggesting `claude agents` when running multiple concurrent sessions",
+      "lines": [
+        9174
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 1610,
+      "id": "CC-178-144d2bfd34",
+      "version": "2.1.178",
+      "official": "Fixed statusline links with custom URI schemes (e.g. `vscode://`) not opening when clicked in `claude agents`",
+      "lines": [
+        9052
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 1787,
+      "id": "CC-196-01c3e30661",
+      "version": "2.1.196",
+      "official": "Fixed multiple `claude agents` side panel issues: keyboard focus getting stuck when opening an agent, background jobs losing their subagent types on every open, and sessions showing incorrect status while actively running",
+      "lines": [
+        8810
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 1857,
+      "id": "CC-199-52bc7349d8",
+      "version": "2.1.199",
+      "official": "Fixed backgrounding a session with `←` or `/background` dropping its `/color` from the agent view row",
+      "lines": [
+        8752
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 1935,
+      "id": "CC-203-27e40599b4",
+      "version": "2.1.203",
+      "official": "Removed a redundant navigation hint from the `claude agents` footer",
+      "lines": [
+        8685
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 2074,
+      "id": "CC-210-31563bc94a",
+      "version": "2.1.210",
+      "official": "Fixed pressing ← to open the agents view dropping the task tracker when returning to the session",
+      "lines": [
+        8492
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 2087,
+      "id": "CC-210-08de290e6c",
+      "version": "2.1.210",
+      "official": "Agent view: the session you pressed ← from stays visibly marked even after mouse hover or arrow keys move the selection",
+      "lines": [
+        8505
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 2274,
+      "id": "CC-217-4671643e32",
+      "version": "2.1.217",
+      "official": "Fixed the transcript preview sitting flush against the input area when attaching to a starting background session; it now leaves the same one-line gap as the live layout, so the transcript no longer shifts when the session takes over",
+      "lines": [
+        8276
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 2882,
+      "id": "CC-246-ab20939197",
+      "version": "2.1.246",
+      "official": "Fixed the status line's cost and duration resetting to zero after navigating to the agents view and back",
+      "lines": [
+        7577
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 4036,
+      "id": "CC-280-ca4027d03f",
+      "version": "2.1.280",
+      "official": "Fixed `claude agents` showing a blank, unresponsive screen instead of an error when the temp directory is full, not writable or owned by another user",
+      "lines": [
+        6213
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 4737,
+      "id": "CC-287-e3d17c3653",
+      "version": "2.1.287",
+      "official": "Fixed times in `claude agents` changing every second in screen reader mode; they now change at most every 10 seconds",
+      "lines": [
+        5399
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 4957,
+      "id": "CC-290-0c784f648d",
+      "version": "2.1.290",
+      "official": "Fixed Esc in the agents view confirming \"Press enter again to restart this session — it isn't responding\"; Esc now just reopens the session",
+      "lines": [
+        5092
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 4964,
+      "id": "CC-290-8fd2eba5f3",
+      "version": "2.1.290",
+      "official": "Fixed repeated Ctrl+X in the agents view deleting the whole next section after the bottom session of a section was deleted",
+      "lines": [
+        5099
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 4969,
+      "id": "CC-290-5b24599006",
+      "version": "2.1.290",
+      "official": "Fixed Esc after an `n:` or Ctrl+F search in the agents view moving focus to a section header, where Ctrl+X twice would delete every session in the section",
+      "lines": [
+        5104
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 4974,
+      "id": "CC-290-b84b420ab3",
+      "version": "2.1.290",
+      "official": "Fixed Esc confirming agent view's \"Press enter again to restart this session fresh\" prompt",
+      "lines": [
+        5109
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 5421,
+      "id": "CC-299-6d3136a935",
+      "version": "2.1.299",
+      "official": "Added a \"safe mode\" line to the agents view peek panel for background sessions started with `--safe-mode`",
+      "lines": [
+        4468
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 5732,
+      "id": "CC-302-79fc97fff6",
+      "version": "2.1.302",
+      "official": "Fixed rows in the agents view staying blank after moving down a long list or folding a section",
+      "lines": [
+        4262
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 6472,
+      "id": "CC-319-b88d47c174",
+      "version": "2.1.319",
+      "official": "Fixed the agents view preview cutting off long commands, results and status lines without an ellipsis, and dropping `**`, backticks and tags from commands waiting for approval",
+      "lines": [
+        3381
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 6591,
+      "id": "CC-321-5e19efeb0f",
+      "version": "2.1.321",
+      "official": "Fixed screen reader mode turning off when you return to a conversation from agent view",
+      "lines": [
+        3239
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 7344,
+      "id": "CC-326-e0e0df9ffb",
+      "version": "2.1.326",
+      "official": "Improved the pickers in agent view to take Home, End and paging",
+      "lines": [
+        2661
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 8371,
+      "id": "CC-333-9ce0fff34d",
+      "version": "2.1.333",
+      "official": "Fixed slow typing in the agents view when listed sessions were started with very long prompts",
+      "lines": [
+        1298
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 9083,
+      "id": "CC-337-e46a4641ad",
+      "version": "2.1.337",
+      "official": "Fixed messages from before a compaction disappearing in fullscreen mode after returning from the agents view, using `/tui` or resuming a session",
+      "lines": [
+        532
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表的焦点、导航和渲染"
+    },
+    {
+      "row": 1073,
+      "id": "CC-143-e9caf625d9",
+      "version": "2.1.143",
+      "official": "Fixed deleting a session from agent view not removing its transcript file",
+      "lines": [
+        9659
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表作业移除及确认"
+    },
+    {
+      "row": 1987,
+      "id": "CC-206-81091017d9",
+      "version": "2.1.206",
+      "official": "Changed agents view: Ctrl+X now permanently removes a completed session, and sessions no longer render twice; deleted background jobs stay deleted",
+      "lines": [
+        8616
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表作业移除及确认"
+    },
+    {
+      "row": 6892,
+      "id": "CC-323-488c7e2533",
+      "version": "2.1.323",
+      "official": "Changed `claude rm` and the agents view to say a session is removed from the list, not deleted; `claude rm` help says the conversation is kept and `claude --resume` lists it",
+      "lines": [
+        3120
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台列表作业移除及确认"
+    },
+    {
+      "row": 1276,
+      "id": "CC-153-a29f611d52",
+      "version": "2.1.153",
+      "official": "Fixed `/btw` keyboard shortcuts becoming unresponsive in background sessions while a task is running",
+      "lines": [
+        9442
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发和附着时的交互命令、批准和回复"
+    },
+    {
+      "row": 1721,
+      "id": "CC-187-750ed287a1",
+      "version": "2.1.187",
+      "official": "Fixed channel connections dropping after navigating to the agents view and back, and after `/bg`, `/tui`, or `/update`",
+      "lines": [
+        8902
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发和附着时的交互命令、批准和回复"
+    },
+    {
+      "row": 1738,
+      "id": "CC-191-2a7df05051",
+      "version": "2.1.191",
+      "official": "Fixed `claude agents` sending builtin slash commands like `/usage` to background sessions as prompt text instead of showing a hint",
+      "lines": [
+        8871
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发和附着时的交互命令、批准和回复"
+    },
+    {
+      "row": 2052,
+      "id": "CC-208-a980eac89c",
+      "version": "2.1.208",
+      "official": "`/install-github-app` and the `/mcp` settings menu no longer open in background sessions",
+      "lines": [
+        8556
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发和附着时的交互命令、批准和回复"
+    },
+    {
+      "row": 2056,
+      "id": "CC-209-0943f140f6",
+      "version": "2.1.209",
+      "official": "Fixed /model and other dialogs being blocked in `claude agents` background sessions (reverts an overly broad guard)",
+      "lines": [
+        8510
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发和附着时的交互命令、批准和回复"
+    },
+    {
+      "row": 2131,
+      "id": "CC-212-59a13e8a20",
+      "version": "2.1.212",
+      "official": "Typing `/resume` in the agent view now opens a picker of past sessions — including sessions deleted from the list — and resumes your pick as a background session",
+      "lines": [
+        8388
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发和附着时的交互命令、批准和回复"
+    },
+    {
+      "row": 2205,
+      "id": "CC-214-40b9df0b5f",
+      "version": "2.1.214",
+      "official": "Fixed `/install-github-app` and the `/mcp` settings menu being blocked in agent-view sessions — they're now refused only in background sessions with no terminal attached",
+      "lines": [
+        8364
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发和附着时的交互命令、批准和回复"
+    },
+    {
+      "row": 2257,
+      "id": "CC-216-e0128d65e1",
+      "version": "2.1.216",
+      "official": "Background sessions: `/mcp` and `/install-github-app` now park a \"needs input\" request in the agent view when no client is attached",
+      "lines": [
+        8322
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发和附着时的交互命令、批准和回复"
+    },
+    {
+      "row": 4776,
+      "id": "CC-287-86c21c0c34",
+      "version": "2.1.287",
+      "official": "Changed replies from `claude agents` to arrive as queued messages; slash commands other than `/stop` sent while a turn is running now run when it ends",
+      "lines": [
+        5438
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发和附着时的交互命令、批准和回复"
+    },
+    {
+      "row": 5064,
+      "id": "CC-290-cd00d6d6f4",
+      "version": "2.1.290",
+      "official": "Changed `/model`, `/effort` and `/rename` sent from `claude agents` to a busy background session to apply right away, without a confirmation, instead of when the turn ends",
+      "lines": [
+        5199
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发和附着时的交互命令、批准和回复"
+    },
+    {
+      "row": 5420,
+      "id": "CC-299-63ed8be83f",
+      "version": "2.1.299",
+      "official": "Added `/effort` and `/fast` in agent view to set what new sessions start with; a bare `/model`, `/effort` or `/fast` there now opens a picker",
+      "lines": [
+        4467
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发和附着时的交互命令、批准和回复"
+    },
+    {
+      "row": 6469,
+      "id": "CC-319-7171792232",
+      "version": "2.1.319",
+      "official": "Fixed the agents view appearing to send a reply to a background session waiting on a permission prompt; the reply now stays in the box with a hint to open the session and answer",
+      "lines": [
+        3378
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发和附着时的交互命令、批准和回复"
+    },
+    {
+      "row": 9357,
+      "id": "CC-341-478e400e47",
+      "version": "2.1.341",
+      "official": "Fixed the agents view forgetting your `/model`, `/effort` and `/fast` choices for new sessions after an update",
+      "lines": [
+        219
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发和附着时的交互命令、批准和回复"
+    },
+    {
+      "row": 9449,
+      "id": "CC-345-3f03259529",
+      "version": "2.1.345",
+      "official": "Fixed `/stop` typed in `claude agents` starting a new session; it now tells you to open the session you mean and run `/stop` there",
+      "lines": [
+        122
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "派发和附着时的交互命令、批准和回复"
+    },
+    {
+      "row": 986,
+      "id": "CC-141-a375374d61",
+      "version": "2.1.141",
+      "official": "Fixed `claude daemon status` and `/doctor` on Windows throwing when the daemon pipe key file is locked or unreadable — now shows the underlying error instead of an opaque failure",
+      "lines": [
+        9720
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "附着终端、日志及键鼠状态"
+    },
+    {
+      "row": 1117,
+      "id": "CC-144-27a388abf5",
+      "version": "2.1.144",
+      "official": "Fixed scrolling in attached background sessions on Windows — PgUp/PgDn, mouse wheel, and Ctrl+O transcript navigation now work",
+      "lines": [
+        9617
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "附着终端、日志及键鼠状态"
+    },
+    {
+      "row": 1118,
+      "id": "CC-144-04a8d7ea1f",
+      "version": "2.1.144",
+      "official": "Fixed a crash when closing the terminal while attached to a background session",
+      "lines": [
+        9618
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "附着终端、日志及键鼠状态"
+    },
+    {
+      "row": 1528,
+      "id": "CC-172-a19c9e5556",
+      "version": "2.1.172",
+      "official": "Fixed background-session attach failing with EAUTH for sessions started on an older version after the daemon auto-updated",
+      "lines": [
+        9115
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "附着终端、日志及键鼠状态"
+    },
+    {
+      "row": 1587,
+      "id": "CC-176-5782458fee",
+      "version": "2.1.176",
+      "official": "Background sessions now show clearer guidance when a window left open across an auto-update can't submit a reply, and `claude daemon status` explains version-skew behavior",
+      "lines": [
+        9078
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "附着终端、日志及键鼠状态"
+    },
+    {
+      "row": 1849,
+      "id": "CC-199-36dce64a70",
+      "version": "2.1.199",
+      "official": "Fixed background sessions on memory-starved machines showing a generic error — they now indicate low memory and suggest freeing resources",
+      "lines": [
+        8744
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "附着终端、日志及键鼠状态"
+    },
+    {
+      "row": 1920,
+      "id": "CC-203-5686fa565d",
+      "version": "2.1.203",
+      "official": "Fixed attached background sessions ignoring `CLAUDE_CODE_DISABLE_MOUSE` and `CLAUDE_CODE_DISABLE_MOUSE_CLICKS` opt-outs",
+      "lines": [
+        8670
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "附着终端、日志及键鼠状态"
+    },
+    {
+      "row": 1927,
+      "id": "CC-203-2a55f25627",
+      "version": "2.1.203",
+      "official": "Fixed literal `^[[I` / `^[[O` escape codes being printed when reattaching to a background session",
+      "lines": [
+        8677
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "附着终端、日志及键鼠状态"
+    },
+    {
+      "row": 2972,
+      "id": "CC-248-f898db86ff",
+      "version": "2.1.248",
+      "official": "Fixed `claude logs` leaving mouse tracking, bracketed paste and the alternate screen switched on in the terminal it was run from",
+      "lines": [
+        7485
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "附着终端、日志及键鼠状态"
+    },
+    {
+      "row": 3027,
+      "id": "CC-251-72488546cc",
+      "version": "2.1.251",
+      "official": "Fixed Ctrl+G failing with \"Emacs quit unexpectedly\" in background sessions for editors that open `/dev/tty`, such as `emacs -nw` and `micro`",
+      "lines": [
+        7413
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "附着终端、日志及键鼠状态"
+    },
+    {
+      "row": 3651,
+      "id": "CC-271-c34d92409c",
+      "version": "2.1.271",
+      "official": "Fixed Delete in st and Alt+arrow keys in rxvt-unicode not working in attached background sessions",
+      "lines": [
+        6709
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "附着终端、日志及键鼠状态"
+    },
+    {
+      "row": 4937,
+      "id": "CC-290-d5c305c8c5",
+      "version": "2.1.290",
+      "official": "Fixed the background daemon's log passing terminal control characters to the screen under `claude daemon run` and `claude daemon logs`; they now show as `\\uXXXX` escapes",
+      "lines": [
+        5072
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "附着终端、日志及键鼠状态"
+    },
+    {
+      "row": 5053,
+      "id": "CC-290-473e784f73",
+      "version": "2.1.290",
+      "official": "Changed the background daemon's log to write a multi-line message as one JSON-quoted line",
+      "lines": [
+        5188
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "附着终端、日志及键鼠状态"
+    },
+    {
+      "row": 6032,
+      "id": "CC-311-5591e0f053",
+      "version": "2.1.311",
+      "official": "Fixed status line links staying plain text in background sessions after you open them from a terminal that supports links",
+      "lines": [
+        3907
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "附着终端、日志及键鼠状态"
+    },
+    {
+      "row": 7267,
+      "id": "CC-326-4df7e2fd03",
+      "version": "2.1.326",
+      "official": "Fixed `claude logs` painting over and mixing with what was already in the terminal",
+      "lines": [
+        2584
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "附着终端、日志及键鼠状态"
+    },
+    {
+      "row": 7927,
+      "id": "CC-330-bbba203bdb",
+      "version": "2.1.330",
+      "official": "Fixed `claude daemon logs` never exiting inside a git repository when there is no log file",
+      "lines": [
+        1836
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "附着终端、日志及键鼠状态"
+    },
+    {
+      "row": 8447,
+      "id": "CC-333-6a6e4ba9b7",
+      "version": "2.1.333",
+      "official": "Improved background session start-up failures: `daemon.log` now shows the start of the error on macOS and Linux, and a macOS folder refusal points to Privacy & Security",
+      "lines": [
+        1375
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "附着终端、日志及键鼠状态"
+    },
+    {
+      "row": 9368,
+      "id": "CC-341-2b1d1e2a7e",
+      "version": "2.1.341",
+      "official": "Fixed the terminal being left unusable when `claude attach` is killed, and the keyboard staying stuck after another program exits; pressing Enter now brings it back",
+      "lines": [
+        230
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "附着终端、日志及键鼠状态"
+    },
+    {
+      "row": 1131,
+      "id": "CC-144-e4b375051c",
+      "version": "2.1.144",
+      "official": "`claude --bg --name <label>` now echoes the name in the post-spawn confirmation",
+      "lines": [
+        9631
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台命令分派、参数与帮助"
+    },
+    {
+      "row": 1726,
+      "id": "CC-187-ff70c058e9",
+      "version": "2.1.187",
+      "official": "Fixed `claude --help` not listing the `--bg`/`--background` flag",
+      "lines": [
+        8907
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台命令分派、参数与帮助"
+    },
+    {
+      "row": 1826,
+      "id": "CC-198-e5365a4d5b",
+      "version": "2.1.198",
+      "official": "Fixed `claude --bg` silently creating an unattachable session when combined with `--print`/`-p`; the conflicting flags are now rejected up front",
+      "lines": [
+        8781
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台命令分派、参数与帮助"
+    },
+    {
+      "row": 1854,
+      "id": "CC-199-8df4a56cc5",
+      "version": "2.1.199",
+      "official": "Fixed `claude --dangerously-skip-permissions daemon <subcommand>` being treated as a chat prompt instead of running the subcommand",
+      "lines": [
+        8749
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台命令分派、参数与帮助"
+    },
+    {
+      "row": 2999,
+      "id": "CC-251-79ea5f09da",
+      "version": "2.1.251",
+      "official": "Added `attach`, `logs`, `stop`, `respawn`, and `rm` to `claude --help`; the `--resume` message for a running background session now names the exact `claude attach <id>` command",
+      "lines": [
+        7385
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台命令分派、参数与帮助"
+    },
+    {
+      "row": 4549,
+      "id": "CC-285-15bb28cafc",
+      "version": "2.1.285",
+      "official": "Fixed `claude attach`, `logs`, `stop`, `respawn` and `rm` starting a new session with the command name as its prompt when options came before it, such as from a shell alias",
+      "lines": [
+        5617
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台命令分派、参数与帮助"
+    },
+    {
+      "row": 4916,
+      "id": "CC-290-52ca87b048",
+      "version": "2.1.290",
+      "official": "Added `claude attach <name>` and `claude logs <name>`: part of a session name works in place of the id",
+      "lines": [
+        5050
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台命令分派、参数与帮助"
+    },
+    {
+      "row": 5521,
+      "id": "CC-299-49ba549f95",
+      "version": "2.1.299",
+      "official": "Fixed `claude mcp add <name> -- <command> --background` being started as a background session",
+      "lines": [
+        4568
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台命令分派、参数与帮助"
+    },
+    {
+      "row": 5522,
+      "id": "CC-299-6b79cff883",
+      "version": "2.1.299",
+      "official": "Fixed a prompt or reply of `--bg` or `--background` to a background session being taken for the flag, which could start new sessions over and over instead of delivering it",
+      "lines": [
+        4569
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "后台命令分派、参数与帮助"
+    },
+    {
+      "row": 1812,
+      "id": "CC-198-6849d26c68",
+      "version": "2.1.198",
+      "official": "Background agents launched from `claude agents` now commit, push, and open a draft PR when they finish code work in a worktree, instead of stopping to ask",
+      "lines": [
+        8767
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "新后台分支与派发工作方式"
+    },
+    {
+      "row": 2126,
+      "id": "CC-212-6a419fa49a",
+      "version": "2.1.212",
+      "official": "`/fork` now copies your conversation into a new background session (its own row in `claude agents`) while you keep working; the in-session subagent it used to launch is now `/subtask`",
+      "lines": [
+        8383
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "新后台分支与派发工作方式"
+    },
+    {
+      "row": 2149,
+      "id": "CC-212-e52ff62846",
+      "version": "2.1.212",
+      "official": "Fixed background sessions created with `/fork` losing their live-parent protection after a state write failure",
+      "lines": [
+        8406
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "新后台分支与派发工作方式"
+    },
+    {
+      "row": 2250,
+      "id": "CC-216-5587b1d453",
+      "version": "2.1.216",
+      "official": "Improved the `/fork` confirmation to one line with the new session's name, `claude attach` id, and a note when the copy shares your checkout",
+      "lines": [
+        8315
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "新后台分支与派发工作方式"
+    },
+    {
+      "row": 2368,
+      "id": "CC-221-07f01507b0",
+      "version": "2.1.221",
+      "official": "Changed background sessions to commit and push to preserve work, open a draft PR only when the task calls for one, follow your CLAUDE.md git instructions, and always end by reporting where the work lives",
+      "lines": [
+        8178
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "新后台分支与派发工作方式"
+    },
+    {
+      "row": 2720,
+      "id": "CC-238-89566291ed",
+      "version": "2.1.238",
+      "official": "Fixed `ListAgents` and `SendMessage` exposing the idle worker that the agent view pre-warms for your next background session; it now appears only once a task claims it",
+      "lines": [
+        7775
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "新后台分支与派发工作方式"
+    },
+    {
+      "row": 3150,
+      "id": "CC-257-b6a21bb695",
+      "version": "2.1.257",
+      "official": "Improved `/fork` to keep the original conversation's prompt cache in the new background session: its worktree briefing now arrives as a message instead of a system-prompt change",
+      "lines": [
+        7347
+      ],
+      "status": "待迁移（第二批）",
+      "topic": "新后台分支与派发工作方式"
+    }
+  ],
+  "sessions": {
+    "346": {
+      "--help": {
+        "exit": 0,
+        "first": "Usage: claude [options] [command] [prompt]\n\nClaude Code - starts an interactive session by default, use -p/--print for\nnon-interactive output\n\nArguments:\n  prompt                                Your prompt\n\nOptions:\n  --add-dir <directories",
+        "relevant": [
+          "--agents <json-or-file>               JSON object defining custom agents, or",
+          "--bg, --background                    Start the session in the background and",
+          "description, or attach to an existing",
+          "cloud and background sessions): the",
+          "agents [options]                      Manage background agents",
+          "attach <id|name>                      Open a background session in this",
+          "`claude --bg` prints and `claude agents`",
+          "logs <id|name>                        Print a background session's recent",
+          "respawn [options] [id]                Restart a background session, or all of",
+          "stop|kill <id>                        Stop a background session. Its"
+        ]
+      },
+      "agents --help": {
+        "exit": 0,
+        "first": "Usage: claude agents [options]\n\nManage background agents\n\nOptions:\n  --add-dir <directory>                 Another directory Claude can access in\n                                        dispatched sessions (repeatable)\n  --agent <agent>    ",
+        "relevant": [
+          "Usage: claude agents [options]",
+          "background sessions",
+          "--cwd <path>                          Show only background sessions started"
+        ]
+      },
+      "daemon --help": {
+        "exit": 0,
+        "first": "Usage: claude daemon [subcommand] [options]\n\nService lifecycle:\n  run [json-path]   Run the supervisor in the foreground (default when piped)\n  status            Show daemon pid, version, uptime\n  logs              Tail the daemon log (ctrl",
+        "relevant": [
+          "Usage: claude daemon [subcommand] [options]",
+          "status            Show daemon pid, version, uptime",
+          "logs              Tail the daemon log (ctrl+c to stop)",
+          "stop              Shut down the supervisor and terminate background sessions",
+          "--any           also stop a transient (non-service) daemon",
+          "Service install is disabled in this version — the daemon runs on demand and",
+          "exits once no client is connected and no background session is running.",
+          "Idle background sessions usually stop after about an hour, or after up to 4",
+          "--json-path <p>   Config file (default: ~/.claude/daemon.json)",
+          "--log-file <p>    Log file (default: ~/.claude/daemon.log)"
+        ]
+      },
+      "--bg --help": {
+        "exit": 1,
+        "first": "Workspace not trusted. The home directory is trusted one session at a time — start this from an interactive terminal there, or from a project directory.",
+        "relevant": []
+      },
+      "attach --help": {
+        "exit": 0,
+        "first": "Usage: claude attach <id|name>\n\n  Open the background session in this terminal (← to return to agent view · ctrl+z to drop back to your shell). The session keeps running either way. Part of the session name works in place of the id. Put a n",
+        "relevant": [
+          "Usage: claude attach <id|name>",
+          "Open the background session in this terminal (← to return to agent view · ctrl+z to drop back to your shell). The session keeps running either way. Part of the session name works in place of the id. Put a name with spaces in quotes."
+        ]
+      }
+    },
+    "moss": {
+      "--help": {
+        "exit": 0,
+        "first": "Usage: moss [options] [command] [prompt]\n\nMoss - starts an interactive session by default, use -p/--print for\nnon-interactive output\n\nArguments:\n  prompt                                            Your prompt\n\nOptions:\n  --add-dir <director",
+        "relevant": [
+          "--agents <json>                                   JSON object defining custom agents (e.g. '{\"reviewer\": {\"description\": \"Reviews code\", \"prompt\": \"You are a code reviewer\"}}')",
+          "agents [options]                                  List configured agents"
+        ]
+      },
+      "agents --help": {
+        "exit": 0,
+        "first": "Usage: moss agents [options]\n\nList configured agents\n\nOptions:\n  -h, --help                   Display help for command\n  --setting-sources <sources>  Comma-separated list of setting sources to load\n                               (user, proj",
+        "relevant": [
+          "Usage: moss agents [options]"
+        ]
+      },
+      "daemon --help": {
+        "exit": 0,
+        "first": "Usage: moss [options] [command] [prompt]\n\nMoss - starts an interactive session by default, use -p/--print for\nnon-interactive output\n\nArguments:\n  prompt                                            Your prompt\n\nOptions:\n  --add-dir <director",
+        "relevant": [
+          "--agents <json>                                   JSON object defining custom agents (e.g. '{\"reviewer\": {\"description\": \"Reviews code\", \"prompt\": \"You are a code reviewer\"}}')",
+          "agents [options]                                  List configured agents"
+        ]
+      },
+      "--bg --help": {
+        "exit": 0,
+        "first": "Usage: moss [options] [command] [prompt]\n\nMoss - starts an interactive session by default, use -p/--print for\nnon-interactive output\n\nArguments:\n  prompt                                            Your prompt\n\nOptions:\n  --add-dir <director",
+        "relevant": [
+          "--agents <json>                                   JSON object defining custom agents (e.g. '{\"reviewer\": {\"description\": \"Reviews code\", \"prompt\": \"You are a code reviewer\"}}')",
+          "agents [options]                                  List configured agents"
+        ]
+      },
+      "attach --help": {
+        "exit": 0,
+        "first": "Usage: moss [options] [command] [prompt]\n\nMoss - starts an interactive session by default, use -p/--print for\nnon-interactive output\n\nArguments:\n  prompt                                            Your prompt\n\nOptions:\n  --add-dir <director",
+        "relevant": [
+          "--agents <json>                                   JSON object defining custom agents (e.g. '{\"reviewer\": {\"description\": \"Reviews code\", \"prompt\": \"You are a code reviewer\"}}')",
+          "agents [options]                                  List configured agents"
+        ]
+      }
+    },
+    "revision": "1ce40c8f",
+    "groups": {
+      "服务启动、冷启动及目录访问": [
+        964,
+        965,
+        1089,
+        1100,
+        1375,
+        1376,
+        1585,
+        2136,
+        2858,
+        2859,
+        3085,
+        3128,
+        6010,
+        6011,
+        6165,
+        8912,
+        9345
+      ],
+      "服务交接、锁和进程归属": [
+        1041,
+        1042,
+        1315,
+        1318,
+        1443,
+        1845,
+        1869,
+        1870,
+        1871,
+        1913,
+        2049,
+        2199,
+        2231,
+        3081,
+        3106,
+        3136,
+        5309,
+        5630,
+        5631,
+        7079,
+        8774
+      ],
+      "空闲回收、保活及定时唤醒": [
+        1033,
+        1316,
+        1344,
+        1347,
+        1799,
+        2200,
+        2962,
+        3358,
+        5058,
+        5063,
+        5107,
+        5263,
+        5325,
+        8433
+      ],
+      "会话工作进程重启与接管": [
+        1123,
+        1127,
+        1800,
+        1867,
+        1890,
+        1904,
+        1944,
+        2063,
+        2072,
+        2150,
+        3853,
+        3926,
+        4716,
+        4824,
+        6009,
+        6041,
+        9057,
+        9450
+      ],
+      "重启后的上下文、版本及恢复定位": [
+        1091,
+        1124,
+        1373,
+        1374,
+        1773,
+        1905,
+        1999,
+        2102,
+        2203,
+        2866,
+        2963,
+        2964,
+        3104,
+        3156,
+        3482,
+        9540
+      ],
+      "移交期间避免遗失、误发或重复执行": [
+        1275,
+        1435,
+        1436,
+        1847,
+        1868,
+        3092,
+        3120,
+        4548,
+        4970,
+        4980,
+        4983,
+        5375,
+        6023,
+        7096,
+        7940,
+        8807,
+        8890,
+        9095,
+        9303,
+        9344
+      ],
+      "后台作业的独立工作树、隔离与删除": [
+        1040,
+        1060,
+        1122,
+        1133,
+        1277,
+        1279,
+        1317,
+        1483,
+        1512,
+        1922,
+        2050,
+        2076,
+        2106,
+        2201,
+        2202,
+        2230,
+        2265,
+        2965,
+        2980,
+        3020,
+        3253,
+        3470,
+        6628,
+        7498,
+        9520
+      ],
+      "作业启动与唤醒时的信任和权限": [
+        1048,
+        1080,
+        1085,
+        1250,
+        1788,
+        2452,
+        2960,
+        2966,
+        4127,
+        4687,
+        4959,
+        5189,
+        5512,
+        6300,
+        6747,
+        7398,
+        7910
+      ],
+      "工作进程的提供方、凭据与选项传递": [
+        1062,
+        1511,
+        1557,
+        1583,
+        1602,
+        1907,
+        1919,
+        2105,
+        3021,
+        3034,
+        4032,
+        5255,
+        5496,
+        5746,
+        6489,
+        6832,
+        7021,
+        7078
+      ],
+      "后台列表状态、分组与通知": [
+        982,
+        1032,
+        1070,
+        1390,
+        1397,
+        1526,
+        1605,
+        1698,
+        1720,
+        1797,
+        1809,
+        1917,
+        1933,
+        1957,
+        2005,
+        2171,
+        3083,
+        3084,
+        3091,
+        4732,
+        4958,
+        4975,
+        5192,
+        6828,
+        6833,
+        8655,
+        8660
+      ],
+      "后台作业名称、摘要及合并请求关联": [
+        1258,
+        1285,
+        1132,
+        1580,
+        1582,
+        1688,
+        1785,
+        1863,
+        1885,
+        1956,
+        1998,
+        2110,
+        2164,
+        5600
+      ],
+      "派发面板输入、补全与草稿": [
+        1257,
+        1361,
+        1434,
+        1474,
+        1530,
+        1700,
+        1739,
+        1915,
+        1923,
+        2004,
+        2037,
+        2990,
+        3079,
+        3412,
+        3950,
+        4699,
+        4804,
+        4876,
+        6085,
+        6470,
+        6471,
+        6605,
+        6830
+      ],
+      "后台列表的焦点、导航和渲染": [
+        988,
+        1281,
+        1345,
+        1517,
+        1610,
+        1787,
+        1857,
+        1935,
+        2074,
+        2087,
+        2274,
+        2882,
+        4036,
+        4737,
+        4957,
+        4964,
+        4969,
+        4974,
+        5421,
+        5732,
+        6472,
+        6591,
+        7344,
+        8371,
+        9083
+      ],
+      "后台列表作业移除及确认": [
+        1073,
+        1987,
+        6892
+      ],
+      "派发和附着时的交互命令、批准和回复": [
+        1276,
+        1721,
+        1738,
+        2052,
+        2056,
+        2131,
+        2205,
+        2257,
+        4776,
+        5064,
+        5420,
+        6469,
+        9357,
+        9449
+      ],
+      "附着终端、日志及键鼠状态": [
+        986,
+        1117,
+        1118,
+        1528,
+        1587,
+        1849,
+        1920,
+        1927,
+        2972,
+        3027,
+        3651,
+        4937,
+        5053,
+        6032,
+        7267,
+        7927,
+        8447,
+        9368
+      ],
+      "后台命令分派、参数与帮助": [
+        1131,
+        1726,
+        1826,
+        1854,
+        2999,
+        4549,
+        4916,
+        5521,
+        5522
+      ],
+      "新后台分支与派发工作方式": [
+        1812,
+        2126,
+        2149,
+        2250,
+        2368,
+        2720,
+        3150
+      ]
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
