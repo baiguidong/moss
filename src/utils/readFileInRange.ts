@@ -39,8 +39,10 @@
 
 import { textFileEncoding } from './textFileEncoding.js'
 import { isUtf8 } from 'node:buffer'
-import { createReadStream, fstat } from 'fs'
-import { stat as fsStat, readFile } from 'fs/promises'
+import { constants, createReadStream, fstat } from 'fs'
+import { stat as fsStat, open, readFile } from 'fs/promises'
+import { Readable } from 'node:stream'
+import { setTimeout as delay } from 'node:timers/promises'
 import { utf8Prefix } from './boundedToolOutput.js'
 import { formatFileSize } from './format.js'
 
@@ -124,6 +126,7 @@ export async function readFileInRange(
     truncateOnByteLimit,
     options?.keepFirstLinePrefix ?? false,
     signal,
+    stats.isFIFO() && process.platform !== 'win32',
   )
 }
 
@@ -204,7 +207,7 @@ function readFileInRangeFast(
 // ---------------------------------------------------------------------------
 
 type StreamState = {
-  stream: ReturnType<typeof createReadStream>
+  stream: Readable
   offset: number
   endLine: number
   maxBytes: number | undefined
@@ -397,6 +400,48 @@ function streamOnEnd(this: StreamState): void {
   })
 }
 
+// An unconnected FIFO returns zero bytes. Once a writer connects, EAGAIN
+// means it has no data yet and a subsequent zero-byte read is a real EOF.
+async function* readPipe(path: string, onStat: (mtime: number) => void, signal?: AbortSignal) {
+  const handle = await open(path, constants.O_RDONLY | constants.O_NONBLOCK)
+  try {
+    const stats = await handle.stat()
+    onStat(stats.mtimeMs)
+    const deadline = performance.now() + 20_000
+    let connected = !stats.isFIFO()
+    let waits = 0
+    const buffer = Buffer.allocUnsafe(512 * 1024)
+    while (true) {
+      signal?.throwIfAborted()
+      let count: number
+      try {
+        count = (await handle.read(buffer, 0, buffer.length, null)).bytesRead
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== 'EAGAIN') throw error
+        connected = true
+        await delay(++waits > 30_000 ? 50 : 1, undefined, { signal })
+        continue
+      }
+      if (!count) {
+        if (connected) return
+        if (performance.now() >= deadline) {
+          throw new Error('Nothing is writing to this pipe. Check that the app serving it is running and unlocked.')
+        }
+        await delay(1, undefined, { signal })
+        continue
+      }
+      connected = true
+      waits = 0
+      yield Buffer.from(buffer.subarray(0, count))
+    }
+  } catch (error) {
+    signal?.throwIfAborted()
+    throw error
+  } finally {
+    await handle.close()
+  }
+}
+
 function readFileInRangeStreaming(
   filePath: string,
   offset: number,
@@ -405,10 +450,13 @@ function readFileInRangeStreaming(
   truncateOnByteLimit: boolean,
   keepFirstLinePrefix: boolean,
   signal?: AbortSignal,
+  pipe = false,
 ): Promise<ReadFileRangeResult> {
   return new Promise((resolve, reject) => {
     const state: StreamState = {
-      stream: createReadStream(filePath, {
+      stream: pipe ? Readable.from(readPipe(filePath, ms => state.resolveMtime(ms), signal), {
+        objectMode: false,
+      }) : createReadStream(filePath, {
         highWaterMark: 512 * 1024,
         ...(signal ? { signal } : undefined),
       }),
