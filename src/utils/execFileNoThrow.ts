@@ -44,6 +44,7 @@ export function execFileNoThrow(
 }
 
 type ExecFileWithCwdOptions = {
+  extendEnv?: boolean
   abortSignal?: AbortSignal
   timeout?: number
   preserveOutputOnError?: boolean
@@ -95,6 +96,7 @@ export function execFileNoThrowWithCwd(
     preserveOutputOnError: finalPreserveOutput = true,
     cwd: finalCwd,
     env: finalEnv,
+    extendEnv = true,
     maxBuffer,
     shell,
     stdin: finalStdin,
@@ -113,6 +115,7 @@ export function execFileNoThrowWithCwd(
       timeout: finalTimeout,
       cwd: finalCwd,
       env: finalEnv,
+      extendEnv,
       shell,
       stdin: finalStdin,
       input: finalInput,

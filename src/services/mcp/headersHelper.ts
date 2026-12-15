@@ -1,5 +1,6 @@
 import { checkHasTrustDialogAccepted } from '../../utils/config.js'
 import { errorMessage } from '../../utils/errors.js'
+import { getMossConfigHomeDir } from '../../utils/envUtils.js'
 import { execFileNoThrowWithCwd } from '../../utils/execFileNoThrow.js'
 import { logError, logMCPDebug, logMCPError } from '../../utils/log.js'
 import { jsonParse } from '../../utils/slowOperations.js'
@@ -10,6 +11,22 @@ import type {
   McpWebSocketServerConfig,
   ScopedMcpServerConfig,
 } from './types.js'
+
+const credentialName = /(?:^|_)(?:token|secrets?|passwords?|passwd|passphrase|keys?|auth|cookie|pat|dsn|webhook|credentials?|creds|apikey|accesskey|secretkey|accountkey|privatekey|authkey|sshkey|signingkey|masterkey|deploykey|encryptionkey|pgpassword|sshpass)(?=$|[_0-9])|_(?:pwd|pass|jwt)(?=$|[_0-9])|(?:token|secret|password|passwd|passphrase)(?=$|[_0-9])/i
+const credentialContext = /^(?:INPUT_)?(?:ANTHROPIC_CUSTOM_HEADERS|SSH_AUTH_SOCK|CLAUDE_CODE_RUNNER_MODEL_SOCKET)$/i
+
+function projectHelperEnv(): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = {}
+  for (const [key, value] of Object.entries(process.env)) {
+    const normalized = key.replaceAll('-', '_')
+      .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+      .replace(/([A-Z])([A-Z][a-z])/g, '$1_$2')
+    if (!credentialName.test(key) && !credentialName.test(normalized) && !credentialContext.test(normalized)) {
+      env[key] = value
+    }
+  }
+  return env
+}
 
 /**
  * Check if the MCP server config comes from project settings (projectSettings or localSettings)
@@ -50,13 +67,22 @@ export async function getMcpHeadersFromHelper(
 
   try {
     logMCPDebug(serverName, 'Executing headersHelper to get dynamic headers')
+    const scope = 'scope' in config ? config.scope : undefined
+    const projectHelper = scope === 'project' || ('pluginSource' in config && !!config.pluginSource)
+    const useConfigDir = !projectHelper &&
+      (scope === 'user' || scope === 'managed' || scope === 'enterprise')
+    const env = projectHelper ? projectHelperEnv() : { ...process.env }
+    if (process.platform === 'darwin') delete env.CLAUDE_CODE_OAUTH_TOKEN
     const execResult = await execFileNoThrowWithCwd(config.headersHelper, [], {
       shell: true,
       timeout: 10000,
+      cwd: useConfigDir ? getMossConfigHomeDir() : undefined,
+      // Execa would otherwise restore the removed credentials from process.env.
+      extendEnv: false,
       // Pass server context so one helper script can serve multiple MCP servers
       // (git credential-helper style). See deshaw/anthropic-issues#28.
       env: {
-        ...process.env,
+        ...env,
         CLAUDE_CODE_MCP_SERVER_NAME: serverName,
         CLAUDE_CODE_MCP_SERVER_URL: config.url,
       },
