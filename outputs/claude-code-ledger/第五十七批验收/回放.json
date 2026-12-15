@@ -1,0 +1,998 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 908,
+      "id": "CC-137-24134a8703",
+      "version": "2.1.137",
+      "official": "[VSCode] Fixed extension failing to activate on Windows",
+      "lines": [
+        9844
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展激活、升级或签名校验，Moss 桌面由 Electron 启动。"
+    },
+    {
+      "row": 7430,
+      "id": "CC-326-8ea9de2a67",
+      "version": "2.1.326",
+      "official": "[VSCode] Changed the text of extension errors in event listeners, views and activation to stay out of the editor's own error telemetry",
+      "lines": [
+        2747
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展激活、升级或签名校验，Moss 桌面由 Electron 启动。"
+    },
+    {
+      "row": 8702,
+      "id": "CC-334-de6f910823",
+      "version": "2.1.334",
+      "official": "[VSCode] Fixed the extension's background helper process counting as a session in the `claude_code.session.count` metric and admins' usage analytics",
+      "lines": [
+        1086
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展激活、升级或签名校验，Moss 桌面由 Electron 启动。"
+    },
+    {
+      "row": 8714,
+      "id": "CC-334-40142f9842",
+      "version": "2.1.334",
+      "official": "[VSCode] Fixed the extension not starting when a floating editor window was slow to reopen",
+      "lines": [
+        1098
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展激活、升级或签名校验，Moss 桌面由 Electron 启动。"
+    },
+    {
+      "row": 9030,
+      "id": "CC-336-306012cf57",
+      "version": "2.1.336",
+      "official": "[VSCode] Improved start-up on slower machines by starting a second Claude process less often, and, from the next update on, the first start after an extension update on macOS 14 and later",
+      "lines": [
+        779
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展激活、升级或签名校验，Moss 桌面由 Electron 启动。"
+    },
+    {
+      "row": 9247,
+      "id": "CC-339-b91d4e9945",
+      "version": "2.1.339",
+      "official": "[VSCode] Fixed most cases of Claude Code not starting when another extension uses the same command names",
+      "lines": [
+        454
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展激活、升级或签名校验，Moss 桌面由 Electron 启动。"
+    },
+    {
+      "row": 9271,
+      "id": "CC-339-5270b22b5c",
+      "version": "2.1.339",
+      "official": "[VSCode] Improved startup: the message box of a new or reopened session appears sooner while other extensions are starting",
+      "lines": [
+        478
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展激活、升级或签名校验，Moss 桌面由 Electron 启动。"
+    },
+    {
+      "row": 9335,
+      "id": "CC-340-36b11f7c6f",
+      "version": "2.1.340",
+      "official": "[VSCode] Improved how quickly Claude Code first starts after you install the extension, on macOS 14 or later",
+      "lines": [
+        350
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展激活、升级或签名校验，Moss 桌面由 Electron 启动。"
+    },
+    {
+      "row": 9583,
+      "id": "CC-346-aa193cf499",
+      "version": "2.1.346",
+      "official": "[VSCode] Fixed the extension being blocked as modified in Cursor when signature verification is on",
+      "lines": [
+        80
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展激活、升级或签名校验，Moss 桌面由 Electron 启动。"
+    },
+    {
+      "row": 4085,
+      "id": "CC-280-61dd1a682d",
+      "version": "2.1.280",
+      "official": "[VSCode] Fixed Claude Code never starting when the Python extension hangs while activating; it now starts after 60 seconds without the Python environment",
+      "lines": [
+        6262
+      ],
+      "status": "范围外",
+      "reason": "官方扩展与 Python 扩展的激活顺序或解释器发现。Moss 未使用该宿主事件。"
+    },
+    {
+      "row": 5585,
+      "id": "CC-299-c99074ebef",
+      "version": "2.1.299",
+      "official": "[VSCode] Improved startup time in workspaces without a Python environment by starting Claude while the Python extension loads",
+      "lines": [
+        4633
+      ],
+      "status": "范围外",
+      "reason": "官方扩展与 Python 扩展的激活顺序或解释器发现。Moss 未使用该宿主事件。"
+    },
+    {
+      "row": 8133,
+      "id": "CC-331-e4b5a6c5d4",
+      "version": "2.1.331",
+      "official": "[VSCode] Improved the time to the first reply in a new folder when the Python extension is installed and the folder has no Python",
+      "lines": [
+        1763
+      ],
+      "status": "范围外",
+      "reason": "官方扩展与 Python 扩展的激活顺序或解释器发现。Moss 未使用该宿主事件。"
+    },
+    {
+      "row": 2659,
+      "id": "CC-235-61f00ba67d",
+      "version": "2.1.235",
+      "official": "[VSCode] Fixed focus jumping between open Claude tabs on its own when a window with several Claude panels is restored or reloaded",
+      "lines": [
+        7849
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展重启、恢复编辑器面板或重载 Webview 特有的生命周期。"
+    },
+    {
+      "row": 3325,
+      "id": "CC-261-42d5de1a1e",
+      "version": "2.1.261",
+      "official": "[VSCode] Fixed the session tab's Rename box opening empty for a tab restored with the window; it now starts with the current name",
+      "lines": [
+        7130
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展重启、恢复编辑器面板或重载 Webview 特有的生命周期。"
+    },
+    {
+      "row": 3393,
+      "id": "CC-265-09c844e336",
+      "version": "2.1.265",
+      "official": "[VSCode] Fixed the sidebar chat coming back blank after Reload Window or a restart when the conversation had been open for more than 10 minutes",
+      "lines": [
+        7074
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展重启、恢复编辑器面板或重载 Webview 特有的生命周期。"
+    },
+    {
+      "row": 3594,
+      "id": "CC-269-2be1140881",
+      "version": "2.1.269",
+      "official": "[VSCode] Fixed restored Claude tabs not counting as open in the session list after a window reload until clicked, and their row opening a second tab",
+      "lines": [
+        6837
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展重启、恢复编辑器面板或重载 Webview 特有的生命周期。"
+    },
+    {
+      "row": 4481,
+      "id": "CC-284-78fc4715d1",
+      "version": "2.1.284",
+      "official": "[VSCode] Fixed Claude Code tabs that stopped responding after Restart Extensions: they now reopen on their conversation",
+      "lines": [
+        5777
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展重启、恢复编辑器面板或重载 Webview 特有的生命周期。"
+    },
+    {
+      "row": 4606,
+      "id": "CC-285-43543d3aa8",
+      "version": "2.1.285",
+      "official": "[VSCode] Fixed a Claude tab reloaded after an extension restart staying blank instead of saying how to recover",
+      "lines": [
+        5674
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展重启、恢复编辑器面板或重载 Webview 特有的生命周期。"
+    },
+    {
+      "row": 5900,
+      "id": "CC-307-9dfdc78889",
+      "version": "2.1.307",
+      "official": "[VSCode] Changed the \"still open somewhere else\" notice to also cover a Claude process left over from an extension restart, which usually ends on its own within about 10 minutes",
+      "lines": [
+        4110
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展重启、恢复编辑器面板或重载 Webview 特有的生命周期。"
+    },
+    {
+      "row": 5962,
+      "id": "CC-309-de4c41c5ae",
+      "version": "2.1.309",
+      "official": "[VSCode] Fixed the Claude panel staying blank after the editor cached an incomplete copy of its files; it now recovers by itself, or says what went wrong and how to fix it",
+      "lines": [
+        4045
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展重启、恢复编辑器面板或重载 Webview 特有的生命周期。"
+    },
+    {
+      "row": 8119,
+      "id": "CC-331-9b12c12f18",
+      "version": "2.1.331",
+      "official": "[VSCode] Fixed new Claude tabs staying blank and the side bar failing to load after closing a tab while Claude was still starting",
+      "lines": [
+        1749
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展重启、恢复编辑器面板或重载 Webview 特有的生命周期。"
+    },
+    {
+      "row": 8528,
+      "id": "CC-333-edd5eddbd1",
+      "version": "2.1.333",
+      "official": "[VSCode] Fixed Claude tabs that share a chat title not reopening after Restart Extensions; this works from the next update on",
+      "lines": [
+        1456
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展重启、恢复编辑器面板或重载 Webview 特有的生命周期。"
+    },
+    {
+      "row": 8545,
+      "id": "CC-333-324c781a0c",
+      "version": "2.1.333",
+      "official": "[VSCode] Fixed part of a reply missing from the chat after moving the panel, moving its tab to a new window, or running Reload Webviews while Claude was still replying",
+      "lines": [
+        1473
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展重启、恢复编辑器面板或重载 Webview 特有的生命周期。"
+    },
+    {
+      "row": 8842,
+      "id": "CC-335-37c00c4159",
+      "version": "2.1.335",
+      "official": "[VSCode] Fixed the chat showing only \"Loading…\" for about 7 seconds on Windows after moving the panel or running Reload Webviews while Claude was working",
+      "lines": [
+        899
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展重启、恢复编辑器面板或重载 Webview 特有的生命周期。"
+    },
+    {
+      "row": 8992,
+      "id": "CC-336-797c27aa87",
+      "version": "2.1.336",
+      "official": "[VSCode] Fixed a Claude tab after an extension restart: messages and answers were lost for several seconds after picking it, and reopening it cut off typing in a file or terminal",
+      "lines": [
+        740
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展重启、恢复编辑器面板或重载 Webview 特有的生命周期。"
+    },
+    {
+      "row": 8993,
+      "id": "CC-336-f94dde4855",
+      "version": "2.1.336",
+      "official": "[VSCode] Fixed Claude tabs staying unresponsive after adding a folder to the workspace or saving the workspace; a tab with unsent text, a queued message or side questions still needs a reload",
+      "lines": [
+        741
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展重启、恢复编辑器面板或重载 Webview 特有的生命周期。"
+    },
+    {
+      "row": 9246,
+      "id": "CC-339-dba04679de",
+      "version": "2.1.339",
+      "official": "[VSCode] Fixed chat tabs not coming back when the window reloads after a lost remote connection or a crash: a notification now offers to reopen them",
+      "lines": [
+        453
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展重启、恢复编辑器面板或重载 Webview 特有的生命周期。"
+    },
+    {
+      "row": 9577,
+      "id": "CC-346-bf57d2510b",
+      "version": "2.1.346",
+      "official": "[VSCode] Fixed unsent text in a Claude tab being lost when VS Code restarts its extensions",
+      "lines": [
+        74
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展重启、恢复编辑器面板或重载 Webview 特有的生命周期。"
+    },
+    {
+      "row": 8489,
+      "id": "CC-333-9e195a6a66",
+      "version": "2.1.333",
+      "official": "[VSCode] Fixed the panel staying unstyled after the editor was closed while the panel was first loading",
+      "lines": [
+        1417
+      ],
+      "status": "范围外",
+      "reason": "官方 VS Code 扩展重启、恢复编辑器面板或重载 Webview 特有的生命周期。"
+    },
+    {
+      "row": 325,
+      "id": "CC-101-9dec0f8e42",
+      "version": "2.1.101",
+      "official": "[VSCode] Fixed the file attachment below the chat input not clearing when the last editor tab is closed",
+      "lines": [
+        10549
+      ],
+      "status": "范围外",
+      "reason": "VS Code 编辑器选区、当前文件和标签页事件。Moss 显式附件和本地文件读取另查。"
+    },
+    {
+      "row": 3897,
+      "id": "CC-275-48801b80f5",
+      "version": "2.1.275",
+      "official": "[VSCode] Fixed a rare case where text selected in a git-ignored file could be sent to Claude after the extension was unresponsive for several seconds",
+      "lines": [
+        6452
+      ],
+      "status": "范围外",
+      "reason": "VS Code 编辑器选区、当前文件和标签页事件。Moss 显式附件和本地文件读取另查。"
+    },
+    {
+      "row": 4616,
+      "id": "CC-285-f80c096dbc",
+      "version": "2.1.285",
+      "official": "[VSCode] Fixed the editor tab keeping an old name after a session was renamed with /rename, by a SessionStart hook, or on claude.ai",
+      "lines": [
+        5684
+      ],
+      "status": "范围外",
+      "reason": "VS Code 编辑器选区、当前文件和标签页事件。Moss 显式附件和本地文件读取另查。"
+    },
+    {
+      "row": 6066,
+      "id": "CC-311-61e8d4aca1",
+      "version": "2.1.311",
+      "official": "[VSCode] Fixed custom skills and custom slash commands sent from the VS Code or JetBrains panel leaving out the open file or selected lines that ordinary messages include (anthropics/claude-code#102799)",
+      "lines": [
+        3941
+      ],
+      "status": "范围外",
+      "reason": "VS Code 编辑器选区、当前文件和标签页事件。Moss 显式附件和本地文件读取另查。"
+    },
+    {
+      "row": 7426,
+      "id": "CC-326-934c71b341",
+      "version": "2.1.326",
+      "official": "[VSCode] Fixed the prompt suggestion hiding the \"attach selected text\" hint while the chat panel is unfocused",
+      "lines": [
+        2743
+      ],
+      "status": "范围外",
+      "reason": "VS Code 编辑器选区、当前文件和标签页事件。Moss 显式附件和本地文件读取另查。"
+    },
+    {
+      "row": 8107,
+      "id": "CC-331-9f4b17b836",
+      "version": "2.1.331",
+      "official": "[VSCode] Fixed selected lines staying attached to your next message after their file's tab was closed",
+      "lines": [
+        1737
+      ],
+      "status": "范围外",
+      "reason": "VS Code 编辑器选区、当前文件和标签页事件。Moss 显式附件和本地文件读取另查。"
+    },
+    {
+      "row": 8142,
+      "id": "CC-331-de09fbeb48",
+      "version": "2.1.331",
+      "official": "[VSCode] Improved the @ file menu to list the files of open editor tabs first, the most recently used on top",
+      "lines": [
+        1772
+      ],
+      "status": "范围外",
+      "reason": "VS Code 编辑器选区、当前文件和标签页事件。Moss 显式附件和本地文件读取另查。"
+    },
+    {
+      "row": 8746,
+      "id": "CC-334-e818772150",
+      "version": "2.1.334",
+      "official": "[VSCode] Changed the open file's path to go with your next message right after VS Code starts or reloads, not only after a click in it; `claudeCode.attachOpenFile` turns it off",
+      "lines": [
+        1130
+      ],
+      "status": "范围外",
+      "reason": "VS Code 编辑器选区、当前文件和标签页事件。Moss 显式附件和本地文件读取另查。"
+    },
+    {
+      "row": 9000,
+      "id": "CC-336-454d142786",
+      "version": "2.1.336",
+      "official": "[VSCode] Fixed a chat in an editor tab keeping a selection after an edit had replaced the selected text",
+      "lines": [
+        748
+      ],
+      "status": "范围外",
+      "reason": "VS Code 编辑器选区、当前文件和标签页事件。Moss 显式附件和本地文件读取另查。"
+    },
+    {
+      "row": 9153,
+      "id": "CC-337-d81cabd612",
+      "version": "2.1.337",
+      "official": "[VSCode] Fixed a chat in an editor tab sending old line numbers for a selection after an edit had moved the selected lines",
+      "lines": [
+        602
+      ],
+      "status": "范围外",
+      "reason": "VS Code 编辑器选区、当前文件和标签页事件。Moss 显式附件和本地文件读取另查。"
+    },
+    {
+      "row": 959,
+      "id": "CC-139-1cf4ae24de",
+      "version": "2.1.139",
+      "official": "[VSCode] Press Cmd/Ctrl+Shift+T to reopen the most recently closed session tab, configurable via `claudeCode.enableReopenClosedSessionShortcut`",
+      "lines": [
+        9836
+      ],
+      "status": "范围外",
+      "reason": "官方扩展的编辑器分组、侧栏标签切换或命令面板焦点。Moss 会话列表另验。"
+    },
+    {
+      "row": 3338,
+      "id": "CC-261-f74130f47e",
+      "version": "2.1.261",
+      "official": "[VSCode] Fixed install-plugin links opening the Claude sidebar without the install dialog in a window where only the session list had been shown",
+      "lines": [
+        7143
+      ],
+      "status": "范围外",
+      "reason": "官方扩展的编辑器分组、侧栏标签切换或命令面板焦点。Moss 会话列表另验。"
+    },
+    {
+      "row": 3816,
+      "id": "CC-274-7cd945a789",
+      "version": "2.1.274",
+      "official": "[VSCode] Fixed Open in New Tab (Ctrl/Cmd+Shift+Esc) sometimes leaving the new tab's message box unfocused, so typing went nowhere until you clicked it",
+      "lines": [
+        6558
+      ],
+      "status": "范围外",
+      "reason": "官方扩展的编辑器分组、侧栏标签切换或命令面板焦点。Moss 会话列表另验。"
+    },
+    {
+      "row": 3817,
+      "id": "CC-274-476142438e",
+      "version": "2.1.274",
+      "official": "[VSCode] Fixed reopening a closed Claude tab splitting the editor layout when its locked group still holds another Claude tab and a file",
+      "lines": [
+        6559
+      ],
+      "status": "范围外",
+      "reason": "官方扩展的编辑器分组、侧栏标签切换或命令面板焦点。Moss 会话列表另验。"
+    },
+    {
+      "row": 4691,
+      "id": "CC-286-56ac537e20",
+      "version": "2.1.286",
+      "official": "[VSCode] Fixed a second copy of a conversation opening in a tab when it was already open in the side bar; the side bar now switches to it",
+      "lines": [
+        5538
+      ],
+      "status": "范围外",
+      "reason": "官方扩展的编辑器分组、侧栏标签切换或命令面板焦点。Moss 会话列表另验。"
+    },
+    {
+      "row": 4788,
+      "id": "CC-287-2dab489be7",
+      "version": "2.1.287",
+      "official": "[VSCode] Fixed a tab restored after a reload starting a second Claude process on a conversation the side bar already has open; it now shows the \"still open somewhere else\" notice",
+      "lines": [
+        5450
+      ],
+      "status": "范围外",
+      "reason": "官方扩展的编辑器分组、侧栏标签切换或命令面板焦点。Moss 会话列表另验。"
+    },
+    {
+      "row": 7990,
+      "id": "CC-330-5c2c114081",
+      "version": "2.1.330",
+      "official": "[VSCode] Added a `prompt` argument to the \"Open in Side Bar\" command for keybindings and extensions",
+      "lines": [
+        1899
+      ],
+      "status": "范围外",
+      "reason": "官方扩展的编辑器分组、侧栏标签切换或命令面板焦点。Moss 会话列表另验。"
+    },
+    {
+      "row": 8001,
+      "id": "CC-330-e6fd2ebb40",
+      "version": "2.1.330",
+      "official": "[VSCode] Fixed a slow-starting Claude tab taking the keyboard away from the file you had gone on typing in",
+      "lines": [
+        1910
+      ],
+      "status": "范围外",
+      "reason": "官方扩展的编辑器分组、侧栏标签切换或命令面板焦点。Moss 会话列表另验。"
+    },
+    {
+      "row": 8110,
+      "id": "CC-331-edfe359178",
+      "version": "2.1.331",
+      "official": "[VSCode] Fixed a newly opened Claude tab not focusing its message box, or taking the keyboard late from the terminal or command palette and sending the typed text as a prompt",
+      "lines": [
+        1740
+      ],
+      "status": "范围外",
+      "reason": "官方扩展的编辑器分组、侧栏标签切换或命令面板焦点。Moss 会话列表另验。"
+    },
+    {
+      "row": 8146,
+      "id": "CC-331-488b27a913",
+      "version": "2.1.331",
+      "official": "[VSCode] Changed a Claude tab to ignore Enter and show a notice when its Find box has lost the keyboard",
+      "lines": [
+        1776
+      ],
+      "status": "范围外",
+      "reason": "官方扩展的编辑器分组、侧栏标签切换或命令面板焦点。Moss 会话列表另验。"
+    },
+    {
+      "row": 8510,
+      "id": "CC-333-18c3f6e52f",
+      "version": "2.1.333",
+      "official": "[VSCode] Fixed the message box not taking keyboard focus after switching back to a Claude tab in a remote window",
+      "lines": [
+        1438
+      ],
+      "status": "范围外",
+      "reason": "官方扩展的编辑器分组、侧栏标签切换或命令面板焦点。Moss 会话列表另验。"
+    },
+    {
+      "row": 9003,
+      "id": "CC-336-47bd611d1b",
+      "version": "2.1.336",
+      "official": "[VSCode] Fixed a session left through a tab's history opening blocked as \"still open somewhere else\"; an idle tab that still runs it now switches back to it",
+      "lines": [
+        751
+      ],
+      "status": "范围外",
+      "reason": "官方扩展的编辑器分组、侧栏标签切换或命令面板焦点。Moss 会话列表另验。"
+    },
+    {
+      "row": 9161,
+      "id": "CC-337-e90728bfbb",
+      "version": "2.1.337",
+      "official": "[VSCode] Improved the new look: the sessions view follows VS Code's own lists with New session and New group in its title bar, and most tool text opens in an editor only from \"Open in editor\"",
+      "lines": [
+        610
+      ],
+      "status": "范围外",
+      "reason": "官方扩展的编辑器分组、侧栏标签切换或命令面板焦点。Moss 会话列表另验。"
+    },
+    {
+      "row": 4597,
+      "id": "CC-285-c3ddbcae5a",
+      "version": "2.1.285",
+      "official": "[VSCode] Added an on-demand diagnostics tool so Claude in the panel can read the Problems panel's current errors and warnings at any time, not only right after it edits a file",
+      "lines": [
+        5665
+      ],
+      "status": "范围外",
+      "reason": "依赖 VS Code 的 Problems 诊断集合、文档保存事件或 IDE 连接生命周期。"
+    },
+    {
+      "row": 4610,
+      "id": "CC-285-40b17e8209",
+      "version": "2.1.285",
+      "official": "[VSCode] Fixed every file Read, Write and Edit stalling for ten minutes and then being skipped when the editor stops responding to the extension's automatic save before the tool runs",
+      "lines": [
+        5678
+      ],
+      "status": "范围外",
+      "reason": "依赖 VS Code 的 Problems 诊断集合、文档保存事件或 IDE 连接生命周期。"
+    },
+    {
+      "row": 5970,
+      "id": "CC-309-3cf682bb8b",
+      "version": "2.1.309",
+      "official": "[VSCode] Improved Edit and Write speed in the chat panel: the wait for new problems after each edit is now 0.75 seconds in most cases, down from 1 to 1.5 seconds",
+      "lines": [
+        4053
+      ],
+      "status": "范围外",
+      "reason": "依赖 VS Code 的 Problems 诊断集合、文档保存事件或 IDE 连接生命周期。"
+    },
+    {
+      "row": 6544,
+      "id": "CC-319-e79469508b",
+      "version": "2.1.319",
+      "official": "[VSCode] Improved the chat panel's diagnostics tool for large workspaces: it leaves out files with no problems, returns compact JSON, and accepts an optional minimum severity",
+      "lines": [
+        3453
+      ],
+      "status": "范围外",
+      "reason": "依赖 VS Code 的 Problems 诊断集合、文档保存事件或 IDE 连接生命周期。"
+    },
+    {
+      "row": 7421,
+      "id": "CC-326-2317db96d3",
+      "version": "2.1.326",
+      "official": "[VSCode] Fixed `/ide` in a second Claude Code session silently losing the editor connection back to the first session; the newest connection now wins and the displaced session shows how to switch back",
+      "lines": [
+        2738
+      ],
+      "status": "范围外",
+      "reason": "依赖 VS Code 的 Problems 诊断集合、文档保存事件或 IDE 连接生命周期。"
+    },
+    {
+      "row": 7428,
+      "id": "CC-326-fed478076d",
+      "version": "2.1.326",
+      "official": "[VSCode] Improved Edit and Write speed: no wait for new problems on files that are not open in a tab when the editor has been reporting none for such files",
+      "lines": [
+        2745
+      ],
+      "status": "范围外",
+      "reason": "依赖 VS Code 的 Problems 诊断集合、文档保存事件或 IDE 连接生命周期。"
+    },
+    {
+      "row": 7598,
+      "id": "CC-327-d59e3ba435",
+      "version": "2.1.327",
+      "official": "[VSCode] Removed unused tools from the IDE connection (openFile, saveDocument, getOpenEditors and related)",
+      "lines": [
+        2377
+      ],
+      "status": "范围外",
+      "reason": "依赖 VS Code 的 Problems 诊断集合、文档保存事件或 IDE 连接生命周期。"
+    },
+    {
+      "row": 9272,
+      "id": "CC-339-19610272c0",
+      "version": "2.1.339",
+      "official": "[VSCode] Improved speed when Claude edits a file and then runs a command: the command often no longer waits for the editor to look for problems",
+      "lines": [
+        479
+      ],
+      "status": "范围外",
+      "reason": "依赖 VS Code 的 Problems 诊断集合、文档保存事件或 IDE 连接生命周期。"
+    },
+    {
+      "row": 6068,
+      "id": "CC-311-a7f8b08d49",
+      "version": "2.1.311",
+      "official": "[VSCode] Fixed clicking an image in a tool result, or closing its preview, also opening the result's text in an editor tab",
+      "lines": [
+        3943
+      ],
+      "status": "范围外",
+      "reason": "原文仅涉及 VS Code 专属差异标签、合并编辑器或文件编辑器关联。Moss 的本地审批另验。"
+    },
+    {
+      "row": 6923,
+      "id": "CC-323-e225a2dce7",
+      "version": "2.1.323",
+      "official": "[VSCode] Fixed the diff tab not opening for multi-line edits on files with CRLF line endings",
+      "lines": [
+        3151
+      ],
+      "status": "范围外",
+      "reason": "原文仅涉及 VS Code 专属差异标签、合并编辑器或文件编辑器关联。Moss 的本地审批另验。"
+    },
+    {
+      "row": 7863,
+      "id": "CC-329-f705a372be",
+      "version": "2.1.329",
+      "official": "[VSCode] Fixed a proposed-edit diff tab staying open, with an Accept button that did nothing, after its terminal Claude Code session disconnected",
+      "lines": [
+        2045
+      ],
+      "status": "范围外",
+      "reason": "原文仅涉及 VS Code 专属差异标签、合并编辑器或文件编辑器关联。Moss 的本地审批另验。"
+    },
+    {
+      "row": 8000,
+      "id": "CC-330-a434e6c93d",
+      "version": "2.1.330",
+      "official": "[VSCode] Fixed Accept and Reject Proposed Changes showing over the chat, the terminal tab and other files; they now show only on the proposed diff",
+      "lines": [
+        1909
+      ],
+      "status": "范围外",
+      "reason": "原文仅涉及 VS Code 专属差异标签、合并编辑器或文件编辑器关联。Moss 的本地审批另验。"
+    },
+    {
+      "row": 8093,
+      "id": "CC-331-0fe32f2332",
+      "version": "2.1.331",
+      "official": "[VSCode] Fixed proposed changes to notebooks and files with a custom editor opening in a tab with no Accept or Reject that stayed open after the answer",
+      "lines": [
+        1723
+      ],
+      "status": "范围外",
+      "reason": "原文仅涉及 VS Code 专属差异标签、合并编辑器或文件编辑器关联。Moss 的本地审批另验。"
+    },
+    {
+      "row": 8106,
+      "id": "CC-331-abca11b05b",
+      "version": "2.1.331",
+      "official": "[VSCode] Fixed file links in the chat ignoring your editor associations for files in the workspace, except notebooks (anthropics/claude-code#81482)",
+      "lines": [
+        1736
+      ],
+      "status": "范围外",
+      "reason": "原文仅涉及 VS Code 专属差异标签、合并编辑器或文件编辑器关联。Moss 的本地审批另验。"
+    },
+    {
+      "row": 8482,
+      "id": "CC-333-427938293a",
+      "version": "2.1.333",
+      "official": "[VSCode] Added a note to the diff tab and the permission prompt when Claude writes over a file that the editor can't show",
+      "lines": [
+        1410
+      ],
+      "status": "范围外",
+      "reason": "原文仅涉及 VS Code 专属差异标签、合并编辑器或文件编辑器关联。Moss 的本地审批另验。"
+    },
+    {
+      "row": 8503,
+      "id": "CC-333-b668aa402d",
+      "version": "2.1.333",
+      "official": "[VSCode] Fixed the diff tab of a pending edit staying as an error page after reloading the window",
+      "lines": [
+        1431
+      ],
+      "status": "范围外",
+      "reason": "原文仅涉及 VS Code 专属差异标签、合并编辑器或文件编辑器关联。Moss 的本地审批另验。"
+    },
+    {
+      "row": 8718,
+      "id": "CC-334-c40cd4cb0d",
+      "version": "2.1.334",
+      "official": "[VSCode] Fixed Yes on a file edit in the new look dropping changes made in a read-only diff tab by Replace All or by another extension",
+      "lines": [
+        1102
+      ],
+      "status": "范围外",
+      "reason": "原文仅涉及 VS Code 专属差异标签、合并编辑器或文件编辑器关联。Moss 的本地审批另验。"
+    },
+    {
+      "row": 8967,
+      "id": "CC-336-55f4c9b9ae",
+      "version": "2.1.336",
+      "official": "[VSCode] Added an \"Open in editor\" button to the image preview in the new look, to see a screenshot at full size in an editor tab",
+      "lines": [
+        715
+      ],
+      "status": "范围外",
+      "reason": "原文仅涉及 VS Code 专属差异标签、合并编辑器或文件编辑器关联。Moss 的本地审批另验。"
+    },
+    {
+      "row": 8994,
+      "id": "CC-336-521cc4f933",
+      "version": "2.1.336",
+      "official": "[VSCode] Fixed the diff tab taking the keyboard when the chat is in a tab: keys went into a proposed edit after Quick Open or a terminal toggle, and the diff opened over the file you were typing in",
+      "lines": [
+        742
+      ],
+      "status": "范围外",
+      "reason": "原文仅涉及 VS Code 专属差异标签、合并编辑器或文件编辑器关联。Moss 的本地审批另验。"
+    },
+    {
+      "row": 9026,
+      "id": "CC-336-792543240a",
+      "version": "2.1.336",
+      "official": "[VSCode] Improved chats opened from the session list: edits open in a diff tab again where there is room beside the chat",
+      "lines": [
+        775
+      ],
+      "status": "范围外",
+      "reason": "原文仅涉及 VS Code 专属差异标签、合并编辑器或文件编辑器关联。Moss 的本地审批另验。"
+    },
+    {
+      "row": 9033,
+      "id": "CC-336-b1a0c49014",
+      "version": "2.1.336",
+      "official": "[VSCode] Improved Open diff in the new look to show a finished edit in the diff editor with the whole file",
+      "lines": [
+        782
+      ],
+      "status": "范围外",
+      "reason": "原文仅涉及 VS Code 专属差异标签、合并编辑器或文件编辑器关联。Moss 的本地审批另验。"
+    },
+    {
+      "row": 9242,
+      "id": "CC-339-b7ba55aa75",
+      "version": "2.1.339",
+      "official": "[VSCode] Fixed both sides of a merge conflict being lost from the file when Claude reads it while VS Code's merge editor is open",
+      "lines": [
+        449
+      ],
+      "status": "范围外",
+      "reason": "原文仅涉及 VS Code 专属差异标签、合并编辑器或文件编辑器关联。Moss 的本地审批另验。"
+    },
+    {
+      "row": 3685,
+      "id": "CC-271-39b83e9f26",
+      "version": "2.1.271",
+      "official": "[VSCode] Changed the on state of toggle switches from Claude orange to the editor theme's button color",
+      "lines": [
+        6743
+      ],
+      "status": "范围外",
+      "reason": "仅依赖 VS Code 的主题、字号或扩展宿主的终端重启提示。"
+    },
+    {
+      "row": 6329,
+      "id": "CC-317-c2e548d004",
+      "version": "2.1.317",
+      "official": "[VSCode] Fixed attachment chips, menus, banners and dialogs in the Claude panel staying small when `chat.fontSize` is raised",
+      "lines": [
+        3630
+      ],
+      "status": "范围外",
+      "reason": "仅依赖 VS Code 的主题、字号或扩展宿主的终端重启提示。"
+    },
+    {
+      "row": 6918,
+      "id": "CC-323-653616e7ee",
+      "version": "2.1.323",
+      "official": "[VSCode] Fixed the \"extensions want to relaunch the terminal\" warning coming back on open terminals after every window reload or restart",
+      "lines": [
+        3146
+      ],
+      "status": "范围外",
+      "reason": "仅依赖 VS Code 的主题、字号或扩展宿主的终端重启提示。"
+    },
+    {
+      "row": 8716,
+      "id": "CC-334-f540c380e6",
+      "version": "2.1.334",
+      "official": "[VSCode] Fixed `chat.editor.fontSize` values of 12 and 14 in the user settings.json being ignored in the new look",
+      "lines": [
+        1100
+      ],
+      "status": "范围外",
+      "reason": "仅依赖 VS Code 的主题、字号或扩展宿主的终端重启提示。"
+    },
+    {
+      "row": 3979,
+      "id": "CC-277-c02e7e6311",
+      "version": "2.1.277",
+      "official": "[VSCode] Added a Sign out row to the panel menu, with `/logout` in the typed command menu",
+      "lines": [
+        6358
+      ],
+      "status": "范围外",
+      "reason": "官方扩展登录、引导、条款或 Chrome 扩展连接提示。Moss 使用第三方配置。"
+    },
+    {
+      "row": 5756,
+      "id": "CC-302-3767cc04bb",
+      "version": "2.1.302",
+      "official": "[VSCode] Fixed the `@browser` banner saying \"Browser connected\" when no browser with the Claude extension can be reached",
+      "lines": [
+        4286
+      ],
+      "status": "范围外",
+      "reason": "官方扩展登录、引导、条款或 Chrome 扩展连接提示。Moss 使用第三方配置。"
+    },
+    {
+      "row": 7061,
+      "id": "CC-325-9e691e4d13",
+      "version": "2.1.325",
+      "official": "[VSCode] Improved the note shown for an untrusted folder: it now says why the extension is off and how to turn it on",
+      "lines": [
+        2884
+      ],
+      "status": "范围外",
+      "reason": "官方扩展登录、引导、条款或 Chrome 扩展连接提示。Moss 使用第三方配置。"
+    },
+    {
+      "row": 8492,
+      "id": "CC-333-fbf0986869",
+      "version": "2.1.333",
+      "official": "[VSCode] Fixed the MCP servers dialog missing claude.ai connectors when opened right as Claude starts, and taking the keyboard from the editor after a slow load",
+      "lines": [
+        1420
+      ],
+      "status": "范围外",
+      "reason": "官方扩展登录、引导、条款或 Chrome 扩展连接提示。Moss 使用第三方配置。"
+    },
+    {
+      "row": 8529,
+      "id": "CC-333-6987077d0a",
+      "version": "2.1.333",
+      "official": "[VSCode] Fixed the Learn Claude Code checklist missing after signing in from the panel, its pop-up being cut off in a narrow side bar, and some of its steps only ticking after a window reload",
+      "lines": [
+        1457
+      ],
+      "status": "范围外",
+      "reason": "官方扩展登录、引导、条款或 Chrome 扩展连接提示。Moss 使用第三方配置。"
+    },
+    {
+      "row": 8721,
+      "id": "CC-334-047b56241c",
+      "version": "2.1.334",
+      "official": "[VSCode] Fixed unanswered Consumer Terms showing as a crash: the panel now says what to do and how to answer them",
+      "lines": [
+        1105
+      ],
+      "status": "范围外",
+      "reason": "官方扩展登录、引导、条款或 Chrome 扩展连接提示。Moss 使用第三方配置。"
+    },
+    {
+      "row": 9022,
+      "id": "CC-336-d88f848e3d",
+      "version": "2.1.336",
+      "official": "[VSCode] Improved the Learn Claude Code checklist: no outdated pictures and shorter rows in narrow panels in the new look, and the right message after an edit of a CLAUDE.md",
+      "lines": [
+        771
+      ],
+      "status": "范围外",
+      "reason": "官方扩展登录、引导、条款或 Chrome 扩展连接提示。Moss 使用第三方配置。"
+    }
+  ],
+  "sessions": {
+    "manifestSha256": "10b2575b44d3feabfa63e47b41ed06d2b941d267d867deac85bdc2c22ad6222f",
+    "extension": {
+      "version": "2.1.346",
+      "publisher": "Anthropic",
+      "engines": {
+        "vscode": "^1.94.0"
+      },
+      "activationEvents": [
+        "onStartupFinished",
+        "onWebviewPanel:claudeVSCodePanel",
+        "onFileSystem:_claude_vscode_fs_right",
+        "onCommand:_claude-vscode.openFromWalkthrough"
+      ],
+      "main": "./start.js"
+    },
+    "settings": [
+      "claudeCode.environmentVariables",
+      "claudeCode.useTerminal",
+      "claudeCode.allowDangerouslySkipPermissions",
+      "claudeCode.claudeProcessWrapper",
+      "claudeCode.respectGitIgnore",
+      "claudeCode.initialPermissionMode",
+      "claudeCode.disableLoginPrompt",
+      "claudeCode.autosave",
+      "claudeCode.focusView",
+      "claudeCode.useCtrlEnterToSend",
+      "claudeCode.escapeStopsClaude",
+      "claudeCode.preferredLocation",
+      "claudeCode.lockEditorGroups",
+      "claudeCode.openSessionsInActiveGroup",
+      "claudeCode.enableNewConversationShortcut",
+      "claudeCode.enableReopenClosedSessionShortcut",
+      "claudeCode.hideOnboarding",
+      "claudeCode.attachOpenFile",
+      "claudeCode.attachSelection",
+      "claudeCode.showFixActions",
+      "claudeCode.continueAfterReload",
+      "claudeCode.scrollToBottomOnSend",
+      "claudeCode.pinPrompt",
+      "claudeCode.showMessageTimestamps",
+      "claudeCode.newLook",
+      "claudeCode.contextUsageThreshold",
+      "claudeCode.promptSuggestions",
+      "claudeCode.spinnerVerbs",
+      "claudeCode.archiveInactiveSessions",
+      "claudeCode.usePythonEnvironment"
+    ],
+    "moss": {
+      "name": "moss-desktop",
+      "main": "src/main.mjs",
+      "electron": "40.8.3"
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
