@@ -97,6 +97,7 @@ import { runTools } from './services/tools/toolOrchestration.js'
 import { applyToolResultBudget } from './utils/toolResultStorage.js'
 import { recordContentReplacement } from './utils/sessionStorage.js'
 import { handleStopHooks } from './query/stopHooks.js'
+import { countAfterTools, stopHookBlockLimit } from './query/stopHookLimit.js'
 import { buildQueryConfig } from './query/config.js'
 import { productionDeps, type QueryDeps } from './query/deps.js'
 import type { Terminal, Continue } from './query/transitions.js'
@@ -229,6 +230,7 @@ type State = {
   maxOutputTokensOverride: number | undefined
   pendingToolUseSummary: Promise<ToolUseSummaryMessage | null> | undefined
   stopHookActive: boolean | undefined
+  stopHookBlockingCount?: number
   turnCount: number
   // Why the previous iteration continued. Undefined on first iteration.
   // Lets tests assert recovery paths fired without inspecting message contents.
@@ -338,6 +340,7 @@ async function* queryLoop(
       maxOutputTokensOverride,
       pendingToolUseSummary,
       stopHookActive,
+      stopHookBlockingCount = 0,
       turnCount,
     } = state
 
@@ -1200,6 +1203,22 @@ async function* queryLoop(
       }
 
       if (stopHookResult.blockingErrors.length > 0) {
+        const nextTurnCount = turnCount + 1
+        if (maxTurns && nextTurnCount > maxTurns) {
+          yield createAttachmentMessage({ type: 'max_turns_reached', maxTurns, turnCount: nextTurnCount })
+          return { reason: 'max_turns', turnCount: nextTurnCount }
+        }
+        const blocks = stopHookBlockingCount + 1
+        const limit = stopHookBlockLimit(process.env.CLAUDE_CODE_STOP_HOOK_BLOCK_CAP)
+        if (limit > 0 && blocks > limit) {
+          yield createSystemMessage(
+            `A hook blocked the turn from ending ${blocks} consecutive times. Ending the turn. ` +
+              'For Stop/SubagentStop hooks, check stop_hook_active and return success while it is true. ' +
+              'Set CLAUDE_CODE_STOP_HOOK_BLOCK_CAP to raise this limit.',
+            'warning',
+          )
+          return { reason: 'completed' }
+        }
         const next: State = {
           messages: [
             ...messagesForQuery,
@@ -1218,7 +1237,8 @@ async function* queryLoop(
           maxOutputTokensOverride: undefined,
           pendingToolUseSummary: undefined,
           stopHookActive: true,
-          turnCount,
+          stopHookBlockingCount: blocks,
+          turnCount: nextTurnCount,
           transition: { reason: 'stop_hook_blocking' },
         }
         state = next
@@ -1647,6 +1667,7 @@ async function* queryLoop(
       pendingToolUseSummary: nextPendingToolUseSummary,
       maxOutputTokensOverride: undefined,
       stopHookActive,
+      stopHookBlockingCount: countAfterTools(stopHookBlockingCount, toolUseBlocks),
       transition: { reason: 'next_turn' },
     }
     state = next
