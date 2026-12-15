@@ -1,0 +1,1107 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 210,
+      "id": "CC-97-a9c0bc5672",
+      "version": "2.1.97",
+      "official": "Fixed 429 retries burning all attempts in ~13s when the server returns a small `Retry-After` — exponential backoff now applies as a minimum",
+      "lines": [
+        10626,
+        10566
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 177,
+      "id": "CC-94-2cd886ba8c",
+      "version": "2.1.94",
+      "official": "Fixed agents appearing stuck after a 429 rate-limit response with a long Retry-After header — the error now surfaces immediately instead of silently waiting",
+      "lines": [
+        10672
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 6036,
+      "id": "CC-311-d4d258730f",
+      "version": "2.1.311",
+      "official": "Fixed Claude Code retrying requests the API marked not to retry, which could hold a turn for minutes or, in unattended retry mode (`CLAUDE_CODE_RETRY_WATCHDOG`), indefinitely",
+      "lines": [
+        3911
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "346-delay": {
+      "cases": [
+        {
+          "kind": "429-0",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327486155,
+              "stream": true
+            },
+            {
+              "at": 1797327486757,
+              "stream": true
+            },
+            {
+              "at": 1797327487977,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            602,
+            1220
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "429-1",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327488114,
+              "stream": true
+            },
+            {
+              "at": 1797327489227,
+              "stream": true
+            },
+            {
+              "at": 1797327490349,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            1113,
+            1122
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "503-0",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327490466,
+              "stream": true
+            },
+            {
+              "at": 1797327490998,
+              "stream": true
+            },
+            {
+              "at": 1797327492207,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            532,
+            1209
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "529-0",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327492321,
+              "stream": true
+            },
+            {
+              "at": 1797327492899,
+              "stream": true
+            },
+            {
+              "at": 1797327494145,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            578,
+            1246
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "429-125",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327494255,
+              "stream": true
+            },
+            {
+              "at": 1797327494778,
+              "stream": true
+            },
+            {
+              "at": 1797327495854,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            523,
+            1076
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "429-no",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327495982,
+              "stream": true
+            },
+            {
+              "at": 1797327496578,
+              "stream": true
+            },
+            {
+              "at": 1797327497725,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            596,
+            1147
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "429-long",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327497838,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "API Error: Request rejected (429) · fixture retry test",
+          "err": ""
+        }
+      ],
+      "rea": "ev_3ff1c302c3503034e1663c3344201dd099548219cd4b7b88488ae5b664f7e731"
+    },
+    "before-delay": {
+      "cases": [
+        {
+          "kind": "429-0",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327519297,
+              "stream": true
+            },
+            {
+              "at": 1797327519302,
+              "stream": true
+            },
+            {
+              "at": 1797327519306,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            5,
+            4
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "429-1",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327519884,
+              "stream": true
+            },
+            {
+              "at": 1797327520890,
+              "stream": true
+            },
+            {
+              "at": 1797327521893,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            1006,
+            1003
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "503-0",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327522436,
+              "stream": true
+            },
+            {
+              "at": 1797327522442,
+              "stream": true
+            },
+            {
+              "at": 1797327522445,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            6,
+            3
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "529-0",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327523027,
+              "stream": true
+            },
+            {
+              "at": 1797327523032,
+              "stream": true
+            },
+            {
+              "at": 1797327523036,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            5,
+            4
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "429-125",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327523613,
+              "stream": true
+            },
+            {
+              "at": 1797327523745,
+              "stream": true
+            },
+            {
+              "at": 1797327523873,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            132,
+            128
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "429-no",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327524416,
+              "stream": true
+            },
+            {
+              "at": 1797327524936,
+              "stream": true
+            },
+            {
+              "at": 1797327526096,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            520,
+            1160
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "429-long",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327526667,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "模型请求重试已停止：剩余等待额度不足。已尝试 1/12 次，累计等待 0.0 秒，上限 120 秒。",
+          "err": ""
+        }
+      ],
+      "rea": "ev_7211e0d68f3ca9c5dc9341159c930c72e496e3dd468f0faa23afa8aae0c139e3"
+    },
+    "verified-delay": {
+      "cases": [
+        {
+          "kind": "429-0",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327612044,
+              "stream": true
+            },
+            {
+              "at": 1797327612578,
+              "stream": true
+            },
+            {
+              "at": 1797327613687,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            534,
+            1109
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "429-1",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327614324,
+              "stream": true
+            },
+            {
+              "at": 1797327615384,
+              "stream": true
+            },
+            {
+              "at": 1797327616637,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            1060,
+            1253
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "503-0",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327617237,
+              "stream": true
+            },
+            {
+              "at": 1797327617800,
+              "stream": true
+            },
+            {
+              "at": 1797327618982,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            563,
+            1182
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "529-0",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327619543,
+              "stream": true
+            },
+            {
+              "at": 1797327620135,
+              "stream": true
+            },
+            {
+              "at": 1797327621311,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            592,
+            1176
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "429-125",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327621871,
+              "stream": true
+            },
+            {
+              "at": 1797327622427,
+              "stream": true
+            },
+            {
+              "at": 1797327623510,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            556,
+            1083
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "429-no",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327624072,
+              "stream": true
+            },
+            {
+              "at": 1797327624628,
+              "stream": true
+            },
+            {
+              "at": 1797327625715,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            556,
+            1087
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "429-long",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327626299,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "模型请求重试已停止：剩余等待额度不足。已尝试 1/12 次，累计等待 0.0 秒，上限 120 秒。",
+          "err": ""
+        }
+      ],
+      "rea": "ev_c9b3eedb5f781150d49c31878a6e36df61a1ccbe9660a2e2152df1ef923c4e7c"
+    },
+    "346-flags": {
+      "cases": [
+        {
+          "kind": "429-stop",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327514958,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "API Error: Request rejected (429) · fixture retry test",
+          "err": ""
+        },
+        {
+          "kind": "529-stop",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327515096,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "API Error: 529 fixture retry test. This is a server-side issue, usually temporary — try again in a moment. If it persists, check your inference gateway (127.0.0.1:49301).",
+          "err": ""
+        },
+        {
+          "kind": "503-stop",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327515218,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "API Error: 503 fixture retry test. This is a server-side issue, usually temporary — try again in a moment. If it persists, check your inference gateway (127.0.0.1:49303).",
+          "err": ""
+        },
+        {
+          "kind": "500-stop",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327515348,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "API Error: 500 fixture retry test. This is a server-side issue, usually temporary — try again in a moment. If it persists, check your inference gateway (127.0.0.1:49305).",
+          "err": ""
+        },
+        {
+          "kind": "503-overload",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327515458,
+              "stream": true
+            },
+            {
+              "at": 1797327515993,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            535
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "429-watch",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327516107,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "API Error: Request rejected (429) · fixture retry test",
+          "err": ""
+        },
+        {
+          "kind": "529-watch",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327516222,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "API Error: 529 fixture retry test. This is a server-side issue, usually temporary — try again in a moment. If it persists, check your inference gateway (127.0.0.1:49311).",
+          "err": ""
+        },
+        {
+          "kind": "503-watch",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327516350,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "API Error: 503 fixture retry test. This is a server-side issue, usually temporary — try again in a moment. If it persists, check your inference gateway (127.0.0.1:49313).",
+          "err": ""
+        },
+        {
+          "kind": "503-true",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327516465,
+              "stream": true
+            },
+            {
+              "at": 1797327516984,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            519
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "429-true",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327517092,
+              "stream": true
+            },
+            {
+              "at": 1797327517675,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            583
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        }
+      ],
+      "rea": "ev_d40969c8effd74db9994364c9fef168bfc8354b476933b77df0880d97c707ef7"
+    },
+    "delay-flags": {
+      "cases": [
+        {
+          "kind": "429-stop",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327775351,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "API Error: 429 fixture retry test",
+          "err": ""
+        },
+        {
+          "kind": "529-stop",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327775944,
+              "stream": true
+            },
+            {
+              "at": 1797327776477,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            533
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "503-stop",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327777014,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "API Error: 503 fixture retry test",
+          "err": ""
+        },
+        {
+          "kind": "500-stop",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327777600,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "API Error: 500 fixture retry test",
+          "err": ""
+        },
+        {
+          "kind": "503-overload",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327778183,
+              "stream": true
+            },
+            {
+              "at": 1797327778791,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            608
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "429-watch",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327779325,
+              "stream": true
+            },
+            {
+              "at": 1797327779910,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            585
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "529-watch",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327780478,
+              "stream": true
+            },
+            {
+              "at": 1797327781086,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            608
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "503-watch",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327781700,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "API Error: 503 fixture retry test",
+          "err": ""
+        },
+        {
+          "kind": "503-true",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327782807,
+              "stream": true
+            },
+            {
+              "at": 1797327783401,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            594
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "429-true",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327783998,
+              "stream": true
+            },
+            {
+              "at": 1797327784596,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            598
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        }
+      ],
+      "rea": "ev_8fd525a134594c8a8d48587ee7b616606f639eceb99ba8ec995934c784751414"
+    },
+    "verified-flags": {
+      "cases": [
+        {
+          "kind": "429-stop",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327868278,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "API Error: 429 fixture retry test",
+          "err": ""
+        },
+        {
+          "kind": "529-stop",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327868860,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "API Error: 529 fixture retry test",
+          "err": ""
+        },
+        {
+          "kind": "503-stop",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327869486,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "API Error: 503 fixture retry test",
+          "err": ""
+        },
+        {
+          "kind": "500-stop",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327870196,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "API Error: 500 fixture retry test",
+          "err": ""
+        },
+        {
+          "kind": "503-overload",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327870828,
+              "stream": true
+            },
+            {
+              "at": 1797327871431,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            603
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "429-watch",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327872110,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "API Error: 429 fixture retry test",
+          "err": ""
+        },
+        {
+          "kind": "529-watch",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327872958,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "API Error: 529 fixture retry test",
+          "err": ""
+        },
+        {
+          "kind": "503-watch",
+          "code": 1,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327873556,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "API Error: 503 fixture retry test",
+          "err": ""
+        },
+        {
+          "kind": "503-true",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327874570,
+              "stream": true
+            },
+            {
+              "at": 1797327875139,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            569
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        },
+        {
+          "kind": "429-true",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327875819,
+              "stream": true
+            },
+            {
+              "at": 1797327876447,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            628
+          ],
+          "result": "CHECK_READ_PAGES_DONE",
+          "err": ""
+        }
+      ],
+      "rea": "ev_3ebcb51089c5818798168110726c015f3223e41b53cfd62c32f96f8010890ded"
+    },
+    "desktop-429-0": {
+      "cases": [
+        {
+          "kind": "429-0",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327685038,
+              "stream": true
+            },
+            {
+              "at": 1797327685604,
+              "stream": true
+            },
+            {
+              "at": 1797327686628,
+              "stream": true
+            }
+          ],
+          "elapsed": [
+            566,
+            1024
+          ],
+          "result": "",
+          "err": ""
+        }
+      ],
+      "screenshotSHA256": "23857e741fad01ab657170c81f7182366a2db915d21b8e426e755ae31c04019e"
+    },
+    "desktop-529-stop": {
+      "cases": [
+        {
+          "kind": "529-stop",
+          "code": 0,
+          "signal": null,
+          "seen": [
+            {
+              "at": 1797327917633,
+              "stream": true
+            }
+          ],
+          "elapsed": [],
+          "result": "",
+          "err": ""
+        }
+      ],
+      "screenshotSHA256": "36bab079683679f96b0b8ff5d3865b5937814a64de2d0638b7dfb28ccef275ca",
+      "message": "API Error: 529 fixture retry test",
+      "action": "再试一次"
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
