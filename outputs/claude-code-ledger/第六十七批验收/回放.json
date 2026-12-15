@@ -1,0 +1,1277 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 384,
+      "id": "CC-108-68ec9fa73c",
+      "version": "2.1.108",
+      "official": "Fixed transcript write failures (e.g., disk full) being silently dropped instead of being logged",
+      "lines": [
+        10454
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 6274,
+      "id": "CC-317-ed464e3b29",
+      "version": "2.1.317",
+      "official": "Fixed `claude -p` exiting 0 when a full disk or quota lost its transcript or ~/.claude.json writes; it now prints an error and, in text and json output, exits 1. Full NFS exports may be missed",
+      "lines": [
+        3575
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 6613,
+      "id": "CC-321-3559fdde70",
+      "version": "2.1.321",
+      "official": "Fixed `claude -p` on Linux exiting 0 in silence when a full NFS export or a used-up NFS quota lost transcript lines: it now prints an error and, in text and json output, exits 1",
+      "lines": [
+        3261
+      ],
+      "status": "部分覆盖"
+    }
+  ],
+  "sessions": {
+    "reference": {
+      "ranges": [
+        [
+          314266045,
+          167,
+          "bd8e6598977142994dda09aea8f4c951cf0b07bb0125abf63ec66a0e37ab8cbf"
+        ],
+        [
+          357929616,
+          1973,
+          "d060e82d6918761fdcfd6908f41c6ac1b97623daaa5b81379089e7665eab94c5"
+        ]
+      ],
+      "rows": [
+        {
+          "fmt": "text",
+          "dest": "transcript",
+          "code": "ENOSPC",
+          "status": 1,
+          "stderr": "Error: Claude Code could not save all of this session's transcript under /tmp because the disk is full (ENOSPC). If you resume this session, part of the conversation may be missing. Free up space on that disk before the next run.\n",
+          "events": []
+        },
+        {
+          "fmt": "text",
+          "dest": "transcript",
+          "code": "EDQUOT",
+          "status": 1,
+          "stderr": "Error: Claude Code could not save all of this session's transcript under /tmp because your disk quota is used up (EDQUOT). If you resume this session, part of the conversation may be missing. Free up space, or ask for a larger quota, before the next run.\n",
+          "events": []
+        },
+        {
+          "fmt": "text",
+          "dest": "transcript",
+          "code": "EIO",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "text",
+          "dest": "transcript",
+          "code": "none",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "text",
+          "dest": "global_config",
+          "code": "ENOSPC",
+          "status": 1,
+          "stderr": "Error: Claude Code could not save changes this run made to /tmp/moss.json because the disk is full (ENOSPC). Free up space on that disk before the next run.\n",
+          "events": []
+        },
+        {
+          "fmt": "text",
+          "dest": "global_config",
+          "code": "EDQUOT",
+          "status": 1,
+          "stderr": "Error: Claude Code could not save changes this run made to /tmp/moss.json because your disk quota is used up (EDQUOT). Free up space, or ask for a larger quota, before the next run.\n",
+          "events": []
+        },
+        {
+          "fmt": "text",
+          "dest": "global_config",
+          "code": "EIO",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "text",
+          "dest": "global_config",
+          "code": "none",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "text",
+          "dest": "both",
+          "code": "ENOSPC",
+          "status": 1,
+          "stderr": "Error: Claude Code could not save all of this session's transcript under /tmp and changes this run made to /tmp/moss.json because the disk is full (ENOSPC). If you resume this session, part of the conversation may be missing. Free up space on that disk before the next run.\n",
+          "events": []
+        },
+        {
+          "fmt": "text",
+          "dest": "both",
+          "code": "EDQUOT",
+          "status": 1,
+          "stderr": "Error: Claude Code could not save all of this session's transcript under /tmp and changes this run made to /tmp/moss.json because your disk quota is used up (EDQUOT). If you resume this session, part of the conversation may be missing. Free up space, or ask for a larger quota, before the next run.\n",
+          "events": []
+        },
+        {
+          "fmt": "text",
+          "dest": "both",
+          "code": "EIO",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "text",
+          "dest": "both",
+          "code": "none",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "json",
+          "dest": "transcript",
+          "code": "ENOSPC",
+          "status": 1,
+          "stderr": "Error: Claude Code could not save all of this session's transcript under /tmp because the disk is full (ENOSPC). If you resume this session, part of the conversation may be missing. Free up space on that disk before the next run.\n",
+          "events": []
+        },
+        {
+          "fmt": "json",
+          "dest": "transcript",
+          "code": "EDQUOT",
+          "status": 1,
+          "stderr": "Error: Claude Code could not save all of this session's transcript under /tmp because your disk quota is used up (EDQUOT). If you resume this session, part of the conversation may be missing. Free up space, or ask for a larger quota, before the next run.\n",
+          "events": []
+        },
+        {
+          "fmt": "json",
+          "dest": "transcript",
+          "code": "EIO",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "json",
+          "dest": "transcript",
+          "code": "none",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "json",
+          "dest": "global_config",
+          "code": "ENOSPC",
+          "status": 1,
+          "stderr": "Error: Claude Code could not save changes this run made to /tmp/moss.json because the disk is full (ENOSPC). Free up space on that disk before the next run.\n",
+          "events": []
+        },
+        {
+          "fmt": "json",
+          "dest": "global_config",
+          "code": "EDQUOT",
+          "status": 1,
+          "stderr": "Error: Claude Code could not save changes this run made to /tmp/moss.json because your disk quota is used up (EDQUOT). Free up space, or ask for a larger quota, before the next run.\n",
+          "events": []
+        },
+        {
+          "fmt": "json",
+          "dest": "global_config",
+          "code": "EIO",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "json",
+          "dest": "global_config",
+          "code": "none",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "json",
+          "dest": "both",
+          "code": "ENOSPC",
+          "status": 1,
+          "stderr": "Error: Claude Code could not save all of this session's transcript under /tmp and changes this run made to /tmp/moss.json because the disk is full (ENOSPC). If you resume this session, part of the conversation may be missing. Free up space on that disk before the next run.\n",
+          "events": []
+        },
+        {
+          "fmt": "json",
+          "dest": "both",
+          "code": "EDQUOT",
+          "status": 1,
+          "stderr": "Error: Claude Code could not save all of this session's transcript under /tmp and changes this run made to /tmp/moss.json because your disk quota is used up (EDQUOT). If you resume this session, part of the conversation may be missing. Free up space, or ask for a larger quota, before the next run.\n",
+          "events": []
+        },
+        {
+          "fmt": "json",
+          "dest": "both",
+          "code": "EIO",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "json",
+          "dest": "both",
+          "code": "none",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "stream-json",
+          "dest": "transcript",
+          "code": "ENOSPC",
+          "status": 0,
+          "stderr": "Error: Claude Code could not save all of this session's transcript under /tmp because the disk is full (ENOSPC). If you resume this session, part of the conversation may be missing. Free up space on that disk before the next run.\n",
+          "events": [
+            {
+              "type": "system",
+              "subtype": "session_writes_lost",
+              "error_code": "ENOSPC",
+              "lost": [
+                "transcript"
+              ],
+              "transcript_session_ids": [
+                "00000000-0000-4000-8000-000000000001"
+              ],
+              "uuid": "uuid",
+              "session_id": "00000000-0000-4000-8000-000000000001"
+            }
+          ]
+        },
+        {
+          "fmt": "stream-json",
+          "dest": "transcript",
+          "code": "EDQUOT",
+          "status": 0,
+          "stderr": "Error: Claude Code could not save all of this session's transcript under /tmp because your disk quota is used up (EDQUOT). If you resume this session, part of the conversation may be missing. Free up space, or ask for a larger quota, before the next run.\n",
+          "events": [
+            {
+              "type": "system",
+              "subtype": "session_writes_lost",
+              "error_code": "EDQUOT",
+              "lost": [
+                "transcript"
+              ],
+              "transcript_session_ids": [
+                "00000000-0000-4000-8000-000000000001"
+              ],
+              "uuid": "uuid",
+              "session_id": "00000000-0000-4000-8000-000000000001"
+            }
+          ]
+        },
+        {
+          "fmt": "stream-json",
+          "dest": "transcript",
+          "code": "EIO",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "stream-json",
+          "dest": "transcript",
+          "code": "none",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "stream-json",
+          "dest": "global_config",
+          "code": "ENOSPC",
+          "status": 0,
+          "stderr": "Error: Claude Code could not save changes this run made to /tmp/moss.json because the disk is full (ENOSPC). Free up space on that disk before the next run.\n",
+          "events": [
+            {
+              "type": "system",
+              "subtype": "session_writes_lost",
+              "error_code": "ENOSPC",
+              "lost": [
+                "global_config"
+              ],
+              "uuid": "uuid",
+              "session_id": "00000000-0000-4000-8000-000000000001"
+            }
+          ]
+        },
+        {
+          "fmt": "stream-json",
+          "dest": "global_config",
+          "code": "EDQUOT",
+          "status": 0,
+          "stderr": "Error: Claude Code could not save changes this run made to /tmp/moss.json because your disk quota is used up (EDQUOT). Free up space, or ask for a larger quota, before the next run.\n",
+          "events": [
+            {
+              "type": "system",
+              "subtype": "session_writes_lost",
+              "error_code": "EDQUOT",
+              "lost": [
+                "global_config"
+              ],
+              "uuid": "uuid",
+              "session_id": "00000000-0000-4000-8000-000000000001"
+            }
+          ]
+        },
+        {
+          "fmt": "stream-json",
+          "dest": "global_config",
+          "code": "EIO",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "stream-json",
+          "dest": "global_config",
+          "code": "none",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "stream-json",
+          "dest": "both",
+          "code": "ENOSPC",
+          "status": 0,
+          "stderr": "Error: Claude Code could not save all of this session's transcript under /tmp and changes this run made to /tmp/moss.json because the disk is full (ENOSPC). If you resume this session, part of the conversation may be missing. Free up space on that disk before the next run.\n",
+          "events": [
+            {
+              "type": "system",
+              "subtype": "session_writes_lost",
+              "error_code": "ENOSPC",
+              "lost": [
+                "transcript",
+                "global_config"
+              ],
+              "transcript_session_ids": [
+                "00000000-0000-4000-8000-000000000001"
+              ],
+              "uuid": "uuid",
+              "session_id": "00000000-0000-4000-8000-000000000001"
+            }
+          ]
+        },
+        {
+          "fmt": "stream-json",
+          "dest": "both",
+          "code": "EDQUOT",
+          "status": 0,
+          "stderr": "Error: Claude Code could not save all of this session's transcript under /tmp and changes this run made to /tmp/moss.json because your disk quota is used up (EDQUOT). If you resume this session, part of the conversation may be missing. Free up space, or ask for a larger quota, before the next run.\n",
+          "events": [
+            {
+              "type": "system",
+              "subtype": "session_writes_lost",
+              "error_code": "EDQUOT",
+              "lost": [
+                "transcript",
+                "global_config"
+              ],
+              "transcript_session_ids": [
+                "00000000-0000-4000-8000-000000000001"
+              ],
+              "uuid": "uuid",
+              "session_id": "00000000-0000-4000-8000-000000000001"
+            }
+          ]
+        },
+        {
+          "fmt": "stream-json",
+          "dest": "both",
+          "code": "EIO",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "stream-json",
+          "dest": "both",
+          "code": "none",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        }
+      ]
+    },
+    "verified": [
+      {
+        "fmt": "text",
+        "dest": "transcript",
+        "code": "ENOSPC",
+        "status": 1,
+        "hit": true,
+        "writes": 2,
+        "error": "Error: Moss could not save the session transcript (disk full, ENOSPC). If you resume session 6e3eca6f-8aa2-4c76-94e3-6b78ec6ffd18, part of the conversation may be missing. Free up space before the next run.\n",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "text",
+        "dest": "transcript",
+        "code": "EDQUOT",
+        "status": 1,
+        "hit": true,
+        "writes": 2,
+        "error": "Error: Moss could not save the session transcript (disk quota exhausted, EDQUOT). If you resume session f6486675-39b5-465e-8587-9ee9f6786ba6, part of the conversation may be missing. Free up space before the next run.\n",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "text",
+        "dest": "transcript",
+        "code": "EIO",
+        "status": 0,
+        "hit": true,
+        "writes": 2,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "text",
+        "dest": "transcript",
+        "code": "none",
+        "status": 0,
+        "hit": true,
+        "writes": 2,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "text",
+        "dest": "global_config",
+        "code": "ENOSPC",
+        "status": 1,
+        "hit": true,
+        "writes": 6,
+        "error": "Error: Moss could not save changes to moss.json (disk full, ENOSPC). Free up space before the next run.\n",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "text",
+        "dest": "global_config",
+        "code": "EDQUOT",
+        "status": 1,
+        "hit": true,
+        "writes": 6,
+        "error": "Error: Moss could not save changes to moss.json (disk quota exhausted, EDQUOT). Free up space before the next run.\n",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "text",
+        "dest": "global_config",
+        "code": "EIO",
+        "status": 0,
+        "hit": true,
+        "writes": 6,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "text",
+        "dest": "global_config",
+        "code": "none",
+        "status": 0,
+        "hit": true,
+        "writes": 5,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "text",
+        "dest": "both",
+        "code": "ENOSPC",
+        "status": 1,
+        "hit": true,
+        "writes": 8,
+        "error": "Error: Moss could not save the session transcript and changes to moss.json (disk full, ENOSPC). If you resume session 7ef81aec-a001-46b3-be18-165a421fb49b, part of the conversation may be missing. Free up space before the next run.\n",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "text",
+        "dest": "both",
+        "code": "EDQUOT",
+        "status": 1,
+        "hit": true,
+        "writes": 8,
+        "error": "Error: Moss could not save the session transcript and changes to moss.json (disk quota exhausted, EDQUOT). If you resume session 4e14cdcc-9fca-4c4f-9821-9dc6bbfa402f, part of the conversation may be missing. Free up space before the next run.\n",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "text",
+        "dest": "both",
+        "code": "EIO",
+        "status": 0,
+        "hit": true,
+        "writes": 8,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "text",
+        "dest": "both",
+        "code": "none",
+        "status": 0,
+        "hit": true,
+        "writes": 7,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "dest": "transcript",
+        "code": "ENOSPC",
+        "status": 1,
+        "hit": true,
+        "writes": 2,
+        "error": "Error: Moss could not save the session transcript (disk full, ENOSPC). If you resume session f4777b56-007d-477d-b802-b576f38b8e41, part of the conversation may be missing. Free up space before the next run.\n",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "dest": "transcript",
+        "code": "EDQUOT",
+        "status": 1,
+        "hit": true,
+        "writes": 2,
+        "error": "Error: Moss could not save the session transcript (disk quota exhausted, EDQUOT). If you resume session 342e66ec-86d0-42b8-a413-84a022b6b562, part of the conversation may be missing. Free up space before the next run.\n",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "dest": "transcript",
+        "code": "EIO",
+        "status": 0,
+        "hit": true,
+        "writes": 2,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "dest": "transcript",
+        "code": "none",
+        "status": 0,
+        "hit": true,
+        "writes": 2,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "dest": "global_config",
+        "code": "ENOSPC",
+        "status": 1,
+        "hit": true,
+        "writes": 6,
+        "error": "Error: Moss could not save changes to moss.json (disk full, ENOSPC). Free up space before the next run.\n",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "dest": "global_config",
+        "code": "EDQUOT",
+        "status": 1,
+        "hit": true,
+        "writes": 6,
+        "error": "Error: Moss could not save changes to moss.json (disk quota exhausted, EDQUOT). Free up space before the next run.\n",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "dest": "global_config",
+        "code": "EIO",
+        "status": 0,
+        "hit": true,
+        "writes": 6,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "dest": "global_config",
+        "code": "none",
+        "status": 0,
+        "hit": true,
+        "writes": 5,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "dest": "both",
+        "code": "ENOSPC",
+        "status": 1,
+        "hit": true,
+        "writes": 8,
+        "error": "Error: Moss could not save the session transcript and changes to moss.json (disk full, ENOSPC). If you resume session 1da5c8dd-9928-4b20-94f7-1e9b4c8e53ee, part of the conversation may be missing. Free up space before the next run.\n",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "dest": "both",
+        "code": "EDQUOT",
+        "status": 1,
+        "hit": true,
+        "writes": 8,
+        "error": "Error: Moss could not save the session transcript and changes to moss.json (disk quota exhausted, EDQUOT). If you resume session fcecbfab-30b0-4658-bd81-3a3e02b45c1c, part of the conversation may be missing. Free up space before the next run.\n",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "dest": "both",
+        "code": "EIO",
+        "status": 0,
+        "hit": true,
+        "writes": 8,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "dest": "both",
+        "code": "none",
+        "status": 0,
+        "hit": true,
+        "writes": 7,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "transcript",
+        "code": "ENOSPC",
+        "status": 0,
+        "hit": true,
+        "writes": 2,
+        "error": "Error: Moss could not save the session transcript (disk full, ENOSPC). If you resume session 3d019906-caad-41ca-b434-1299f468a443, part of the conversation may be missing. Free up space before the next run.\n",
+        "output": true,
+        "losses": [
+          {
+            "type": "system",
+            "subtype": "session_writes_lost",
+            "error_code": "ENOSPC",
+            "lost": [
+              "transcript"
+            ],
+            "transcript_session_ids": [
+              "3d019906-caad-41ca-b434-1299f468a443"
+            ],
+            "uuid": "8c8b3a63-5e9e-49be-8110-93ef2d27889a",
+            "session_id": "3d019906-caad-41ca-b434-1299f468a443"
+          }
+        ],
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "transcript",
+        "code": "EDQUOT",
+        "status": 0,
+        "hit": true,
+        "writes": 2,
+        "error": "Error: Moss could not save the session transcript (disk quota exhausted, EDQUOT). If you resume session 16357cce-afd8-4721-a400-2581cf57009a, part of the conversation may be missing. Free up space before the next run.\n",
+        "output": true,
+        "losses": [
+          {
+            "type": "system",
+            "subtype": "session_writes_lost",
+            "error_code": "EDQUOT",
+            "lost": [
+              "transcript"
+            ],
+            "transcript_session_ids": [
+              "16357cce-afd8-4721-a400-2581cf57009a"
+            ],
+            "uuid": "37572c01-c9bf-4540-b24b-ce8e03a15218",
+            "session_id": "16357cce-afd8-4721-a400-2581cf57009a"
+          }
+        ],
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "transcript",
+        "code": "EIO",
+        "status": 0,
+        "hit": true,
+        "writes": 2,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "transcript",
+        "code": "none",
+        "status": 0,
+        "hit": true,
+        "writes": 2,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "global_config",
+        "code": "ENOSPC",
+        "status": 0,
+        "hit": true,
+        "writes": 6,
+        "error": "Error: Moss could not save changes to moss.json (disk full, ENOSPC). Free up space before the next run.\n",
+        "output": true,
+        "losses": [
+          {
+            "type": "system",
+            "subtype": "session_writes_lost",
+            "error_code": "ENOSPC",
+            "lost": [
+              "global_config"
+            ],
+            "uuid": "e97c3761-4cc5-4fb8-bec8-5b7e33282514",
+            "session_id": "64869319-1bc3-4eca-b278-911b1157fae5"
+          }
+        ],
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "global_config",
+        "code": "EDQUOT",
+        "status": 0,
+        "hit": true,
+        "writes": 6,
+        "error": "Error: Moss could not save changes to moss.json (disk quota exhausted, EDQUOT). Free up space before the next run.\n",
+        "output": true,
+        "losses": [
+          {
+            "type": "system",
+            "subtype": "session_writes_lost",
+            "error_code": "EDQUOT",
+            "lost": [
+              "global_config"
+            ],
+            "uuid": "f9079a74-f1af-46a5-a650-c79f2ca4a333",
+            "session_id": "7e409c57-9ef4-4c57-b06e-7ad35016649e"
+          }
+        ],
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "global_config",
+        "code": "EIO",
+        "status": 0,
+        "hit": true,
+        "writes": 6,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "global_config",
+        "code": "none",
+        "status": 0,
+        "hit": true,
+        "writes": 5,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "both",
+        "code": "ENOSPC",
+        "status": 0,
+        "hit": true,
+        "writes": 8,
+        "error": "Error: Moss could not save the session transcript and changes to moss.json (disk full, ENOSPC). If you resume session 5d4e838a-c638-4c15-b317-0c72700644de, part of the conversation may be missing. Free up space before the next run.\n",
+        "output": true,
+        "losses": [
+          {
+            "type": "system",
+            "subtype": "session_writes_lost",
+            "error_code": "ENOSPC",
+            "lost": [
+              "transcript",
+              "global_config"
+            ],
+            "transcript_session_ids": [
+              "5d4e838a-c638-4c15-b317-0c72700644de"
+            ],
+            "uuid": "e16a4d5f-f0a0-40bf-b930-a3e76a29b1d7",
+            "session_id": "5d4e838a-c638-4c15-b317-0c72700644de"
+          }
+        ],
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "both",
+        "code": "EDQUOT",
+        "status": 0,
+        "hit": true,
+        "writes": 8,
+        "error": "Error: Moss could not save the session transcript and changes to moss.json (disk quota exhausted, EDQUOT). If you resume session 643b206a-f3a6-4439-9a0c-7bd02ec63a7e, part of the conversation may be missing. Free up space before the next run.\n",
+        "output": true,
+        "losses": [
+          {
+            "type": "system",
+            "subtype": "session_writes_lost",
+            "error_code": "EDQUOT",
+            "lost": [
+              "transcript",
+              "global_config"
+            ],
+            "transcript_session_ids": [
+              "643b206a-f3a6-4439-9a0c-7bd02ec63a7e"
+            ],
+            "uuid": "835a169a-d8ac-450a-a7eb-513d003e201f",
+            "session_id": "643b206a-f3a6-4439-9a0c-7bd02ec63a7e"
+          }
+        ],
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "both",
+        "code": "EIO",
+        "status": 0,
+        "hit": true,
+        "writes": 8,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "both",
+        "code": "none",
+        "status": 0,
+        "hit": true,
+        "writes": 7,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": true
+      }
+    ],
+    "drain": [
+      {
+        "debug": [
+          "Transcript write failed (ENOSPC)"
+        ],
+        "fmt": "text",
+        "dest": "transcript",
+        "code": "ENOSPC",
+        "status": 0,
+        "hit": true,
+        "writes": 2,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": false
+      },
+      {
+        "debug": [
+          "Transcript write failed (EDQUOT)"
+        ],
+        "fmt": "text",
+        "dest": "transcript",
+        "code": "EDQUOT",
+        "status": 0,
+        "hit": true,
+        "writes": 2,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": false
+      },
+      {
+        "debug": [
+          "Transcript write failed (EIO)"
+        ],
+        "fmt": "text",
+        "dest": "transcript",
+        "code": "EIO",
+        "status": 0,
+        "hit": true,
+        "writes": 2,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": true
+      },
+      {
+        "debug": [],
+        "fmt": "text",
+        "dest": "transcript",
+        "code": "none",
+        "status": 0,
+        "hit": true,
+        "writes": 2,
+        "error": "",
+        "output": true,
+        "losses": [],
+        "same": true
+      }
+    ],
+    "rea": {
+      "official": "ev_76a24a246867a7f6271649552703a1048c191b58eb1444429c86294bf76cbdd7",
+      "before": "ev_e04b973a752b08122bc522fc831d0112105825d705b2e68ea7e857415710c388",
+      "drain": "ev_221fa321c6c1977adc16330a4d1d06c9977873c6cbc4e94736a3309f7bc346f8",
+      "verified": "ev_780e522a60c1aa29f80d5adc3e51d52f60fe3ffcf4117c346d0b2b148394f9ce"
+    },
+    "before": [
+      {
+        "fmt": "text",
+        "dest": "transcript",
+        "code": "ENOSPC",
+        "status": 0,
+        "hit": true,
+        "output": true,
+        "same": false
+      },
+      {
+        "fmt": "text",
+        "dest": "transcript",
+        "code": "EDQUOT",
+        "status": 0,
+        "hit": true,
+        "output": true,
+        "same": false
+      },
+      {
+        "fmt": "text",
+        "dest": "transcript",
+        "code": "EIO",
+        "status": 0,
+        "hit": true,
+        "output": true,
+        "same": true
+      },
+      {
+        "fmt": "text",
+        "dest": "transcript",
+        "code": "none",
+        "status": 0,
+        "hit": true,
+        "output": true,
+        "same": true
+      },
+      {
+        "fmt": "text",
+        "dest": "global_config",
+        "code": "ENOSPC",
+        "status": 1,
+        "hit": true,
+        "output": false,
+        "same": false
+      },
+      {
+        "fmt": "text",
+        "dest": "global_config",
+        "code": "EDQUOT",
+        "status": 1,
+        "hit": true,
+        "output": false,
+        "same": false
+      },
+      {
+        "fmt": "text",
+        "dest": "global_config",
+        "code": "none",
+        "status": 0,
+        "hit": true,
+        "output": true,
+        "same": true
+      },
+      {
+        "fmt": "text",
+        "dest": "both",
+        "code": "ENOSPC",
+        "status": 1,
+        "hit": false,
+        "output": false,
+        "same": false
+      },
+      {
+        "fmt": "text",
+        "dest": "both",
+        "code": "EDQUOT",
+        "status": 1,
+        "hit": false,
+        "output": false,
+        "same": false
+      },
+      {
+        "fmt": "text",
+        "dest": "both",
+        "code": "none",
+        "status": 0,
+        "hit": true,
+        "output": true,
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "dest": "transcript",
+        "code": "ENOSPC",
+        "status": 0,
+        "hit": true,
+        "output": true,
+        "same": false
+      },
+      {
+        "fmt": "json",
+        "dest": "transcript",
+        "code": "EDQUOT",
+        "status": 0,
+        "hit": true,
+        "output": true,
+        "same": false
+      },
+      {
+        "fmt": "json",
+        "dest": "transcript",
+        "code": "EIO",
+        "status": 0,
+        "hit": true,
+        "output": true,
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "dest": "transcript",
+        "code": "none",
+        "status": 0,
+        "hit": true,
+        "output": true,
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "dest": "global_config",
+        "code": "ENOSPC",
+        "status": 1,
+        "hit": true,
+        "output": false,
+        "same": false
+      },
+      {
+        "fmt": "json",
+        "dest": "global_config",
+        "code": "EDQUOT",
+        "status": 1,
+        "hit": true,
+        "output": false,
+        "same": false
+      },
+      {
+        "fmt": "json",
+        "dest": "global_config",
+        "code": "none",
+        "status": 0,
+        "hit": true,
+        "output": true,
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "dest": "both",
+        "code": "ENOSPC",
+        "status": 1,
+        "hit": false,
+        "output": false,
+        "same": false
+      },
+      {
+        "fmt": "json",
+        "dest": "both",
+        "code": "EDQUOT",
+        "status": 1,
+        "hit": false,
+        "output": false,
+        "same": false
+      },
+      {
+        "fmt": "json",
+        "dest": "both",
+        "code": "none",
+        "status": 0,
+        "hit": true,
+        "output": true,
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "transcript",
+        "code": "ENOSPC",
+        "status": 0,
+        "hit": true,
+        "output": true,
+        "same": false
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "transcript",
+        "code": "EDQUOT",
+        "status": 0,
+        "hit": true,
+        "output": true,
+        "same": false
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "transcript",
+        "code": "EIO",
+        "status": 0,
+        "hit": true,
+        "output": true,
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "transcript",
+        "code": "none",
+        "status": 0,
+        "hit": true,
+        "output": true,
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "global_config",
+        "code": "ENOSPC",
+        "status": 1,
+        "hit": true,
+        "output": false,
+        "same": false
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "global_config",
+        "code": "EDQUOT",
+        "status": 1,
+        "hit": true,
+        "output": false,
+        "same": false
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "global_config",
+        "code": "none",
+        "status": 0,
+        "hit": true,
+        "output": true,
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "both",
+        "code": "ENOSPC",
+        "status": 1,
+        "hit": false,
+        "output": false,
+        "same": false
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "both",
+        "code": "EDQUOT",
+        "status": 1,
+        "hit": false,
+        "output": false,
+        "same": false
+      },
+      {
+        "fmt": "stream-json",
+        "dest": "both",
+        "code": "none",
+        "status": 0,
+        "hit": true,
+        "output": true,
+        "same": true
+      }
+    ]
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
