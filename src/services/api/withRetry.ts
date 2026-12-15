@@ -270,6 +270,16 @@ export async function* withRetry<T>(
         }
       }
 
+      // A capacity refusal takes precedence over unattended retries and
+      // the overloaded_error body, including a potential model fallback.
+      if (
+        error instanceof APIError &&
+        (error.status === 429 || error.status === 529) &&
+        error.headers?.get('x-should-retry') === 'false'
+      ) {
+        throw new CannotRetryError(error, retryContext)
+      }
+
       // Non-foreground sources bail immediately on 529 — no retry amplification
       // during capacity cascades. User never sees these fail.
       if (is529Error(error) && !shouldRetry529(options.querySource)) {
@@ -622,7 +632,7 @@ function handleGcpCredentialError(error: unknown): boolean {
 }
 
 function shouldRetry(error: APIError, persistent = isPersistentRetryEnabled()): boolean {
-  // Persistent mode: 429/529 always retryable, bypass x-should-retry header.
+  // Explicit capacity refusals have already been handled by withRetry.
   if (persistent && isTransientCapacityError(error)) {
     return true
   }

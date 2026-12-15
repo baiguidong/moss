@@ -38,6 +38,23 @@ test('short Retry-After values cannot defeat exponential backoff', () => {
   expect(getRetryDelay(1, '1.5', 32000, () => 0)).toBe(1500)
   expect(getRetryDelay(2, '60', 32000, () => 0.5)).toBe(67500)
 })
+test('explicit capacity refusals stop before retry, overload recovery or fallback', async () => {
+  for (const unattended of [false, true]) {
+    for (const status of [429, 529]) {
+      const type = status === 529 ? 'overloaded_error' : 'rate_limit_error'
+      const error = APIError.generate(status, { error: { type, message: 'fixture' } },
+        undefined, new Headers({ 'x-should-retry': 'false', 'retry-after': '0' }))
+      const budget = new RetryBudget({ unattended })
+      await runWithSessionIdContext(asSessionId('fixture'), null, async () => {
+        const generator = withRetry(async () => ({} as any), async () => { throw error }, {
+          ...defaults, retryBudget: budget, fallbackModel: 'backup', initialConsecutive529Errors: 2,
+        })
+        await expect(generator.next()).rejects.toMatchObject({ originalError: error })
+      }, undefined, undefined, { executionEnvironment: 'desktop', unattended })
+      expect(budget.snapshot()).toMatchObject({ attempts: 1, waitedMs: 0 })
+    }
+  }
+})
 test('unattended persistent retry remains bounded and reports its actual attempts and allowance', async () => {
   const budget = new RetryBudget({ unattended: true, maxAttempts: 3 })
   let attempts = 0; const events: any[] = []
