@@ -1,0 +1,219 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 3250,
+      "id": "CC-260-d2fd155d2d",
+      "version": "2.1.260",
+      "official": "Glob/Grep: Fixed the search path being probed on disk before the permission check; a missing path is now reported after permission is decided, as Read does",
+      "lines": [
+        7191
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "346-path": {
+      "Grep-deny": {
+        "error": true,
+        "denied": true,
+        "missing": false,
+        "wrongType": false,
+        "invalid": false,
+        "found": false
+      },
+      "Glob-deny": {
+        "error": true,
+        "denied": true,
+        "missing": false,
+        "wrongType": false,
+        "invalid": false,
+        "found": false
+      },
+      "Grep-missing": {
+        "error": true,
+        "denied": false,
+        "missing": true,
+        "wrongType": false,
+        "invalid": false,
+        "found": false
+      },
+      "Glob-missing": {
+        "error": true,
+        "denied": false,
+        "missing": true,
+        "wrongType": false,
+        "invalid": false,
+        "found": false
+      },
+      "Glob-file": {
+        "error": true,
+        "denied": false,
+        "missing": false,
+        "wrongType": true,
+        "invalid": false,
+        "found": false
+      },
+      "Grep-normal": {
+        "error": false,
+        "denied": false,
+        "missing": false,
+        "wrongType": false,
+        "invalid": false,
+        "found": true
+      },
+      "Glob-normal": {
+        "error": false,
+        "denied": false,
+        "missing": false,
+        "wrongType": false,
+        "invalid": false,
+        "found": true
+      },
+      "Grep-nul": {
+        "error": true,
+        "denied": false,
+        "missing": false,
+        "wrongType": false,
+        "invalid": true,
+        "found": false
+      }
+    },
+    "before-path": {
+      "Grep-deny": {
+        "error": true,
+        "denied": false,
+        "missing": true,
+        "wrongType": false,
+        "invalid": false,
+        "found": false
+      },
+      "Glob-deny": {
+        "error": true,
+        "denied": false,
+        "missing": true,
+        "wrongType": false,
+        "invalid": false,
+        "found": false
+      },
+      "Grep-missing": {
+        "error": true,
+        "denied": false,
+        "missing": true,
+        "wrongType": false,
+        "invalid": false,
+        "found": false
+      },
+      "Glob-missing": {
+        "error": true,
+        "denied": false,
+        "missing": true,
+        "wrongType": false,
+        "invalid": false,
+        "found": false
+      },
+      "Glob-file": {
+        "error": true,
+        "denied": false,
+        "missing": false,
+        "wrongType": true,
+        "invalid": false,
+        "found": false
+      },
+      "Grep-normal": {
+        "error": false,
+        "denied": false,
+        "missing": false,
+        "wrongType": false,
+        "invalid": false,
+        "found": true
+      },
+      "Glob-normal": {
+        "error": false,
+        "denied": false,
+        "missing": false,
+        "wrongType": false,
+        "invalid": false,
+        "found": true
+      },
+      "Grep-nul": {
+        "error": true,
+        "denied": false,
+        "missing": false,
+        "wrongType": false,
+        "invalid": false,
+        "found": false
+      }
+    },
+    "verified-path": {
+      "Grep-deny": {
+        "error": true,
+        "denied": true,
+        "missing": false,
+        "wrongType": false,
+        "invalid": false,
+        "found": false
+      },
+      "Glob-deny": {
+        "error": true,
+        "denied": true,
+        "missing": false,
+        "wrongType": false,
+        "invalid": false,
+        "found": false
+      },
+      "Grep-missing": {
+        "error": true,
+        "denied": false,
+        "missing": true,
+        "wrongType": false,
+        "invalid": false,
+        "found": false
+      },
+      "Glob-missing": {
+        "error": true,
+        "denied": false,
+        "missing": true,
+        "wrongType": false,
+        "invalid": false,
+        "found": false
+      },
+      "Glob-file": {
+        "error": true,
+        "denied": false,
+        "missing": false,
+        "wrongType": true,
+        "invalid": false,
+        "found": false
+      },
+      "Grep-normal": {
+        "error": false,
+        "denied": false,
+        "missing": false,
+        "wrongType": false,
+        "invalid": false,
+        "found": true
+      },
+      "Glob-normal": {
+        "error": false,
+        "denied": false,
+        "missing": false,
+        "wrongType": false,
+        "invalid": false,
+        "found": true
+      },
+      "Grep-nul": {
+        "error": true,
+        "denied": false,
+        "missing": false,
+        "wrongType": false,
+        "invalid": true,
+        "found": false
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
