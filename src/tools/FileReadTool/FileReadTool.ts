@@ -55,6 +55,7 @@ import {
   mapNotebookCellsToToolResult,
   readNotebookRange,
 } from '../../utils/notebook.js'
+import { canExpandToolPath, nullByteError } from '../fileToolPath.js'
 import { expandPath } from '../../utils/path.js'
 import { extractPDFPages, getPDFPageCount, readPDF } from '../../utils/pdf.js'
 import {
@@ -388,7 +389,7 @@ export const FileReadTool = buildTool({
   backfillObservableInput(input) {
     // hooks.mdx documents file_path as absolute; expand so hook allowlists
     // can't be bypassed via ~ or relative paths.
-    if (typeof input.file_path === 'string') {
+    if (canExpandToolPath(input.file_path)) {
       input.file_path = expandPath(input.file_path)
     }
   },
@@ -416,6 +417,8 @@ export const FileReadTool = buildTool({
   },
   renderToolUseErrorMessage,
   async validateInput({ file_path, pages }, toolUseContext: ToolUseContext) {
+    const invalidPath = nullByteError(FILE_READ_TOOL_NAME, 'file_path', file_path)
+    if (invalidPath) return invalidPath
     // Validate pages parameter (pure string parsing, no I/O)
     if (pages !== undefined) {
       const parsed = parsePDFPageRanges(pages)

@@ -36,6 +36,7 @@ import { formatFileSize } from '../../utils/format.js'
 import { getFsImplementation, MAX_UNSIZED_FILE_BYTES } from '../../utils/fsOperations.js'
 import { isInstructionFilename } from '../../utils/instructionFiles.js'
 import { logError } from '../../utils/log.js'
+import { canExpandToolPath, nullByteError } from '../fileToolPath.js'
 import { expandPath } from '../../utils/path.js'
 import {
   checkWritePermissionForTool,
@@ -129,7 +130,7 @@ export const FileEditTool = buildTool({
   backfillObservableInput(input) {
     // hooks.mdx documents file_path as absolute; expand so hook allowlists
     // can't be bypassed via ~ or relative paths.
-    if (typeof input.file_path === 'string') {
+    if (canExpandToolPath(input.file_path)) {
       input.file_path = expandPath(input.file_path)
     }
   },
@@ -150,6 +151,8 @@ export const FileEditTool = buildTool({
   renderToolUseErrorMessage,
   async validateInput(input: FileEditInput, toolUseContext: ToolUseContext) {
     const { file_path, old_string, new_string, replace_all = false } = input
+    const invalidPath = nullByteError(FILE_EDIT_TOOL_NAME, 'file_path', file_path)
+    if (invalidPath) return invalidPath
     // Use expandPath for consistent path normalization (especially on Windows
     // where "/" vs "\" can cause readFileState lookup mismatches)
     const fullFilePath = expandPath(file_path)

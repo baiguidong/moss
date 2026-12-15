@@ -25,6 +25,7 @@ import { getFsImplementation } from '../../utils/fsOperations.js'
 import { isInstructionFilename } from '../../utils/instructionFiles.js'
 import { lazySchema } from '../../utils/lazySchema.js'
 import { logError } from '../../utils/log.js'
+import { canExpandToolPath, nullByteError } from '../fileToolPath.js'
 import { expandPath } from '../../utils/path.js'
 import {
   checkWritePermissionForTool,
@@ -118,7 +119,7 @@ export const FileWriteTool = buildTool({
   backfillObservableInput(input) {
     // hooks.mdx documents file_path as absolute; expand so hook allowlists
     // can't be bypassed via ~ or relative paths.
-    if (typeof input.file_path === 'string') {
+    if (canExpandToolPath(input.file_path)) {
       input.file_path = expandPath(input.file_path)
     }
   },
@@ -144,6 +145,8 @@ export const FileWriteTool = buildTool({
     return ''
   },
   async validateInput({ file_path, content }, toolUseContext: ToolUseContext) {
+    const invalidPath = nullByteError(FILE_WRITE_TOOL_NAME, 'file_path', file_path)
+    if (invalidPath) return invalidPath
     const fullFilePath = expandPath(file_path)
 
     // Check if path should be ignored based on permission settings
