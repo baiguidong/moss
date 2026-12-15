@@ -1,0 +1,2309 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 7914,
+      "id": "CC-330-d658191a9f",
+      "version": "2.1.330",
+      "official": "Fixed `claude -p` exiting 0 with no message when its output went to a file on a full disk: it now prints an error and exits 1, though a full NFS export may go unnoticed",
+      "lines": [
+        1821
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 1767,
+      "id": "CC-195-b1ef333562",
+      "version": "2.1.195",
+      "official": "Added `CLAUDE_CODE_DISABLE_MOUSE_CLICKS` to disable mouse click/drag/hover in fullscreen mode while keeping wheel scroll",
+      "lines": [
+        8832
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 3262,
+      "id": "CC-260-e7d9c0239b",
+      "version": "2.1.260",
+      "official": "Changed `ctrl+l` / `cmd+k` in fullscreen mode to clear the transcript view like a terminal `clear`; scroll up to see earlier messages",
+      "lines": [
+        7203
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9137,
+      "id": "CC-337-900544d3a9",
+      "version": "2.1.337",
+      "official": "Changed a click that brings the terminal window to the front to also act on the tab, agent row or suggestion under the pointer, in fullscreen mode",
+      "lines": [
+        586
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 161,
+      "id": "CC-92-21bc43d016",
+      "version": "2.1.92",
+      "official": "Fixed misleading \"esc to interrupt\" hint appearing alongside \"esc to clear\" when a text selection exists in fullscreen mode during processing",
+      "lines": [
+        10705
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/selection.ts",
+      "topic": "终端文本选区与复制"
+    },
+    {
+      "row": 221,
+      "id": "CC-97-ddde43321f",
+      "version": "2.1.97",
+      "official": "Fixed copying wrapped URLs in fullscreen mode inserting spaces at line breaks",
+      "lines": [
+        10637,
+        10580
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/selection.ts",
+      "topic": "终端文本选区与复制"
+    },
+    {
+      "row": 341,
+      "id": "CC-105-0717f8e4a0",
+      "version": "2.1.105",
+      "official": "Fixed leading whitespace getting copied when selecting multi-line assistant responses in fullscreen mode",
+      "lines": [
+        10479
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/selection.ts",
+      "topic": "终端文本选区与复制"
+    },
+    {
+      "row": 404,
+      "id": "CC-110-3e725fa22f",
+      "version": "2.1.110",
+      "official": "Fixed high CPU usage in fullscreen when text is selected while a tool is running",
+      "lines": [
+        10409
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/selection.ts",
+      "topic": "终端文本选区与复制"
+    },
+    {
+      "row": 459,
+      "id": "CC-113-0d6cb28aa5",
+      "version": "2.1.113",
+      "official": "Fullscreen mode: Shift+↑/↓ now scrolls the viewport when extending a selection past the visible edge",
+      "lines": [
+        10312
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/selection.ts",
+      "topic": "终端文本选区与复制"
+    },
+    {
+      "row": 1400,
+      "id": "CC-161-6e8e8c4ee6",
+      "version": "2.1.161",
+      "official": "Fullscreen mode: clipboard now uses `wl-copy`/`xclip`/`xsel` on Linux when available, copies to both the clipboard and PRIMARY selection for middle-click paste, and the \"hold {key} for native selection\" hint now shows the correct key per terminal",
+      "lines": [
+        9274
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/selection.ts",
+      "topic": "终端文本选区与复制"
+    },
+    {
+      "row": 1650,
+      "id": "CC-181-0640cc391c",
+      "version": "2.1.181",
+      "official": "Fixed Ctrl+C in fullscreen after a native terminal selection (modifier+drag) overwriting the clipboard with the app's prior selection",
+      "lines": [
+        9005
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/selection.ts",
+      "topic": "终端文本选区与复制"
+    },
+    {
+      "row": 1830,
+      "id": "CC-198-d556269105",
+      "version": "2.1.198",
+      "official": "Fixed double-click word selection in fullscreen mode to select the entire URL including the scheme",
+      "lines": [
+        8785
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/selection.ts",
+      "topic": "终端文本选区与复制"
+    },
+    {
+      "row": 2634,
+      "id": "CC-234-0829b2591c",
+      "version": "2.1.234",
+      "official": "Changed Esc in fullscreen mode to no longer clear a mouse text selection: it interrupts or dismisses as usual and the selection stays highlighted",
+      "lines": [
+        7897
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/selection.ts",
+      "topic": "终端文本选区与复制"
+    },
+    {
+      "row": 3856,
+      "id": "CC-275-68756d13d0",
+      "version": "2.1.275",
+      "official": "Fixed text selected with the mouse in the fullscreen `claude --resume` session picker never reaching the clipboard",
+      "lines": [
+        6411
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/selection.ts",
+      "topic": "终端文本选区与复制"
+    },
+    {
+      "row": 3936,
+      "id": "CC-277-f99569f0fb",
+      "version": "2.1.277",
+      "official": "Fixed the \"copied\" notice not appearing after drag-selecting text in the fullscreen `/resume` picker and other panels that cover the prompt area",
+      "lines": [
+        6315
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/selection.ts",
+      "topic": "终端文本选区与复制"
+    },
+    {
+      "row": 5442,
+      "id": "CC-299-00cf763048",
+      "version": "2.1.299",
+      "official": "Fixed double-clicking a word in an expanded transcript row in fullscreen mode collapsing the row instead of selecting the word",
+      "lines": [
+        4489
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/selection.ts",
+      "topic": "终端文本选区与复制"
+    },
+    {
+      "row": 7201,
+      "id": "CC-326-c4785efe01",
+      "version": "2.1.326",
+      "official": "Fixed the pinned prompt in fullscreen showing an older question while a reply streams, and being copied with the reply when you drag a selection past the top",
+      "lines": [
+        2518
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/selection.ts",
+      "topic": "终端文本选区与复制"
+    },
+    {
+      "row": 7587,
+      "id": "CC-327-af3120bca1",
+      "version": "2.1.327",
+      "official": "Changed fullscreen text selection to leave out the glyph of system, thinking and inbound message lines",
+      "lines": [
+        2366
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/selection.ts",
+      "topic": "终端文本选区与复制"
+    },
+    {
+      "row": 7658,
+      "id": "CC-328-8862cd6ea6",
+      "version": "2.1.328",
+      "official": "Fixed text copied in fullscreen mode including the quote bar, losing spaces at line wraps when a drag scrolled upward, or missing words under the \"Jump to bottom\" pill",
+      "lines": [
+        2117
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/selection.ts",
+      "topic": "终端文本选区与复制"
+    },
+    {
+      "row": 8185,
+      "id": "CC-332-9c682271d4",
+      "version": "2.1.332",
+      "official": "Fixed selecting text in fullscreen pushing the footer's right-hand label onto a second row, which moved the text under the mouse and could copy the wrong line",
+      "lines": [
+        1529
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/selection.ts",
+      "topic": "终端文本选区与复制"
+    },
+    {
+      "row": 9370,
+      "id": "CC-341-4463b96cf4",
+      "version": "2.1.341",
+      "official": "Fixed fullscreen mode sometimes not copying the text you selected, and not following new output after you scroll to the bottom",
+      "lines": [
+        232
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/selection.ts",
+      "topic": "终端文本选区与复制"
+    },
+    {
+      "row": 9421,
+      "id": "CC-345-60f357ca17",
+      "version": "2.1.345",
+      "official": "Added Shift-click to select text in fullscreen mode without dragging. Click the start, then Shift-click the end. Works in terminals that pass Shift-clicks to Claude Code",
+      "lines": [
+        92
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/selection.ts",
+      "topic": "终端文本选区与复制"
+    },
+    {
+      "row": 9458,
+      "id": "CC-345-672d6690a9",
+      "version": "2.1.345",
+      "official": "Fixed copied text being repeated or out of order when you scroll while selecting in fullscreen mode",
+      "lines": [
+        131
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/selection.ts",
+      "topic": "终端文本选区与复制"
+    },
+    {
+      "row": 9542,
+      "id": "CC-346-dbd853dd82",
+      "version": "2.1.346",
+      "official": "Fixed copied text missing or repeating lines in fullscreen mode when you scroll or drag past the edge while selecting, or make the window shorter",
+      "lines": [
+        39
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/selection.ts",
+      "topic": "终端文本选区与复制"
+    },
+    {
+      "row": 649,
+      "id": "CC-120-cd91521d81",
+      "version": "2.1.120",
+      "official": "Fixed Write tool output collapsing instead of expanding when clicking \"+N lines\" in fullscreen",
+      "lines": [
+        10147
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 661,
+      "id": "CC-121-923c7dac9b",
+      "version": "2.1.121",
+      "official": "Clicking any line of a long URL that wraps across rows in fullscreen mode now opens the full URL",
+      "lines": [
+        10095
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 761,
+      "id": "CC-128-f14d78f222",
+      "version": "2.1.128",
+      "official": "Fixed long URLs not being individually clickable on every wrapped row in fullscreen mode",
+      "lines": [
+        10005
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 872,
+      "id": "CC-136-dcf9ce8a37",
+      "version": "2.1.136",
+      "official": "Fixed failed tool calls not being click-to-expand in fullscreen mode when their output was truncated",
+      "lines": [
+        9864
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 1146,
+      "id": "CC-145-2bc84795a1",
+      "version": "2.1.145",
+      "official": "Slash command and @-mention suggestion list now supports mouse hover and click in fullscreen mode",
+      "lines": [
+        9573
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 1629,
+      "id": "CC-181-7a429cb09e",
+      "version": "2.1.181",
+      "official": "Changed fullscreen mode URL opening to require Cmd+click (macOS) / Ctrl+click, matching native terminal behavior",
+      "lines": [
+        8984
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 1713,
+      "id": "CC-187-a881a1551d",
+      "version": "2.1.187",
+      "official": "Added mouse click support to select menus (permission prompts, `/model`, `/config`, etc.) in fullscreen mode",
+      "lines": [
+        8894
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 1829,
+      "id": "CC-198-c3b4a48031",
+      "version": "2.1.198",
+      "official": "Fixed Cmd+click not opening URLs in fullscreen mode in Warp on macOS",
+      "lines": [
+        8784
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 2015,
+      "id": "CC-208-dd0c91e887",
+      "version": "2.1.208",
+      "official": "Added mouse-click support for multi-select menus and \"Other\" input rows in fullscreen mode",
+      "lines": [
+        8517
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 2764,
+      "id": "CC-239-ad2cf4402f",
+      "version": "2.1.239",
+      "official": "Fixed fullscreen mode answering a permission prompt or pressing a button when you clicked the terminal window only to bring it back into focus",
+      "lines": [
+        7718
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 2883,
+      "id": "CC-246-3d75df9458",
+      "version": "2.1.246",
+      "official": "Fixed fullscreen mode moving keyboard focus onto the control under the pointer when you clicked the terminal window only to bring it back into focus",
+      "lines": [
+        7578
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 3105,
+      "id": "CC-257-40316527d3",
+      "version": "2.1.257",
+      "official": "Fixed fullscreen mode not letting you click `!` shell command output to expand it",
+      "lines": [
+        7302
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 3606,
+      "id": "CC-271-aa07589929",
+      "version": "2.1.271",
+      "official": "Added mouse support to the `/config` panel in fullscreen mode: the wheel scrolls the settings list, a click on a setting's value changes it, and the row under the pointer is highlighted",
+      "lines": [
+        6664
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 3746,
+      "id": "CC-274-e937099dbf",
+      "version": "2.1.274",
+      "official": "Added click-to-expand for collapsed teammate and agent messages in fullscreen mode",
+      "lines": [
+        6488
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 3991,
+      "id": "CC-280-8a3a02934d",
+      "version": "2.1.280",
+      "official": "Added mouse support to more lists in fullscreen mode: the wheel scrolls the `/skills` list, and a skill's state options in `/plugin` can be clicked",
+      "lines": [
+        6168
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 4012,
+      "id": "CC-280-d28ff68340",
+      "version": "2.1.280",
+      "official": "Fixed the mouse wheel not scrolling selection lists with hidden options (such as `/model` and `/permissions`) in fullscreen mode",
+      "lines": [
+        6189
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 4185,
+      "id": "CC-281-0440daff0e",
+      "version": "2.1.281",
+      "official": "Fixed the hover highlight lingering on a list row in fullscreen mode after scrolling or filtering moved it away from the mouse",
+      "lines": [
+        6082
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 4233,
+      "id": "CC-281-cc8582ba4a",
+      "version": "2.1.281",
+      "official": "Changed hovering a list row in fullscreen mode, including in `/config`, to tint the row instead of drawing a second ❯ pointer beside the focused row's",
+      "lines": [
+        6130
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 4323,
+      "id": "CC-283-d0bd7eecf5",
+      "version": "2.1.283",
+      "official": "Added click-to-expand for truncated messages from your other sessions in fullscreen mode",
+      "lines": [
+        5806
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 4623,
+      "id": "CC-286-f2db0d365b",
+      "version": "2.1.286",
+      "official": "Added mouse support for the \"N more\" rows of lists in fullscreen mode: click one to jump to that end of the list, with hover and pressed states",
+      "lines": [
+        5469
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 4655,
+      "id": "CC-286-1b7fb2269e",
+      "version": "2.1.286",
+      "official": "Fixed a click on the space between words of a collapsed row (such as \"Thought for 4s\") highlighting the row without expanding it in fullscreen mode",
+      "lines": [
+        5501
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 4666,
+      "id": "CC-286-a6b7c3c5d0",
+      "version": "2.1.286",
+      "official": "Improved list scrollbars in fullscreen mode: in most lists the bar no longer shifts as the \"N more\" rows come and go, and it now has ↑/↓ arrows you can click or hold to scroll",
+      "lines": [
+        5512
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 5393,
+      "id": "CC-296-341c99d358",
+      "version": "2.1.296",
+      "official": "Improved fullscreen mode: the link under the mouse pointer is now underlined to show it can be opened",
+      "lines": [
+        4702
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 6062,
+      "id": "CC-311-0f9289cc4f",
+      "version": "2.1.311",
+      "official": "Changed clicks on scrollbar arrows and bars in fullscreen lists to act when the mouse button is released, so moving off the scrollbar before letting go cancels the click",
+      "lines": [
+        3937
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 6075,
+      "id": "CC-312-4a4d3b7816",
+      "version": "2.1.312",
+      "official": "Added click to send: in fullscreen, clicking the \"to send now\" hint under a queued message sends it right away, as its key does",
+      "lines": [
+        3822
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 7265,
+      "id": "CC-326-a6b5d3b9e5",
+      "version": "2.1.326",
+      "official": "Fixed mouse escape codes being typed into the shell after exiting fullscreen mode",
+      "lines": [
+        2582
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 7284,
+      "id": "CC-326-f5900dfedd",
+      "version": "2.1.326",
+      "official": "Fixed the `/effort` slider ignoring mouse clicks in fullscreen mode",
+      "lines": [
+        2601
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 7654,
+      "id": "CC-328-0a04c6da56",
+      "version": "2.1.328",
+      "official": "Fixed Ctrl+click opening a link twice in GNOME Terminal, side mouse buttons acting as clicks, and the first wheel notch in the other direction being ignored after a pause, in fullscreen mode",
+      "lines": [
+        2113
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 8614,
+      "id": "CC-334-c0aa407b80",
+      "version": "2.1.334",
+      "official": "Fixed one-line JSON tool output not expanding on click in fullscreen mode",
+      "lines": [
+        990
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 8946,
+      "id": "CC-336-533fa52058",
+      "version": "2.1.336",
+      "official": "Fixed fullscreen mode sometimes needing a second click on buttons and on links that mods draw",
+      "lines": [
+        693
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 9086,
+      "id": "CC-337-19e44f77da",
+      "version": "2.1.337",
+      "official": "Fixed clicks in fullscreen mode being ignored just after a tab, link, suggestion or agent row appears, or after you press \"N more\" in a list",
+      "lines": [
+        535
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 9188,
+      "id": "CC-339-0c1437e917",
+      "version": "2.1.339",
+      "official": "Fixed the mouse wheel scrolling lists and panels that the pointer isn't over in fullscreen",
+      "lines": [
+        391
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/ink/components/App.tsx",
+      "topic": "终端鼠标与链接"
+    },
+    {
+      "row": 125,
+      "id": "CC-90-4f83e78f50",
+      "version": "2.1.90",
+      "official": "Fixed collapsed search/read summary badge appearing multiple times in fullscreen scrollback when a CLAUDE.md file auto-loads during a tool call",
+      "lines": [
+        10741
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 391,
+      "id": "CC-110-319e855dd1",
+      "version": "2.1.110",
+      "official": "Added `autoScrollEnabled` config to disable conversation auto-scroll in fullscreen mode",
+      "lines": [
+        10396
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 603,
+      "id": "CC-119-3a59080487",
+      "version": "2.1.119",
+      "official": "Fixed scrolling up in fullscreen mode snapping back to the bottom every time a tool finishes",
+      "lines": [
+        10176
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 659,
+      "id": "CC-121-04e805881a",
+      "version": "2.1.121",
+      "official": "Fullscreen mode: typing into the prompt no longer jumps scroll back to the bottom after you've scrolled up to read earlier output",
+      "lines": [
+        10093
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 800,
+      "id": "CC-129-7d2bb374be",
+      "version": "2.1.129",
+      "official": "Fixed bold headers with keycap/ZWJ/skin-tone emoji losing trailing characters in fullscreen mode",
+      "lines": [
+        9977
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 818,
+      "id": "CC-132-217084ecf3",
+      "version": "2.1.132",
+      "official": "Fixed fullscreen mode showing a blank screen after laptop sleep/wake or Ctrl+Z/`fg` until the next keystroke or stream output",
+      "lines": [
+        9930
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 893,
+      "id": "CC-136-74506f643c",
+      "version": "2.1.136",
+      "official": "Fixed \"Jump to bottom\" overlay leaving color artifacts on CJK characters in fullscreen mode",
+      "lines": [
+        9885
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 1219,
+      "id": "CC-149-b1caf1090b",
+      "version": "2.1.149",
+      "official": "Fixed tapping the \"Jump to bottom\" pill in fullscreen mode not dismissing it immediately",
+      "lines": [
+        9523
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 1353,
+      "id": "CC-157-3f9be7a50e",
+      "version": "2.1.157",
+      "official": "Fixed literal markdown markers (backticks, asterisks) appearing in the in-progress message text in fullscreen mode",
+      "lines": [
+        9351
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 1552,
+      "id": "CC-174-f5e2c657fb",
+      "version": "2.1.174",
+      "official": "Added `wheelScrollAccelerationEnabled` setting to disable mouse-wheel scroll acceleration in fullscreen mode",
+      "lines": [
+        9086
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 1983,
+      "id": "CC-206-54074502f4",
+      "version": "2.1.206",
+      "official": "Fixed the fullscreen jump-to-bottom pill suggesting Ctrl+End on macOS, not showing rebound chords, and wrapping over the transcript",
+      "lines": [
+        8612
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 2664,
+      "id": "CC-236-63d13eca7e",
+      "version": "2.1.236",
+      "official": "Fixed the fullscreen renderer failing permanently after a single failed start: it now falls back to the classic renderer instead of exiting on every subsequent launch",
+      "lines": [
+        7799
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 2668,
+      "id": "CC-236-00c78e84be",
+      "version": "2.1.236",
+      "official": "Fixed fullscreen mode sometimes not showing a newly sent message until the next update after the terminal was resized",
+      "lines": [
+        7803
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 2669,
+      "id": "CC-236-499bbdccbf",
+      "version": "2.1.236",
+      "official": "Fixed a blank band that could remain above the prompt after clearing a multi-line prompt, and panes not repainting after resizing the terminal away and back, in fullscreen mode",
+      "lines": [
+        7804
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 2728,
+      "id": "CC-238-7b9b8f6c26",
+      "version": "2.1.238",
+      "official": "Changed Ctrl+L and Cmd+K in fullscreen to always just repaint — the double-press `/clear` shortcut was removed, and 1-row nvim terminals no longer trigger automatic `/clear` loops",
+      "lines": [
+        7783
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 2855,
+      "id": "CC-246-63c0fea482",
+      "version": "2.1.246",
+      "official": "Fixed fullscreen mode showing a blank transcript after resizing the terminal and jumping to the bottom until the next keypress",
+      "lines": [
+        7550
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 2857,
+      "id": "CC-246-6db978b5d4",
+      "version": "2.1.246",
+      "official": "Fixed erratic fullscreen scrolling when positioned at an earlier message, including jump-to-bottom getting stuck mid-transcript",
+      "lines": [
+        7552
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 3184,
+      "id": "CC-259-44ea385f14",
+      "version": "2.1.259",
+      "official": "Fixed fullscreen mode showing a blank conversation after a long turn with hundreds of tool calls",
+      "lines": [
+        7230
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 3353,
+      "id": "CC-265-1bf99f3d48",
+      "version": "2.1.265",
+      "official": "Fixed the fullscreen transcript jumping by one row whenever the slash-command or @-file suggestion list opened or closed",
+      "lines": [
+        7034
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 3401,
+      "id": "CC-267-8a46bb7c05",
+      "version": "2.1.267",
+      "official": "Fixed the dim last-prompt header not appearing at the top of the conversation when scrolling up in fullscreen mode",
+      "lines": [
+        6971
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 3488,
+      "id": "CC-268-dd8d9d1cf9",
+      "version": "2.1.268",
+      "official": "Improved fullscreen mode: adding or removing a prompt line (Shift+Enter) now repaints as fast as typing a character instead of re-rendering the visible transcript",
+      "lines": [
+        6912
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 3535,
+      "id": "CC-269-95d4e1a3d8",
+      "version": "2.1.269",
+      "official": "Fixed rows at the top or bottom of the transcript going blank in fullscreen after resizing the terminal",
+      "lines": [
+        6778
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 3567,
+      "id": "CC-269-316ee585de",
+      "version": "2.1.269",
+      "official": "Fixed the terminal's block cursor showing under the interface in rxvt-unicode after leaving or re-entering fullscreen",
+      "lines": [
+        6810
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 3568,
+      "id": "CC-269-8a7d9e50e7",
+      "version": "2.1.269",
+      "official": "Fixed the cursor block staying visible after returning from an external editor in fullscreen mode on rxvt-unicode",
+      "lines": [
+        6811
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 3569,
+      "id": "CC-269-b9f1ed5663",
+      "version": "2.1.269",
+      "official": "Fixed the interface being drawn twice after returning from an external editor (Ctrl+G) outside fullscreen mode",
+      "lines": [
+        6812
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 3650,
+      "id": "CC-271-9c80c1137a",
+      "version": "2.1.271",
+      "official": "Fixed a fullscreen rendering glitch where text kept a stale background color after the box around it lost its background",
+      "lines": [
+        6708
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 3841,
+      "id": "CC-275-36f45ded65",
+      "version": "2.1.275",
+      "official": "Fixed fullscreen mode freezing or blanking for several seconds when scrolling up past a large file diff",
+      "lines": [
+        6396
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 4050,
+      "id": "CC-280-bf161727a8",
+      "version": "2.1.280",
+      "official": "Reverted `ctrl+l` / `cmd+k` in fullscreen mode clearing the transcript view (added in 2.1.260); they redraw the screen again",
+      "lines": [
+        6227
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 4276,
+      "id": "CC-282-c1f57bf16f",
+      "version": "2.1.282",
+      "official": "Fixed a blank screen flashing before the first frame when starting in fullscreen mode",
+      "lines": [
+        5926
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 4277,
+      "id": "CC-282-22a1970295",
+      "version": "2.1.282",
+      "official": "Fixed garbled, misplaced rows in the non-fullscreen renderer after the screen got shorter while still taller than the terminal, e.g. deleting a prompt line while a shell command streams output",
+      "lines": [
+        5927
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 4425,
+      "id": "CC-284-8005b8da0a",
+      "version": "2.1.284",
+      "official": "Fixed fullscreen rendering erasing the terminal output above the session when `[` in transcript mode writes the conversation to scrollback (macOS and Linux)",
+      "lines": [
+        5721
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 4426,
+      "id": "CC-284-01e93e7fa1",
+      "version": "2.1.284",
+      "official": "Fixed fullscreen scroll position jumping to the previous message or to the bottom when a reply finished streaming while scrolled up",
+      "lines": [
+        5722
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 5444,
+      "id": "CC-299-6e5c32a22e",
+      "version": "2.1.299",
+      "official": "Fixed `/btw` jumping the transcript to the bottom when asked while scrolled up in fullscreen",
+      "lines": [
+        4491
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 5701,
+      "id": "CC-301-eea82d9b38",
+      "version": "2.1.301",
+      "official": "Fullscreen mode: Fixed `/compact` and auto-compact briefly freezing the UI while the visible transcript is rebuilt",
+      "lines": [
+        4348
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 6159,
+      "id": "CC-314-a7e9533b01",
+      "version": "2.1.314",
+      "official": "Fixed the fullscreen transcript being left mid-conversation after \"Restore conversation\" in the rewind menu while scrolled up",
+      "lines": [
+        3756
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 7199,
+      "id": "CC-326-e3eae4c2d6",
+      "version": "2.1.326",
+      "official": "Fixed fullscreen text jumping when a reply finishes while you're scrolled up or after answering an Edit or Write prompt, and losing your place or jumping turns when resizing",
+      "lines": [
+        2516
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 7200,
+      "id": "CC-326-bcf3222810",
+      "version": "2.1.326",
+      "official": "Fixed the fullscreen transcript going blank when searching or jumping far back, and freezing partway through a fast scroll, in long sessions",
+      "lines": [
+        2517
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 7260,
+      "id": "CC-326-f9cc597e7f",
+      "version": "2.1.326",
+      "official": "Fixed the jump-to-bottom pill disappearing in fullscreen while more of the reply was still below",
+      "lines": [
+        2577
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 7266,
+      "id": "CC-326-dccef98d75",
+      "version": "2.1.326",
+      "official": "Fixed the Ctrl+Z message printing over the prompt box outside fullscreen",
+      "lines": [
+        2583
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 7508,
+      "id": "CC-327-28d0f2d5e3",
+      "version": "2.1.327",
+      "official": "Fixed Ctrl+C right after the trust question leaving the terminal in fullscreen",
+      "lines": [
+        2286
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 7818,
+      "id": "CC-329-8de59e7baa",
+      "version": "2.1.329",
+      "official": "Fixed the \"Jump to bottom\" pill staying hidden after copying text and scrolling away, the row under it going blank when its label changed, and quick PageUp presses scrolling too far in fullscreen",
+      "lines": [
+        2000
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 9117,
+      "id": "CC-337-6134a9918f",
+      "version": "2.1.337",
+      "official": "Fixed transcript search in fullscreen mode sometimes reporting a match without scrolling to it",
+      "lines": [
+        566
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 9187,
+      "id": "CC-339-1df6396497",
+      "version": "2.1.339",
+      "official": "Fixed Page Up skipping messages in a fullscreen session reopened after a compaction",
+      "lines": [
+        390
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/components/FullscreenLayout.tsx",
+      "topic": "终端滚动与窗口重绘"
+    },
+    {
+      "row": 418,
+      "id": "CC-110-904c1d9934",
+      "version": "2.1.110",
+      "official": "Fixed `/skills` menu not scrolling when the list overflows the modal in fullscreen mode",
+      "lines": [
+        10423
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 484,
+      "id": "CC-113-ce44d90609",
+      "version": "2.1.113",
+      "official": "Fixed slash/@ completion menu not sitting flush against the prompt border in fullscreen mode",
+      "lines": [
+        10337
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 648,
+      "id": "CC-120-cbee861582",
+      "version": "2.1.120",
+      "official": "Fixed long selection menus clipping below the terminal in fullscreen mode — the focused option now stays on screen as you scroll",
+      "lines": [
+        10146
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 660,
+      "id": "CC-121-cdb2783ce1",
+      "version": "2.1.121",
+      "official": "Dialogs that overflow the terminal are now scrollable with arrow keys, PgUp/PgDn, home/end, and mouse wheel in both fullscreen and non-fullscreen modes",
+      "lines": [
+        10094
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 1012,
+      "id": "CC-141-7d0c66c5d5",
+      "version": "2.1.141",
+      "official": "Fixed `/mcp` server list not keeping the focused server visible in short terminals in fullscreen mode",
+      "lines": [
+        9746
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 1169,
+      "id": "CC-147-6b49fce11f",
+      "version": "2.1.147",
+      "official": "Fixed `/help` rendering a broken tab header and showing only one command per page on small terminals when not in fullscreen mode",
+      "lines": [
+        9540
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 1350,
+      "id": "CC-157-274edca91d",
+      "version": "2.1.157",
+      "official": "Fixed the `--resume` session picker leaving its contents on the terminal after exiting in fullscreen mode",
+      "lines": [
+        9348
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 2243,
+      "id": "CC-216-060cc6cc6f",
+      "version": "2.1.216",
+      "official": "Fixed dialogs in fullscreen mode stretching past the right-hand edge of their panel",
+      "lines": [
+        8308
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 2244,
+      "id": "CC-216-32fb2dc4fd",
+      "version": "2.1.216",
+      "official": "Fixed the `/config` settings list in fullscreen mode clipping its keyboard-hint footer",
+      "lines": [
+        8309
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 2745,
+      "id": "CC-239-c23776a88b",
+      "version": "2.1.239",
+      "official": "Fixed MCP elicitation forms taller than the terminal being clipped in fullscreen mode: the form now fits the window, with hidden fields reachable by scrolling and Accept/Decline always visible",
+      "lines": [
+        7699
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 2765,
+      "id": "CC-239-8762136e14",
+      "version": "2.1.239",
+      "official": "Fixed slash-command panels (e.g. `/config`, `/model`) in fullscreen mode covering the latest messages; the conversation now stays pinned above the panel",
+      "lines": [
+        7719
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 3638,
+      "id": "CC-271-1d0f934f1a",
+      "version": "2.1.271",
+      "official": "Fixed `/resume` and `/continue` showing only 1-2 sessions in fullscreen mode on short terminals",
+      "lines": [
+        6696
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 4015,
+      "id": "CC-280-f5a98a47d2",
+      "version": "2.1.280",
+      "official": "Fixed the search box in `/plugin`, `/skills` and `/mcp` losing its right border in fullscreen mode",
+      "lines": [
+        6192
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 4058,
+      "id": "CC-280-2a6991322d",
+      "version": "2.1.280",
+      "official": "Improved `/plugin`'s Add Marketplace form in fullscreen: it no longer draws a box inside the pane, and its text and key hints line up with the rest of `/plugin`",
+      "lines": [
+        6235
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 4098,
+      "id": "CC-281-9a07d5105b",
+      "version": "2.1.281",
+      "official": "Added a scrollbar to the `/skills`, `/mcp` and `/plugin` Installed lists in fullscreen mode, like the one `/workflows` now has: it appears while the mouse is over the list and can be clicked or dragged",
+      "lines": [
+        5995
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 4179,
+      "id": "CC-281-7702a86036",
+      "version": "2.1.281",
+      "official": "Fixed PgUp and PgDn doing nothing in a dialog's list (for example `/skills`) in fullscreen mode",
+      "lines": [
+        6076
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 4288,
+      "id": "CC-282-85885883ab",
+      "version": "2.1.282",
+      "official": "Fixed lists with a scrollbar, such as `/skills` and `/mcp`, being two columns narrower outside fullscreen mode, where the scrollbar can never appear",
+      "lines": [
+        5938
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 4861,
+      "id": "CC-288-224794b2c0",
+      "version": "2.1.288",
+      "official": "Fixed the terminal cursor not following the typed text in the fullscreen transcript viewer's search and in `/theme`'s custom color search",
+      "lines": [
+        5329
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 7227,
+      "id": "CC-326-0c8635e14f",
+      "version": "2.1.326",
+      "official": "Fixed pressing Ctrl+R again in fullscreen prompt search not moving to the next older match",
+      "lines": [
+        2544
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 7270,
+      "id": "CC-326-eadbcdcf78",
+      "version": "2.1.326",
+      "official": "Fixed the `claude --resume` session preview being garbled and not scrolling in fullscreen mode",
+      "lines": [
+        2587
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 7278,
+      "id": "CC-326-9ea4ca69ef",
+      "version": "2.1.326",
+      "official": "Fixed the Ctrl+R search, the model picker, plan approval, question previews, background shell output and `/plugin` install choices being cut off in short fullscreen windows",
+      "lines": [
+        2595
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 7292,
+      "id": "CC-326-bf51f2966c",
+      "version": "2.1.326",
+      "official": "Fixed the `?` shortcuts list running its columns together in narrow terminals and being cut off at the bottom in short fullscreen windows",
+      "lines": [
+        2609
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 7342,
+      "id": "CC-326-034c7fcef2",
+      "version": "2.1.326",
+      "official": "Improved long menus such as `/permissions`, `/resume` and `/model` to say how many rows are above and below, and the `/` and `@` menus to count hidden rows outside fullscreen and screen reader mode",
+      "lines": [
+        2659
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 7663,
+      "id": "CC-328-b4c93908d6",
+      "version": "2.1.328",
+      "official": "Fixed many background notifications cutting into the top border of open dialogs in fullscreen mode",
+      "lines": [
+        2122
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 7792,
+      "id": "CC-329-d477991af7",
+      "version": "2.1.329",
+      "official": "Fixed panels and questions being cut off at the prompt in fullscreen, `/help`, history search and the background tasks list losing rows or titles in short windows, and tables wrapping in dialogs",
+      "lines": [
+        1974
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 7932,
+      "id": "CC-330-72dc9e4df5",
+      "version": "2.1.330",
+      "official": "Fixed the Project instructions picker in `/config` showing only one of its four choices in a 24-row fullscreen window",
+      "lines": [
+        1841
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 7965,
+      "id": "CC-330-464b55c5fa",
+      "version": "2.1.330",
+      "official": "Improved `/plugin` in fullscreen mode: the page of a plugin with errors now starts with those errors",
+      "lines": [
+        1874
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 8200,
+      "id": "CC-332-e8dd81e40b",
+      "version": "2.1.332",
+      "official": "Fixed stale and repeated rows in the fullscreen Ctrl+R history picker when prompts share a timestamp",
+      "lines": [
+        1546
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 8225,
+      "id": "CC-332-7e4c4a130f",
+      "version": "2.1.332",
+      "official": "Improved `/context`: shorter output in fullscreen, so the total is less likely to scroll off in a short window, and the legend names its unit once",
+      "lines": [
+        1572
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 9098,
+      "id": "CC-337-c26a4a49ce",
+      "version": "2.1.337",
+      "official": "Fixed Ctrl+R starting a prompt history search behind an open slash-command screen while Claude is working, outside fullscreen mode",
+      "lines": [
+        547
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端对话框与列表"
+    },
+    {
+      "row": 197,
+      "id": "CC-97-8e40fcf34b",
+      "version": "2.1.97",
+      "official": "Added focus view toggle (`Ctrl+O`) in `NO_FLICKER` mode showing prompt, one-line tool summary with edit diffstats, and final response",
+      "lines": [
+        10613
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 226,
+      "id": "CC-97-0fbf8e838a",
+      "version": "2.1.97",
+      "official": "Fixed custom status line not displaying in `NO_FLICKER` mode on terminals shorter than 24 rows",
+      "lines": [
+        10642
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 1234,
+      "id": "CC-152-86be6ed74e",
+      "version": "2.1.152",
+      "official": "In fullscreen mode, the \"Thinking for Ns\" indicator now counts up live while the model is thinking, and keeps its value if you interrupt mid-thought",
+      "lines": [
+        9472
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 1820,
+      "id": "CC-198-9d1389b3a6",
+      "version": "2.1.198",
+      "official": "Fixed markdown tables overflowing and wrapping their right border when rendered in fullscreen mode",
+      "lines": [
+        8775
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 2751,
+      "id": "CC-239-460fcdfd29",
+      "version": "2.1.239",
+      "official": "Fixed the `dark-ansi` theme rendering expanded tool results in fullscreen mode with text the same color as the background",
+      "lines": [
+        7705
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 3836,
+      "id": "CC-275-c9360173a1",
+      "version": "2.1.275",
+      "official": "Fixed fullscreen mode placing background-task completion notices beneath a long turn's collapsed tool row instead of where they arrived; each notice now closes the open row",
+      "lines": [
+        6391
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 4890,
+      "id": "CC-289-2ef8ba496d",
+      "version": "2.1.289",
+      "official": "Fixed a plugin's rows above the prompt showing a stale row while the Background tasks dialog was open in fullscreen",
+      "lines": [
+        5244
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 5460,
+      "id": "CC-299-182b3b139d",
+      "version": "2.1.299",
+      "official": "Fixed the fullscreen \"Update installed\" notice being hidden behind the idle \"/clear to save tokens\" hint; it now shows beside the hint",
+      "lines": [
+        4507
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 6158,
+      "id": "CC-314-8073f0a45e",
+      "version": "2.1.314",
+      "official": "Fixed the welcome header in fullscreen mode showing the session's model while viewing a subagent or teammate that runs on a different model",
+      "lines": [
+        3755
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 6768,
+      "id": "CC-323-8a53107ad6",
+      "version": "2.1.323",
+      "official": "Fixed a multi-row status line being pushed off screen by a long prompt in the fullscreen renderer",
+      "lines": [
+        2996
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 6793,
+      "id": "CC-323-fd265e6ed1",
+      "version": "2.1.323",
+      "official": "Fixed the fullscreen header naming the session's effort level for a viewed subagent on a different model, which that subagent doesn't use",
+      "lines": [
+        3021
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 6941,
+      "id": "CC-325-adcc0f8d3f",
+      "version": "2.1.325",
+      "official": "Fixed the prompt sometimes missing from a background subagent's view when fullscreen is off",
+      "lines": [
+        2764
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 7179,
+      "id": "CC-326-cda15c0aec",
+      "version": "2.1.326",
+      "official": "Fixed the welcome header outside fullscreen mode showing the session's model while viewing a subagent or teammate that runs on a different model",
+      "lines": [
+        2496
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 7254,
+      "id": "CC-326-d17afcfd90",
+      "version": "2.1.326",
+      "official": "Fixed fullscreen giving no sign that a permission prompt or question was waiting while you were scrolled up",
+      "lines": [
+        2571
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 7255,
+      "id": "CC-326-c7085649e3",
+      "version": "2.1.326",
+      "official": "Fixed the fullscreen tool group headline naming a finished or queued call instead of the running one",
+      "lines": [
+        2572
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 7256,
+      "id": "CC-326-897cc6e309",
+      "version": "2.1.326",
+      "official": "Fixed finished tool groups in fullscreen counting a search or listing also as a shell command, and the tool timer there counting time at a permission prompt or queued behind another command",
+      "lines": [
+        2573
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 7257,
+      "id": "CC-326-6b42619389",
+      "version": "2.1.326",
+      "official": "Fixed a multi-line shell command filling the screen in fullscreen while it runs",
+      "lines": [
+        2574
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 7259,
+      "id": "CC-326-d58c373dbf",
+      "version": "2.1.326",
+      "official": "Fixed a running command showing no output or timer when its collapsed row was clicked open in fullscreen mode",
+      "lines": [
+        2576
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 7261,
+      "id": "CC-326-bdbe4e9ea6",
+      "version": "2.1.326",
+      "official": "Fixed the prompt disappearing in short fullscreen windows while a survey or notice showed above it",
+      "lines": [
+        2578
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 7277,
+      "id": "CC-326-2f1d740198",
+      "version": "2.1.326",
+      "official": "Fixed the Ctrl+O transcript hinting Ctrl+B to background a command in fullscreen, where it pages up, and showing no sign that Claude is still working",
+      "lines": [
+        2594
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 7347,
+      "id": "CC-326-d011adcd35",
+      "version": "2.1.326",
+      "official": "Improved fullscreen mode: the prompt's borders now show how many lines of a long prompt are out of view",
+      "lines": [
+        2664
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端状态与工具行"
+    },
+    {
+      "row": 388,
+      "id": "CC-110-88857da5a9",
+      "version": "2.1.110",
+      "official": "Added `/tui` command and `tui` setting — run `/tui fullscreen` to switch to flicker-free rendering in the same conversation",
+      "lines": [
+        10393
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/utils/fullscreen.ts",
+      "topic": "终端渲染器切换"
+    },
+    {
+      "row": 837,
+      "id": "CC-132-b4fba647e8",
+      "version": "2.1.132",
+      "official": "Updated the `/tui fullscreen` startup banner to describe additional renderer benefits (lower memory usage, mouse support, auto-copy on select)",
+      "lines": [
+        9949
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/utils/fullscreen.ts",
+      "topic": "终端渲染器切换"
+    },
+    {
+      "row": 1010,
+      "id": "CC-141-fd4f7b0e9a",
+      "version": "2.1.141",
+      "official": "Fixed `/tui` silently dropping running background shells and subagents — now refuses and asks to wait for them to finish",
+      "lines": [
+        9744
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/utils/fullscreen.ts",
+      "topic": "终端渲染器切换"
+    },
+    {
+      "row": 2467,
+      "id": "CC-227-385c509b36",
+      "version": "2.1.227",
+      "official": "Fixed `/tui` bringing back a conversation that had been rewound to before its first message",
+      "lines": [
+        8044
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/utils/fullscreen.ts",
+      "topic": "终端渲染器切换"
+    },
+    {
+      "row": 2472,
+      "id": "CC-228-c446cecbe3",
+      "version": "2.1.228",
+      "official": "Fixed `/tui` reverting the session to an earlier model when `/model` had been changed since the last response",
+      "lines": [
+        8023
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/utils/fullscreen.ts",
+      "topic": "终端渲染器切换"
+    },
+    {
+      "row": 2610,
+      "id": "CC-234-2188d4604c",
+      "version": "2.1.234",
+      "official": "Fixed accepting the \"Try the new fullscreen renderer?\" prompt restarting the session without its permission mode (e.g. `--dangerously-skip-permissions`), tool allow/deny rules, model or effort flags",
+      "lines": [
+        7873
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/utils/fullscreen.ts",
+      "topic": "终端渲染器切换"
+    },
+    {
+      "row": 2611,
+      "id": "CC-234-fc4a77d2ef",
+      "version": "2.1.234",
+      "official": "Fixed `/tui` dropping launch `--allowed-tools`/`--disallowed-tools` rules when it restarts; it now declines to switch, with the reason, when the session has restrictions a restart can't carry over",
+      "lines": [
+        7874
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/utils/fullscreen.ts",
+      "topic": "终端渲染器切换"
+    },
+    {
+      "row": 2752,
+      "id": "CC-239-42409af8cd",
+      "version": "2.1.239",
+      "official": "Fixed the fullscreen renderer prompt reappearing on every launch when it could never be answered; it now stops after being shown on three launches",
+      "lines": [
+        7706
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/utils/fullscreen.ts",
+      "topic": "终端渲染器切换"
+    },
+    {
+      "row": 3706,
+      "id": "CC-273-cab2b0129f",
+      "version": "2.1.273",
+      "official": "Fixed `/tui` refusing to restart because of an agent-team teammate that had already finished its work and was no longer shown in the agents panel",
+      "lines": [
+        6607
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/utils/fullscreen.ts",
+      "topic": "终端渲染器切换"
+    },
+    {
+      "row": 5244,
+      "id": "CC-295-d627c38330",
+      "version": "2.1.295",
+      "official": "Fixed `/tui` exiting without a message, or with a raw system error, when Claude Code could not be started again",
+      "lines": [
+        4763
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/utils/fullscreen.ts",
+      "topic": "终端渲染器切换"
+    },
+    {
+      "row": 7203,
+      "id": "CC-326-8757c25495",
+      "version": "2.1.326",
+      "official": "Fixed the screen scrambling after `/tui default` in a long conversation, or when the `tui` setting changed in another window (anthropics/claude-code#94879)",
+      "lines": [
+        2520
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/utils/fullscreen.ts",
+      "topic": "终端渲染器切换"
+    },
+    {
+      "row": 7245,
+      "id": "CC-326-85ffc0ce2a",
+      "version": "2.1.326",
+      "official": "Fixed `/tui default` saying it had switched back to the classic renderer when a setting kept fullscreen on; after a `/tui` that can't switch, Claude Code now says what keeps the renderer",
+      "lines": [
+        2562
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/utils/fullscreen.ts",
+      "topic": "终端渲染器切换"
+    },
+    {
+      "row": 7438,
+      "id": "CC-327-e43cab597f",
+      "version": "2.1.327",
+      "official": "Added `/tui classic` as the name for the non-fullscreen renderer; `/tui default` still works",
+      "lines": [
+        2212
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/utils/fullscreen.ts",
+      "topic": "终端渲染器切换"
+    },
+    {
+      "row": 3212,
+      "id": "CC-260-ad415f0f19",
+      "version": "2.1.260",
+      "official": "Added a diff panel that opens beside the conversation in fullscreen mode and shows your uncommitted changes as Claude edits; toggle it with `/diff`",
+      "lines": [
+        7153
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端差异面板"
+    },
+    {
+      "row": 6027,
+      "id": "CC-311-75e16a568f",
+      "version": "2.1.311",
+      "official": "Fixed the diff pane opening by itself after an edit in wide fullscreen terminals when it had nothing to show",
+      "lines": [
+        3902
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端差异面板"
+    },
+    {
+      "row": 6761,
+      "id": "CC-323-4e6c2cb336",
+      "version": "2.1.323",
+      "official": "Fixed `/diff` waiting for Claude to finish before closing the diff panel in fullscreen",
+      "lines": [
+        2989
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端差异面板"
+    },
+    {
+      "row": 8751,
+      "id": "CC-335-79352e3a5e",
+      "version": "2.1.335",
+      "official": "Added click to view: in fullscreen outside VS Code, in a git repository and a window 110 columns or wider, click a file path in a reply or tool row to see the file beside the chat, at the line named",
+      "lines": [
+        806
+      ],
+      "status": "待迁移（第二批）",
+      "source": "src/screens/REPL.tsx",
+      "topic": "终端差异面板"
+    }
+  ],
+  "sessions": {
+    "reference": {
+      "ranges": [
+        [
+          314266045,
+          167,
+          "bd8e6598977142994dda09aea8f4c951cf0b07bb0125abf63ec66a0e37ab8cbf"
+        ],
+        [
+          357929616,
+          1973,
+          "d060e82d6918761fdcfd6908f41c6ac1b97623daaa5b81379089e7665eab94c5"
+        ]
+      ],
+      "rows": [
+        {
+          "fmt": "text",
+          "code": "ENOSPC",
+          "status": 1,
+          "stderr": "Error: Claude Code could not save all of the output sent to a file because the disk is full (ENOSPC). Free up space on that disk before the next run.\n",
+          "events": []
+        },
+        {
+          "fmt": "text",
+          "code": "EDQUOT",
+          "status": 1,
+          "stderr": "Error: Claude Code could not save all of the output sent to a file because your disk quota is used up (EDQUOT). Free up space, or ask for a larger quota, before the next run.\n",
+          "events": []
+        },
+        {
+          "fmt": "text",
+          "code": "EPIPE",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "text",
+          "code": "none",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "json",
+          "code": "ENOSPC",
+          "status": 1,
+          "stderr": "Error: Claude Code could not save all of the output sent to a file because the disk is full (ENOSPC). Free up space on that disk before the next run.\n",
+          "events": []
+        },
+        {
+          "fmt": "json",
+          "code": "EDQUOT",
+          "status": 1,
+          "stderr": "Error: Claude Code could not save all of the output sent to a file because your disk quota is used up (EDQUOT). Free up space, or ask for a larger quota, before the next run.\n",
+          "events": []
+        },
+        {
+          "fmt": "json",
+          "code": "EPIPE",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "json",
+          "code": "none",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "stream-json",
+          "code": "ENOSPC",
+          "status": 1,
+          "stderr": "Error: Claude Code could not save all of the output sent to a file because the disk is full (ENOSPC). Free up space on that disk before the next run.\n",
+          "events": []
+        },
+        {
+          "fmt": "stream-json",
+          "code": "EDQUOT",
+          "status": 1,
+          "stderr": "Error: Claude Code could not save all of the output sent to a file because your disk quota is used up (EDQUOT). Free up space, or ask for a larger quota, before the next run.\n",
+          "events": []
+        },
+        {
+          "fmt": "stream-json",
+          "code": "EPIPE",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        },
+        {
+          "fmt": "stream-json",
+          "code": "none",
+          "status": 0,
+          "stderr": "",
+          "events": []
+        }
+      ]
+    },
+    "before": [
+      {
+        "fmt": "text",
+        "code": "ENOSPC",
+        "status": 0,
+        "error": "",
+        "output": false,
+        "same": false
+      },
+      {
+        "fmt": "text",
+        "code": "EDQUOT",
+        "status": 0,
+        "error": "",
+        "output": false,
+        "same": false
+      },
+      {
+        "fmt": "text",
+        "code": "EPIPE",
+        "status": 0,
+        "error": "",
+        "output": false,
+        "same": true
+      },
+      {
+        "fmt": "text",
+        "code": "none",
+        "status": 0,
+        "error": "",
+        "output": true,
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "code": "ENOSPC",
+        "status": 0,
+        "error": "",
+        "output": false,
+        "same": false
+      },
+      {
+        "fmt": "json",
+        "code": "EDQUOT",
+        "status": 0,
+        "error": "",
+        "output": false,
+        "same": false
+      },
+      {
+        "fmt": "json",
+        "code": "EPIPE",
+        "status": 0,
+        "error": "",
+        "output": false,
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "code": "none",
+        "status": 0,
+        "error": "",
+        "output": true,
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "code": "ENOSPC",
+        "status": 0,
+        "error": "",
+        "output": true,
+        "same": false
+      },
+      {
+        "fmt": "stream-json",
+        "code": "EDQUOT",
+        "status": 0,
+        "error": "",
+        "output": true,
+        "same": false
+      },
+      {
+        "fmt": "stream-json",
+        "code": "EPIPE",
+        "status": 0,
+        "error": "",
+        "output": true,
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "code": "none",
+        "status": 0,
+        "error": "",
+        "output": true,
+        "same": true
+      }
+    ],
+    "after": [
+      {
+        "fmt": "text",
+        "code": "ENOSPC",
+        "status": 1,
+        "error": "Error: Moss could not save all of the output sent to a file because the disk is full (ENOSPC). Free up space on that disk before the next run.\n",
+        "output": false,
+        "same": true
+      },
+      {
+        "fmt": "text",
+        "code": "EDQUOT",
+        "status": 1,
+        "error": "Error: Moss could not save all of the output sent to a file because your disk quota is used up (EDQUOT). Free up space or request a larger quota before the next run.\n",
+        "output": false,
+        "same": true
+      },
+      {
+        "fmt": "text",
+        "code": "EPIPE",
+        "status": 0,
+        "error": "",
+        "output": false,
+        "same": true
+      },
+      {
+        "fmt": "text",
+        "code": "none",
+        "status": 0,
+        "error": "",
+        "output": true,
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "code": "ENOSPC",
+        "status": 1,
+        "error": "Error: Moss could not save all of the output sent to a file because the disk is full (ENOSPC). Free up space on that disk before the next run.\n",
+        "output": false,
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "code": "EDQUOT",
+        "status": 1,
+        "error": "Error: Moss could not save all of the output sent to a file because your disk quota is used up (EDQUOT). Free up space or request a larger quota before the next run.\n",
+        "output": false,
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "code": "EPIPE",
+        "status": 0,
+        "error": "",
+        "output": false,
+        "same": true
+      },
+      {
+        "fmt": "json",
+        "code": "none",
+        "status": 0,
+        "error": "",
+        "output": true,
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "code": "ENOSPC",
+        "status": 1,
+        "error": "Error: Moss could not save all of the output sent to a file because the disk is full (ENOSPC). Free up space on that disk before the next run.\n",
+        "output": true,
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "code": "EDQUOT",
+        "status": 1,
+        "error": "Error: Moss could not save all of the output sent to a file because your disk quota is used up (EDQUOT). Free up space or request a larger quota before the next run.\n",
+        "output": true,
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "code": "EPIPE",
+        "status": 0,
+        "error": "",
+        "output": true,
+        "same": true
+      },
+      {
+        "fmt": "stream-json",
+        "code": "none",
+        "status": 0,
+        "error": "",
+        "output": true,
+        "same": true
+      }
+    ],
+    "rea": {
+      "reference": "ev_ea3cda7df85b0158cc58a4298e6f90e0015ebfef3495ec58648912ba904f78fb",
+      "before": "ev_4aee975549819c559cc2ec0237b964cc20a1203108a0cf9e3ee6871d8fd36721",
+      "after": "ev_dfe25ed62f90dce20fea26106ce329cc5dac69617e7948acb3c92332004e6ce7"
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
