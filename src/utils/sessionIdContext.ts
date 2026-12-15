@@ -9,6 +9,7 @@ export type SessionExecutionEnvironment = 'desktop' | 'server'
 
 /** The host serializes consumers with user turns and persists receipts until accepted. */
 export type SessionTaskInbox = {
+  hookWakeScope?: object
   publish(uuid: string, value: string, taskId: string): boolean
   peek(): { uuid: string; value: string } | undefined
   acknowledge(uuid: string): void

@@ -61,9 +61,19 @@ export class HookWakeState {
 }
 
 let cli: { id: string; state: HookWakeState } | undefined
+const inboxStates = new WeakMap<object, HookWakeState>()
 
 export function hookWakeState(): HookWakeState {
   const runtime = getSessionRuntimeContext()
+  const scope = runtime?.taskInbox?.hookWakeScope
+  if (scope) {
+    let state = inboxStates.get(scope)
+    if (!state) {
+      state = new HookWakeState()
+      inboxStates.set(scope, state)
+    }
+    return state
+  }
   if (runtime?.hookWakes) return runtime.hookWakes
   const id = getSessionId()
   if (cli?.id !== id) cli = { id, state: new HookWakeState() }

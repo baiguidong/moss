@@ -19,6 +19,7 @@ export function createSessionTaskInbox({ db, getSession, whenIdle, deliver, onEr
   const recordFailure = db.prepare("UPDATE session_turn_queue SET error = ?, updated_at = ? WHERE id = ? AND status = 'queued'");
   const scheduled = new Set();
   const epochs = new WeakMap();
+  const wakeScopes = new WeakMap();
   const stoppedTasks = new WeakMap();
   const retryTimers = new Map();
 
@@ -76,6 +77,12 @@ export function createSessionTaskInbox({ db, getSession, whenIdle, deliver, onEr
 
   function bind(record, engineId) {
     const epoch = epochs.get(record);
+    // A notification can reopen a retired runtime within the same conversation.
+    let hookWakeScope = wakeScopes.get(record);
+    if (!hookWakeScope || hookWakeScope.engineId !== engineId) {
+      hookWakeScope = { engineId };
+      wakeScopes.set(record, hookWakeScope);
+    }
     const generation = stoppedTasks.get(record)?.generation || 0;
     if (retryTimers.get(record.id) === null) {
       retryTimers.delete(record.id);
@@ -83,6 +90,7 @@ export function createSessionTaskInbox({ db, getSession, whenIdle, deliver, onEr
     }
     const owns = () => record.underlyingSessionId === engineId && epochs.get(record) === epoch;
     return {
+      hookWakeScope,
       publish(uuid, value, taskId) {
         if (!owns() || (stoppedTasks.get(record)?.tasks.get(taskId) || 0) > generation) return false;
         const now = Date.now();
@@ -110,6 +118,7 @@ export function createSessionTaskInbox({ db, getSession, whenIdle, deliver, onEr
       cancelExecution.run(Date.now(), source, record.id, taskId);
     },
     cancel(record) {
+      wakeScopes.delete(record);
       epochs.set(record, (epochs.get(record) || 0) + 1);
       stoppedTasks.delete(record);
       if (record.deleted) removeSession.run(source, record.id);
