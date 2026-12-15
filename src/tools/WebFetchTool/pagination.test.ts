@@ -179,6 +179,22 @@ test('a binary response retains the complete attachment on a continuation reques
   }
 })
 
+test('untyped PDF responses persist with a readable suffix and unchanged bytes', async () => {
+  const bytes = Buffer.from('%PDF-1.7\nfixture\n%%EOF')
+  axios.defaults.adapter = async config => ({
+    config, status: 200, statusText: 'OK', headers: { 'content-type': 'application/octet-stream' },
+    data: bytes,
+  })
+  const page = await getURLMarkdownContent(input.url, new AbortController())
+  if (!('persistedPath' in page) || !page.persistedPath) throw new Error('Missing PDF')
+  try {
+    expect(page.persistedPath).toEndWith('.pdf')
+    expect(await readFile(page.persistedPath)).toEqual(bytes)
+  } finally {
+    await unlink(page.persistedPath)
+  }
+})
+
 test('offsets address converted HTML text using the original URL cache key', async () => {
   axios.defaults.adapter = async config => ({
     config, status: 200, statusText: 'OK', headers: { 'content-type': 'text/html' },

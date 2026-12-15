@@ -9,6 +9,7 @@ import { extractTextContent } from '../../utils/messages.js'
 import {
   isBinaryContentType,
   persistBinaryContent,
+  resolveBinaryMimeType,
 } from '../../utils/mcpOutputStorage.js'
 import { getSettings_DEPRECATED } from '../../utils/settings/settings.js'
 import { asSystemPrompt } from '../../utils/systemPromptType.js'
@@ -460,7 +461,8 @@ export async function getURLMarkdownContent(
   let persistedSize: number | undefined
   if (isBinaryContentType(contentType)) {
     const persistId = `webfetch-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
-    const result = await persistBinaryContent(rawBuffer, contentType, persistId)
+    const mimeType = await resolveBinaryMimeType(rawBuffer, contentType)
+    const result = await persistBinaryContent(rawBuffer, mimeType, persistId)
     if (!('error' in result)) {
       persistedPath = result.filepath
       persistedSize = result.size

@@ -9,6 +9,7 @@ import { lazySchema } from '../../utils/lazySchema.js'
 import {
   getBinaryBlobSavedMessage,
   persistBinaryContent,
+  resolveBinaryMimeType,
 } from '../../utils/mcpOutputStorage.js'
 import { jsonStringify } from '../../utils/slowOperations.js'
 import { isOutputLineTruncated } from '../../utils/terminal.js'
@@ -108,25 +109,23 @@ export const ReadMcpResourceTool = buildTool({
           return { uri: c.uri, mimeType: c.mimeType }
         }
         const persistId = `mcp-resource-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 8)}`
-        const persisted = await persistBinaryContent(
-          Buffer.from(c.blob, 'base64'),
-          c.mimeType,
-          persistId,
-        )
+        const bytes = Buffer.from(c.blob, 'base64')
+        const mimeType = await resolveBinaryMimeType(bytes, c.mimeType)
+        const persisted = await persistBinaryContent(bytes, mimeType, persistId)
         if ('error' in persisted) {
           return {
             uri: c.uri,
-            mimeType: c.mimeType,
+            mimeType,
             text: `Binary content could not be saved to disk: ${persisted.error}`,
           }
         }
         return {
           uri: c.uri,
-          mimeType: c.mimeType,
+          mimeType,
           blobSavedTo: persisted.filepath,
           text: getBinaryBlobSavedMessage(
             persisted.filepath,
-            c.mimeType,
+            mimeType,
             persisted.size,
             `[Resource from ${serverName} at ${c.uri}] `,
           ),

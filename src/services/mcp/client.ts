@@ -84,6 +84,7 @@ import {
   getFormatDescription,
   getLargeOutputInstructions,
   persistBinaryContent,
+  resolveBinaryMimeType,
 } from '../../utils/mcpOutputStorage.js'
 import {
   getContentSizeEstimate,
@@ -2399,12 +2400,13 @@ export async function transformResultContent(
           },
         ]
       } else if ('blob' in resource) {
-        const isImage = IMAGE_MIME_TYPES.has(resource.mimeType ?? '')
+        const imageBuffer = Buffer.from(resource.blob, 'base64')
+        const mimeType = await resolveBinaryMimeType(imageBuffer, resource.mimeType)
+        const isImage = IMAGE_MIME_TYPES.has(mimeType ?? '')
 
         if (isImage) {
           // Resize and compress image blob, enforcing API dimension limits
-          const imageBuffer = Buffer.from(resource.blob, 'base64')
-          const ext = resource.mimeType?.split('/')[1] || 'png'
+          const ext = mimeType?.split('/')[1] || 'png'
           const resized = await maybeResizeAndDownsampleImageBuffer(
             imageBuffer,
             imageBuffer.length,
@@ -2429,8 +2431,8 @@ export async function transformResultContent(
           return content
         } else {
           return await persistBlobToTextBlock(
-            Buffer.from(resource.blob, 'base64'),
-            resource.mimeType,
+            imageBuffer,
+            mimeType,
             serverName,
             prefix,
           )

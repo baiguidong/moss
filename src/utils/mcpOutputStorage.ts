@@ -7,6 +7,7 @@ import {
 import type { MCPResultType } from '../services/mcp/client.js'
 import { toError } from './errors.js'
 import { formatFileSize } from './format.js'
+import { sniffImageFormat } from './imageResizer.js'
 import { logError } from './log.js'
 import { ensureToolResultsDir, getToolResultsDir } from './toolResultStorage.js'
 
@@ -145,6 +146,54 @@ export function extensionForMimeType(mimeType: string | undefined): string {
       return 'wasm'
     default:
       return 'bin'
+  }
+}
+
+const officeTypes = [
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+]
+
+async function officeMimeType(bytes: Buffer): Promise<string | undefined> {
+  const maxDirectory = 2 * 1024 * 1024
+  const manifest = '[Content_Types].xml'
+  let directoryBytes = 0
+  let selected = false
+  try {
+    const { unzipSync } = await import('fflate')
+    const files = unzipSync(bytes, {
+      filter({ name, originalSize, size }) {
+        directoryBytes += 46 + name.length
+        if (directoryBytes > maxDirectory) throw new Error('ZIP directory exceeds the scan limit')
+        if (selected || name !== manifest || originalSize > Math.min(bytes.length, maxDirectory) ||
+            size > 64 * 1024) return false
+        selected = true
+        return true
+      },
+    })
+    const xml = Buffer.from(files[manifest] ?? []).toString('latin1')
+    return officeTypes.find(type => xml.includes(type + '.main+xml'))
+  } catch {
+    return undefined
+  }
+}
+
+// Check both ends before promoting an untyped blob to a readable format.
+export async function resolveBinaryMimeType(bytes: Buffer, declared?: string): Promise<string | undefined> {
+  if (extensionForMimeType(declared) !== 'bin') return declared
+  if (bytes.length >= 4 && bytes.readUInt32BE(0) === 0x504b0304) {
+    return (await officeMimeType(bytes)) ?? declared
+  }
+  const tail = bytes.subarray(-1024)
+  if (bytes.subarray(0, 5).toString('latin1') === '%PDF-' && tail.includes('%%EOF')) return 'application/pdf'
+  const image = sniffImageFormat(bytes)
+  switch (image) {
+    case 'image/png': return tail.includes('IEND') ? image : declared
+    case 'image/jpeg': return tail.includes('ffd9', 0, 'hex') ? image : declared
+    case 'image/gif': return bytes.readUInt16BE(bytes.length - 2) === 0x003b ? image : declared
+    case 'image/webp': return bytes.readUInt32LE(4) + 8 <= bytes.length ? image : declared
+    default: return declared
   }
 }
 
