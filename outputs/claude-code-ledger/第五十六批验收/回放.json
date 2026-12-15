@@ -1,0 +1,954 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 911,
+      "id": "CC-139-afd4224732",
+      "version": "2.1.139",
+      "official": "Added `/goal` command: set a completion condition and Claude keeps working across turns until it's met. Works in interactive, `-p`, and Remote Control. Shows live elapsed/turns/tokens as an overlay panel",
+      "lines": [
+        9788
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 962,
+      "id": "CC-140-11b967dea2",
+      "version": "2.1.140",
+      "official": "Fixed `/goal` silently hanging when `disableAllHooks` or `allowManagedHooksOnly` is set — now shows a clear message instead of an indicator that never resolves",
+      "lines": [
+        9773
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1068,
+      "id": "CC-143-65930dbd25",
+      "version": "2.1.143",
+      "official": "Fixed `/goal` evaluator firing while background shells or delegated subagents are still running",
+      "lines": [
+        9654
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7665,
+      "id": "CC-328-9223ce2a13",
+      "version": "2.1.328",
+      "official": "Fixed `/goal` removing a skill's Stop hook, or ending early on another hook's result, when both had the same wording",
+      "lines": [
+        2124
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1543,
+      "id": "CC-172-0c6c5c532d",
+      "version": "2.1.172",
+      "official": "Reduced idle CPU usage: `/goal` status chip no longer re-renders the terminal at 5 Hz while idle, and fewer UI re-renders while subagents run in parallel",
+      "lines": [
+        9130
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8409,
+      "id": "CC-333-15ce62355a",
+      "version": "2.1.333",
+      "official": "Fixed the desktop app's Code tab looking idle after `/goal` in local, SSH and WSL sessions",
+      "lines": [
+        1337
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2631,
+      "id": "CC-234-a1cfe48ab3",
+      "version": "2.1.234",
+      "official": "`/goal` now clears itself with a notice when a turn dies on an unrecoverable error (e.g. revoked auth, an exhausted credit balance, or a context overflow) instead of staying armed",
+      "lines": [
+        7894
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3559,
+      "id": "CC-269-4b307c80e2",
+      "version": "2.1.269",
+      "official": "Fixed `/goal` runs silently stalling after API errors, network drops, or token limits: the goal now retries with backoff, or pauses and says why, including until a usage limit resets",
+      "lines": [
+        6802
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7117,
+      "id": "CC-326-385c8a3d5a",
+      "version": "2.1.326",
+      "official": "Fixed `/goal clear` or a new `/goal` not sticking when typed while Stop hooks were running and background work was still in progress",
+      "lines": [
+        2434
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9298,
+      "id": "CC-340-90f750737e",
+      "version": "2.1.340",
+      "official": "Fixed `/goal clear` doing nothing in the desktop app while Claude is working",
+      "lines": [
+        313
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2632,
+      "id": "CC-234-4408c19036",
+      "version": "2.1.234",
+      "official": "`/goal`: when background tasks keep a goal waiting for 30+ minutes, Claude now checks in on them instead of waiting indefinitely (set `CLAUDE_CODE_GOAL_CHECKIN_MINUTES=0` to opt out)",
+      "lines": [
+        7895
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2682,
+      "id": "CC-236-ca2c9b2155",
+      "version": "2.1.236",
+      "official": "`/goal`: an idle session whose goal is parked behind long-running background work now checks in automatically after 30 minutes (then 1h, 2h) instead of waiting for you to return",
+      "lines": [
+        7819
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2779,
+      "id": "CC-239-b845dee1de",
+      "version": "2.1.239",
+      "official": "`/goal`: repeat check-ins on long-running background work now back off (30 min, then 1 h, then every 2 h) instead of repeating every 30 minutes",
+      "lines": [
+        7733
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2909,
+      "id": "CC-246-74df9be342",
+      "version": "2.1.246",
+      "official": "`/goal`: Changed idle sessions to start at most three check-ins on long-running background work per goal; your next message allows three more",
+      "lines": [
+        7604
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2780,
+      "id": "CC-239-b138b6a1b2",
+      "version": "2.1.239",
+      "official": "`/goal`: resuming a session from the `claude --resume` picker now restores its active goal",
+      "lines": [
+        7734
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3753,
+      "id": "CC-274-36ebf77753",
+      "version": "2.1.274",
+      "official": "Fixed an active `/goal` being lost when resuming (`--continue` / `--resume`) a session that had compacted",
+      "lines": [
+        6495
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 280,
+      "id": "CC-101-8d36437c1f",
+      "version": "2.1.101",
+      "official": "Added `/team-onboarding` command to generate a teammate ramp-up guide from your local Claude Code usage",
+      "lines": [
+        10504
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6280,
+      "id": "CC-317-209e764069",
+      "version": "2.1.317",
+      "official": "Fixed Claude deleting your most recently updated `/team-onboarding` guide when asked to delete one without naming which",
+      "lines": [
+        3581
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 390,
+      "id": "CC-110-4c2f0305d6",
+      "version": "2.1.110",
+      "official": "Changed `Ctrl+O` to toggle between normal and verbose transcript only; focus view is now toggled separately with the new `/focus` command",
+      "lines": [
+        10395
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 691,
+      "id": "CC-121-e14bc318e2",
+      "version": "2.1.121",
+      "official": "Fixed `/focus` showing \"Unknown command\" when the fullscreen renderer is off — now explains how to enable it",
+      "lines": [
+        10125
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3528,
+      "id": "CC-269-ab2835b70e",
+      "version": "2.1.269",
+      "official": "Added a spinner tip suggesting `/focus` for a view with just your prompt, a one-line work summary, and the response",
+      "lines": [
+        6771
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1223,
+      "id": "CC-152-eb64686559",
+      "version": "2.1.152",
+      "official": "Added `/reload-skills` command to re-scan skill directories without restarting the session",
+      "lines": [
+        9461
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3637,
+      "id": "CC-271-ff81e60444",
+      "version": "2.1.271",
+      "official": "Fixed `/reload-skills` reporting a skill count that disagreed with the slash menu after `/cd`",
+      "lines": [
+        6695
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5555,
+      "id": "CC-299-a65900a18d",
+      "version": "2.1.299",
+      "official": "Improved `/reload-skills` to say it re-sends the full skill list to Claude, which is how to get skills back after compaction",
+      "lines": [
+        4603
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1795,
+      "id": "CC-196-2838970fd9",
+      "version": "2.1.196",
+      "official": "Fixed `/deep-research` misreporting verifier failures as \"all claims refuted\" instead of `unverified`",
+      "lines": [
+        8818
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2309,
+      "id": "CC-218-158a521134",
+      "version": "2.1.218",
+      "official": "Changed `/deep-research` to start only when invoked manually; Claude no longer launches it on its own",
+      "lines": [
+        8252
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4205,
+      "id": "CC-281-b2e683b5df",
+      "version": "2.1.281",
+      "official": "Improved `/deep-research` reliability on long research briefs by removing unused required fields from the scope step's output",
+      "lines": [
+        6102
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7735,
+      "id": "CC-328-c7ea858ed2",
+      "version": "2.1.328",
+      "official": "Changed `/list-agents` to show its list to you alone; Claude lists sessions itself when needed",
+      "lines": [
+        2194
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4070,
+      "id": "CC-280-59299d8076",
+      "version": "2.1.280",
+      "official": "Changed `/autocompact`'s footer hint to name ←/→, the keys that adjust other ordered values",
+      "lines": [
+        6247
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4877,
+      "id": "CC-288-e4b846b44f",
+      "version": "2.1.288",
+      "official": "Changed `/autocompact` to save the auto-compact window per model, so each model keeps its own setting when you switch",
+      "lines": [
+        5345
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5597,
+      "id": "CC-300-56617df473",
+      "version": "2.1.300",
+      "official": "Fixed `/autocompact` warning about high token usage when you choose a smaller auto-compact window",
+      "lines": [
+        4377
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8560,
+      "id": "CC-334-ad9adcab87",
+      "version": "2.1.334",
+      "official": "Added an Auto-compact window row to `/config` to see and change the size that `/autocompact` sets",
+      "lines": [
+        934
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1162,
+      "id": "CC-147-f35da47e48",
+      "version": "2.1.147",
+      "official": "Renamed `/simplify` to `/code-review`. It now reports correctness bugs at a chosen effort level (e.g., `/code-review high`); pass `--comment` to post findings as inline GitHub PR comments. The old cleanup-and-fix behavior has been removed",
+      "lines": [
+        9533
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 2418,
+      "id": "CC-223-b5e662191f",
+      "version": "2.1.223",
+      "official": "Changed `/review` to be an alias of `/code-review`, which reviews the current diff or a PR (`/code-review <level> <pr#>`); use `/code-review ultra` for a deep cloud review",
+      "lines": [
+        8122
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 1221,
+      "id": "CC-152-d6a0604093",
+      "version": "2.1.152",
+      "official": "`/code-review --fix` now applies review findings to your working tree after the review, surfacing reuse, simplification, and efficiency suggestions; `/simplify` now invokes `/code-review --fix`",
+      "lines": [
+        9459
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3144,
+      "id": "CC-257-c591692a5a",
+      "version": "2.1.257",
+      "official": "Improved `/code-review --comment` to post findings on GitLab merge requests via `glab mr note` instead of reporting the target as unsupported",
+      "lines": [
+        7341
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2281,
+      "id": "CC-218-c707587736",
+      "version": "2.1.218",
+      "official": "Changed `/code-review` to run as a background subagent, so review work no longer fills your conversation and keeps stacked slash commands as its review target",
+      "lines": [
+        8224
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2557,
+      "id": "CC-232-77b8d90bbe",
+      "version": "2.1.232",
+      "official": "`/code-review` at high, xhigh, and max effort now runs in a background agent like the other levels",
+      "lines": [
+        7966
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2419,
+      "id": "CC-223-3346ab31d6",
+      "version": "2.1.223",
+      "official": "Changed `/code-review` with no effort level to reuse the level you typed last; type a level like `/code-review high` to change it",
+      "lines": [
+        8123
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6058,
+      "id": "CC-311-26e8b2d824",
+      "version": "2.1.311",
+      "official": "Changed `/code-review` to tell Claude to put the effort level first and use max only when asked",
+      "lines": [
+        3933
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7809,
+      "id": "CC-329-f4195897b8",
+      "version": "2.1.329",
+      "official": "Fixed the `/code-review` findings card often showing \"high\" for a review that ran at medium, on most models",
+      "lines": [
+        1991
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7722,
+      "id": "CC-328-121f8d69b8",
+      "version": "2.1.328",
+      "official": "Changed `/code-review` on most models to report only bugs and CLAUDE.md violations; run `/simplify` for reuse, simplification and efficiency cleanups",
+      "lines": [
+        2181
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 7723,
+      "id": "CC-328-935d5cb728",
+      "version": "2.1.328",
+      "official": "Changed `/code-review` to mark each finding Important, Pre-existing or Nit on most models, and to end each summary with a suggested fix; a clean review's list now reads \"Code review found no issues.\"",
+      "lines": [
+        2182
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 7763,
+      "id": "CC-329-1922b9744c",
+      "version": "2.1.329",
+      "official": "Fixed `/code-review <pr number>` sometimes reviewing the checked-out branch instead of the pull request without saying so: it now reads the pull request with `gh pr diff`, or says when it can't",
+      "lines": [
+        1945
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 7840,
+      "id": "CC-329-8a8a86ffcc",
+      "version": "2.1.329",
+      "official": "Changed `/code-review <pr number> --fix`, and `/code-review` given a pull request URL, to stop without reviewing when `gh pr diff` is refused or fails",
+      "lines": [
+        2022
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 7838,
+      "id": "CC-329-4b843a4e6f",
+      "version": "2.1.329",
+      "official": "Changed `/code-review` with no target on most models to review the whole branch against the default branch, and fixed it losing the diff on multi-commit branches",
+      "lines": [
+        2020
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 9084,
+      "id": "CC-337-67059b9b9d",
+      "version": "2.1.337",
+      "official": "Fixed `/code-review` skipping some REVIEW.md rules: past 150,000 bytes, in folders with brackets or parentheses in their name, and sometimes in every folder of a large repository",
+      "lines": [
+        533
+      ],
+      "status": "部分覆盖"
+    }
+  ],
+  "sessions": {
+    "346-list": {
+      "rea": "ev_070458266743f962a0bce4374aa92f39944fe76988e15e5720b18f22d85a387d",
+      "sample": {
+        "code": 0,
+        "commands": [
+          {
+            "name": "compact",
+            "description": "Free up context by summarizing the conversation so far",
+            "argumentHint": "<optional custom summarization instructions>",
+            "builtin": true,
+            "hostLineRunsOwn": true
+          },
+          {
+            "name": "clear",
+            "description": "Start a new session with empty context; loops carry over, and the old one stays in /resume",
+            "argumentHint": "[name]",
+            "aliases": [
+              "reset",
+              "new"
+            ],
+            "builtin": true
+          },
+          {
+            "name": "goal",
+            "description": "Set a goal — keep working until the condition is met",
+            "argumentHint": "",
+            "builtin": true
+          },
+          {
+            "name": "usage",
+            "description": "Show session cost, plan usage, and what's contributing to your limits",
+            "argumentHint": "",
+            "aliases": [
+              "cost",
+              "stats"
+            ],
+            "builtin": true
+          },
+          {
+            "name": "code-review",
+            "description": "Review the current diff, or a PR number/branch/path target, for correctness bugs (plus, from medium up on most models, broken CLAUDE.md rules; for cleanups, see /simplify) at the effort level given first, before any target (low|medium|high|xhigh|max: from few high-confidence findings to many, some uncertain); with no level given, it reuses the level you typed last. Pass --comment to post findings as inline PR comments, or --fix to apply them to the working tree after the review. Pass --max-findings <n> to report up to n findings, or --max-findings all for every finding. The choice stays until you pass --max-findings default.",
+            "argumentHint": "[low|medium|high|xhigh|max] [--fix] [--comment] [<pr#>|<branch>|<path>] [--max-findings <n>|all]",
+            "aliases": [
+              "review"
+            ],
+            "builtin": true,
+            "menuDescription": "Review the current diff or a PR for bugs"
+          },
+          {
+            "name": "context",
+            "description": "Show current context usage",
+            "argumentHint": "",
+            "builtin": true
+          },
+          {
+            "name": "loop",
+            "description": "Run a prompt or slash command on a recurring interval (e.g. /loop 5m /foo). Omit the interval to let the model self-pace.",
+            "argumentHint": "[interval] [prompt]",
+            "aliases": [
+              "proactive"
+            ],
+            "builtin": true,
+            "menuDescription": "Repeat a prompt or command on an interval (e.g. /loop 5m /foo)"
+          },
+          {
+            "name": "reload-skills",
+            "description": "Pick up skills added or changed on disk during this session",
+            "argumentHint": "",
+            "builtin": true
+          },
+          {
+            "name": "deep-research",
+            "description": "Deep research harness — fan-out web searches, fetch sources, adversarially verify claims, synthesize a cited report. (dynamic workflow)",
+            "argumentHint": "",
+            "builtin": true,
+            "descriptionEnding": " (dynamic workflow)"
+          },
+          {
+            "name": "dataviz",
+            "description": "Use this skill whenever you are about to create ANY chart, graph, plot, dashboard, or data visualization, in ANY output medium — an HTML or React artifact, inline SVG, plotting code in any library (matplotlib, plotly, d3, Recharts, …), an image/PNG you will render and upload, or a chart shared into Slack. Read it BEFORE writing the first line of chart code, choosing chart colors, building a stat tile / meter / KPI row, or laying out a dashboard. When the destination is a first-party document connector (host-designated, never self-described) that renders live charts, hand it the rows (inline, or as an uploaded data file the chart cites) rather than a rendered PNG/SVG — a picture of a chart loses hover, data inspection and per-value comments. Produces visualizations that read as one system — elegant, accessible, consistent in light and dark — using a brand-neutral placeholder palette you swap for your own. Teaches a design-system-agnostic method: a form heuristic, a color formula with a runnable validator, mark specs, and interaction rules. A validated default palette is documented in `references/palette.md` — swap that file's values for your brand's. Triggers on: \"chart\", \"graph\", \"plot\", \"data viz\", \"visualization\", \"dashboard\", \"analytics\", \"visualize data\", \"categorical colors\", \"sequential / diverging palette\", \"stat tile\", \"sparkline\", \"heatmap\", \"legend\", \"axis\", \"tooltip\", \"chart colors\", \"color by series\".",
+            "argumentHint": "",
+            "builtin": true,
+            "menuDescription": "Chart and dashboard design guidance"
+          },
+          {
+            "name": "update-config",
+            "description": "Use this skill to configure the Claude Code harness via settings.json. Automated behaviors (\"from now on when X\", \"each time X\", \"whenever X\", \"before/after X\") require hooks configured in settings.json - the harness executes these, not Claude, so memory/preferences cannot fulfill them. Also use for: permissions (\"allow X\", \"add permission\", \"move permission to\"), env vars (\"set X=Y\"), hook troubleshooting, or any changes to settings.json/settings.local.json files. Examples: \"allow npm commands\", \"add bq permission to global settings\", \"move permission to user settings\", \"set DEBUG=true\", \"when claude stops show X\". For simple settings like theme/model, suggest the /config command.",
+            "argumentHint": "",
+            "builtin": true,
+            "menuDescription": "Change settings: hooks, permissions, environment variables"
+          },
+          {
+            "name": "verify",
+            "description": "Verify that a code change actually does what it's supposed to by exercising it end-to-end and observing behavior — drive the affected flow, not just tests or typecheck. Run before committing nontrivial changes; bootstraps this repo's project verify skill if none exists yet. Don't invoke it on a diff that only touches tests, docs, or other code with no runtime surface to drive (a change to product source always has one) — there's nothing to observe.",
+            "argumentHint": "",
+            "builtin": true,
+            "menuDescription": "Try your change and report if it works"
+          },
+          {
+            "name": "debug",
+            "description": "Enable debug logging for this session and help diagnose issues",
+            "argumentHint": "[issue description]",
+            "builtin": true,
+            "menuDescription": "Turn on debug logging and investigate problems"
+          },
+          {
+            "name": "simplify",
+            "description": "Review the changed code for reuse, simplification, efficiency, and altitude cleanups, then apply the fixes. Quality only — it does not hunt for bugs; use /code-review for that.",
+            "argumentHint": "[<target>]",
+            "builtin": true,
+            "menuDescription": "Clean up the changed code without changing behavior"
+          },
+          {
+            "name": "batch",
+            "description": "Research and plan a large-scale change, then execute it in parallel across 5–30 isolated worktree agents that each open a PR.",
+            "argumentHint": "<instruction>",
+            "builtin": true,
+            "menuDescription": "Plan a large change; background agents each open a PR"
+          },
+          {
+            "name": "fewer-permission-prompts",
+            "description": "Scan your transcripts for common read-only Bash and MCP tool calls, then add a prioritized allowlist to project .claude/settings.json to reduce permission prompts.",
+            "argumentHint": "",
+            "builtin": true,
+            "menuDescription": "Pre-approve safe read-only commands based on your usage"
+          },
+          {
+            "name": "doctor",
+            "description": "Health-check the user's Claude Code setup and fix issues: diagnose installation health — what the `claude doctor` terminal diagnostics cover — from local data (duplicate or leftover installs, PATH, unparseable settings files, broken or colliding agent definitions, skills whose frontmatter fails to parse); find unused skills, MCP servers, and plugins versus their context cost and disable dead weight; deduplicate local CLAUDE.md files against checked-in ones; trim checked-in CLAUDE.md files by cutting content a session could derive from the codebase (directory layouts, tech-stack lists, architecture overviews) while keeping gotchas, rationale, and non-standard conventions; migrate always-loaded CLAUDE.md guidance into lazy skills and nested CLAUDE.md files; flag slow hooks and context-heavy extensions; check the installed version is current; make auto mode the default permission mode; and pre-approve frequently denied read-only commands. Use when the user asks for a doctor run, checkup, audit, tune-up, or cleanup of their Claude Code setup or configuration.",
+            "argumentHint": "[prompt-audit [<path>]]",
+            "aliases": [
+              "checkup"
+            ],
+            "builtin": true,
+            "menuDescription": "Health-check your setup and fix issues: installation, unused extensions, duplicated or bloated memory files, slow hooks, updates, permissions"
+          },
+          {
+            "name": "claude-api",
+            "description": "Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration.\nTRIGGER — read FIRST, before you answer, run a command or open a file (already started? read it now); don't skip because it \"looks like a one-liner\" — whenever: the prompt names Claude/Anthropic in any form (Claude, Anthropic, Fable, Opus, Sonnet, Haiku, `anthropic`, `@anthropic-ai`, `claude-*`, `us.anthropic.*`, `[1m]`, `agent_01…`); the user asks about an LLM (pricing/model choice/limits/caching) — never answer from memory; OR the task is LLM-shaped with provider unstated (agent/MCP/tool-definition/multi-agent/RAG/LLM-judge/computer-use; generate/summarize/extract/classify/rewrite/converse over NL; debugging refusals/cutoffs/streaming/tool-calls/tokens).\nSKIP only when another provider is being worked on (overrides all triggers): OpenAI/GPT/Gemini/Llama/Mistral/Cohere/Ollama named in the query; OR `grep -rE 'openai|langchain_openai|google.generativeai|genai|mistralai|cohere|ollama'` over the project hits (run this grep FIRST if no provider named — don't Read the file; if nothing hits, load this skill).",
+            "argumentHint": "",
+            "builtin": true,
+            "menuDescription": "Build and debug apps that use the Claude API"
+          },
+          {
+            "name": "workflow-authoring",
+            "description": "Reference for writing a Workflow tool script (script API and gotchas, resume, quality patterns, worked examples). Load before authoring a script for a workflow the user already opted into; it does not itself authorize running one.",
+            "argumentHint": "",
+            "builtin": true,
+            "menuDescription": "Load the reference for writing Workflow tool scripts"
+          },
+          {
+            "name": "run",
+            "description": "Launch and drive this project's app to see a change working. Use when asked to run, start, or screenshot the app, or to confirm a change works in the real app (not just tests). First looks for a project skill that already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).",
+            "argumentHint": "",
+            "builtin": true,
+            "menuDescription": "Launch this project’s app to see your change working"
+          },
+          {
+            "name": "run-skill-generator",
+            "description": "Author or improve the run-<unit> skill - a per-project skill that tells agents how to build, launch, and drive this project's app. Use when the user asks to set up the project, get it running, write run instructions, or verify build/run steps work from a clean environment.",
+            "argumentHint": "",
+            "builtin": true,
+            "menuDescription": "Create a skill that knows how to run this project’s app"
+          },
+          {
+            "name": "plugin-authoring",
+            "description": "Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.",
+            "argumentHint": "",
+            "builtin": true,
+            "menuDescription": "Write a mod: a live pane, view or behaviour change in Claude Code"
+          },
+          {
+            "name": "agents",
+            "description": "(removed) Ask Claude to create/manage subagents, or edit .claude/agents/",
+            "argumentHint": "",
+            "builtin": true
+          },
+          {
+            "name": "auto-mode-setup",
+            "description": "Teach auto mode about your environment, plus optional rule tweaks",
+            "argumentHint": "[--request-id <uuid>] (--wizard posture=… scope=… depth=… --propose | --expect-sha256 <64-hex> --apply-file <path>)",
+            "builtin": true,
+            "hostLineRunsOwn": true
+          },
+          {
+            "name": "autocompact",
+            "description": "Set how full the context gets before auto-summarizing",
+            "argumentHint": "[auto|<tokens>]",
+            "builtin": true,
+            "hostLineRunsOwn": true
+          },
+          {
+            "name": "color",
+            "description": "Set the prompt bar color for this session",
+            "argumentHint": "[red|blue|green|yellow|purple|orange|pink|cyan|default]",
+            "builtin": true
+          },
+          {
+            "name": "config",
+            "description": "Set a setting by key",
+            "argumentHint": "key=value",
+            "aliases": [
+              "settings"
+            ],
+            "builtin": true
+          },
+          {
+            "name": "output-style",
+            "description": "List output styles or switch to one",
+            "argumentHint": "[style]",
+            "builtin": true
+          },
+          {
+            "name": "effort",
+            "description": "Set the model's effort level",
+            "argumentHint": "<low|medium|high|xhigh|max|auto|ultracode [on|off]>",
+            "builtin": true
+          },
+          {
+            "name": "fast",
+            "description": "Toggle fast mode (Opus 5.5)",
+            "argumentHint": "[on|off]",
+            "builtin": true
+          },
+          {
+            "name": "focus",
+            "description": "Toggle focus view: just your prompt, summary, and response",
+            "argumentHint": "[on|off]",
+            "builtin": true
+          },
+          {
+            "name": "heapdump",
+            "description": "Dump the JS heap to the Desktop; on Linux with no Desktop folder, the home directory",
+            "argumentHint": "",
+            "builtin": true
+          },
+          {
+            "name": "init",
+            "description": "Initialize a new CLAUDE.md file with codebase documentation",
+            "argumentHint": "",
+            "builtin": true
+          },
+          {
+            "name": "mcp",
+            "description": "Manage MCP servers",
+            "argumentHint": "[reconnect|enable|disable [<server>|all]]",
+            "builtin": true
+          },
+          {
+            "name": "model",
+            "description": "Set the AI model for Claude Code",
+            "argumentHint": "<model>",
+            "builtin": true
+          },
+          {
+            "name": "__remote-workflow",
+            "description": "Run the workflow script delivered in this session environment (server-launched sessions only)",
+            "argumentHint": "",
+            "builtin": true
+          },
+          {
+            "name": "workflow-launch-exec",
+            "description": "Execute a server-launched workflow handoff (workflow_launch event sessions only)",
+            "argumentHint": "",
+            "builtin": true
+          },
+          {
+            "name": "reload-plugins",
+            "description": "Activate pending plugin changes in the current session",
+            "argumentHint": "[--force]",
+            "builtin": true
+          },
+          {
+            "name": "rename",
+            "description": "Rename the current conversation",
+            "argumentHint": "[name]",
+            "aliases": [
+              "name"
+            ],
+            "builtin": true
+          },
+          {
+            "name": "security-review",
+            "description": "Complete a security review of the pending changes on the current branch",
+            "argumentHint": "",
+            "builtin": true
+          },
+          {
+            "name": "insights",
+            "description": "Generate a report analyzing your Claude Code sessions",
+            "argumentHint": "",
+            "builtin": true
+          },
+          {
+            "name": "recap",
+            "description": "Generate a one-line session recap now",
+            "argumentHint": "",
+            "builtin": true
+          },
+          {
+            "name": "list-agents",
+            "description": "List subagents, teammates, and other Claude sessions you can message",
+            "argumentHint": "",
+            "aliases": [
+              "peers"
+            ],
+            "builtin": true
+          },
+          {
+            "name": "team-onboarding",
+            "description": "Help teammates ramp on Claude Code with a guide from your usage",
+            "argumentHint": "",
+            "builtin": true
+          }
+        ]
+      }
+    },
+    "moss-list": {
+      "rea": "ev_db304d97436fb4bc528c74fe35c5540c550efafc8ee79966dd7c3e540a6a2e6b",
+      "sample": {
+        "code": 0,
+        "commands": [
+          {
+            "name": "skill-creator",
+            "description": "创建或修改 Moss 技能，把稳定流程整理为 SKILL.md、参考资料和必要脚本。适用于新增技能或维护既有技能；从当前会话提炼流程也可用 skillify，安装已有技能用 skill-installer。 (bundled)",
+            "argumentHint": ""
+          },
+          {
+            "name": "skill-installer",
+            "description": "查找、查看并安装已有 Moss 技能，支持 Moss SkillHub、本地技能目录或 ZIP、公开 GitHub 仓库中的技能。创建新技能用 skill-creator；不要把技能安装成 App。 (bundled)",
+            "argumentHint": ""
+          },
+          {
+            "name": "imagegen",
+            "description": "在主会话生成或编辑照片、插画、产品图、海报等位图素材，支持多图参考、透明背景与连续修改。现有 SVG、简单图形或交互图表优先修改源码或使用可视化能力。 (bundled)",
+            "argumentHint": ""
+          },
+          {
+            "name": "update-config",
+            "description": "Use this skill to configure the Claude Code harness via settings.json. Automated behaviors (\"from now on when X\", \"each time X\", \"whenever X\", \"before/after X\") require hooks configured in settings.json - the harness executes these, not Claude, so memory/preferences cannot fulfill them. Also use for: permissions (\"allow X\", \"add permission\", \"move permission to\"), env vars (\"set X=Y\"), hook troubleshooting, or any changes to settings.json/settings.local.json files. Examples: \"allow npm commands\", \"add bq permission to global settings\", \"move permission to user settings\", \"set DEBUG=true\", \"when claude stops show X\". For simple settings like theme/model, use Config tool. (bundled)",
+            "argumentHint": ""
+          },
+          {
+            "name": "verify",
+            "description": "Verify a code change does what it should by running the app. (bundled)",
+            "argumentHint": ""
+          },
+          {
+            "name": "debug",
+            "description": "Enable debug logging for this session and help diagnose issues (bundled)",
+            "argumentHint": "[issue description]"
+          },
+          {
+            "name": "skillify",
+            "description": "Capture this session's repeatable process into a skill. Call at end of the process you want to capture with an optional description. (bundled)",
+            "argumentHint": "[description of the process you want to capture]"
+          },
+          {
+            "name": "remember",
+            "description": "Review auto-memory entries and propose promotions to AGENTS.md, AGENTS.local.md, or shared memory. Also detects outdated, conflicting, and duplicate entries across memory layers. (bundled)",
+            "argumentHint": ""
+          },
+          {
+            "name": "simplify",
+            "description": "Review changed code for reuse, quality, and efficiency, then fix any issues found. (bundled)",
+            "argumentHint": ""
+          },
+          {
+            "name": "batch",
+            "description": "Research and plan a large-scale change, then execute it in parallel across 5–30 isolated worktree agents that each open a PR. (bundled)",
+            "argumentHint": "<instruction>"
+          },
+          {
+            "name": "loop",
+            "description": "Run a prompt or slash command on a recurring interval (e.g. /loop 5m /foo, defaults to 10m) (bundled)",
+            "argumentHint": "[interval] <prompt>"
+          },
+          {
+            "name": "compact",
+            "description": "Clear conversation history but keep a summary in context. Optional: /compact [instructions for summarization]",
+            "argumentHint": "<optional custom summarization instructions>"
+          },
+          {
+            "name": "context",
+            "description": "Show current context usage",
+            "argumentHint": ""
+          },
+          {
+            "name": "cost",
+            "description": "Show the total cost and duration of the current session",
+            "argumentHint": ""
+          },
+          {
+            "name": "init",
+            "description": "Initialize a new AGENTS.md file with codebase documentation",
+            "argumentHint": ""
+          },
+          {
+            "name": "thinking-cache",
+            "description": "Clear cached thinking parameter compatibility with /thinking-cache clear",
+            "argumentHint": ""
+          },
+          {
+            "name": "review",
+            "description": "Review local branch changes, a Git range, a path, or a pull request",
+            "argumentHint": ""
+          }
+        ]
+      }
+    },
+    "moss-mock": {
+      "rea": "ev_02bcd7fc338ed5de33b95202857583751f223f1f5023341657eb5ca0c54a59bc",
+      "sample": {
+        "goal": {
+          "calls": 0,
+          "expanded": [],
+          "code": 0,
+          "result": "Unknown skill: goal",
+          "stderr": ""
+        },
+        "code-review": {
+          "calls": 1,
+          "expanded": [
+            "d impact. If none, say so. Do not edit files, post comments or fetch remote refs.\\n\\nSkip REVIEW.md: project instructions are disabled.\", \"cache_control\": {\"type\": \"ephemeral\"}}]}]"
+          ],
+          "code": 0,
+          "result": "SETUP_FIXTURE_ACK",
+          "stderr": ""
+        },
+        "focus": {
+          "calls": 0,
+          "expanded": [],
+          "code": 0,
+          "result": "Unknown skill: focus",
+          "stderr": ""
+        },
+        "team-onboarding": {
+          "calls": 0,
+          "expanded": [],
+          "code": 0,
+          "result": "Unknown skill: team-onboarding",
+          "stderr": ""
+        },
+        "reload-skills": {
+          "calls": 0,
+          "expanded": [],
+          "code": 0,
+          "result": "Unknown skill: reload-skills",
+          "stderr": ""
+        },
+        "list-agents": {
+          "calls": 0,
+          "expanded": [],
+          "code": 0,
+          "result": "Unknown skill: list-agents",
+          "stderr": ""
+        },
+        "deep-research": {
+          "calls": 0,
+          "expanded": [],
+          "code": 0,
+          "result": "Unknown skill: deep-research",
+          "stderr": ""
+        },
+        "autocompact": {
+          "calls": 0,
+          "expanded": [],
+          "code": 0,
+          "result": "Unknown skill: autocompact",
+          "stderr": ""
+        }
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
