@@ -1,0 +1,131 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 5235,
+      "id": "CC-295-b4e6633398",
+      "version": "2.1.295",
+      "official": "Fixed MCP servers that repeat a pagination cursor being asked for the same page up to 20 times at every connect",
+      "lines": [
+        4753
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "346-cursor": {
+      "requests": {
+        "repeat": [
+          "start",
+          "a"
+        ],
+        "cycle": [
+          "start",
+          "a",
+          "b"
+        ],
+        "normal": [
+          "start",
+          "a",
+          "b"
+        ]
+      },
+      "visible": [
+        "mcp__cycle__a",
+        "mcp__cycle__b",
+        "mcp__cycle__first",
+        "mcp__normal__a",
+        "mcp__normal__b",
+        "mcp__normal__first",
+        "mcp__repeat__a",
+        "mcp__repeat__first"
+      ]
+    },
+    "moss-cursor-before": {
+      "requests": {
+        "repeat": [
+          "start",
+          "a"
+        ],
+        "cycle": [
+          "start",
+          "a",
+          "b"
+        ],
+        "normal": [
+          "start",
+          "a",
+          "b"
+        ]
+      },
+      "visible": [
+        "mcp__normal__a",
+        "mcp__normal__b",
+        "mcp__normal__first"
+      ]
+    },
+    "moss-cursor-check": {
+      "requests": {
+        "repeat": [
+          "start",
+          "a"
+        ],
+        "cycle": [
+          "start",
+          "a",
+          "b"
+        ],
+        "normal": [
+          "start",
+          "a",
+          "b"
+        ]
+      },
+      "visible": [
+        "mcp__cycle__a",
+        "mcp__cycle__b",
+        "mcp__cycle__first",
+        "mcp__normal__a",
+        "mcp__normal__b",
+        "mcp__normal__first",
+        "mcp__repeat__a",
+        "mcp__repeat__first"
+      ]
+    },
+    "desktop-cursor-check": {
+      "requests": {
+        "repeat": [
+          "start",
+          "a"
+        ],
+        "cycle": [
+          "start",
+          "a",
+          "b"
+        ],
+        "normal": [
+          "start",
+          "a",
+          "b",
+          "start",
+          "a",
+          "b"
+        ]
+      },
+      "visible": [
+        "mcp__cycle__a",
+        "mcp__cycle__b",
+        "mcp__cycle__first",
+        "mcp__normal__a",
+        "mcp__normal__b",
+        "mcp__normal__first",
+        "mcp__repeat__a",
+        "mcp__repeat__first"
+      ]
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
