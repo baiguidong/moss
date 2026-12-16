@@ -1,0 +1,2924 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 349,
+      "id": "CC-105-965ed7ee8b",
+      "version": "2.1.105",
+      "official": "Fixed marketplace plugins with `package.json` and lockfile not having dependencies installed automatically after install/update",
+      "lines": [
+        10487
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 350,
+      "id": "CC-105-069c771a36",
+      "version": "2.1.105",
+      "official": "Fixed marketplace auto-update leaving the official marketplace in a broken state when a plugin process holds files open during the update",
+      "lines": [
+        10488
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 386,
+      "id": "CC-108-d1ebb8746f",
+      "version": "2.1.108",
+      "official": "Fixed policy-managed plugins never auto-updating when running from a different project than where they were first installed",
+      "lines": [
+        10456
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 592,
+      "id": "CC-119-7d7cf70d89",
+      "version": "2.1.119",
+      "official": "Plugins pinned by another plugin's version constraint now auto-update to the highest satisfying git tag",
+      "lines": [
+        10165
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 1246,
+      "id": "CC-152-43aacb7ef0",
+      "version": "2.1.152",
+      "official": "Fixed plugins that track a git branch silently no longer receiving updates after the plugin registry was rebuilt",
+      "lines": [
+        9484
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 1765,
+      "id": "CC-193-9a98607620",
+      "version": "2.1.193",
+      "official": "Improved plugin auto-rename: marketplace `renames` maps are now followed automatically, updating your settings to the new name",
+      "lines": [
+        8860
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 2421,
+      "id": "CC-224-7c0aa56af5",
+      "version": "2.1.224",
+      "official": "Added `archive` plugin source: install plugins from a zip over HTTPS without git or npm, with optional SHA-256 pinning",
+      "lines": [
+        8072
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 2479,
+      "id": "CC-228-670c3a41d0",
+      "version": "2.1.228",
+      "official": "Fixed a settings-merge issue where a marketplace entry redefined in a higher-precedence settings tier could inherit another tier's custom headers; marketplace entries now merge as whole entries",
+      "lines": [
+        8030
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 2527,
+      "id": "CC-232-36308e468d",
+      "version": "2.1.232",
+      "official": "Added GitLab support to plugin marketplaces: bare `gitlab.com` repo URLs (including nested subgroups) now clone like `github.com` URLs, and clone auth-failure hints name your actual git host",
+      "lines": [
+        7936
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 2694,
+      "id": "CC-238-2ec0ea3b95",
+      "version": "2.1.238",
+      "official": "Plugin marketplaces: `headersHelper` on a url marketplace or a catalog entry runs a command that mints HTTP headers (e.g. a short-lived token) for catalog and same-origin archive fetches",
+      "lines": [
+        7749
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 2695,
+      "id": "CC-238-a51e5e86aa",
+      "version": "2.1.238",
+      "official": "A catalog entry's `headersHelper` runs only when you install or update that plugin, after its command is shown; `claude plugin install/update` ask `[y/N]` (or pass `-y`)",
+      "lines": [
+        7750
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 2756,
+      "id": "CC-239-3cfb5095a3",
+      "version": "2.1.239",
+      "official": "Fixed marketplace `metadata.pluginRoot` having no effect: bare plugin source names now resolve under it as the docs describe",
+      "lines": [
+        7710
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 2931,
+      "id": "CC-247-33c71279bb",
+      "version": "2.1.247",
+      "official": "Fixed a version-less marketplace plugin's live cache directory being deleted and recreated on a second-scope install, which could disrupt a running session using it",
+      "lines": [
+        7529
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 3001,
+      "id": "CC-251-37663f5372",
+      "version": "2.1.251",
+      "official": "Fixed plugin commands declared in a marketplace entry being able to point outside the plugin directory; such paths are now rejected with a path-traversal error",
+      "lines": [
+        7387
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 3201,
+      "id": "CC-259-ed813e4e11",
+      "version": "2.1.259",
+      "official": "Fixed marketplace repo URLs on github.com with a trailing slash or dangling `?`/`#` producing an unusable `.git` clone URL",
+      "lines": [
+        7247
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 3244,
+      "id": "CC-260-2e1de7275e",
+      "version": "2.1.260",
+      "official": "Fixed plugins from a URL marketplace failing to install with \"marketplace entry path does not stay inside the marketplace directory\" when a host app (e.g. Claude Desktop) stores it as a directory",
+      "lines": [
+        7185
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 3403,
+      "id": "CC-267-506b3757b6",
+      "version": "2.1.267",
+      "official": "Fixed a case where a marketplace entry path containing a backslash could bypass the containment check for fetched marketplaces on macOS and Linux",
+      "lines": [
+        6973
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 3457,
+      "id": "CC-268-cb6e790d64",
+      "version": "2.1.268",
+      "official": "Fixed plugin and marketplace errors showing a token or password from a git source URL",
+      "lines": [
+        6881
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 3543,
+      "id": "CC-269-60485fe03e",
+      "version": "2.1.269",
+      "official": "Fixed plugin `headersHelper` consent prompts showing a URL path that could be misread as a different host",
+      "lines": [
+        6786
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 3772,
+      "id": "CC-274-2434aba638",
+      "version": "2.1.274",
+      "official": "Fixed a plugin or marketplace directory with no git repository of its own taking its version from an enclosing git repository, such as a git-managed `~/.claude`",
+      "lines": [
+        6514
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 3803,
+      "id": "CC-274-af0bca2729",
+      "version": "2.1.274",
+      "official": "Changed plugin and marketplace clones to leave Git LFS files as pointers instead of downloading them; `git lfs pull` in the checkout fetches them",
+      "lines": [
+        6545
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 3843,
+      "id": "CC-275-d18fd23f59",
+      "version": "2.1.275",
+      "official": "Fixed plugin messages, logs and the VS Code plugin dialog showing the wrong server for some git addresses",
+      "lines": [
+        6398
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 3878,
+      "id": "CC-275-d0139a9c91",
+      "version": "2.1.275",
+      "official": "Changed plugins installed from an npm source to be fetched with `npm pack --ignore-scripts` and integrity-verified, so a package's install scripts no longer run",
+      "lines": [
+        6433
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 3946,
+      "id": "CC-277-0a19f93ded",
+      "version": "2.1.277",
+      "official": "Fixed plugins from the official marketplace being recorded without their commit in `installed_plugins.json`, and `installed_plugins.json` keeping the old commit after updating a pinned-commit plugin",
+      "lines": [
+        6325
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 4073,
+      "id": "CC-280-f5eee9abdb",
+      "version": "2.1.280",
+      "official": "Changed plugin marketplaces whose name imitates a reserved marketplace name to be refused when added, and to stop loading if one was already added",
+      "lines": [
+        6250
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 4342,
+      "id": "CC-283-90fd90d251",
+      "version": "2.1.283",
+      "official": "Fixed plugins that declare no version being silently restored at their source's newest commit, not the installed one, when their cached files were missing",
+      "lines": [
+        5825
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 4343,
+      "id": "CC-283-0c555ddd84",
+      "version": "2.1.283",
+      "official": "Fixed user-installed plugins and marketplaces failing to load with \"cache-miss\" after the home or config directory was moved, for example in bind-mounted devcontainers",
+      "lines": [
+        5826
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 4498,
+      "id": "CC-285-4218b53caf",
+      "version": "2.1.285",
+      "official": "Fixed plugin and marketplace installs and updates over SSH ignoring the ssh program set in `GIT_SSH` or in your git config's `core.sshCommand`",
+      "lines": [
+        5566
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 4759,
+      "id": "CC-287-64604aa680",
+      "version": "2.1.287",
+      "official": "Improved plugin listings to note when a plugin's dependencies were not installed, and updating a plugin now retries an install that did not finish",
+      "lines": [
+        5421
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 4822,
+      "id": "CC-288-f1104d3560",
+      "version": "2.1.288",
+      "official": "Fixed `git-subdir` plugin installs failing, or caching an incomplete plugin, on older git (before 2.39, e.g. Ubuntu 22.04's 2.34)",
+      "lines": [
+        5290
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 4850,
+      "id": "CC-288-01e8693cf5",
+      "version": "2.1.288",
+      "official": "Fixed `owner/repo` plugin marketplaces showing only the second attempt's error when both the SSH and HTTPS fetch fail; both errors are now shown, with the transport tried first on top",
+      "lines": [
+        5318
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 5006,
+      "id": "CC-290-fd158db3af",
+      "version": "2.1.290",
+      "official": "Fixed a marketplace named after another GitHub marketplace's download folder stopping that marketplace from downloading",
+      "lines": [
+        5141
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 5150,
+      "id": "CC-292-746be55e2f",
+      "version": "2.1.292",
+      "official": "Improved the steps shown when a marketplace declared in a settings file has a name that looks like an official Anthropic marketplace",
+      "lines": [
+        5008
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 5265,
+      "id": "CC-295-7db0e6c4a7",
+      "version": "2.1.295",
+      "official": "Fixed plugin marketplaces whose repository has large git submodules failing to add or refresh: only the submodules that hold plugin files are now fetched",
+      "lines": [
+        4784
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 5727,
+      "id": "CC-302-f17e5f9189",
+      "version": "2.1.302",
+      "official": "Fixed plugin marketplaces re-cloning on every refresh, and newly installed git plugins showing version \"unknown\", when git defaults to the reftable ref format",
+      "lines": [
+        4257
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 6456,
+      "id": "CC-319-aeb905afff",
+      "version": "2.1.319",
+      "official": "Fixed background plugin auto-update not installing a dependency added by the updated plugin version",
+      "lines": [
+        3365
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 6742,
+      "id": "CC-323-1ea99b8e6e",
+      "version": "2.1.323",
+      "official": "Fixed marketplaces named `npm`, `pip`, `uv`, `cargo`, `github` or `gh` being refused as reserved names",
+      "lines": [
+        2970
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 6751,
+      "id": "CC-323-46722b2081",
+      "version": "2.1.323",
+      "official": "Fixed plugins and marketplaces failing to install on Windows when the path of a cloned file reaches 260 characters",
+      "lines": [
+        2979
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 6886,
+      "id": "CC-323-b436d6f7cc",
+      "version": "2.1.323",
+      "official": "Changed marketplace and plugin installs to fail when a git submodule isn't on the commit its repository records",
+      "lines": [
+        3114
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 7015,
+      "id": "CC-325-59627d69ca",
+      "version": "2.1.325",
+      "official": "Improved the `HTTPS authentication failed` message for private plugin marketplaces: it now says git's terminal prompts and askpass programs are disabled, and it also appears with newer git versions",
+      "lines": [
+        2838
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 7016,
+      "id": "CC-325-2b94124761",
+      "version": "2.1.325",
+      "official": "Improved the add-marketplace confirmations, plugin recommendation prompts and plugin install warning to say that plugins can run code on your computer, with access to your files and shell",
+      "lines": [
+        2839
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 7048,
+      "id": "CC-325-2f16e274e8",
+      "version": "2.1.325",
+      "official": "Changed marketplace `ref` to accept the full ID of any commit on a branch or tag; clients before this version can't clone such a pin, so a marketplace pinned this way stops loading there",
+      "lines": [
+        2871
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 7186,
+      "id": "CC-326-5a97be557d",
+      "version": "2.1.326",
+      "official": "Fixed plugin and marketplace requests waiting forever when `ALL_PROXY` is the only proxy set and the proxy never answers; they now fail after 25 seconds",
+      "lines": [
+        2503
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 7899,
+      "id": "CC-330-f9c1f9b0e4",
+      "version": "2.1.330",
+      "official": "Fixed plugins going missing from the installed list when several `claude plugin` commands ran at the same time",
+      "lines": [
+        1806
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 8020,
+      "id": "CC-331-df12ec0784",
+      "version": "2.1.331",
+      "official": "Added `optionalDependencies` to plugin manifests: plugins that install with the plugin listing them and can be disabled or uninstalled on their own",
+      "lines": [
+        1649
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 8060,
+      "id": "CC-331-f3f181cb29",
+      "version": "2.1.331",
+      "official": "Improved the plugin auto-update notice to name plugins it newly installs as dependencies, separately from updated plugins",
+      "lines": [
+        1690
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 8067,
+      "id": "CC-331-6f52d88265",
+      "version": "2.1.331",
+      "official": "Changed in a future release, on or after November 30, 2026: plugin marketplaces in managed `extraKnownMarketplaces` will auto-update by default. To opt one out, set `\"autoUpdate\": false` on its entry",
+      "lines": [
+        1697
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 8187,
+      "id": "CC-332-6d186d01e7",
+      "version": "2.1.332",
+      "official": "Fixed `temp_*` folders piling up in `~/.claude/plugins/cache` when a downloaded plugin couldn't be copied into place",
+      "lines": [
+        1531
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 8451,
+      "id": "CC-333-ce9924ef24",
+      "version": "2.1.333",
+      "official": "Windows: Improved adding and updating git plugin marketplaces: they now retry when another program is using the freshly downloaded files",
+      "lines": [
+        1379
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 8674,
+      "id": "CC-334-26e488f808",
+      "version": "2.1.334",
+      "official": "Fixed some plugin installs using far more disk space than the plugin needs: past a limit, the plugin is now refused with an error",
+      "lines": [
+        1055
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 8933,
+      "id": "CC-336-e437de0062",
+      "version": "2.1.336",
+      "official": "Fixed `claude -p` waiting up to 30 seconds at exit when a plugin's npm registry refuses connections or can't be resolved",
+      "lines": [
+        680
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 9302,
+      "id": "CC-340-5cb0b64736",
+      "version": "2.1.340",
+      "official": "Fixed some plugins being turned off by an update (regression in 2.1.339)",
+      "lines": [
+        317
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 9323,
+      "id": "CC-340-0b44229840",
+      "version": "2.1.340",
+      "official": "Changed plugins from third-party marketplaces: most edits to a plugin's marketplace listing now reach you only with a new version or a reinstall",
+      "lines": [
+        338
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 9324,
+      "id": "CC-340-5d91bf0aa9",
+      "version": "2.1.340",
+      "official": "Changed plugin downloads to fail when git can't apply an address rewrite (`insteadOf`) from your git template",
+      "lines": [
+        339
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 9435,
+      "id": "CC-345-1e432393f2",
+      "version": "2.1.345",
+      "official": "Fixed plugin marketplaces on Bitbucket failing over SSH after Bitbucket's move from bitbucket.org to ssh.bitbucket.org",
+      "lines": [
+        107
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 9547,
+      "id": "CC-346-dda41036c4",
+      "version": "2.1.346",
+      "official": "Fixed plugin marketplaces on Bitbucket failing over SSH on a computer that trusts only one of `bitbucket.org` and `ssh.bitbucket.org`",
+      "lines": [
+        44
+      ],
+      "status": "范围外",
+      "group": "插件安装和更新",
+      "reason": "Moss App 由 app-platform 按清单和版本发布，无 Claude marketplace 依赖解析、克隆和自动更新流程。"
+    },
+    {
+      "row": 439,
+      "id": "CC-111-202b725d8b",
+      "version": "2.1.111",
+      "official": "Headless `--output-format stream-json` now includes `plugin_errors` on the init event when plugins are demoted for unsatisfied dependencies",
+      "lines": [
+        10373
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 624,
+      "id": "CC-119-1bb9dcfaa6",
+      "version": "2.1.119",
+      "official": "Fixed `/reload-plugins` and `/doctor` reporting load errors for disabled plugins",
+      "lines": [
+        10197
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 781,
+      "id": "CC-128-eb0272f3c8",
+      "version": "2.1.128",
+      "official": "Headless `--output-format stream-json`: `init.plugin_errors` now includes `--plugin-dir` load failures in addition to dependency demotions",
+      "lines": [
+        10025
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 1245,
+      "id": "CC-152-6076dba453",
+      "version": "2.1.152",
+      "official": "Fixed `/doctor` reporting \"marketplace not found\" or \"plugin not found\" for stale `enabledPlugins` entries referencing removed marketplaces or dropped plugins",
+      "lines": [
+        9483
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 1336,
+      "id": "CC-157-c029a4c313",
+      "version": "2.1.157",
+      "official": "Added `claude plugin init <name>` to scaffold a new plugin in `.claude/skills`",
+      "lines": [
+        9334
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 2010,
+      "id": "CC-207-38fc1de507",
+      "version": "2.1.207",
+      "official": "Plugin option values (`pluginConfigs`) are no longer read from project-level `.claude/settings.json`; only user, `--settings`, and managed settings are honored",
+      "lines": [
+        8585
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 2503,
+      "id": "CC-229-479839994a",
+      "version": "2.1.229",
+      "official": "Fixed one-shot `claude plugin` commands leaving a stray liveness file that could prevent cleanup of outdated plugin versions",
+      "lines": [
+        8001
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 3544,
+      "id": "CC-269-958ae5e777",
+      "version": "2.1.269",
+      "official": "Fixed plugin errors showing `[redacted URL]` in place of a relative Windows path with a folder name that starts with `@`",
+      "lines": [
+        6787
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 4284,
+      "id": "CC-282-5807fe8d11",
+      "version": "2.1.282",
+      "official": "Fixed plugin uninstall reporting success and deleting the plugin's saved options when its settings file still enabled it or could not be read; it now stops and names the file",
+      "lines": [
+        5934
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 4493,
+      "id": "CC-285-e1ee60a7bb",
+      "version": "2.1.285",
+      "official": "Added `claude plugin configure <plugin>` to show a plugin's options and which are unset, or save new values read from stdin with `--values-stdin`",
+      "lines": [
+        5561
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 4541,
+      "id": "CC-285-ba7b9d1337",
+      "version": "2.1.285",
+      "official": "Fixed plugins silently skipping a bundled `.mcpb` MCP server that still needs configuration: `/plugin`, the install message and `claude plugin install` now say so and point to Configure",
+      "lines": [
+        5609
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 4658,
+      "id": "CC-286-3855fd810b",
+      "version": "2.1.286",
+      "official": "Fixed plugin errors for a marketplace Claude Code refuses to load: they now say why and how to fix it instead of \"not found\"",
+      "lines": [
+        5504
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 5276,
+      "id": "CC-295-a616e64cc4",
+      "version": "2.1.295",
+      "official": "Fixed plugin options named `constructor` or `prototype` always reading as their default and never reloading the plugin when edited",
+      "lines": [
+        4795
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 5371,
+      "id": "CC-296-7699f42542",
+      "version": "2.1.296",
+      "official": "Fixed a plugin secret named `constructor` or `prototype` being deleted by the next save of that plugin's options",
+      "lines": [
+        4679
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 6342,
+      "id": "CC-318-356c72e188",
+      "version": "2.1.318",
+      "official": "Fixed `claude plugin` commands exiting before a slow token refresh was saved, which could sign you out on the next run",
+      "lines": [
+        3475
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 6739,
+      "id": "CC-323-a3701cbd4b",
+      "version": "2.1.323",
+      "official": "Fixed the misleading \"not cached\" error for a plugin only a repository's settings enable: it now says it isn't installed, gives the install command, and shows in text and stream-json `-p` runs",
+      "lines": [
+        2967
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 6744,
+      "id": "CC-323-8e270db326",
+      "version": "2.1.323",
+      "official": "Fixed load errors of plugins enabled by managed settings going only to the debug log in SDK and Desktop sessions: `init.plugin_errors` now lists them",
+      "lines": [
+        2972
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 6745,
+      "id": "CC-323-3965c944e4",
+      "version": "2.1.323",
+      "official": "Fixed plugin installs hiding what a plugin's install command wrote to stderr when that command succeeded, such as a note that the plugin has no skills yet",
+      "lines": [
+        2973
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 8601,
+      "id": "CC-334-7f802d4397",
+      "version": "2.1.334",
+      "official": "Fixed saving a plugin's options turning an untouched list option into one string",
+      "lines": [
+        976
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 8654,
+      "id": "CC-334-92c3dfb9a3",
+      "version": "2.1.334",
+      "official": "Fixed `${user_config.KEY}` in plugin skills and agents not using the option's declared default",
+      "lines": [
+        1035
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 9124,
+      "id": "CC-337-c18e3ce549",
+      "version": "2.1.337",
+      "official": "Improved plugins installed by `claude plugin install` in another terminal or by a SessionStart hook: an open session can now load them without `/reload-plugins`",
+      "lines": [
+        573
+      ],
+      "status": "范围外",
+      "group": "插件命令与选项",
+      "reason": "Moss 无 claude plugin 子命令、插件选项存储及对应的安装诊断。桌面 App 设置走独立清单。"
+    },
+    {
+      "row": 181,
+      "id": "CC-94-7bfc163648",
+      "version": "2.1.94",
+      "official": "Fixed `${CLAUDE_PLUGIN_ROOT}` resolving to the marketplace source directory instead of the installed cache for local-marketplace plugins on startup",
+      "lines": [
+        10676
+      ],
+      "status": "范围外",
+      "group": "插件缓存与挂载",
+      "reason": "没有 Claude 插件挂载、按会话解压或 PID 保活机制。独立 App 包文件管理需另行评审。"
+    },
+    {
+      "row": 616,
+      "id": "CC-119-bce792e03e",
+      "version": "2.1.119",
+      "official": "Fixed MCP servers from plugins not spawning on Windows when the plugin cache was incomplete",
+      "lines": [
+        10189
+      ],
+      "status": "范围外",
+      "group": "插件缓存与挂载",
+      "reason": "没有 Claude 插件挂载、按会话解压或 PID 保活机制。独立 App 包文件管理需另行评审。"
+    },
+    {
+      "row": 865,
+      "id": "CC-136-e2da7cdf33",
+      "version": "2.1.136",
+      "official": "Fixed plugin `Stop`/`UserPromptSubmit` hooks failing when cache cleanup deletes a version still in use by a running session",
+      "lines": [
+        9857
+      ],
+      "status": "范围外",
+      "group": "插件缓存与挂载",
+      "reason": "没有 Claude 插件挂载、按会话解压或 PID 保活机制。独立 App 包文件管理需另行评审。"
+    },
+    {
+      "row": 1502,
+      "id": "CC-169-3edfb6d4ab",
+      "version": "2.1.169",
+      "official": "Fixed MCPB plugin cache being spuriously invalidated on Windows, causing unnecessary re-extraction",
+      "lines": [
+        9159
+      ],
+      "status": "范围外",
+      "group": "插件缓存与挂载",
+      "reason": "没有 Claude 插件挂载、按会话解压或 PID 保活机制。独立 App 包文件管理需另行评审。"
+    },
+    {
+      "row": 1503,
+      "id": "CC-169-45255290b0",
+      "version": "2.1.169",
+      "official": "Fixed plugin `.in_use` PID lock files accumulating without bound; stale markers from crashed sessions are now swept once per day",
+      "lines": [
+        9160
+      ],
+      "status": "范围外",
+      "group": "插件缓存与挂载",
+      "reason": "没有 Claude 插件挂载、按会话解压或 PID 保活机制。独立 App 包文件管理需另行评审。"
+    },
+    {
+      "row": 3114,
+      "id": "CC-257-f6ce5f306f",
+      "version": "2.1.257",
+      "official": "Fixed plugins being able to read files outside their own directory through a declared command, agent, skill, hooks or other component path that is a symlink; such paths are now refused with an error",
+      "lines": [
+        7311
+      ],
+      "status": "范围外",
+      "group": "插件缓存与挂载",
+      "reason": "没有 Claude 插件挂载、按会话解压或 PID 保活机制。独立 App 包文件管理需另行评审。"
+    },
+    {
+      "row": 3354,
+      "id": "CC-265-6ce662d087",
+      "version": "2.1.265",
+      "official": "Fixed a plugin path containing a backslash bypassing the symlink containment check on macOS and Linux",
+      "lines": [
+        7035
+      ],
+      "status": "范围外",
+      "group": "插件缓存与挂载",
+      "reason": "没有 Claude 插件挂载、按会话解压或 PID 保活机制。独立 App 包文件管理需另行评审。"
+    },
+    {
+      "row": 3355,
+      "id": "CC-265-cd01382d29",
+      "version": "2.1.265",
+      "official": "Fixed plugin directories whose names begin with two dots being wrongly refused as outside the plugin root",
+      "lines": [
+        7036
+      ],
+      "status": "范围外",
+      "group": "插件缓存与挂载",
+      "reason": "没有 Claude 插件挂载、按会话解压或 PID 保活机制。独立 App 包文件管理需另行评审。"
+    },
+    {
+      "row": 3564,
+      "id": "CC-269-4134bbcda9",
+      "version": "2.1.269",
+      "official": "Fixed plugin archives extracted for a session being readable by other local users, extracted files keeping world-writable bits from the archive, and stale files surviving re-extraction",
+      "lines": [
+        6807
+      ],
+      "status": "范围外",
+      "group": "插件缓存与挂载",
+      "reason": "没有 Claude 插件挂载、按会话解压或 PID 保活机制。独立 App 包文件管理需另行评审。"
+    },
+    {
+      "row": 3788,
+      "id": "CC-274-365b81e390",
+      "version": "2.1.274",
+      "official": "Fixed a plugin loaded from a `.zip` being served from a stale extraction after several overlapping reloads",
+      "lines": [
+        6530
+      ],
+      "status": "范围外",
+      "group": "插件缓存与挂载",
+      "reason": "没有 Claude 插件挂载、按会话解压或 PID 保活机制。独立 App 包文件管理需另行评审。"
+    },
+    {
+      "row": 5384,
+      "id": "CC-296-d2350a3c20",
+      "version": "2.1.296",
+      "official": "Fixed a startup hang on macOS when plugin paths copied from a Linux machine pointed under /home",
+      "lines": [
+        4693
+      ],
+      "status": "范围外",
+      "group": "插件缓存与挂载",
+      "reason": "没有 Claude 插件挂载、按会话解压或 PID 保活机制。独立 App 包文件管理需另行评审。"
+    },
+    {
+      "row": 5438,
+      "id": "CC-299-156f3800c8",
+      "version": "2.1.299",
+      "official": "Fixed a sandboxed shell command being able to write into a `--plugin-dir` folder, whose code Claude Code reloads and runs outside the sandbox",
+      "lines": [
+        4485
+      ],
+      "status": "范围外",
+      "group": "插件缓存与挂载",
+      "reason": "没有 Claude 插件挂载、按会话解压或 PID 保活机制。独立 App 包文件管理需另行评审。"
+    },
+    {
+      "row": 6037,
+      "id": "CC-311-bf76d9534d",
+      "version": "2.1.311",
+      "official": "Linux: Fixed sandboxed Bash commands failing with `bwrap: Can't create file` when a `--plugin-dir` folder was also an added directory and `permissions.blockReadsOutsideWorkingDirectories` was on",
+      "lines": [
+        3912
+      ],
+      "status": "范围外",
+      "group": "插件缓存与挂载",
+      "reason": "没有 Claude 插件挂载、按会话解压或 PID 保活机制。独立 App 包文件管理需另行评审。"
+    },
+    {
+      "row": 6643,
+      "id": "CC-321-66bd57500c",
+      "version": "2.1.321",
+      "official": "Changed nested skill loading: `.claude/skills` folders inside `~/.claude/plugins` no longer load when Claude works on files there",
+      "lines": [
+        3291
+      ],
+      "status": "范围外",
+      "group": "插件缓存与挂载",
+      "reason": "没有 Claude 插件挂载、按会话解压或 PID 保活机制。独立 App 包文件管理需另行评审。"
+    },
+    {
+      "row": 7030,
+      "id": "CC-325-7157458b28",
+      "version": "2.1.325",
+      "official": "Changed plugin MCP bundles (`.mcpb`, `.dxt`) to unpack under the plugins directory, not `.mcpb-cache` in the plugin's folder, so read-only plugin folders load; one fetched by URL downloads again once",
+      "lines": [
+        2853
+      ],
+      "status": "范围外",
+      "group": "插件缓存与挂载",
+      "reason": "没有 Claude 插件挂载、按会话解压或 PID 保活机制。独立 App 包文件管理需另行评审。"
+    },
+    {
+      "row": 7033,
+      "id": "CC-325-7a74d22c25",
+      "version": "2.1.325",
+      "official": "Changed nested skill loading: `.claude/skills` folders in `--plugin-dir` plugins no longer load from a session started above them; start Claude Code in the plugin folder instead",
+      "lines": [
+        2856
+      ],
+      "status": "范围外",
+      "group": "插件缓存与挂载",
+      "reason": "没有 Claude 插件挂载、按会话解压或 PID 保活机制。独立 App 包文件管理需另行评审。"
+    },
+    {
+      "row": 8358,
+      "id": "CC-333-b9f00d9f77",
+      "version": "2.1.333",
+      "official": "Fixed SessionEnd hooks of plugins loaded from a zip file failing at exit with \"Plugin directory does not exist\"",
+      "lines": [
+        1285
+      ],
+      "status": "范围外",
+      "group": "插件缓存与挂载",
+      "reason": "没有 Claude 插件挂载、按会话解压或 PID 保活机制。独立 App 包文件管理需另行评审。"
+    },
+    {
+      "row": 290,
+      "id": "CC-101-efbf902abd",
+      "version": "2.1.101",
+      "official": "Improved plugin hooks from plugins force-enabled by managed settings to run when `allowManagedHooksOnly` is set",
+      "lines": [
+        10514
+      ],
+      "status": "范围外",
+      "group": "受管加载",
+      "reason": "Moss 未接入 Claude enabledPlugins、插件白名单与按需装载，普通项目配置仍另验。"
+    },
+    {
+      "row": 1771,
+      "id": "CC-195-5bbc0fd7d0",
+      "version": "2.1.195",
+      "official": "Fixed external plugins enabled only by project `.claude/settings.json` not requiring explicit install consent on every loader path",
+      "lines": [
+        8836
+      ],
+      "status": "范围外",
+      "group": "受管加载",
+      "reason": "Moss 未接入 Claude enabledPlugins、插件白名单与按需装载，普通项目配置仍另验。"
+    },
+    {
+      "row": 1875,
+      "id": "CC-200-727043bc44",
+      "version": "2.1.200",
+      "official": "Fixed project-scoped plugins not loading correctly from git worktrees of the same repository",
+      "lines": [
+        8726
+      ],
+      "status": "范围外",
+      "group": "受管加载",
+      "reason": "Moss 未接入 Claude enabledPlugins、插件白名单与按需装载，普通项目配置仍另验。"
+    },
+    {
+      "row": 2206,
+      "id": "CC-214-d68c7ba235",
+      "version": "2.1.214",
+      "official": "Fixed plugins enabled via the `--settings` CLI flag not loading (regression since v2.1.181)",
+      "lines": [
+        8365
+      ],
+      "status": "范围外",
+      "group": "受管加载",
+      "reason": "Moss 未接入 Claude enabledPlugins、插件白名单与按需装载，普通项目配置仍另验。"
+    },
+    {
+      "row": 3229,
+      "id": "CC-260-d0f7bdabb0",
+      "version": "2.1.260",
+      "official": "Fixed model switching staying blocked for the rest of the session after a plugin hook load failure; each switch now re-checks and the refusal names the cause",
+      "lines": [
+        7170
+      ],
+      "status": "范围外",
+      "group": "受管加载",
+      "reason": "Moss 未接入 Claude enabledPlugins、插件白名单与按需装载，普通项目配置仍另验。"
+    },
+    {
+      "row": 3230,
+      "id": "CC-260-190665a5ed",
+      "version": "2.1.260",
+      "official": "Fixed model switching being blocked for the session when an organization-managed plugin's marketplace could not be loaded",
+      "lines": [
+        7171
+      ],
+      "status": "范围外",
+      "group": "受管加载",
+      "reason": "Moss 未接入 Claude enabledPlugins、插件白名单与按需装载，普通项目配置仍另验。"
+    },
+    {
+      "row": 3563,
+      "id": "CC-269-47e8cfd486",
+      "version": "2.1.269",
+      "official": "Fixed organization plugins enabled through managed settings not loading in headless sessions and on Claude Desktop (once Desktop bundles this CLI version); they load from the next session",
+      "lines": [
+        6806
+      ],
+      "status": "范围外",
+      "group": "受管加载",
+      "reason": "Moss 未接入 Claude enabledPlugins、插件白名单与按需装载，普通项目配置仍另验。"
+    },
+    {
+      "row": 4144,
+      "id": "CC-281-504cb8b3f6",
+      "version": "2.1.281",
+      "official": "Fixed `--channels` plugin entries being checked against the installed plugin's marketplace alone; the installed plugin's name must now match the entry as well",
+      "lines": [
+        6041
+      ],
+      "status": "范围外",
+      "group": "受管加载",
+      "reason": "Moss 未接入 Claude enabledPlugins、插件白名单与按需装载，普通项目配置仍另验。"
+    },
+    {
+      "row": 4436,
+      "id": "CC-284-60089bb6a0",
+      "version": "2.1.284",
+      "official": "Fixed plugins from marketplaces, claude.ai and npm pre-approving their own tools via `allowed-tools` under managed `allowManagedPermissionRulesOnly`; only plugins from an official Anthropic source or a source that managed settings vouch for keep that pre-approval",
+      "lines": [
+        5732
+      ],
+      "status": "范围外",
+      "group": "受管加载",
+      "reason": "Moss 未接入 Claude enabledPlugins、插件白名单与按需装载，普通项目配置仍另验。"
+    },
+    {
+      "row": 5853,
+      "id": "CC-305-1fa349b1ba",
+      "version": "2.1.305",
+      "official": "Changed plugins that Claude Desktop mounts by path to no longer keep their `allowed-tools` when your organization's managed settings set `allowManagedPermissionRulesOnly`",
+      "lines": [
+        4147
+      ],
+      "status": "范围外",
+      "group": "受管加载",
+      "reason": "Moss 未接入 Claude enabledPlugins、插件白名单与按需装载，普通项目配置仍另验。"
+    },
+    {
+      "row": 6117,
+      "id": "CC-314-568331385b",
+      "version": "2.1.314",
+      "official": "Fixed model switching being refused on machines with managed plugin settings when one of your own `--plugin-dir` or `--plugin-url` plugins had a broken manifest or failed to download",
+      "lines": [
+        3714
+      ],
+      "status": "范围外",
+      "group": "受管加载",
+      "reason": "Moss 未接入 Claude enabledPlugins、插件白名单与按需装载，普通项目配置仍另验。"
+    },
+    {
+      "row": 7031,
+      "id": "CC-325-8c484f1b7f",
+      "version": "2.1.325",
+      "official": "Changed plugins of a remote marketplace that managed settings declare, enable and list in `prependPlugins` or `appendPlugins` to count as the organization's; `pluginDigests` is deprecated and ignored",
+      "lines": [
+        2854
+      ],
+      "status": "范围外",
+      "group": "受管加载",
+      "reason": "Moss 未接入 Claude enabledPlugins、插件白名单与按需装载，普通项目配置仍另验。"
+    },
+    {
+      "row": 7701,
+      "id": "CC-328-4c3e549151",
+      "version": "2.1.328",
+      "official": "Improved `claude -p` and SDK sessions to fetch managed-settings plugins that have their own git repository, in the background, for a later session",
+      "lines": [
+        2160
+      ],
+      "status": "范围外",
+      "group": "受管加载",
+      "reason": "Moss 未接入 Claude enabledPlugins、插件白名单与按需装载，普通项目配置仍另验。"
+    },
+    {
+      "row": 7702,
+      "id": "CC-328-7f00e47402",
+      "version": "2.1.328",
+      "official": "Improved how soon managed-settings plugins from a git marketplace load on a fresh machine in `claude -p`, SDK and Claude Desktop sessions; a short run may exit up to 30 seconds later",
+      "lines": [
+        2161
+      ],
+      "status": "范围外",
+      "group": "受管加载",
+      "reason": "Moss 未接入 Claude enabledPlugins、插件白名单与按需装载，普通项目配置仍另验。"
+    },
+    {
+      "row": 8570,
+      "id": "CC-334-7a5f838172",
+      "version": "2.1.334",
+      "official": "Fixed plugins enabled through `--settings` or user settings not loading on the second start of a new machine, including resumed and background sessions",
+      "lines": [
+        945
+      ],
+      "status": "范围外",
+      "group": "受管加载",
+      "reason": "Moss 未接入 Claude enabledPlugins、插件白名单与按需装载，普通项目配置仍另验。"
+    },
+    {
+      "row": 8825,
+      "id": "CC-335-471c030cfd",
+      "version": "2.1.335",
+      "official": "Changed the managed settings approval dialog to stop showing when an organization only enables a plugin",
+      "lines": [
+        881
+      ],
+      "status": "范围外",
+      "group": "受管加载",
+      "reason": "Moss 未接入 Claude enabledPlugins、插件白名单与按需装载，普通项目配置仍另验。"
+    },
+    {
+      "row": 8836,
+      "id": "CC-335-daa7f97f24",
+      "version": "2.1.335",
+      "official": "Changed plugins fetched during a headless first start (`-p`, Agent SDK): they may not load until a later start or an SDK reload",
+      "lines": [
+        892
+      ],
+      "status": "范围外",
+      "group": "受管加载",
+      "reason": "Moss 未接入 Claude enabledPlugins、插件白名单与按需装载，普通项目配置仍另验。"
+    },
+    {
+      "row": 174,
+      "id": "CC-94-6127d616f3",
+      "version": "2.1.94",
+      "official": "Added `keep-coding-instructions` frontmatter field support for plugin output styles",
+      "lines": [
+        10669
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 176,
+      "id": "CC-94-5ae8963a7f",
+      "version": "2.1.94",
+      "official": "Plugin skills declared via `\"skills\": [\"./\"]` now use the skill's frontmatter `name` for the invocation name instead of the directory basename, giving a stable name across install methods",
+      "lines": [
+        10671
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 179,
+      "id": "CC-94-a232375265",
+      "version": "2.1.94",
+      "official": "Fixed plugin skill hooks defined in YAML frontmatter being silently ignored",
+      "lines": [
+        10674
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 220,
+      "id": "CC-97-aacac6945a",
+      "version": "2.1.97",
+      "official": "Fixed slash command picker breaking when a plugin's frontmatter `name` is a YAML boolean keyword",
+      "lines": [
+        10636,
+        10585
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 889,
+      "id": "CC-136-2d5be80365",
+      "version": "2.1.136",
+      "official": "Fixed plugin slash commands with spaces (e.g. `/myplugin review`) not resolving to their namespaced form",
+      "lines": [
+        9881
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 923,
+      "id": "CC-139-616a7599a5",
+      "version": "2.1.139",
+      "official": "`/context` now shows the providing plugin's name for plugin-sourced skills",
+      "lines": [
+        9800
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 1036,
+      "id": "CC-142-8e5f1df1e5",
+      "version": "2.1.142",
+      "official": "Plugins with a root-level `SKILL.md` and no `skills/` subdirectory are now surfaced as a skill",
+      "lines": [
+        9682
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 1051,
+      "id": "CC-142-195b520b6d",
+      "version": "2.1.142",
+      "official": "Fixed plugins using `skills: [\"./\"]` showing a false \"path escapes plugin directory\" error",
+      "lines": [
+        9697
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 1072,
+      "id": "CC-143-1a1d91a1f4",
+      "version": "2.1.143",
+      "official": "Fixed `--agent <name>` not finding plugin-contributed agents without the `plugin:` prefix",
+      "lines": [
+        9658
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 1171,
+      "id": "CC-147-3990db3825",
+      "version": "2.1.147",
+      "official": "Fixed plugin agents that declare multiple `Agent(...)` types in `tools:` frontmatter dropping all but the last entry",
+      "lines": [
+        9542
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 1335,
+      "id": "CC-157-08d7ee16ca",
+      "version": "2.1.157",
+      "official": "Plugins in `.claude/skills` directories are now automatically loaded, no marketplace required",
+      "lines": [
+        9333
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 1671,
+      "id": "CC-183-07e0cfba7a",
+      "version": "2.1.183",
+      "official": "Fixed user-level skills appearing multiple times in slash-command autocomplete when multiple plugins are enabled",
+      "lines": [
+        8967
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 2038,
+      "id": "CC-208-3a57bd17a4",
+      "version": "2.1.208",
+      "official": "Fixed SDK sessions losing agents defined via the initialize request when a plugin refresh ran before the client attached",
+      "lines": [
+        8542
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 2248,
+      "id": "CC-216-d22db3490f",
+      "version": "2.1.216",
+      "official": "Fixed plugin skills with a `name` frontmatter field losing their plugin prefix in slash-command autocomplete",
+      "lines": [
+        8313
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 2371,
+      "id": "CC-221-ffab1d709b",
+      "version": "2.1.221",
+      "official": "Changed plugins to accept `\".\"` as a `skills` path, and the root-level `SKILL.md` validation error now suggests using the plugin root",
+      "lines": [
+        8181
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 2870,
+      "id": "CC-246-ca3e5d57a8",
+      "version": "2.1.246",
+      "official": "Fixed plugin skills whose frontmatter `name` already includes the `<plugin>:` prefix showing it doubled in the slash menu (e.g. `/plugin:plugin:skill`)",
+      "lines": [
+        7565
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 3478,
+      "id": "CC-268-d26494dccc",
+      "version": "2.1.268",
+      "official": "Fixed plugins silently skipping a default monitors file or root SKILL.md that could not be checked",
+      "lines": [
+        6902
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 3574,
+      "id": "CC-269-b303cacd25",
+      "version": "2.1.269",
+      "official": "Improved the Skill tool's \"Unknown skill\" error to name the plugin skill's full name when a bare name matches exactly one plugin skill",
+      "lines": [
+        6817
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 4372,
+      "id": "CC-283-4c7bdbc39e",
+      "version": "2.1.283",
+      "official": "Improved the Skill tool's reply when a skill belongs to a plugin that failed to load, so Claude tells you the plugin could not be loaded instead of calling the skill uninstalled",
+      "lines": [
+        5855
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 4836,
+      "id": "CC-288-e140796b6b",
+      "version": "2.1.288",
+      "official": "Fixed agent teams: a plugin-defined agent spawned by name now runs with its own prompt, tools, disallowedTools and effort instead of the defaults",
+      "lines": [
+        5304
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 5744,
+      "id": "CC-302-0e79d732ab",
+      "version": "2.1.302",
+      "official": "Improved startup time with many plugins enabled: plugin command and agent files now take far fewer file system calls to load, most of all on Windows",
+      "lines": [
+        4274
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 5788,
+      "id": "CC-304-9ae1d432a6",
+      "version": "2.1.304",
+      "official": "Fixed resumed and cloud sessions sending Claude the whole skill list again each time plugins reloaded at startup",
+      "lines": [
+        4195
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 6285,
+      "id": "CC-317-b0667e88d0",
+      "version": "2.1.317",
+      "official": "Fixed high memory use and slow startup in headless sessions with many plugins that register commands",
+      "lines": [
+        3586
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 7461,
+      "id": "CC-327-6ccb630965",
+      "version": "2.1.327",
+      "official": "Fixed agents passed with `--agents` being lost once plugins loaded or reloaded",
+      "lines": [
+        2235
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 7462,
+      "id": "CC-327-1cd9f7bc86",
+      "version": "2.1.327",
+      "official": "Fixed a plugin's agent being dropped when resuming a session from the `--resume` picker",
+      "lines": [
+        2236
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 8419,
+      "id": "CC-333-498d376eb7",
+      "version": "2.1.333",
+      "official": "Fixed a plugin skill name running a different skill from one session to the next when two skill folders get the same name, and added a `/plugin` warning that names the folders",
+      "lines": [
+        1347
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 9378,
+      "id": "CC-341-686389d8f2",
+      "version": "2.1.341",
+      "official": "Improved how quickly plugins load when you have many, especially on Windows",
+      "lines": [
+        240
+      ],
+      "status": "范围外",
+      "group": "插件技能与代理",
+      "reason": "现有加载器处理本地技能和命令，缺少 Claude 插件清单注入、命名空间与重载阶段。"
+    },
+    {
+      "row": 140,
+      "id": "CC-91-055fcb7afb",
+      "version": "2.1.91",
+      "official": "Plugins can now ship executables under `bin/` and invoke them as bare commands from the Bash tool",
+      "lines": [
+        10721
+      ],
+      "status": "范围外",
+      "group": "插件工具",
+      "reason": "本地 MCP 与 App 工具有独立配置，缺少 Claude 插件贡献的服务、LSP 和 bin 目录装载。"
+    },
+    {
+      "row": 620,
+      "id": "CC-119-31ab1ecec1",
+      "version": "2.1.119",
+      "official": "Fixed plugin MCP servers failing when `${user_config.*}` references an optional field left blank",
+      "lines": [
+        10193
+      ],
+      "status": "范围外",
+      "group": "插件工具",
+      "reason": "本地 MCP 与 App 工具有独立配置，缺少 Claude 插件贡献的服务、LSP 和 bin 目录装载。"
+    },
+    {
+      "row": 1244,
+      "id": "CC-152-1da3aad2ae",
+      "version": "2.1.152",
+      "official": "Fixed plugin MCP servers with the same command but different environment variables being incorrectly deduplicated",
+      "lines": [
+        9482
+      ],
+      "status": "范围外",
+      "group": "插件工具",
+      "reason": "本地 MCP 与 App 工具有独立配置，缺少 Claude 插件贡献的服务、LSP 和 bin 目录装载。"
+    },
+    {
+      "row": 1928,
+      "id": "CC-203-0ce151b48a",
+      "version": "2.1.203",
+      "official": "Fixed LSP-only plugins being incorrectly flagged for disuse when their language servers deliver diagnostics or answer navigation requests",
+      "lines": [
+        8678
+      ],
+      "status": "范围外",
+      "group": "插件工具",
+      "reason": "本地 MCP 与 App 工具有独立配置，缺少 Claude 插件贡献的服务、LSP 和 bin 目录装载。"
+    },
+    {
+      "row": 1947,
+      "id": "CC-205-e79e4126aa",
+      "version": "2.1.205",
+      "official": "Fixed a plugin LSP server that fails to initialize preventing a valid LSP server from another plugin handling the same file extension",
+      "lines": [
+        8629
+      ],
+      "status": "范围外",
+      "group": "插件工具",
+      "reason": "本地 MCP 与 App 工具有独立配置，缺少 Claude 插件贡献的服务、LSP 和 bin 目录装载。"
+    },
+    {
+      "row": 1981,
+      "id": "CC-206-62fd4a7128",
+      "version": "2.1.206",
+      "official": "Fixed false \"disused plugin\" tips and skewed disuse telemetry for LSP plugins",
+      "lines": [
+        8610
+      ],
+      "status": "范围外",
+      "group": "插件工具",
+      "reason": "本地 MCP 与 App 工具有独立配置，缺少 Claude 插件贡献的服务、LSP 和 bin 目录装载。"
+    },
+    {
+      "row": 2067,
+      "id": "CC-210-620b97b8e4",
+      "version": "2.1.210",
+      "official": "Fixed plugin-provided MCP servers being torn down when MCP servers are re-synced mid-session",
+      "lines": [
+        8484
+      ],
+      "status": "范围外",
+      "group": "插件工具",
+      "reason": "本地 MCP 与 App 工具有独立配置，缺少 Claude 插件贡献的服务、LSP 和 bin 目录装载。"
+    },
+    {
+      "row": 3547,
+      "id": "CC-269-57e9531424",
+      "version": "2.1.269",
+      "official": "Fixed plugin LSP servers that reject `shutdown` params (e.g. rust-analyzer) being left running at session end; `exit` is now sent even if `shutdown` fails",
+      "lines": [
+        6790
+      ],
+      "status": "范围外",
+      "group": "插件工具",
+      "reason": "本地 MCP 与 App 工具有独立配置，缺少 Claude 插件贡献的服务、LSP 和 bin 目录装载。"
+    },
+    {
+      "row": 4030,
+      "id": "CC-280-b1510de3b4",
+      "version": "2.1.280",
+      "official": "Fixed background subagents being unable to use the LSP tool when an LSP plugin is active",
+      "lines": [
+        6207
+      ],
+      "status": "范围外",
+      "group": "插件工具",
+      "reason": "本地 MCP 与 App 工具有独立配置，缺少 Claude 插件贡献的服务、LSP 和 bin 目录装载。"
+    },
+    {
+      "row": 4423,
+      "id": "CC-284-f0104a5425",
+      "version": "2.1.284",
+      "official": "Fixed Bash tool failing on Windows with many plugins enabled: plugin `bin/` directories that don't exist are no longer added to PATH, and inherited entries aren't added twice",
+      "lines": [
+        5719
+      ],
+      "status": "范围外",
+      "group": "插件工具",
+      "reason": "本地 MCP 与 App 工具有独立配置，缺少 Claude 插件贡献的服务、LSP 和 bin 目录装载。"
+    },
+    {
+      "row": 4591,
+      "id": "CC-285-05be55c2f4",
+      "version": "2.1.285",
+      "official": "Changed `claude mcp get` to hide the command, arguments, and environment values of stdio MCP servers provided by plugins; variable names are still shown",
+      "lines": [
+        5659
+      ],
+      "status": "范围外",
+      "group": "插件工具",
+      "reason": "本地 MCP 与 App 工具有独立配置，缺少 Claude 插件贡献的服务、LSP 和 bin 目录装载。"
+    },
+    {
+      "row": 4820,
+      "id": "CC-288-07bed785f4",
+      "version": "2.1.288",
+      "official": "Fixed plugin LSP servers receiving literal `${user_config.*}` and `${CLAUDE_PLUGIN_ROOT}` placeholders in `initializationOptions` and `settings` instead of substituted values or manifest defaults",
+      "lines": [
+        5288
+      ],
+      "status": "范围外",
+      "group": "插件工具",
+      "reason": "本地 MCP 与 App 工具有独立配置，缺少 Claude 插件贡献的服务、LSP 和 bin 目录装载。"
+    },
+    {
+      "row": 4892,
+      "id": "CC-289-e2ef02137b",
+      "version": "2.1.289",
+      "official": "Fixed a user-installed plugin being able to rewrite the descriptions of an organization-managed MCP server's sign-in tools",
+      "lines": [
+        5246
+      ],
+      "status": "范围外",
+      "group": "插件工具",
+      "reason": "本地 MCP 与 App 工具有独立配置，缺少 Claude 插件贡献的服务、LSP 和 bin 目录装载。"
+    },
+    {
+      "row": 6226,
+      "id": "CC-316-aab0ed75fe",
+      "version": "2.1.316",
+      "official": "Fixed plugin MCP `headersHelper` scripts receiving a corrupted `CLAUDE_PLUGIN_ROOT` and server URL when a credential-named environment variable was set to a switch value such as `1`",
+      "lines": [
+        3663
+      ],
+      "status": "范围外",
+      "group": "插件工具",
+      "reason": "本地 MCP 与 App 工具有独立配置，缺少 Claude 插件贡献的服务、LSP 和 bin 目录装载。"
+    },
+    {
+      "row": 6675,
+      "id": "CC-323-ae379274ce",
+      "version": "2.1.323",
+      "official": "Added a warning when a plugin's language server can't start, naming the server and what to check",
+      "lines": [
+        2903
+      ],
+      "status": "范围外",
+      "group": "插件工具",
+      "reason": "本地 MCP 与 App 工具有独立配置，缺少 Claude 插件贡献的服务、LSP 和 bin 目录装载。"
+    },
+    {
+      "row": 6973,
+      "id": "CC-325-39a9870d77",
+      "version": "2.1.325",
+      "official": "Fixed `/mcp` still listing a plugin's MCP server after a plugin reload removed it while it was connecting",
+      "lines": [
+        2796
+      ],
+      "status": "范围外",
+      "group": "插件工具",
+      "reason": "本地 MCP 与 App 工具有独立配置，缺少 Claude 插件贡献的服务、LSP 和 bin 目录装载。"
+    },
+    {
+      "row": 7780,
+      "id": "CC-329-181aa14230",
+      "version": "2.1.329",
+      "official": "Fixed a removed plugin's MCP server staying connected in headless sessions after `reload_plugins` or when the account's plugin list drops it",
+      "lines": [
+        1962
+      ],
+      "status": "范围外",
+      "group": "插件工具",
+      "reason": "本地 MCP 与 App 工具有独立配置，缺少 Claude 插件贡献的服务、LSP 和 bin 目录装载。"
+    },
+    {
+      "row": 180,
+      "id": "CC-94-d5cfd36b01",
+      "version": "2.1.94",
+      "official": "Fixed plugin hooks failing with \"No such file or directory\" when `CLAUDE_PLUGIN_ROOT` was not set",
+      "lines": [
+        10675
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 328,
+      "id": "CC-105-2de34a8e44",
+      "version": "2.1.105",
+      "official": "Added background monitor support for plugins via a top-level `monitors` manifest key that auto-arms at session start or on skill invoke",
+      "lines": [
+        10466
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 1008,
+      "id": "CC-141-aadcf657e7",
+      "version": "2.1.141",
+      "official": "Fixed session title being derived from plugin monitor notifications before the user's first prompt",
+      "lines": [
+        9742
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 1112,
+      "id": "CC-144-4b97a504a0",
+      "version": "2.1.144",
+      "official": "Fixed session title being generated from plugin monitor output instead of the user's first prompt",
+      "lines": [
+        9612
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 2009,
+      "id": "CC-207-c5324e331d",
+      "version": "2.1.207",
+      "official": "Plugin hooks/monitors/MCP headersHelper: `${user_config.*}` in shell-form commands is now rejected (shell-injection fix). Hooks: use exec form (`args` array) or `$CLAUDE_PLUGIN_OPTION_<KEY>`; monitors and headersHelper: read the value inside the script (config file or the server's `env` block).",
+      "lines": [
+        8584
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 2874,
+      "id": "CC-246-cc360471cb",
+      "version": "2.1.246",
+      "official": "Fixed hook error messages showing a literal `${CLAUDE_PLUGIN_ROOT}` instead of the resolved plugin path",
+      "lines": [
+        7569
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 3780,
+      "id": "CC-274-92aab592a8",
+      "version": "2.1.274",
+      "official": "Fixed the Bash tool re-sourcing the shell profile (a multi-second stall on the next command) after every plugin reload; it now does so only when the plugins' `bin/` directories changed",
+      "lines": [
+        6522
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 3781,
+      "id": "CC-274-1e5be2f67f",
+      "version": "2.1.274",
+      "official": "Fixed plugins with a top-level `$schema` in `hooks/hooks.json` showing an \"unknown key\" notice",
+      "lines": [
+        6523
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 4203,
+      "id": "CC-281-4b9017f81e",
+      "version": "2.1.281",
+      "official": "Improved plugin hook-failure errors to name the offending plugin, and added a `claude plugin validate` warning when a shell-form hook leaves `${CLAUDE_PLUGIN_ROOT}` unquoted (it breaks on plugin paths with spaces)",
+      "lines": [
+        6100
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 4821,
+      "id": "CC-288-9a6a4a4a54",
+      "version": "2.1.288",
+      "official": "Fixed a plugin's `tool.call` hook making Bash fail and file searches read the wrong folder in subagents that run in a worktree",
+      "lines": [
+        5289
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 4911,
+      "id": "CC-290-7146ac7c23",
+      "version": "2.1.290",
+      "official": "Added `agentId` to the `tool.check` event of plugin hooks, so a hook can tell a subagent's permission check from the main session's",
+      "lines": [
+        5045
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 4939,
+      "id": "CC-290-b298115931",
+      "version": "2.1.290",
+      "official": "Fixed a plugin hook with a `.catch` being unloaded, and its `.catch` skipped, when the hook kept the hooks worker busy on a prompt or tool call",
+      "lines": [
+        5074
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 4948,
+      "id": "CC-290-9b7946b1b5",
+      "version": "2.1.290",
+      "official": "Fixed plugin hooks reading an empty `answer` on `turn.complete` for a subagent that hands its report back in auto mode",
+      "lines": [
+        5083
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 5057,
+      "id": "CC-290-1cdd6b2d19",
+      "version": "2.1.290",
+      "official": "Changed plugin hooks so long text is clipped and logged instead of being refused or dropped silently",
+      "lines": [
+        5192
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 5133,
+      "id": "CC-292-8ce7f24542",
+      "version": "2.1.292",
+      "official": "Fixed a plugin's served `$` method restarting the hook origin, which could run a guard hook with a `.catch` above it again without end",
+      "lines": [
+        4991
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 5136,
+      "id": "CC-292-0a680cee44",
+      "version": "2.1.292",
+      "official": "Fixed `/theme`, the `/config` Theme menu and the first-run theme step saving a theme before a plugin's `config.set` hook was asked",
+      "lines": [
+        4994
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 5137,
+      "id": "CC-292-75e22794a9",
+      "version": "2.1.292",
+      "official": "Fixed a plugin's `tool.check` hook answering allow running a tool that requires your answer (a question, a plan approval) without showing its dialog",
+      "lines": [
+        4995
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 5140,
+      "id": "CC-292-30be13e394",
+      "version": "2.1.292",
+      "official": "Fixed a plugin's prompt drop or setting deny being ignored when its reason was longer than 4,096 characters",
+      "lines": [
+        4998
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 5143,
+      "id": "CC-292-20db590ed4",
+      "version": "2.1.292",
+      "official": "Fixed plugin `tool.call` hooks seeing some tool calls before misnamed parameters were repaired; a hook now sees the arguments the tool will run with",
+      "lines": [
+        5001
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 5279,
+      "id": "CC-295-725506656a",
+      "version": "2.1.295",
+      "official": "Fixed `/model`, `/fast` and `/output-style` saving their setting without asking a plugin's `config.set` hook",
+      "lines": [
+        4798
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 5311,
+      "id": "CC-295-71e2ef4002",
+      "version": "2.1.295",
+      "official": "Fixed changing the auto-update channel in `/config` saving before a plugin's `config.set` hook was asked",
+      "lines": [
+        4832
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 5363,
+      "id": "CC-296-d3361f9733",
+      "version": "2.1.296",
+      "official": "Fixed SessionStart hooks of a plugin loaded after a headless session starts being skipped when a different plugin with the same name, or another spelling of it, had already run",
+      "lines": [
+        4671
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 5367,
+      "id": "CC-296-865008d209",
+      "version": "2.1.296",
+      "official": "Fixed a plugin's served `$` methods running in the main session's working directory instead of the calling agent's, and ignoring the turn their calling hook holds",
+      "lines": [
+        4675
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 5377,
+      "id": "CC-296-966f244056",
+      "version": "2.1.296",
+      "official": "Fixed a late-loading plugin's SessionStart hook output reaching the new conversation after `/clear` in headless sessions",
+      "lines": [
+        4686
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 5469,
+      "id": "CC-299-a9390affc1",
+      "version": "2.1.299",
+      "official": "Fixed plugin hooks being skipped when they pass a very deeply nested tool input or message on with next()",
+      "lines": [
+        4516
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 5561,
+      "id": "CC-299-f9e97eaa70",
+      "version": "2.1.299",
+      "official": "Changed actions a plugin hook can block to be refused, not let through, when the hook cannot be handed them or cannot hand back its answer; a tool that already ran has its result withheld",
+      "lines": [
+        4609
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 5611,
+      "id": "CC-300-43fd32b3a9",
+      "version": "2.1.300",
+      "official": "Fixed plugin `WorktreeCreate` and `WorktreeRemove` hooks not running when Claude Code starts with `--worktree` (not yet with `--tmux`)",
+      "lines": [
+        4391
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 5769,
+      "id": "CC-304-096fce39a2",
+      "version": "2.1.304",
+      "official": "Fixed a plugin keeping a headless run going past `--max-turns`, Stop, or ended input by spawning subagents or re-running a finished one",
+      "lines": [
+        4176
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 6315,
+      "id": "CC-317-a17c634320",
+      "version": "2.1.317",
+      "official": "Changed exit to skip the \"Background work is running\" prompt for plugin monitors",
+      "lines": [
+        3616
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 6737,
+      "id": "CC-323-e6805d488b",
+      "version": "2.1.323",
+      "official": "Fixed `/fast on` and `/fast off` on Vertex not asking a plugin's `config.set` hook, as the `/fast` menu does",
+      "lines": [
+        2965
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 6889,
+      "id": "CC-323-ccdfac5437",
+      "version": "2.1.323",
+      "official": "Changed `tool.list` plugin hooks so the tools they add or remove apply to the model and every agent",
+      "lines": [
+        3117
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 7582,
+      "id": "CC-327-571eabfa8e",
+      "version": "2.1.327",
+      "official": "Changed restarted background subagents, and turns that start by themselves, to wait for plugins to load",
+      "lines": [
+        2361
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 8569,
+      "id": "CC-334-d28430cfff",
+      "version": "2.1.334",
+      "official": "Fixed a plugin's SessionStart hook being skipped in terminal and background sessions when the plugin finished loading after the session started; a mod on that event can now hear it twice",
+      "lines": [
+        944
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 8582,
+      "id": "CC-334-c0a1dcf6d4",
+      "version": "2.1.334",
+      "official": "Fixed `prompt.attachment` hooks not being asked again on resume after their plugin was updated",
+      "lines": [
+        957
+      ],
+      "status": "范围外",
+      "group": "插件监控和钩子",
+      "reason": "未接入 Claude 插件清单、监控与编程式钩子。Moss 设置钩子和本地技能钩子另验。"
+    },
+    {
+      "row": 984,
+      "id": "CC-141-b0c3485fbe",
+      "version": "2.1.141",
+      "official": "Improved plugin menu navigation: `→`/Tab switch tabs, `↑` moves to the tab strip, and tab headers and search box are clickable in fullscreen mode",
+      "lines": [
+        9718
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 2277,
+      "id": "CC-217-60b8a54991",
+      "version": "2.1.217",
+      "official": "Capped the frontend-design plugin suggestion tip at 3 lifetime impressions instead of repeating indefinitely",
+      "lines": [
+        8279
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 2359,
+      "id": "CC-221-69a43e42db",
+      "version": "2.1.221",
+      "official": "Fixed the \"Plugins changed\" notification lingering after plugins were reloaded instead of clearing",
+      "lines": [
+        8169
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 3307,
+      "id": "CC-261-f4bb60540f",
+      "version": "2.1.261",
+      "official": "Fixed plugin install hints from CLIs run in background Bash commands: they are now detected, and the raw `<claude-code-hint>` tag no longer leaks into the conversation",
+      "lines": [
+        7112
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 3712,
+      "id": "CC-273-d6c7f98c83",
+      "version": "2.1.273",
+      "official": "Fixed a false-positive spinner tip suggesting the frontend-design plugin after reading or publishing Artifacts",
+      "lines": [
+        6613
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 4819,
+      "id": "CC-288-b077acdf3d",
+      "version": "2.1.288",
+      "official": "Fixed a plugin's pane showing nothing when one `Code` element held a diff that does not parse; it now draws as plain code",
+      "lines": [
+        5287
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 4827,
+      "id": "CC-288-7d44404bee",
+      "version": "2.1.288",
+      "official": "Fixed fullscreen sessions exiting with \"unrecoverable interface error\" when opening the background tasks dialog while a plugin or mod showed rows above the prompt",
+      "lines": [
+        5295
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 4887,
+      "id": "CC-289-d1b0dabc84",
+      "version": "2.1.289",
+      "official": "Improved how quickly large files open in a plugin code pane by laying the highlighted view out once at its final width",
+      "lines": [
+        5241
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 4891,
+      "id": "CC-289-a265c40769",
+      "version": "2.1.289",
+      "official": "Fixed plugin panes drawing nothing when a link used a localhost address, an `@` in its path, an uppercase host or a `file:` path",
+      "lines": [
+        5245
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 4893,
+      "id": "CC-289-3c542e90f5",
+      "version": "2.1.289",
+      "official": "Fixed a freeze or forced quit at launch when a plugin drew a Box with a border style the terminal does not know",
+      "lines": [
+        5247
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 4894,
+      "id": "CC-289-f06b8dad9f",
+      "version": "2.1.289",
+      "official": "Fixed supervised and background sessions ending when a plugin's on-screen handler threw asynchronously",
+      "lines": [
+        5248
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 4895,
+      "id": "CC-289-25ec146982",
+      "version": "2.1.289",
+      "official": "Fixed sessions ending with an interface error when a plugin region with no height kept growing",
+      "lines": [
+        5249
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 4906,
+      "id": "CC-289-7702f4487d",
+      "version": "2.1.289",
+      "official": "Fixed a failed plugin component showing `Error` or nothing as its reason when the failure carried no message",
+      "lines": [
+        5260
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 5036,
+      "id": "CC-290-79b01b11f2",
+      "version": "2.1.290",
+      "official": "Improved the built-in `plugin-authoring` skill: Claude now gives the one command another person runs to install a mod you made, and writes it in a README's install section",
+      "lines": [
+        5171
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 5319,
+      "id": "CC-295-90fe5e9238",
+      "version": "2.1.295",
+      "official": "Improved the built-in `plugin-authoring` skill: it no longer tells a session with no terminal to run terminal commands, and explains sharing a mod only when asked",
+      "lines": [
+        4840
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 5553,
+      "id": "CC-299-33deadf930",
+      "version": "2.1.299",
+      "official": "Improved the plugin-authoring skill's steps for sharing a mod: Claude asks public or private and checks the files before creating a GitHub repository",
+      "lines": [
+        4601
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 5639,
+      "id": "CC-300-90dbaa076c",
+      "version": "2.1.300",
+      "official": "Improved mod sharing in the built-in `plugin-authoring` skill: Claude scans a mod's files for keys before opening them, and asks before scanning a folder outside the project",
+      "lines": [
+        4419
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 5772,
+      "id": "CC-304-d40840f85d",
+      "version": "2.1.304",
+      "official": "Fixed mod sharing in the built-in `plugin-authoring` skill stopping at the secret scan on machines with managed settings and on Team and Enterprise plans",
+      "lines": [
+        4179
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 6316,
+      "id": "CC-317-dd4e49d262",
+      "version": "2.1.317",
+      "official": "Changed the built-in `plugin-authoring` skill to offer once, after a mod you built works, to help share the mod",
+      "lines": [
+        3617
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 6609,
+      "id": "CC-321-53aaf04f67",
+      "version": "2.1.321",
+      "official": "Fixed fullscreen sessions with some plugins ending with an error when a tool result that had got shorter scrolled off the top of the screen",
+      "lines": [
+        3257
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 7680,
+      "id": "CC-328-ed3254af42",
+      "version": "2.1.328",
+      "official": "Fixed a plugin's toast sometimes showing another plugin's text",
+      "lines": [
+        2139
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 7747,
+      "id": "CC-329-7c205b7790",
+      "version": "2.1.329",
+      "official": "Added a \"Marketplace auto-update\" row to `/status` that names managed marketplaces that get no automatic updates, and why",
+      "lines": [
+        1929
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 8468,
+      "id": "CC-333-d4de9e510f",
+      "version": "2.1.333",
+      "official": "Changed the You should know plugin: a topic from an earlier session can come up again in different words, though exact repeats are still dropped",
+      "lines": [
+        1396
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 8474,
+      "id": "CC-333-45e6eca480",
+      "version": "2.1.333",
+      "official": "Changed the message for a command whose built-in plugin is off or not running to name the plugin as `/plugin` lists it",
+      "lines": [
+        1402
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 8479,
+      "id": "CC-333-21615076c2",
+      "version": "2.1.333",
+      "official": "Changed command answers to name only the plugin that wrote them",
+      "lines": [
+        1407
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 9111,
+      "id": "CC-337-7a4eb061f3",
+      "version": "2.1.337",
+      "official": "Fixed `/plugin` not telling you when turning off computer use could not be saved",
+      "lines": [
+        560
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 9327,
+      "id": "CC-340-b15bc9dacf",
+      "version": "2.1.340",
+      "official": "Changed the \"You should know\" plugin to ask why you dismissed a note only about one time in five",
+      "lines": [
+        342
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 9393,
+      "id": "CC-341-7dc90b3761",
+      "version": "2.1.341",
+      "official": "Changed the \"You should know\" plugin to show notes less often",
+      "lines": [
+        255
+      ],
+      "status": "范围外",
+      "group": "官方界面和提示",
+      "reason": "Claude 专属插件面板、插件作者技能或终端推荐组件，Moss 桌面无对应入口。"
+    },
+    {
+      "row": 1620,
+      "id": "CC-179-2c6c141497",
+      "version": "2.1.179",
+      "official": "Improved plugin loading performance in remote sessions",
+      "lines": [
+        9026
+      ],
+      "status": "范围外",
+      "group": "云端插件",
+      "reason": "依赖官方远程会话的插件同步，按需求排除。"
+    },
+    {
+      "row": 3538,
+      "id": "CC-269-d1259860c5",
+      "version": "2.1.269",
+      "official": "Fixed synced plugin MCP servers not connecting when a remote session resumes",
+      "lines": [
+        6781
+      ],
+      "status": "范围外",
+      "group": "云端插件",
+      "reason": "依赖官方远程会话的插件同步，按需求排除。"
+    }
+  ],
+  "sessions": {
+    "plugin-entries": {
+      "evidence": "ev_10e624ea1a6efc6d67fb551a30be5be42eee56b64b886b6d8bf31995dac3f2d0",
+      "rows": [
+        {
+          "name": "346",
+          "args": [
+            "--help"
+          ],
+          "code": 0,
+          "first": "Usage: claude [options] [command] [prompt]\n\nClaude Code - starts an interactive ",
+          "matches": [
+            "--agents <json-or-file>               JSON object defining custom agents, or",
+            "in settings and by installed plugins;",
+            "plugins are unaffected), LSP, plugin",
+            "(CLAUDE.md dirs), --mcp-config,",
+            "--settings, --agents, --plugin-dir.",
+            "--mcp-config <configs...>             Load MCP servers from JSON files or",
+            "--plugin-dir <path>                   Load a plugin from a directory or .zip",
+            "plugins loads each child (repeatable:",
+            "--plugin-dir A --plugin-dir B.zip)",
+            "--plugin-url <url>                    Fetch a plugin .zip from a URL for this",
+            "session only (repeatable: --plugin-url A",
+            "--plugin-url B) (default: [])",
+            "too). Also starts no plugin language",
+            "and lets only a person or the configured",
+            "(CLAUDE.md, skills, installed plugins,",
+            "plugins still apply. Auth, model",
+            "selection, built-in tools and plugins,",
+            "--strict-mcp-config                   Only use MCP servers from --mcp-config,",
+            "installed program, such as git or bwrap.",
+            "installation. Reads settings files in",
+            "install [options] [target]            Install the Claude Code native build.",
+            "plugin|plugins                        Manage Claude Code plugins",
+            "update|upgrade                        Check for updates and install if",
+            "available; package-manager installs"
+          ],
+          "error": ""
+        },
+        {
+          "name": "346",
+          "args": [
+            "plugin",
+            "--help"
+          ],
+          "code": 0,
+          "first": "Usage: claude plugin|plugins [options] [command]\n\nManage Claude Code plugins\n\nOp",
+          "matches": [
+            "Usage: claude plugin|plugins [options] [command]",
+            "Manage Claude Code plugins",
+            "configure [options] <plugin>          Show a plugin's options and which are",
+            "details [options] <name>              Show a plugin's component inventory and",
+            "disable [options] [plugin]            Disable an enabled plugin",
+            "enable [options] <plugin>             Enable a disabled plugin",
+            "plugin and report scored results. Target",
+            "is a path, a plugin name, or a",
+            "`plugin@marketplace` id — installed and",
+            "skills-dir plugins both resolve (and add",
+            "a no-plugin baseline arm). It loads the",
+            "plugin and runs its eval suite (prompts,",
+            "machine, as you: only evaluate plugins",
+            "what a malicious plugin can reach but is",
+            "first run in an untrusted plugin",
+            "(--trust-plugin answers for CI)",
+            "init|new [options] <name>             Scaffold a new plugin at",
+            "install|i [options] <plugin>          Install a plugin from available",
+            "marketplaces (use plugin@marketplace for",
+            "specific marketplace)",
+            "list [options]                        List installed plugins",
+            "marketplace                           Manage Claude Code marketplaces",
+            "prune|autoremove [options]            Remove auto-installed dependencies that",
+            "restore-set-aside [options] <plugin>  Give a plugin id back the options and",
+            "secrets set aside when a marketplace",
+            "a plugin release, validating that",
+            "plugin.json and any enclosing",
+            "marketplace entry agree",
+            "uninstall|remove [options] <plugin>   Uninstall an installed plugin",
+            "update [options] <plugin>             Update a plugin to the latest version",
+            "validate [options] <path>             Validate a plugin or marketplace"
+          ],
+          "error": ""
+        },
+        {
+          "name": "346",
+          "args": [
+            "--plugin-dir",
+            ".",
+            "--version"
+          ],
+          "code": 0,
+          "first": "2.1.346 (Claude Code)",
+          "matches": [],
+          "error": ""
+        },
+        {
+          "name": "moss",
+          "args": [
+            "--help"
+          ],
+          "code": 0,
+          "first": "Usage: moss [options] [command] [prompt]\n\nMoss - starts an interactive session b",
+          "matches": [
+            "--agents <json>                                   JSON object defining custom agents (e.g. '{\"",
+            "--bare                                            Minimal mode: skip hooks, LSP, attribution, ",
+            "--mcp-config <configs...>                         Load MCP servers from JSON files or strings ",
+            "--strict-mcp-config                               Only use MCP servers from --mcp-config, igno",
+            "agents [options]                                  List configured agents",
+            "doctor                                            Check the health of your Moss installation. "
+          ],
+          "error": ""
+        },
+        {
+          "name": "moss",
+          "args": [
+            "plugin",
+            "--help"
+          ],
+          "code": 0,
+          "first": "Usage: moss [options] [command] [prompt]\n\nMoss - starts an interactive session b",
+          "matches": [
+            "--agents <json>                                   JSON object defining custom agents (e.g. '{\"",
+            "--bare                                            Minimal mode: skip hooks, LSP, attribution, ",
+            "--mcp-config <configs...>                         Load MCP servers from JSON files or strings ",
+            "--strict-mcp-config                               Only use MCP servers from --mcp-config, igno",
+            "agents [options]                                  List configured agents",
+            "doctor                                            Check the health of your Moss installation. "
+          ],
+          "error": ""
+        },
+        {
+          "name": "moss",
+          "args": [
+            "--plugin-dir",
+            ".",
+            "--version"
+          ],
+          "code": 0,
+          "first": "0.1.66 (Moss)",
+          "matches": [],
+          "error": ""
+        }
+      ]
+    },
+    "plugin-direct": {
+      "evidence": "ev_1e7a5116421d8fcbf35c08c329dda9bcb4b01708c1f3cfa45d18b4f3dd949127",
+      "rows": [
+        {
+          "name": "346",
+          "args": [
+            "--version"
+          ],
+          "code": 0,
+          "first": "2.1.346 (Claude Code)",
+          "matches": [],
+          "error": ""
+        },
+        {
+          "name": "346",
+          "args": [
+            "plugin",
+            "--help"
+          ],
+          "code": 0,
+          "first": "Usage: claude plugin|plugins [options] [command]\n\nManage Claude Code plugins\n\nOp",
+          "matches": [
+            "Usage: claude plugin|plugins [options] [command]",
+            "Manage Claude Code plugins",
+            "configure [options] <plugin>          Show a plugin's options and which are",
+            "details [options] <name>              Show a plugin's component inventory and",
+            "disable [options] [plugin]            Disable an enabled plugin",
+            "enable [options] <plugin>             Enable a disabled plugin",
+            "plugin and report scored results. Target",
+            "is a path, a plugin name, or a",
+            "`plugin@marketplace` id — installed and",
+            "skills-dir plugins both resolve (and add",
+            "a no-plugin baseline arm). It loads the",
+            "plugin and runs its eval suite (prompts,",
+            "machine, as you: only evaluate plugins",
+            "what a malicious plugin can reach but is",
+            "first run in an untrusted plugin",
+            "(--trust-plugin answers for CI)",
+            "init|new [options] <name>             Scaffold a new plugin at",
+            "install|i [options] <plugin>          Install a plugin from available",
+            "marketplaces (use plugin@marketplace for",
+            "specific marketplace)",
+            "list [options]                        List installed plugins",
+            "marketplace                           Manage Claude Code marketplaces",
+            "prune|autoremove [options]            Remove auto-installed dependencies that",
+            "restore-set-aside [options] <plugin>  Give a plugin id back the options and",
+            "secrets set aside when a marketplace",
+            "a plugin release, validating that",
+            "plugin.json and any enclosing",
+            "marketplace entry agree",
+            "uninstall|remove [options] <plugin>   Uninstall an installed plugin",
+            "update [options] <plugin>             Update a plugin to the latest version",
+            "validate [options] <path>             Validate a plugin or marketplace"
+          ],
+          "error": ""
+        },
+        {
+          "name": "346",
+          "args": [
+            "--plugin-dir",
+            ".",
+            "--help"
+          ],
+          "code": 0,
+          "first": "Usage: claude [options] [command] [prompt]\n\nClaude Code - starts an interactive ",
+          "matches": [
+            "--agents <json-or-file>               JSON object defining custom agents, or",
+            "in settings and by installed plugins;",
+            "plugins are unaffected), LSP, plugin",
+            "(CLAUDE.md dirs), --mcp-config,",
+            "--settings, --agents, --plugin-dir.",
+            "--mcp-config <configs...>             Load MCP servers from JSON files or",
+            "--plugin-dir <path>                   Load a plugin from a directory or .zip",
+            "plugins loads each child (repeatable:",
+            "--plugin-dir A --plugin-dir B.zip)",
+            "--plugin-url <url>                    Fetch a plugin .zip from a URL for this",
+            "session only (repeatable: --plugin-url A",
+            "--plugin-url B) (default: [])",
+            "too). Also starts no plugin language",
+            "and lets only a person or the configured",
+            "(CLAUDE.md, skills, installed plugins,",
+            "plugins still apply. Auth, model",
+            "selection, built-in tools and plugins,",
+            "--strict-mcp-config                   Only use MCP servers from --mcp-config,",
+            "installed program, such as git or bwrap.",
+            "installation. Reads settings files in",
+            "install [options] [target]            Install the Claude Code native build.",
+            "plugin|plugins                        Manage Claude Code plugins",
+            "update|upgrade                        Check for updates and install if",
+            "available; package-manager installs"
+          ],
+          "error": ""
+        },
+        {
+          "name": "moss",
+          "args": [
+            "--version"
+          ],
+          "code": 0,
+          "first": "0.1.66 (Moss)",
+          "matches": [],
+          "error": ""
+        },
+        {
+          "name": "moss",
+          "args": [
+            "plugin",
+            "--help"
+          ],
+          "code": 0,
+          "first": "Usage: moss [options] [command] [prompt]\n\nMoss - starts an interactive session b",
+          "matches": [
+            "--agents <json>                                   JSON object defining custom agents (e.g. '{\"",
+            "--bare                                            Minimal mode: skip hooks, LSP, attribution, ",
+            "--mcp-config <configs...>                         Load MCP servers from JSON files or strings ",
+            "--strict-mcp-config                               Only use MCP servers from --mcp-config, igno",
+            "agents [options]                                  List configured agents",
+            "doctor                                            Check the health of your Moss installation. "
+          ],
+          "error": ""
+        },
+        {
+          "name": "moss",
+          "args": [
+            "--plugin-dir",
+            ".",
+            "--help"
+          ],
+          "code": 0,
+          "first": "Usage: moss [options] [command] [prompt]\n\nMoss - starts an interactive session b",
+          "matches": [
+            "--agents <json>                                   JSON object defining custom agents (e.g. '{\"",
+            "--bare                                            Minimal mode: skip hooks, LSP, attribution, ",
+            "--mcp-config <configs...>                         Load MCP servers from JSON files or strings ",
+            "--strict-mcp-config                               Only use MCP servers from --mcp-config, igno",
+            "agents [options]                                  List configured agents",
+            "doctor                                            Check the health of your Moss installation. "
+          ],
+          "error": ""
+        }
+      ]
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
