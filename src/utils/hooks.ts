@@ -2445,7 +2445,8 @@ async function* executeHooks({
         return
       }
 
-      if (validationError || incompleteError) {
+      // An invalid document must not downgrade a blocking exit to a warning.
+      if ((validationError && result.status !== 2) || incompleteError) {
         const error = incompleteError ?? `JSON validation failed: ${validationError}`
         emitHookResponse({
           hookId,
@@ -2475,7 +2476,9 @@ async function* executeHooks({
         return
       }
 
-      if (json && !(result.status === 2 && result.stdioIncomplete && isAsyncHookJSONOutput(json))) {
+      const wrongEvent = json && isSyncHookJSONOutput(json) &&
+        json.hookSpecificOutput && json.hookSpecificOutput.hookEventName !== hookEvent
+      if (json && !(result.status === 2 && (isAsyncHookJSONOutput(json) || wrongEvent))) {
         // Async responses were already backgrounded during execution
         if (isAsyncHookJSONOutput(json)) {
           yield {
@@ -2498,6 +2501,19 @@ async function* executeHooks({
           exitCode: result.status,
           durationMs,
         })
+
+        if (result.status === 2) {
+          processed.blockingError ??= {
+            command: hook.command,
+            blockingError: `[${hook.command}]: ${result.stderr || 'No stderr output'}`,
+          }
+          if (result.stdioIncomplete || result.closedWithoutEnd) {
+            processed.blockingError.suppressOriginalPrompt = true
+          }
+          // Keep context and explicit denial reasons, never apply an allow or rewrite.
+          delete processed.permissionBehavior
+          delete processed.updatedInput
+        }
 
         // Handle suppressOutput (skip for async responses)
         if (
@@ -2552,7 +2568,7 @@ async function* executeHooks({
         })
         yield {
           ...processed,
-          outcome: 'success' as const,
+          outcome: result.status === 2 ? 'blocking' as const : 'success' as const,
           hook,
         }
         return
@@ -2603,7 +2619,9 @@ async function* executeHooks({
         })
         yield {
           blockingError: {
-            blockingError: `[${hook.command}]: ${result.stderr || 'No stderr output'}`,
+            blockingError: `[${hook.command}]: ${wrongEvent
+              ? 'blocked (exit 2); its output could not be processed'
+              : result.stderr || 'No stderr output'}`,
             ...(result.stdioIncomplete && { suppressOriginalPrompt: true }),
             command: hook.command,
           },
@@ -2712,6 +2730,7 @@ async function* executeHooks({
 
     // Handle different result types
     if (result.blockingError) {
+      if (hookEvent === 'PreToolUse') permissionBehavior = 'deny'
       yield {
         blockingError: result.blockingError,
       }
@@ -2812,7 +2831,10 @@ async function* executeHooks({
     }
 
     // Yield permission behavior and updatedInput if provided (from allow or ask behavior)
-    if (permissionBehavior !== undefined) {
+    // Don't let a later allow replace a blocking command's denial or its reason.
+    const alreadyBlocked = hookEvent === 'PreToolUse' &&
+      permissionBehavior === 'deny' && result.permissionBehavior !== 'deny'
+    if (permissionBehavior !== undefined && !alreadyBlocked) {
       const updatedInput =
         result.updatedInput &&
         (result.permissionBehavior === 'allow' ||
