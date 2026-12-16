@@ -149,7 +149,7 @@ export async function generateAgent(
   const response = await queryModelWithoutStreaming({
     messages: normalizeMessagesForAPI(messagesWithContext),
     systemPrompt: asSystemPrompt([systemPrompt]),
-    thinkingConfig: { type: 'disabled' as const },
+    thinkingConfig: { type: 'auto' as const },
     tools: [],
     signal: abortSignal,
     options: {

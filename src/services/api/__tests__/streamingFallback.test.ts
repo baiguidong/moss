@@ -141,6 +141,15 @@ test('prompt hooks preserve reasoning and still honor negative decisions', async
   expect(requests[0]).toHaveProperty('output_config.effort', 'low')
 })
 
+test('agent generator omits forced thinking and accepts a complete definition', async () => {
+  const { generateAgent } = await import('../../../components/agents/generateAgent.js')
+  const definition = { identifier: 'reviewer', whenToUse: 'Before sharing', systemPrompt: 'Review the draft.' }
+  const requests = captureHelperRequests(JSON.stringify(definition))
+  expect(await generateAgent('Review drafts', 'fixture-model', [], new AbortController().signal)).toEqual(definition)
+  expect(requests).toHaveLength(1)
+  expect(requests[0]).not.toHaveProperty('thinking')
+})
+
 async function runQuery(
   settings: Partial<AdvancedSettings>,
   firstResponse = sse([]),
