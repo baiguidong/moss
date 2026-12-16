@@ -1,0 +1,186 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 138,
+      "id": "CC-91-7286d856aa",
+      "version": "2.1.91",
+      "official": "Added `disableSkillShellExecution` setting to disable inline shell execution in skills, custom slash commands, and plugin commands",
+      "lines": [
+        10719
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 1866,
+      "id": "CC-200-25c617fa2c",
+      "version": "2.1.200",
+      "official": "Fixed a crash at startup when `disabledMcpServers` or `enabledMcpServers` in `.claude.json` is set to a non-array value",
+      "lines": [
+        8717
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "desktop-skillOn": {
+      "evidence": "ev_591c40eb3f237805f8a16c4a75d3c93b6f300e78260dfe373eb817f0d72f3493",
+      "screen": "CHECK_READ_PAGES_DONE",
+      "skillOn": {
+        "markers": [],
+        "disabled": 2,
+        "expanded": false
+      }
+    },
+    "desktop-skillOff": {
+      "evidence": "ev_f58416309722ce16e1bc0792a55fa4feb6baeb67a15af51388d81cb333413091",
+      "screen": "CHECK_READ_PAGES_DONE",
+      "skillOff": {
+        "markers": [
+          "AB"
+        ],
+        "disabled": 0,
+        "expanded": true
+      }
+    },
+    "346-disabled": {
+      "evidence": "ev_62c1c410eeaaccce28fd997cc1490858f3cb6ed99a712bec17cd3974ccbcdb8a",
+      "object": {
+        "code": 0,
+        "listed": true,
+        "started": true
+      },
+      "string": {
+        "code": 0,
+        "listed": true,
+        "started": true
+      },
+      "array": {
+        "code": 0,
+        "listed": false,
+        "started": false
+      },
+      "number": {
+        "code": 0,
+        "listed": true,
+        "started": true
+      },
+      "absent": {
+        "code": 0,
+        "listed": true,
+        "started": true
+      },
+      "enabledBad": {
+        "code": 0,
+        "listed": true,
+        "started": true
+      }
+    },
+    "before-disabled": {
+      "evidence": "ev_1591a8deab508ba10e4a7c974eeb285c61038de06e8029cc70784b9e9cb2a3ce",
+      "object": {
+        "code": 0,
+        "listed": false,
+        "started": false
+      },
+      "string": {
+        "code": 0,
+        "listed": false,
+        "started": false
+      },
+      "array": {
+        "code": 0,
+        "listed": false,
+        "started": false
+      },
+      "number": {
+        "code": 0,
+        "listed": false,
+        "started": false
+      },
+      "absent": {
+        "code": 0,
+        "listed": true,
+        "started": true
+      },
+      "enabledBad": {
+        "code": 0,
+        "listed": true,
+        "started": true
+      }
+    },
+    "fixed-disabled": {
+      "evidence": "ev_a0b300819e9fe0bb9af0786b30676a6511c6982f6e92e3be28cf8f15affa1af2",
+      "object": {
+        "code": 0,
+        "listed": true,
+        "started": true
+      },
+      "string": {
+        "code": 0,
+        "listed": true,
+        "started": true
+      },
+      "array": {
+        "code": 0,
+        "listed": false,
+        "started": false
+      },
+      "number": {
+        "code": 0,
+        "listed": true,
+        "started": true
+      },
+      "absent": {
+        "code": 0,
+        "listed": true,
+        "started": true
+      },
+      "enabledBad": {
+        "code": 0,
+        "listed": true,
+        "started": true
+      }
+    },
+    "desktop-path-object": {
+      "evidence": "ev_66ede97705dde0e19507400315af19d7085dc2d40e2e93c248b8bc071a1fa53e",
+      "screen": "CHECK_READ_PAGES_DONE",
+      "object": {
+        "code": 0,
+        "listed": true,
+        "started": true
+      }
+    },
+    "desktop-path-array": {
+      "evidence": "ev_b5a15603031ffe862c385f25759c5e0977f3b54f992b991a33017e8fea9adf39",
+      "screen": "CHECK_READ_PAGES_DONE",
+      "array": {
+        "code": 0,
+        "listed": false,
+        "started": false
+      }
+    },
+    "desktop-disabled-array": {
+      "evidence": "ev_07b6e4b329606ef5b3c7bd62c8821750e1b9e3b5136a7f3ab865e321c27fe511",
+      "screen": "CHECK_READ_PAGES_DONE",
+      "array": {
+        "code": 0,
+        "listed": true,
+        "started": true
+      }
+    },
+    "desktop-disabled-object": {
+      "evidence": "ev_d4f2ce9e5f7ab20bf49eebf4b22dbd81b2ae59e73adb72760950d31009ad1d84",
+      "screen": "CHECK_READ_PAGES_DONE",
+      "object": {
+        "code": 0,
+        "listed": true,
+        "started": true
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
