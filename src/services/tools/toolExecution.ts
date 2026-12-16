@@ -1201,6 +1201,7 @@ async function checkPermissionsAndCallTool(
     processedInput = permissionDecision.updatedInput
   }
 
+  const preToolMessageCount = resultingMessages.length
   const decisionInfo = toolUseContext.toolDecisions?.get(toolUseID)
   endToolBlockedOnUserSpan(
     decisionInfo?.decision || 'unknown',
@@ -1672,6 +1673,8 @@ async function checkPermissionsAndCallTool(
     }
 
     return [
+      // Keep PreToolUse context, but never replay a success if post-processing failed.
+      ...resultingMessages.slice(0, preToolMessageCount),
       {
         message: createUserMessage({
           content: [
