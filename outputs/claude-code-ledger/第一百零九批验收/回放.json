@@ -1,0 +1,636 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 150,
+      "id": "CC-92-697266b068",
+      "version": "2.1.92",
+      "official": "Added `forceRemoteSettingsRefresh` policy setting: when set, the CLI blocks startup until remote managed settings are freshly fetched, and exits if the fetch fails (fail-closed)",
+      "lines": [
+        10694
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1744,
+      "id": "CC-191-5ee3b3a7ec",
+      "version": "2.1.191",
+      "official": "Fixed managed settings: `forceRemoteSettingsRefresh` now takes effect when set via MDM or file policy, and the fetch sends `Cache-Control: no-cache` to prevent proxies from serving stale responses",
+      "lines": [
+        8877
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3192,
+      "id": "CC-259-63c73f5f18",
+      "version": "2.1.259",
+      "official": "Fixed managed `forceRemoteSettingsRefresh` being ignored at startup when a policy helper configured by MDM or the managed settings file had already run",
+      "lines": [
+        7238
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6119,
+      "id": "CC-314-baac369749",
+      "version": "2.1.314",
+      "official": "Fixed `forceRemoteSettingsRefresh` set only in remote managed settings no longer applying once the stored copy had expired, which let sessions start without policy when the server could not be reached",
+      "lines": [
+        3716
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1166,
+      "id": "CC-147-4f71772482",
+      "version": "2.1.147",
+      "official": "Fixed enterprise login restrictions (`forceLoginOrgUUID` and `forceLoginMethod` managed-settings) not being enforced against third-party-provider and API-key sessions",
+      "lines": [
+        9537
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1402,
+      "id": "CC-161-3c327d5b02",
+      "version": "2.1.161",
+      "official": "Fixed `forceLoginOrgUUID`/`forceLoginMethod` managed-settings policies blocking third-party provider sessions (Bedrock, Vertex, Foundry, Mantle) alongside the org pin (regression in 2.1.146)",
+      "lines": [
+        9276
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1446,
+      "id": "CC-163-7d4ee4e831",
+      "version": "2.1.163",
+      "official": "Added `requiredMinimumVersion` and `requiredMaximumVersion` managed settings — Claude Code refuses to start if its version is outside the allowed range and directs the user to an approved version",
+      "lines": [
+        9214
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2186,
+      "id": "CC-214-5d9b29a535",
+      "version": "2.1.214",
+      "official": "Added reasoning effort to the `subagentStatusLine` payload, so custom agent rows can render model and effort",
+      "lines": [
+        8345
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5166,
+      "id": "CC-293-e56b923027",
+      "version": "2.1.293",
+      "official": "Added `agentType` to the `subagentStatusLine` payload, so scripts can tell custom subagent types apart",
+      "lines": [
+        4886
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6495,
+      "id": "CC-319-6dccaedc2c",
+      "version": "2.1.319",
+      "official": "Fixed `${CLAUDE_PLUGIN_ROOT}` not being substituted in a plugin-provided `subagentStatusLine` command, which can now reference the plugin's own scripts",
+      "lines": [
+        3404
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6911,
+      "id": "CC-323-ea071b56fd",
+      "version": "2.1.323",
+      "official": "Removed the `subagentStatusLine` setting: subagent rows always use the default look, and settings files that still hold the key load as before",
+      "lines": [
+        3139
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1988,
+      "id": "CC-207-de3260b3ee",
+      "version": "2.1.207",
+      "official": "Auto mode is now available without `CLAUDE_CODE_ENABLE_AUTO_MODE` opt-in on Bedrock, Vertex AI, and Foundry; disable via `disableAutoMode` in settings",
+      "lines": [
+        8563
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3927,
+      "id": "CC-277-3e55867547",
+      "version": "2.1.277",
+      "official": "Fixed a crash (\"Type error\") when opening `/mcp` or `/plugin manage` with a malformed `claudeAiMcpEverConnected` value in `~/.claude.json`",
+      "lines": [
+        6306
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1227,
+      "id": "CC-152-ebf797b36e",
+      "version": "2.1.152",
+      "official": "Added `pluginSuggestionMarketplaces` managed setting: admins can allowlist org marketplaces whose plugins may be suggested via context-aware tips",
+      "lines": [
+        9465
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 554,
+      "id": "CC-118-c492ebdfb4",
+      "version": "2.1.118",
+      "official": "WSL on Windows can now inherit Windows-side managed settings via the `wslInheritsWindowsSettings` policy key",
+      "lines": [
+        10215
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 555,
+      "id": "CC-118-8d42930766",
+      "version": "2.1.118",
+      "official": "Auto mode: include `\"$defaults\"` in `autoMode.allow`, `autoMode.soft_deny`, or `autoMode.environment` to add custom rules alongside the built-in list instead of replacing it",
+      "lines": [
+        10216
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6222,
+      "id": "CC-316-01c1f9a12c",
+      "version": "2.1.316",
+      "official": "Fixed a managed `autoMode.allow` list without `\"$defaults\"` getting the built-in exceptions back from a host app's `--settings`, a first rule added in `/permissions`, or `/auto-mode-setup`",
+      "lines": [
+        3659
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6242,
+      "id": "CC-316-d47960adb0",
+      "version": "2.1.316",
+      "official": "Changed auto mode so that an `autoMode.allow` list without `\"$defaults\"` no longer removes the built-in rule on scheduled-task prompts",
+      "lines": [
+        3679
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7385,
+      "id": "CC-326-5fc2a597d4",
+      "version": "2.1.326",
+      "official": "Changed a managed `autoMode.environment` list without `\"$defaults\"` to replace every built-in entry in Claude Desktop and Agent SDK apps too; add `\"$defaults\"` or copy the sensitive-target ones",
+      "lines": [
+        2702
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1752,
+      "id": "CC-193-74e3c1facc",
+      "version": "2.1.193",
+      "official": "Added `autoMode.classifyAllShell` setting to route all Bash/PowerShell commands through the auto-mode classifier instead of only arbitrary-code-execution patterns",
+      "lines": [
+        8847
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2007,
+      "id": "CC-207-d020cb7183",
+      "version": "2.1.207",
+      "official": "Changed auto mode to no longer read `autoMode` from `.claude/settings.local.json` (repo-resident); use `~/.claude/settings.json` instead",
+      "lines": [
+        8582
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3012,
+      "id": "CC-251-7fbc16f931",
+      "version": "2.1.251",
+      "official": "Fixed managed-settings `disableAutoMode` arriving mid-session not moving an already-running auto-mode session back to default mode",
+      "lines": [
+        7398
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5305,
+      "id": "CC-295-aa066567ed",
+      "version": "2.1.295",
+      "official": "Fixed Desktop and SDK sessions refusing to switch back to auto mode until restart after `disableAutoMode` was removed from settings",
+      "lines": [
+        4826
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 584,
+      "id": "CC-119-bb0b51c558",
+      "version": "2.1.119",
+      "official": "Added `prUrlTemplate` setting to point the footer PR badge at a custom code-review URL instead of github.com",
+      "lines": [
+        10157
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 841,
+      "id": "CC-133-850830b116",
+      "version": "2.1.133",
+      "official": "Added `parentSettingsBehavior` admin-tier key (`'first-wins' | 'merge'`) to let admins opt SDK `managedSettings` (parent tier) into the policy merge",
+      "lines": [
+        9905
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1567,
+      "id": "CC-176-bb0b88a344",
+      "version": "2.1.176",
+      "official": "Added `footerLinksRegexes` setting for regex-matched link badges in the footer row, configurable via user or managed settings",
+      "lines": [
+        9058
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2424,
+      "id": "CC-224-0fd99cdd30",
+      "version": "2.1.224",
+      "official": "Added `crossSessionInbound` and `dialogExpiry` settings: cross-session messages sent to a session running with bypassed permissions are held for your approval, and messages to other sessions auto-deliver",
+      "lines": [
+        8075
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2982,
+      "id": "CC-248-776ec86ba2",
+      "version": "2.1.248",
+      "official": "Fixed an invalid `crossSessionInbound` value being silently ignored: it now warns and holds cross-session messages (user settings) or refuses them (managed settings) until fixed",
+      "lines": [
+        7495
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2425,
+      "id": "CC-224-e9760f1aa8",
+      "version": "2.1.224",
+      "official": "Added sandbox credential-masking options: `extract` and `onExtractNoMatch` for structured env values, `decode: \"jwt\"` with `maskClaims` for JWT-aware masking, and `awsPairs`/`sigv4` for AWS SigV4 re-signing; these need `network.tlsTerminate` and are honored only from user, managed, or `--settings` settings",
+      "lines": [
+        8076
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2693,
+      "id": "CC-238-d13b6edb9c",
+      "version": "2.1.238",
+      "official": "Added a `keybindingFlavor` setting: set it to `\"readline\"` to make Ctrl+W in the prompt delete back to the previous whitespace, as in Bash; the default (`\"classic\"`) is unchanged",
+      "lines": [
+        7748
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2794,
+      "id": "CC-243-2785be921e",
+      "version": "2.1.243",
+      "official": "Added `modelPricing` managed setting so an organization's contracted per-model rates and discount multiplier are used for `/cost`, the status line, and telemetry cost figures instead of list price",
+      "lines": [
+        7618
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3611,
+      "id": "CC-271-6c2808443b",
+      "version": "2.1.271",
+      "official": "Added support for a `multiplier` above 1, up to 10, in the `modelPricing` managed setting and the Claude apps gateway `pricing` block, for marked-up internal chargeback rates",
+      "lines": [
+        6669
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8563,
+      "id": "CC-334-ec48657f19",
+      "version": "2.1.334",
+      "official": "Added `cacheWrite5m`, `cacheWrite1h` and, for Haiku 5.5, `longPrompt` to `modelPricing`, and `cache_write_5m`, `cache_write_1h`, `long_prompt` to gateway `pricing.overrides`; old keys still work",
+      "lines": [
+        937
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3071,
+      "id": "CC-257-28406d30ac",
+      "version": "2.1.257",
+      "official": "Added \"Time format\" (`timeFormat`) and `timeZone` settings: 12-hour, 24-hour, 24-hour UTC, or a strftime pattern for the turn-end clock and transcript-view timestamps",
+      "lines": [
+        7268
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3096,
+      "id": "CC-257-38b99d746d",
+      "version": "2.1.257",
+      "official": "Fixed `policyHelper` `timeoutMs` and `refreshIntervalMs` values above the timer maximum (2147483647) causing failures or re-runs every millisecond; they are now clamped",
+      "lines": [
+        7293
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6894,
+      "id": "CC-323-0baadbf5af",
+      "version": "2.1.323",
+      "official": "Changed a managed settings `policyHelper` to no longer take environment variables from user or `--settings` files; set what it needs in managed `env` or the launching shell",
+      "lines": [
+        3122
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3396,
+      "id": "CC-267-11e4c922e0",
+      "version": "2.1.267",
+      "official": "Added `maxEffortLevel` setting (top-level or per model under `modelSettings`): caps the effort level on every provider, including Bedrock, Vertex and Foundry; users can still pick a lower level",
+      "lines": [
+        6966
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3525,
+      "id": "CC-269-2362147322",
+      "version": "2.1.269",
+      "official": "Added a diff of the files a Bash command changed to the Bash tool result when the Bash tool handles file edits (setting `bashEditDiffEnabled`)",
+      "lines": [
+        6768
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3609,
+      "id": "CC-271-c4b1a9b22a",
+      "version": "2.1.271",
+      "official": "Added `omitClaudeMd` to agent frontmatter and `--agents` JSON, letting custom and plugin subagents run without user, project and local CLAUDE.md files; managed policy files still load",
+      "lines": [
+        6667
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4319,
+      "id": "CC-283-9aa8f2418b",
+      "version": "2.1.283",
+      "official": "Added `availableModelsMatch` managed setting: with `\"exact\"`, an `availableModels` entry allows only the model version it names, so new releases stay blocked until listed",
+      "lines": [
+        5802
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4320,
+      "id": "CC-283-e90c66054b",
+      "version": "2.1.283",
+      "official": "Added `deniedModels` managed setting to block specific models, even when `availableModels` allows them",
+      "lines": [
+        5803
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1565,
+      "id": "CC-175-ba5c8887d6",
+      "version": "2.1.175",
+      "official": "Added `enforceAvailableModels` managed setting — when enabled, the `availableModels` allowlist also constrains the Default model (a Default that would resolve to a disallowed model now falls back to the first allowed model), and user or project settings can no longer widen a managed `availableModels` list",
+      "lines": [
+        9082
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5346,
+      "id": "CC-296-30b07da5f3",
+      "version": "2.1.296",
+      "official": "Added `autoCompactWindow` to subagent frontmatter and `--agents` definitions, so a subagent can auto-compact earlier than the main conversation's window",
+      "lines": [
+        4653
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7783,
+      "id": "CC-329-c7e4ea6894",
+      "version": "2.1.329",
+      "official": "Fixed sessions started from a pre-warmed process ignoring the `autoCompactWindow` setting in the project's `.claude/settings.json`",
+      "lines": [
+        1965
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5511,
+      "id": "CC-299-503cbd6681",
+      "version": "2.1.299",
+      "official": "Fixed a prompt starting with `/`, sent with the Agent SDK's `verbatimPrompts` option, running as a slash command when `CLAUDE_CODE_RESUME_INTERRUPTED_TURN` re-ran it after a restart",
+      "lines": [
+        4558
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7604,
+      "id": "CC-328-1c6023cc84",
+      "version": "2.1.328",
+      "official": "Added support for apps that embed Claude Code to switch on the policy plugin's `allowManagedModsOnly` option; an admin's managed settings still win",
+      "lines": [
+        2063
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9277,
+      "id": "CC-340-c42321d4bb",
+      "version": "2.1.340",
+      "official": "Added `lockedEffortLevel` to managed settings, so admins can lock the effort level for their organization",
+      "lines": [
+        292
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9337,
+      "id": "CC-341-4c888207db",
+      "version": "2.1.341",
+      "official": "Added `customHeadersHelper`, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token",
+      "lines": [
+        199
+      ],
+      "status": "待迁移（第二批）"
+    }
+  ],
+  "sessions": {
+    "forceRemoteSettingsRefresh": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "forceLoginOrgUUID": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "requiredMinimumVersion": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "subagentStatusLine": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "disableAutoMode": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "claudeAiMcpEverConnected": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "pluginSuggestionMarketplaces": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "wslInheritsWindowsSettings": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "autoMode": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "prUrlTemplate": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "parentSettingsBehavior": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "footerLinksRegexes": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "crossSessionInbound": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "maskClaims": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "keybindingFlavor": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "modelPricing": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "timeFormat": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "policyHelper": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "maxEffortLevel": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "bashEditDiffEnabled": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "omitClaudeMd": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "availableModelsMatch": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "deniedModels": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "enforceAvailableModels": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "autoCompactWindow": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "verbatimPrompts": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "allowManagedModsOnly": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "lockedEffortLevel": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    },
+    "customHeadersHelper": {
+      "declared": false,
+      "unknownRetained": true,
+      "sources": []
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
