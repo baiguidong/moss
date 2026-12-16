@@ -1,0 +1,388 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 2819,
+      "id": "CC-243-c84dbfd84c",
+      "version": "2.1.243",
+      "official": "Fixed `--agents` silently ignoring invalid JSON or invalid agent definitions; it now exits with a clear error, like `--mcp-config`",
+      "lines": [
+        7643
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 4201,
+      "id": "CC-281-83e922d9b7",
+      "version": "2.1.281",
+      "official": "Improved `--agents` to accept the path to a JSON file (with `-p`) as well as inline JSON, and to allow an empty `prompt`",
+      "lines": [
+        6098
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "346-agentargs": {
+      "evidence": "ev_b960b15cb8a3d1a51c7c60f527dbe3b0db35d16b8f3b0f223fe40af4d4c6558c",
+      "broken": {
+        "exit": 1,
+        "requests": 0
+      },
+      "null": {
+        "exit": 1,
+        "requests": 0
+      },
+      "array": {
+        "exit": 1,
+        "requests": 0
+      },
+      "empty": {
+        "exit": 0,
+        "requests": 1
+      },
+      "missing": {
+        "exit": 1,
+        "requests": 0
+      },
+      "partial": {
+        "exit": 1,
+        "requests": 0
+      },
+      "blank": {
+        "exit": 1,
+        "requests": 0
+      },
+      "badtools": {
+        "exit": 1,
+        "requests": 0
+      },
+      "extra": {
+        "exit": 0,
+        "requests": 1
+      },
+      "valid": {
+        "exit": 0,
+        "requests": 1
+      },
+      "str": {
+        "exit": 1,
+        "requests": 0
+      },
+      "emptyString": {
+        "exit": 0,
+        "requests": 2
+      }
+    },
+    "before-agentargs": {
+      "evidence": "ev_91cb81d59918465e66243b22eb1a5967527e560edea735e27652239fd079d789",
+      "broken": {
+        "exit": 0,
+        "requests": 1
+      },
+      "null": {
+        "exit": 0,
+        "requests": 1
+      },
+      "array": {
+        "exit": 0,
+        "requests": 1
+      },
+      "empty": {
+        "exit": 0,
+        "requests": 1
+      },
+      "missing": {
+        "exit": 0,
+        "requests": 1
+      },
+      "partial": {
+        "exit": 0,
+        "requests": 1
+      },
+      "blank": {
+        "exit": 0,
+        "requests": 1
+      },
+      "badtools": {
+        "exit": 0,
+        "requests": 1
+      },
+      "extra": {
+        "exit": 0,
+        "requests": 1
+      },
+      "valid": {
+        "exit": 0,
+        "requests": 1
+      },
+      "str": {
+        "exit": 0,
+        "requests": 1
+      },
+      "emptyString": {
+        "exit": 0,
+        "requests": 2
+      }
+    },
+    "fixed-agentargs": {
+      "evidence": "ev_7eec688ffa4430f5ce3c2a9dbed63341d8d6cbe9cbb4ba61074c4cfcd714b01d",
+      "broken": {
+        "exit": 1,
+        "requests": 0
+      },
+      "null": {
+        "exit": 1,
+        "requests": 0
+      },
+      "array": {
+        "exit": 1,
+        "requests": 0
+      },
+      "empty": {
+        "exit": 0,
+        "requests": 1
+      },
+      "missing": {
+        "exit": 1,
+        "requests": 0
+      },
+      "partial": {
+        "exit": 1,
+        "requests": 0
+      },
+      "blank": {
+        "exit": 1,
+        "requests": 0
+      },
+      "badtools": {
+        "exit": 1,
+        "requests": 0
+      },
+      "extra": {
+        "exit": 0,
+        "requests": 1
+      },
+      "valid": {
+        "exit": 0,
+        "requests": 1
+      },
+      "str": {
+        "exit": 1,
+        "requests": 0
+      },
+      "emptyString": {
+        "exit": 0,
+        "requests": 2
+      }
+    },
+    "verified-agentargs": {
+      "evidence": "ev_515be785c770b64743fd123edd78dda35054dcf8c29e65e18e239371a45483a8",
+      "broken": {
+        "exit": 1,
+        "requests": 0
+      },
+      "null": {
+        "exit": 1,
+        "requests": 0
+      },
+      "array": {
+        "exit": 1,
+        "requests": 0
+      },
+      "empty": {
+        "exit": 0,
+        "requests": 1
+      },
+      "missing": {
+        "exit": 1,
+        "requests": 0
+      },
+      "partial": {
+        "exit": 1,
+        "requests": 0
+      },
+      "blank": {
+        "exit": 1,
+        "requests": 0
+      },
+      "badtools": {
+        "exit": 1,
+        "requests": 0
+      },
+      "extra": {
+        "exit": 0,
+        "requests": 1
+      },
+      "valid": {
+        "exit": 0,
+        "requests": 1
+      },
+      "str": {
+        "exit": 1,
+        "requests": 0
+      },
+      "emptyString": {
+        "exit": 0,
+        "requests": 2
+      }
+    },
+    "346-agentfile": {
+      "evidence": "ev_ea1356ac65ce92e05ecef6d3d293cc42e88141ced10f8c11a6004af32f2451c4",
+      "file": {
+        "exit": 0,
+        "requests": 1
+      },
+      "bom": {
+        "exit": 0,
+        "requests": 1
+      },
+      "emptyPrompt": {
+        "exit": 0,
+        "requests": 1
+      },
+      "missingFile": {
+        "exit": 1,
+        "requests": 0
+      },
+      "directory": {
+        "exit": 1,
+        "requests": 0
+      },
+      "badFile": {
+        "exit": 1,
+        "requests": 0
+      },
+      "invalidName": {
+        "exit": 1,
+        "requests": 0
+      },
+      "inlineBom": {
+        "exit": 0,
+        "requests": 1
+      },
+      "many": {
+        "exit": 1,
+        "requests": 0
+      }
+    },
+    "before-agentfile": {
+      "evidence": "ev_a13f00cb944a53e0b796c0d35f59e7854efcaa4c782af4a35338a1a8d097a7e5",
+      "file": {
+        "exit": 0,
+        "requests": 1
+      },
+      "bom": {
+        "exit": 0,
+        "requests": 1
+      },
+      "emptyPrompt": {
+        "exit": 0,
+        "requests": 1
+      },
+      "missingFile": {
+        "exit": 0,
+        "requests": 1
+      },
+      "directory": {
+        "exit": 0,
+        "requests": 1
+      },
+      "badFile": {
+        "exit": 0,
+        "requests": 1
+      },
+      "invalidName": {
+        "exit": 0,
+        "requests": 1
+      },
+      "inlineBom": {
+        "exit": 0,
+        "requests": 1
+      },
+      "many": {
+        "exit": 0,
+        "requests": 1
+      }
+    },
+    "verified-agentfile": {
+      "evidence": "ev_b0522f278fa44f34de49cc0d4e1da50c30876209ba3a20cc4b8c578bec059f3d",
+      "file": {
+        "exit": 0,
+        "requests": 1
+      },
+      "bom": {
+        "exit": 0,
+        "requests": 1
+      },
+      "emptyPrompt": {
+        "exit": 0,
+        "requests": 1
+      },
+      "missingFile": {
+        "exit": 1,
+        "requests": 0
+      },
+      "directory": {
+        "exit": 1,
+        "requests": 0
+      },
+      "badFile": {
+        "exit": 1,
+        "requests": 0
+      },
+      "invalidName": {
+        "exit": 1,
+        "requests": 0
+      },
+      "inlineBom": {
+        "exit": 0,
+        "requests": 1
+      },
+      "many": {
+        "exit": 1,
+        "requests": 0
+      }
+    },
+    "346-selectedfile": {
+      "evidence": "ev_17086e2119d07d0e731ca6f4bd6280f9486e1292c3cfc808e5739437e04e124d",
+      "file": {
+        "exit": 0,
+        "requests": 1,
+        "loaded": true
+      },
+      "bom": {
+        "exit": 0,
+        "requests": 1,
+        "loaded": true
+      },
+      "inlineBom": {
+        "exit": 0,
+        "requests": 1,
+        "loaded": true
+      }
+    },
+    "verified-selectedfile": {
+      "evidence": "ev_7b1a8d6672c5103eef46fd342209cc2164f74411dc52d3ec9493f90d3358a998",
+      "file": {
+        "exit": 0,
+        "requests": 1,
+        "loaded": true
+      },
+      "bom": {
+        "exit": 0,
+        "requests": 1,
+        "loaded": true
+      },
+      "inlineBom": {
+        "exit": 0,
+        "requests": 1,
+        "loaded": true
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
