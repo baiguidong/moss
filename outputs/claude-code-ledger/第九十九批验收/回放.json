@@ -1,0 +1,136 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 505,
+      "id": "CC-116-3286900865",
+      "version": "2.1.116",
+      "official": "Agent frontmatter `hooks:` now fire when running as a main-thread agent via `--agent`",
+      "lines": [
+        10287
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 2302,
+      "id": "CC-218-e0351a7b3d",
+      "version": "2.1.218",
+      "official": "Fixed agent frontmatter hooks running from untrusted folders: hooks now require the agent file's own folder to have accepted workspace trust",
+      "lines": [
+        8245
+      ],
+      "status": "部分覆盖"
+    }
+  ],
+  "sessions": {
+    "346-mainhooks2": {
+      "evidence": "ev_5e09d59b8c410e97ee231f732323046e05d496890c4b778ca13bbc95f29ab1a9",
+      "selected": {
+        "loaded": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUse",
+          "Stop"
+        ]
+      },
+      "other": {
+        "loaded": false,
+        "events": []
+      },
+      "file": {
+        "loaded": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUse",
+          "Stop"
+        ]
+      },
+      "disabled": {
+        "loaded": true,
+        "events": []
+      },
+      "project": {
+        "loaded": true,
+        "events": []
+      },
+      "user": {
+        "loaded": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUse",
+          "Stop"
+        ]
+      }
+    },
+    "before-mainhooks2": {
+      "evidence": "ev_db16b823a4e624edfdafb89668c91a88d476a3f963b8e3055d78923ecb3bd869",
+      "selected": {
+        "loaded": true,
+        "events": []
+      },
+      "other": {
+        "loaded": false,
+        "events": []
+      },
+      "file": {
+        "loaded": true,
+        "events": []
+      },
+      "disabled": {
+        "loaded": true,
+        "events": []
+      },
+      "project": {
+        "loaded": true,
+        "events": []
+      },
+      "user": {
+        "loaded": true,
+        "events": []
+      }
+    },
+    "fixed-mainhooks": {
+      "evidence": "ev_03e347f0505a5551bb4f0284c747b74e21203a1f1e7751a1c46f56c0712a6b36",
+      "selected": {
+        "loaded": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUse",
+          "Stop"
+        ]
+      },
+      "other": {
+        "loaded": false,
+        "events": []
+      },
+      "file": {
+        "loaded": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUse",
+          "Stop"
+        ]
+      },
+      "disabled": {
+        "loaded": true,
+        "events": []
+      },
+      "project": {
+        "loaded": true,
+        "events": []
+      },
+      "user": {
+        "loaded": true,
+        "events": [
+          "PreToolUse",
+          "PostToolUse",
+          "Stop"
+        ]
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
