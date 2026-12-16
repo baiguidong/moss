@@ -1,0 +1,1052 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 1823,
+      "id": "CC-198-b0d57276c7",
+      "version": "2.1.198",
+      "official": "Fixed `/desktop` failing with \"Cannot determine working directory\" after entering and exiting a worktree",
+      "lines": [
+        8778
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3865,
+      "id": "CC-275-6c47b8c3c9",
+      "version": "2.1.275",
+      "official": "Improved the `/desktop` error when Claude Desktop does not open: it now says why and what to do next",
+      "lines": [
+        6420
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4745,
+      "id": "CC-287-1e8d0aa276",
+      "version": "2.1.287",
+      "official": "Fixed `/desktop` quoting partial output when opening Claude Desktop timed out or printed too much output; the error now names the cause",
+      "lines": [
+        5407
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6573,
+      "id": "CC-321-a57e5c0c98",
+      "version": "2.1.321",
+      "official": "Fixed `/desktop` on macOS saying Claude Desktop is not installed when it is in `~/Applications`",
+      "lines": [
+        3221
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7555,
+      "id": "CC-327-0d62ba6e55",
+      "version": "2.1.327",
+      "official": "Improved `/desktop`: the download question is a standard list instead of y/n",
+      "lines": [
+        2334
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8041,
+      "id": "CC-331-29b5fc4b00",
+      "version": "2.1.331",
+      "official": "Windows: Fixed `/desktop` downloading the older Claude Desktop installer, and asking for an update when an older install's folder was left behind",
+      "lines": [
+        1671
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8398,
+      "id": "CC-333-19614743f7",
+      "version": "2.1.333",
+      "official": "Windows: Fixed `/desktop` and `claude --desktop` sometimes starting Claude Desktop without showing its window",
+      "lines": [
+        1326
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8559,
+      "id": "CC-334-71a9f65990",
+      "version": "2.1.334",
+      "official": "Windows: Added `/desktop` and `claude --desktop` on Arm computers",
+      "lines": [
+        933
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8754,
+      "id": "CC-335-6f440a1514",
+      "version": "2.1.335",
+      "official": "Linux: Added `/desktop` and `claude --desktop` on Linux desktops",
+      "lines": [
+        809
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9537,
+      "id": "CC-346-6d96ce8296",
+      "version": "2.1.346",
+      "official": "Fixed `/desktop` failing when you run it before your first message",
+      "lines": [
+        34
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1682,
+      "id": "CC-186-96f558f6e9",
+      "version": "2.1.186",
+      "official": "Added \"Claude Platform on AWS - refresh credentials\" option to `/login` when `awsAuthRefresh` is configured",
+      "lines": [
+        8920
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7121,
+      "id": "CC-326-b039495069",
+      "version": "2.1.326",
+      "official": "Fixed `/login` ending on \"Login successful\" while an approved `ANTHROPIC_API_KEY` was still used; it now says requests still use the key",
+      "lines": [
+        2438
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6907,
+      "id": "CC-323-0539efaaac",
+      "version": "2.1.323",
+      "official": "Changed `/logout` in a background session, which had no effect: it now signs out every session on the computer, deletes stored MCP logins and plugin secrets, and ends the session, as in a terminal",
+      "lines": [
+        3135
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7130,
+      "id": "CC-326-2c2da2f0b1",
+      "version": "2.1.326",
+      "official": "Fixed `/logout` in fullscreen mode exiting without leaving the logged-out message on screen",
+      "lines": [
+        2447
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 619,
+      "id": "CC-119-6cfe63bae8",
+      "version": "2.1.119",
+      "official": "Fixed `/usage` progress bars overlapping with their \"Resets …\" labels",
+      "lines": [
+        10192
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 5800,
+      "id": "CC-304-788146bc31",
+      "version": "2.1.304",
+      "official": "Improved `/usage` to say when a rate limit on usage data ends instead of \"try again in a moment\"",
+      "lines": [
+        4207
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6810,
+      "id": "CC-323-0ffd4e5300",
+      "version": "2.1.323",
+      "official": "Fixed `/usage` hiding limit bars for setup tokens and `CLAUDE_CODE_OAUTH_TOKEN`: it keeps the session and weekly bars and says why the rest are missing",
+      "lines": [
+        3038
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8818,
+      "id": "CC-335-d1fb3c700d",
+      "version": "2.1.335",
+      "official": "Improved `/usage` for screen readers: each limit's percentage is now read once, not twice",
+      "lines": [
+        874
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 550,
+      "id": "CC-118-2134651e7b",
+      "version": "2.1.118",
+      "official": "Merged `/cost` and `/stats` into `/usage` — both remain as typing shortcuts that open the relevant tab",
+      "lines": [
+        10211
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 690,
+      "id": "CC-121-6a72d1101c",
+      "version": "2.1.121",
+      "official": "Fixed `/usage` dialog content being clipped when no-flicker mode is off",
+      "lines": [
+        10124
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 825,
+      "id": "CC-132-79ab9919ce",
+      "version": "2.1.132",
+      "official": "Fixed `/usage` Ctrl+S hanging when copying the stats screenshot to the clipboard on Linux/X11",
+      "lines": [
+        9937
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 676,
+      "id": "CC-121-6e6b2a0afb",
+      "version": "2.1.121",
+      "official": "Fixed `/usage` leaking up to ~2GB of memory on machines with large transcript histories",
+      "lines": [
+        10110
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1232,
+      "id": "CC-152-509d5a0b81",
+      "version": "2.1.152",
+      "official": "The `/usage` breakdown now includes large session files; files are scanned with a streaming read so memory usage stays flat",
+      "lines": [
+        9470
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8226,
+      "id": "CC-332-29f1d91c96",
+      "version": "2.1.332",
+      "official": "Improved peak memory use and speed of `/usage` on machines with many recent sessions",
+      "lines": [
+        1573
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1195,
+      "id": "CC-149-0f8a46eebe",
+      "version": "2.1.149",
+      "official": "`/usage` now shows a per-category breakdown of what's driving your limits usage — skills, subagents, plugins, and per-MCP-server cost",
+      "lines": [
+        9499
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2385,
+      "id": "CC-222-d23cc0ea5b",
+      "version": "2.1.222",
+      "official": "Fixed `/usage` overattributing usage to MCP servers: a server's share now reflects only the requests that actually consumed its tool results, instead of every turn after any call to it",
+      "lines": [
+        8132
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2791,
+      "id": "CC-243-fbde8a7140",
+      "version": "2.1.243",
+      "official": "Added a Loops breakdown to `/usage`: per-loop run count, total tokens, tokens per run, and last run, so runaway or chatty `/loop` tasks are easy to spot",
+      "lines": [
+        7615
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4645,
+      "id": "CC-286-baf24e5151",
+      "version": "2.1.286",
+      "official": "Fixed `/usage` not crediting an MCP server for a tool call made while that server was still connecting or had only just connected, such as right after a restart",
+      "lines": [
+        5491
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5428,
+      "id": "CC-299-c4d83930bf",
+      "version": "2.1.299",
+      "official": "Added `/usage` warnings for max effort, workflows, always-on context and large tool results",
+      "lines": [
+        4475
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6031,
+      "id": "CC-311-2e0777fcb0",
+      "version": "2.1.311",
+      "official": "Fixed `/usage` never showing large prompt-cache misses under \"What's contributing to your limits usage?\"",
+      "lines": [
+        3906
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6811,
+      "id": "CC-323-99cff9bf12",
+      "version": "2.1.323",
+      "official": "Fixed `/usage` showing a whole-session percentage beside a subagent type's name, and saying sessions ran 8 hours when it only counts hours with requests",
+      "lines": [
+        3039
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7676,
+      "id": "CC-328-0f85a7b05e",
+      "version": "2.1.328",
+      "official": "Fixed the `/usage` plugin total stopping at 2,000 tokens on 1M context models, and low token estimates in `/usage` and `/plugin` when no model is picked",
+      "lines": [
+        2135
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 324,
+      "id": "CC-101-aac5d18e3e",
+      "version": "2.1.101",
+      "official": "Fixed `/insights` sometimes omitting the report file link from its response",
+      "lines": [
+        10548
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 482,
+      "id": "CC-113-fafd994ecc",
+      "version": "2.1.113",
+      "official": "Fixed `/insights` crashing with `EBUSY` on Windows",
+      "lines": [
+        10335
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8776,
+      "id": "CC-335-4ee2074434",
+      "version": "2.1.335",
+      "official": "Fixed the report URL from `/insights` not opening on Windows or when the path contains spaces",
+      "lines": [
+        832
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 876,
+      "id": "CC-136-95f1fe7094",
+      "version": "2.1.136",
+      "official": "Fixed `/insights` crash when session history contains tool calls with malformed input fields",
+      "lines": [
+        9868
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1215,
+      "id": "CC-149-6ad6a51c71",
+      "version": "2.1.149",
+      "official": "Fixed `/insights` crashing when cached session-meta files are missing optional fields",
+      "lines": [
+        9519
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2755,
+      "id": "CC-239-f62ef9190a",
+      "version": "2.1.239",
+      "official": "Fixed `/insights` echoing literal `<message>` tags in its response on some models",
+      "lines": [
+        7709
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3553,
+      "id": "CC-269-84ae67dd40",
+      "version": "2.1.269",
+      "official": "Fixed `/insights` failing on Bedrock, Vertex, Foundry, and gateway deployments whose account can't reach the default Opus model by using the session model there instead",
+      "lines": [
+        6796
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4097,
+      "id": "CC-281-24dbb02a22",
+      "version": "2.1.281",
+      "official": "Added an auto mode recommendation to `/insights` that estimates how many permission prompts auto mode could have handled in your recent sessions",
+      "lines": [
+        5994
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6947,
+      "id": "CC-325-709b8258e2",
+      "version": "2.1.325",
+      "official": "Fixed `/insights` saying a report was ready when no session qualified for analysis, and writing two values into its HTML report without escaping them",
+      "lines": [
+        2770
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8646,
+      "id": "CC-334-f79c75ee61",
+      "version": "2.1.334",
+      "official": "Fixed `/insights` failing when a saved session contains a tool call with no name (anthropics/claude-code#101933)",
+      "lines": [
+        1024
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1489,
+      "id": "CC-169-def8a730a9",
+      "version": "2.1.169",
+      "official": "Added `/cd` command to move a session to a new working directory without breaking the prompt cache mid-session",
+      "lines": [
+        9146
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1790,
+      "id": "CC-196-1527c40d71",
+      "version": "2.1.196",
+      "official": "Fixed sessions moved with `/cd` reappearing in the old directory's resume list after a non-graceful exit when the old path contained special characters",
+      "lines": [
+        8813
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1961,
+      "id": "CC-206-ad7af6d607",
+      "version": "2.1.206",
+      "official": "Added directory path suggestions to `/cd`, matching `/add-dir` behavior",
+      "lines": [
+        8590
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2408,
+      "id": "CC-223-914bb842a3",
+      "version": "2.1.223",
+      "official": "Fixed resuming a session after a mid-session `/cd` coming back empty",
+      "lines": [
+        8112
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2903,
+      "id": "CC-246-da075db094",
+      "version": "2.1.246",
+      "official": "Improved `/cd`: the new directory's project settings, hooks, `.mcp.json` servers (behind the usual approval prompt), skills, and agents now take effect right after the move instead of on `--resume`",
+      "lines": [
+        7598
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7411,
+      "id": "CC-326-9a2596e309",
+      "version": "2.1.326",
+      "official": "Changed fullscreen `/cd` to refuse \"Yes\" while its trust prompt doesn't fit, with a line saying to make the window taller",
+      "lines": [
+        2728
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8592,
+      "id": "CC-334-d6479f4738",
+      "version": "2.1.334",
+      "official": "Fixed `/cd` not loading the new folder's CLAUDE.md after entering and leaving a worktree",
+      "lines": [
+        967
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9442,
+      "id": "CC-345-13011811e8",
+      "version": "2.1.345",
+      "official": "Fixed hooks in a project's settings getting the wrong `$CLAUDE_PROJECT_DIR` after `/cd`, and a CLAUDE.md that a `SessionStart` hook creates not being read",
+      "lines": [
+        114
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9527,
+      "id": "CC-346-be0ef1b044",
+      "version": "2.1.346",
+      "official": "Fixed Claude not getting a folder's `AGENTS.md` after you `/cd` into it, and `InstructionsLoaded` hooks not firing for a subfolder's `AGENTS.md` when Claude reads a file there",
+      "lines": [
+        24
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 981,
+      "id": "CC-141-509d36f56b",
+      "version": "2.1.141",
+      "official": "Background agents launched via `/bg` or `←←` now preserve the current permission mode instead of reverting to default",
+      "lines": [
+        9715
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1071,
+      "id": "CC-143-4c96a793d6",
+      "version": "2.1.143",
+      "official": "Fixed `/bg` without a prompt sending \"continue\" to the forked session — the fork now waits for input",
+      "lines": [
+        9657
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1084,
+      "id": "CC-143-2a2880d471",
+      "version": "2.1.143",
+      "official": "`/bg` now preserves `--mcp-config`, `--settings`, `--add-dir`, `--plugin-dir`, and `--strict-mcp-config`, so backgrounded sessions keep their MCP servers and settings across respawn.",
+      "lines": [
+        9670
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1087,
+      "id": "CC-143-461d1ce6bf",
+      "version": "2.1.143",
+      "official": "`/bg` and `←`-detach now preserve `--fallback-model`, so backgrounded workers degrade to the fallback model on overload instead of hard-failing.",
+      "lines": [
+        9673
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1088,
+      "id": "CC-143-f9f1d3d361",
+      "version": "2.1.143",
+      "official": "`/bg` and `←`-detach now preserve `--allow-dangerously-skip-permissions`, so the forked worker keeps bypass-permissions available in its Shift+Tab cycle.",
+      "lines": [
+        9674
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1121,
+      "id": "CC-144-b4e3deab9f",
+      "version": "2.1.144",
+      "official": "`/bg` and `←`-detach now preserve directories added via `/add-dir`",
+      "lines": [
+        9621
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1579,
+      "id": "CC-176-452e8557b9",
+      "version": "2.1.176",
+      "official": "Fixed backgrounded sessions showing \"Working\" forever when `/bg` mid-turn had nothing left to continue",
+      "lines": [
+        9070
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 896,
+      "id": "CC-136-90ecb2a52d",
+      "version": "2.1.136",
+      "official": "Fixed `/release-notes` getting stuck on an old version after a failed changelog refresh",
+      "lines": [
+        9888
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2036,
+      "id": "CC-208-0ba347a6c1",
+      "version": "2.1.208",
+      "official": "Fixed `/release-notes` adding the viewed notes to the model's context — \"Show all\" previously injected the entire changelog into every subsequent request",
+      "lines": [
+        8540
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9477,
+      "id": "CC-345-4f506d2739",
+      "version": "2.1.345",
+      "official": "Changed `/release-notes` to `/changelog`, which shows what's new since your last update and can be searched; the old name still works",
+      "lines": [
+        151
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 273,
+      "id": "CC-98-3506a85a41",
+      "version": "2.1.98",
+      "official": "Improved `/reload-plugins` to pick up plugin-provided skills without requiring a restart",
+      "lines": [
+        10600
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2818,
+      "id": "CC-243-00337fc916",
+      "version": "2.1.243",
+      "official": "Fixed `/reload-plugins` keeping the LSP tool after the last LSP plugin is disabled; it now also warns before an LSP plugin change that would re-read the conversation",
+      "lines": [
+        7642
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2873,
+      "id": "CC-246-c3aecae9d3",
+      "version": "2.1.246",
+      "official": "Fixed `/reload-plugins` reporting 0 skills for plugins that define skills under `skills/*/SKILL.md`",
+      "lines": [
+        7568
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3214,
+      "id": "CC-260-9a22cc47f7",
+      "version": "2.1.260",
+      "official": "Added `/reload-plugins` to headless sessions, so it appears in the Claude Code Desktop and SDK command lists",
+      "lines": [
+        7155
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 5493,
+      "id": "CC-299-3686407f16",
+      "version": "2.1.299",
+      "official": "Fixed `/reload-plugins` not loading a plugin installed from another terminal a moment earlier",
+      "lines": [
+        4540
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8950,
+      "id": "CC-336-415c72a786",
+      "version": "2.1.336",
+      "official": "Fixed a plugin's hooks sometimes being dropped after `/reload-plugins`",
+      "lines": [
+        698
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9225,
+      "id": "CC-339-1b56e548f3",
+      "version": "2.1.339",
+      "official": "Changed open sessions to load newly installed plugins on their own, instead of asking or waiting for `/reload-plugins`",
+      "lines": [
+        428
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1876,
+      "id": "CC-200-e7d2309f96",
+      "version": "2.1.200",
+      "official": "Fixed `/mcp` server list not tracking focus for screen readers and magnifiers",
+      "lines": [
+        8727
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4016,
+      "id": "CC-280-406b8666dd",
+      "version": "2.1.280",
+      "official": "Fixed `/mcp` showing △ in the server list but ⚠ in the detail view for the same server; the list, detail views and `/plugin` now all show ⚠",
+      "lines": [
+        6193
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4213,
+      "id": "CC-281-012c3cbe35",
+      "version": "2.1.281",
+      "official": "Improved the `/workflows` and `/mcp` lists: they page (PgUp/PgDn, Home/End) and take j/k and the mouse like other lists, their arrows follow `select:previous`/`select:next` rebinds, and `x` in `/workflows` stops the run the pointer is on",
+      "lines": [
+        6110
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4221,
+      "id": "CC-281-9adda9388f",
+      "version": "2.1.281",
+      "official": "Improved screen-reader output in `/mcp`: a disabled server is read as \"off\" instead of \"pending\"",
+      "lines": [
+        6118
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4365,
+      "id": "CC-283-14f3768d58",
+      "version": "2.1.283",
+      "official": "Improved the `/mcp` tool list: it shows more tools at once, scrolls with the page keys and mouse, and marks tools your organization blocked with a warning icon",
+      "lines": [
+        5848
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6749,
+      "id": "CC-323-336910e494",
+      "version": "2.1.323",
+      "official": "Fixed `/mcp` and `/plugins` opening an MCP server's page with the cursor on \"Disable\" when the server needs authentication but still holds its sign-in; the page now offers \"Reconnect\" and opens on it",
+      "lines": [
+        2977
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7521,
+      "id": "CC-327-dfb2f1f3f7",
+      "version": "2.1.327",
+      "official": "Fixed the MCP tool list in `/mcp` and `/plugin` losing your place when going back from a tool",
+      "lines": [
+        2299
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7552,
+      "id": "CC-327-887e81352d",
+      "version": "2.1.327",
+      "official": "Improved MCP server pages in `/mcp`: local, remote and agent servers share one layout, menus end in Back, and actions are no longer numbered outside screen reader mode; use the arrow keys and Enter",
+      "lines": [
+        2331
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7919,
+      "id": "CC-330-df9892f972",
+      "version": "2.1.330",
+      "official": "Fixed `/mcp` listing plugin servers as built-in: they now stand under \"Plugin MCPs\", `--mcp-config` and built-in servers under \"Other MCPs\", and a server's page names its plugin",
+      "lines": [
+        1826
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7963,
+      "id": "CC-330-e57e638d37",
+      "version": "2.1.330",
+      "official": "Improved Reconnect in `/mcp` and `/plugin`: a server's page now stays open, with the cause in view, when the server still fails or needs sign-in",
+      "lines": [
+        1872
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4407,
+      "id": "CC-284-8ce9f7a5d5",
+      "version": "2.1.284",
+      "official": "Added `/mcp reconnect all` in the interactive terminal to retry every MCP server that failed to connect or needs authentication at once",
+      "lines": [
+        5703
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8214,
+      "id": "CC-332-386e38ef86",
+      "version": "2.1.332",
+      "official": "Fixed `/mcp reconnect all` and `/mcp disable all` counting a built-in server that isn't turned on for the account",
+      "lines": [
+        1561
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8834,
+      "id": "CC-335-18213424ad",
+      "version": "2.1.335",
+      "official": "Changed `/mcp enable` and `/mcp disable` with no server name in the terminal to open the MCP screen; type `all` to change every server",
+      "lines": [
+        890
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 746,
+      "id": "CC-128-1357edb4f9",
+      "version": "2.1.128",
+      "official": "`/mcp` now shows the tool count for connected servers and flags servers that connected with 0 tools",
+      "lines": [
+        9990
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6852,
+      "id": "CC-323-e247efcab6",
+      "version": "2.1.323",
+      "official": "Improved `/mcp` to show how many of a server's tools were left out because the API would reject their input schema, and why",
+      "lines": [
+        3080
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7147,
+      "id": "CC-326-0f3c17daed",
+      "version": "2.1.326",
+      "official": "Fixed `/mcp` not showing why a local (stdio) MCP server failed to start",
+      "lines": [
+        2464
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7746,
+      "id": "CC-329-7b6b656c3c",
+      "version": "2.1.329",
+      "official": "Added a \"Server message\" row to a server's page in `/mcp` that shows the JSON-RPC error message of a remote HTTP MCP server that refuses the connection",
+      "lines": [
+        1928
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1013,
+      "id": "CC-141-d2d5c34dea",
+      "version": "2.1.141",
+      "official": "Fixed redaction in `/feedback` bundles producing invalid JSON for quoted values like session IDs",
+      "lines": [
+        9747
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4642,
+      "id": "CC-286-a7b85cb161",
+      "version": "2.1.286",
+      "official": "Fixed the session transcript in the zip that `/feedback` saves to disk containing invalid JSON lines after secret redaction",
+      "lines": [
+        5488
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 520,
+      "id": "CC-116-3ad2b7cd8e",
+      "version": "2.1.116",
+      "official": "Fixed `/update` and `/tui` not working after entering a worktree mid-session",
+      "lines": [
+        10302
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2550,
+      "id": "CC-232-a12f1cd621",
+      "version": "2.1.232",
+      "official": "Fixed `/update` and `/tui` refusing to restart while work that survives the relaunch was running",
+      "lines": [
+        7959
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4160,
+      "id": "CC-281-0fb94df3fe",
+      "version": "2.1.281",
+      "official": "Fixed `/ide` showing \"No available IDEs detected\" while also listing a running IDE",
+      "lines": [
+        6057
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6025,
+      "id": "CC-311-d6d0062f4d",
+      "version": "2.1.311",
+      "official": "Fixed `/ide` saying it had installed the JetBrains plugin when nothing was installed",
+      "lines": [
+        3900
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7271,
+      "id": "CC-326-5eef96ba3b",
+      "version": "2.1.326",
+      "official": "Fixed Esc not leaving the \"Connect to your IDE automatically?\" question in `/ide`, where Ctrl+C twice quit Claude Code",
+      "lines": [
+        2588
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8576,
+      "id": "CC-334-f9f133e1ee",
+      "version": "2.1.334",
+      "official": "Fixed `/ide` and auto-connect not finding the editor on Linux hosts with no `ps` installed",
+      "lines": [
+        951
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 912,
+      "id": "CC-139-26577a5faf",
+      "version": "2.1.139",
+      "official": "Added `/scroll-speed` command to tune mouse wheel scroll speed with a live preview",
+      "lines": [
+        9789
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 118,
+      "id": "CC-90-d308ca2681",
+      "version": "2.1.90",
+      "official": "Added `/powerup` — interactive lessons teaching Claude Code features with animated demos",
+      "lines": [
+        10734
+      ],
+      "status": "范围外"
+    }
+  ],
+  "sessions": {
+    "rea": "ev_dbeb3035c0198e8ef6d6ef0bb8cb5c45bb40ce5667cca7bb1e0342ced1993d4a",
+    "registered": [
+      "add-dir",
+      "advisor",
+      "agents",
+      "branch",
+      "fork",
+      "btw",
+      "clear",
+      "reset",
+      "new",
+      "color",
+      "compact",
+      "config",
+      "settings",
+      "copy",
+      "context",
+      "cost",
+      "diff",
+      "doctor",
+      "effort",
+      "exit",
+      "quit",
+      "help",
+      "init",
+      "keybindings",
+      "model",
+      "rename",
+      "resume",
+      "continue",
+      "skills",
+      "stats",
+      "status",
+      "theme",
+      "thinking-cache",
+      "review",
+      "code-review",
+      "rewind",
+      "checkpoint",
+      "terminal-setup",
+      "vim",
+      "permissions",
+      "allowed-tools",
+      "plan",
+      "hooks",
+      "export",
+      "sandbox",
+      "tasks",
+      "bashes"
+    ],
+    "desktopDefault": [
+      "btw",
+      "clear",
+      "compact",
+      "cost",
+      "help",
+      "init",
+      "memory",
+      "model",
+      "recap",
+      "review",
+      "skills",
+      "status",
+      "tasks"
+    ],
+    "probes": {
+      "cd": "Unknown skill: cd",
+      "insights": "Unknown skill: insights",
+      "usage": "Unknown skill: usage",
+      "plugin": "Unknown skill: plugin",
+      "reload-plugins": "Unknown skill: reload-plugins",
+      "desktop": "Unknown skill: desktop",
+      "tui": "Unknown skill: tui",
+      "ide": "Unknown skill: ide",
+      "autocompact": "Unknown skill: autocompact",
+      "feedback": "Unknown skill: feedback",
+      "mcp": "Unknown skill: mcp",
+      "install-github-app": "Unknown skill: install-github-app",
+      "radio": "Unknown skill: radio",
+      "checkup": "Unknown skill: checkup",
+      "login": "Unknown skill: login",
+      "logout": "Unknown skill: logout",
+      "workflows": "Unknown skill: workflows",
+      "update": "Unknown skill: update",
+      "bg": "Unknown skill: bg",
+      "powerup": "Unknown skill: powerup",
+      "scroll-speed": "Unknown skill: scroll-speed",
+      "fast": "Unknown skill: fast",
+      "release-notes": "Unknown skill: release-notes",
+      "artifacts": "Unknown skill: artifacts"
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
