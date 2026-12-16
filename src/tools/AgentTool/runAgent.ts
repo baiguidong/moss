@@ -555,7 +555,13 @@ export async function* runAgent({
 
   // Register agent's frontmatter hooks (scoped to agent lifecycle)
   // Pass isAgent=true to convert Stop hooks to SubagentStop (since subagents trigger SubagentStop)
-  if (agentDefinition.hooks) {
+  if (
+    agentDefinition.hooks &&
+    (agentDefinition.source === 'flagSettings' ||
+      agentDefinition.source === 'userSettings' ||
+      agentDefinition.source === 'policySettings' ||
+      checkHasTrustDialogAccepted())
+  ) {
     registerFrontmatterHooks(
       rootSetAppState,
       agentId,
