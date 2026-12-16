@@ -1,0 +1,202 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 5216,
+      "id": "CC-295-dc7f5ee63c",
+      "version": "2.1.295",
+      "official": "Added `onFailure: \"block\"` for command and HTTP hooks: a hook that can't start, times out, or exits with an unexpected code blocks the action instead of letting it through",
+      "lines": [
+        4734
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "346-compactfailure": {
+      "evidence": "ev_0583ee68831bbcfde19e72f2e96bd8b8e521b75b4bc6eaf8e20c8493efa65f26",
+      "missing": {
+        "requests": 0,
+        "events": [],
+        "reason": "Compaction blocked by PreCompact hook: [<temp>/missing]: failed; blocking because onFailure is \"block\"\n/bin/sh: <temp>/missing: No such file or directory"
+      },
+      "timeout": {
+        "requests": 0,
+        "events": [
+          "compact"
+        ],
+        "reason": "Compaction blocked by PreCompact hook: [/Users/bgd/.moss/runtimes/node/versions/22.22.2/bin/node <temp>/capture.cjs]: timed out; blocking because onFailure is \"block\""
+      },
+      "failure": {
+        "requests": 0,
+        "events": [
+          "compact"
+        ],
+        "reason": "Compaction blocked by PreCompact hook: [/Users/bgd/.moss/runtimes/node/versions/22.22.2/bin/node <temp>/capture.cjs]: failed; blocking because onFailure is \"block\"\nNOT_READY"
+      },
+      "continue": {
+        "requests": 2,
+        "events": [
+          "compact"
+        ],
+        "reason": ""
+      },
+      "httpfail": {
+        "requests": 0,
+        "events": [
+          "compact"
+        ],
+        "reason": "Compaction blocked by PreCompact hook: [http://localhost/hook]: failed; blocking because onFailure is \"block\"\nHTTP 500 from http://localhost/hook"
+      },
+      "httptimeout": {
+        "requests": 0,
+        "events": [
+          "compact"
+        ],
+        "reason": "Compaction blocked by PreCompact hook: [http://localhost/hook]: timed out; blocking because onFailure is \"block\""
+      },
+      "httpcontinue": {
+        "requests": 2,
+        "events": [
+          "compact"
+        ],
+        "reason": ""
+      }
+    },
+    "before-compactfailure": {
+      "evidence": "ev_9224f2212c2f63b5275bab61cc4eb390e9b573b1820772b1d168811680a8d684",
+      "missing": {
+        "requests": 1,
+        "events": [],
+        "reason": ""
+      },
+      "timeout": {
+        "requests": 1,
+        "events": [
+          "compact"
+        ],
+        "reason": ""
+      },
+      "failure": {
+        "requests": 1,
+        "events": [
+          "compact"
+        ],
+        "reason": ""
+      },
+      "continue": {
+        "requests": 1,
+        "events": [
+          "compact"
+        ],
+        "reason": ""
+      },
+      "httpfail": {
+        "requests": 1,
+        "events": [
+          "compact"
+        ],
+        "reason": ""
+      },
+      "httptimeout": {
+        "requests": 1,
+        "events": [
+          "compact"
+        ],
+        "reason": ""
+      },
+      "httpcontinue": {
+        "requests": 1,
+        "events": [
+          "compact"
+        ],
+        "reason": ""
+      }
+    },
+    "fixed-compactfailure": {
+      "evidence": "ev_6dd7228b682d7b418ac3a21bdf493b54fb99aa987be27d27ecdc4a133781f645",
+      "missing": {
+        "requests": 0,
+        "events": [],
+        "reason": "Compaction blocked by PreCompact hook: [<temp>/missing]: failed; blocking because onFailure is \"block\"\n/bin/sh: <temp>/missing: No such file or directory"
+      },
+      "timeout": {
+        "requests": 0,
+        "events": [
+          "compact"
+        ],
+        "reason": "Compaction blocked by PreCompact hook: [/Users/bgd/.moss/runtimes/node/versions/22.22.2/bin/node <temp>/capture.cjs]: timed out; blocking because onFailure is \"block\""
+      },
+      "failure": {
+        "requests": 0,
+        "events": [
+          "compact"
+        ],
+        "reason": "Compaction blocked by PreCompact hook: [/Users/bgd/.moss/runtimes/node/versions/22.22.2/bin/node <temp>/capture.cjs]: failed; blocking because onFailure is \"block\"\nNOT_READY"
+      },
+      "continue": {
+        "requests": 1,
+        "events": [
+          "compact"
+        ],
+        "reason": ""
+      },
+      "httpfail": {
+        "requests": 0,
+        "events": [
+          "compact"
+        ],
+        "reason": "Compaction blocked by PreCompact hook: [http://localhost/hook]: failed; blocking because onFailure is \"block\"\nHTTP 500 from http://localhost/hook"
+      },
+      "httptimeout": {
+        "requests": 0,
+        "events": [
+          "compact"
+        ],
+        "reason": "Compaction blocked by PreCompact hook: [http://localhost/hook]: timed out; blocking because onFailure is \"block\""
+      },
+      "httpcontinue": {
+        "requests": 1,
+        "events": [
+          "compact"
+        ],
+        "reason": ""
+      }
+    },
+    "guard-precompact": {
+      "evidence": "ev_085a26f23d568ac2d4ae91801d44a4b78e94891c57fe2cf2ab840b4a7e6bca66",
+      "block": {
+        "requests": 0,
+        "events": [
+          "compact"
+        ],
+        "reason": "Compaction blocked by PreCompact hook: [/Users/bgd/.moss/runtimes/node/versions/22.22.2/bin/node <temp>/capture.cjs]: NOT_READY"
+      },
+      "json": {
+        "requests": 0,
+        "events": [
+          "compact"
+        ],
+        "reason": "Compaction blocked by PreCompact hook: [/Users/bgd/.moss/runtimes/node/versions/22.22.2/bin/node <temp>/capture.cjs]: NOT_READY"
+      },
+      "failure": {
+        "requests": 1,
+        "events": [
+          "compact"
+        ],
+        "reason": ""
+      },
+      "ok": {
+        "requests": 1,
+        "events": [
+          "compact"
+        ],
+        "reason": ""
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
