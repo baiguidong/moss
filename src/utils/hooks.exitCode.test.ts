@@ -40,3 +40,19 @@ test('exit 2 keeps the explicit deny reason', async () => {
   const result = await preTool('{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"specific"}}', 2)
   expect(result.find(r => r.blockingError)?.blockingError?.blockingError).toBe('specific')
 })
+
+test('malformed hook objects report a parse error while plain logs stay readable', async () => {
+  for (const text of ['{bad}', '{bad}\n{}', '{"systemMessage":"note"}\n{}']) {
+    const results = await preTool(text, 0)
+    const attachment = results.flatMap(r =>
+      r.message?.type === 'attachment' ? [r.message.attachment] : [],
+    ).find(a => a.type === 'hook_non_blocking_error')
+    if (attachment?.type !== 'hook_non_blocking_error') throw Error('Missing parse error')
+    expect(attachment.stderr).toContain('not valid JSON')
+    expect(results.some(r => r.blockingError)).toBe(false)
+  }
+  for (const text of ['plain', '{open', '{"info":"a"}\n\n{"other":1}']) {
+    const results = await preTool(text, 0)
+    expect(results.some(r => r.message?.type === 'attachment' && r.message.attachment.type === 'hook_success')).toBe(true)
+  }
+})

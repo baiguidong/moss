@@ -494,9 +494,26 @@ function parseHookOutput(stdout: string): {
     logForDebugging(errorMessage)
     return { plainText: stdout, validationError: errorMessage }
   } catch (e) {
-    logForDebugging(`Failed to parse hook output as JSON: ${e}`)
-    return { plainText: stdout }
+    if (!trimmed.endsWith('}') || isPlainHookLog(trimmed)) {
+      return { plainText: stdout }
+    }
+    const validationError = `Hook output looks like a JSON object but is not valid JSON: ${errorMessage(e)}. Use a JSON encoder to escape backslashes and quotes.`
+    logForDebugging(validationError)
+    return { plainText: stdout, validationError }
   }
+}
+
+// Several JSON log records are plain text only when none is a hook response.
+function isPlainHookLog(text: string): boolean {
+  const lines = text.split('\n').filter(line => line.trim() !== '')
+  return lines.length > 1 && lines.every(line => {
+    try {
+      const parsed = hookJSONOutputSchema().safeParse(jsonParse(line.trim()))
+      return !parsed.success || Object.keys(parsed.data).length === 0
+    } catch {
+      return false
+    }
+  })
 }
 
 function parseHttpHookOutput(body: string): {
