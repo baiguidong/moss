@@ -1,14 +1,6 @@
 import type { ScopedMcpServerConfig } from '../../services/mcp/types.js'
 import type { AgentDefinition, AgentMcpServerSpec } from './loadAgentsDir.js'
 
-export function canLoadInlineMcp(
-  source: AgentDefinition['source'],
-  hasTrust: () => boolean,
-): boolean {
-  return source === 'flagSettings' || source === 'userSettings' ||
-    source === 'policySettings' || source === 'built-in' || hasTrust()
-}
-
 export function inlineMcpEntry(
   spec: AgentMcpServerSpec,
 ): [string, ScopedMcpServerConfig] | undefined {
@@ -36,12 +28,12 @@ export function subagentMcpBlockReason(
 }
 
 export function mainAgentMcpConfigs(
-  agent: Pick<AgentDefinition, 'source' | 'mcpServers'>,
+  agent: Pick<AgentDefinition, 'source' | 'mcpServers' | 'baseDir'>,
   strict: boolean,
-  hasTrust: () => boolean,
+  hasTrust: (agent: Pick<AgentDefinition, 'source' | 'baseDir'>) => boolean,
 ): Record<string, ScopedMcpServerConfig> {
   if (strict && agent.source !== 'flagSettings') return {}
-  if (!canLoadInlineMcp(agent.source, hasTrust)) return {}
+  if (!hasTrust(agent)) return {}
   const configs = new Map<string, ScopedMcpServerConfig>()
   for (const spec of agent.mcpServers ?? []) {
     const entry = inlineMcpEntry(spec)

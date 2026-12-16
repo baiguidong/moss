@@ -14,7 +14,7 @@ import type { ToolPermissionContext } from 'src/Tool.js'
 import type { ThinkingConfig } from 'src/utils/thinking.js'
 import { assembleToolPool, filterToolsByDenyRules } from 'src/tools.js'
 import { resolveAgentTools } from '../tools/AgentTool/agentToolUtils.js'
-import { checkHasTrustDialogAccepted } from '../utils/config.js'
+import { isAgentOriginTrusted } from '../tools/AgentTool/agentTrust.js'
 import { registerFrontmatterHooks } from '../utils/hooks/registerFrontmatterHooks.js'
 import uniqBy from 'lodash-es/uniqBy.js'
 import { uniq } from 'src/utils/array.js'
@@ -662,13 +662,7 @@ export async function runHeadless(
   // Register only after resume has selected the final session ID. A main agent
   // keeps Stop as Stop, unlike an Agent tool invocation.
   const selectedAgent = options.agent && agents.find(a => a.agentType === options.agent)
-  if (
-    selectedAgent && selectedAgent.hooks &&
-    (selectedAgent.source === 'flagSettings' ||
-      selectedAgent.source === 'userSettings' ||
-      selectedAgent.source === 'policySettings' ||
-      checkHasTrustDialogAccepted())
-  ) {
+  if (selectedAgent && selectedAgent.hooks && isAgentOriginTrusted(selectedAgent)) {
     registerFrontmatterHooks(setAppState, getSessionId(), selectedAgent.hooks, `agent '${selectedAgent.agentType}'`)
   }
 

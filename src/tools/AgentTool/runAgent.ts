@@ -20,9 +20,9 @@ import {
 } from '../../services/mcp/client.js'
 import { doesEnterpriseMcpConfigExist, filterMcpServersByPolicy, getMcpConfigByName } from '../../services/mcp/config.js'
 import { getProjectMcpServerStatus } from '../../services/mcp/utils.js'
-import { checkHasTrustDialogAccepted } from '../../utils/config.js'
+import { isAgentOriginTrusted } from './agentTrust.js'
 import { isBareMode } from '../../utils/envUtils.js'
-import { canLoadInlineMcp, inlineMcpEntry, subagentMcpBlockReason } from './agentMcp.js'
+import { inlineMcpEntry, subagentMcpBlockReason } from './agentMcp.js'
 import type {
   MCPServerConnection,
   ScopedMcpServerConfig,
@@ -155,7 +155,7 @@ async function initializeAgentMcpServers(
       // These are agent-specific servers that should be cleaned up
       const entry = inlineMcpEntry(spec)
       if (!entry) continue
-      if (!canLoadInlineMcp(agentDefinition.source, checkHasTrustDialogAccepted)) {
+      if (!isAgentOriginTrusted(agentDefinition)) {
         skip('untrusted agent origin', entry[0])
         continue
       }
@@ -555,13 +555,7 @@ export async function* runAgent({
 
   // Register agent's frontmatter hooks (scoped to agent lifecycle)
   // Pass isAgent=true to convert Stop hooks to SubagentStop (since subagents trigger SubagentStop)
-  if (
-    agentDefinition.hooks &&
-    (agentDefinition.source === 'flagSettings' ||
-      agentDefinition.source === 'userSettings' ||
-      agentDefinition.source === 'policySettings' ||
-      checkHasTrustDialogAccepted())
-  ) {
+  if (agentDefinition.hooks && isAgentOriginTrusted(agentDefinition)) {
     registerFrontmatterHooks(
       rootSetAppState,
       agentId,

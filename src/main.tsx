@@ -74,6 +74,7 @@ import type { AgentColorName } from './tools/AgentTool/agentColorManager.js';
 import { getActiveAgentsFromList, getAgentDefinitionsWithOverrides, isBuiltInAgent, parseAgentsFromJson } from './tools/AgentTool/loadAgentsDir.js';
 import { parseAgentsFlag } from './tools/AgentTool/agentsFlag.js';
 import { mainAgentMcpConfigs } from './tools/AgentTool/agentMcp.js';
+import { isAgentOriginTrusted } from './tools/AgentTool/agentTrust.js';
 import { setStrictMcpConfig } from './bootstrap/state.js';
 import type { LogOption } from './types/logs.js';
 import type { Message as MessageType } from './types/message.js';
@@ -1431,7 +1432,7 @@ async function run(): Promise<CommanderCommand> {
     } = await mcpConfigPromise;
     logForDebugging(`[STARTUP] MCP configs resolved in ${mcpConfigResolvedMs}ms (awaited at +${Date.now() - mcpConfigStart}ms)`);
     if (mainThreadAgentDefinition?.mcpServers?.length && !doesEnterpriseMcpConfigExist()) {
-      const inline = mainAgentMcpConfigs(mainThreadAgentDefinition, strictMcpConfig, checkHasTrustDialogAccepted);
+      const inline = mainAgentMcpConfigs(mainThreadAgentDefinition, strictMcpConfig, isAgentOriginTrusted);
       const { allowed, blocked } = filterMcpServersByPolicy(inline);
       if (blocked.length) {
         process.stderr.write(`Warning: agent frontmatter MCP ${plural(blocked.length, 'server')} blocked by enterprise policy: ${blocked.join(', ')}\n`);

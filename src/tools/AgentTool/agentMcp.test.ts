@@ -7,7 +7,7 @@ const trusted = () => true
 const untrusted = () => false
 
 test('strict mode only keeps explicit main agent inline servers', () => {
-  const explicit = mainAgentMcpConfigs({ source: 'flagSettings', mcpServers }, true, untrusted)
+  const explicit = mainAgentMcpConfigs({ source: 'flagSettings', mcpServers }, true, trusted)
   expect(explicit).toEqual({ fixture: { ...config, scope: 'dynamic' } })
   expect(mainAgentMcpConfigs({ source: 'userSettings', mcpServers }, true, trusted)).toEqual({})
 })
