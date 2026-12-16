@@ -1,4 +1,8 @@
 import { expect, test } from 'bun:test'
+import { mkdtemp, rm, truncate, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { parseAgentsFlag } from './agentsFlag.js'
 import { parseAgentsFromJson, validateAgentsFlag } from './loadAgentsDir.js'
 
 test('agent CLI rejects invalid entries together and keeps empty prompts', () => {
@@ -18,4 +22,24 @@ test('agent CLI bounds diagnostics and strips control characters', () => {
   const error = validateAgentsFlag(defs)
   expect(error?.split('\n')).toHaveLength(21)
   expect(error).toContain('28 more')
+})
+
+test('agent files require print mode, preserve BOM JSON and validate on resume', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'agent-config-'))
+  const path = join(dir, 'agents.json')
+  const options = { print: true, resume: false }
+  try {
+    await expect(parseAgentsFlag(path, options)).rejects.toThrow('file not found')
+    await expect(parseAgentsFlag(dir, options)).rejects.toThrow('Error reading')
+    const defs = { ok: { description: 'test', prompt: '' } }
+    await writeFile(path, '\uFEFF' + JSON.stringify(defs))
+    expect(await parseAgentsFlag(path, options)).toEqual(defs)
+    await expect(parseAgentsFlag(path, { ...options, print: false })).rejects.toThrow('--print')
+    await writeFile(path, '{"bad":{}}')
+    await expect(parseAgentsFlag(path, { ...options, resume: true })).rejects.toThrow('bad.prompt')
+    await truncate(path, 256 * 1024 * 1024 + 1)
+    await expect(parseAgentsFlag(path, options)).rejects.toThrow('larger than 256 MiB')
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
 })

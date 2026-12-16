@@ -71,7 +71,8 @@ import { exitWithError, getRenderContext, renderAndRun, showSetupScreens } from 
 import { getMcpToolsCommandsAndResources, prefetchAllMcpResources } from './services/mcp/client.js';
 import { initBundledSkills } from './skills/bundled/index.js';
 import type { AgentColorName } from './tools/AgentTool/agentColorManager.js';
-import { getActiveAgentsFromList, getAgentDefinitionsWithOverrides, isBuiltInAgent, parseAgentsFromJson, validateAgentsFlag } from './tools/AgentTool/loadAgentsDir.js';
+import { getActiveAgentsFromList, getAgentDefinitionsWithOverrides, isBuiltInAgent, parseAgentsFromJson } from './tools/AgentTool/loadAgentsDir.js';
+import { parseAgentsFlag } from './tools/AgentTool/agentsFlag.js';
 import type { LogOption } from './types/logs.js';
 import type { Message as MessageType } from './types/message.js';
 import { loadConversationForResume } from './utils/conversationRecovery.js';
@@ -632,11 +633,15 @@ async function run(): Promise<CommanderCommand> {
       includeHookEvents,
       includePartialMessages
     } = options;
-    const parsedAgents = options.agents ? safeParseJSON(options.agents, false) : undefined;
-    if (options.agents && !options.resume && !options.continue) {
-      const error = validateAgentsFlag(parsedAgents);
-      if (error) {
-        process.stderr.write(`Error: Invalid --agents configuration:\n${error}\n`);
+    let parsedAgents: unknown;
+    if (options.agents) {
+      try {
+        parsedAgents = await parseAgentsFlag(options.agents, {
+          print: Boolean(options.print),
+          resume: Boolean(options.resume || options.continue)
+        });
+      } catch (error) {
+        process.stderr.write(`${String(error)}\n`);
         process.exit(1);
       }
     }
