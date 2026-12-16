@@ -1,0 +1,75 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 2967,
+      "id": "CC-248-58f950b315",
+      "version": "2.1.248",
+      "official": "Fixed hooks silently treating a stdout `{…}` object that isn't valid JSON as plain text; it's now reported as a hook error with the parse message",
+      "lines": [
+        7480
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "346-parse": {
+      "evidence": "ev_054a854ca6e2b4e5088fbd6777d2dcd3bab812ec02c233ec5d6369bd5d26daeb",
+      "broken": [],
+      "open": [
+        "OPEN_MARK"
+      ],
+      "logs": [
+        "LOG_MARK"
+      ],
+      "controls": [],
+      "plain": [
+        "PLAIN_MARK"
+      ],
+      "mixed": []
+    },
+    "before-parse": {
+      "evidence": "ev_cc60b6ff192925b75fe7d34bf4c2067763b1a53d6d4c2e9520b575ab1712eebb",
+      "broken": [
+        "BAD_MARK"
+      ],
+      "open": [
+        "OPEN_MARK"
+      ],
+      "logs": [
+        "LOG_MARK"
+      ],
+      "controls": [
+        "CONTROL_MARK"
+      ],
+      "plain": [
+        "PLAIN_MARK"
+      ],
+      "mixed": [
+        "INVALID_MARK"
+      ]
+    },
+    "fixed-parse": {
+      "evidence": "ev_38f876b82a533a43417c229bcc9e5a461f9cc67cb491baa2f0621f24c4a04680",
+      "broken": [],
+      "open": [
+        "OPEN_MARK"
+      ],
+      "logs": [
+        "LOG_MARK"
+      ],
+      "controls": [],
+      "plain": [
+        "PLAIN_MARK"
+      ],
+      "mixed": []
+    },
+    "desktop-broken": {
+      "broken": []
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
