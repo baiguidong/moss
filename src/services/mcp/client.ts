@@ -145,7 +145,7 @@ import {
   hasMcpDiscoveryButNoToken,
   wrapFetchWithStepUpDetection,
 } from './auth.js'
-import { getAllMcpConfigs, getMcpPolicyBlockReason, isMcpServerDisabled } from './config.js'
+import { getAllMcpConfigs, getMcpReconnectBlockReason, isMcpServerDisabled } from './config.js'
 import { getMcpServerHeaders } from './headersHelper.js'
 import { SdkControlClientTransport } from './SdkControlTransport.js'
 import type {
@@ -2005,7 +2005,7 @@ export async function reconnectMcpServerImpl(
   resources?: ServerResource[]
 }> {
   try {
-    const blocked = getMcpPolicyBlockReason(name, config)
+    const blocked = getMcpReconnectBlockReason(name, config)
     if (blocked) {
       return { client: { name, type: 'failed', config, error: blocked }, tools: [], commands: [] }
     }

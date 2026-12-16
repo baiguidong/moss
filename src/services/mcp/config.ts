@@ -1231,6 +1231,17 @@ export function getMcpPolicyBlockReason(
   return null
 }
 
+export function getMcpReconnectBlockReason(
+  name: string,
+  config: ScopedMcpServerConfig,
+): string | null {
+  const policy = getMcpPolicyBlockReason(name, config)
+  if (policy) return policy
+  return isMcpServerDisabled(name)
+    ? `MCP server ${name} is disabled — enable it (mcp_toggle) before reconnecting`
+    : null
+}
+
 function toggleMembership(
   list: string[],
   name: string,

@@ -210,6 +210,7 @@ import {
   filterMcpServersByPolicy,
   getMcpConfigByName,
   getMcpPolicyBlockReason,
+  getMcpReconnectBlockReason,
   isMcpServerDisabled,
   setMcpServerEnabled,
 } from 'src/services/mcp/config.js'
@@ -2768,7 +2769,7 @@ function runHeadlessStreaming(
           if (!config) {
             sendControlResponseError(message, `Server not found: ${serverName}`)
           } else {
-            const blocked = getMcpPolicyBlockReason(serverName, config)
+            const blocked = getMcpReconnectBlockReason(serverName, config)
             if (blocked) {
               sendControlResponseError(message, blocked)
               continue

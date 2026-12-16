@@ -11,8 +11,32 @@ import {
   getAllMcpConfigs,
   getMcpConfigByName,
   getMcpPolicyBlockReason,
+  getMcpReconnectBlockReason,
   parseMcpConfigFromFilePath,
 } from './config.js'
+
+test('reconnect requires an explicit enable and gives managed policy priority', () => {
+  const project = getCurrentProjectConfig()
+  const disabled = project.disabledMcpServers
+  const settings = getInitialSettings()
+  const denied = settings.deniedMcpServers
+  const config = { command: 'fixture', args: [], scope: 'local' as const }
+  try {
+    project.disabledMcpServers = ['fixture']
+    expect(getMcpReconnectBlockReason('fixture', config)).toContain('mcp_toggle')
+    expect(getMcpPolicyBlockReason('fixture', config)).toBeNull()
+    settings.deniedMcpServers = [{ serverName: 'fixture' }]
+    expect(getMcpReconnectBlockReason('fixture', config)).toContain('managed policy')
+    settings.deniedMcpServers = []
+    project.disabledMcpServers = []
+    expect(getMcpReconnectBlockReason('fixture', config)).toBeNull()
+  } finally {
+    if (disabled === undefined) delete project.disabledMcpServers
+    else project.disabledMcpServers = disabled
+    if (denied === undefined) delete settings.deniedMcpServers
+    else settings.deniedMcpServers = denied
+  }
+})
 
 test('reconnect rechecks current policy for settings servers only', () => {
   const settings = getInitialSettings()
