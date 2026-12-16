@@ -1,0 +1,340 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 85,
+      "id": "CC-89-d0e8eeebe8",
+      "version": "2.1.89",
+      "official": "Fixed PreToolUse/PostToolUse hooks to receive `file_path` as an absolute path for Write/Edit/Read tools, matching the documented behavior",
+      "lines": [
+        10775
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 123,
+      "id": "CC-90-e082e05fdb",
+      "version": "2.1.90",
+      "official": "Fixed `Edit`/`Write` failing with \"File content has changed\" when a PostToolUse format-on-save hook rewrites the file between consecutive edits",
+      "lines": [
+        10739
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 327,
+      "id": "CC-105-732a1359f4",
+      "version": "2.1.105",
+      "official": "Added PreCompact hook support: hooks can now block compaction by exiting with code 2 or returning `{\"decision\":\"block\"}`",
+      "lines": [
+        10465
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "346-filepaths": {
+      "evidence": "ev_fb7b99550e5e40a8d715bfbc5965b0db082a04201184d14a3218bff9dd946324",
+      "Read": {
+        "events": [
+          [
+            "PreToolUse",
+            "Read",
+            "fixture.txt"
+          ],
+          [
+            "PostToolUse",
+            "Read",
+            "fixture.txt"
+          ]
+        ],
+        "content": "RECEIVED_TOOL"
+      },
+      "Write": {
+        "events": [
+          [
+            "PreToolUse",
+            "Write",
+            "new.txt"
+          ],
+          [
+            "PostToolUse",
+            "Write",
+            "new.txt"
+          ]
+        ],
+        "content": "WRITTEN"
+      },
+      "Edit": {
+        "events": [
+          [
+            "PreToolUse",
+            "Read",
+            "fixture.txt"
+          ],
+          [
+            "PostToolUse",
+            "Read",
+            "fixture.txt"
+          ],
+          [
+            "PreToolUse",
+            "Edit",
+            "fixture.txt"
+          ],
+          [
+            "PostToolUse",
+            "Edit",
+            "fixture.txt"
+          ]
+        ],
+        "content": "EDITED"
+      }
+    },
+    "346-hookformat": {
+      "evidence": "ev_821c7ff56051766af8487b2905dfd864df563782062fdf66ef4bc641b4a8fefb",
+      "Write": {
+        "events": [
+          [
+            "PreToolUse",
+            "Write",
+            "new.txt"
+          ],
+          [
+            "PostToolUse",
+            "Write",
+            "new.txt"
+          ],
+          [
+            "PreToolUse",
+            "Edit",
+            "new.txt"
+          ],
+          [
+            "PostToolUse",
+            "Edit",
+            "new.txt"
+          ]
+        ],
+        "content": "DONE FORMAT FORMAT"
+      },
+      "Edit": {
+        "events": [
+          [
+            "PreToolUse",
+            "Read",
+            "fixture.txt"
+          ],
+          [
+            "PostToolUse",
+            "Read",
+            "fixture.txt"
+          ],
+          [
+            "PreToolUse",
+            "Edit",
+            "fixture.txt"
+          ],
+          [
+            "PostToolUse",
+            "Edit",
+            "fixture.txt"
+          ],
+          [
+            "PreToolUse",
+            "Edit",
+            "fixture.txt"
+          ],
+          [
+            "PostToolUse",
+            "Edit",
+            "fixture.txt"
+          ]
+        ],
+        "content": "DONE FORMAT FORMAT"
+      }
+    },
+    "346-precompact": {
+      "evidence": "ev_0eaef96c118c7db5157afd581309f25fb44aea1017710a30e6c99550ad5f86fa",
+      "block": {
+        "requests": 0,
+        "reason": "NOT_READY"
+      },
+      "json": {
+        "requests": 0,
+        "reason": "NOT_READY"
+      },
+      "failure": {
+        "requests": 2,
+        "reason": ""
+      },
+      "ok": {
+        "requests": 2,
+        "reason": ""
+      }
+    },
+    "before-filepaths": {
+      "evidence": "ev_b182089339faee85564e463bb0e7bc58b28cb8052458897b5026bc520a5f680a",
+      "Read": {
+        "events": [
+          [
+            "PreToolUse",
+            "Read",
+            "fixture.txt"
+          ],
+          [
+            "PostToolUse",
+            "Read",
+            "fixture.txt"
+          ]
+        ],
+        "content": "RECEIVED_TOOL"
+      },
+      "Write": {
+        "events": [
+          [
+            "PreToolUse",
+            "Write",
+            "new.txt"
+          ],
+          [
+            "PostToolUse",
+            "Write",
+            "new.txt"
+          ]
+        ],
+        "content": "WRITTEN"
+      },
+      "Edit": {
+        "events": [
+          [
+            "PreToolUse",
+            "Read",
+            "fixture.txt"
+          ],
+          [
+            "PostToolUse",
+            "Read",
+            "fixture.txt"
+          ],
+          [
+            "PreToolUse",
+            "Edit",
+            "fixture.txt"
+          ],
+          [
+            "PostToolUse",
+            "Edit",
+            "fixture.txt"
+          ]
+        ],
+        "content": "EDITED"
+      }
+    },
+    "before-hookformat": {
+      "evidence": "ev_76d76a47bb6f69ac316f722ecb8b90ebc5344ddfb9c5d2b8a4393be917889d4f",
+      "Write": {
+        "events": [
+          [
+            "PreToolUse",
+            "Write",
+            "new.txt"
+          ],
+          [
+            "PostToolUse",
+            "Write",
+            "new.txt"
+          ],
+          [
+            "PreToolUse",
+            "Edit",
+            "new.txt"
+          ],
+          [
+            "PostToolUse",
+            "Edit",
+            "new.txt"
+          ]
+        ],
+        "content": "DONE FORMAT FORMAT"
+      },
+      "Edit": {
+        "events": [
+          [
+            "PreToolUse",
+            "Read",
+            "fixture.txt"
+          ],
+          [
+            "PostToolUse",
+            "Read",
+            "fixture.txt"
+          ],
+          [
+            "PreToolUse",
+            "Edit",
+            "fixture.txt"
+          ],
+          [
+            "PostToolUse",
+            "Edit",
+            "fixture.txt"
+          ],
+          [
+            "PreToolUse",
+            "Edit",
+            "fixture.txt"
+          ],
+          [
+            "PostToolUse",
+            "Edit",
+            "fixture.txt"
+          ]
+        ],
+        "content": "DONE FORMAT FORMAT"
+      }
+    },
+    "before-precompact": {
+      "evidence": "ev_3cedbbae62ba16dd6d2a32acee1587bb7f0d5470f52b84eb2847c2bba907e1ad",
+      "block": {
+        "requests": 1,
+        "reason": ""
+      },
+      "json": {
+        "requests": 1,
+        "reason": ""
+      },
+      "failure": {
+        "requests": 1,
+        "reason": ""
+      },
+      "ok": {
+        "requests": 1,
+        "reason": ""
+      }
+    },
+    "fixed-precompact": {
+      "evidence": "ev_5e3dd206e256cabc3fcebe3892668dddb7a2eb263f8102ec802c40333700cd63",
+      "block": {
+        "requests": 0,
+        "reason": "NOT_READY"
+      },
+      "json": {
+        "requests": 0,
+        "reason": "NOT_READY"
+      },
+      "failure": {
+        "requests": 1,
+        "reason": ""
+      },
+      "ok": {
+        "requests": 1,
+        "reason": ""
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
