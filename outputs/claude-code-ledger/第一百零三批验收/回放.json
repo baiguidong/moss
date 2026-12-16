@@ -1,0 +1,260 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 2302,
+      "id": "CC-218-e0351a7b3d",
+      "version": "2.1.218",
+      "official": "Fixed agent frontmatter hooks running from untrusted folders: hooks now require the agent file's own folder to have accepted workspace trust",
+      "lines": [
+        8245
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "346-origins": {
+      "evidence": "ev_89b208f68719b89d536237a4320ad34fa14f862262ab9cbaf2e884e5546fa596",
+      "none": {
+        "loaded": true,
+        "events": []
+      },
+      "child": {
+        "loaded": true,
+        "events": []
+      },
+      "parent": {
+        "loaded": true,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "SubagentStop",
+          "Stop"
+        ]
+      },
+      "both": {
+        "loaded": true,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "SubagentStop",
+          "Stop"
+        ]
+      },
+      "same": {
+        "loaded": true,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "SubagentStop",
+          "Stop"
+        ]
+      }
+    },
+    "before-origins": {
+      "evidence": "ev_752eddc8461211444b5d518a45a9cd8cc45e412af708cb69fba230e77211fa4e",
+      "none": {
+        "loaded": true,
+        "events": []
+      },
+      "child": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "Stop",
+          "SubagentStop"
+        ]
+      },
+      "parent": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "Stop",
+          "SubagentStop"
+        ]
+      },
+      "both": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "Stop",
+          "SubagentStop"
+        ]
+      },
+      "same": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "SubagentStop",
+          "Stop"
+        ]
+      }
+    },
+    "fixed-origins": {
+      "evidence": "ev_9959d22cabc085a0177a84d91d7fd7877bc655286d700f22745345bc6a4e5739",
+      "none": {
+        "loaded": true,
+        "events": []
+      },
+      "child": {
+        "loaded": true,
+        "events": []
+      },
+      "parent": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "Stop",
+          "SubagentStop"
+        ]
+      },
+      "both": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "Stop",
+          "SubagentStop"
+        ]
+      },
+      "same": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "Stop",
+          "SubagentStop"
+        ]
+      }
+    },
+    "346-originmain": {
+      "evidence": "ev_09e7f4f8151d66e1c3f8a89fa2e9c2e1cd2f4a1c4dc6133f8f78147b3168f1d1",
+      "none": {
+        "loaded": true,
+        "events": []
+      },
+      "child": {
+        "loaded": true,
+        "events": []
+      },
+      "parent": {
+        "loaded": true,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "PreToolUse",
+          "PostToolUse",
+          "Stop"
+        ]
+      },
+      "both": {
+        "loaded": true,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "PreToolUse",
+          "PostToolUse",
+          "Stop"
+        ]
+      },
+      "same": {
+        "loaded": true,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "PreToolUse",
+          "PostToolUse",
+          "Stop"
+        ]
+      }
+    },
+    "fixed-originmain": {
+      "evidence": "ev_4369fe339ddf5061478cf761eeb124c57b936b3f13f84f2ad3458e17d71b46c6",
+      "none": {
+        "loaded": true,
+        "events": []
+      },
+      "child": {
+        "loaded": true,
+        "events": []
+      },
+      "parent": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "PreToolUse",
+          "PostToolUse",
+          "Stop"
+        ]
+      },
+      "both": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "PreToolUse",
+          "PostToolUse",
+          "Stop"
+        ]
+      },
+      "same": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "PreToolUse",
+          "PostToolUse",
+          "Stop"
+        ]
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
