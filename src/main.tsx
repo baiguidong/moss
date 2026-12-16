@@ -74,6 +74,7 @@ import type { AgentColorName } from './tools/AgentTool/agentColorManager.js';
 import { getActiveAgentsFromList, getAgentDefinitionsWithOverrides, isBuiltInAgent, parseAgentsFromJson } from './tools/AgentTool/loadAgentsDir.js';
 import { parseAgentsFlag } from './tools/AgentTool/agentsFlag.js';
 import { mainAgentMcpConfigs } from './tools/AgentTool/agentMcp.js';
+import { setStrictMcpConfig } from './bootstrap/state.js';
 import type { LogOption } from './types/logs.js';
 import type { Message as MessageType } from './types/message.js';
 import { loadConversationForResume } from './utils/conversationRecovery.js';
@@ -977,6 +978,7 @@ async function run(): Promise<CommanderCommand> {
 
     // Extract strict MCP config flag
     const strictMcpConfig = options.strictMcpConfig || false;
+    setStrictMcpConfig(strictMcpConfig);
 
     // Check if enterprise MCP configuration exists. When it does, only allow dynamic MCP
     // configs that contain special server types (sdk)

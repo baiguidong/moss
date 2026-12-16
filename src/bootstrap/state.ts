@@ -187,6 +187,7 @@ type State = {
   mainThreadAgentType: string | undefined
   // Remote mode
   isRemoteMode: boolean
+  strictMcpConfig: boolean
   // Direct connect server URL (for display in header)
   directConnectServerUrl: string | undefined
   // System prompt section cache state
@@ -344,6 +345,7 @@ function getInitialState(): State {
     mainThreadAgentType: undefined,
     // Remote mode
     isRemoteMode: false,
+    strictMcpConfig: false,
     // Direct connect server URL
     directConnectServerUrl: undefined,
     // System prompt section cache state
@@ -1493,6 +1495,14 @@ export function getMainThreadAgentType(): string | undefined {
 
 export function setMainThreadAgentType(agentType: string | undefined): void {
   STATE.mainThreadAgentType = agentType
+}
+
+export function getStrictMcpConfig(): boolean {
+  return STATE.strictMcpConfig
+}
+
+export function setStrictMcpConfig(value: boolean): void {
+  STATE.strictMcpConfig = value
 }
 
 export function getIsRemoteMode(): boolean {

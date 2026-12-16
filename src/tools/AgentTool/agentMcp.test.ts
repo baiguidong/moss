@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { inlineMcpEntry, mainAgentMcpConfigs } from './agentMcp.js'
+import { inlineMcpEntry, mainAgentMcpConfigs, subagentMcpBlockReason } from './agentMcp.js'
 
 const config = { command: 'fixture', args: [] }
 const mcpServers = ['disk', { fixture: config }]
@@ -10,6 +10,14 @@ test('strict mode only keeps explicit main agent inline servers', () => {
   const explicit = mainAgentMcpConfigs({ source: 'flagSettings', mcpServers }, true, untrusted)
   expect(explicit).toEqual({ fixture: { ...config, scope: 'dynamic' } })
   expect(mainAgentMcpConfigs({ source: 'userSettings', mcpServers }, true, trusted)).toEqual({})
+})
+
+test('explicit subagents are exempt only from the strict source restriction', () => {
+  expect(subagentMcpBlockReason('userSettings', true, false, false, false)).toBe('--strict-mcp-config')
+  expect(subagentMcpBlockReason('flagSettings', true, false, false, false)).toBeUndefined()
+  expect(subagentMcpBlockReason('flagSettings', true, true, false, false)).toBe('--bare')
+  expect(subagentMcpBlockReason('flagSettings', true, false, true, false)).toBe('remote mode')
+  expect(subagentMcpBlockReason('flagSettings', true, false, false, true)).toBe('enterprise MCP config')
 })
 
 test('project inline servers require trust even for headless sessions', () => {

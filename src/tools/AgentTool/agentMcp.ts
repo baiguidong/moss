@@ -22,6 +22,19 @@ export function inlineMcpEntry(
   return [name, { ...config, scope: 'dynamic' }]
 }
 
+export function subagentMcpBlockReason(
+  source: AgentDefinition['source'],
+  strict: boolean,
+  bare: boolean,
+  remote: boolean,
+  enterprise: boolean,
+): string | undefined {
+  if (strict && source !== 'flagSettings') return '--strict-mcp-config'
+  if (bare) return '--bare'
+  if (remote) return 'remote mode'
+  if (enterprise) return 'enterprise MCP config'
+}
+
 export function mainAgentMcpConfigs(
   agent: Pick<AgentDefinition, 'source' | 'mcpServers'>,
   strict: boolean,

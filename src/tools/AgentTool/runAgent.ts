@@ -3,7 +3,7 @@ import type { UUID } from 'crypto'
 import { randomUUID } from 'crypto'
 import uniqBy from 'lodash-es/uniqBy.js'
 import { logForDebugging } from 'src/utils/debug.js'
-import { getProjectRoot } from '../../bootstrap/state.js'
+import { getIsRemoteMode, getProjectRoot, getStrictMcpConfig } from '../../bootstrap/state.js'
 import { getCommand, getSkillToolCommands, hasCommand } from '../../commands.js'
 import {
   DEFAULT_AGENT_PROMPT,
@@ -18,7 +18,11 @@ import {
   connectToServer,
   fetchToolsForClient,
 } from '../../services/mcp/client.js'
-import { getMcpConfigByName } from '../../services/mcp/config.js'
+import { doesEnterpriseMcpConfigExist, filterMcpServersByPolicy, getMcpConfigByName } from '../../services/mcp/config.js'
+import { getProjectMcpServerStatus } from '../../services/mcp/utils.js'
+import { checkHasTrustDialogAccepted } from '../../utils/config.js'
+import { isBareMode } from '../../utils/envUtils.js'
+import { canLoadInlineMcp, inlineMcpEntry, subagentMcpBlockReason } from './agentMcp.js'
 import type {
   MCPServerConnection,
   ScopedMcpServerConfig,
@@ -90,6 +94,7 @@ import { type AgentDefinition, isBuiltInAgent } from './loadAgentsDir.js'
 async function initializeAgentMcpServers(
   agentDefinition: AgentDefinition,
   parentClients: MCPServerConnection[],
+  notify: ToolUseContext['addNotification'],
 ): Promise<{
   clients: MCPServerConnection[]
   tools: Tools
@@ -110,7 +115,21 @@ async function initializeAgentMcpServers(
   const newlyCreatedClients: MCPServerConnection[] = []
   const agentTools: Tool[] = []
 
+  const strict = getStrictMcpConfig()
+  const block = subagentMcpBlockReason(
+    agentDefinition.source, strict, isBareMode(), getIsRemoteMode(), doesEnterpriseMcpConfigExist(),
+  )
+  const blocked = new Map<string, string[]>()
+  function skip(reason: string, name: string) {
+    const names = blocked.get(reason) ?? []
+    names.push(name)
+    blocked.set(reason, names)
+  }
   for (const spec of agentDefinition.mcpServers) {
+    if (block) {
+      skip(block, typeof spec === 'string' ? spec : Object.keys(spec).join(', '))
+      continue
+    }
     let config: ScopedMcpServerConfig | null = null
     let name: string
     let isNewlyCreated = false
@@ -119,6 +138,10 @@ async function initializeAgentMcpServers(
       // Reference by name - look up in existing MCP configs
       // This uses the memoized connectToServer, so we may get a shared client
       name = spec
+      if (strict) {
+        skip('--strict-mcp-config', name)
+        continue
+      }
       config = getMcpConfigByName(spec)
       if (!config) {
         logForDebugging(
@@ -130,21 +153,24 @@ async function initializeAgentMcpServers(
     } else {
       // Inline definition as { [name]: config }
       // These are agent-specific servers that should be cleaned up
-      const entries = Object.entries(spec)
-      if (entries.length !== 1) {
-        logForDebugging(
-          `[Agent: ${agentDefinition.agentType}] Invalid MCP server spec: expected exactly one key`,
-          { level: 'warn' },
-        )
+      const entry = inlineMcpEntry(spec)
+      if (!entry) continue
+      if (!canLoadInlineMcp(agentDefinition.source, checkHasTrustDialogAccepted)) {
+        skip('untrusted agent origin', entry[0])
         continue
       }
-      const [serverName, serverConfig] = entries[0]!
-      name = serverName
-      config = {
-        ...serverConfig,
-        scope: 'dynamic' as const,
-      } as ScopedMcpServerConfig
+      name = entry[0]
+      config = entry[1]
       isNewlyCreated = true
+    }
+
+    if (filterMcpServersByPolicy({ [name]: config }).blocked.length) {
+      skip('managed settings MCP policy', name)
+      continue
+    }
+    if (config.scope === 'project' && getProjectMcpServerStatus(name) !== 'approved') {
+      skip('missing project approval', name)
+      continue
     }
 
     // Connect to the server
@@ -167,6 +193,12 @@ async function initializeAgentMcpServers(
         { level: 'warn' },
       )
     }
+  }
+
+  for (const [reason, names] of blocked) {
+    const text = `[Agent: ${agentDefinition.agentType}] MCP servers blocked by ${reason}: ${names.join(', ')}`
+    logForDebugging(text, { level: 'warn' })
+    notify?.({ key: `agent-mcp-${agentDefinition.agentType}-${reason}`, text, priority: 'immediate' })
   }
 
   // Create cleanup function for agent-specific servers
@@ -612,6 +644,7 @@ export async function* runAgent({
   } = await initializeAgentMcpServers(
     channelToolAllowlist ? { ...agentDefinition, mcpServers: [] } : agentDefinition,
     toolUseContext.options.mcpClients,
+    toolUseContext.addNotification,
   )
 
   // Merge agent MCP tools with resolved agent tools, deduplicating by name.
