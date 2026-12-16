@@ -77,6 +77,18 @@ describe('agent permission constraints', () => {
     })
   })
 
+  test('main agent tool restrictions apply to the final tool pool', () => {
+    const pool = [BashTool, WebSearchTool, { ...WebSearchTool, name: 'mcp__late__read' }]
+    const resolve = (tools?: string[], disallowedTools?: string[]) =>
+      resolveAgentTools({ source: 'flagSettings', tools, disallowedTools }, pool, false, true)
+        .resolvedTools.map(tool => tool.name)
+    expect(resolve([])).toEqual([])
+    expect(resolve(['Bash'])).toEqual(['Bash'])
+    expect(resolve(['Bash'], ['Bash'])).toEqual([])
+    expect(resolve(['*'], ['mcp__late__read'])).toEqual(['Bash', 'WebSearch'])
+    expect(resolve()).toEqual(['Bash', 'WebSearch', 'mcp__late__read'])
+  })
+
   test('verification exposes only its explicit built-in tool allowlist', () => {
     const resolved = resolveAgentTools(
       VERIFICATION_AGENT,

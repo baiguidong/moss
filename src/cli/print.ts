@@ -13,6 +13,7 @@ import { installStreamJsonStdoutGuard } from 'src/utils/streamJsonStdoutGuard.js
 import type { ToolPermissionContext } from 'src/Tool.js'
 import type { ThinkingConfig } from 'src/utils/thinking.js'
 import { assembleToolPool, filterToolsByDenyRules } from 'src/tools.js'
+import { resolveAgentTools } from '../tools/AgentTool/agentToolUtils.js'
 import uniqBy from 'lodash-es/uniqBy.js'
 import { uniq } from 'src/utils/array.js'
 import { mergeAndFilterTools } from 'src/utils/toolPool.js'
@@ -1440,7 +1441,12 @@ function runHeadlessStreaming(
         allTools = [...allTools, syntheticOutputResult.tool]
       }
     }
-    return allTools
+    // Apply the main agent's restrictions after merging late SDK and MCP tools.
+    const agentType = getMainThreadAgentType()
+    const mainAgent = agentType && agents.find(agent => agent.agentType === agentType)
+    return mainAgent
+      ? resolveAgentTools(mainAgent, allTools, false, true).resolvedTools
+      : allTools
   }
 
   // Helper to apply MCP server changes - used by both mcp_set_servers control message
