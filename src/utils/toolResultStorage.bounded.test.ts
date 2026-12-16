@@ -82,7 +82,45 @@ test('oversized hook output is persisted with a bounded model preview', () => is
   expect(modelContent).toContain('Preview (first 2000 characters):')
   expect(modelContent).not.toContain(content)
   const files = await readdir(join(root, 'fixture-session', 'tool-results'))
-  expect(files.some(file => file.startsWith('hook-UserPromptSubmit-hook-use'))).toBe(true)
+  expect(files[0]).toMatch(/^hook-hook-use-UserPromptSubmit-[a-f0-9]{32}-additionalContext\.txt$/)
+  expect(await readFile(join(root, 'fixture-session', 'tool-results', files[0]!), 'utf8')).toBe(content)
+}))
+
+test('hooks on one call retain distinct context and only reuse matching snapshots', () => isolated(async root => {
+  const dir = join(root, 'fixture-session', 'tool-results')
+  const prefix = '文'.repeat(10_000)
+  const save = (text: string) => persistLargeHookOutput(text, 'PreToolUse', 'call')
+  expect(await save(prefix)).toBe(prefix)
+  const [a, b, replay] = await Promise.all([save(prefix + 'a'), save(prefix + 'b'), save(prefix + 'a')])
+  expect(a).toBe(replay)
+  expect(a).not.toBe(b)
+  expect(await readdir(dir)).toHaveLength(2)
+  const pathFor = (message: string) => message.match(/Full output saved to: (.+)/)![1]!
+  expect(await readFile(pathFor(a), 'utf8')).toBe(prefix + 'a')
+  expect(await readFile(pathFor(b), 'utf8')).toBe(prefix + 'b')
+  await writeFile(pathFor(a), 'changed')
+  const restored = await save(prefix + 'a')
+  expect(await readFile(pathFor(restored), 'utf8')).toBe(prefix + 'a')
+  expect(await readFile(pathFor(a), 'utf8')).toBe('changed')
+  const stdout = await persistLargeHookOutput(prefix + 'b', 'PreToolUse', 'call', { source: 'stdout' })
+  expect(pathFor(stdout)).not.toBe(pathFor(b))
+}))
+
+test('partial hook outputs use fresh paths and disclose truncation', () => isolated(async root => {
+  const save = () => persistLargeHookOutput('文'.repeat(10_001), 'PostToolUse', 'call', { maxBytes: 7000 })
+  const first = await save()
+  expect(first).toContain('partial snapshot')
+  expect(first).not.toContain('Full output saved')
+  expect(await save()).not.toBe(first)
+  expect(await readdir(join(root, 'fixture-session', 'tool-results'))).toHaveLength(2)
+}))
+
+test('hook output storage failure keeps a bounded preview', () => isolated(async root => {
+  await writeFile(join(root, 'fixture-session'), 'blocked')
+  const result = await persistLargeHookOutput('a'.repeat(10_001), 'PreToolUse', 'call')
+  expect(result).toContain('could not be saved')
+  expect(result).toContain('a'.repeat(2000))
+  expect(result).not.toContain('a'.repeat(2001))
 }))
 
 test('Bash and PowerShell adapters retain snapshot completeness in model-facing results', async () => {

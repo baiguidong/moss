@@ -13,6 +13,8 @@ export function utf8Prefix(text: string, maxBytes: number): string {
 }
 
 const publications = new Map<string, Promise<unknown>>()
+export class SnapshotMismatchError extends Error {}
+
 export function persistBoundedOutput(
   filepath: string,
   source: { text: string } | { file: string },
@@ -93,7 +95,7 @@ async function writeSnapshot(
       const existing = await open(filepath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
       try {
         const stat = await existing.stat()
-        if (!stat.isFile() || stat.nlink !== 1 || stat.size !== storedBytes) throw new Error('Existing tool output is not a matching snapshot')
+        if (!stat.isFile() || stat.nlink !== 1 || stat.size !== storedBytes) throw new SnapshotMismatchError('Existing tool output is not a matching snapshot')
         const existingHash = createHash('sha256'), buffer = Buffer.alloc(64 * 1024)
         let offset = 0
         while (offset < storedBytes) {
@@ -102,7 +104,7 @@ async function writeSnapshot(
           if (!bytesRead) break
           existingHash.update(buffer.subarray(0, bytesRead)); offset += bytesRead
         }
-        if (offset !== storedBytes || existingHash.digest('hex') !== digest) throw new Error('Existing tool output has different content')
+        if (offset !== storedBytes || existingHash.digest('hex') !== digest) throw new SnapshotMismatchError('Existing tool output has different content')
       } finally { await existing.close() }
     }
     return { originalBytes, storedBytes, truncated: storedBytes < originalBytes || sourceChanged, sourceChanged }

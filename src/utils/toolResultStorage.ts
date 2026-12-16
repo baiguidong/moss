@@ -4,7 +4,7 @@
 
 import type { ToolResultBlockParam } from '@anthropic-ai/sdk/resources/index.mjs'
 import { mkdir } from 'fs/promises'
-import { createHash } from 'node:crypto'
+import { createHash, createHmac, randomBytes } from 'node:crypto'
 import { join } from 'path'
 import {
   getOriginalCwd,
@@ -28,7 +28,7 @@ import { formatFileSize } from './format.js'
 import { logError } from './log.js'
 import { getProjectDir } from './sessionStorage.js'
 import { jsonStringify } from './slowOperations.js'
-import { persistBoundedOutput, utf8Prefix } from './boundedToolOutput.js'
+import { persistBoundedOutput, SnapshotMismatchError, utf8Prefix } from './boundedToolOutput.js'
 
 // Subdirectory name for tool results within a session
 export const TOOL_RESULTS_SUBDIR = 'tool-results'
@@ -101,6 +101,7 @@ export type PersistedToolResult = {
 // Error result when persistence fails
 export type PersistToolResultError = {
   error: string
+  snapshotMismatch?: boolean
 }
 
 /**
@@ -125,6 +126,16 @@ export const PREVIEW_SIZE_BYTES = 2000
 
 /** Hook output is kept out of the prompt once it exceeds this limit. */
 export const MAX_HOOK_OUTPUT_LENGTH = 10_000
+const hookOutputKey = randomBytes(16)
+
+function hookOutputDigest(content: string, id: string, source: string) {
+  const digest = createHmac('sha256', hookOutputKey).update(`${id}\0${source}\0`)
+  const chunk = 4 * 1024 * 1024
+  for (let i = 0; i < content.length; i += chunk) {
+    digest.update(content.slice(i, i + chunk), 'utf16le')
+  }
+  return digest.digest('hex').slice(0, 32)
+}
 
 /**
  * Persist a hook's additional context when it is too large for the model
@@ -135,18 +146,28 @@ export async function persistLargeHookOutput(
   content: string,
   hookEvent: string,
   toolUseID: string,
+  { source = 'additionalContext', maxBytes = MAX_PERSISTED_TOOL_RESULT_BYTES }:
+    { source?: 'additionalContext' | 'stdout'; maxBytes?: number } = {},
 ): Promise<string> {
   if (content.length <= MAX_HOOK_OUTPUT_LENGTH) return content
 
-  const result = await persistToolResult(
-    content,
-    `hook-${hookEvent}-${toolUseID}`,
-  )
+  const id = `${toolUseID}-${hookEvent}`
+  const save = (suffix: string) =>
+    persistToolResult(content, `hook-${id}-${suffix}-${source}`, { maxBytes })
+  // Only complete snapshots can be reused by other hooks in this process.
+  const complete = Buffer.byteLength(content) <= maxBytes
+  let result = await save(complete
+    ? hookOutputDigest(content, id, source)
+    : randomBytes(16).toString('hex'))
+  if (complete && isPersistError(result) && result.snapshotMismatch) {
+    result = await save(randomBytes(16).toString('hex'))
+  }
   if (isPersistError(result)) {
     const preview = content.slice(0, PREVIEW_SIZE_BYTES)
     return `${PERSISTED_OUTPUT_TAG}\nHook output exceeded ${MAX_HOOK_OUTPUT_LENGTH} characters and could not be saved: ${result.error}\nPreview (first ${PREVIEW_SIZE_BYTES} characters):\n${preview}${content.length > PREVIEW_SIZE_BYTES ? '\n...' : ''}\n${PERSISTED_OUTPUT_CLOSING_TAG}`
   }
 
+  if (!result.storageComplete) return buildLargeToolResultMessage(result)
   return `${PERSISTED_OUTPUT_TAG}\nHook output exceeded ${MAX_HOOK_OUTPUT_LENGTH} characters. Full output saved to: ${result.filepath}\n\nPreview (first ${PREVIEW_SIZE_BYTES} characters):\n${content.slice(0, PREVIEW_SIZE_BYTES)}${content.length > PREVIEW_SIZE_BYTES ? '\n...' : ''}\n${PERSISTED_OUTPUT_CLOSING_TAG}`
 }
 
@@ -219,7 +240,10 @@ export async function persistToolResult(
     )
   } catch (error) {
     logError(toError(error))
-    return { error: getFileSystemErrorMessage(toError(error)) }
+    return {
+      error: getFileSystemErrorMessage(toError(error)),
+      ...(error instanceof SnapshotMismatchError && { snapshotMismatch: true }),
+    }
   }
 
   // Generate a preview

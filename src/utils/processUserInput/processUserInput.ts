@@ -255,6 +255,7 @@ export async function processUserInput({
                 hookResult.message.attachment.content,
                 hookResult.message.attachment.hookEvent,
                 hookResult.message.attachment.toolUseID,
+                { source: 'stdout' },
               ),
             },
           })
