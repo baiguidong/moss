@@ -356,7 +356,7 @@ export function SessionTabBar({
         <div className="flex shrink-0 items-center gap-1" role="group" aria-label="会话功能按钮">
           {sessionActions}
           {appWorkbenchAction}
-          <DropdownMenu modal={false} open={menuOpen} onOpenChange={setMenuOpen}>
+          <DropdownMenu modal={Boolean(mobileBack)} open={menuOpen} onOpenChange={setMenuOpen}>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" className={mobileBack ? 'moss-mobile-round' : 'h-8 w-8 rounded-full'} aria-label="打开会话操作" title="会话操作">
                 {transcriptCopied ? <Check className="size-3.5 text-primary" /> : <Ellipsis className="size-3.5" />}

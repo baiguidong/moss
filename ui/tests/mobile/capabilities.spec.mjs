@@ -44,8 +44,12 @@ test('系统截图可作为图片附件加入会话并写入工作区', async ({
 });
 
 test('工作区应用请求截图时可从系统选择图片并返回 PNG', async ({ mobile: page }) => {
+  await page.addInitScript(() => {
+    if (window.MediaDevices) Object.defineProperty(MediaDevices.prototype, 'getDisplayMedia', { value: undefined });
+  });
+  await page.reload();
+  await expect(button(page, '新会话')).toBeVisible();
   await page.evaluate(() => {
-    Object.defineProperty(navigator.mediaDevices, 'getDisplayMedia', { value: undefined });
     const invoke = window.agentDesktop.ipcInvoke.bind(window.agentDesktop);
     window.agentDesktop.ipcInvoke = (method, payload) => {
       if (method === 'web:interactions-list') return Promise.resolve([{ id: 'capture', kind: 'screen', input: {} }]);
