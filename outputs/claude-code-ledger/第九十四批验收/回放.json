@@ -1,0 +1,145 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 3921,
+      "id": "CC-277-4b18e0b69a",
+      "version": "2.1.277",
+      "official": "Fixed Grep and Glob reporting no matches when the search could not start because the system was out of processes, memory or file handles; they now return an error saying so",
+      "lines": [
+        6300
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "333-resource": {
+      "evidence": "ev_3a43a344179e45591ae4c6dfb3b0b5a5bf2b505efdc7ae66722868cfe6ae835b",
+      "rows": [
+        {
+          "code": "ENOMEM",
+          "syscall": "spawn rg",
+          "enabled": true,
+          "error": "RipgrepSpawnResourceError"
+        },
+        {
+          "code": "ENOMEM",
+          "syscall": "spawn rg",
+          "enabled": false
+        },
+        {
+          "code": "ENOMEM",
+          "syscall": "read",
+          "enabled": true
+        },
+        {
+          "code": "ENOMEM",
+          "syscall": "read",
+          "enabled": false
+        },
+        {
+          "code": "ENFILE",
+          "syscall": "spawn rg",
+          "enabled": true,
+          "error": "RipgrepSpawnResourceError"
+        },
+        {
+          "code": "ENFILE",
+          "syscall": "spawn rg",
+          "enabled": false
+        },
+        {
+          "code": "ENFILE",
+          "syscall": "read",
+          "enabled": true
+        },
+        {
+          "code": "ENFILE",
+          "syscall": "read",
+          "enabled": false
+        },
+        {
+          "code": "EMFILE",
+          "syscall": "spawn rg",
+          "enabled": true,
+          "error": "RipgrepSpawnResourceError"
+        },
+        {
+          "code": "EMFILE",
+          "syscall": "spawn rg",
+          "enabled": false
+        },
+        {
+          "code": "EMFILE",
+          "syscall": "read",
+          "enabled": true
+        },
+        {
+          "code": "EMFILE",
+          "syscall": "read",
+          "enabled": false
+        },
+        {
+          "code": "EAGAIN",
+          "syscall": "spawn rg",
+          "enabled": true,
+          "error": "RipgrepSpawnResourceError"
+        },
+        {
+          "code": "EAGAIN",
+          "syscall": "spawn rg",
+          "enabled": false
+        },
+        {
+          "code": "EAGAIN",
+          "syscall": "read",
+          "enabled": true
+        },
+        {
+          "code": "EAGAIN",
+          "syscall": "read",
+          "enabled": false
+        },
+        {
+          "code": "EPERM",
+          "syscall": "spawn rg",
+          "enabled": true
+        },
+        {
+          "code": "EPERM",
+          "syscall": "spawn rg",
+          "enabled": false
+        },
+        {
+          "code": "EPERM",
+          "syscall": "read",
+          "enabled": true
+        },
+        {
+          "code": "EPERM",
+          "syscall": "read",
+          "enabled": false
+        }
+      ]
+    },
+    "fixed-resource": {
+      "evidence": "ev_9c37f27c9e245fbc298e6a4f9901f579e327a331c0f9b789c2911e351f1554c2",
+      "Grep": {
+        "error": true,
+        "emfile": true
+      },
+      "Glob": {
+        "error": true,
+        "emfile": true
+      },
+      "normal": {
+        "error": false,
+        "emfile": false
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
