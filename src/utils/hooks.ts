@@ -2982,6 +2982,24 @@ export function hasBlockingResult(results: HookOutsideReplResult[]): boolean {
   return results.some(r => r.blocked)
 }
 
+export function applyOutsideHookFailurePolicy(
+  result: HookOutsideReplResult,
+  hook: { type: string; onFailure?: string },
+  signal?: AbortSignal,
+): HookOutsideReplResult {
+  if (result.succeeded || result.blocked || signal?.aborted ||
+      hook.onFailure !== 'block' || (hook.type !== 'command' && hook.type !== 'http')) {
+    return result
+  }
+  const timeout = result.output === 'Hook cancelled'
+  const detail = timeout ? '' : result.output.trim()
+  return {
+    ...result,
+    blocked: true,
+    output: `${timeout ? 'timed out' : 'failed'}; blocking because onFailure is "block"${detail ? '\n' + detail : ''}`,
+  }
+}
+
 /**
  * Execute hooks outside of the REPL (e.g. notifications, session end)
  *
@@ -3374,8 +3392,10 @@ async function executeHooksOutsideREPL({
     },
   )
 
-  // Wait for all hooks to complete and collect results
-  return await Promise.all(hookPromises)
+  const results = await Promise.all(hookPromises)
+  return results.map((result, index) =>
+    applyOutsideHookFailurePolicy(result, matchingHooks[index]!.hook, signal),
+  )
 }
 
 /**

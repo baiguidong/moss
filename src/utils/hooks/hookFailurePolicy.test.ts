@@ -1,8 +1,20 @@
 import { describe, expect, test } from 'bun:test'
 import { HookCommandSchema } from '../../schemas/hooks.js'
-import { shouldBlockHookFailure } from '../hooks.js'
+import { applyOutsideHookFailurePolicy, shouldBlockHookFailure } from '../hooks.js'
 
 describe('hook failure policy', () => {
+  test('outside hooks retain explicit refusals and parent cancellation', () => {
+    const hook = { type: 'command', onFailure: 'block' }
+    const failure = { command: 'fixture', succeeded: false, blocked: false, output: 'Hook cancelled' }
+    expect(applyOutsideHookFailurePolicy(failure, hook, AbortSignal.abort())).toBe(failure)
+    expect(applyOutsideHookFailurePolicy(failure, hook)).toMatchObject({
+      blocked: true, output: 'timed out; blocking because onFailure is "block"',
+    })
+    const denied = { ...failure, blocked: true, output: 'not ready' }
+    expect(applyOutsideHookFailurePolicy(denied, hook)).toBe(denied)
+    expect(applyOutsideHookFailurePolicy(failure, { ...hook, onFailure: 'continue' })).toBe(failure)
+  })
+
   for (const type of ['command', 'http']) {
     test(`${type} accepts continue and the existing ignore spelling`, () => {
       for (const onFailure of ['continue', 'ignore'] as const) {
