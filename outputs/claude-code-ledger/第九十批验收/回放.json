@@ -1,0 +1,735 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 1251,
+      "id": "CC-152-b37906ffeb",
+      "version": "2.1.152",
+      "official": "Fixed `cache_creation_input_tokens` reporting as 0 in transcript and result usage when the API reports cache writes only via the nested `cache_creation` breakdown",
+      "lines": [
+        9489
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 364,
+      "id": "CC-108-1acef04e05",
+      "version": "2.1.108",
+      "official": "Added `ENABLE_PROMPT_CACHING_1H` env var to opt into 1-hour prompt cache TTL on API key, Bedrock, Vertex, and Foundry (`ENABLE_PROMPT_CACHING_1H_BEDROCK` is deprecated but still honored), and `FORCE_PROMPT_CACHING_5M` to force 5-minute TTL",
+      "lines": [
+        10433
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 2793,
+      "id": "CC-243-70d538f61f",
+      "version": "2.1.243",
+      "official": "Added `promptCacheTtl` and `subagentPromptCacheTtl` settings so API-key and cloud-provider users can keep a 1-hour prompt cache on the main conversation while subagents stay at 5 minutes",
+      "lines": [
+        7617
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 803,
+      "id": "CC-129-f537b1aa4d",
+      "version": "2.1.129",
+      "official": "Fixed 1-hour prompt cache TTL being silently downgraded to 5 minutes",
+      "lines": [
+        9980
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 1631,
+      "id": "CC-181-ec58b09ff1",
+      "version": "2.1.181",
+      "official": "Fixed prompt caching not reading on custom `ANTHROPIC_BASE_URL` and on Foundry due to a per-request attestation token changing every turn",
+      "lines": [
+        8986
+      ],
+      "status": "样本一致"
+    }
+  ],
+  "sessions": {
+    "346-usage": {
+      "evidence": "ev_2a713b058a67a627281fa1c56b849ed081204b8bb152683e7fd9f8aacfdd2faf",
+      "nested": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "zero": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "flat": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 700,
+        "transcript": [
+          700
+        ]
+      },
+      "both": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 700,
+        "transcript": [
+          700
+        ]
+      },
+      "custom": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "ttl": {
+        "ttl": [
+          "1h",
+          "1h",
+          "1h"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "off": {
+        "ttl": [],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      }
+    },
+    "moss-usage": {
+      "evidence": "ev_de8d7242448300013c9935d18fa35bab01fdee6e7c3eb7c5982fd3be4367a6d3",
+      "nested": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "zero": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "flat": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 700,
+        "transcript": [
+          700
+        ]
+      },
+      "both": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 700,
+        "transcript": [
+          700
+        ]
+      },
+      "custom": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "ttl": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "off": {
+        "ttl": [],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      }
+    },
+    "fixed-usage": {
+      "evidence": "ev_6cad91f257171e2b4432a0e0aee425ad9aa155065f809867fff692eeabbe1fbb",
+      "nested": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "zero": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "flat": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 700,
+        "transcript": [
+          700
+        ]
+      },
+      "both": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 700,
+        "transcript": [
+          700
+        ]
+      },
+      "custom": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "ttl": {
+        "ttl": [
+          "1h",
+          "1h",
+          "1h"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "off": {
+        "ttl": [],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      }
+    },
+    "346-ttl": {
+      "evidence": "ev_3b18e38c54fd83ac078c9bf0f47ff44911f7ffc7d586a4037ce1df0dd9342991",
+      "setting": {
+        "ttl": [
+          "1h",
+          "1h",
+          "1h"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "subOnly": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "env": {
+        "ttl": [
+          "1h",
+          "1h",
+          "1h"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "short": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "force": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "disabled": {
+        "ttl": [],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "invalid": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "msg": {
+        "ttl": [
+          "5m",
+          "1h",
+          "1h"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "custom": {
+        "ttl": [
+          "1h",
+          "1h",
+          "1h"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "optOut": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      }
+    },
+    "before-ttl": {
+      "evidence": "ev_d85d831e6f359432c395a50ea5401ce6905e28f6a4ce75c167a5cb826f3b54e3",
+      "setting": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "subOnly": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "env": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "short": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "force": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "disabled": {
+        "ttl": [],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "invalid": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "msg": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "custom": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "optOut": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      }
+    },
+    "fixed-ttl": {
+      "evidence": "ev_31f33b5847979890ec8c9c2bfd19fcf3c8c8a61ebe10e3fa19e6b53ed990eff5",
+      "setting": {
+        "ttl": [
+          "1h",
+          "1h",
+          "1h"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "subOnly": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "env": {
+        "ttl": [
+          "1h",
+          "1h",
+          "1h"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "short": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "force": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "disabled": {
+        "ttl": [],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "invalid": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "msg": {
+        "ttl": [
+          "5m",
+          "1h",
+          "1h"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "custom": {
+        "ttl": [
+          "1h",
+          "1h",
+          "1h"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      },
+      "optOut": {
+        "ttl": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "attestation": false,
+        "result": 2565,
+        "transcript": [
+          2565
+        ]
+      }
+    },
+    "346-childTTL": {
+      "evidence": "ev_f431157dc265bd5611ab24a370fc876f2db3db0e451625db52e4b1c23fc63012",
+      "longMain": {
+        "main": [
+          "1h",
+          "1h",
+          "1h"
+        ],
+        "child": [
+          "5m",
+          "5m",
+          "5m"
+        ]
+      },
+      "longChild": {
+        "main": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "child": [
+          "1h",
+          "1h",
+          "1h"
+        ]
+      }
+    },
+    "fixed-childTTL": {
+      "evidence": "ev_6857e2484734627e74aa14a7cc8e6c411b539beb5f65b4f95be2538736fb5a44",
+      "longMain": {
+        "main": [
+          "1h",
+          "1h",
+          "1h"
+        ],
+        "child": [
+          "5m",
+          "5m",
+          "5m"
+        ]
+      },
+      "longChild": {
+        "main": [
+          "5m",
+          "5m",
+          "5m"
+        ],
+        "child": [
+          "1h",
+          "1h",
+          "1h"
+        ]
+      }
+    },
+    "desktop-setting": {
+      "setting": {
+        "ttl": [
+          "1h",
+          "1h",
+          "1h"
+        ],
+        "attestation": false,
+        "result": null,
+        "transcript": [
+          2565
+        ]
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
