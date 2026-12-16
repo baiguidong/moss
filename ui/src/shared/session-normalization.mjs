@@ -22,3 +22,12 @@ export function normalizeToolDisplayMode(value, legacyAutoCollapse = null) {
   }
   return null;
 }
+
+export function normalizeSessionSlashPrompt(value) {
+  const prompt = typeof value === 'string' ? value.trim() : '';
+  const match = /^\/(compact|review|code-review|init)(?:\s+([\s\S]+))?$/i.exec(prompt);
+  if (!match) return null;
+  const command = match[1].toLowerCase();
+  const name = command === 'code-review' ? 'review' : command;
+  return match[2] ? `/${name} ${match[2]}` : `/${name}`;
+}

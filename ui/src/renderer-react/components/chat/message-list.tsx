@@ -119,6 +119,7 @@ export function buildRenderModel(messages: TranscriptRenderMessage[]) {
   const childToolCallsByParent = new Map<string, ToolUseRenderMessage[]>();
   const toolUseIds = new Set<string>();
   let latestCopyMessageId: string | undefined;
+  let latestShareReplyId: string | undefined;
   let activeToolGroup: Extract<RenderItem, { kind: "tool_group" }> | null = null;
 
   const beginToolGroup = (id: string, mergeable: boolean) => {
@@ -223,11 +224,12 @@ export function buildRenderModel(messages: TranscriptRenderMessage[]) {
     activeToolGroup = null;
     if (message.type === "assistant_text" && message.content.trim()) {
       latestCopyMessageId = message.id;
+      if (!message.diagnostic && !message.streaming) latestShareReplyId = message.id;
     }
     renderItems.push({ kind: "message", message });
   }
 
-  return { renderItems, resultMap, childToolCallsByParent, latestCopyMessageId };
+  return { renderItems, resultMap, childToolCallsByParent, latestCopyMessageId, latestShareReplyId };
 }
 
 function useMessageListModel(
@@ -632,7 +634,7 @@ export const VirtualMessageList = React.forwardRef<
   },
   ref,
 ) {
-  const { renderItems, resultMap, childToolCallsByParent, latestCopyMessageId, outputFilesByMessage } = useMessageListModel(messages, sessionId, agentMode, workspace, loading);
+  const { renderItems, resultMap, childToolCallsByParent, latestCopyMessageId, latestShareReplyId, outputFilesByMessage } = useMessageListModel(messages, sessionId, agentMode, workspace, loading);
   const virtuosoRef = React.useRef<VirtuosoHandle | null>(null);
   const atBottomRef = React.useRef(true);
   const contentCharacters = React.useMemo(
@@ -684,10 +686,8 @@ export const VirtualMessageList = React.forwardRef<
     const byItem = new Map<string, string>();
     let currentTurn: string | undefined;
     let lastReplyActionIndex = -1;
-    let lastShareActionIndex = -1;
     for (const [index, item] of renderItems.entries()) {
       if (item.kind === "message" && item.message.type === "system" && item.message.variant === "interrupted") continue;
-      lastShareActionIndex = index;
       if (item.kind === "message" && item.message.type === "system" && item.message.variant === "local_command") continue;
       lastReplyActionIndex = index;
       if (item.kind === "message" && item.message.type === "user_text") currentTurn = item.message.turnId || item.message.id;
@@ -698,7 +698,7 @@ export const VirtualMessageList = React.forwardRef<
       const reply = item.kind === "message" && item.message.type === "assistant_text" ? item.message : turns.get(turnId)?.reply;
       turns.set(turnId, { lastId: id, reply });
     }
-    return { turns, byItem, lastReplyActionIndex, lastShareActionIndex };
+    return { turns, byItem, lastReplyActionIndex };
   }, [renderItems]);
 
   const conversationNavigationItems = React.useMemo(() => buildConversationNavigationItems(
@@ -909,7 +909,7 @@ export const VirtualMessageList = React.forwardRef<
           const detachedReply = turn?.lastId === id && turn.reply?.id !== id ? turn.reply : undefined;
           const reply = detachedReply || (item.kind === "message" && item.message.type === "assistant_text" ? item.message : undefined);
           const replyActions = index === turnLayout.lastReplyActionIndex && reply?.content.trim() ? latestMessageActions : undefined;
-          const shareAction = index === turnLayout.lastShareActionIndex ? sessionShareAction : undefined;
+          const shareAction = reply && reply.id === latestShareReplyId ? sessionShareAction : undefined;
           const actions = (replyActions || shareAction) && <>{replyActions}{shareAction}</>;
           const renderedMessage = renderTranscriptItem(
             item,
@@ -957,9 +957,6 @@ export const VirtualMessageList = React.forwardRef<
               </div>
             )}
             {!reply && turnChange && <TurnChangeCard sessionId={sessionId!} {...turnChange} />}
-            {!reply && shareAction && (
-              <div className="assistant-message-actions flex pl-[var(--assistant-content-inset,36px)]">{shareAction}</div>
-            )}
           </div>
           );
         }}
@@ -1065,7 +1062,7 @@ export const MessageListPane = React.forwardRef<
       {longConversation && (!atTop || !atBottom) ? (
         <div
           className="absolute bottom-4 z-30 flex flex-col items-center gap-2"
-          style={{ right: "max(0.75rem, calc((100% - 1200px) / 2))" }}
+          style={{ right: "var(--chat-scroll-button-inset, max(0.75rem, calc((100% - 1200px) / 2 + 0.75rem)))" }}
         >
           {!atTop ? (
             <button

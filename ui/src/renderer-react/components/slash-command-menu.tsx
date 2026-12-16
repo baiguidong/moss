@@ -3,76 +3,39 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-const SLASH_COMMANDS = [
-  { name: "/clear", description: "清除对话历史" },
-  { name: "/compact", description: "压缩对话上下文" },
-  { name: "/model", description: "切换模型", args: "model" },
-  { name: "/help", description: "显示帮助信息" },
-  { name: "/cost", description: "查看当前会话费用" },
-  { name: "/memory", description: "管理记忆" },
-  { name: "/status", description: "查看当前状态" },
-  { name: "/review", description: "代码审查" },
-  { name: "/btw", description: "快速提问" },
-  { name: "/skills", description: "管理技能" },
-  { name: "/init", description: "初始化项目" },
-  { name: "/tasks", description: "管理任务列表" },
-];
+export type SlashCommand = { name: string; description: string };
 
-const MODEL_OPTIONS = [
-  { value: "sonnet", label: "Sonnet", description: "快速、平衡" },
-  { value: "opus", label: "Opus", description: "最强推理" },
-  { value: "haiku", label: "Haiku", description: "最快、最轻" },
-  { value: "sonnet-4-6", label: "Sonnet 4.6", description: "最新 Sonnet" },
-  { value: "opus-4-6", label: "Opus 4.6", description: "最新 Opus" },
-];
+export const unavailableComposerCommands = new Set([
+  "/clear", "/reset", "/new", "/model", "/help", "/cost", "/memory",
+  "/status", "/skills", "/tasks", "/bashes", "/btw",
+]);
 
-const COMMANDS_WITH_ARGS: Record<string, { name: string; description: string; args: string; optionList: { value: string; label: string; description: string }[] }> = {
-  model: {
-    name: "/model",
-    description: "切换模型",
-    args: "model",
-    optionList: MODEL_OPTIONS,
-  },
-};
+export function filterSlashCommands(commands: SlashCommand[], filter: string) {
+  const query = filter.toLowerCase().slice(1);
+  return commands.filter(command =>
+    command.name.toLowerCase().startsWith("/" + query) ||
+    command.description.toLowerCase().includes(query)
+  );
+}
 
 export function SlashCommandMenu({
-  filter,
-  commands = SLASH_COMMANDS,
+  commands,
   onSelect,
   selectedIndex,
-  onSetSelectedIndex,
 }: {
-  filter: string;
-  commands?: Array<{name:string;description:string}>;
+  commands: SlashCommand[];
   onSelect: (command: string) => void;
   selectedIndex: number;
-  onSetSelectedIndex: (index: number) => void;
 }) {
-  const filtered = React.useMemo(() => {
-    if (!filter.startsWith("/")) return [];
-    const query = filter.toLowerCase().slice(1);
-    return commands.filter(
-      (cmd) =>
-        cmd.name.toLowerCase().startsWith("/" + query) ||
-        cmd.description.toLowerCase().includes(query)
-    );
-  }, [filter, commands]);
-
-  React.useEffect(() => {
-    onSetSelectedIndex(0);
-  }, [filter, onSetSelectedIndex]);
-
   const selectedRef = React.useRef<HTMLButtonElement | null>(null);
   React.useEffect(() => {
     selectedRef.current?.scrollIntoView({ block: "nearest" });
   }, [selectedIndex]);
 
-  if (filtered.length === 0) return null;
-
   return (
     <div className="absolute bottom-full left-0 right-0 mb-1 overflow-hidden rounded-xl border border-border/70 bg-card/95 shadow-[0_8px_30px_-8px_rgba(0,0,0,0.5)] backdrop-blur">
       <div className="max-h-60 overflow-y-auto py-1">
-        {filtered.map((cmd, i) => (
+        {commands.map((cmd, i) => (
           <button
             key={cmd.name}
             ref={i === selectedIndex ? selectedRef : null}
@@ -87,58 +50,6 @@ export function SlashCommandMenu({
           >
             <span className="min-w-[80px] font-mono text-xs text-primary">{cmd.name}</span>
             <span className="text-xs">{cmd.description}</span>
-            {COMMANDS_WITH_ARGS[cmd.name.slice(1)] && (
-              <span className="ml-auto text-[10px] text-muted-foreground/60">&lt;{COMMANDS_WITH_ARGS[cmd.name.slice(1)].args}&gt;</span>
-            )}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export function SlashCommandSubMenu({
-  commandName,
-  onSelect,
-  selectedIndex,
-  onSetSelectedIndex,
-}: {
-  commandName: string;
-  onSelect: (value: string) => void;
-  selectedIndex: number;
-  onSetSelectedIndex: (index: number) => void;
-}) {
-  const cmdKey = commandName.startsWith("/") ? commandName.slice(1) : commandName;
-  const cmd = COMMANDS_WITH_ARGS[cmdKey];
-
-  React.useEffect(() => {
-    onSetSelectedIndex(0);
-  }, [onSetSelectedIndex]);
-
-  if (!cmd?.optionList) return null;
-
-  const options = cmd.optionList;
-
-  return (
-    <div className="absolute bottom-full left-0 right-0 mb-1 overflow-hidden rounded-xl border border-border/70 bg-card/95 shadow-[0_8px_30px_-8px_rgba(0,0,0,0.5)] backdrop-blur">
-      <div className="px-3 py-2 text-xs font-medium text-muted-foreground">
-        {cmd.name} — 选择参数：
-      </div>
-      <div className="max-h-52 overflow-y-auto pb-1">
-        {options.map((opt, i) => (
-          <button
-            key={opt.value}
-            type="button"
-            className={cn(
-              "flex w-full items-center gap-3 px-3 py-2 text-left transition-colors",
-              i === selectedIndex
-                ? "bg-primary/10 text-foreground"
-                : "text-muted-foreground hover:bg-muted/40 hover:text-foreground"
-            )}
-            onClick={() => onSelect(opt.value)}
-          >
-            <span className="min-w-[60px] font-mono text-xs text-primary">{opt.value}</span>
-            <span className="text-xs">{opt.description}</span>
           </button>
         ))}
       </div>
@@ -147,16 +58,5 @@ export function SlashCommandSubMenu({
 }
 
 export function getSlashCommandFilter(text: string, cursorPos: number): string | null {
-  const lineBeforeCursor = text.slice(0, cursorPos);
-  const lines = lineBeforeCursor.split("\n");
-  const lastLine = lines[lines.length - 1];
-
-  if (!lastLine.startsWith("/")) return null;
-
-  const hasSpace = lastLine.includes(" ");
-  if (hasSpace) return null;
-
-  return lastLine;
+  return /^\/\S*$/.test(text) && cursorPos === text.length ? text : null;
 }
-
-export { SLASH_COMMANDS, COMMANDS_WITH_ARGS };

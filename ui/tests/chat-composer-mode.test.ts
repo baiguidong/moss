@@ -1,5 +1,15 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
+import { normalizeSessionSlashPrompt } from '../src/shared/session-normalization.mjs';
+
+test('runtime slash commands keep a leading slash and their own arguments', () => {
+  expect(normalizeSessionSlashPrompt('/review HEAD~1..HEAD')).toBe('/review HEAD~1..HEAD');
+  expect(normalizeSessionSlashPrompt(' /CODE-REVIEW\t src/widget.ts ')).toBe('/review src/widget.ts');
+  expect(normalizeSessionSlashPrompt('/init')).toBe('/init');
+  expect(normalizeSessionSlashPrompt('/compact 保留接口决定\n和验证结果')).toBe('/compact 保留接口决定\n和验证结果');
+  expect(normalizeSessionSlashPrompt('/compactness')).toBeNull();
+  expect(normalizeSessionSlashPrompt('How does /compact work?')).toBeNull();
+});
 
 const source = readFileSync(new URL('../src/renderer-react/components/chat-area.tsx', import.meta.url), 'utf8');
 const appSource = readFileSync(new URL('../src/renderer-react/App.tsx', import.meta.url), 'utf8');

@@ -77,7 +77,7 @@ import { MessageListPane, type VirtualMessageListHandle } from "@/components/cha
 import { ForkSessionButton } from "@/components/chat/fork-session-button";
 import { ShareSessionButton } from "@/components/chat/share-session-button";
 import { SessionInteractions, SideQuestionPanel } from '@/components/chat/session-interactions';
-import { composerDelivery, type SendInteraction, type SessionInteraction } from '@/lib/session-interactions';
+import type { SendInteraction, SessionInteraction } from '@/lib/session-interactions';
 import {
   ToolDisplaySettingsProvider,
   type ToolDisplayMode,
@@ -97,6 +97,7 @@ import { PermissionModeSelector } from "@/components/permission-mode-selector";
 import { SessionTerminalActions } from "./session-terminal-actions";
 import { SessionEffortSelector } from "@/components/session-effort-selector";
 import { SessionRecap } from "./chat/session-recap";
+import { cleanIpcErrorMessage } from '@/lib/app-notifications';
 import { SessionHistoryNotices } from "./chat/session-history-notices";
 import { AnswerBookmarksButton, AnswerBookmarksProvider } from "./chat/answer-bookmarks";
 import { SessionChangesButton } from "./chat/session-changes";
@@ -137,7 +138,7 @@ import '@/components/composer-panel.css';
 import { HomeResourceShortcuts, type HomeShortcutOptions } from "@/components/home-resource-shortcuts";
 import { encodeFileMention, pendingFileMention } from "@/lib/file-mention";
 import { WorkspaceSelector } from "@/components/workspace-selector";
-import { SlashCommandMenu, SlashCommandSubMenu, getSlashCommandFilter, SLASH_COMMANDS, COMMANDS_WITH_ARGS } from "@/components/slash-command-menu";
+import { SlashCommandMenu, filterSlashCommands, getSlashCommandFilter, unavailableComposerCommands, type SlashCommand } from "@/components/slash-command-menu";
 import {
   getComposerMentionTabs,
   getDefaultComposerPlaceholder,
@@ -179,8 +180,16 @@ const intentOptions: IntentOption[] = [
   },
 ];
 
-const MAIN_CHAT_CONTENT_CLASS_NAME =
-  "chat-content-gutters";
+const MAIN_CHAT_CONTENT_CLASS_NAME = "chat-content-gutters";
+
+const sessionSlashCommands: SlashCommand[] = [
+  { name: '/review', description: '审查分支改动、Git 范围、路径或拉取请求' },
+  { name: '/init', description: '生成或完善项目的 AGENTS.md' },
+  { name: '/compact', description: '压缩会话上下文，可指定摘要重点' },
+];
+const sessionSlashCommandNames = new Set([
+  ...sessionSlashCommands.map(command => command.name), '/code-review',
+]);
 
 function buildTranscriptPlainText(messages: TranscriptRenderMessage[]): string {
   const parts: string[] = [];
@@ -453,7 +462,6 @@ export function ComposerPanel({
   onStop,
   installedAssistants,
   onInteraction,
-  onAskSideQuestion,
   onRecap,
   onRunCommand,
   currentModel,
@@ -493,7 +501,7 @@ export function ComposerPanel({
   onChange: (value: string) => void;
   onComposerIntentChange: (intent: ComposerIntent) => void;
   permissionMode: PermissionMode;
-  onPermissionModeChange: (mode: PermissionMode) => void | Promise<void>;
+  onPermissionModeChange: (mode: PermissionMode) => void | Promise<boolean | void>;
   permissionModeChanging?: boolean;
   installedAssistants?: InstalledAssistant[];
   selectedAssistant?: InstalledAssistant | null;
@@ -507,7 +515,6 @@ export function ComposerPanel({
   onStop?: () => void;
   onInteraction?: SendInteraction;
   onRecap?: () => void;
-  onAskSideQuestion?: (prompt: string) => Promise<void>;
   onRunCommand?: (prompt: string) => Promise<void>;
   currentModel?: string;
   onModelChange?: (model: string) => Promise<void>;
@@ -555,7 +562,8 @@ export function ComposerPanel({
   const mobileComposer = typeof document !== 'undefined' && document.documentElement.classList.contains('moss-mobile');
   const [contextOpen, setContextOpen] = React.useState(false);
   React.useEffect(() => setContextOpen(false), [sessionId]);
-  const latestValue = React.useRef(value); latestValue.current = value;
+  const latestValue = React.useRef(value);
+  latestValue.current = value;
   const latestSelection = React.useRef(appSelection); latestSelection.current = appSelection;
   const [interactionPending, setInteractionPending] = React.useState(false);
   const interactionLock = React.useRef(false);
@@ -563,14 +571,11 @@ export function ComposerPanel({
   // The main composer always sends to the current conversation; scheduling is automatic.
   const submitDisabled =
     (!value.trim() && (plainConversation || attachments.length === 0)) || Boolean(readOnlyReason) || importingFiles || (!plainConversation && toolApps.pending) || interactionPending;
-  const [appCommands, setAppCommands] = React.useState<Array<{name:string;description:string}>>([]);
-  const slashCommands = React.useMemo(() => {
-    const recap = onRecap ? [{ name: '/recap', description: '回顾会话' }] : [];
-    return plainConversation ? recap : [...recap, ...SLASH_COMMANDS, ...appCommands.filter(item =>
-      ![...recap, ...SLASH_COMMANDS].some(command => command.name === item.name))];
-  }, [appCommands, onRecap, plainConversation]);
+  const [appCommands, setAppCommands] = React.useState<SlashCommand[]>([]);
+  const [unavailableCommand, setUnavailableCommand] = React.useState('');
+  React.useEffect(() => setUnavailableCommand(''), [sessionId, value]);
   const [slashCommandFilter, setSlashCommandFilter] = React.useState<string | null>(null);
-  const showSlashCommands = slashCommandFilter !== null;
+  const showSlashCommands = slashCommandFilter !== null && slashCommandFilter === value;
   React.useEffect(() => {
     setAppCommands([]);
     if (!sessionId || !showSlashCommands || plainConversation) return;
@@ -584,9 +589,31 @@ export function ComposerPanel({
     const timer = setInterval(refresh, 10000);
     return () => { active = false; clearInterval(timer); };
   }, [sessionId, showSlashCommands, plainConversation]);
+  const canRunSessionCommands = Boolean(sessionId && sessionAgentMode === 'local' && onRunCommand);
+  const slashCommands = React.useMemo(() => {
+    if (!showSlashCommands) return [];
+    const commands: SlashCommand[] = [];
+    if (onRecap) commands.push({ name: '/recap', description: '回顾会话' });
+    if (plainConversation) return filterSlashCommands(commands, slashCommandFilter);
+    if (canRunSessionCommands) {
+      commands.push(...sessionSlashCommands, { name: '/plan', description: '进入计划模式' });
+    }
+    const reserved = new Set(['/recap', '/plan', ...sessionSlashCommandNames, ...unavailableComposerCommands]);
+    for (const command of appCommands) {
+      const name = command.name.toLowerCase();
+      if (reserved.has(name)) continue;
+      commands.push(command);
+      reserved.add(name);
+    }
+    return filterSlashCommands(commands, slashCommandFilter);
+  }, [appCommands, canRunSessionCommands, onRecap, plainConversation, showSlashCommands, slashCommandFilter]);
   const [slashCommandIndex, setSlashCommandIndex] = React.useState(0);
-  const [subMenuCommand, setSubMenuCommand] = React.useState<string | null>(null);
-  const [subMenuIndex, setSubMenuIndex] = React.useState(0);
+  const selectedSlashIndex = Math.min(slashCommandIndex, Math.max(0, slashCommands.length - 1));
+  const selectSlashCommand = (command: string) => {
+    onChange(command + ' ');
+    setSlashCommandFilter(null);
+    setSlashCommandIndex(0);
+  };
   const [mentionFilter, setMentionFilter] = React.useState<string | null>(null);
   const [mentionIndex, setMentionIndex] = React.useState(0);
   const [mentionItems, setMentionItems] = React.useState<WorkspaceMentionItem[]>([]);
@@ -1064,31 +1091,69 @@ export function ComposerPanel({
     }
   };
 
-  const hasDeliveryExtras = Boolean(attachments.length || selectedSkills.length || selectedAgent || appSelection);
-  const delivery = !plainConversation && onInteraction ? composerDelivery({ loading, value }) : 'send';
+  const canSteer = !plainConversation && loading && Boolean(onInteraction);
   const sendLabel = '发送';
   const handleSendClick = (queue = false) => {
     if (submitDisabled || pendingImports.current > 0) return;
-    if (onRecap && value.trim().toLowerCase() === '/recap') {
+    const prompt = value.trim();
+    const command = prompt.split(/\s+/, 1)[0].toLowerCase();
+    const sessionCommand = sessionSlashCommandNames.has(command);
+    if (prompt.toLowerCase() === '/recap' && onRecap) {
       onRecap();
       onChange('');
       setSlashCommandFilter(null);
       return;
     }
-    if (!queue && delivery !== 'send' && onInteraction) {
+    const unsupported = unavailableComposerCommands.has(command)
+      || ((sessionCommand || command === '/plan') && !canRunSessionCommands) || command === '/recap';
+    if (!plainConversation && unsupported) {
+      setUnavailableCommand(command);
+      setSlashCommandFilter(null);
+      return;
+    }
+    if (!plainConversation && command === '/plan') {
+      if (loading || permissionModeChanging) {
+        setAttachmentError('请等待当前操作完成后再切换计划模式。');
+        return;
+      }
       if (interactionLock.current) return;
-      if (delivery === 'side_question' && hasDeliveryExtras) { setAttachmentError('侧问不携带附件。请打开顶部“···”中的“侧问”，当前输入会保留。'); return; }
-      const prompt = delivery === 'side_question' ? value.trim().replace(/^\/btw(?:\s|$)/i, '').trim() : value.trim();
+      const description = prompt.slice(command.length).trimStart();
+      setAttachmentError('');
+      setSlashCommandFilter(null);
+      if (permissionMode === 'plan') {
+        onChange(description);
+        return;
+      }
+      const generation = importGeneration.current;
+      interactionLock.current = true;
+      setInteractionPending(true);
+      void (async () => {
+        try {
+          const applied = await onPermissionModeChange('plan');
+          if (applied !== false && generation === importGeneration.current && latestValue.current === value) {
+            onChange(description);
+          }
+        } catch (error) {
+          if (generation === importGeneration.current) setAttachmentError(`切换计划模式失败。${cleanIpcErrorMessage(error)}`);
+        } finally {
+          if (generation === importGeneration.current) {
+            interactionLock.current = false;
+            setInteractionPending(false);
+          }
+        }
+      })();
+      return;
+    }
+    if (!queue && !sessionCommand && canSteer && onInteraction) {
+      if (interactionLock.current) return;
       if (!prompt && !attachments.length) { setAttachmentError('请输入内容。'); return; }
       interactionLock.current = true; setInteractionPending(true); setAttachmentError('');
       const generation = importGeneration.current;
       const sentAttachments = attachments, sentChoices = choices, sentSelection = appSelection;
-      const request = delivery === 'side_question' && onAskSideQuestion ? onAskSideQuestion(prompt)
-        : onInteraction(delivery, prompt, delivery === 'steer' ? { intent: composerIntent, files: attachments,
-          skills: selectedSkills, agent: selectedAgent, agentType: selectedAgent?.agentType, appSelection, workspace } : undefined);
+      const request = onInteraction('steer', prompt, { intent: composerIntent, files: attachments,
+        skills: selectedSkills, agent: selectedAgent, agentType: selectedAgent?.agentType, appSelection, workspace });
       void request.then(() => {
         if (generation !== importGeneration.current) return;
-        if (delivery === 'side_question') { if (latestValue.current === value) onChange(''); return; }
         if (attachmentsRef.current === sentAttachments) setAttachments([]);
         if (choicesRef.current === sentChoices) setChoices({ skills: [], agent: null });
         if (latestSelection.current === sentSelection) selectAppResource(null);
@@ -1284,26 +1349,13 @@ export function ComposerPanel({
     >
       {(draggingFiles || importingFiles) && <div role="status" className="px-4 pt-3 text-xs text-primary">{importingFiles ? '正在添加文件…' : '松开以添加文件'}</div>}
       {attachmentError && <div role="alert" className="px-4 pt-3 text-xs text-destructive">{attachmentError}</div>}
+      {unavailableCommand && <div role="alert" className="px-4 pt-3 text-xs text-destructive">{unavailableCommand} 快捷命令在此输入框中不可用。</div>}
       <div ref={mentionAnchorRef} className="relative">
-        {slashCommandFilter && !isHomeComposer && !subMenuCommand && (
+        {slashCommands.length > 0 && (
           <SlashCommandMenu
             commands={slashCommands}
-            filter={slashCommandFilter}
-            onSelect={(cmd) => {
-              const cmdKey = cmd.startsWith("/") ? cmd.slice(1) : cmd;
-              if (COMMANDS_WITH_ARGS[cmdKey]) {
-                setSubMenuCommand(cmdKey);
-                setSlashCommandFilter(null);
-                setSlashCommandIndex(0);
-                setSubMenuIndex(0);
-              } else {
-                onChange(cmd + " ");
-                setSlashCommandFilter(null);
-                setSlashCommandIndex(0);
-              }
-            }}
-            selectedIndex={slashCommandIndex}
-            onSetSelectedIndex={setSlashCommandIndex}
+            onSelect={selectSlashCommand}
+            selectedIndex={selectedSlashIndex}
           />
         )}
         {mentionFilter !== null && (
@@ -1340,18 +1392,6 @@ export function ComposerPanel({
             onSelectAssistant={applyAssistantMention}
           />
         )}
-        {subMenuCommand && !isHomeComposer && COMMANDS_WITH_ARGS[subMenuCommand] && (
-          <SlashCommandSubMenu
-            commandName={subMenuCommand}
-            onSelect={(value) => {
-              onChange(`/${subMenuCommand} ${value} `);
-              setSubMenuCommand(null);
-              setSubMenuIndex(0);
-            }}
-            selectedIndex={subMenuIndex}
-            onSetSelectedIndex={setSubMenuIndex}
-          />
-        )}
         <Textarea
           placeholder={
             plainConversation ? readOnlyReason || '输入消息…' : readOnlyReason
@@ -1371,8 +1411,8 @@ export function ComposerPanel({
             const newValue = event.target.value;
             onChange(newValue);
             const caret = event.target.selectionStart ?? newValue.length;
-            const filter = getSlashCommandFilter(newValue, caret);
-            setSlashCommandFilter(plainConversation && !(onRecap && filter && '/recap'.startsWith(filter.toLowerCase())) ? null : filter);
+            setSlashCommandFilter(getSlashCommandFilter(newValue, caret));
+            setSlashCommandIndex(0);
             if (plainConversation) return;
             const mention = pendingFileMention(newValue, caret)?.query ?? null;
             setMentionFilter(mention);
@@ -1449,87 +1489,25 @@ export function ComposerPanel({
                 return;
               }
             }
-            if (subMenuCommand && COMMANDS_WITH_ARGS[subMenuCommand]) {
+            if (slashCommandFilter && slashCommands.length && !event.nativeEvent.isComposing && event.nativeEvent.keyCode !== 229) {
               if (event.key === "ArrowUp") {
                 event.preventDefault();
-                setSubMenuIndex((prev) => Math.max(0, prev - 1));
+                setSlashCommandIndex(Math.max(0, selectedSlashIndex - 1));
                 return;
               }
               if (event.key === "ArrowDown") {
                 event.preventDefault();
-                setSubMenuIndex((prev) => prev + 1);
+                setSlashCommandIndex(Math.min(slashCommands.length - 1, selectedSlashIndex + 1));
                 return;
               }
-              if (event.key === "Enter" || event.key === "Tab") {
-                event.preventDefault();
-                const options = COMMANDS_WITH_ARGS[subMenuCommand].optionList;
-                const idx = Math.min(subMenuIndex, options.length - 1);
-                if (options[idx]) {
-                  onChange(`/${subMenuCommand} ${options[idx].value} `);
-                  setSubMenuCommand(null);
-                  setSubMenuIndex(0);
-                }
-                return;
-              }
-              if (event.key === "Escape") {
-                setSubMenuCommand(null);
-                setSubMenuIndex(0);
-                return;
-              }
-              if (event.key === "Backspace" && !value.trim()) {
-                setSubMenuCommand(null);
-                setSubMenuIndex(0);
-                return;
-              }
-            }
-            if (slashCommandFilter) {
-              const query = slashCommandFilter.toLowerCase().slice(1);
-              const matches = slashCommands.filter(
-                (cmd: { name: string; description: string }) =>
-                  cmd.name.toLowerCase().startsWith("/" + query) ||
-                  cmd.description.toLowerCase().includes(query)
-              );
-              if (event.key === "ArrowUp") {
-                event.preventDefault();
-                setSlashCommandIndex((prev) => Math.max(0, prev - 1));
-                return;
-              }
-              if (event.key === "ArrowDown") {
-                event.preventDefault();
-                setSlashCommandIndex((prev) => Math.min(matches.length - 1, prev + 1));
-                return;
-              }
-              if (event.key === "Enter" || event.key === "Tab") {
-                const idx = Math.min(slashCommandIndex, matches.length - 1);
-                const selected = matches[idx];
-                const cmdKey = selected?.name.startsWith("/") ? selected.name.slice(1) : selected?.name;
-                const hasArgs = cmdKey ? Boolean(COMMANDS_WITH_ARGS[cmdKey]) : false;
-                // If the user has already typed the full command name (and it
-                // takes no sub-args), Enter should send it — not re-autocomplete
-                // and append a trailing space. Tab always autocompletes.
-                if (
-                  event.key === "Enter" &&
-                  selected &&
-                  !hasArgs &&
-                  slashCommandFilter.toLowerCase() === selected.name.toLowerCase()
-                ) {
+              if (!event.shiftKey && (event.key === "Enter" || event.key === "Tab")) {
+                const selected = slashCommands[selectedSlashIndex];
+                if (event.key === "Enter" && slashCommandFilter.toLowerCase() === selected.name.toLowerCase()) {
                   setSlashCommandFilter(null);
                   setSlashCommandIndex(0);
-                  // fall through to the send handler below
                 } else {
                   event.preventDefault();
-                  if (selected) {
-                    if (hasArgs && cmdKey) {
-                      setSubMenuCommand(cmdKey);
-                      setSlashCommandFilter(null);
-                      setSlashCommandIndex(0);
-                      setSubMenuIndex(0);
-                    } else {
-                      onChange(selected.name + " ");
-                      setSlashCommandFilter(null);
-                      setSlashCommandIndex(0);
-                    }
-                  }
+                  selectSlashCommand(selected.name);
                   return;
                 }
               }
@@ -1557,40 +1535,6 @@ export function ComposerPanel({
           }}
           onPaste={plainConversation ? undefined : handlePaste}
         />
-
-        {slashCommandFilter && isHomeComposer && !subMenuCommand && (
-          <SlashCommandMenu
-            commands={slashCommands}
-            filter={slashCommandFilter}
-            onSelect={(cmd) => {
-              const cmdKey = cmd.startsWith("/") ? cmd.slice(1) : cmd;
-              if (COMMANDS_WITH_ARGS[cmdKey]) {
-                setSubMenuCommand(cmdKey);
-                setSlashCommandFilter(null);
-                setSlashCommandIndex(0);
-                setSubMenuIndex(0);
-              } else {
-                onChange(cmd + " ");
-                setSlashCommandFilter(null);
-                setSlashCommandIndex(0);
-              }
-            }}
-            selectedIndex={slashCommandIndex}
-            onSetSelectedIndex={setSlashCommandIndex}
-          />
-        )}
-        {subMenuCommand && isHomeComposer && COMMANDS_WITH_ARGS[subMenuCommand] && (
-          <SlashCommandSubMenu
-            commandName={subMenuCommand}
-            onSelect={(value) => {
-              onChange(`/${subMenuCommand} ${value} `);
-              setSubMenuCommand(null);
-              setSubMenuIndex(0);
-            }}
-            selectedIndex={subMenuIndex}
-            onSetSelectedIndex={setSubMenuIndex}
-          />
-        )}
 
       </div>
 
@@ -1658,7 +1602,7 @@ export function ComposerPanel({
               {contextOpen && <ContextUsageDialog open usage={contextUsage} sessionUsage={sessionUsage} onClose={() => setContextOpen(false)} />}
               {sessionId && <SessionEffortSelector sessionId={sessionId} disabled={Boolean(readOnlyReason)} busy={loading} />}
               {!plainConversation && <CompactSessionButton onRunCommand={readOnlyReason ? undefined : onRunCommand} />}
-              {loading && delivery === 'steer' && sessionAgentMode === 'local' && !readOnlyReason && (
+              {canSteer && sessionAgentMode === 'local' && !readOnlyReason && (
                 <Button
                   variant="ghost"
                   size="sm"
@@ -1862,7 +1806,7 @@ function HomeLanding({
   onChange: (value: string) => void;
   onComposerIntentChange: (intent: ComposerIntent) => void;
   permissionMode: PermissionMode;
-  onPermissionModeChange: (mode: PermissionMode) => void | Promise<void>;
+  onPermissionModeChange: (mode: PermissionMode) => void | Promise<boolean | void>;
   permissionModeChanging?: boolean;
   currentModel?: string;
   onModelChange?: (model: string) => Promise<void>;
@@ -2691,7 +2635,7 @@ export function ChatArea({
   onChange: (value: string) => void;
   onComposerIntentChange: (intent: ComposerIntent) => void;
   permissionMode: PermissionMode;
-  onPermissionModeChange: (mode: PermissionMode) => void | Promise<void>;
+  onPermissionModeChange: (mode: PermissionMode) => void | Promise<boolean | void>;
   permissionModeChanging?: boolean;
   onToggleLeftSidebar: () => void;
   mobileBack?: () => void;
@@ -3048,12 +2992,12 @@ export function ChatArea({
         onTogglePin={onTogglePin}
         childSessions={childSessions}
         onReturnToParentSession={onReturnToParentSession}
-        sessionActions={<><AnswerBookmarksButton key={sessionId} onJump={id => {
+        sessionActions={<><AnswerBookmarksButton key={`bookmarks:${sessionId}`} onJump={id => {
           appWorkbench.close();
           setAgentTeamsOpen(false);
           setCoordinatorWorkersOpen(false);
           requestAnimationFrame(() => virtualListRef.current?.scrollToMessage(id));
-        }} />{sessionId && !plainConversation && !onReturnToParentSession && sessionAgentMode === 'local' && <SessionChangesButton key={sessionId} sessionId={sessionId} busy={loading} />}</>}
+        }} />{sessionId && !plainConversation && !onReturnToParentSession && sessionAgentMode === 'local' && <SessionChangesButton key={`changes:${sessionId}`} sessionId={sessionId} busy={loading} />}</>}
         appWorkbenchAction={<AppWorkbenchButton entries={appWorkbench.entries} entry={appWorkbench.entry} open={appWorkbench.open} onClick={() => {
           if (appWorkbench.open) appWorkbench.close();
           else { setAgentTeamsOpen(false); setCoordinatorWorkersOpen(false); appWorkbench.show(); }
@@ -3111,7 +3055,7 @@ export function ChatArea({
               },
               ask: onInteraction && !plainConversation ? quote => { sideDraft.current?.appendQuote(quote); setSideOpen(true); } : undefined,
             } : undefined}
-            className="flex-1"
+            className="flex-1 [--chat-scroll-button-inset:0.5rem]"
             messages={messages}
             sessionId={sessionId}
             workspace={sessionWorkspace}
@@ -3176,7 +3120,6 @@ export function ChatArea({
             onSend={(files, skills, agent) => { appWorkbench.close(); onSend(files, undefined, skills, agent); }}
             onInteraction={onInteraction}
             onRecap={openRecap}
-            onAskSideQuestion={onInteraction ? async prompt => { setSideOpen(true); await onInteraction('side_question', prompt); } : undefined}
             onRunCommand={onRunCommand}
             currentModel={currentModel}
             onModelChange={onModelChange}

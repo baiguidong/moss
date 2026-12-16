@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { createSessionInteractions } from '../src/session-interactions.mjs';
 import { preserveAppTaskHistory } from '../src/apps/app-task-session.mjs';
-import { latestSessionInteractions, composerDelivery } from '../src/renderer-react/lib/session-interactions';
+import { latestSessionInteractions } from '../src/renderer-react/lib/session-interactions';
 import { buildMainChatRenderMessagesFromHistory } from '../src/renderer-react/lib/agent-transcript';
 import { indexHistoryTurns } from '../src/shared/turn-identity.mjs';
 import { readFileSync } from 'node:fs';
@@ -74,13 +74,6 @@ test('Host interaction history survives transcript refresh and does not enter ma
   const index = indexHistoryTurns(history);
   expect([...index.turns.keys()]).toEqual(['main']);
   expect([...index.toolOwners.get('tool')]).toEqual(['main']);
-});
-
-test('composer sends everything to the current task and reserves only /btw for side questions', () => {
-  expect(composerDelivery({ loading: true, value: '补充' })).toBe('steer');
-  expect(composerDelivery({ loading: true, value: '' })).toBe('steer');
-  expect(composerDelivery({ loading: false, value: '问题' })).toBe('send');
-  expect(composerDelivery({ loading: true, value: '/btw 解释一下' })).toBe('side_question');
 });
 
 test('restored in-flight interactions become unknown without starting a replacement request', () => {

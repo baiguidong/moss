@@ -39,7 +39,7 @@ export function PermissionModeSelector({
   centered = false,
 }: {
   value: PermissionMode;
-  onChange: (mode: PermissionMode) => void | Promise<void>;
+  onChange: (mode: PermissionMode) => void | Promise<boolean | void>;
   disabled?: boolean;
   compact?: boolean;
   centered?: boolean;

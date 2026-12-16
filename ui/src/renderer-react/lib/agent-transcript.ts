@@ -1,3 +1,4 @@
+import stripAnsi from 'strip-ansi';
 import { extractGeneratedFileAttachments } from '../../shared/session-history-display.mjs';
 import { buildCompactionRecords, type CompactionRecord } from './compaction';
 import { normalizeToolSource, type ToolSource } from '../../../../shared/tool-source.mjs';
@@ -68,6 +69,7 @@ export type AssistantTextRenderMessage = TranscriptRenderMessageBase & {
   role: 'assistant';
   content: string;
   streaming?: boolean;
+  diagnostic?: boolean;
   attachments?: TranscriptAttachment[];
 };
 
@@ -651,13 +653,14 @@ function appendAssistantTextItem(
   turn: AssistantTurnState,
   timestamp: Date,
   text: string,
-  options?: { streaming?: boolean; preserveWhitespace?: boolean; sourceMessageId?: string },
+  options?: { streaming?: boolean; preserveWhitespace?: boolean; sourceMessageId?: string; diagnostic?: boolean },
 ) {
   const rawText = String(text || '');
   const normalized = options?.preserveWhitespace ? rawText : rawText.trim();
   if (!normalized) return;
 
   const item = ensureAssistantTextItem(state, turn, timestamp);
+  if (options?.diagnostic && !item.content.trim()) item.diagnostic = true;
   if (options?.preserveWhitespace) {
     item.content += normalized;
   } else {
@@ -1268,7 +1271,7 @@ export function buildTranscriptRenderMessages(
     const commandOutput = localCommandOutput(event, userText);
     if (commandOutput !== undefined) {
       finalizeAssistantTurn(state, { complete: true });
-      addSystemRenderMessage(state, timestamp, commandOutput, undefined, 'local_command');
+      addSystemRenderMessage(state, timestamp, stripAnsi(commandOutput), undefined, 'local_command');
       continue;
     }
 
@@ -1626,9 +1629,9 @@ export function buildTranscriptRenderMessages(
       );
       const previous = state.items.at(-1);
       const repeatsCommandOutput = previous?.type === 'system' && previous.variant === 'local_command'
-        && previous.content === resultText;
+        && previous.content === stripAnsi(resultText).trim();
       if (resultText && !hasAssistantText && !repeatsCommandOutput && !isIgnoredTextOutput(resultText)) {
-        appendAssistantTextItem(state, turn, timestamp, resultText);
+        appendAssistantTextItem(state, turn, timestamp, resultText, { diagnostic: event.is_error || event.subtype?.startsWith('error') });
       }
 
       finalizeAssistantTurn(state, { complete: true });
@@ -1642,6 +1645,7 @@ export function buildTranscriptRenderMessages(
         turn,
         timestamp,
         String(event?.message || 'Unknown error'),
+        { diagnostic: true },
       );
       appendTurnMeta(turn, '执行失败');
       finalizeAssistantTurn(state, { complete: true });

@@ -47,7 +47,7 @@ import { createModelCatalogStore } from './model-catalog-store.mjs';
 import { findSessionSuggestion, suggestionSessionId } from './session-suggestion.mjs';
 import { runInKeyedQueue } from './shared/keyed-queue.mjs';
 import { readJsonFile, readJsonFileAsync, writeTextFileAtomicAsync, writeJsonFileAtomicAsync } from './shared/json-files.mjs';
-import { normalizeSessionKind, normalizeOriginChannel, normalizeToolDisplayMode } from './shared/session-normalization.mjs';
+import { normalizeSessionKind, normalizeOriginChannel, normalizeToolDisplayMode, normalizeSessionSlashPrompt } from './shared/session-normalization.mjs';
 import { deriveSessionPreview, derivePendingPlanApproval, extractTextFromAssistantMessage, normalizePreviewText } from './shared/session-history-display.mjs';
 import { loadSessionStartupRows, prepareSessionStatements } from './session-database.mjs';
 import { createWorkspaceWatcherService } from './workspace-watcher.mjs';
@@ -11825,6 +11825,9 @@ async function sendAgentPromptNow(event, {
     }
   }
   const trimmedPrompt = typeof prompt === 'string' ? prompt.trim() : '';
+  const sessionSlashPrompt = sourceChannel === 'desktop' && !sessionRecord.projectCreationMode && !planRevision && mode !== 'plan'
+    ? normalizeSessionSlashPrompt(trimmedPrompt)
+    : null;
   let filePaths = Array.isArray(files)
     ? files.map((filePath) => typeof filePath === 'string' ? filePath.trim() : '').filter(Boolean)
     : [];
@@ -11864,7 +11867,7 @@ async function sendAgentPromptNow(event, {
   }
 
   let enterprisePrompt;
-  if (!sessionRecord.projectCreationMode && trimmedPrompt.startsWith('/') && sourceChannel === 'desktop' && sessionRecord.agentMode !== 'remote-direct' && mode !== 'plan') {
+  if (!sessionSlashPrompt && !sessionRecord.projectCreationMode && trimmedPrompt.startsWith('/') && sourceChannel === 'desktop' && sessionRecord.agentMode !== 'remote-direct' && mode !== 'plan') {
     const match = /^\/([^\s]+)(?:\s+([\s\S]*))?$/.exec(trimmedPrompt);
     const reserved = new Set(['clear','compact','model','effort','help','cost','memory','status','review','btw','skills','init','tasks']);
     if (match && /^enterprise_[a-f0-9]{24}:/.test(match[1])) {
@@ -11957,12 +11960,13 @@ async function sendAgentPromptNow(event, {
   // File attachments are references; the runtime reads them on demand.
   const attachmentSuffix = buildFileAttachmentPrompt(filePaths);
 
-  const bashContextPrefix = isPlanOnly ? '' : consumePendingBashContexts(sessionRecord);
+  const bashContextPrefix = isPlanOnly || sessionSlashPrompt ? '' : consumePendingBashContexts(sessionRecord);
   const explicitAgentInstruction = explicitAgent
     ? buildExplicitAgentDispatchInstruction(explicitAgent.agentType)
     : '';
 
-  const promptText = isPlanOnly
+  // Runtime slash commands need a leading slash and their original arguments.
+  const runtimePrompt = sessionSlashPrompt ?? (isPlanOnly
     ? `You are in PLAN-ONLY mode. Your ONLY task is to create a step-by-step plan. CRITICAL RULES:\n1. Do NOT use ANY tools. If you need to think, use internal reasoning only.\n2. Do NOT create, read, write, or modify any files.\n3. Do NOT execute any commands.\n4. Do NOT output any code blocks, code, or file content.\n5. ONLY output a clear, structured plan in plain text/markdown.\n\nUser request:\n${effectivePrompt}${attachmentSuffix}\n\nCreate a HIGH-LEVEL plan with:\n- Goal (one sentence)\n- Main steps only - keep total steps to 10 or fewer. For simple requests, use only 2-3 steps.\n- Each step should be a meaningful milestone, not a tiny sub-step.\n- Do not break steps into sub-steps.\n\nDo not execute anything. Just plan.`
     : [
       typeof runtimePromptPrefix === 'string' ? runtimePromptPrefix.trim() : '',
@@ -11974,9 +11978,7 @@ async function sendAgentPromptNow(event, {
       explicitAgentInstruction,
       agentTeamRecovery?.instruction || '',
       effectivePrompt + attachmentSuffix,
-    ].filter(Boolean).join('\n\n');
-
-  const runtimePrompt = promptText;
+    ].filter(Boolean).join('\n\n'));
 
   controllerSignal?.throwIfAborted();
   const planHistoryStart = isPlanOnly ? sessionRecord.history.length : 0;

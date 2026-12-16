@@ -2165,7 +2165,7 @@ export default function App() {
   const handleSessionPermissionModeChange = React.useCallback(async (mode: PermissionMode) => {
     const sessionId = activeSessionIdRef.current;
     const detail = activeDetailRef.current;
-    if (!sessionId || !detail || permissionModeSettingRequestRef.current) return;
+    if (!sessionId || !detail || permissionModeSettingRequestRef.current) return false;
 
     permissionModeSettingRequestRef.current = sessionId;
     setPermissionModeSettingSessionId(sessionId);
@@ -2180,12 +2180,14 @@ export default function App() {
           return next;
         });
       }
+      return summary.permissionMode === mode;
     } catch (error) {
       showPermissionNotice(
         error instanceof Error ? error.message : String(error),
         'error',
         6000,
       );
+      return false;
     } finally {
       if (permissionModeSettingRequestRef.current === sessionId) {
         permissionModeSettingRequestRef.current = null;
@@ -3747,7 +3749,7 @@ export default function App() {
                 interactions={latestSessionInteractions(activeDetail?.history ?? [])}
                 onRestoreInteraction={handleRestoreInteraction}
                 onInteraction={!plainConversation && activeDetail?.agentMode !== 'remote-direct' && !activeDetail?.isSubAgent ? handleSessionInteraction : undefined}
-                onRunCommand={!plainConversation && activeDetail?.agentMode !== 'remote-direct' && !activeDetail?.isSubAgent ? handleSessionCommand : undefined}
+                onRunCommand={!plainConversation && activeDetail?.agentMode !== 'remote-direct' && !activeDetail?.isSubAgent && !activeDetail?.projectCreationMode ? handleSessionCommand : undefined}
                 permissionMode={activeDetail?.permissionMode ?? desktopSettings?.permissionMode ?? 'default'}
                 onPermissionModeChange={handleSessionPermissionModeChange}
                 permissionModeChanging={permissionModeSettingSessionId === activeSessionId}

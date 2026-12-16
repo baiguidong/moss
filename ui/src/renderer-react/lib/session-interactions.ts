@@ -12,8 +12,3 @@ export function latestSessionInteractions(history: unknown[]): SessionInteractio
   }
   return [...latest.values()];
 }
-
-export function composerDelivery({ loading, value }: { loading: boolean; value: string }) {
-  if (/^\/btw(?:\s|$)/i.test(value.trim())) return 'side_question';
-  return loading ? 'steer' : 'send';
-}

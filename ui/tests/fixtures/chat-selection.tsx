@@ -83,40 +83,159 @@ api.runSelectionChecks = async () => {
     passed.push(name);
   }
 
-  await check("share stays hidden during a request and appears once after a reply, tool-only finish or failure", async () => {
+  await check("share stays in the reply toolbar and the chat uses the available pane width", async () => {
     const { ChatArea } = await import("@/components/chat-area");
     api.agentDesktop.onAppPrepareComposer = () => () => {};
     const prompt = { type: "user", uuid: "u", prompt: "检查主机名字" };
     const tool = { type: "assistant", message: { content: [{ type: "tool_use", id: "hostname", name: "Bash", input: { command: "hostname" } }] } };
     const toolResult = { type: "user", message: { content: [{ type: "tool_result", tool_use_id: "hostname", content: "test-host" }] } };
     const text = { type: "assistant", message: { content: [{ type: "text", text: "已检查。" }] } };
+    const previousText = { type: "assistant", message: { content: [{ type: "text", text: "你好呀，小黑在。" }] } };
+    const interrupted = { type: "user", message: { content: [{ type: "text", text: "[Request interrupted by user]" }] } };
     const noop = () => {};
-    const showChat = (messages: TranscriptRenderMessage[], loading: boolean) => render(
-      <div style={{ height: 600 }}><ChatArea messages={messages} loading={loading} value="" hasActiveSession
+    const showChat = (messages: TranscriptRenderMessage[], loading: boolean, width?: number) => render(
+      <div style={{ height: 600, width }}><ChatArea messages={messages} loading={loading} value="" hasActiveSession
         sessionTitle="分享测试" pendingPlanApproval={null} planDecisionBusy={false} leftCollapsed rightCollapsed
         composerIntent="chat" permissionMode="default" onChange={noop} onComposerIntentChange={noop}
         onPermissionModeChange={noop} onToggleLeftSidebar={noop} onToggleRightSidebar={noop}
         onApprovePlan={noop} onRejectPlan={noop} onSend={noop} onStop={noop}
         onShareSession={async () => "https://example.com/share"} /></div>,
     );
-    for (const { tail, subtype } of [
-      { tail: [text], subtype: "success" },
-      { tail: [tool, toolResult], subtype: "success" },
-      { tail: [], subtype: "success" },
-      { tail: [], subtype: "error_during_execution" },
+    const shareButton = () => document.querySelector<HTMLButtonElement>('button[aria-label="分享会话"]');
+    for (const { tail, subtype, expectedReply, resultText } of [
+      { tail: [text], subtype: "success", expectedReply: "已检查。" },
+      { tail: [interrupted], subtype: "error_during_execution", expectedReply: "你好呀，小黑在。" },
+      { tail: [tool, toolResult], subtype: "success", expectedReply: "你好呀，小黑在。" },
+      { tail: [{ type: "system", subtype: "local_command", content: "命令结果" }], subtype: "success", expectedReply: "你好呀，小黑在。", resultText: "\x1b[2m命令结果\x1b[22m" },
+      { tail: [{ type: "error", message: "连接失败" }], subtype: "error_during_execution", expectedReply: "你好呀，小黑在。" },
+      { tail: [], subtype: "success", expectedReply: "你好呀，小黑在。" },
     ]) {
-      const history = [{ ...prompt, uuid: "previous" }, text, prompt, ...tail];
+      const history = [{ ...prompt, uuid: "previous", prompt: "你好" }, previousText, { ...prompt, prompt: "好的" }, ...tail];
       showChat(buildMainChatRenderMessagesFromHistory(history), true);
       await waitFor(() => Boolean(document.querySelector("[data-chat-message-list]")), "chat rows did not mount");
-      assert(!document.querySelector('button[aria-label="分享会话"]'), "share appeared during an active request");
-      const result = { type: "result", subtype };
-      showChat(buildMainChatRenderMessagesFromHistory([...history, result]), false);
-      await waitFor(() => {
-        const buttons = document.querySelectorAll<HTMLButtonElement>('button[aria-label="分享会话"]');
-        const rows = document.querySelectorAll("[data-chat-message-list]");
-        return buttons.length === 1 && !buttons[0].disabled && Boolean(rows[rows.length - 1]?.contains(buttons[0]));
-      }, "expected a single share action on the last row");
+      assert(!shareButton(), "share appeared during an active request");
+      const result = { type: "result", subtype, result: resultText };
+      const messages = buildMainChatRenderMessagesFromHistory([...history, result]);
+      if (resultText) {
+        assert(messages.at(-1)?.type === "system", "styled command output was repeated as a reply");
+      }
+      showChat(messages, false);
+      await waitFor(() => Boolean(shareButton()), "share is missing from the latest reply");
+      const button = shareButton()!;
+      const row = button.closest("[data-chat-message-list]");
+      assert(button.closest(".assistant-message-actions") && row?.querySelector('[data-message-body="assistant"]')?.textContent === expectedReply,
+        "share did not stay with the latest model reply");
+      assert(document.querySelectorAll('button[aria-label="分享会话"]').length === 1, "duplicate share action");
+      if (tail[0] !== text) {
+        showChat(buildMainChatRenderMessagesFromHistory([prompt, ...tail, result]), false);
+        await waitFor(() => Boolean(document.querySelector("[data-chat-message-list]")), "chat rows did not mount");
+        await delay();
+        assert(!shareButton(), "share was shown in a session without a model reply");
+      }
     }
+    for (const { width, gutter } of [{ width: 1963, gutter: 100 }, { width: 1280, gutter: 68 }, { width: 390, gutter: 12 }]) {
+      showChat(buildMainChatRenderMessagesFromHistory([prompt, text]), false, width);
+      await waitFor(() => Boolean(shareButton()), "chat did not render");
+      const row = document.querySelector<HTMLElement>("[data-chat-message-list]")!;
+      const composer = document.querySelector<HTMLElement>(".composer-surface")!;
+      const column = row.getBoundingClientRect();
+      const input = composer.getBoundingClientRect();
+      const rowStyle = getComputedStyle(row);
+      assert(Math.abs(column.width - width) < 2, `messages do not fill the ${width}px pane`);
+      assert(Math.abs(input.left - column.left - gutter) < 2 && Math.abs(column.right - input.right - gutter) < 2,
+        `composer gutters are incorrect in the ${width}px pane`);
+      assert(Math.abs(parseFloat(rowStyle.paddingLeft) - gutter) < 2
+        && Math.abs(parseFloat(rowStyle.paddingRight) - gutter) < 2,
+      `messages do not align with the composer in the ${width}px pane`);
+    }
+  });
+
+  await check("slash commands open recap, switch plan mode, or send supported prompts", async () => {
+    const { ChatArea } = await import("@/components/chat-area");
+    const sent: string[] = [];
+    const recapRequests: string[] = [];
+    const planRequests: string[] = [];
+    let planAllowed = false;
+    const noop = () => {};
+    api.agentDesktop.getTurnChanges = async () => ({ turns: [], rewind: { supported: false } });
+    api.agentDesktop.sessionRecap = async ({ sessionId }: { sessionId: string }) => {
+      recapRequests.push(sessionId);
+      return { text: "已完成键盘命令测试。", turns: 1 };
+    };
+    api.agentDesktop.listAppCommands = async () => [
+      { name: "cost", description: "旧命令" }, { name: "app-report", description: "生成报告" },
+    ];
+    function Composer() {
+      const [value, setValue] = React.useState("");
+      const [mode, setMode] = React.useState<"default" | "plan">("default");
+      return <ChatArea messages={[{ ...user, timestamp: new Date(0) }, { ...assistant, timestamp: new Date(0) }]}
+        value={value} loading={false} hasActiveSession sessionId="slash-test" sessionAgentMode="local"
+        sessionTitle="命令测试" pendingPlanApproval={null} planDecisionBusy={false} leftCollapsed rightCollapsed
+        composerIntent="chat" permissionMode={mode} onChange={setValue} onComposerIntentChange={noop}
+        onPermissionModeChange={async requested => {
+          planRequests.push(requested);
+          if (requested !== "plan" || !planAllowed) return false;
+          setMode(requested);
+          return true;
+        }}
+        onToggleLeftSidebar={noop} onToggleRightSidebar={noop} onApprovePlan={noop} onRejectPlan={noop} onStop={noop}
+        onRunCommand={async () => {}}
+        onSend={() => { sent.push(value); setValue(""); }} />;
+    }
+    render(<div style={{ height: 600 }}><Composer /></div>);
+    const input = document.querySelector<HTMLTextAreaElement>("[data-session-composer-input]")!;
+    const type = (value: string) => {
+      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")!.set!.call(input, value);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    const press = (key: string) => input.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+    const commandButton = (command: string) => [...document.querySelectorAll("button")].find(button =>
+      button.firstElementChild?.textContent === command);
+    type("/");
+    await waitFor(() => Boolean(commandButton("/app-report")), "app command did not load");
+    for (const command of ["/review", "/init", "/compact", "/recap", "/plan"]) {
+      assert(commandButton(command), `${command} is missing`);
+    }
+    for (const command of ["/cost", "/memory", "/status", "/tasks", "/model", "/help", "/skills", "/clear", "/btw"]) {
+      assert(!commandButton(command), `${command} is still suggested`);
+      type(command);
+      await delay(0);
+      press("Enter");
+      await waitFor(() => document.querySelector('[role="alert"]')?.textContent?.startsWith(command) === true, `${command} was not rejected`);
+      assert(input.value === command, `${command} was removed from the draft`);
+    }
+    assert(!sent.length, "a removed command was submitted");
+    type("/recap");
+    await delay(0);
+    press("Enter");
+    await waitFor(() => document.querySelector('[aria-label="会话回顾"]')?.textContent?.includes("已完成键盘命令测试。") === true,
+      "recap command did not open the real recap panel");
+    assert(recapRequests.join() === "slash-test" && !sent.length && !input.value, "recap was sent as an ordinary message");
+    type("/plan 设计迁移步骤");
+    await delay(0);
+    press("Enter");
+    await delay();
+    await waitFor(() => planRequests.length === 1 && document.querySelector<HTMLButtonElement>('button[aria-label="发送"]')?.disabled === false,
+      "failed plan switch did not finish");
+    assert(input.value === "/plan 设计迁移步骤", "failed plan switch lost the draft");
+    planAllowed = true;
+    press("Enter");
+    await waitFor(() => planRequests.length === 2, "retry did not request plan mode");
+    await waitFor(() => input.value === "设计迁移步骤" && Boolean(document.querySelector('button[aria-label="权限模式：计划模式"]')),
+      "plan command did not switch modes and preserve the task description");
+    assert(!sent.length, "the plan shortcut submitted a prompt during the mode change");
+    for (const [index, prompt] of ["/review HEAD~1..HEAD", "/init", "/compact", "/compact 保留关键决定"].entries()) {
+      type(prompt);
+      await delay(0);
+      press("Enter");
+      await waitFor(() => sent[index] === prompt, `${prompt} did not reach the send path`);
+    }
+    type("/app-r");
+    await waitFor(() => Boolean(commandButton("/app-report")), "app command prefix did not match");
+    press("Tab");
+    await waitFor(() => input.value === "/app-report ", "Tab did not select the app command");
+    press("Enter");
+    await waitFor(() => sent[4] === "/app-report ", "app command did not use the normal send path");
   });
 
   await check("stopping after Task Create keeps share beside copy on the tool row", async () => {

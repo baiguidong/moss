@@ -67,7 +67,7 @@ function InteractionHarness({ text = '补充当前任务', files = [], busy = tr
       onRunCommand={async command => { commands.current.push(command); }}
       contextUsage={{ inputTokens: 31000, cacheRead: 0, cacheWrite: 0, outputTokens: 1000, used: 32000,
         modelContext: { model: 'test-model', contextWindow: 100000, isDefault: false }, loadingCapacity: false }}
-      onInteraction={send} onAskSideQuestion={async prompt => { setOpen(true); await send('side_question', prompt); }}
+      onInteraction={send}
       onSend={attachments => { sends.push({ text: value, files: attachments }); setValue(''); }} />
     </div><SideQuestionPanel sessionId="interactions" items={items} open={open} onClose={() => setOpen(false)} onSend={prompt => send('side_question', prompt)} />
   </div>;
@@ -346,12 +346,13 @@ api.runSessionInteractionReview = async () => {
   click('取消侧问'); await delay(); assert(mainStops === 0 && document.body.textContent?.includes('已取消'), 'Cancel affected main task');
   passed.push('顶部菜单打开独立侧问窗口，主草稿保留，收起保留侧问草稿，取消不影响主任务');
 
-  click('收起侧问'); await delay(); api.setInteractionText('/btw 解释一下'); await delay(); click('发送'); await delay();
-  assert(interactions.at(-1).prompt === '解释一下', '/btw was sent as a main prompt');
+  click('收起侧问'); await delay(); await openSideQuestion();
+  sideInput('解释一下'); await delay(); click('发送侧问'); await delay();
+  assert(interactions.at(-1).kind === 'side_question' && interactions.at(-1).prompt === '解释一下', 'Side question was not sent from its panel');
   api.finishSideQuestion(); await delay();
   await until(() => Boolean(document.body.textContent?.includes('回答已截断') && document.body.textContent?.includes('example only')), 'Partial answer or code content missing');
   assert(!document.body.textContent?.includes('本轮改动'), 'Side question created a file change card');
-  passed.push('/btw 自动打开独立窗口，截断状态与代码展示正常');
+  passed.push('侧问窗口展示截断状态和代码');
 
   render(<InteractionHarness key="attachments" text="请参考附件继续" files={[{ name: 'report.txt', path: '/workspace/report.txt' }]} />); await delay();
   click('发送'); await delay();
