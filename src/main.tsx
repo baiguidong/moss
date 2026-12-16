@@ -73,6 +73,7 @@ import { initBundledSkills } from './skills/bundled/index.js';
 import type { AgentColorName } from './tools/AgentTool/agentColorManager.js';
 import { getActiveAgentsFromList, getAgentDefinitionsWithOverrides, isBuiltInAgent, parseAgentsFromJson } from './tools/AgentTool/loadAgentsDir.js';
 import { parseAgentsFlag } from './tools/AgentTool/agentsFlag.js';
+import { mainAgentMcpConfigs } from './tools/AgentTool/agentMcp.js';
 import type { LogOption } from './types/logs.js';
 import type { Message as MessageType } from './types/message.js';
 import { loadConversationForResume } from './utils/conversationRecovery.js';
@@ -1427,6 +1428,19 @@ async function run(): Promise<CommanderCommand> {
       servers: existingMcpConfigs
     } = await mcpConfigPromise;
     logForDebugging(`[STARTUP] MCP configs resolved in ${mcpConfigResolvedMs}ms (awaited at +${Date.now() - mcpConfigStart}ms)`);
+    if (mainThreadAgentDefinition?.mcpServers?.length && !doesEnterpriseMcpConfigExist()) {
+      const inline = mainAgentMcpConfigs(mainThreadAgentDefinition, strictMcpConfig, checkHasTrustDialogAccepted);
+      const { allowed, blocked } = filterMcpServersByPolicy(inline);
+      if (blocked.length) {
+        process.stderr.write(`Warning: agent frontmatter MCP ${plural(blocked.length, 'server')} blocked by enterprise policy: ${blocked.join(', ')}\n`);
+      }
+      // Keep interactive reconnects consistent with the initial connection.
+      for (const [name, config] of Object.entries(allowed)) {
+        if (!Object.hasOwn(existingMcpConfigs, name) && !Object.hasOwn(dynamicMcpConfig, name)) {
+          dynamicMcpConfig[name] = config;
+        }
+      }
+    }
     // CLI flag (--mcp-config) should override file-based configs, matching settings precedence
     const allMcpConfigs = {
       ...existingMcpConfigs,
