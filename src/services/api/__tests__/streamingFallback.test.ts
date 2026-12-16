@@ -150,6 +150,26 @@ test('agent generator omits forced thinking and accepts a complete definition', 
   expect(requests[0]).not.toHaveProperty('thinking')
 })
 
+test('native search leaves room for reasoning and requires actual search results', async () => {
+  const { probeNativeWebSearch } = await import('../../../tools/WebSearchTool/nativeProbe.js')
+  const requests = captureHelperRequests('I searched the web.')
+  const result = await probeNativeWebSearch('gpt-6.2-sol')
+  expect(result.status).toBe('unknown')
+  expect(result.reasonCode).toBe('no-server-tool-evidence')
+  expect(requests).toHaveLength(1)
+  expect(requests[0]).not.toHaveProperty('thinking')
+  expect(requests[0]?.max_tokens).toBe(4096)
+  expect(requests[0]).toHaveProperty('output_config.effort', 'low')
+})
+
+test('a parameter error is not evidence of unsupported native search', async () => {
+  const { probeNativeWebSearch } = await import('../../../tools/WebSearchTool/nativeProbe.js')
+  fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(Object.assign(async () =>
+    Response.json({ type: 'error', error: { type: 'invalid_request_error', message: 'Bad reasoning effort' } }, { status: 400 }),
+    { preconnect: () => {} }))
+  expect((await probeNativeWebSearch('fixture-model')).status).toBe('unknown')
+})
+
 async function runQuery(
   settings: Partial<AdvancedSettings>,
   firstResponse = sse([]),

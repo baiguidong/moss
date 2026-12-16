@@ -31,8 +31,7 @@ function classifyProbeError(error: unknown): NativeWebSearchProbeResult {
   if (/abort|timeout|timed out/i.test(message)) {
     return { status: 'unknown', format: null, reasonCode: 'timeout' }
   }
-  if (/\b(400|422)\b/.test(message)
-    || /unknown tool|unsupported (?:server )?tool|tool schema|input_schema|extra input/i.test(message)
+  if (/unknown tool|unsupported (?:server )?tool|tool schema|input_schema/i.test(message)
     || /(?:web_search|server tool).{0,80}(?:unsupported|unknown|invalid|not (?:allowed|supported))/i.test(message)) {
     return { status: 'unsupported', format: null, reasonCode: 'unsupported-tool-schema' }
   }
@@ -56,7 +55,7 @@ export async function probeNativeWebSearch(
       systemPrompt: asSystemPrompt([
         'This request only verifies whether the configured endpoint can execute its web search server tool.',
       ]),
-      thinkingConfig: { type: 'disabled' },
+      thinkingConfig: { type: 'auto' },
       tools: [],
       signal: abortController.signal,
       options: {
@@ -66,7 +65,9 @@ export async function probeNativeWebSearch(
         isNonInteractiveSession: true,
         hasAppendSystemPrompt: false,
         extraToolSchemas: [PROBE_TOOL],
-        maxOutputTokensOverride: 256,
+        // Reasoning models share the output budget between reasoning and search results.
+        maxOutputTokensOverride: 4096,
+        effortValue: 'low',
         querySource: 'web_search_tool',
         agents: [],
         mcpTools: [],
@@ -74,8 +75,16 @@ export async function probeNativeWebSearch(
     })
 
     for await (const event of stream) {
-      if (event.type === 'assistant') blocks.push(...event.message.content)
+      if (event.type !== 'assistant') continue
+      if (event.isApiErrorMessage) {
+        const message = event.message.content
+          .map((block: BetaContentBlock) => block.type === 'text' ? block.text : '')
+          .join(' ')
+        return classifyProbeError(message)
+      }
+      blocks.push(...event.message.content)
     }
+    if (abortController.signal.aborted) return classifyProbeError(abortController.signal.reason)
   } catch (error) {
     return classifyProbeError(error)
   } finally {
