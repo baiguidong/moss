@@ -1276,7 +1276,7 @@ async function streamCompactSummary({
         systemPrompt: asSystemPrompt([
           'You are a helpful AI assistant tasked with summarizing conversations.',
         ]),
-        thinkingConfig: { type: 'disabled' as const },
+        thinkingConfig: context.options.thinkingConfig,
         tools,
         signal: context.abortController.signal,
         options: {
