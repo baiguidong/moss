@@ -253,6 +253,7 @@ function normalizeBackend(backend) {
     apiVersion: 1,
     lifecycle: backend.lifecycle,
     ...(backend.storage ? { storage: backend.storage } : {}),
+    ...(backend.storage === 'session' && backend.sessionDirectory === 'private' ? { sessionDirectory: 'private' } : {}),
     actions,
     ...(backend.configuration ? {
       configuration: {

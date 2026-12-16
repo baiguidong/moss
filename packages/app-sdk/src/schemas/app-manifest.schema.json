@@ -818,6 +818,7 @@
           "const": 1
         },
         "storage": { "enum": ["app", "session"] },
+        "sessionDirectory": { "const": "private" },
         "lifecycle": {
           "enum": [
             "on-demand",

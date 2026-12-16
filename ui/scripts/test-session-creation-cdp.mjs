@@ -15,6 +15,7 @@ const appsRoot = path.resolve(process.env.MOSS_APPS_ROOT || path.join(core, '../
 const output = path.join(core, 'output/session-creation-cdp')
 const directory = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'moss-session-creation-cdp-')))
 const home = path.join(directory, 'profile'), runId = randomUUID()
+const scopeFor = (sessionId, appId) => path.join(home, 'apps-data', appId, 'instances', appId + '--default', 'sessions', sessionId)
 const definitions = [
   { folder: 'visualize', id: 'moss.visualize', prefix: 'visualize', input: { title: '会话图表', mode: 'html', html: '<h1>会话图表</h1><button onclick="this.textContent=\'已点击\'">交互检查</button>' } },
   { folder: 'document-converter', id: 'moss.document', prefix: 'document', input: { title: '会话周报', mode: 'author', to: 'docx', content: '# 会话周报\n\n本次文件归当前会话。' } },
@@ -85,7 +86,7 @@ async function invoke(sessionId, name, input = {}, { expectError = false } = {})
 async function create(session, definition, input = definition.input) {
   const queued = await invoke(session.id, definition.prefix + '_create', input)
   assert.ok(queued.id, JSON.stringify(queued))
-  const scope = path.join(session.workspace, 'artifacts', definition.id, session.id)
+  const scope = scopeFor(session.id, definition.id)
   await until(async () => {
     const task = definition.id === 'moss.pdf'
       ? (await fs.readFile(path.join(scope, 'workspace.json'), 'utf8').then(JSON.parse)).tasks.find(task => task.id === queued.id)
@@ -100,8 +101,13 @@ async function create(session, definition, input = definition.input) {
   assert.equal(marker.sessionId, session.id)
   const files = task.artifacts || task.result.files
   for (const file of files.filter(file => file.path)) assert.ok(file.path.startsWith(scope + path.sep), file.path)
-  const privateDir = path.join(home, 'apps-data', definition.id, 'instances', definition.id + '--default')
-  for (const entry of ['jobs', 'workspace.json', 'files', 'tasks', 'creation-review']) assert.equal(await fs.stat(path.join(privateDir, entry)).catch(() => null), null)
+  assert.equal(await fs.stat(path.join(session.workspace, 'artifacts')).catch(() => null), null)
+  assert.equal(task.deliveredFiles?.length, 1, definition.id + ' should export just one file')
+  const [file] = task.deliveredFiles
+  assert.equal(path.dirname(file), session.workspace)
+  assert.ok((await fs.stat(file)).isFile())
+  const expected = tasks.filter(entry => entry.sessionId === session.id).map(entry => path.basename(entry.task.deliveredFiles[0]))
+  assert.deepEqual((await fs.readdir(session.workspace)).sort(), [...expected, path.basename(file)].sort())
   tasks.push({ appId: definition.id, sessionId: session.id, task, scope })
   return task
 }
@@ -110,7 +116,8 @@ async function capture(name) {
   await fs.writeFile(path.join(output, name + '.png'), Buffer.from(data, 'base64'))
 }
 async function preview(session, definition, task, suffix = '') {
-  await page.evaluate(({ sessionId, input }) => window.agentDesktop.presentation.open({ sessionId, input }), { sessionId: session.id, input: task.result.presentation })
+  const opened = await page.evaluate(({ sessionId, input }) => window.agentDesktop.presentation.open({ sessionId, input }), { sessionId: session.id, input: task.result.presentation })
+  assert.ok(opened.ok, JSON.stringify(opened))
   if (['moss.visualize', 'moss.templates'].includes(definition.id)) {
     // Select the visible right-pane frame, independent of inline conversation frames.
     const visibleFrame = page.locator('iframe').filter({ visible: true }).last()
@@ -120,10 +127,15 @@ async function preview(session, definition, task, suffix = '') {
       await visibleFrame.contentFrame().getByRole('button', { name: '交互检查' }).click()
       await visibleFrame.contentFrame().getByRole('button', { name: '已点击' }).waitFor()
     }
-  } else {
+  } else if (definition.id === 'moss.pdf' || task.result.visualReview?.pdfPath) {
     const pdf = page.locator('[data-pdf-preview]').filter({ visible: true })
     await pdf.locator('canvas[data-painted="true"]').first().waitFor()
     assert.ok(await pdf.locator('canvas[data-painted="true"]').first().evaluate(canvas => canvas.width > 0 && canvas.height > 0))
+  } else {
+    const artifactId = opened.items[0].artifact_id
+    const { file } = await page.evaluate(input => window.agentDesktop.presentation.load(input), { sessionId: session.id, artifactId })
+    assert.equal(file.path, task.artifacts[0].path)
+    assert.equal(file.metadata.resourceUri, task.result.resourceUri)
   }
   const cards = await page.locator('[aria-label^="文件："]').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label')))
   for (const card of cards) assert.doesNotMatch(card, /^文件：(task|content-index|workflow|render-state|workspace)\.json$/)
@@ -151,14 +163,17 @@ try {
   await host.shutdown(); host = null
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
   target = await launchTestInstance({ run: { id: runId, directory, home }, executable: path.join(ui, 'node_modules/electron/dist/Electron.app/Contents/MacOS/Electron'), args: [ui], cwd: ui,
-    settings: { language: 'chinese', agentMode: 'local', model: 'storage-fixture', url: `http://127.0.0.1:${server.address().port}/v1`, apiKey: 'test-key', permissionMode: 'bypassPermissions', appearance: { themeMode: 'light' }, autoMemory: { enabled: false, extractionEnabled: false } },
+    settings: { language: 'chinese', agentMode: 'local', localModelEnabled: true, model: 'storage-fixture', url: `http://127.0.0.1:${server.address().port}/v1`, apiKey: 'test-key', permissionMode: 'bypassPermissions', appearance: { themeMode: 'light' }, autoMemory: { enabled: false, extractionEnabled: false } },
     prepareEnvironment: false, runtimeHome: path.join(core, 'output/builtin-skills-cdp/runtime-cache'), signal: new AbortController().signal, timeoutMs: 90000 })
   browser = await chromium.connectOverCDP(target.endpoint)
   page = browser.contexts().flatMap(context => context.pages()).find(page => page.url().includes(runId)); assert.ok(page)
   page.setDefaultTimeout(45000)
   cdp = await page.context().newCDPSession(page); await cdp.send('Runtime.enable'); await cdp.send('Page.enable')
   cdp.on('Runtime.exceptionThrown', event => exceptions.push(event.exceptionDetails.exception?.description || event.exceptionDetails.text))
-  await page.waitForSelector('button')
+  await page.locator('button:visible').first().waitFor()
+  await page.evaluate(async appIds => {
+    for (const appId of appIds) await window.agentDesktop.setAppToolScope({ appId, scope: 'global', loading: 'always' })
+  }, definitions.map(definition => definition.id))
   const created = await page.evaluate(() => window.agentDesktop.createSession({ title: '会话存储 CDP 验证', permissionMode: 'bypassPermissions' }))
   const session = created.summary
   await page.reload(); await page.getByText('会话存储 CDP 验证', { exact: true }).first().click()
@@ -213,7 +228,7 @@ try {
   await page.evaluate(sessionId => window.agentDesktop.deleteSession({ sessionId }), session.id)
   assert.equal((await fetch(originalUrl)).status, 404)
   for (let i = 0; i < definitions.length; i++) {
-    const oldScope = path.join(session.workspace, 'artifacts', definitions[i].id, session.id)
+    const oldScope = scopeFor(session.id, definitions[i].id)
     assert.equal(await fs.stat(oldScope).catch(() => null), null)
     const retained = await invoke(fork.id, definitions[i].prefix + '_status', { id: originals[i].id })
     assert.equal(retained.status, 'succeeded'); assert.ok(retained.result.resourceUri.includes('session=' + fork.id))
@@ -222,7 +237,7 @@ try {
   const retained = await invoke(fork.id, definitions[0].prefix + '_status', { id: originals[0].id })
   await preview(fork, definitions[0], retained, '-fork-after-delete')
   await delay(500)
-  for (const definition of definitions) assert.equal(await fs.stat(path.join(session.workspace, 'artifacts', definition.id, session.id)).catch(() => null), null)
+  for (const definition of definitions) assert.equal(await fs.stat(scopeFor(session.id, definition.id)).catch(() => null), null)
   mark('Real desktop fork keeps all six Apps readable after original deletion; original URL revoked and scopes stay deleted; fork preview works')
   assert.deepEqual(exceptions, [])
   await fs.writeFile(path.join(output, 'validation.json'), JSON.stringify({ ok: true, checkedAt: new Date().toISOString(), checks, exceptions, packages, schemaChecks, calls, scope: 'Current source-built six Apps; real isolated Electron main/preload/renderer and native tool invocation through local HTTP model fixture. No external model calls or user profile changes.' }, null, 2))

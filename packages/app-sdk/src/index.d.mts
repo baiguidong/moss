@@ -544,6 +544,7 @@ export interface AppManifestV2 {
     apiVersion: 1
     lifecycle: AppBackendLifecycle
     storage?: 'app' | 'session'
+    sessionDirectory?: 'private'
     actions: AppActionManifest[]
     configuration?: { schema?: string; secrets?: string }
   }

@@ -1,22 +1,27 @@
 # 创作 App 的会话存储
 
-适用 App：可视化、文档、表格、演示文稿、模板、PDF。只切换新任务，不迁移或删除旧 App 私有目录中的任务。
+适用 App 包括可视化、文档、表格、演示文稿、模板和 PDF。
 
 ## 所有权
 
-这些 App 在 `app.moss.json` 声明 `backend.storage: "session"`，要求 Host API 3.23。Core 根据自己的会话记录分配：
+创作 App 声明 `backend.storage: "session"`、`backend.sessionDirectory: "private"` 和 `moss.session-storage/v1`。Core 根据会话记录分配独立的 App 会话目录，同时提供当前工作区路径。
 
 ```text
-<session.workspace>/artifacts/<appId>/<sessionId>/
+<MOSS_HOME>/apps-data/<appId>/instances/<instanceId>/sessions/<sessionId>/
   .moss-session.json
-  jobs/<taskId>/…                    # engine-apps
-  workspace.json, files/, tasks/…    # PDF 的 local-tasks
-  creation-review/…                  # PDF 检查和对比
+  jobs/<taskId>/…
+  workspace.json, files/, tasks/…
+  creation-review/…
+
+<session.workspace>/
+  <交付文件>
 ```
 
-会话 ID 仍参与目录分隔，因此两个使用同一项目工作目录的会话也不会共用任务记录。标记文件记录 sessionId、appId、instanceId；Core 校验真实路径和归属，不接受模型指定的输出根目录。
+任务目录存放输入副本、任务状态、草稿、预览、日志与检查记录。App 选定交付文件，在任务完成时自行导出到工作区，默认使用根目录。工具的 `outputPath` 可指定工作区内的主文件路径或已有目录。同名文件自动编号。App 将实际路径保存在任务记录的 `deliveredFiles` 中，后续查询直接读取记录。引擎缓存继续使用 App 实例的数据目录。
 
-任务输入、导入副本、成品、预览、源材料、日志、版本和检查记录都属于上述目录。App 安装目录保存代码、Skill、字体等资源。App 私有目录保留引擎缓存；`engine-apps` 分别向引擎传递任务用的 `dataDir` / `directory` 和缓存用的 `cacheDir`。
+宿主沿用当前账号和 App 实例的私有数据目录，在其中按会话分隔数据。实例根目录中原有的 `jobs/` 和缓存保持不变。卸载时选择删除 App 数据会一并删除实例下的会话数据。
+
+升级后的 App 首次读取旧会话时，将原工作区的任务记录复制到私有目录，并更新其中的路径引用。原文件保留以支持已有绝对路径链接。
 
 模板草稿及技能包属于会话。用户明确保存后，沿用个人技能安装流程，把包含参考文件的完整包安装到个人库；安装后的模板不依赖会话路径。
 
@@ -31,7 +36,7 @@
 
 ## 删除与权限
 
-删除会话时先阻止新调用并等待目录分配结束，再调用内部 `session.close`。后台中止该会话的任务和核验、等待工作进程退出；未能确认停止时由宿主回收整个 App 进程树。之后删除带正确归属标记的会话产物。正常关闭一个会话不停止其他会话的任务。子会话采用相同清理流程。分叉会话会复制已完成的产物，重写任务元数据、修改对比和 transcript 中的会话引用；原会话删除后分叉仍可使用。后台创作任务仍在运行时拒绝分叉，避免复制半成品和重复执行任务。
+删除会话时先阻止新调用并等待目录分配结束，再调用内部 `session.close`。后台中止该会话的任务和核验、等待工作进程退出；未能确认停止时由宿主回收整个 App 进程树。之后清理带正确归属标记的 App 任务目录。已交付文件随工作区管理。正常关闭一个会话不停止其他会话的任务。子会话采用相同清理流程。分叉会话会复制已完成的产物，重写任务元数据、修改对比和 transcript 中的会话引用；原会话删除后分叉仍可使用。后台创作任务仍在运行时拒绝分叉，避免复制半成品和重复执行任务。
 
 这六个 App 的安装目录和私有目录不再进入 `Additional working directories`。Skill 安装目录通过独立的 Read 规则按需读取，不因此获得工作目录写权限。Environment 也排除了与主工作目录完全相同的重复项。
 

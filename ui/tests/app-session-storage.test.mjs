@@ -79,6 +79,74 @@ test('read-only App inspection does not provision an unused session scope', asyn
   } finally { await fs.rm(root, { recursive: true, force: true }) }
 })
 
+test('upgraded session Apps retain legacy references in private storage', async () => {
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'session-upgrade-')))
+  const session = { id: 'one', workspace: path.join(root, 'workspace') }
+  const appId = 'test.creator', instanceId = 'default', taskId = '12345678-1234-1234-1234-123456789012'
+  const dataDir = path.join(root, 'apps-data')
+  const manifest = { backend: { storage: 'session' } }
+  const storage = createAppSessionStorage({ getSession: () => session, getRuntime: () => ({ dataDir, appDataPath: path.join, getActivePackage: async () => ({ manifest }) }) })
+  await fs.mkdir(session.workspace)
+  try {
+    const legacy = await storage.scope(appId, instanceId, session.id, { create: true })
+    const relative = `jobs/${taskId}/report.docx`
+    const original = path.join(legacy.directory, relative)
+    await fs.mkdir(path.dirname(original), { recursive: true })
+    await fs.writeFile(original, 'report')
+    await fs.writeFile(path.join(path.dirname(original), 'task.json'), JSON.stringify({ artifacts: [{ path: original }] }))
+    manifest.backend.sessionDirectory = 'private'
+    const [upgraded, sameScope] = await Promise.all([storage.scope(appId, instanceId, session.id), storage.scope(appId, instanceId, session.id)])
+    expect(upgraded).toEqual(sameScope)
+    expect(upgraded.directory).toBe(path.join(dataDir, appId, 'instances', instanceId, 'sessions', 'one'))
+    const finalSource = path.join(upgraded.directory, relative)
+    const task = JSON.parse(await fs.readFile(path.join(path.dirname(finalSource), 'task.json'), 'utf8'))
+    expect(task.artifacts[0].path).toBe(finalSource)
+    expect(await fs.readFile(original, 'utf8')).toBe('report')
+    expect(await fs.readFile(finalSource, 'utf8')).toBe('report')
+    await storage.removeSessionFiles(session.id)
+    expect(await fs.stat(upgraded.directory).catch(() => null)).toBeNull()
+  } finally { await fs.rm(root, { recursive: true, force: true }) }
+})
+
+test('private session forks and cleanup respect instance and owner boundaries', async () => {
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'session-instances-')))
+  const sessions = new Map(['one', 'two'].map(id => [id, { id, workspace: path.join(root, id) }]))
+  let owner = 'alice'
+  const runtime = {
+    dataDir: path.join(root, 'apps-data'),
+    appDataPath: (base, ...parts) => path.join(base, 'owners', owner, ...parts),
+    getActivePackage: async () => ({ manifest: { backend: { storage: 'session', sessionDirectory: 'private' } } }),
+  }
+  const storage = createAppSessionStorage({ getSession: id => sessions.get(id), getRuntime: () => runtime })
+  const appId = 'test.creator'
+  try {
+    for (const { workspace } of sessions.values()) await fs.mkdir(workspace)
+    await expect(storage.scope(appId, 'default', 'one')).rejects.toMatchObject({ code: 'ENOENT' })
+    expect(await fs.stat(runtime.dataDir).catch(() => null)).toBeNull()
+    for (const instance of ['default', 'second']) {
+      const original = await storage.scope(appId, instance, 'one', { create: true })
+      expect(original.directory).toBe(runtime.appDataPath(runtime.dataDir, appId, 'instances', instance, 'sessions', 'one'))
+      await fs.writeFile(path.join(original.directory, 'result.txt'), instance)
+    }
+    owner = 'bob'
+    const other = await storage.scope(appId, 'default', 'one', { create: true })
+    owner = 'alice'
+    const rewrite = await storage.forkSession('one', 'two')
+    await storage.removeSessionFiles('one')
+    for (const instance of ['default', 'second']) {
+      const parent = runtime.appDataPath(runtime.dataDir, appId, 'instances', instance, 'sessions')
+      expect(await fs.readdir(parent)).toEqual(['two'])
+      const result = rewrite(path.join(parent, 'one', 'result.txt'))
+      expect(await fs.readFile(result, 'utf8')).toBe(instance)
+    }
+    expect((await fs.stat(other.directory)).isDirectory()).toBe(true)
+    expect(await fs.readdir(sessions.get('one').workspace)).toEqual([])
+    const link = runtime.appDataPath(runtime.dataDir, appId, 'instances', 'linked')
+    await fs.symlink(path.dirname(path.dirname(other.directory)), link)
+    await expect(storage.scope(appId, 'linked', 'two', { create: true })).rejects.toThrow('符号链接')
+  } finally { await fs.rm(root, { recursive: true, force: true }) }
+})
+
 test('background App calls reuse their own session scope without sharing it with the UI', async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'session-background-scope-'))
   const sessions = new Map(), backgrounds = []
