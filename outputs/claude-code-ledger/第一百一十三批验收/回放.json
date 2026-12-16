@@ -1,0 +1,201 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 3615,
+      "id": "CC-271-a308f3b0bb",
+      "version": "2.1.271",
+      "official": "Fixed an enterprise `managed-mcp.json` that can't be read or parsed being ignored: it now keeps exclusive MCP control (user, project and plugin servers don't load) and warns at startup",
+      "lines": [
+        6673
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "managed-logic": {
+      "evidence": "ev_5fd75c180176d32e5e4da345effd9a6c8ce4589b64f9b47fcf2425801a3b252f",
+      "extracted": {
+        "start": 330019895,
+        "end": 330022177,
+        "hash": "d610d9d4a03cfe617f7b5effd48cdd1801ec846bcfb40dea6e260d00980d336d",
+        "rows": [
+          {
+            "code": "ENOENT",
+            "syscall": "stat",
+            "platform": "macos",
+            "present": false,
+            "read": false,
+            "accepted": false
+          },
+          {
+            "code": "ENOTDIR",
+            "syscall": "stat",
+            "platform": "macos",
+            "present": false,
+            "read": false,
+            "accepted": false
+          },
+          {
+            "code": "EACCES",
+            "syscall": "stat",
+            "platform": "macos",
+            "present": false,
+            "read": false,
+            "accepted": false
+          },
+          {
+            "code": "EACCES",
+            "syscall": "stat",
+            "platform": "windows",
+            "present": true,
+            "read": false,
+            "accepted": false
+          },
+          {
+            "code": "EACCES",
+            "syscall": "open",
+            "platform": "macos",
+            "present": true,
+            "read": false,
+            "accepted": false
+          },
+          {
+            "code": "EPERM",
+            "syscall": "stat",
+            "platform": "macos",
+            "present": true,
+            "read": false,
+            "accepted": false
+          },
+          {
+            "code": "EIO",
+            "syscall": "read",
+            "platform": "macos",
+            "present": true,
+            "read": false,
+            "accepted": false
+          },
+          {
+            "code": "shape",
+            "platform": "macos",
+            "present": true,
+            "read": false,
+            "accepted": false
+          },
+          {
+            "code": "invalid",
+            "platform": "macos",
+            "present": true,
+            "read": true,
+            "accepted": false
+          },
+          {
+            "code": "blank",
+            "platform": "macos",
+            "present": true,
+            "read": true,
+            "accepted": false
+          },
+          {
+            "code": "schema",
+            "platform": "macos",
+            "present": true,
+            "read": true,
+            "accepted": false
+          },
+          {
+            "code": "ok",
+            "platform": "macos",
+            "present": true,
+            "read": true,
+            "accepted": true
+          }
+        ]
+      }
+    },
+    "346local-managed": {
+      "evidence": "ev_6f95ac9628fda6e1d5596918b070d43c78db16faf806c3d318f43b0558c5dcee",
+      "absent": {
+        "started": true,
+        "warnings": 0,
+        "code": 0
+      },
+      "deniedRead": {
+        "started": true,
+        "warnings": 0,
+        "code": 0
+      }
+    },
+    "beforecli-managed": {
+      "evidence": "ev_cae46b8c75a2e0012116d8111b6332cdeaa6024d5fe17a679b1a0d0e31d457e3",
+      "absent": {
+        "started": true,
+        "warnings": 0,
+        "code": 0
+      },
+      "invalid": {
+        "started": true,
+        "warnings": 0,
+        "code": 0
+      },
+      "blank": {
+        "started": true,
+        "warnings": 0,
+        "code": 0
+      },
+      "schema": {
+        "started": true,
+        "warnings": 0,
+        "code": 0
+      },
+      "valid": {
+        "started": false,
+        "warnings": 0,
+        "code": 0
+      },
+      "directory": {
+        "started": true,
+        "warnings": 0,
+        "code": 0
+      }
+    },
+    "fixedcli-managed": {
+      "evidence": "ev_25a70f63a10819456b7cf5ba68ecb8f6fb675326cb01744f1ea21682c56e99c7",
+      "absent": {
+        "started": true,
+        "warnings": 0,
+        "code": 0
+      },
+      "invalid": {
+        "started": false,
+        "warnings": 1,
+        "code": 0
+      },
+      "blank": {
+        "started": false,
+        "warnings": 1,
+        "code": 0
+      },
+      "schema": {
+        "started": false,
+        "warnings": 1,
+        "code": 0
+      },
+      "valid": {
+        "started": false,
+        "warnings": 0,
+        "code": 0
+      },
+      "directory": {
+        "started": false,
+        "warnings": 1,
+        "code": 0
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
