@@ -45,7 +45,7 @@ function buildHookSchemas() {
       .optional()
       .describe('Timeout in seconds for this specific command'),
     onFailure: z
-      .enum(['ignore', 'block'])
+      .enum(['continue', 'ignore', 'block'])
       .optional()
       .describe('Whether a hook execution failure blocks the operation'),
     statusMessage: z
@@ -112,7 +112,7 @@ function buildHookSchemas() {
       .optional()
       .describe('Timeout in seconds for this specific request'),
     onFailure: z
-      .enum(['ignore', 'block'])
+      .enum(['continue', 'ignore', 'block'])
       .optional()
       .describe('Whether a hook execution failure blocks the operation'),
     headers: z

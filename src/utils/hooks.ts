@@ -1436,7 +1436,7 @@ type MatchedHook = {
  * the original hook output attachment for diagnostics.
  */
 export function shouldBlockHookFailure(
-  hook: { type: string; onFailure?: 'ignore' | 'block' },
+  hook: { type: string; onFailure?: 'continue' | 'ignore' | 'block' },
   outcome: HookResult['outcome'],
   parentSignal?: AbortSignal,
 ): boolean {

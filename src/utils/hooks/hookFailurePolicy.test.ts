@@ -4,6 +4,17 @@ import { shouldBlockHookFailure } from '../hooks.js'
 
 describe('hook failure policy', () => {
   for (const type of ['command', 'http']) {
+    test(`${type} accepts continue and the existing ignore spelling`, () => {
+      for (const onFailure of ['continue', 'ignore'] as const) {
+        const hook = HookCommandSchema().parse({
+          type, onFailure, command: 'true', url: 'http://localhost',
+        })
+        expect(hook.onFailure).toBe(onFailure)
+        expect(shouldBlockHookFailure(hook, 'non_blocking_error')).toBe(false)
+        expect(shouldBlockHookFailure(hook, 'cancelled')).toBe(false)
+      }
+    })
+
     test(`${type} timeout blocks only when configured and the parent is active`, () => {
       const parent = new AbortController()
       const hook = { type, onFailure: 'block' as const }
