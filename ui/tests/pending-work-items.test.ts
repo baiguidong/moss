@@ -31,8 +31,9 @@ describe('pending work aggregation', () => {
     const items = buildPendingWorkItems({
       now: 20_000,
       sessions: [
-        session({ projectSessionStatus: 'completed', completedAt: 18_000 }),
+        session({ busy: true }),
         session({ id: 'session-2', title: '客户分析', projectSessionStatus: 'working', updatedAt: 16_000 }),
+        session({ id: 'session-3', projectSessionStatus: 'completed', completedAt: 18_000 }),
       ],
       questions: [{
         requestId: 'question-1',
@@ -49,7 +50,7 @@ describe('pending work aggregation', () => {
     expect(items.map(item => item.id)).toEqual([
       'question:question-1',
       'session:session-2:progress',
-      'session:session-1:result',
+      'session:session-3:result',
     ]);
     expect(countPendingWorkItems(items)).toBe(1);
   });
@@ -68,7 +69,7 @@ describe('pending work aggregation', () => {
 
   test('does not duplicate a plan approval represented by its decision notification', () => {
     const items = buildPendingWorkItems({
-      sessions: [session({ pendingPlanApproval: { kind: 'plan', originalPrompt: '整理周报', plan: '执行计划', requestedAt: 12_000 } })],
+      sessions: [session({ busy: true, pendingPlanApproval: { kind: 'plan', originalPrompt: '整理周报', plan: '执行计划', requestedAt: 12_000 } })],
       notifications: [{
         id: 'notification-plan', severity: 'warning', source: '待确认', title: 'Plan 等待确认', message: '等待批准',
         createdAt: 12_000, read: false, occurrences: 1, decisionRequestId: 'decision-plan',
@@ -78,12 +79,40 @@ describe('pending work aggregation', () => {
     expect(items.map(item => item.id)).toEqual(['decision:decision-plan']);
   });
 
-  test('does not show old completed results', () => {
+  test('keeps older history, stopped tasks and ordinary chats in the ended list', () => {
     const items = buildPendingWorkItems({
       now: 10 * 24 * 60 * 60 * 1_000,
-      sessions: [session({ projectSessionStatus: 'completed', completedAt: 1_000 })],
+      agentMailEnabled: false,
+      sessions: [
+        session({ projectSessionStatus: 'completed', completedAt: 1_000 }),
+        session({ id: 'stopped', projectSessionStatus: 'stopped', messageCount: 0 }),
+        session({ id: 'chat', updatedAt: 11_000 }),
+        session({ id: 'empty', messageCount: 0 }),
+        session({ id: 'archived', archivedAt: 12_000 }),
+        session({ id: 'child', isSubAgent: true }),
+        session({ id: 'mail', sessionKind: 'agent-mail' }),
+      ],
     });
-    expect(items).toEqual([]);
+    expect(items).toMatchObject([
+      { sessionId: 'chat', state: 'done', createdAt: 11_000 },
+      { sessionId: 'stopped', source: 'stopped', state: 'done' },
+      { sessionId: 'session-1', state: 'done', createdAt: 1_000 },
+    ]);
+    expect(countPendingWorkItems(items)).toBe(0);
+  });
+
+  test('shows project waits, but lets a concrete confirmation take precedence', () => {
+    const items = buildPendingWorkItems({
+      sessions: [
+        session({ projectSessionStatus: 'waiting_for_user', busy: true }),
+        session({ id: 'confirm', busy: true }),
+      ],
+      notifications: [{
+        id: 'notification-1', severity: 'warning', source: '待确认', title: '允许发送邮件', message: '请确认',
+        createdAt: 12_000, read: true, occurrences: 1, decisionRequestId: 'approval', sessionId: 'confirm',
+      }],
+    });
+    expect(items.map(item => item.id)).toEqual(['decision:approval', 'session:session-1:waiting']);
   });
 
   test('exposes unresolved operation drafts as actionable work', () => {
@@ -96,5 +125,12 @@ describe('pending work aggregation', () => {
     }] });
     expect(items).toHaveLength(1);
     expect(items[0]).toMatchObject({ source: 'operation', state: 'attention', actionRef: 'draft-1' });
+    expect(buildPendingWorkItems({
+      sessions: [session({ busy: true })],
+      operationDrafts: [{
+        id: 'tool-draft-1', title: '确认工具调用', channel: 'mail', status: 'draft',
+        toolCall: { sessionId: 'session-1' },
+      } as any],
+    }).map(item => item.id)).toEqual(['operation:tool-draft-1']);
   });
 });

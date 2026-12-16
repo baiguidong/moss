@@ -36,7 +36,6 @@ import {
   GitFork,
   LogOut,
   Inbox,
-  ListFilter,
   FilePenLine,
   Info,
 } from "lucide-react";
@@ -57,7 +56,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuCheckboxItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
@@ -67,7 +65,6 @@ import { AppIcon } from "@/components/app-icon";
 import { ProjectIcon } from '@/components/projects/project-icon';
 import { groupApps } from '@/lib/app-categories';
 import { getAppPrimaryEntry } from '@/lib/app-navigation';
-import { sessionFilterStatus, sessionStatusLabels, type SessionFilterStatus } from "@/lib/session-status-filter";
 import type { Project, StoredApp } from "../types";
 
 export interface SidebarSession {
@@ -77,10 +74,6 @@ export interface SidebarSession {
   time: string;
   workspaceLabel: string;
   busy: boolean;
-  messageCount?: number;
-  pendingPlanApproval?: import("../types").PendingPlanApproval | null;
-  projectSessionStatus?: import("../types").ProjectTaskStatus | null;
-  waitingForInput?: boolean;
   isPinned?: boolean;
   agentMode?: 'local' | 'remote-direct';
   projectId?: string | null;
@@ -446,7 +439,6 @@ export function AppSidebar({
 }: AppSidebarProps) {
   const [downloadsOpen, setDownloadsOpen] = React.useState(false);
   const accountTrigger = React.useRef<HTMLButtonElement>(null);
-  const [statuses, setStatuses] = React.useState<SessionFilterStatus[]>([]);
   const [isSearchOpen, setIsSearchOpen] = React.useState(Boolean(searchQuery));
   const [expandedSessionGroups, setExpandedSessionGroups] = React.useState<Partial<Record<SessionGroupId, boolean>>>({});
   const [collapsedSessionGroups, setCollapsedSessionGroups] = React.useState<Partial<Record<SessionGroupId, boolean>>>({});
@@ -477,8 +469,7 @@ export function AppSidebar({
     : sessionListState === 'loading' ? '正在加载会话列表…'
     : restoringApps ? '正在恢复后台应用…' : '';
   const filteredSessions = filterSidebarSessionsByQuery(historySessions, searchQuery).filter((session) => (
-    (session.sessionKind !== 'agent-mail' || agentMailEnabled)
-    && (!statuses.length || statuses.some(status => status === sessionFilterStatus(session)))
+    session.sessionKind !== 'agent-mail' || agentMailEnabled
   ));
   const pinnedSessions = filteredSessions.filter((session) => session.isPinned);
   const unpinnedSessions = filteredSessions.filter((session) => !session.isPinned);
@@ -576,7 +567,7 @@ export function AppSidebar({
           </div>
         </div>
 
-        {!collapsed && ((isSearchOpen && !onOpenGlobalSearch) || statuses.length > 0 || searchQuery) ? (
+        {!collapsed && ((isSearchOpen && !onOpenGlobalSearch) || searchQuery) ? (
           <div className="relative mt-2">
             <Search className="absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input
@@ -595,32 +586,15 @@ export function AppSidebar({
         ) : null}
 
         <div className={cn("mt-3 grid grid-cols-1 gap-0.5", collapsed && "justify-items-center")}>
-          <div className={cn("flex items-center", collapsed && "flex-col")}>
           <Button
             variant="ghost"
-            className={cn("h-8 rounded-lg", collapsed ? "w-8 justify-center px-0" : "flex-1 justify-start !pl-2")}
+            className={cn("h-8 rounded-lg", collapsed ? "w-8 justify-center px-0" : "justify-start !pl-2")}
             onClick={onNewSession}
             title="新会话"
           >
             <PenSquare className="h-4 w-4" />
             {!collapsed && "新会话"}
           </Button>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant={statuses.length ? "secondary" : "ghost"} size="icon-sm" title="按会话状态筛选" aria-label="按会话状态筛选">
-                <ListFilter className={cn("size-4", statuses.length > 0 && "text-primary")} />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              {(Object.keys(sessionStatusLabels) as SessionFilterStatus[]).map(status => <DropdownMenuCheckboxItem
-                key={status} checked={statuses.includes(status)} onSelect={e => e.preventDefault()}
-                onCheckedChange={checked => setStatuses(current => checked ? [...current, status] : current.filter(s => s !== status))}>
-                {sessionStatusLabels[status]}
-              </DropdownMenuCheckboxItem>)}
-              {statuses.length > 0 && <DropdownMenuItem onSelect={() => setStatuses([])}>清除状态筛选</DropdownMenuItem>}
-            </DropdownMenuContent>
-          </DropdownMenu>
-          </div>
           <Button
             variant={activeView === "projects" ? "secondary" : "ghost"}
             className={cn("h-8 rounded-lg", collapsed ? "w-8 justify-center px-0" : "justify-start !pl-2")}
@@ -822,9 +796,9 @@ export function AppSidebar({
                 </>
               ) : sessionListState === 'ready' ? (
                 <div className="rounded-xl border border-dashed border-sidebar-border px-4 py-4 text-sm text-sidebar-foreground/55">
-                  {statuses.length || searchQuery ? <div className="space-y-2">
+                  {searchQuery ? <div className="space-y-2">
                     <p>没有符合条件的会话</p>
-                    <button type="button" className="text-primary" onClick={() => { setStatuses([]); onSearchChange(""); }}>清除筛选</button>
+                    <button type="button" className="text-primary" onClick={() => onSearchChange("")}>清除搜索</button>
                   </div> : "还没有历史会话"}
                 </div>
               ) : null}

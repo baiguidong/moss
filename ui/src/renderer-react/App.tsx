@@ -1874,7 +1874,7 @@ export default function App() {
       return {
         ...session,
         title: displaySessionTitle(session),
-        ...(pendingCount > 0 ? { waitingForInput: true, preview: `等待你处理 ${pendingCount}` } : {}),
+        ...(pendingCount > 0 ? { preview: `等待你处理 ${pendingCount}` } : {}),
       };
     }),
     [baseSidebarSessions, questionRequests],
@@ -1891,8 +1891,9 @@ export default function App() {
       sessions: summaries,
       operationDrafts,
       desktopUpdate,
+      agentMailEnabled,
     }),
-    [appNotifications, desktopUpdate, operationDrafts, questionRequests, summaries],
+    [agentMailEnabled, appNotifications, desktopUpdate, operationDrafts, questionRequests, summaries],
   );
   const pendingWorkCount = React.useMemo(() => countPendingWorkItems(pendingWorkItems), [pendingWorkItems]);
 

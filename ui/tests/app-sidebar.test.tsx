@@ -130,6 +130,7 @@ describe('app sidebar pending work', () => {
     for (const collapsed of [false, true]) {
       const html = renderSidebar({ pendingCount: 2, collapsed });
       expect(html.match(/title="待处理"/g)).toHaveLength(1);
+      expect(html).not.toContain('按会话状态筛选');
       expect(html).toContain('aria-label="待处理，2 项"');
       expect(html).toContain('>2</span>');
       expect(html.indexOf('aria-label="选择工作电脑"')).toBeLessThan(html.indexOf('title="待处理"'));

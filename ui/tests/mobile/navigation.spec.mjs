@@ -28,7 +28,14 @@ test('首页、搜索空态、待处理与消息中心可用触摸进出', async
   await expect(page.getByText('没有匹配的会话')).toBeVisible();
   await button(page, '收起搜索').tap();
   await button(page, '待处理').tap();
+  await expect(button(page.getByRole('group', { name: '事项状态' }), '待处理')).toHaveAttribute('aria-pressed', 'true');
+  await button(page, '进行中').tap();
+  await expect(button(page, '进行中')).toHaveAttribute('aria-pressed', 'true');
+  await button(page, '已结束').tap();
+  await expect(button(page, '已结束')).toHaveAttribute('aria-pressed', 'true');
   await button(page, '按项目').tap();
+  await expect(button(page, '按项目')).toHaveAttribute('aria-pressed', 'true');
+  await checkLayout(page, '待处理');
   await button(page, '返回会话列表').tap();
   await button(page, '消息中心').tap();
   const dialog = page.getByRole('dialog', { name: '消息中心' });

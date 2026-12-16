@@ -1,15 +1,15 @@
 "use client";
 
 import * as React from 'react';
-import { AlertCircle, CheckCircle2, CircleDot, Download, Inbox, MessageCircleQuestion, ShieldCheck, Send } from 'lucide-react';
+import { AlertCircle, CircleStop, Download, Inbox, MessageCircleQuestion, ShieldCheck, Send } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import type { PendingWorkItem, PendingWorkState } from '@/lib/pending-work-items';
+import { pendingWorkNeedsAttention, type PendingWorkItem, type PendingWorkState } from '@/lib/pending-work-items';
 
 const stateMeta: Record<PendingWorkState, { label: string; iconClassName: string }> = {
   attention: { label: '需要处理', iconClassName: 'bg-amber-500 dark:bg-amber-400' },
   review: { label: '新结果', iconClassName: 'bg-primary' },
   progress: { label: '进行中', iconClassName: 'bg-primary' },
-  done: { label: '已完成', iconClassName: 'bg-emerald-600 dark:bg-emerald-400' },
+  done: { label: '已结束', iconClassName: 'bg-muted-foreground' },
 };
 
 const sourceMeta = {
@@ -17,11 +17,18 @@ const sourceMeta = {
   approval: { label: '需要确认', icon: ShieldCheck },
   result: { label: '新结果', icon: Inbox },
   failure: { label: '运行异常', icon: AlertCircle },
+  stopped: { label: '已停止', icon: CircleStop },
   operation: { label: '业务草稿', icon: Send },
   update: { label: '版本更新', icon: Download },
 } as const;
 
-type GroupMode = 'status' | 'project';
+const filters = {
+  actionable: { label: '待处理', empty: '现在没有待处理事项', matches: pendingWorkNeedsAttention },
+  progress: { label: '进行中', empty: '没有进行中的事项', matches: (item: PendingWorkItem) => item.state === 'progress' },
+  done: { label: '已结束', empty: '没有已结束的事项', matches: (item: PendingWorkItem) => item.state === 'done' },
+} as const;
+type WorkFilter = keyof typeof filters;
+const filterKeys: WorkFilter[] = ['actionable', 'progress', 'done'];
 
 function formatRelativeTime(timestamp: number): string {
   const diff = Math.max(0, Date.now() - timestamp);
@@ -33,15 +40,15 @@ function formatRelativeTime(timestamp: number): string {
 
 function WorkItemRow({ item, onOpen, hideContext }: { item: PendingWorkItem; onOpen: (item: PendingWorkItem) => void; hideContext?: boolean }) {
   const meta = stateMeta[item.state];
-  const SourceIcon = sourceMeta[item.source].icon;
-  const descriptor = item.state === 'progress' || item.state === 'done'
-    ? meta.label
-    : item.source === 'failure' ? '运行异常' : sourceMeta[item.source].label;
+  const source = sourceMeta[item.source];
+  const SourceIcon = source.icon;
+  const descriptor = item.source === 'failure' || item.source === 'stopped' ? source.label
+    : item.state === 'progress' || item.state === 'done' ? meta.label : source.label;
   return (
     <button
       type="button"
       onClick={() => onOpen(item)}
-      className="group flex w-full min-w-0 items-center gap-2 border-b border-border/55 px-2.5 py-2.5 text-left transition-colors hover:bg-muted/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="flex w-full min-w-0 items-center gap-2 border-b border-border/55 px-2.5 py-2.5 text-left transition-colors hover:bg-muted/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       data-pending-work-item={item.id}
     >
       <span className={cn('h-2 w-2 shrink-0 rounded-full', item.source === 'failure' ? 'bg-destructive' : meta.iconClassName)} aria-hidden="true" />
@@ -58,63 +65,58 @@ function WorkItemRow({ item, onOpen, hideContext }: { item: PendingWorkItem; onO
           {!hideContext && item.context ? <><span className="shrink-0 text-muted-foreground/50">·</span><span className="truncate text-muted-foreground/75">{item.context}</span></> : null}
         </span>
       </span>
-      <span className="shrink-0 text-[10px] text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100">打开</span>
     </button>
   );
 }
 
 export function PendingWorkPanel({ items, onOpen }: { items: PendingWorkItem[]; onOpen: (item: PendingWorkItem) => void }) {
-  const [groupMode, setGroupMode] = React.useState<GroupMode>('status');
-  const [doneOpen, setDoneOpen] = React.useState(false);
-  const actionableCount = items.filter((item) => item.state === 'attention' || item.state === 'review').length;
-  const statusGroups = [
-    { key: 'actionable', title: '需要你处理', items: items.filter((item) => item.state === 'attention' || item.state === 'review') },
-    { key: 'progress', title: '进行中', items: items.filter((item) => item.state === 'progress') },
-    { key: 'done', title: '最近完成', items: items.filter((item) => item.state === 'done') },
-  ].filter((group) => group.items.length > 0);
-  const projectGroups = Array.from(new Set(items.map((item) => item.context || '未归类')))
-    .map((context) => ({ key: context, title: context, items: items.filter((item) => (item.context || '未归类') === context) }));
-  const groups = groupMode === 'status' ? statusGroups : projectGroups;
-  const visibleGroups = groupMode === 'status' ? groups.filter((group) => group.key !== 'done' || doneOpen) : groups;
-  const doneCount = statusGroups.find((group) => group.key === 'done')?.items.length || 0;
+  const [filter, setFilter] = React.useState<WorkFilter>('actionable');
+  const [groupByProject, setGroupByProject] = React.useState(false);
+  const filteredItems = React.useMemo(() => ({
+    actionable: items.filter(filters.actionable.matches),
+    progress: items.filter(filters.progress.matches),
+    done: items.filter(filters.done.matches),
+  }), [items]);
+  const visibleItems = filteredItems[filter];
+  const projects = new Map<string, PendingWorkItem[]>();
+  if (groupByProject) {
+    for (const item of visibleItems) {
+      const project = item.context || '未归类';
+      const group = projects.get(project);
+      if (group) group.push(item);
+      else projects.set(project, [item]);
+    }
+  }
 
   return (
-    <div className="flex h-full min-h-0 min-w-0 flex-col bg-background" data-pending-work-panel>
-      <header className="shrink-0 border-b border-border/70 px-4 py-3">
-        <div className="flex items-center gap-2">
-          <Inbox className="h-4 w-4 text-primary" />
-          <h1 className="text-sm font-semibold text-foreground">待处理</h1>
-          {actionableCount > 0 ? <span className="text-[11px] font-medium text-primary">{actionableCount} 项需要你处理</span> : <span className="text-[11px] text-muted-foreground">任务进展</span>}
-          <div className="ml-auto flex items-center rounded-md border border-border/70 bg-muted/25 p-0.5" role="group" aria-label="任务分组方式">
-            {(['status', 'project'] as const).map((mode) => (
-              <button key={mode} type="button" onClick={() => setGroupMode(mode)} className={cn('rounded px-1.5 py-1 text-[10px] transition-colors', groupMode === mode ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}>
-                {mode === 'status' ? '按状态' : '按项目'}
-              </button>
-            ))}
-          </div>
+    <section aria-label="待处理" className="flex h-full min-h-0 min-w-0 flex-col bg-background" data-pending-work-panel>
+      <header className="flex shrink-0 flex-wrap items-center gap-1 border-b border-border/70 px-2 py-1 sm:px-4">
+        <div className="flex flex-wrap items-center gap-0.5" role="group" aria-label="事项状态">
+          {filterKeys.map((key) => (
+            <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}
+              className={cn('min-h-10 whitespace-nowrap rounded-md px-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                filter === key ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-muted hover:text-foreground')}>
+              {filters[key].label}
+              <span className="ml-1 tabular-nums text-muted-foreground" aria-hidden="true">{filteredItems[key].length}</span>
+            </button>
+          ))}
         </div>
+        <button type="button" aria-pressed={groupByProject} onClick={() => setGroupByProject(value => !value)}
+          className={cn('ml-auto min-h-10 whitespace-nowrap rounded-md px-2 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            groupByProject ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-muted hover:text-foreground')}>
+          按项目
+        </button>
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto px-2 py-2">
-        {visibleGroups.length > 0 ? visibleGroups.map((group) => (
-          <section key={group.key} className="mb-3 last:mb-0" aria-label={group.title}>
-            <div className="mb-0.5 flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-medium text-muted-foreground">
-              <span>{group.title}</span><span className="text-muted-foreground/60">{group.items.length}</span>
-            </div>
-            {group.items.map((item) => <WorkItemRow key={item.id} item={item} onOpen={onOpen} hideContext={groupMode === 'project'} />)}
+        {visibleItems.length === 0 ? (
+          <p className="py-14 text-center text-xs text-muted-foreground" role="status">{filters[filter].empty}</p>
+        ) : groupByProject ? Array.from(projects, ([project, group]) => (
+          <section key={project} className="mb-3 last:mb-0" aria-label={project}>
+            <h2 className="px-2.5 py-1 text-xs font-medium text-muted-foreground">{project}</h2>
+            {group.map((item) => <WorkItemRow key={item.id} item={item} onOpen={onOpen} hideContext />)}
           </section>
-        )) : (
-          <div className="flex h-56 flex-col items-center justify-center gap-2 text-muted-foreground">
-            <CheckCircle2 className="h-6 w-6 text-emerald-600/70 dark:text-emerald-400/70" />
-            <span className="text-xs">现在没有待处理事项</span>
-            <span className="text-[10px]">需要介入的任务会显示在这里</span>
-          </div>
-        )}
-        {groupMode === 'status' && doneCount > 0 ? (
-          <button type="button" className="mt-2 w-full px-2.5 py-1.5 text-left text-[10px] text-muted-foreground hover:text-foreground" onClick={() => setDoneOpen((open) => !open)}>
-            {doneOpen ? '收起最近完成' : `显示最近完成（${doneCount}）`}
-          </button>
-        ) : null}
+        )) : visibleItems.map(item => <WorkItemRow key={item.id} item={item} onOpen={onOpen} />)}
       </div>
-    </div>
+    </section>
   );
 }
