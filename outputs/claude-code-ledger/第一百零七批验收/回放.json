@@ -1,0 +1,563 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 5216,
+      "id": "CC-295-dc7f5ee63c",
+      "version": "2.1.295",
+      "official": "Added `onFailure: \"block\"` for command and HTTP hooks: a hook that can't start, times out, or exits with an unexpected code blocks the action instead of letting it through",
+      "lines": [
+        4734
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 66,
+      "id": "CC-89-c05a4b5cc7",
+      "version": "2.1.89",
+      "official": "Added `\"defer\"` permission decision to `PreToolUse` hooks — headless sessions can pause at a tool call and resume with `-p --resume` to have the hook re-evaluate",
+      "lines": [
+        10756
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 175,
+      "id": "CC-94-2be1c89dd6",
+      "version": "2.1.94",
+      "official": "Added `hookSpecificOutput.sessionTitle` to `UserPromptSubmit` hooks for setting the session title",
+      "lines": [
+        10670
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 916,
+      "id": "CC-139-51773badc5",
+      "version": "2.1.139",
+      "official": "Added hook `continueOnBlock` config option for `PostToolUse` — set to `true` to feed the hook's rejection reason back to Claude and continue the turn",
+      "lines": [
+        9793
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 973,
+      "id": "CC-141-5670616b58",
+      "version": "2.1.141",
+      "official": "Added `terminalSequence` field to hook JSON output so hooks can emit desktop notifications, window titles, and bells without a controlling terminal",
+      "lines": [
+        9707
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1225,
+      "id": "CC-152-b29805d01e",
+      "version": "2.1.152",
+      "official": "`SessionStart` hooks can now set the session title via `hookSpecificOutput.sessionTitle` on startup and resume",
+      "lines": [
+        9463
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 1226,
+      "id": "CC-152-f5bce7b5b3",
+      "version": "2.1.152",
+      "official": "Added a `MessageDisplay` hook event that lets hooks transform or hide assistant message text as it is displayed",
+      "lines": [
+        9464
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2319,
+      "id": "CC-219-e264f78693",
+      "version": "2.1.219",
+      "official": "Added `DirectoryAdded` hook that fires after `/add-dir` or the SDK `register_repo_root` control request registers a new working directory mid-session",
+      "lines": [
+        8199
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 2995,
+      "id": "CC-251-9c806fe827",
+      "version": "2.1.251",
+      "official": "Added `PreModelSwitch` and `PostModelSwitch` hook events (block, confirm, or annotate a model switch); `SessionStart` resume hooks now receive session staleness and the estimated re-cache cost",
+      "lines": [
+        7381
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7600,
+      "id": "CC-328-b87f584083",
+      "version": "2.1.328",
+      "official": "Added `\"onFailure\": \"block\"` for `mcp_tool` hooks, as for command and HTTP hooks: a hook whose call fails blocks the action",
+      "lines": [
+        2059
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 8759,
+      "id": "CC-335-9ea3c3510d",
+      "version": "2.1.335",
+      "official": "Added an `Interrupt` hook event that fires when a turn is interrupted and says whether a person, another session or the system stopped it",
+      "lines": [
+        814
+      ],
+      "status": "待迁移（第二批）"
+    }
+  ],
+  "sessions": {
+    "config": {
+      "PreToolUse": {
+        "input": {
+          "PreToolUse": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "true"
+                }
+              ]
+            }
+          ]
+        },
+        "accepted": true,
+        "parsed": {
+          "PreToolUse": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "true"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "Interrupt": {
+        "input": {
+          "Interrupt": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "true"
+                }
+              ]
+            }
+          ]
+        },
+        "accepted": false,
+        "errors": [
+          "invalid_key"
+        ]
+      },
+      "PostToolBatch": {
+        "input": {
+          "PostToolBatch": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "true"
+                }
+              ]
+            }
+          ]
+        },
+        "accepted": false,
+        "errors": [
+          "invalid_key"
+        ]
+      },
+      "PreModelSwitch": {
+        "input": {
+          "PreModelSwitch": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "true"
+                }
+              ]
+            }
+          ]
+        },
+        "accepted": false,
+        "errors": [
+          "invalid_key"
+        ]
+      },
+      "PostModelSwitch": {
+        "input": {
+          "PostModelSwitch": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "true"
+                }
+              ]
+            }
+          ]
+        },
+        "accepted": false,
+        "errors": [
+          "invalid_key"
+        ]
+      },
+      "MessageDisplay": {
+        "input": {
+          "MessageDisplay": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "true"
+                }
+              ]
+            }
+          ]
+        },
+        "accepted": false,
+        "errors": [
+          "invalid_key"
+        ]
+      },
+      "DirectoryAdded": {
+        "input": {
+          "DirectoryAdded": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "true"
+                }
+              ]
+            }
+          ]
+        },
+        "accepted": false,
+        "errors": [
+          "invalid_key"
+        ]
+      },
+      "command": {
+        "input": {
+          "type": "command",
+          "command": "true",
+          "onFailure": "block"
+        },
+        "accepted": true,
+        "parsed": {
+          "type": "command",
+          "command": "true",
+          "onFailure": "block"
+        }
+      },
+      "http": {
+        "input": {
+          "type": "http",
+          "url": "http://localhost",
+          "onFailure": "block"
+        },
+        "accepted": true,
+        "parsed": {
+          "type": "http",
+          "url": "http://localhost",
+          "onFailure": "block"
+        }
+      },
+      "mcp_tool": {
+        "input": {
+          "type": "mcp_tool",
+          "server": "fixture",
+          "tool": "test",
+          "onFailure": "block"
+        },
+        "accepted": false,
+        "errors": [
+          "invalid_union"
+        ]
+      },
+      "continueOnBlock": {
+        "input": {
+          "type": "command",
+          "command": "true",
+          "continueOnBlock": true
+        },
+        "accepted": true,
+        "parsed": {
+          "type": "command",
+          "command": "true"
+        }
+      },
+      "SessionStart": {
+        "input": {
+          "hookSpecificOutput": {
+            "hookEventName": "SessionStart",
+            "sessionTitle": "FIXTURE"
+          }
+        },
+        "accepted": true,
+        "parsed": {
+          "hookSpecificOutput": {
+            "hookEventName": "SessionStart"
+          }
+        }
+      },
+      "UserPromptSubmit": {
+        "input": {
+          "hookSpecificOutput": {
+            "hookEventName": "UserPromptSubmit",
+            "sessionTitle": "FIXTURE"
+          }
+        },
+        "accepted": true,
+        "parsed": {
+          "hookSpecificOutput": {
+            "hookEventName": "UserPromptSubmit"
+          }
+        }
+      },
+      "defer": {
+        "input": {
+          "hookSpecificOutput": {
+            "hookEventName": "PreToolUse",
+            "permissionDecision": "defer"
+          }
+        },
+        "accepted": false,
+        "errors": [
+          "invalid_union"
+        ]
+      },
+      "terminalSequence": {
+        "input": {
+          "terminalSequence": "test"
+        },
+        "accepted": true,
+        "parsed": {}
+      }
+    },
+    "346-hookcontinue": {
+      "evidence": "ev_e8a84ff247912a344fd5916eb87364f382fb4502e115cf848750705e19d7f56f",
+      "pass": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": "WRITTEN"
+      },
+      "failed": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": ""
+      },
+      "timeout": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": ""
+      },
+      "continue": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": "WRITTEN"
+      },
+      "httpok": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": "WRITTEN"
+      },
+      "httptimeout": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": ""
+      },
+      "httpfail": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": ""
+      },
+      "httpcontinue": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": "WRITTEN"
+      }
+    },
+    "before-hookblock2": {
+      "evidence": "ev_1194eb95b3903dd3bb243e25697bca71f7ea7e10701bafaa3bd58d7ffbcbc7f6",
+      "pass": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": "WRITTEN"
+      },
+      "failed": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": ""
+      },
+      "timeout": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": "WRITTEN"
+      },
+      "continue": {
+        "events": [],
+        "file": "WRITTEN"
+      },
+      "httpok": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": "WRITTEN"
+      },
+      "httptimeout": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": "WRITTEN"
+      },
+      "httpfail": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": ""
+      }
+    },
+    "timeout-hookblock2": {
+      "evidence": "ev_7df7fe6c0a9cad2af8e245eef2a503bb0727faa228c4ff1644007b4ba8dd7a1e",
+      "pass": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": "WRITTEN"
+      },
+      "failed": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": ""
+      },
+      "timeout": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": ""
+      },
+      "continue": {
+        "events": [],
+        "file": "WRITTEN"
+      },
+      "httpok": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": "WRITTEN"
+      },
+      "httptimeout": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": ""
+      },
+      "httpfail": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": ""
+      }
+    },
+    "fixed-hookcontinue": {
+      "evidence": "ev_eecbe1bc6bc38c7c1a49de482c5b86612d509c690e37915fce9aad4f5a4a94f4",
+      "pass": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": "WRITTEN"
+      },
+      "failed": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": ""
+      },
+      "timeout": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": ""
+      },
+      "continue": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": "WRITTEN"
+      },
+      "httpok": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": "WRITTEN"
+      },
+      "httptimeout": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": ""
+      },
+      "httpfail": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": ""
+      },
+      "httpcontinue": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": "WRITTEN"
+      }
+    },
+    "desktop-timeout": {
+      "evidence": "ev_05530ca1b0fb2980799ef22db0b99f803de936e4bbf2e8318cd78e00aa96dd8d",
+      "desktop": "失败",
+      "timeout": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": ""
+      }
+    },
+    "desktop-continue": {
+      "evidence": "ev_e6efee7b6475ddd942fef9d8412abc3b02e2e689e0a48bd9488a8f4d1a32a844",
+      "desktop": "已完成",
+      "continue": {
+        "events": [
+          "PreToolUse"
+        ],
+        "file": "WRITTEN"
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
