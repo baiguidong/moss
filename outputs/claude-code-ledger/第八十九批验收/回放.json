@@ -1,0 +1,1200 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 6568,
+      "id": "CC-321-202404d3b0",
+      "version": "2.1.321",
+      "official": "Fixed a large hook output pointing Claude to a file that held another hook's output from the same tool call",
+      "lines": [
+        3216
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 107,
+      "id": "CC-89-db7b7a226e",
+      "version": "2.1.89",
+      "official": "Changed hook output over 10,000 characters to be saved to disk with a file path + a 2,000-character preview instead of being injected directly into context",
+      "lines": [
+        10797
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 5148,
+      "id": "CC-292-77cff9b4d9",
+      "version": "2.1.292",
+      "official": "Improved hook output handling: `<system-reminder>` tags written in a hook's output are escaped before they reach Claude",
+      "lines": [
+        5006
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 3347,
+      "id": "CC-265-b6f5506cd8",
+      "version": "2.1.265",
+      "official": "Added a 1 GB cap on tool results saved to disk; the in-conversation preview says when a saved file was truncated",
+      "lines": [
+        7028
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 124,
+      "id": "CC-90-4e6b63f87d",
+      "version": "2.1.90",
+      "official": "Fixed `PreToolUse` hooks that emit JSON to stdout and exit with code 2 not correctly blocking the tool call",
+      "lines": [
+        10740
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 2213,
+      "id": "CC-214-1a21af4233",
+      "version": "2.1.214",
+      "official": "Fixed hooks with exit code 2 not blocking as documented when the hook's stdout JSON fails schema validation",
+      "lines": [
+        8372
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 414,
+      "id": "CC-110-4cc2d86258",
+      "version": "2.1.110",
+      "official": "Fixed `PreToolUse` hook `additionalContext` being dropped when the tool call fails",
+      "lines": [
+        10419
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "346-hook": {
+      "evidence": "ev_298c1bc7a2b1bb00d6be54d235830de39d519517d8e3f94462d7cca68a154711",
+      "double": {
+        "error": false,
+        "markers": [],
+        "runs": [
+          [
+            "A",
+            2000
+          ],
+          [
+            "B",
+            2000
+          ]
+        ],
+        "unique": 2,
+        "contents": [
+          [
+            "A",
+            10001
+          ],
+          [
+            "B",
+            10001
+          ]
+        ],
+        "escaped": false
+      },
+      "same": {
+        "error": false,
+        "markers": [],
+        "runs": [
+          [
+            "A",
+            2000
+          ],
+          [
+            "A",
+            2000
+          ]
+        ],
+        "unique": 1,
+        "contents": [
+          [
+            "A",
+            10001
+          ],
+          [
+            "A",
+            10001
+          ]
+        ],
+        "escaped": false
+      },
+      "post": {
+        "error": false,
+        "markers": [],
+        "runs": [
+          [
+            "A",
+            2000
+          ],
+          [
+            "B",
+            2000
+          ]
+        ],
+        "unique": 2,
+        "contents": [
+          [
+            "A",
+            10001
+          ],
+          [
+            "B",
+            10001
+          ]
+        ],
+        "escaped": false
+      },
+      "limit": {
+        "error": false,
+        "markers": [],
+        "runs": [
+          [
+            "A",
+            10000
+          ]
+        ],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "over": {
+        "error": false,
+        "markers": [],
+        "runs": [
+          [
+            "A",
+            2000
+          ]
+        ],
+        "unique": 1,
+        "contents": [
+          [
+            "A",
+            10001
+          ]
+        ],
+        "escaped": false
+      },
+      "unicode": {
+        "error": false,
+        "markers": [],
+        "runs": [
+          [
+            "文",
+            2000
+          ]
+        ],
+        "unique": 1,
+        "contents": [
+          [
+            "A",
+            10001
+          ]
+        ],
+        "escaped": false
+      },
+      "escape": {
+        "error": false,
+        "markers": [],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": true
+      }
+    },
+    "before-hook": {
+      "evidence": "ev_f17d08c48411fee725cfb1a3240ab6e8710bea7a4a2a1fe9a7e651f9e1aa19d5",
+      "double": {
+        "error": false,
+        "markers": [],
+        "runs": [
+          [
+            "A",
+            2000
+          ],
+          [
+            "B",
+            2000
+          ]
+        ],
+        "unique": 1,
+        "contents": [
+          [
+            "A",
+            10001
+          ]
+        ],
+        "escaped": false
+      },
+      "same": {
+        "error": false,
+        "markers": [],
+        "runs": [
+          [
+            "A",
+            2000
+          ],
+          [
+            "A",
+            2000
+          ]
+        ],
+        "unique": 1,
+        "contents": [
+          [
+            "A",
+            10001
+          ],
+          [
+            "A",
+            10001
+          ]
+        ],
+        "escaped": false
+      },
+      "post": {
+        "error": false,
+        "markers": [],
+        "runs": [
+          [
+            "A",
+            2000
+          ],
+          [
+            "B",
+            2000
+          ]
+        ],
+        "unique": 1,
+        "contents": [
+          [
+            "B",
+            10001
+          ]
+        ],
+        "escaped": false
+      },
+      "limit": {
+        "error": false,
+        "markers": [],
+        "runs": [
+          [
+            "A",
+            10000
+          ]
+        ],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "over": {
+        "error": false,
+        "markers": [],
+        "runs": [
+          [
+            "A",
+            2000
+          ]
+        ],
+        "unique": 1,
+        "contents": [
+          [
+            "A",
+            10001
+          ]
+        ],
+        "escaped": false
+      },
+      "unicode": {
+        "error": false,
+        "markers": [],
+        "runs": [
+          [
+            "文",
+            2000
+          ]
+        ],
+        "unique": 1,
+        "contents": [
+          [
+            "A",
+            10001
+          ]
+        ],
+        "escaped": false
+      },
+      "escape": {
+        "error": false,
+        "markers": [],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": true
+      }
+    },
+    "fixed-hook": {
+      "evidence": "ev_df0a1ac0e0ff61e396537153844e80ddd67a1f872f19d026a3683ac0aadd58be",
+      "double": {
+        "error": false,
+        "markers": [],
+        "runs": [
+          [
+            "A",
+            2000
+          ],
+          [
+            "B",
+            2000
+          ]
+        ],
+        "unique": 2,
+        "contents": [
+          [
+            "A",
+            10001
+          ],
+          [
+            "B",
+            10001
+          ]
+        ],
+        "escaped": false
+      },
+      "same": {
+        "error": false,
+        "markers": [],
+        "runs": [
+          [
+            "A",
+            2000
+          ],
+          [
+            "A",
+            2000
+          ]
+        ],
+        "unique": 1,
+        "contents": [
+          [
+            "A",
+            10001
+          ],
+          [
+            "A",
+            10001
+          ]
+        ],
+        "escaped": false
+      },
+      "post": {
+        "error": false,
+        "markers": [],
+        "runs": [
+          [
+            "A",
+            2000
+          ],
+          [
+            "B",
+            2000
+          ]
+        ],
+        "unique": 2,
+        "contents": [
+          [
+            "A",
+            10001
+          ],
+          [
+            "B",
+            10001
+          ]
+        ],
+        "escaped": false
+      },
+      "limit": {
+        "error": false,
+        "markers": [],
+        "runs": [
+          [
+            "A",
+            10000
+          ]
+        ],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "over": {
+        "error": false,
+        "markers": [],
+        "runs": [
+          [
+            "A",
+            2000
+          ]
+        ],
+        "unique": 1,
+        "contents": [
+          [
+            "A",
+            10001
+          ]
+        ],
+        "escaped": false
+      },
+      "unicode": {
+        "error": false,
+        "markers": [],
+        "runs": [
+          [
+            "文",
+            2000
+          ]
+        ],
+        "unique": 1,
+        "contents": [
+          [
+            "A",
+            10001
+          ]
+        ],
+        "escaped": false
+      },
+      "escape": {
+        "error": false,
+        "markers": [],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": true
+      }
+    },
+    "desktop-double": {
+      "double": {
+        "error": false,
+        "markers": [],
+        "runs": [
+          [
+            "A",
+            2000
+          ],
+          [
+            "B",
+            2000
+          ]
+        ],
+        "unique": 2,
+        "contents": [
+          [
+            "A",
+            10001
+          ],
+          [
+            "B",
+            10001
+          ]
+        ],
+        "escaped": false
+      }
+    },
+    "346-exit": {
+      "evidence": "ev_fb8b00be5d0e26cba0141bac56e0fd686753a66b614a235f41e919b2e92610c7",
+      "allow2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "context2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER",
+          "CONTEXT_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "invalid2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "bad2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "text2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "deny2": {
+        "error": true,
+        "markers": [
+          "JSON_REASON"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "empty2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "invalid0": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "bad0": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "context0": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL",
+          "CONTEXT_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "allow1": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "fail0": {
+        "error": true,
+        "markers": [
+          "CONTEXT_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "replace0": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      }
+    },
+    "before-exit": {
+      "evidence": "ev_ab9451ab6c2cc3049606724e8764a94154d82c154bc30030741ba2920402cc36",
+      "allow2": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "context2": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL",
+          "CONTEXT_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "invalid2": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "bad2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "text2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "deny2": {
+        "error": true,
+        "markers": [
+          "JSON_REASON"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "empty2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "invalid0": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "bad0": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "context0": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL",
+          "CONTEXT_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "allow1": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "fail0": {
+        "error": true,
+        "markers": [],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "replace0": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      }
+    },
+    "fixed-exit": {
+      "evidence": "ev_3038644eb43edfc69d6d8183e5da355c55b098ce04d4c584b1bf00b25a2b90f1",
+      "allow2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "context2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER",
+          "CONTEXT_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "invalid2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "bad2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "text2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "deny2": {
+        "error": true,
+        "markers": [
+          "JSON_REASON"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "empty2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "invalid0": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "bad0": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "context0": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL",
+          "CONTEXT_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "allow1": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "fail0": {
+        "error": true,
+        "markers": [],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "replace0": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      }
+    },
+    "346-order": {
+      "evidence": "ev_24d650012925d051f5e7fc4404a17271cf2d1ae176c0847251220df3fc4f8a8f",
+      "early2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "late2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "mismatch2": {
+        "error": true,
+        "markers": [],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "ask2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "async2": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL",
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "noerr2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER",
+          "CONTEXT_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      }
+    },
+    "fixed-order": {
+      "evidence": "ev_eafe9ea5477f6929ece9f6019ddd294644cb84b509eb5cab9dc0ada4f8bf6a09",
+      "early2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "late2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "mismatch2": {
+        "error": true,
+        "markers": [],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "ask2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "async2": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "noerr2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER",
+          "CONTEXT_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      }
+    },
+    "fixed-context": {
+      "evidence": "ev_22a401c20e26c979e81e629a9e35bd37e052203d38a9943a5684757e100288d4",
+      "allow2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "context2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER",
+          "CONTEXT_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "invalid2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "bad2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "text2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "deny2": {
+        "error": true,
+        "markers": [
+          "JSON_REASON"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "empty2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "invalid0": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "bad0": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "context0": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL",
+          "CONTEXT_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "allow1": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "fail0": {
+        "error": true,
+        "markers": [
+          "CONTEXT_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      },
+      "replace0": {
+        "error": false,
+        "markers": [
+          "RECEIVED_TOOL"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      }
+    },
+    "desktop-allow2": {
+      "allow2": {
+        "error": true,
+        "markers": [
+          "STDERR_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      }
+    },
+    "desktop-fail0": {
+      "fail0": {
+        "error": true,
+        "markers": [
+          "CONTEXT_MARKER"
+        ],
+        "runs": [],
+        "unique": 0,
+        "contents": [],
+        "escaped": false
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
