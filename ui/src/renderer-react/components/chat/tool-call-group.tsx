@@ -169,7 +169,6 @@ function ToolCallRun({
   }, [toolDisplayMode, containsFocusedTool]);
 
   const explorationSummary = getExplorationSummary(toolCalls, resultMap);
-  const failed = explored && explorationSummary.failed > 0;
   const running = explored && explorationSummary.running > 0;
   const explorationCountText = [
     explorationSummary.read > 0 ? `Read ×${explorationSummary.read}` : "",
@@ -203,28 +202,17 @@ function ToolCallRun({
               <span
                 className={cn(
                   "mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full",
-                  failed && "bg-[var(--color-repl-muted)]",
-                  !failed && running && "animate-pulse bg-[var(--color-repl-muted)]",
-                  !failed && !running && "bg-[var(--color-repl-success)]",
+                  running && "animate-pulse",
+                  running || explorationSummary.failed > 0
+                    ? "bg-[var(--color-repl-muted)]"
+                    : "bg-[var(--color-repl-success)]",
                 )}
               />
-              <span
-                className={cn(
-                  "shrink-0 font-semibold",
-                  failed
-                    ? "text-[color:var(--color-repl-muted)]"
-                    : "text-[color:var(--color-repl-fg)]",
-                )}
-              >
+              <span className="shrink-0 font-semibold text-[color:var(--color-repl-fg)]">
                 {running ? "Exploring" : "Explored"}
               </span>
               <span className="min-w-0 truncate text-[11px] text-[color:var(--color-repl-muted)]">
                 {explorationCountText}
-                {explorationSummary.failed > 0 ? (
-                  <span className="text-[color:var(--color-repl-error)]">
-                    {explorationCountText ? " · " : ""}Failed ×{explorationSummary.failed}
-                  </span>
-                ) : null}
               </span>
               <span className="ml-auto inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-sm text-[color:var(--color-repl-muted)] transition-colors hover:bg-white/10 hover:text-[color:var(--color-repl-fg)]">
                 <ChevronDown

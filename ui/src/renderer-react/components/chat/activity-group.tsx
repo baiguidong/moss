@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CircleX, Wrench } from "lucide-react";
+import { Wrench } from "lucide-react";
 import { isQuestionPause } from '../../../../../shared/question-pause';
 import { cn } from "@/lib/utils";
 import { ThinkingBlock } from "@/components/chat/thinking-block";
@@ -154,24 +154,6 @@ function toolTreeHasUseId(
     pending.push(...(childToolCallsByParent.get(child.toolUseId) || []));
   }
   return false;
-}
-
-function countFailedTools(
-  toolCalls: ToolUseRenderMessage[],
-  resultMap: Map<string, ToolResultRenderMessage>,
-  childToolCallsByParent: Map<string, ToolUseRenderMessage[]>,
-): number {
-  let count = 0;
-  for (const toolCall of toolCalls) {
-    const result = resultMap.get(toolCall.toolUseId);
-    if (!isQuestionPause(result) && (toolCall.status === "error" || result?.isError)) count += 1;
-    count += countFailedTools(
-      childToolCallsByParent.get(toolCall.toolUseId) || [],
-      resultMap,
-      childToolCallsByParent,
-    );
-  }
-  return count;
 }
 
 function getActivityDuration(
@@ -334,7 +316,6 @@ export function ActivityGroup({
     );
   }
 
-  const failedCount = countFailedTools(toolCalls, resultMap, childToolCallsByParent);
   const expanded = containsFocusedTool || (pinnedExpanded ?? isLive);
   const summary = buildActivitySummary(steps, resultMap);
   const duration = isLive ? "" : getActivityDuration(steps, resultMap);
@@ -365,12 +346,6 @@ export function ActivityGroup({
         >
           <span className="min-w-0 flex-1 truncate">{summary}</span>
           <span className="flex shrink-0 items-center gap-2">
-            {failedCount > 0 ? (
-              <span className="inline-flex items-center gap-1 whitespace-nowrap font-medium text-destructive">
-                <CircleX aria-hidden="true" className="h-3 w-3" strokeWidth={2} />
-                {failedCount} 项失败
-              </span>
-            ) : null}
             {duration ? (
               <span className="whitespace-nowrap font-mono tabular-nums">{duration}</span>
             ) : null}

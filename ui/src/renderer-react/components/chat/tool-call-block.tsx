@@ -85,7 +85,7 @@ function StatusDot({
       className={cn(
         "mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full",
         executionState === "failed"
-          ? "bg-[var(--color-repl-error)]"
+          ? "bg-[var(--color-repl-muted)]"
           : "bg-[var(--color-repl-success)]",
       )}
     />
@@ -193,11 +193,6 @@ export function formatToolDuration(duration?: number) {
   return `${Math.floor(minutes / 60)}h${minutes % 60}m`;
 }
 
-type OutputLine = {
-  text: string;
-  isError: boolean;
-};
-
 type InlineDiff = {
   filePath: string;
   oldString: string;
@@ -225,14 +220,11 @@ function extractStructuredDiff(rawContent: unknown): InlineDiff | undefined {
   };
 }
 
-function outputLines(segments: Array<{ text?: string; isError?: boolean }>): OutputLine[] {
+function outputLines(segments: string[]) {
   return segments.flatMap((segment) => {
-    const normalized = stripAnsi(segment.text || "").replace(/\s+$/, "");
+    const normalized = stripAnsi(segment).replace(/\s+$/, "");
     if (!normalized) return [];
-    return normalized.split("\n").map((text) => ({
-      text,
-      isError: Boolean(segment.isError),
-    }));
+    return normalized.split("\n").map((text) => ({ text }));
   });
 }
 
@@ -243,7 +235,7 @@ function TranscriptOutput({
   emptyLabel,
   onExpand,
 }: {
-  segments: Array<{ text?: string; isError?: boolean }>;
+  segments: string[];
   expanded: boolean;
   failedCommand?: boolean;
   emptyLabel?: string;
@@ -268,7 +260,7 @@ function TranscriptOutput({
             {visibleLines.map((line, index) => (
               <React.Fragment key={`${index}:${line.text}`}>
                 {index > 0 ? "\n" : null}
-                <span className={line.isError ? "text-[color:var(--color-repl-error)]" : undefined}>{line.text || " "}</span>
+                {line.text || " "}
               </React.Fragment>
             ))}
           </pre>
@@ -316,11 +308,11 @@ function ExpandedInput({
 
   if (kind === "agent") {
     const prompt = getInputString(input, ["prompt", "query"]);
-    if (prompt) return <TranscriptOutput segments={[{ text: prompt }]} expanded />;
+    if (prompt) return <TranscriptOutput segments={[prompt]} expanded />;
   }
 
   if (kind !== "bash" && toolCall.inputText) {
-    return <TranscriptOutput segments={[{ text: toolCall.inputText }]} expanded />;
+    return <TranscriptOutput segments={[toolCall.inputText]} expanded />;
   }
 
   return null;
@@ -428,11 +420,8 @@ function StandardToolCallBlock({
   const segments = inlineDiff && !failed
     ? []
     : shell
-    ? [
-        { text: shell.stdout, isError: false },
-        { text: shell.stderr, isError: false },
-      ]
-    : [{ text: resultText, isError: Boolean(result?.isError) }];
+    ? [shell.stdout ?? "", shell.stderr ?? ""]
+    : [resultText];
   const lineCount = outputLines(segments).length;
   const hasDetailInput = hasExpandedInput(toolCall, kind);
   const hasResponse = Boolean(inlineDiff)
@@ -594,18 +583,12 @@ function StandardToolCallBlock({
         </button>
         <div className="flex shrink-0 items-center gap-0.5">
           {isRow ? (
-            <span className={cn(
-              "max-w-[38%] truncate text-[11.5px]",
-              executionState === "failed" ? "font-medium text-destructive" : "text-muted-foreground",
-            )}>
+            <span className="max-w-[38%] truncate text-[11.5px] text-muted-foreground">
               {rowResultSummary}
             </span>
           ) : null}
           {isRow && durationSummary ? (
-            <span className={cn(
-              "font-mono text-[11px] tabular-nums",
-              executionState === "failed" ? "text-destructive" : "text-muted-foreground",
-            )}>
+            <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
               {durationSummary}
             </span>
           ) : null}

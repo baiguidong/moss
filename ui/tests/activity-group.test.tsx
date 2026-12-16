@@ -37,7 +37,7 @@ function tool(id: string, toolName: string, input: unknown = {}): ToolUseRenderM
 }
 
 describe('merged activity group', () => {
-  it('counts interleaved streamed calls and failed results once in the rendered summary', () => {
+  it('counts interleaved streamed calls once without highlighting failed results', () => {
     const completed = (id: string) => ({ type: 'assistant', message: { content: [{ type: 'tool_use', id, name: 'Read', input: { file_path: `/repo/${id}.md` } }] } });
     const receipt = (id: string, isError: boolean) => ({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: id, content: isError ? 'Invalid pages' : 'contents', is_error: isError }] } });
     const messages = buildMainChatRenderMessagesFromHistory([
@@ -54,17 +54,48 @@ describe('merged activity group', () => {
     const groups = model.renderItems.filter(item => item.kind === 'tool_group');
     expect(groups).toHaveLength(1);
     expect(groups[0]!.toolCalls).toHaveLength(4);
-    const markup = renderToStaticMarkup(
-      <ToolDisplaySettingsProvider toolDisplayMode="merged">
-        <ActivityGroup {...groups[0]!} resultMap={model.resultMap} childToolCallsByParent={model.childToolCallsByParent} />
+    const renderGroup = (toolDisplayMode: 'merged' | 'expanded', focusedToolUseId?: string) => renderToStaticMarkup(
+      <ToolDisplaySettingsProvider toolDisplayMode={toolDisplayMode}>
+        <ActivityGroup {...groups[0]!} resultMap={model.resultMap} childToolCallsByParent={model.childToolCallsByParent} focusedToolUseId={focusedToolUseId} />
       </ToolDisplaySettingsProvider>,
     );
+    const markup = renderGroup('merged');
     expect(markup).toContain('读取了 4 个文件');
-    expect(markup).toContain('2 项失败');
+    expect(markup).not.toContain('项失败');
     expect(markup).toContain('data-expanded="false"');
     expect(markup).not.toContain('data-tool-call-chrome="row"');
     expect(markup).not.toContain('读取了 5 个文件');
-    expect(markup).not.toContain('3 项失败');
+
+    for (const mode of ['merged', 'expanded'] as const) {
+      const expanded = renderGroup(mode, 'read-1');
+      expect(expanded).toContain('Invalid pages');
+      expect(expanded).not.toContain('项失败');
+      expect(expanded).not.toContain('Failed ×');
+      expect(expanded).not.toContain('text-destructive');
+      expect(expanded).not.toContain('--color-repl-error');
+    }
+  });
+
+  it('reserves the green exploration dot for fully successful groups', () => {
+    const read = tool('read-1', 'Read');
+    const grep = tool('grep-1', 'Grep');
+    const render = (mode: 'collapsed' | 'expanded') => renderToStaticMarkup(
+      <ToolDisplaySettingsProvider toolDisplayMode={mode}>
+        <ToolCallGroup toolCalls={[read, grep]} resultMap={new Map()} childToolCallsByParent={new Map()} />
+      </ToolDisplaySettingsProvider>,
+    );
+
+    expect(render('collapsed')).toContain('bg-[var(--color-repl-success)]');
+    read.status = 'error';
+    expect(render('collapsed')).not.toContain('--color-repl-success');
+    grep.status = 'error';
+    for (const mode of ['collapsed', 'expanded'] as const) {
+      const markup = render(mode);
+      expect(markup).toContain('bg-[var(--color-repl-muted)]');
+      expect(markup).not.toContain('--color-repl-success');
+      expect(markup).not.toContain('--color-repl-error');
+      expect(markup).not.toContain('Failed ×');
+    }
   });
 
   it('reports a skipped command separately from completed operations and failures', () => {
