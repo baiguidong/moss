@@ -1,0 +1,67 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 590,
+      "id": "CC-119-fd903ffb76",
+      "version": "2.1.119",
+      "official": "Hooks: `PostToolUse` and `PostToolUseFailure` hook inputs now include `duration_ms` (tool execution time, excluding permission prompts and PreToolUse hooks)",
+      "lines": [
+        10163
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "346-timing": {
+      "evidence": "ev_dc150e36b8101e315da1c58c211c1444ada20a2976a781299a1997e13040bff4",
+      "normal": {
+        "event": "PostToolUse",
+        "duration_ms": 15,
+        "elapsed_ms": 1277
+      },
+      "failure": {
+        "event": "PostToolUseFailure",
+        "duration_ms": 10,
+        "elapsed_ms": 1139
+      }
+    },
+    "before-timing": {
+      "evidence": "ev_6a2612f7c03f16d2ff6eca2bb3fbb15b9db6b1c54967fe95962140f235e1520a",
+      "normal": {
+        "event": "PostToolUse",
+        "duration_ms": null,
+        "elapsed_ms": 1128
+      },
+      "failure": {
+        "event": "PostToolUseFailure",
+        "duration_ms": null,
+        "elapsed_ms": 1146
+      }
+    },
+    "fixed-timing": {
+      "evidence": "ev_03e081011a724e822c4873d6f438bcc96260d86491a15b28a48641ab1ae5e2e7",
+      "normal": {
+        "event": "PostToolUse",
+        "duration_ms": 6,
+        "elapsed_ms": 1291
+      },
+      "failure": {
+        "event": "PostToolUseFailure",
+        "duration_ms": 2,
+        "elapsed_ms": 1079
+      }
+    },
+    "desktop-failure": {
+      "failure": {
+        "event": "PostToolUseFailure",
+        "duration_ms": 1,
+        "elapsed_ms": 1043
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
