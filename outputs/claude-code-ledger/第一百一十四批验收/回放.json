@@ -1,0 +1,481 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 3100,
+      "id": "CC-257-1505c6ced7",
+      "version": "2.1.257",
+      "official": "Fixed `/mcp` reconnect and enable still connecting a settings-file MCP server that a managed MCP allow/deny list or `strictPluginOnlyCustomization` loaded after startup should block",
+      "lines": [
+        7297
+      ],
+      "status": "部分覆盖"
+    }
+  ],
+  "sessions": {
+    "346-control": {
+      "evidence": "ev_6d69ce3c64b57af57792cdf1c09a8afa97e746f294e3ca4528ce1bc6350387b7",
+      "rows": {
+        "normal": [
+          {
+            "result": "success",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "error",
+            "error": "MCP server localfixture is disabled — enable it (mcp_toggle) before reconnecting",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "success",
+            "starts": 1,
+            "disabled": []
+          },
+          {
+            "result": "success",
+            "starts": 2,
+            "disabled": []
+          },
+          {
+            "result": "success",
+            "starts": 2,
+            "disabled": [
+              "localfixture"
+            ]
+          }
+        ],
+        "denied": [
+          {
+            "result": "success",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "error",
+            "error": "MCP server localfixture is blocked by enterprise managed policy",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "error",
+            "error": "MCP server localfixture is blocked by enterprise managed policy",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "error",
+            "error": "MCP server localfixture is blocked by enterprise managed policy",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "success",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          }
+        ],
+        "allowNone": [
+          {
+            "result": "success",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "error",
+            "error": "MCP server localfixture is blocked by enterprise managed policy",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "error",
+            "error": "MCP server localfixture is blocked by enterprise managed policy",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "error",
+            "error": "MCP server localfixture is blocked by enterprise managed policy",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "success",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          }
+        ]
+      }
+    },
+    "before-control": {
+      "evidence": "ev_44a450282f3a6ff07f590aeb18000fcbdb8d51762c1252951b7e40f60b7a2f14",
+      "rows": {
+        "normal": [
+          {
+            "result": "success",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "success",
+            "starts": 1,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "success",
+            "starts": 2,
+            "disabled": []
+          },
+          {
+            "result": "success",
+            "starts": 3,
+            "disabled": []
+          },
+          {
+            "result": "success",
+            "starts": 3,
+            "disabled": [
+              "localfixture"
+            ]
+          }
+        ],
+        "denied": [
+          {
+            "result": "success",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "success",
+            "starts": 1,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "success",
+            "starts": 2,
+            "disabled": []
+          },
+          {
+            "result": "success",
+            "starts": 3,
+            "disabled": []
+          },
+          {
+            "result": "success",
+            "starts": 3,
+            "disabled": [
+              "localfixture"
+            ]
+          }
+        ],
+        "allowNone": [
+          {
+            "result": "success",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "success",
+            "starts": 1,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "success",
+            "starts": 2,
+            "disabled": []
+          },
+          {
+            "result": "success",
+            "starts": 3,
+            "disabled": []
+          },
+          {
+            "result": "success",
+            "starts": 3,
+            "disabled": [
+              "localfixture"
+            ]
+          }
+        ]
+      }
+    },
+    "policyfinal-control": {
+      "evidence": "ev_517eb6aefd1064514b0669a09ca1a972178c70ac477db2b3ecaab54591567051",
+      "rows": {
+        "normal": [
+          {
+            "result": "success",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "success",
+            "starts": 1,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "success",
+            "starts": 2,
+            "disabled": []
+          },
+          {
+            "result": "success",
+            "starts": 3,
+            "disabled": []
+          },
+          {
+            "result": "success",
+            "starts": 3,
+            "disabled": [
+              "localfixture"
+            ]
+          }
+        ],
+        "denied": [
+          {
+            "result": "success",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "error",
+            "error": "MCP server localfixture is blocked by enterprise managed policy",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "error",
+            "error": "MCP server localfixture is blocked by enterprise managed policy",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "error",
+            "error": "MCP server localfixture is blocked by enterprise managed policy",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "success",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          }
+        ],
+        "allowNone": [
+          {
+            "result": "success",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "error",
+            "error": "MCP server localfixture is blocked by enterprise managed policy",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "error",
+            "error": "MCP server localfixture is blocked by enterprise managed policy",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "error",
+            "error": "MCP server localfixture is blocked by enterprise managed policy",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "success",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          }
+        ]
+      }
+    },
+    "toggle-control": {
+      "evidence": "ev_1a078f647706df980a5f9b36da3f7b4fcdf67ff9092e6d4812a8138ecb41560b",
+      "rows": {
+        "normal": [
+          {
+            "result": "success",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "error",
+            "error": "MCP server localfixture is disabled — enable it (mcp_toggle) before reconnecting",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "success",
+            "starts": 1,
+            "disabled": []
+          },
+          {
+            "result": "success",
+            "starts": 2,
+            "disabled": []
+          },
+          {
+            "result": "success",
+            "starts": 2,
+            "disabled": [
+              "localfixture"
+            ]
+          }
+        ],
+        "denied": [
+          {
+            "result": "success",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "error",
+            "error": "MCP server localfixture is blocked by enterprise managed policy",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "error",
+            "error": "MCP server localfixture is blocked by enterprise managed policy",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "error",
+            "error": "MCP server localfixture is blocked by enterprise managed policy",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "success",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          }
+        ],
+        "allowNone": [
+          {
+            "result": "success",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "error",
+            "error": "MCP server localfixture is blocked by enterprise managed policy",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "error",
+            "error": "MCP server localfixture is blocked by enterprise managed policy",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "error",
+            "error": "MCP server localfixture is blocked by enterprise managed policy",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          },
+          {
+            "result": "success",
+            "starts": 0,
+            "disabled": [
+              "localfixture"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
