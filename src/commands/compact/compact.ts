@@ -19,6 +19,7 @@ import type { LocalCommandCall } from '../../types/command.js'
 import type { Message } from '../../types/message.js'
 import { hasExactErrorMessage } from '../../utils/errors.js'
 import { executePreCompactHooks } from '../../utils/hooks.js'
+import { checkPreCompactBlock, PreCompactBlock } from '../../services/compact/preCompactBlock.js'
 import { logError } from '../../utils/log.js'
 import { getMessagesAfterCompactBoundary } from '../../utils/messages.js'
 import { getUpgradeMessage } from '../../utils/model/contextWindowUpgradeCheck.js'
@@ -83,6 +84,8 @@ export const call: LocalCommandCall = async (args, context) => {
   } catch (error) {
     if (abortController.signal.aborted) {
       return { type: 'text', value: 'Compaction canceled.' }
+    } else if (error instanceof PreCompactBlock) {
+      return { type: 'text', value: error.message }
     } else if (hasExactErrorMessage(error, ERROR_MESSAGE_NOT_ENOUGH_MESSAGES)) {
       throw new Error(ERROR_MESSAGE_NOT_ENOUGH_MESSAGES)
     } else if (hasExactErrorMessage(error, ERROR_MESSAGE_INCOMPLETE_RESPONSE)) {
@@ -121,6 +124,7 @@ async function compactViaReactive(
       ),
       getCacheSharingParams(context, messages),
     ])
+    checkPreCompactBlock(hookResult, context)
     const mergedInstructions = mergeHookInstructions(
       customInstructions,
       hookResult.newCustomInstructions,

@@ -3107,7 +3107,7 @@ async function executeHooksOutsideREPL({
           return {
             command: 'callback',
             succeeded: true,
-            output,
+            output: hookEvent === 'PreCompact' && blocked ? json.reason || output : output,
             blocked,
           }
         } catch (error) {
@@ -3236,7 +3236,7 @@ async function executeHooksOutsideREPL({
           return {
             command: hook.url,
             succeeded: true,
-            output,
+            output: hookEvent === 'PreCompact' && jsonBlocked ? httpJson.reason || '' : output,
             blocked: !!jsonBlocked,
           }
         } catch (error) {
@@ -3336,7 +3336,7 @@ async function executeHooksOutsideREPL({
         return {
           command: hook.command,
           succeeded: result.status === 0,
-          output,
+          output: hookEvent === 'PreCompact' && jsonBlocked ? json.reason || result.stderr || '' : output,
           blocked,
           watchPaths,
           systemMessage,
@@ -3957,6 +3957,7 @@ export async function executePreCompactHooks(
 ): Promise<{
   newCustomInstructions?: string
   userDisplayMessage?: string
+  blockedBy?: string
 }> {
   const hookInput: PreCompactHookInput = {
     ...createBaseHookInput(undefined),
@@ -4013,7 +4014,12 @@ export async function executePreCompactHooks(
     }
   }
 
+  const blockedBy = results.filter(result => result.blocked).map(result => {
+    const reason = result.output.trim()
+    return `[${result.command}]${reason ? ': ' + reason : ''}`
+  }).join('\n')
   return {
+    ...(blockedBy && { blockedBy }),
     newCustomInstructions:
       successfulOutputs.length > 0 ? successfulOutputs.join('\n\n') : undefined,
     userDisplayMessage:

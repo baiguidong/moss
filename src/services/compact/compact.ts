@@ -9,6 +9,7 @@ import { getInvokedSkillsForAgent } from '../../bootstrap/state.js'
 import type { QuerySource } from '../../constants/querySource.js'
 import type { CanUseToolFn } from '../../hooks/useCanUseTool.js'
 import type { Tool, ToolUseContext } from '../../Tool.js'
+import { checkPreCompactBlock, PreCompactBlock } from './preCompactBlock.js'
 import type { LocalAgentTaskState } from '../../tasks/LocalAgentTask/LocalAgentTask.js'
 import { FileReadTool } from '../../tools/FileReadTool/FileReadTool.js'
 import {
@@ -422,6 +423,7 @@ export async function compactConversation(
       },
       context.abortController.signal,
     )
+    checkPreCompactBlock(hookResult, context)
     customInstructions = mergeHookInstructions(
       customInstructions,
       hookResult.newCustomInstructions,
@@ -808,6 +810,7 @@ export async function partialCompactConversation(
       context.abortController.signal,
     )
 
+    checkPreCompactBlock(hookResult, context)
     // Merge hook instructions with user feedback
     let customInstructions: string | undefined
     if (hookResult.newCustomInstructions && userFeedback) {
@@ -1088,6 +1091,7 @@ function addErrorNotificationIfNeeded(
   error: unknown,
   context: Pick<ToolUseContext, 'addNotification'>,
 ) {
+  if (error instanceof PreCompactBlock) return
   if (
     !hasExactErrorMessage(error, ERROR_MESSAGE_USER_ABORT) &&
     !hasExactErrorMessage(error, ERROR_MESSAGE_NOT_ENOUGH_MESSAGES)
