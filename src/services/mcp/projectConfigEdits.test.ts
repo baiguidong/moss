@@ -3,8 +3,46 @@ import { execFileSync } from 'node:child_process'
 import { lstat, mkdtemp, readFile, rm, symlink, unlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { getCurrentProjectConfig } from '../../utils/config.js'
 import { runWithCwdOverride } from '../../utils/cwd.js'
-import { addMcpConfig, parseMcpConfigFromFilePath, removeMcpConfig } from './config.js'
+import {
+  addMcpConfig,
+  isMcpServerDisabled,
+  parseMcpConfigFromFilePath,
+  removeMcpConfig,
+  setMcpServerEnabled,
+} from './config.js'
+
+test('MCP toggles ignore non-array disable lists and repair them on explicit changes', () => {
+  const config = getCurrentProjectConfig()
+  const original = config.disabledMcpServers
+  try {
+    for (const invalid of [{}, 1, 'fixture-extra', null, false]) {
+      Object.assign(config, { disabledMcpServers: invalid })
+      expect(isMcpServerDisabled('fixture')).toBe(false)
+      expect(Object.is(config.disabledMcpServers, invalid)).toBe(true)
+      setMcpServerEnabled('fixture', true)
+      expect(config.disabledMcpServers).toEqual([])
+      Object.assign(config, { disabledMcpServers: invalid })
+      setMcpServerEnabled('fixture', false)
+      expect(config.disabledMcpServers).toEqual(['fixture'])
+    }
+    delete config.disabledMcpServers
+    setMcpServerEnabled('fixture', true)
+    expect(config.disabledMcpServers).toBeUndefined()
+    const valid = ['fixture-extra', 'fixture']
+    config.disabledMcpServers = valid
+    expect(isMcpServerDisabled('fixture')).toBe(true)
+    setMcpServerEnabled('fixture', false)
+    expect(config.disabledMcpServers).toBe(valid)
+    setMcpServerEnabled('fixture', true)
+    expect(config.disabledMcpServers).toEqual(['fixture-extra'])
+    expect(isMcpServerDisabled('fixture')).toBe(false)
+  } finally {
+    if (original === undefined) delete config.disabledMcpServers
+    else config.disabledMcpServers = original
+  }
+})
 
 test('discovered MCP configs enforce the project edit size limit, dynamic inputs are separate', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'moss-mcp-config-size-'))

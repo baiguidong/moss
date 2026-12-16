@@ -1193,9 +1193,8 @@ export function areMcpConfigsAllowedWithEnterpriseMcpConfig(
  * @returns true if the server is disabled
  */
 export function isMcpServerDisabled(name: string): boolean {
-  const projectConfig = getCurrentProjectConfig()
-  const disabledServers = projectConfig.disabledMcpServers || []
-  return disabledServers.includes(name)
+  const { disabledMcpServers } = getCurrentProjectConfig()
+  return Array.isArray(disabledMcpServers) && disabledMcpServers.includes(name)
 }
 
 function toggleMembership(
@@ -1215,9 +1214,10 @@ function toggleMembership(
  */
 export function setMcpServerEnabled(name: string, enabled: boolean): void {
   saveCurrentProjectConfig(current => {
-    const prev = current.disabledMcpServers || []
+    const raw = current.disabledMcpServers
+    const prev = Array.isArray(raw) ? raw : []
     const next = toggleMembership(prev, name, !enabled)
-    if (next === prev) return current
+    if (next === prev && (raw === undefined || Array.isArray(raw))) return current
     return { ...current, disabledMcpServers: next }
   })
 }
