@@ -71,7 +71,7 @@ import { exitWithError, getRenderContext, renderAndRun, showSetupScreens } from 
 import { getMcpToolsCommandsAndResources, prefetchAllMcpResources } from './services/mcp/client.js';
 import { initBundledSkills } from './skills/bundled/index.js';
 import type { AgentColorName } from './tools/AgentTool/agentColorManager.js';
-import { getActiveAgentsFromList, getAgentDefinitionsWithOverrides, isBuiltInAgent, parseAgentsFromJson } from './tools/AgentTool/loadAgentsDir.js';
+import { getActiveAgentsFromList, getAgentDefinitionsWithOverrides, isBuiltInAgent, parseAgentsFromJson, validateAgentsFlag } from './tools/AgentTool/loadAgentsDir.js';
 import type { LogOption } from './types/logs.js';
 import type { Message as MessageType } from './types/message.js';
 import { loadConversationForResume } from './utils/conversationRecovery.js';
@@ -632,7 +632,14 @@ async function run(): Promise<CommanderCommand> {
       includeHookEvents,
       includePartialMessages
     } = options;
-    const agentsJson = options.agents;
+    const parsedAgents = options.agents ? safeParseJSON(options.agents, false) : undefined;
+    if (options.agents && !options.resume && !options.continue) {
+      const error = validateAgentsFlag(parsedAgents);
+      if (error) {
+        process.stderr.write(`Error: Invalid --agents configuration:\n${error}\n`);
+        process.exit(1);
+      }
+    }
     const agentCli = options.agent;
     if (feature('BG_SESSIONS') && agentCli) {
       process.env.CLAUDE_CODE_AGENT = agentCli;
@@ -1204,17 +1211,7 @@ async function run(): Promise<CommanderCommand> {
     profileCheckpoint('action_commands_loaded');
 
     // Parse CLI agents if provided via --agents flag
-    let cliAgents: typeof agentDefinitionsResult.activeAgents = [];
-    if (agentsJson) {
-      try {
-        const parsedAgents = safeParseJSON(agentsJson);
-        if (parsedAgents) {
-          cliAgents = parseAgentsFromJson(parsedAgents, 'flagSettings');
-        }
-      } catch (error) {
-        logError(error);
-      }
-    }
+    const cliAgents = parsedAgents ? parseAgentsFromJson(parsedAgents, 'flagSettings') : [];
 
     // Merge CLI agents with existing ones
     const allAgents = [...agentDefinitionsResult.allAgents, ...cliAgents];

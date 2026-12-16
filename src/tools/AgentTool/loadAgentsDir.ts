@@ -68,7 +68,7 @@ const AgentJsonSchema = lazySchema(() =>
     description: z.string().min(1, 'Description cannot be empty'),
     tools: z.array(z.string()).optional(),
     disallowedTools: z.array(z.string()).optional(),
-    prompt: z.string().min(1, 'Prompt cannot be empty'),
+    prompt: z.string(),
     model: z
       .string()
       .trim()
@@ -91,6 +91,22 @@ const AgentJsonSchema = lazySchema(() =>
 const AgentsJsonSchema = lazySchema(() =>
   z.record(z.string(), AgentJsonSchema()),
 )
+
+export function validateAgentsFlag(value: unknown): string | null {
+  if (value === null) return 'invalid JSON'
+  const parsed = AgentsJsonSchema().safeParse(value)
+  const issues = parsed.success
+    ? Object.keys(parsed.data)
+        .filter(name => name.startsWith('-'))
+        .map(name => `${name}: agent names must not start with '-'`)
+    : parsed.error.issues.map(issue => issue.path.length
+        ? `${issue.path.join('.')}: ${issue.message}`
+        : issue.message)
+  if (!issues.length) return null
+  const lines = issues.slice(0, 20).map(line => line.replace(/[\p{Cc}\p{Cf}]/gu, ' '))
+  if (issues.length > 20) lines.push(`...and ${issues.length - 20} more`)
+  return lines.join('\n')
+}
 
 // Base type with common fields for all agents
 export type BaseAgentDefinition = {
