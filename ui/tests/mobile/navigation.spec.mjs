@@ -1,4 +1,4 @@
-import { test, expect, button, menuItem, checkLayout, checkTarget } from './fixtures.mjs';
+import { test, expect, button, menuItem, checkLayout, checkTarget, openSession } from './fixtures.mjs';
 
 test('登录失败可重试，手机登录刷新后保留，退出后回到登录页', async ({ page, host }) => {
   await page.goto(host.origin + '/m');
@@ -144,4 +144,60 @@ test('输入框在可用高度缩短后仍可输入和操作', async ({ mobile: 
   await checkLayout(page, '输入法可用高度');
   await page.setViewportSize({ width, height });
   await expect(editor).toHaveValue('保留输入的长标题。'.repeat(12));
+});
+
+test('从顶部打开会话搜索浮层，消息区不移位', async ({ mobile: page }) => {
+  await page.route('**/api/session-detail?*', async route => {
+    const response = await route.fetch();
+    const detail = await response.json();
+    detail.history = Array.from({ length: 24 }, (_, index) => ({
+      type: 'user', uuid: `layout-message-${index}`, prompt: `测试消息 ${index}。`,
+    }));
+    detail.history.splice(12, 0, {
+      type: 'system', subtype: 'compact_boundary', uuid: 'layout-compaction',
+      compact_metadata: { trigger: 'auto', pre_tokens: 120000, context: {
+        version: 1, entries: [{ id: 'layout-summary', kind: 'summary', role: 'user', content: '测试会话摘要。' }],
+      } },
+    });
+    await route.fulfill({ response, json: detail });
+  });
+  await openSession(page);
+  const toolbar = page.getByRole('group', { name: '会话功能按钮' });
+  const trigger = button(toolbar, '在当前会话中查找');
+  const compaction = button(toolbar, '压缩记录，共 1 次');
+  await checkTarget(compaction);
+  await compaction.tap();
+  const history = page.getByRole('dialog', { name: '压缩记录' });
+  await button(history, '跳到第 1 次压缩（最近）').tap();
+  await expect(history).toBeHidden();
+  await checkTarget(trigger);
+  const transcript = page.locator('[data-virtuoso-scroller]');
+  const messagesBox = await transcript.boundingBox();
+  const scrollTop = () => transcript.evaluate(element => element.scrollTop);
+  const beforeSearch = await scrollTop();
+  await trigger.tap();
+  const search = page.getByRole('search', { name: '当前会话查找' });
+  const searchBox = await search.boundingBox();
+  expect(searchBox.y).toBeGreaterThanOrEqual(messagesBox.y - 1);
+  expect(await transcript.boundingBox()).toEqual(messagesBox);
+  expect(await scrollTop()).toBe(beforeSearch);
+  await search.getByRole('textbox').fill('测试消息 10。');
+  await expect(page.locator('mark[data-session-find-hit]')).toHaveText('测试消息 10。');
+  const jump = button(page, '回到顶部');
+  const jumpBox = await jump.boundingBox();
+  expect(jumpBox.y).toBeGreaterThanOrEqual(messagesBox.y + messagesBox.height - 1);
+  await checkLayout(page, '会话查找');
+  await button(search, '关闭查找').tap();
+  await expect(search).toBeHidden();
+  expect(await transcript.boundingBox()).toEqual(messagesBox);
+  await jump.tap();
+  await expect(jump).toBeDisabled();
+  await trigger.tap();
+  await expect(search.getByRole('textbox')).toHaveValue('测试消息 10。');
+  await expect(jump).toBeDisabled();
+  await page.getByRole('textbox', { name: '消息内容' }).tap();
+  await expect(search).toBeHidden();
+  const bottom = button(page, '回到底部');
+  await bottom.tap();
+  await expect(bottom).toBeDisabled();
 });

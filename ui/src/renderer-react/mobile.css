@@ -126,6 +126,9 @@
 .moss-mobile .moss-mobile-chat-header { background: var(--mobile-surface); padding-block: 7px; }
 .moss-mobile .moss-mobile-chat-header > div { gap: 8px; padding-inline: 14px; }
 .moss-mobile .moss-mobile-chat-header [title="New Session"] { font-weight: 600; }
+.moss-mobile .chat-transcript-toolbar > button,
+.moss-mobile .chat-transcript-control { width: 44px; height: 44px; }
+.moss-mobile .chat-transcript-search-input { font-size: 16px; }
 .moss-mobile .composer-surface { border-radius: 18px; box-shadow: 0 3px 12px color-mix(in oklab, var(--foreground) 6%, transparent); }
 .moss-mobile .composer-surface textarea { box-shadow: none; }
 .moss-mobile .composer-footer { padding: 6px 8px 8px; }

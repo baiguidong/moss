@@ -2707,6 +2707,7 @@ export function ChatArea({
   plainConversation?: boolean;
 }) {
   const [outlineOpen, setOutlineOpen] = React.useState(false);
+  const [transcriptToolbar, setTranscriptToolbar] = React.useState<HTMLDivElement | null>(null);
   const toolCallDrafts = useSessionToolCallDrafts(sessionId);
   const pendingDraftTools = React.useMemo(() => new Set(toolCallDrafts.filter(d => d.status === 'draft').map(d => d.toolCall!.toolUseId)), [toolCallDrafts]);
   const recapRef = React.useRef<{ open: () => void }>(null);
@@ -2992,7 +2993,7 @@ export function ChatArea({
         onTogglePin={onTogglePin}
         childSessions={childSessions}
         onReturnToParentSession={onReturnToParentSession}
-        sessionActions={<><AnswerBookmarksButton key={`bookmarks:${sessionId}`} onJump={id => {
+        sessionActions={<><div ref={setTranscriptToolbar} className="chat-transcript-toolbar moss-no-drag flex shrink-0 items-center gap-1 empty:hidden" /><AnswerBookmarksButton key={`bookmarks:${sessionId}`} onJump={id => {
           appWorkbench.close();
           setAgentTeamsOpen(false);
           setCoordinatorWorkersOpen(false);
@@ -3047,6 +3048,8 @@ export function ChatArea({
             key={sessionId || "default"}
             ref={virtualListRef}
             searchable={Boolean(sessionId && sessionAgentMode === 'local' && !appWorkbench.open)}
+            toolbarTarget={transcriptToolbar}
+            toolbarHidden={appWorkbench.open}
             canStepPrompt={canStepPrompt}
             replyActions={sessionId && sessionAgentMode === 'local' && !onReturnToParentSession && !readOnlyReason && !conversationRequest ? {
               quote: quote => {
@@ -3055,7 +3058,7 @@ export function ChatArea({
               },
               ask: onInteraction && !plainConversation ? quote => { sideDraft.current?.appendQuote(quote); setSideOpen(true); } : undefined,
             } : undefined}
-            className="flex-1 [--chat-scroll-button-inset:0.5rem]"
+            className="flex-1"
             messages={messages}
             sessionId={sessionId}
             workspace={sessionWorkspace}

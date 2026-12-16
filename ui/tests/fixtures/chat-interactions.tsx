@@ -91,7 +91,18 @@ export async function runChatInteractionChecks(render: (view: React.ReactNode) =
     if (i === 10 || i === 70) history.push({ type: 'system', subtype: 'compact_boundary', uuid: `b${i}`, compact_metadata: { trigger: i === 10 ? 'auto' : 'manual', pre_tokens: 120000, context } });
   }
   const messages = buildMainChatRenderMessagesFromHistory(history);
-  const conversation = (sessionId: string, height = 650) => <><div style={{ width: 900, height }}><MessageListPane className="h-full" sessionId={sessionId} messages={messages} /></div><input aria-label="会话草稿" /></>;
+  function Conversation({ sessionId, width = 900, height = 650 }: { sessionId: string; width?: number; height?: number }) {
+    const [toolbar, setToolbar] = React.useState<HTMLDivElement | null>(null);
+    return <>
+      <div style={{ width, height }} className="flex flex-col">
+        <div ref={setToolbar} role="group" aria-label="会话功能按钮" className="flex shrink-0 justify-end gap-1" />
+        <MessageListPane className="flex-1" sessionId={sessionId} messages={messages} toolbarTarget={toolbar}
+          searchable contentClassName="chat-content-gutters" />
+      </div>
+      <input aria-label="会话草稿" />
+    </>;
+  }
+  const conversation = (sessionId: string, height = 650) => <Conversation sessionId={sessionId} height={height} />;
   render(conversation('s')); await delay(200);
   const compactTrigger = () => document.querySelector<HTMLButtonElement>('button[aria-label="压缩记录，共 2 次"]')!;
   const compactMenu = () => document.querySelector<HTMLElement>('[role="dialog"][aria-label="压缩记录"][data-state="open"]');
@@ -103,8 +114,10 @@ export async function runChatInteractionChecks(render: (view: React.ReactNode) =
   const triggerRect = compactTrigger().getBoundingClientRect();
   const viewportRect = document.querySelector('[data-virtuoso-scroller]')!.getBoundingClientRect();
   const rail = document.querySelector('nav[aria-label="对话导航"]')!;
-  assert(viewportRect.height === 650, 'compact navigation still takes a separate toolbar row');
-  assert(viewportRect.right - triggerRect.right < 16 && triggerRect.top - viewportRect.top < 16, 'compact icon is not at the upper right');
+  const toolbar = document.querySelector('[aria-label="会话功能按钮"]')!;
+  const search = toolbar.querySelector<HTMLButtonElement>('[aria-label="在当前会话中查找"]')!;
+  assert(toolbar.contains(compactTrigger()) && search.getBoundingClientRect().bottom <= viewportRect.top, 'search and compaction are outside the header or overlap the transcript');
+  assert(triggerRect.bottom <= viewportRect.top, 'compact icon overlaps the transcript');
   assert(triggerRect.bottom < rail.getBoundingClientRect().top, 'compact icon overlaps the conversation rail');
   assert(rail.querySelectorAll('button').length === 140 && rail.querySelectorAll('[data-turn-number]').length === 140, 'compact markers remain on the turn rail');
   assert(!document.querySelector('select[aria-label="查看压缩记录"]') && !document.body.textContent!.includes('跳到最近压缩'), 'old compact toolbar remains');
@@ -170,14 +183,33 @@ export async function runChatInteractionChecks(render: (view: React.ReactNode) =
   assert(!compactMenu(), 'compact history remained open after switching sessions');
   render(conversation('another-session', 180)); await delay();
   assert(compactTrigger().getBoundingClientRect().bottom < document.querySelector('nav[aria-label="对话导航"]')!.getBoundingClientRect().top, 'compact icon overlaps the rail in a short pane');
-  passed.push('compact icon has no toolbar or rail overlap; hover preserves focus, supports pointer transit, click, keyboard and session changes');
+  passed.push('compact icon stays above the transcript; hover preserves focus, supports pointer transit, click, keyboard and session changes');
+
+  render(<Conversation sessionId="narrow" width={320} height={500} />); await delay(200);
+  const narrowSearch = document.querySelector<HTMLButtonElement>('[aria-label="在当前会话中查找"]')!;
+  const scroller = document.querySelector('[data-virtuoso-scroller]')!;
+  const beforeSearch = scroller.getBoundingClientRect();
+  const beforeScroll = scroller.scrollTop;
+  await click(narrowSearch);
+  await waitFor(() => Boolean(document.querySelector('[role="search"]')), 'search popover did not open');
+  const searchPanel = document.querySelector('[role="search"]')!;
+  const jump = document.querySelector<HTMLButtonElement>('[aria-label="回到顶部"]')!;
+  assert(scroller.getBoundingClientRect().top === beforeSearch.top && scroller.getBoundingClientRect().height === beforeSearch.height && scroller.scrollTop === beforeScroll, 'search popover moved the transcript');
+  assert(searchPanel.getBoundingClientRect().right <= 320, 'search overflows a narrow pane');
+  assert(jump.getBoundingClientRect().top >= scroller.getBoundingClientRect().bottom, 'jump control overlaps messages in a narrow pane');
+  assert(getComputedStyle(document.querySelector('[aria-label="对话导航"]')!).display === 'none', 'turn rail uses window width in a narrow pane');
+  await press('Escape');
+  await waitFor(() => !document.querySelector('[role="search"]') && document.activeElement === narrowSearch, 'closing search did not restore focus to the header button');
+  await click(jump);
+  await waitFor(() => jump.disabled, 'jump to top did not reach the first message');
+  passed.push('search floats over the narrow transcript without moving it; jump controls remain reachable');
 
   const shortMessages = buildMainChatRenderMessagesFromHistory([...history.slice(0, 4), history.find(event => event.uuid === 'b10')]);
   render(<div style={{ width: 360, height: 360 }}><MessageListPane className="h-full" sessionId="short" messages={shortMessages} /></div>); await delay(200);
   const shortTrigger = document.querySelector('button[aria-label="压缩记录，共 1 次"]')!;
   assert(Boolean(shortTrigger) && !document.querySelector('nav[aria-label="对话导航"]'), 'short conversation did not keep the compact icon independent from the turn rail');
-  const body = document.querySelector('[data-message-body="user"]')!;
-  assert(body.getBoundingClientRect().right <= shortTrigger.getBoundingClientRect().left, 'compact icon covers message content in a narrow pane');
+  const shortTranscript = document.querySelector('[data-chat-transcript]')!;
+  assert(shortTranscript.getBoundingClientRect().top >= shortTrigger.getBoundingClientRect().bottom, 'compact icon overlaps the transcript in a narrow pane');
   await api.fixtureFiles.capture('compact-navigation-narrow');
   render(<div style={{ width: 360, height: 360 }}><MessageListPane className="h-full" sessionId="empty" messages={[]} /></div>); await delay();
   assert(!document.querySelector('button[aria-label^="压缩记录"]'), 'empty conversation shows compact navigation');

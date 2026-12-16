@@ -3,12 +3,14 @@
 import { mossIconUrl } from '@/lib/moss-icon';
 import { nextPromptRow, promptShortcut } from "@/lib/conversation-step";
 import * as React from "react";
+import { createPortal } from 'react-dom';
 import { SessionFind, SessionFindContext } from './session-find';
 import type { FindHit } from '@/lib/session-find';
 import { readReplySelection, ReplyActionButtons, ReplySelectionToolbar, type ReplyDraftActions } from './reply-selection';
 import { CompactionDetails, CompactionMarker } from "./compaction-details";
 import { CompactionNavigator } from "./compaction-navigator";
 import { AppAuthoringOperations } from "@/components/app-authoring-operations";
+import { Button } from '@/components/ui/button';
 import type { CompactionRecord } from "@/lib/compaction";
 import { ArrowDownToLine, ArrowUpToLine } from "lucide-react";
 import { Virtuoso, type VirtuosoHandle } from "react-virtuoso";
@@ -718,9 +720,7 @@ export const VirtualMessageList = React.forwardRef<
   );
   const resolvedContentClassName = cn(
     contentClassName ?? "max-w-[1180px] px-3 sm:px-4",
-    conversationNavigationItems.length >= 4 && "md:px-12",
-    "group-has-[[data-chat-floating-tools]>button:only-child]/message-pane:pr-12",
-    "group-has-[[data-chat-floating-tools]>button+button]/message-pane:pr-24",
+    conversationNavigationItems.length >= 4 && "chat-with-turn-navigation",
   );
 
   React.useEffect(() => () => {
@@ -730,7 +730,7 @@ export const VirtualMessageList = React.forwardRef<
   const steppedPrompt = React.useRef<string | null>(null);
   const scrollToTop = React.useCallback((behavior: "auto" | "smooth" = "smooth") => {
     steppedPrompt.current = null;
-    virtuosoRef.current?.scrollToIndex({ index: 0, align: "start", behavior });
+    virtuosoRef.current?.scrollTo({ top: 0, behavior });
   }, []);
 
   const scrollToBottom = React.useCallback((behavior: "auto" | "smooth" = "smooth", options?: { preserveSelection?: boolean }) => {
@@ -978,6 +978,8 @@ export const MessageListPane = React.forwardRef<
   {
     messages: TranscriptRenderMessage[];
     searchable?: boolean;
+    toolbarTarget?: HTMLElement | null;
+    toolbarHidden?: boolean;
     canStepPrompt?: boolean;
     workspace?: string;
     loading?: boolean;
@@ -995,8 +997,10 @@ export const MessageListPane = React.forwardRef<
     latestMessageActions?: React.ReactNode;
     sessionShareAction?: React.ReactNode;
   }
->(function MessageListPane({ className, searchable, canStepPrompt, ...listProps }, ref) {
+>(function MessageListPane({ className, searchable, toolbarTarget, toolbarHidden, canStepPrompt, ...listProps }, ref) {
   const pane = React.useRef<HTMLDivElement>(null);
+  const [localToolbar, setLocalToolbar] = React.useState<HTMLDivElement | null>(null);
+  const actionsTarget = toolbarTarget ?? localToolbar;
   const innerRef = React.useRef<VirtualMessageListHandle>(null);
   React.useImperativeHandle(
     ref,
@@ -1041,54 +1045,39 @@ export const MessageListPane = React.forwardRef<
   );
 
   return (
-    <div ref={pane} className={cn("group/message-pane relative flex min-h-0 min-w-0 flex-col", className)}>
-      <div className="relative min-h-0 flex-1">
-      {listProps.replyActions && <ReplySelectionToolbar pane={pane} actions={listProps.replyActions} />}
-      <SessionFindContext.Provider value={searchable ? findHit : undefined}>
-      <VirtualMessageList
-        ref={innerRef}
-        onAtTopChange={setAtTop}
-        onAtBottomChange={setAtBottom}
-        {...listProps}
-        onInspectCompaction={record => setSelectedCompactId(record.id)}
-      />
-      </SessionFindContext.Provider>
-      <div data-chat-floating-tools className="absolute right-2 top-2 z-30 flex items-center gap-1.5">
-        {searchable && <SessionFind messages={listProps.messages} pane={pane} onHit={setFindHit} locate={locateFind} />}
+    <div ref={pane} className={cn("relative flex min-h-0 min-w-0 flex-col", className)}>
+      {!toolbarTarget && <div ref={setLocalToolbar} className="flex shrink-0 items-center justify-end gap-1 px-2 py-1 empty:hidden" />}
+      {searchable && actionsTarget && <SessionFind toolbarTarget={actionsTarget} messages={listProps.messages}
+        pane={pane} onHit={setFindHit} locate={locateFind} />}
+      {!toolbarHidden && actionsTarget && createPortal(<>
         <CompactionNavigator key={listProps.sessionId} items={compactions}
           onNavigate={messageId => innerRef.current?.scrollToMessage(messageId)} />
         <AppAuthoringOperations sessionId={listProps.sessionId} />
+      </>, actionsTarget)}
+      <div data-chat-transcript className="@container/chat-transcript relative min-h-0 flex-1">
+        {listProps.replyActions && <ReplySelectionToolbar pane={pane} actions={listProps.replyActions} />}
+        <SessionFindContext.Provider value={searchable ? findHit : undefined}>
+          <VirtualMessageList
+            ref={innerRef}
+            onAtTopChange={setAtTop}
+            onAtBottomChange={setAtBottom}
+            {...listProps}
+            onInspectCompaction={record => setSelectedCompactId(record.id)}
+          />
+        </SessionFindContext.Provider>
       </div>
-      {longConversation && (!atTop || !atBottom) ? (
-        <div
-          className="absolute bottom-4 z-30 flex flex-col items-center gap-2"
-          style={{ right: "var(--chat-scroll-button-inset, max(0.75rem, calc((100% - 1200px) / 2 + 0.75rem)))" }}
-        >
-          {!atTop ? (
-            <button
-              type="button"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border/70 bg-card/92 text-muted-foreground shadow-lg backdrop-blur transition-all hover:-translate-y-px hover:text-foreground"
-              title="回到顶部"
-              aria-label="回到顶部"
-              onClick={() => innerRef.current?.scrollToTop("auto")}
-            >
-              <ArrowUpToLine className="h-4 w-4" />
-            </button>
-          ) : null}
-          {!atBottom ? (
-            <button
-              type="button"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border/70 bg-card/92 text-muted-foreground shadow-lg backdrop-blur transition-all hover:-translate-y-px hover:text-foreground"
-              title="回到底部"
-              aria-label="回到底部"
-              onClick={() => innerRef.current?.scrollToBottom("auto")}
-            >
-              <ArrowDownToLine className="h-4 w-4" />
-            </button>
-          ) : null}
+      {longConversation && (
+        <div role="group" aria-label="会话滚动" className={cn("mx-auto flex w-full shrink-0 justify-end gap-1", listProps.contentClassName ?? "max-w-[1180px] px-3 sm:px-4")}>
+          <Button type="button" variant="ghost" size="icon-sm" className="chat-transcript-control" disabled={atTop}
+            title="回到顶部" aria-label="回到顶部" onClick={() => innerRef.current?.scrollToTop("auto")}>
+            <ArrowUpToLine />
+          </Button>
+          <Button type="button" variant="ghost" size="icon-sm" className="chat-transcript-control" disabled={atBottom}
+            title="回到底部" aria-label="回到底部" onClick={() => innerRef.current?.scrollToBottom("auto")}>
+            <ArrowDownToLine />
+          </Button>
         </div>
-      ) : null}
-      </div>
+      )}
       {selectedCompaction && <CompactionDetails key={`${listProps.sessionId}:${selectedCompaction.record.id}`}
         sessionId={listProps.sessionId} record={selectedCompaction.record} onClose={() => setSelectedCompactId(null)}
         onLocate={() => innerRef.current?.scrollToMessage(selectedCompaction.messageId)} />}
