@@ -1,0 +1,186 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 810,
+      "id": "CC-131-c1e15bb198",
+      "version": "2.1.131",
+      "official": "Fixed Mantle endpoint authentication failing with missing `x-api-key` header",
+      "lines": [
+        9955
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1423,
+      "id": "CC-162-6b20455740",
+      "version": "2.1.162",
+      "official": "Renamed Windsurf to Devin Desktop in the `/ide` menu, `/terminal-setup`, and `/scroll-speed`, following the editor's rebrand",
+      "lines": [
+        9244
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 1821,
+      "id": "CC-198-deab3a8f2e",
+      "version": "2.1.198",
+      "official": "Fixed Claude Platform on AWS and Mantle sessions dead-ending with \"Please run /login\" when the STS token expires — `awsAuthRefresh` now runs automatically",
+      "lines": [
+        8776
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2545,
+      "id": "CC-232-5e78a7d81b",
+      "version": "2.1.232",
+      "official": "Fixed malformed AWS or Vertex region values being used to build request URLs; they now fall back to the default region",
+      "lines": [
+        7954
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 2639,
+      "id": "CC-234-29eaa66c59",
+      "version": "2.1.234",
+      "official": "Mantle: skip the admin-pin availability probe at startup when a main-loop model is already picked",
+      "lines": [
+        7902
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 3047,
+      "id": "CC-251-09205a0601",
+      "version": "2.1.251",
+      "official": "Improved Amazon Bedrock session start under `CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST` (e.g. Claude Desktop): a session given a Bedrock model ID or ARN no longer waits for inference-profile discovery",
+      "lines": [
+        7433
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 4582,
+      "id": "CC-285-a149d628ea",
+      "version": "2.1.285",
+      "official": "Changed Bedrock, Mantle and Claude Platform on AWS requests to a base URL with a non-default port to include the port in the SigV4-signed Host header",
+      "lines": [
+        5650
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6354,
+      "id": "CC-318-550d8d5a87",
+      "version": "2.1.318",
+      "official": "Fixed `/design revoke` reporting success when the request failed with a 404",
+      "lines": [
+        3488
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6385,
+      "id": "CC-318-30cddf8bef",
+      "version": "2.1.318",
+      "official": "Changed Claude Code to no longer install or update the IDE extension when started in an IDE terminal; use `/ide` from an outside terminal or your editor's extensions view",
+      "lines": [
+        3519
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 6963,
+      "id": "CC-325-e0a600a275",
+      "version": "2.1.325",
+      "official": "Fixed token counting on Amazon Bedrock sending the conversation to Bedrock when the `allowedProviders` managed setting does not allow it",
+      "lines": [
+        2786
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 7896,
+      "id": "CC-330-df18d47754",
+      "version": "2.1.330",
+      "official": "Fixed terminal sessions on Amazon Bedrock (Mantle) started with no model selected ignoring a pinned Opus model, and still calling an unavailable default model after announcing a fallback",
+      "lines": [
+        1803
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8176,
+      "id": "CC-332-4536568e69",
+      "version": "2.1.332",
+      "official": "Fixed Bedrock sub-agents failing when your account lists no profile for their model in the parent's region: they now use the model's own profile, which can be outside that region",
+      "lines": [
+        1520
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8777,
+      "id": "CC-335-e95a88b8d2",
+      "version": "2.1.335",
+      "official": "Fixed the `/setup-vertex` wizard on Windows not finding a service account key given as `~\\keys\\key.json`",
+      "lines": [
+        833
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 8835,
+      "id": "CC-335-91f7e17707",
+      "version": "2.1.335",
+      "official": "Changed Bedrock and Mantle requests for a main model that is the small fast model under another spelling to use your main AWS region, not `ANTHROPIC_SMALL_FAST_MODEL_AWS_REGION`",
+      "lines": [
+        891
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9363,
+      "id": "CC-341-af3b1105e6",
+      "version": "2.1.341",
+      "official": "Fixed Bedrock requests failing in the desktop app on networks that need a proxy, when your AWS profile assumes a role",
+      "lines": [
+        225
+      ],
+      "status": "范围外"
+    },
+    {
+      "row": 9486,
+      "id": "CC-345-95e0b9dd0f",
+      "version": "2.1.345",
+      "official": "Changed for Workforce Identity admins: before people update, register the redirect address that ends in `/gateway-sign-in/callback` with your identity provider, or they can't sign in",
+      "lines": [
+        160
+      ],
+      "status": "范围外"
+    }
+  ],
+  "sessions": {
+    "bedrock": {
+      "alias": "vendor/@anthropic-ai/bedrock-sdk/index.mjs",
+      "sha256": "2f310e5278e196948668e5920e5dfdc3a53134203a293d17307892d9dc834ef2",
+      "implementation": "// Stub for @anthropic-ai/bedrock-sdk\nexport const AnthropicBedrock = {}"
+    },
+    "vertex": {
+      "alias": "vendor/@anthropic-ai/vertex-sdk/index.mjs",
+      "sha256": "dbad99027cd4e5523bd0419d83391d1e2fdc79c1b40ed4ef7e25d04eb6f9e526",
+      "implementation": "// Stub for @anthropic-ai/vertex-sdk\nexport const AnthropicVertex = {}"
+    },
+    "foundry": {
+      "alias": "vendor/@anthropic-ai/foundry-sdk/index.mjs",
+      "sha256": "218f6ec7ffbc985ec171309db652291f1dbc3f27276e7768262fccc768673bde",
+      "implementation": "// Stub for @anthropic-ai/foundry-sdk\nexport const AnthropicFoundry = {}"
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
