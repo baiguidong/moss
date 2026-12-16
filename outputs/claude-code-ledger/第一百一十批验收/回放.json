@@ -1,0 +1,138 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 138,
+      "id": "CC-91-7286d856aa",
+      "version": "2.1.91",
+      "official": "Added `disableSkillShellExecution` setting to disable inline shell execution in skills, custom slash commands, and plugin commands",
+      "lines": [
+        10719
+      ],
+      "status": "部分覆盖"
+    }
+  ],
+  "sessions": {
+    "346-inlineskill": {
+      "evidence": "ev_638bf6ac555c2a3d61a1af919e834ebf15ffd8c7004e94242660bad2ebe1a56a",
+      "skillOn": {
+        "markers": [],
+        "disabled": 2,
+        "literalMarkdown": true
+      },
+      "skillOff": {
+        "markers": [
+          "A",
+          "B"
+        ],
+        "disabled": 0,
+        "literalMarkdown": true
+      },
+      "skillDefault": {
+        "markers": [
+          "A",
+          "B"
+        ],
+        "disabled": 0,
+        "literalMarkdown": true
+      },
+      "commandOn": {
+        "markers": [],
+        "disabled": 2,
+        "literalMarkdown": true
+      },
+      "commandOff": {
+        "markers": [
+          "A",
+          "B"
+        ],
+        "disabled": 0,
+        "literalMarkdown": true
+      }
+    },
+    "before-inlineskill": {
+      "evidence": "ev_5011bc9e9d2d72be0d421ea28d652520a61c9484b4593ec1f42b0097e33bec6a",
+      "skillOn": {
+        "markers": [
+          "A",
+          "B"
+        ],
+        "disabled": 0,
+        "literalMarkdown": true
+      },
+      "skillOff": {
+        "markers": [
+          "A",
+          "B"
+        ],
+        "disabled": 0,
+        "literalMarkdown": true
+      },
+      "skillDefault": {
+        "markers": [
+          "A",
+          "B"
+        ],
+        "disabled": 0,
+        "literalMarkdown": true
+      },
+      "commandOn": {
+        "markers": [
+          "A",
+          "B"
+        ],
+        "disabled": 0,
+        "literalMarkdown": true
+      },
+      "commandOff": {
+        "markers": [
+          "A",
+          "B"
+        ],
+        "disabled": 0,
+        "literalMarkdown": true
+      }
+    },
+    "fixed-inlineskill": {
+      "evidence": "ev_abbeb457a138eb4d296433520398d622fbbd4ec864e600db3644479d98693c81",
+      "skillOn": {
+        "markers": [],
+        "disabled": 2,
+        "literalMarkdown": true
+      },
+      "skillOff": {
+        "markers": [
+          "A",
+          "B"
+        ],
+        "disabled": 0,
+        "literalMarkdown": true
+      },
+      "skillDefault": {
+        "markers": [
+          "A",
+          "B"
+        ],
+        "disabled": 0,
+        "literalMarkdown": true
+      },
+      "commandOn": {
+        "markers": [],
+        "disabled": 2,
+        "literalMarkdown": true
+      },
+      "commandOff": {
+        "markers": [
+          "A",
+          "B"
+        ],
+        "disabled": 0,
+        "literalMarkdown": true
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
