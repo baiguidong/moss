@@ -3424,10 +3424,12 @@ export async function* executePostToolHooks<ToolInput, ToolResponse>(
   permissionMode?: string,
   signal?: AbortSignal,
   timeoutMs: number = TOOL_HOOK_EXECUTION_TIMEOUT_MS,
+  durationMs?: number,
 ): AsyncGenerator<AggregatedHookResult> {
   const hookInput: PostToolUseHookInput = {
     ...createBaseHookInput(permissionMode, undefined, toolUseContext),
     hook_event_name: 'PostToolUse',
+    ...(durationMs !== undefined && { duration_ms: durationMs }),
     tool_name: toolName,
     tool_input: toolInput,
     tool_response: toolResponse,
@@ -3467,6 +3469,7 @@ export async function* executePostToolUseFailureHooks<ToolInput>(
   permissionMode?: string,
   signal?: AbortSignal,
   timeoutMs: number = TOOL_HOOK_EXECUTION_TIMEOUT_MS,
+  durationMs?: number,
 ): AsyncGenerator<AggregatedHookResult> {
   const appState = toolUseContext.getAppState()
   const sessionId = toolUseContext.agentId ?? getSessionId()
@@ -3477,6 +3480,7 @@ export async function* executePostToolUseFailureHooks<ToolInput>(
   const hookInput: PostToolUseFailureHookInput = {
     ...createBaseHookInput(permissionMode, undefined, toolUseContext),
     hook_event_name: 'PostToolUseFailure',
+    ...(durationMs !== undefined && { duration_ms: durationMs }),
     tool_name: toolName,
     tool_input: toolInput,
     tool_use_id: toolUseID,

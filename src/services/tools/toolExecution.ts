@@ -1491,6 +1491,7 @@ async function checkPermissionsAndCallTool(
       requestId,
       mcpServerType,
       mcpServerBaseUrl,
+      durationMs,
     )) {
       if ('updatedToolOutput' in hookResult) {
         toolOutput = hookResult.updatedToolOutput
@@ -1668,6 +1669,7 @@ async function checkPermissionsAndCallTool(
       requestId,
       mcpServerType,
       mcpServerBaseUrl,
+      durationMs,
     )) {
       hookMessages.push(hookResult)
     }

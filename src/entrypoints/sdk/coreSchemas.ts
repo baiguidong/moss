@@ -419,6 +419,7 @@ export const PostToolUseHookInputSchema = lazySchema(() =>
   BaseHookInputSchema().and(
     z.object({
       hook_event_name: z.literal('PostToolUse'),
+      duration_ms: z.number().optional(),
       tool_name: z.string(),
       tool_input: z.unknown(),
       tool_response: z.unknown(),
@@ -431,6 +432,7 @@ export const PostToolUseFailureHookInputSchema = lazySchema(() =>
   BaseHookInputSchema().and(
     z.object({
       hook_event_name: z.literal('PostToolUseFailure'),
+      duration_ms: z.number().optional(),
       tool_name: z.string(),
       tool_input: z.unknown(),
       tool_use_id: z.string(),
