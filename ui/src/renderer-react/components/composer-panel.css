@@ -65,7 +65,7 @@
     padding: 0;
   }
 
-  .composer-toolbar .composer-send {
+  .composer-submit-actions .composer-control {
     width: 36px;
     height: 36px;
     flex-basis: 36px;
@@ -163,5 +163,4 @@
   .session-composer-icon.screen-capture-icon { width: 26px; height: 26px; }
   .session-model { max-width: 48px; }
   .session-permission { max-width: 72px; }
-  .composer-toolbar .composer-send { flex-basis: 30px; width: 30px; height: 30px; }
 }

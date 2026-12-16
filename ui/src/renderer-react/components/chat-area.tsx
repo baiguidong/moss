@@ -18,6 +18,7 @@ import {
   ArrowLeft,
   Download,
   Ellipsis,
+  ListPlus,
   ListTree,
   Bot,
   Check,
@@ -1645,22 +1646,6 @@ export function ComposerPanel({
             </div>
 
             <div className="composer-toolbar-actions ml-auto flex shrink-0 items-center justify-end gap-2">
-              {loading && delivery === 'steer' && sessionAgentMode === 'local' && !readOnlyReason && (
-                <Button variant="ghost" size="sm" disabled={submitDisabled} onClick={() => handleSendClick(true)}>加入队列</Button>
-              )}
-              {loading && (
-                <Button
-                  variant="outline"
-                  className="composer-control h-9 rounded-full px-3 text-xs text-muted-foreground hover:text-foreground"
-                  onClick={onStop}
-                  aria-label="停止"
-                  title="停止生成"
-                >
-                  <Square className="h-3 w-3" />
-                  <span className="composer-control-label ml-1">停止</span>
-                </Button>
-              )}
-
               <ModelSelector
                 compact
                 currentModel={currentModel}
@@ -1673,16 +1658,44 @@ export function ComposerPanel({
               {contextOpen && <ContextUsageDialog open usage={contextUsage} sessionUsage={sessionUsage} onClose={() => setContextOpen(false)} />}
               {sessionId && <SessionEffortSelector sessionId={sessionId} disabled={Boolean(readOnlyReason)} busy={loading} />}
               {!plainConversation && <CompactSessionButton onRunCommand={readOnlyReason ? undefined : onRunCommand} />}
-              <Button
-                className="composer-control composer-send h-9 rounded-full px-3.5 sm:px-4"
-                disabled={submitDisabled}
-                onClick={() => handleSendClick()}
-                aria-label={sendLabel}
-                title={sendLabel}
-              >
-                <Send className="h-4 w-4" />
-                <span className="composer-control-label">{sendLabel}</span>
-              </Button>
+              {loading && delivery === 'steer' && sessionAgentMode === 'local' && !readOnlyReason && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="composer-control"
+                  disabled={submitDisabled}
+                  onClick={() => handleSendClick(true)}
+                  aria-label="加入队列"
+                  title="加入队列"
+                >
+                  <ListPlus className="size-4" />
+                  <span className="composer-control-label">加入队列</span>
+                </Button>
+              )}
+              <div className="composer-submit-actions flex shrink-0 items-center gap-[6px]">
+                {loading && (
+                  <Button
+                    variant="outline"
+                    className="composer-control h-9 rounded-full px-3 text-muted-foreground hover:border-destructive/50 hover:text-destructive"
+                    onClick={onStop}
+                    aria-label="停止"
+                    title="停止生成"
+                  >
+                    <Square className="size-3.5" />
+                    <span className="composer-control-label">停止</span>
+                  </Button>
+                )}
+                <Button
+                  className="composer-control composer-send h-9 rounded-full px-3.5 sm:px-4"
+                  disabled={submitDisabled}
+                  onClick={() => handleSendClick()}
+                  aria-label={sendLabel}
+                  title={sendLabel}
+                >
+                  <Send className="h-4 w-4" />
+                  <span className="composer-control-label">{sendLabel}</span>
+                </Button>
+              </div>
             </div>
           </div>
         </div>

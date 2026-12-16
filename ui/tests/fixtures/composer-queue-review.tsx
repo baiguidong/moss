@@ -10,6 +10,7 @@ import { AppComposerContext } from '@/lib/app-composer';
 import { withdrawMessage, preserveQueuedMessages, recoverQueuedMessages, type ComposerDraft, type QueuedMessage } from '@/lib/composer-queue';
 import { acknowledgeDrafts, listDrafts, writeDraft, type WebDraft } from '@/lib/web-drafts';
 import '@/globals.css';
+import '@/mobile.css';
 
 const api = window as any, root = createRoot(document.getElementById('root')!);
 const render = (element: React.ReactNode) => flushSync(() => root.render(element));
@@ -265,6 +266,27 @@ async function openSideQuestion() {
 }
 api.runSessionInteractionReview = async () => {
   const passed: string[] = [];
+  for (const width of [960, 480, 320]) {
+    const mobile = width === 320;
+    document.documentElement.classList.toggle('moss-mobile', mobile);
+    const showComposer = (busy: boolean) => {
+      render(<div key={width} style={{ width }}><InteractionHarness busy={busy} /></div>);
+      return document.querySelector('.composer-toolbar')!;
+    };
+    const toolbar = showComposer(true);
+    const stop = toolbar.querySelector('[aria-label="停止"]')!;
+    const send = toolbar.querySelector('[aria-label="发送"]')!;
+    const queue = toolbar.querySelector('[aria-label="加入队列"]')!;
+    const a = stop.getBoundingClientRect(), b = send.getBoundingClientRect();
+    assert(queue.getBoundingClientRect().right <= a.left && b.left - a.right === 6, 'Queue, stop and send should stay together at ' + width);
+    const bounds = toolbar.getBoundingClientRect();
+    assert(a.top === b.top && a.height === b.height && b.right === bounds.right, 'Stop and send should align at the right edge ' + JSON.stringify({ width, a, b, bounds }));
+    if (mobile) assert(a.width === 42 && b.width === 42 && b.height === 42, 'Mobile touch targets should be 42px');
+    const idle = showComposer(false);
+    assert(!idle.querySelector('[aria-label="停止"]') && idle.querySelector('[aria-label="发送"]')!.getBoundingClientRect().left === b.left, 'Send moved after generation at ' + width);
+  }
+  document.documentElement.classList.remove('moss-mobile');
+  passed.push('桌面、窄栏和手机布局中停止紧邻发送，生成结束后发送位置不变');
   render(<InteractionHarness key="live" />); await delay();
   const toolbar = document.querySelector('.composer-toolbar')!;
   const file = toolbar.querySelector('[aria-label="添加文件"]')!;

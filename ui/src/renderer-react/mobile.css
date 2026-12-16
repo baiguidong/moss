@@ -8,7 +8,6 @@
 .moss-mobile .moss-login-footer { display: none; }
 .moss-mobile [data-session-navigation-toggle] { display: none; }
 .moss-mobile .composer-surface textarea { font-size: 16px; }
-.moss-mobile .composer-toolbar .composer-send { width: 44px; height: 44px; flex-basis: 44px; }
 .moss-mobile-row {
   display: flex;
   width: 100%;
@@ -131,7 +130,8 @@
 .moss-mobile .composer-surface textarea { box-shadow: none; }
 .moss-mobile .composer-footer { padding: 6px 8px 8px; }
 .moss-mobile .composer-toolbar .session-model { max-width: 72px; }
-.moss-mobile .composer-toolbar .composer-send { width: 42px; height: 42px; flex-basis: 42px; }
+.moss-mobile .composer-submit-actions .composer-control { width: 42px; height: 42px; flex-basis: 42px; padding: 0; }
+.moss-mobile .composer-toolbar-actions .composer-control-label { display: none; }
 .moss-mobile .moss-login { background: var(--login-bg); }
 .moss-mobile .moss-login-card { box-shadow: none; }
 
@@ -169,7 +169,11 @@
   gap: 0;
 }
 .moss-mobile .composer-toolbar { flex-wrap: wrap; gap: 3px; }
-.moss-mobile .composer-toolbar-options, .moss-mobile .composer-toolbar-actions { flex-wrap: nowrap; gap: 3px; }
+.moss-mobile .composer-toolbar-options { min-width: 64px; gap: 3px; }
+.moss-mobile .composer-toolbar-actions { max-width: 100%; flex-wrap: wrap; gap: 3px; }
+@container chat-composer (max-width: 320px) {
+  .moss-mobile .composer-toolbar .session-model { max-width: 48px; }
+}
 .moss-mobile .composer-toolbar .session-permission { width: 32px; padding: 0; }
 .moss-mobile .composer-toolbar .session-permission > span { display: none; }
 .moss-mobile [data-radix-popper-content-wrapper] [role="menu"] { max-width: var(--radix-popper-available-width); }
