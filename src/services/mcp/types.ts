@@ -206,6 +206,7 @@ export type ConnectedMCPServer = {
     version: string
   }
   instructions?: string
+  droppedTools?: string[]
   config: ScopedMcpServerConfig
   cacheSessionId?: string
   /** Used by the Host to reject late metadata from a connection predating a config/auth reset. */

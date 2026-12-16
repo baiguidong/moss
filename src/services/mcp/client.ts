@@ -1,5 +1,5 @@
 import { validateFormContent } from './desktopForm.js'
-import { normalizeToolSchema } from './normalizeToolSchema.js'
+import { normalizeToolSchema, schemaRejection } from './normalizeToolSchema.js'
 import { AsyncResource } from 'node:async_hooks'
 import { LiveToolCatalog, catalogRevision } from './liveToolCatalog.js'
 import { listChangeHandler } from './listChangeHandler.js'
@@ -1609,10 +1609,19 @@ export const fetchToolsForClient = memoizeWithLRU(
       const appId = getSessionRuntimeContext()?.appToolPolicy?.mcpServers[client.name]?.appId
 
       // Convert MCP tools to our Tool format
+      const dropped: string[] = []
+      client.droppedTools = dropped
       return toolsToProcess
         .filter(tool => !disabledTools.has(tool.name))
         .map(tool => normalizeToolSchema(tool))
         .filter(tool => tool !== undefined)
+        .filter(tool => {
+          const reason = schemaRejection(tool.inputSchema)
+          if (!reason) return true
+          const name = skipPrefix && !appId ? tool.name : buildMcpToolName(client.name, tool.name, appId)
+          dropped.push(JSON.stringify({ name, reason }))
+          return false
+        })
         .map((tool): Tool => {
           const fullyQualifiedName = buildMcpToolName(client.name, tool.name, appId)
           const toolAlwaysLoad = tool._meta?.['anthropic/alwaysLoad']

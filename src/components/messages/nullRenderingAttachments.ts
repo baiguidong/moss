@@ -30,6 +30,7 @@ const NULL_RENDERING_TYPES = [
   'team_context',
   'deferred_tools_delta',
   'mcp_instructions_delta',
+  'mcp_dropped_tools_delta',
   'token_usage',
   'max_turns_reached',
   'task_reminder',

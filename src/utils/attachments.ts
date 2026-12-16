@@ -607,6 +607,10 @@ export type Attachment =
       showConcurrencyNote: boolean
     }
   | {
+      type: 'mcp_dropped_tools_delta'
+      addedEntries: string[]
+    }
+  | {
       type: 'mcp_instructions_delta'
       addedNames: string[]
       addedBlocks: string[]
@@ -751,6 +755,17 @@ export async function getAttachments(
     maybe('agent_listing_delta', () =>
       Promise.resolve(getAgentListingDeltaAttachment(toolUseContext, messages)),
     ),
+    maybe('mcp_dropped_tools_delta', async () => {
+      const entries = new Set(toolUseContext.options.mcpClients.flatMap(client =>
+        client.type === 'connected' ? client.droppedTools ?? [] : [],
+      ))
+      if (!entries.size) return []
+      for (const message of messages ?? []) {
+        if (message.type !== 'attachment' || message.attachment.type !== 'mcp_dropped_tools_delta') continue
+        for (const entry of message.attachment.addedEntries) entries.delete(entry)
+      }
+      return entries.size ? [{ type: 'mcp_dropped_tools_delta' as const, addedEntries: [...entries] }] : []
+    }),
     maybe('mcp_instructions_delta', () =>
       Promise.resolve(
         getMcpInstructionsDeltaAttachment(

@@ -1,12 +1,20 @@
 import { expect, test } from 'bun:test'
 import type { Tool } from '@modelcontextprotocol/sdk/types.js'
-import { normalizeToolSchema } from './normalizeToolSchema.js'
+import { normalizeToolSchema, schemaRejection } from './normalizeToolSchema.js'
 
 const a = { properties: { x: { type: 'number' }, a: {} }, required: ['x', 'a'] }
 const b = { properties: { x: { type: 'string' }, b: {} }, required: ['x', 'b'] }
 function normalize(inputSchema: Tool['inputSchema']) {
   return normalizeToolSchema({ inputSchema, description: 'fixture' })
 }
+
+test('reject only invalid top-level keys and meta-schema violations', () => {
+  expect(schemaRejection({ type: 'object', properties: { 'bad key': {} } })).toContain('property key')
+  const invalid = { type: 'object' as const, properties: { field: { type: 'bad' } } }
+  expect(schemaRejection(invalid)).toContain('schema/properties/field/type')
+  expect(schemaRejection({ ...invalid, $schema: 'http://json-schema.org/draft-07/schema#' })).toBeUndefined()
+  expect(schemaRejection({ type: 'object', properties: { field: { type: 'string', pattern: '[' } } })).toBeUndefined()
+})
 
 test('merge common requirements and alternatives from local definitions', () => {
   const input = { type: 'object' as const, $defs: { a, b }, oneOf: [{ $ref: '#/$defs/a' }, { $ref: '#/$defs/b' }] }

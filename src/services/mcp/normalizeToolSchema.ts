@@ -1,4 +1,5 @@
 import type { Tool } from '@modelcontextprotocol/sdk/types.js'
+import Ajv2020 from 'ajv/dist/2020.js'
 
 type Schema = Record<string, unknown>
 const isObject = (value: unknown): value is Schema =>
@@ -14,6 +15,34 @@ function resolveBranch(value: unknown, root: Schema): Schema {
 }
 
 export const validPropertyName = /^[a-zA-Z0-9_.-]{1,64}$/
+
+const draft = 'https://json-schema.org/draft/2020-12/schema'
+let validator: ReturnType<Ajv2020['getSchema']> | null
+
+export function schemaRejection(schema: Tool['inputSchema']): string | undefined {
+  for (const key of Object.keys(schema.properties ?? {})) {
+    if (!validPropertyName.test(key)) {
+      return `property key ${JSON.stringify(key.slice(0, 80))} does not match ${validPropertyName}`
+    }
+  }
+  // Check the meta-schema only. Never compile a server-provided schema.
+  const candidate = Object.fromEntries(Object.entries(schema).filter(([, value]) => value !== null))
+  if (candidate.$schema !== undefined && candidate.$schema !== draft && candidate.$schema !== draft + '#') return
+  if (validator === undefined) {
+    try {
+      validator = new Ajv2020({ validateFormats: false }).getSchema(draft) ?? null
+    } catch {
+      validator = null
+    }
+  }
+  try {
+    if (!validator || validator(candidate)) return
+    const error = validator.errors?.[0]
+    return `schema${error?.instancePath ?? ''} ${error?.message ?? 'is invalid'}`
+  } catch (error) {
+    return `validation threw: ${error instanceof Error ? error.message : String(error)}`
+  }
+}
 
 // The model API accepts an object at the root. Preserve alternatives inside
 // each field and describe the remaining cross-field constraints to the model.
