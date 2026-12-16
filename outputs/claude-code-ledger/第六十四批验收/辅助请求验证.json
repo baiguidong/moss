@@ -1,0 +1,506 @@
+{
+  "base": [
+    {
+      "k": "title",
+      "events": [
+        {
+          "model": "gpt-6.1-sol",
+          "thinking": "disabled",
+          "effort": "omitted",
+          "max": 32000,
+          "stream": true,
+          "tools": 0,
+          "format": "json_schema",
+          "status": 400,
+          "reason": "effort-none"
+        }
+      ],
+      "state": "null"
+    },
+    {
+      "k": "away",
+      "events": [
+        {
+          "model": "gpt-6.1-sol",
+          "thinking": "disabled",
+          "effort": "omitted",
+          "max": 32000,
+          "stream": true,
+          "tools": 0,
+          "status": 400,
+          "reason": "effort-none"
+        }
+      ],
+      "state": "null"
+    },
+    {
+      "k": "rename",
+      "events": [
+        {
+          "model": "gpt-6.1-sol",
+          "thinking": "disabled",
+          "effort": "omitted",
+          "max": 32000,
+          "stream": true,
+          "tools": 0,
+          "format": "json_schema",
+          "status": 400,
+          "reason": "effort-none"
+        }
+      ],
+      "state": "null"
+    },
+    {
+      "k": "toolSummary",
+      "events": [
+        {
+          "model": "gpt-6.1-sol",
+          "thinking": "disabled",
+          "effort": "omitted",
+          "max": 32000,
+          "stream": true,
+          "tools": 0,
+          "status": 400,
+          "reason": "effort-none"
+        }
+      ],
+      "state": "api-error-as-text"
+    },
+    {
+      "k": "webFetch",
+      "events": [
+        {
+          "model": "gpt-6.1-sol",
+          "thinking": "disabled",
+          "effort": "omitted",
+          "max": 32000,
+          "stream": true,
+          "tools": 0,
+          "status": 400,
+          "reason": "effort-none"
+        }
+      ],
+      "state": "exception:TelemetrySafeError"
+    },
+    {
+      "k": "mcpDate",
+      "events": [
+        {
+          "model": "gpt-6.1-sol",
+          "thinking": "disabled",
+          "effort": "omitted",
+          "max": 32000,
+          "stream": true,
+          "tools": 0,
+          "status": 400,
+          "reason": "effort-none"
+        }
+      ],
+      "state": false
+    },
+    {
+      "k": "promptHook",
+      "events": [
+        {
+          "model": "gpt-6.1-sol",
+          "thinking": "disabled",
+          "effort": "omitted",
+          "max": 32000,
+          "stream": true,
+          "tools": 0,
+          "format": "json_schema",
+          "sentThinking": "disabled",
+          "sentEffort": "omitted",
+          "status": 400,
+          "reason": "effort-none"
+        }
+      ],
+      "state": "non_blocking_error"
+    },
+    {
+      "k": "agent",
+      "events": [
+        {
+          "model": "gpt-6.2-sol",
+          "thinking": "disabled",
+          "effort": "omitted",
+          "max": 32000,
+          "stream": true,
+          "tools": 0,
+          "status": 400,
+          "reason": "effort-none"
+        }
+      ],
+      "state": "exception:Error"
+    },
+    {
+      "k": "search",
+      "events": [
+        {
+          "model": "gpt-6.2-sol",
+          "thinking": "disabled",
+          "effort": "omitted",
+          "max": 256,
+          "stream": true,
+          "tools": 1,
+          "status": 400,
+          "reason": "effort-none"
+        }
+      ],
+      "state": "unknown"
+    },
+    {
+      "k": "prefix",
+      "events": [
+        {
+          "model": "gpt-6.1-sol",
+          "thinking": "disabled",
+          "effort": "omitted",
+          "max": 32000,
+          "stream": true,
+          "tools": 0,
+          "sentThinking": "disabled",
+          "sentEffort": "omitted",
+          "status": 400,
+          "reason": "effort-none"
+        }
+      ],
+      "state": "null"
+    },
+    {
+      "k": "hookagent",
+      "events": [
+        {
+          "model": "gpt-6.1-sol",
+          "thinking": "disabled",
+          "effort": "low",
+          "max": 32000,
+          "stream": true,
+          "tools": 1,
+          "sentThinking": "disabled",
+          "sentEffort": "low",
+          "status": 400,
+          "reason": "effort-none"
+        }
+      ],
+      "state": "cancelled"
+    }
+  ],
+  "controls": {
+    "omitThinking": [
+      {
+        "k": "rename",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "disabled",
+            "effort": "omitted",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "format": "json_schema",
+            "status": 200,
+            "sentThinking": "omitted"
+          }
+        ],
+        "state": "text"
+      },
+      {
+        "k": "toolSummary",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "disabled",
+            "effort": "omitted",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "status": 200,
+            "sentThinking": "omitted"
+          }
+        ],
+        "state": "text"
+      },
+      {
+        "k": "mcpDate",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "disabled",
+            "effort": "omitted",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "status": 200,
+            "sentThinking": "omitted"
+          }
+        ],
+        "state": true
+      }
+    ],
+    "omitThinkingRetry": [
+      {
+        "k": "title",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "disabled",
+            "effort": "omitted",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "format": "json_schema",
+            "sentThinking": "omitted",
+            "sentEffort": "omitted",
+            "status": 200,
+            "textLength": 32,
+            "stop": "end_turn",
+            "streamError": false,
+            "json": true
+          }
+        ],
+        "state": "text"
+      },
+      {
+        "k": "away",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "disabled",
+            "effort": "omitted",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "sentThinking": "omitted",
+            "sentEffort": "omitted",
+            "status": 200
+          }
+        ],
+        "state": "null"
+      },
+      {
+        "k": "webFetch",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "disabled",
+            "effort": "omitted",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "sentThinking": "omitted",
+            "sentEffort": "omitted",
+            "status": 200
+          }
+        ],
+        "state": "exception:Error"
+      },
+      {
+        "k": "agent",
+        "events": [
+          {
+            "model": "gpt-6.2-sol",
+            "thinking": "disabled",
+            "effort": "omitted",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "sentThinking": "omitted",
+            "sentEffort": "omitted",
+            "status": 200,
+            "textLength": 4479,
+            "stop": "end_turn",
+            "streamError": false
+          }
+        ],
+        "state": [
+          "identifier",
+          "whenToUse",
+          "systemPrompt"
+        ]
+      },
+      {
+        "k": "search",
+        "events": [
+          {
+            "model": "gpt-6.2-sol",
+            "thinking": "disabled",
+            "effort": "omitted",
+            "max": 256,
+            "stream": true,
+            "tools": 1,
+            "sentThinking": "omitted",
+            "sentEffort": "omitted"
+          }
+        ],
+        "state": "unknown"
+      }
+    ],
+    "low": [
+      {
+        "k": "prefix",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "disabled",
+            "effort": "omitted",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "sentThinking": "omitted",
+            "sentEffort": "low",
+            "status": 200,
+            "textLength": 10,
+            "stop": "end_turn",
+            "streamError": false
+          }
+        ],
+        "state": [
+          "commandPrefix",
+          "subcommandPrefixes"
+        ]
+      },
+      {
+        "k": "title",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "disabled",
+            "effort": "omitted",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "format": "json_schema",
+            "sentThinking": "omitted",
+            "sentEffort": "low",
+            "status": 200,
+            "textLength": 32,
+            "stop": "end_turn",
+            "streamError": false,
+            "json": true
+          }
+        ],
+        "state": "text"
+      },
+      {
+        "k": "away",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "disabled",
+            "effort": "omitted",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "sentThinking": "omitted",
+            "sentEffort": "low",
+            "status": 200,
+            "textLength": 98,
+            "stop": "end_turn",
+            "streamError": false
+          }
+        ],
+        "state": "text"
+      },
+      {
+        "k": "webFetch",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "disabled",
+            "effort": "omitted",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "sentThinking": "omitted",
+            "sentEffort": "low",
+            "status": 200,
+            "textLength": 2,
+            "stop": "end_turn",
+            "streamError": false
+          }
+        ],
+        "state": "text"
+      },
+      {
+        "k": "search",
+        "events": [
+          {
+            "model": "gpt-6.2-sol",
+            "thinking": "disabled",
+            "effort": "omitted",
+            "max": 256,
+            "stream": true,
+            "tools": 1,
+            "sentThinking": "omitted",
+            "sentEffort": "low",
+            "status": 200
+          }
+        ],
+        "state": "unknown"
+      }
+    ],
+    "adaptive": [
+      {
+        "k": "hookagent",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "disabled",
+            "effort": "low",
+            "max": 32000,
+            "stream": true,
+            "tools": 1,
+            "sentThinking": "adaptive",
+            "sentEffort": "low",
+            "status": 200,
+            "textLength": 0,
+            "stop": "tool_use",
+            "streamError": false
+          }
+        ],
+        "state": "success"
+      },
+      {
+        "k": "promptHook",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "disabled",
+            "effort": "omitted",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "format": "json_schema",
+            "sentThinking": "adaptive",
+            "sentEffort": "low",
+            "status": 200,
+            "textLength": 11,
+            "stop": "end_turn",
+            "streamError": false,
+            "json": true
+          }
+        ],
+        "state": "success"
+      }
+    ],
+    "adaptiveSearch": [
+      {
+        "k": "search",
+        "events": [
+          {
+            "model": "gpt-6.2-sol",
+            "thinking": "disabled",
+            "effort": "omitted",
+            "max": 256,
+            "stream": true,
+            "tools": 1,
+            "sentThinking": "adaptive",
+            "sentEffort": "low"
+          }
+        ],
+        "state": "unknown"
+      }
+    ]
+  }
+}

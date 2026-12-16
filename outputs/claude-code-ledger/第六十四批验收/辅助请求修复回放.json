@@ -1,0 +1,358 @@
+{
+  "official": {
+    "start": 328589046,
+    "end": 328589496,
+    "hash": "ed9e4c494e243894381cc6186ab92a406a56528454cb6a33d0241cdbfaba51f8",
+    "results": [
+      {
+        "provider": "firstParty",
+        "supported": true,
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      {
+        "provider": "firstParty",
+        "supported": false,
+        "thinking": "omitted"
+      },
+      {
+        "provider": "thirdParty",
+        "supported": true,
+        "thinking": "omitted"
+      },
+      {
+        "provider": "thirdParty",
+        "supported": false,
+        "thinking": "omitted"
+      }
+    ],
+    "compactInherited": true
+  },
+  "evidence": "ev_535aea874225b22256b753ef45858608d89d2c24d807fb9d85ad08ac4ca1352e",
+  "runs": {
+    "aux-default-fixed-agent.json": [
+      {
+        "k": "agent",
+        "events": [
+          {
+            "model": "gpt-6.2-sol",
+            "thinking": "omitted",
+            "effort": "omitted",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "sentThinking": "omitted",
+            "sentEffort": "omitted",
+            "status": 200,
+            "textLength": 4403,
+            "stop": "end_turn",
+            "streamError": false
+          }
+        ],
+        "state": [
+          "identifier",
+          "whenToUse",
+          "systemPrompt"
+        ]
+      }
+    ],
+    "aux-default-fixed-away.json": [
+      {
+        "k": "away",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "omitted",
+            "effort": "omitted",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "sentThinking": "omitted",
+            "sentEffort": "omitted",
+            "status": 200,
+            "textLength": 117,
+            "stop": "end_turn",
+            "streamError": false
+          }
+        ],
+        "state": "text"
+      }
+    ],
+    "aux-default-fixed-prefix,title,rename,toolSummary,webFetch,mcpDate.json": [
+      {
+        "k": "prefix",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "omitted",
+            "effort": "omitted",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "sentThinking": "omitted",
+            "sentEffort": "omitted",
+            "status": 200,
+            "textLength": 10,
+            "stop": "end_turn",
+            "streamError": false
+          }
+        ],
+        "state": [
+          "commandPrefix",
+          "subcommandPrefixes"
+        ]
+      },
+      {
+        "k": "title",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "omitted",
+            "effort": "omitted",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "format": "json_schema",
+            "sentThinking": "omitted",
+            "sentEffort": "omitted",
+            "status": 200,
+            "textLength": 32,
+            "stop": "end_turn",
+            "streamError": false,
+            "json": true
+          }
+        ],
+        "state": "text"
+      },
+      {
+        "k": "rename",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "omitted",
+            "effort": "omitted",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "format": "json_schema",
+            "sentThinking": "omitted",
+            "sentEffort": "omitted",
+            "status": 200,
+            "textLength": 31,
+            "stop": "end_turn",
+            "streamError": false,
+            "json": true
+          }
+        ],
+        "state": "text"
+      },
+      {
+        "k": "toolSummary",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "omitted",
+            "effort": "omitted",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "sentThinking": "omitted",
+            "sentEffort": "omitted",
+            "status": 200,
+            "textLength": 14,
+            "stop": "end_turn",
+            "streamError": false
+          }
+        ],
+        "state": "text"
+      },
+      {
+        "k": "webFetch",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "omitted",
+            "effort": "omitted",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "sentThinking": "omitted",
+            "sentEffort": "omitted",
+            "status": 200,
+            "textLength": 4,
+            "stop": "end_turn",
+            "streamError": false
+          }
+        ],
+        "state": "text"
+      },
+      {
+        "k": "mcpDate",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "omitted",
+            "effort": "omitted",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "sentThinking": "omitted",
+            "sentEffort": "omitted",
+            "status": 200,
+            "textLength": 10,
+            "stop": "end_turn",
+            "streamError": false
+          }
+        ],
+        "state": true
+      }
+    ],
+    "aux-default-fixed-promptHook,hookagent.json": [
+      {
+        "k": "hookagent",
+        "events": [],
+        "state": "cancelled"
+      },
+      {
+        "k": "promptHook",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "omitted",
+            "effort": "low",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "format": "json_schema",
+            "sentThinking": "omitted",
+            "sentEffort": "low"
+          }
+        ],
+        "state": "cancelled"
+      }
+    ],
+    "aux-default-fixed-search.json": [
+      {
+        "k": "search",
+        "events": [
+          {
+            "model": "gpt-6.2-sol",
+            "thinking": "omitted",
+            "effort": "omitted",
+            "max": 256,
+            "stream": true,
+            "tools": 1,
+            "sentThinking": "omitted",
+            "sentEffort": "omitted",
+            "status": 200,
+            "textLength": 0,
+            "blocks": [
+              "thinking"
+            ],
+            "streamError": false
+          },
+          {
+            "model": "gpt-6.2-sol",
+            "thinking": "omitted",
+            "effort": "omitted",
+            "max": 256,
+            "tools": 1,
+            "sentThinking": "omitted",
+            "sentEffort": "omitted"
+          }
+        ],
+        "state": "unknown"
+      }
+    ],
+    "aux-default-longprobe-search.json": [
+      {
+        "k": "search",
+        "events": [
+          {
+            "model": "gpt-6.2-sol",
+            "thinking": "omitted",
+            "effort": "low",
+            "max": 4096,
+            "stream": true,
+            "tools": 1,
+            "sentThinking": "omitted",
+            "sentEffort": "low",
+            "status": 200,
+            "textLength": 189,
+            "blocks": [
+              "server_tool_use",
+              "web_search_tool_result",
+              "text"
+            ],
+            "stop": "end_turn",
+            "streamError": false
+          }
+        ],
+        "state": "supported"
+      }
+    ],
+    "aux-default-searchbudget-search.json": [
+      {
+        "k": "search",
+        "events": [
+          {
+            "model": "gpt-6.2-sol",
+            "thinking": "omitted",
+            "effort": "low",
+            "max": 4096,
+            "stream": true,
+            "tools": 1,
+            "sentThinking": "omitted",
+            "sentEffort": "low"
+          }
+        ],
+        "state": "unknown"
+      }
+    ],
+    "aux-default-session-promptHook,hookagent.json": [
+      {
+        "k": "hookagent",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "adaptive",
+            "effort": "low",
+            "max": 32000,
+            "stream": true,
+            "tools": 1,
+            "sentThinking": "adaptive",
+            "sentEffort": "low",
+            "status": 200,
+            "textLength": 0,
+            "stop": "tool_use",
+            "streamError": false
+          }
+        ],
+        "state": "success"
+      },
+      {
+        "k": "promptHook",
+        "events": [
+          {
+            "model": "gpt-6.1-sol",
+            "thinking": "adaptive",
+            "effort": "low",
+            "max": 32000,
+            "stream": true,
+            "tools": 0,
+            "format": "json_schema",
+            "sentThinking": "adaptive",
+            "sentEffort": "low",
+            "status": 200,
+            "textLength": 11,
+            "stop": "end_turn",
+            "streamError": false,
+            "json": true
+          }
+        ],
+        "state": "success"
+      }
+    ]
+  }
+}
