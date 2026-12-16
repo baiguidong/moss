@@ -132,7 +132,7 @@ When done, return your result using the ${SYNTHETIC_OUTPUT_TOOL_NAME} tool with:
           mainLoopModel: model,
           modelRole: hook.model ? undefined : 'fast',
           isNonInteractiveSession: true,
-          thinkingConfig: { type: 'disabled' as const },
+          thinkingConfig: toolUseContext.options.thinkingConfig ?? { type: 'auto' },
         },
         setInProgressToolUseIDs: () => {},
         getAppState() {
