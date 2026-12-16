@@ -1,0 +1,164 @@
+{
+  "346-editflag": {
+    "evidence": "ev_294423470424fc8b5d64b00b7a8145cff249883dc8234dcb0985f54ef26a3ba4",
+    "exit": 0,
+    "file": {
+      "unchanged": true,
+      "calls": [
+        [
+          "tool_use",
+          "toolu_fixture1",
+          false
+        ],
+        [
+          "tool_result",
+          "toolu_fixture1",
+          false
+        ],
+        [
+          "tool_use",
+          "toolu_fixture2",
+          false
+        ],
+        [
+          "tool_result",
+          "toolu_fixture2",
+          true
+        ]
+      ]
+    },
+    "copy": {
+      "unchanged": false,
+      "calls": [
+        [
+          "tool_use",
+          "toolu_fixture1",
+          false
+        ],
+        [
+          "tool_result",
+          "toolu_fixture1",
+          false
+        ],
+        [
+          "tool_use",
+          "toolu_fixture2",
+          false
+        ],
+        [
+          "tool_result",
+          "toolu_fixture2",
+          false
+        ]
+      ]
+    }
+  },
+  "before-editflag": {
+    "evidence": "ev_5cb6462fc95570407f285b6ea9548fec608ed2a7c31fd1d004b814feb416e415",
+    "exit": 0,
+    "file": {
+      "unchanged": false,
+      "calls": [
+        [
+          "tool_use",
+          "toolu_fixture1",
+          false
+        ],
+        [
+          "tool_result",
+          "toolu_fixture1",
+          false
+        ],
+        [
+          "tool_use",
+          "toolu_fixture2",
+          false
+        ],
+        [
+          "tool_result",
+          "toolu_fixture2",
+          false
+        ]
+      ]
+    },
+    "copy": {
+      "unchanged": false,
+      "calls": [
+        [
+          "tool_use",
+          "toolu_fixture1",
+          false
+        ],
+        [
+          "tool_result",
+          "toolu_fixture1",
+          false
+        ],
+        [
+          "tool_use",
+          "toolu_fixture2",
+          false
+        ],
+        [
+          "tool_result",
+          "toolu_fixture2",
+          false
+        ]
+      ]
+    }
+  },
+  "fixed-editflag": {
+    "evidence": "ev_2cb649b3374b51602e76afb81b83d077a3da375fe5a53d15e8f0ad51e2a5ddde",
+    "exit": 0,
+    "file": {
+      "unchanged": true,
+      "calls": [
+        [
+          "tool_use",
+          "toolu_fixture1",
+          false
+        ],
+        [
+          "tool_result",
+          "toolu_fixture1",
+          false
+        ],
+        [
+          "tool_use",
+          "toolu_fixture2",
+          false
+        ],
+        [
+          "tool_result",
+          "toolu_fixture2",
+          true
+        ]
+      ]
+    },
+    "copy": {
+      "unchanged": false,
+      "calls": [
+        [
+          "tool_use",
+          "toolu_fixture1",
+          false
+        ],
+        [
+          "tool_result",
+          "toolu_fixture1",
+          false
+        ],
+        [
+          "tool_use",
+          "toolu_fixture2",
+          false
+        ],
+        [
+          "tool_result",
+          "toolu_fixture2",
+          false
+        ]
+      ]
+    }
+  }
+}
