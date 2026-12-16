@@ -1,0 +1,83 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 110,
+      "id": "CC-89-cad319d401",
+      "version": "2.1.89",
+      "official": "Documented `TaskCreated` hook event and its blocking behavior",
+      "lines": [
+        10800
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 68,
+      "id": "CC-89-6f853baf6c",
+      "version": "2.1.89",
+      "official": "Added `PermissionDenied` hook that fires after auto mode classifier denials — return `{retry: true}` to tell the model it can retry",
+      "lines": [
+        10758
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 8066,
+      "id": "CC-331-182fa0aaf9",
+      "version": "2.1.331",
+      "official": "Changed what a `PermissionDenied` hook's `retry: true` tells Claude: make the refused call again only if you asked for that call",
+      "lines": [
+        1696
+      ],
+      "status": "待迁移（第二批）"
+    }
+  ],
+  "sessions": {
+    "346-taskcreated": {
+      "evidence": "ev_5fb82b4bac2049c46e6fccedcde69974ea51d9301dcf973ccc586ea47444ead7",
+      "pass": {
+        "hooks": [
+          "[\"TaskCreated\",\"MOSS_TASK_MARKER\"]"
+        ],
+        "listing": "#1 [pending] MOSS_TASK_MARKER"
+      },
+      "block": {
+        "hooks": [
+          "[\"TaskCreated\",\"MOSS_TASK_MARKER\"]"
+        ],
+        "listing": "No tasks found"
+      },
+      "failed": {
+        "hooks": [
+          "[\"TaskCreated\",\"MOSS_TASK_MARKER\"]"
+        ],
+        "listing": "#1 [pending] MOSS_TASK_MARKER"
+      }
+    },
+    "before-taskcreated": {
+      "evidence": "ev_25a1e83ada31a6c9775d7d5ac8a6774aeb43aad3170b304f1227d66d55e731d2",
+      "pass": {
+        "hooks": [
+          "[\"TaskCreated\",\"MOSS_TASK_MARKER\"]"
+        ],
+        "listing": "#1 [pending] MOSS_TASK_MARKER"
+      },
+      "block": {
+        "hooks": [
+          "[\"TaskCreated\",\"MOSS_TASK_MARKER\"]"
+        ],
+        "listing": "No tasks found"
+      },
+      "failed": {
+        "hooks": [
+          "[\"TaskCreated\",\"MOSS_TASK_MARKER\"]"
+        ],
+        "listing": "#1 [pending] MOSS_TASK_MARKER"
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
