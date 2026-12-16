@@ -1438,8 +1438,13 @@ type MatchedHook = {
 export function shouldBlockHookFailure(
   hook: { type: string; onFailure?: 'ignore' | 'block' },
   outcome: HookResult['outcome'],
+  parentSignal?: AbortSignal,
 ): boolean {
-  return outcome === 'non_blocking_error' && hook.onFailure === 'block'
+  if (hook.onFailure !== 'block') return false
+  if (outcome === 'non_blocking_error') return true
+  // Command and HTTP hooks combine the parent signal with their own timer.
+  return outcome === 'cancelled' && !parentSignal?.aborted &&
+    (hook.type === 'command' || hook.type === 'http')
 }
 
 function isInternalHook(matched: MatchedHook): boolean {
@@ -2723,16 +2728,24 @@ async function* executeHooks({
 
   // Run all hooks in parallel and wait for all to complete
   for await (const result of all(hookPromises)) {
-    outcomes[result.outcome]++
-
-    if (shouldBlockHookFailure(result.hook, result.outcome)) {
-      yield {
-        blockingError: {
-          blockingError: `Hook ${getHookDisplayText(result.hook)} failed and is configured to block this operation.`,
-          command: getHookDisplayText(result.hook),
-        },
+    if (shouldBlockHookFailure(result.hook, result.outcome, signal)) {
+      const command = getHookDisplayText(result.hook)
+      const timedOut = result.outcome === 'cancelled'
+      const reason = timedOut
+        ? `[${command}]: timed out; blocking because onFailure is "block"`
+        : `Hook ${command} failed and is configured to block this operation.`
+      result.blockingError = {
+        blockingError: reason,
+        command,
+        suppressOriginalPrompt: true,
       }
+      if (hookEvent === 'PermissionRequest') {
+        result.permissionRequestResult = { behavior: 'deny', message: reason }
+      }
+      result.outcome = 'blocking'
+      if (timedOut) result.message = undefined
     }
+    outcomes[result.outcome]++
 
     // Check for preventContinuation early
     if (result.preventContinuation) {

@@ -3,6 +3,18 @@ import { HookCommandSchema } from '../../schemas/hooks.js'
 import { shouldBlockHookFailure } from '../hooks.js'
 
 describe('hook failure policy', () => {
+  for (const type of ['command', 'http']) {
+    test(`${type} timeout blocks only when configured and the parent is active`, () => {
+      const parent = new AbortController()
+      const hook = { type, onFailure: 'block' as const }
+      expect(shouldBlockHookFailure(hook, 'cancelled', parent.signal)).toBe(true)
+      expect(shouldBlockHookFailure(hook, 'cancelled')).toBe(true)
+      expect(shouldBlockHookFailure({ type }, 'cancelled', parent.signal)).toBe(false)
+      parent.abort()
+      expect(shouldBlockHookFailure(hook, 'cancelled', parent.signal)).toBe(false)
+    })
+  }
+
   test('accepts onFailure on command hooks', () => {
     const parsed = HookCommandSchema().safeParse({
       type: 'command',
