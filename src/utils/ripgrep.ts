@@ -398,11 +398,35 @@ export async function ripGrepStream(
 export const incompleteSearchNotice =
   'The search stopped before it finished, most likely at its time limit, so these results are incomplete: more matches may exist. Search a more specific path or pattern.'
 
+const spawnResourceReasons = new Map([
+  ['EAGAIN', 'a limit on processes or threads was reached'],
+  ['ENOMEM', 'there is not enough memory'],
+  ['EMFILE', 'this Moss process has too many files open'],
+  ['ENFILE', 'the system has too many files open'],
+])
+
+function describeSpawnFailure(error: unknown) {
+  if (!(error instanceof Error)) return
+  const { code, syscall } = error as NodeJS.ErrnoException
+  if (!code || typeof syscall !== 'string' || !syscall.startsWith('spawn')) return
+  const reason = spawnResourceReasons.get(code)
+  if (!reason) return
+  const advice = code === 'EMFILE' ? 'restart Moss' : 'close other programs'
+  return new RipgrepSearchError(
+    `ripgrep could not start because ${reason} (${code}). Nothing was searched and matches may still exist. Retry in a moment. If it keeps failing, ask the user to ${advice}.`,
+    [], code,
+  )
+}
+
 // Only the tools that display an explicit warning may consume incomplete rows.
 export async function searchForTool(...args: Parameters<typeof ripGrep>) {
   try {
     return { results: await ripGrep(...args), countIsComplete: true }
   } catch (error) {
+    if (!args[2].aborted) {
+      const failure = describeSpawnFailure(error instanceof RipgrepSearchError ? error.cause : error)
+      if (failure) throw failure
+    }
     if (!(error instanceof RipgrepTimeoutError) || !error.partialResults.length || args[2].aborted) {
       throw error
     }
@@ -550,11 +574,13 @@ export async function ripGrep(
         return
       }
 
-      reject(new RipgrepSearchError(
+      const failure = new RipgrepSearchError(
         `Ripgrep search ${isBufferOverflow ? 'exceeded its output limit' : 'failed'}. The search did not complete; this does not mean there were no matches.\n${(stderr.trim() || error.message).slice(0, 4000)}`,
         lines,
         error.code ?? undefined,
-      ))
+      )
+      if (!hasOutput) failure.cause = error
+      reject(failure)
     }
 
     ripGrepRaw(args, target, abortSignal, (error, stdout, stderr) => {

@@ -19,6 +19,30 @@ async function withProcessResult(error: Partial<childProcess.ExecFileException>,
   try { await run() } finally { spy.mockRestore() }
 }
 
+test('tool searches distinguish spawn resource failures from empty results', async () => {
+  for (const [code, reason] of [
+    ['ENOMEM', 'not enough memory'], ['EAGAIN', 'processes or threads'],
+    ['EMFILE', 'restart Moss'], ['ENFILE', 'system has too many files open'],
+  ] as const) {
+    await withProcessResult({ code, syscall: 'spawn rg' }, '', async () => {
+      for (const args of [['pattern'], ['--files']]) {
+        await expect(searchForTool(args, '/test', new AbortController().signal)).rejects.toMatchObject({
+          code, partialResults: [], message: expect.stringContaining(reason),
+        })
+      }
+    })
+  }
+})
+
+test('other system errors and partial results do not claim the search never started', async () => {
+  for (const [syscall, stdout] of [['read', ''], ['spawn rg', 'match\n']] as const) {
+    await withProcessResult({ code: 'ENOMEM', syscall }, stdout, async () => {
+      await expect(searchForTool(['pattern'], '/test', new AbortController().signal))
+        .rejects.toThrow('did not complete')
+    })
+  }
+})
+
 test('an unreadable search root distinguishes permission failures from retryable errors', async () => {
   const denied = process.platform === 'win32' ? 5 : 13
   for (const [code, expected] of [[denied, 'Tell the user that the path could not be read'], [23, 'Run the search once more']] as const) {
