@@ -20,7 +20,7 @@ import { InstalledResourceDetails } from "@/components/installed-resource-detail
 import { ResourceCardOpenButton } from "@/components/resource-card-open-button";
 import { useResourceDetail } from "@/lib/use-resource-detail";
 
-type SkillTab = "hub" | "installed";
+export type SkillTab = "hub" | "installed";
 type SkillSortMode = "score" | "downloads" | "updated_at" | "installs";
 
 type SkillCategory = {
@@ -366,9 +366,10 @@ function InstalledSkillCard({
   );
 }
 
-export function SkillHubView() {
+export function SkillHubView({ selectedTab, onSelectTab }: { selectedTab?: SkillTab; onSelectTab?: (tab: SkillTab) => void } = {}) {
   const [managed, setManaged] = React.useState(false);
-  const [tab, setTab] = React.useState<SkillTab>("hub");
+  const [selection, setTab] = React.useState<SkillTab | undefined>(selectedTab);
+  const tab = selection ?? "installed";
   const [sortMode, setSortMode] = React.useState<SkillSortMode>("downloads");
   const [query, setQuery] = React.useState("");
   const deferredQuery = React.useDeferredValue(query.trim());
@@ -379,7 +380,7 @@ export function SkillHubView() {
   const [page, setPage] = React.useState(1);
   const [total, setTotal] = React.useState(0);
   const [loading, setLoading] = React.useState(false);
-  const [installedLoading, setInstalledLoading] = React.useState(false);
+  const [installedLoading, setInstalledLoading] = React.useState(true);
   const [error, setError] = React.useState("");
   const [notice, setNotice] = React.useState("");
   const [busyKeys, setBusyKeys] = React.useState<Set<string>>(() => new Set());
@@ -431,10 +432,13 @@ export function SkillHubView() {
         setTab("installed");
         setError(res.error || "");
       }
-      setInstalledSkills(Array.isArray(res.data) ? res.data : []);
+      const items = Array.isArray(res.data) ? res.data : [];
+      setInstalledSkills(items);
+      setTab(current => current ?? (items.length ? "installed" : "hub"));
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
       setInstalledSkills([]);
+      setTab(current => current ?? "hub");
     } finally {
       setInstalledLoading(false);
     }
@@ -546,8 +550,8 @@ export function SkillHubView() {
   }, [category, categoryNameByKey, deferredQuery, installedSkills]);
 
   const tabs: Array<{ id: SkillTab; label: string }> = managed ? [{ id: "installed", label: "服务端已授权" }] : [
-    { id: "hub", label: "全部技能" },
     { id: "installed", label: "已安装" },
+    { id: "hub", label: "全部技能" },
   ];
   const sortOptions: Array<{ id: SkillSortMode; label: string }> = [
     { id: "score", label: "综合评分" },
@@ -571,17 +575,18 @@ export function SkillHubView() {
       ) : null}
       <div className="shrink-0 bg-background/92 px-4 py-1.5 backdrop-blur sm:px-5">
         <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-          <div className="flex h-8 shrink-0 items-center gap-1 rounded-lg bg-muted/70 p-0.5">
+          <div className="flex h-8 max-w-full items-center gap-1 overflow-x-auto rounded-lg bg-muted/70 p-0.5">
             {tabs.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => {
                   setTab(item.id);
+                  onSelectTab?.(item.id);
                   setPage(1);
                 }}
                 className={cn(
-                  "h-7 rounded-md px-3 text-xs font-semibold transition-colors",
+                  "h-7 shrink-0 rounded-md px-3 text-xs font-semibold transition-colors",
                   tab === item.id
                     ? "bg-background text-foreground shadow-sm"
                     : "text-muted-foreground hover:text-foreground",
@@ -658,7 +663,7 @@ export function SkillHubView() {
       </div>
 
       <ScrollArea constrainContentWidth className="min-h-0 min-w-0 flex-1">
-        <div className="mx-auto w-full max-w-[1180px] px-4 py-2.5 sm:px-5">
+        <div className="w-full px-4 py-2.5 sm:px-5">
           <div className="flex min-w-0 items-center gap-2">
             {tab === "hub" && <select aria-label="排序方式" value={sortMode}
               onChange={event => { setSortMode(event.target.value as SkillSortMode); setPage(1); }}
@@ -695,7 +700,7 @@ export function SkillHubView() {
                   暂无已安装技能
                 </div>
               ) : (
-                <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-3">
+                <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,21rem),1fr))] gap-3">
                   {visibleInstalledSkills.map((skill) => (
                     <InstalledSkillCard
                       key={skill.source}
@@ -720,7 +725,7 @@ export function SkillHubView() {
                 </div>
               ) : (
                 <>
-                  <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-3">
+                  <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,21rem),1fr))] gap-3">
                     {remoteSkills.map((skill) => {
                       const key = skillKey(skill);
                       return (

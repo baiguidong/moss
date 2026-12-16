@@ -1,10 +1,10 @@
 import * as React from 'react';
-import { History, Loader2, MoreHorizontal, RefreshCw, RotateCcw, SquareTerminal, Trash2, WandSparkles } from 'lucide-react';
+import { History, Loader2, RefreshCw, RotateCcw, SquareTerminal, Trash2, WandSparkles } from 'lucide-react';
 import type { AppVersion, StoredApp } from '@/types';
 import { AppDetailsSection } from '@/components/app-details-section';
 import { AppRuntimeControls } from '@/components/apps-panel';
 import { Button } from '@/components/ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { AppAction } from '@/components/app-action';
 import { useAppAuthoring } from '@/lib/app-authoring';
 import { cleanIpcErrorMessage } from '@/lib/app-notifications';
 import { describeBackendAction } from '../../shared/app-capability-descriptions.mjs';
@@ -24,19 +24,19 @@ export function AppDetailsManagement({ app, busy, onOpen, onUpdate, onIterate }:
 }) {
   const authoring = useAppAuthoring();
   const unavailable = app.packageStatus === 'invalid' || app.packageStatus === 'incompatible';
-  return <DropdownMenu>
-    <DropdownMenuTrigger asChild>
-      <Button variant="outline" className="rounded-full" data-app-management-menu aria-label="应用管理" disabled={busy}><MoreHorizontal className="h-4 w-4" />管理</Button>
-    </DropdownMenuTrigger>
-    <DropdownMenuContent align="end" className="min-w-44" aria-label="应用管理操作">
-      {app.hasBackend && <DropdownMenuItem disabled={busy || unavailable} onSelect={() => onOpen('runtime')}><SquareTerminal />后台服务</DropdownMenuItem>}
-      <DropdownMenuItem disabled={busy} onSelect={() => onOpen('versions')}><History />版本历史</DropdownMenuItem>
-      <DropdownMenuItem disabled={busy} onSelect={onUpdate}><RefreshCw />更新应用</DropdownMenuItem>
-      {!app.connectorApp && onIterate && (authoring.available || authoring.reason === 'backend-failed') && <DropdownMenuItem disabled={busy || !authoring.available} title={!authoring.available ? '创作 App 启动失败，请重试。' : undefined} onSelect={() => void onIterate(app.name)}><WandSparkles />迭代此 App</DropdownMenuItem>}
-      <DropdownMenuSeparator />
-      <DropdownMenuItem variant="destructive" disabled={busy} onSelect={() => onOpen('uninstall')}><Trash2 />卸载应用</DropdownMenuItem>
-    </DropdownMenuContent>
-  </DropdownMenu>;
+  return <div role="group" aria-label="应用管理" data-app-management
+    className="flex shrink-0 items-center gap-0.5 @min-[30rem]:gap-1">
+    {app.hasBackend && <AppAction iconOnly variant="ghost" icon={SquareTerminal} label="后台服务"
+      disabled={busy || unavailable} onClick={() => onOpen('runtime')} />}
+    <AppAction iconOnly variant="ghost" icon={History} label="版本历史" disabled={busy} onClick={() => onOpen('versions')} />
+    <AppAction iconOnly variant="ghost" icon={RefreshCw} label="更新应用" disabled={busy} onClick={onUpdate} />
+    {!app.connectorApp && onIterate && (authoring.available || authoring.reason === 'backend-failed') && (
+      <AppAction iconOnly variant="ghost" icon={WandSparkles} label="迭代此 App" disabled={busy || !authoring.available}
+        title={authoring.available ? '迭代此 App' : '创作 App 启动失败，请重试。'} onClick={() => void onIterate(app.name)} />
+    )}
+    <AppAction iconOnly variant="ghost" icon={Trash2} label="卸载应用" disabled={busy}
+      className="text-destructive hover:bg-destructive/10 hover:text-destructive" onClick={() => onOpen('uninstall')} />
+  </div>;
 }
 
 export function AppManagementPanel({ app, page, onLoadVersions, onRollback, onDelete, onRefresh, onBusyChange, onOpenSettings }: AppManagementActions & {

@@ -19,7 +19,7 @@ import { InstalledResourceDetails } from "@/components/installed-resource-detail
 import { ResourceCardOpenButton } from "@/components/resource-card-open-button";
 import { useResourceDetail } from "@/lib/use-resource-detail";
 
-type ExpertTab = "recommend" | "hub" | "installed";
+export type ExpertTab = "recommend" | "hub" | "installed";
 type ExpertTypeFilter = "all" | "agent" | "team";
 type ExpertSortMode = "comprehensive" | "latest" | "hot";
 
@@ -426,9 +426,10 @@ function InstalledExpertCard({
   );
 }
 
-export function ExpertHubView() {
+export function ExpertHubView({ selectedTab, onSelectTab }: { selectedTab?: ExpertTab; onSelectTab?: (tab: ExpertTab) => void } = {}) {
   const [managed, setManaged] = React.useState(false);
-  const [tab, setTab] = React.useState<ExpertTab>("recommend");
+  const [selection, setTab] = React.useState<ExpertTab | undefined>(selectedTab);
+  const tab = selection ?? "installed";
   const [query, setQuery] = React.useState("");
   const deferredQuery = React.useDeferredValue(query.trim());
   const [category, setCategory] = React.useState("");
@@ -446,7 +447,7 @@ export function ExpertHubView() {
   const [page, setPage] = React.useState(1);
   const [hasMore, setHasMore] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
-  const [installedLoading, setInstalledLoading] = React.useState(false);
+  const [installedLoading, setInstalledLoading] = React.useState(true);
   const [error, setError] = React.useState("");
   const [operationDialog, setOperationDialog] = React.useState<OperationDialogState | null>(null);
   const { detail, setDetail, open: openDetail, close: closeDetail, request: detailRequest } = useResourceDetail<ExpertDetailState>();
@@ -474,10 +475,13 @@ export function ExpertHubView() {
         setTab("installed");
         setError(res.error || "");
       }
-      setInstalledExperts(Array.isArray(res.data) ? res.data : []);
+      const items = Array.isArray(res.data) ? res.data : [];
+      setInstalledExperts(items);
+      setTab(current => current ?? (items.length ? "installed" : "recommend"));
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
       setInstalledExperts([]);
+      setTab(current => current ?? "recommend");
     } finally {
       setInstalledLoading(false);
     }
@@ -651,7 +655,7 @@ export function ExpertHubView() {
       const res = await withTimeout(
         window.agentDesktop.expertHub.install({ expertId: expert.id }) as Promise<{ success?: boolean; error?: string }>,
         EXPERT_INSTALL_UI_TIMEOUT_MS,
-        "安装仍在等待网络响应。请稍后刷新“我安装的”，如果未安装成功再重试。",
+        "安装仍在等待网络响应。请稍后刷新“已安装”，如果未安装成功再重试。",
       );
       if (!res?.success) throw new Error(res?.error || "安装失败");
       flashNotice(`已安装 ${expert.displayName || expert.name}`);
@@ -682,9 +686,9 @@ export function ExpertHubView() {
   }, [category, deferredQuery, installedExperts, typeFilter]);
 
   const tabs: Array<{ id: ExpertTab; label: string }> = managed ? [{ id: "installed", label: "服务端已授权" }] : [
+    { id: "installed", label: "已安装" },
     { id: "recommend", label: "推荐" },
     { id: "hub", label: "专家中心" },
-    { id: "installed", label: "我安装的" },
   ];
   const typeFilters: Array<{ id: ExpertTypeFilter; label: string }> = [
     { id: "all", label: "全部" },
@@ -729,17 +733,18 @@ export function ExpertHubView() {
     <div className={cn("h-full min-h-0 min-w-0 flex-col bg-background", detail ? "hidden" : "flex")}>
       <div className="shrink-0 bg-background/92 px-4 py-2 backdrop-blur sm:px-5">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <div className="flex h-8 shrink-0 items-center gap-1 rounded-lg bg-muted/70 p-0.5">
+          <div className="flex h-8 max-w-full items-center gap-1 overflow-x-auto rounded-lg bg-muted/70 p-0.5">
             {tabs.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => {
                   setTab(item.id);
+                  onSelectTab?.(item.id);
                   setPage(1);
                 }}
                 className={cn(
-                  "h-7 rounded-md px-3 text-xs font-semibold transition-colors",
+                  "h-7 shrink-0 rounded-md px-3 text-xs font-semibold transition-colors",
                   tab === item.id
                     ? "bg-background text-foreground shadow-sm"
                     : "text-muted-foreground hover:text-foreground",
@@ -793,7 +798,7 @@ export function ExpertHubView() {
       </div>
 
       <ScrollArea constrainContentWidth className="min-h-0 min-w-0 flex-1">
-        <div className="mx-auto w-full max-w-[1180px] px-4 py-2.5 sm:px-5">
+        <div className="w-full px-4 py-2.5 sm:px-5">
           {tab === "recommend" ? (
             <section className="mb-2.5">
               <div className="w-full overflow-x-auto pb-1">
@@ -913,7 +918,7 @@ export function ExpertHubView() {
                   暂无已安装专家
                 </div>
               ) : (
-                <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-3">
+                <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,21rem),1fr))] gap-3">
                   {visibleInstalledExperts.map((expert) => (
                     <InstalledExpertCard
                       key={expert.source}
@@ -926,7 +931,7 @@ export function ExpertHubView() {
             </div>
           ) : (
             <>
-              <div className="mt-3 grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-3">
+              <div className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(min(100%,21rem),1fr))] gap-3">
                 {displayedLoading && displayedExperts.length === 0 ? (
                   <div className="col-span-full flex h-44 items-center justify-center text-sm text-muted-foreground">
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />

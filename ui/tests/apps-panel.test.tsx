@@ -70,10 +70,10 @@ describe('Apps management', () => {
   test('keeps the Apps page in a loading state before the first list completes', () => {
     const props = { apps: [], onLaunch: () => {}, onRefresh: async () => {} };
     const loading = renderToStaticMarkup(<AppsPanel initialTab="installed" {...props} loading />);
-    expect(loading).toContain('正在加载 Apps');
+    expect(loading).toContain('正在加载应用');
     expect(loading).toContain('应用市场');
     const empty = renderToStaticMarkup(<AppsPanel initialTab="installed" {...props} />);
-    expect(empty).not.toContain('正在加载 Apps');
+    expect(empty).not.toContain('正在加载应用');
   });
 
   test('shows browser authorization and reauthorization for a connected connector App', () => {
@@ -360,8 +360,8 @@ describe('Apps management', () => {
     expect(markup).not.toContain('不兼容');
     expect(markup).not.toContain('更新版本');
     const details = renderToStaticMarkup(<AppDetailsView app={app} onBack={() => {}} onTry={() => {}} onRefresh={async () => {}} />);
-    const management = details.match(/<button[^>]*data-app-management-menu[^>]*>/)?.[0] || '';
-    expect(management).toContain('aria-label="应用管理"');
+    const management = details.match(/<button[^>]*aria-label="更新应用"[^>]*>/)?.[0] || '';
+    expect(management).toContain('aria-label="更新应用"');
     expect(management).not.toContain('disabled=');
     const openButton = markup.match(/<button[^>]*data-app-open="example\.legacy"[^>]*>[\s\S]*?<\/button>/)?.[0] || '';
     expect(openButton).not.toContain('disabled=""');

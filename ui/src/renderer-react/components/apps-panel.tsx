@@ -24,6 +24,7 @@ import { AppMarketplacePanel } from "@/components/app-marketplace-panel";
 import { AppInstallProgressView } from '@/components/app-install-progress';
 import { isAppInstallActive, useAppInstallProgress } from '@/lib/app-install-progress';
 import type { AppInstance, StoredApp, BuiltinApp } from "../types";
+import { getAppUiEntry } from '@/lib/app-navigation';
 import { getAppKind } from '@/lib/app-discovery';
 
 function Toggle({ checked, disabled, label, onChange }: { checked: boolean; disabled?: boolean; label: string; onChange: (checked: boolean) => void }) {
@@ -304,7 +305,11 @@ export function AppRuntimeControls({ app, instance, onChanged, onOpenSettings, o
 }
 
 
-export function AppsPanel({ apps, loading, onLaunch, onRefresh, initialTab = 'marketplace', onTabChange, kind }: {
+export type AppListPosition = { category: string; query: string; top: number; builtins: boolean };
+
+export function AppsPanel({ apps, loading, onLaunch, onOpenUi, onRefresh, initialTab, onTabChange, kind, position }: {
+  position?: React.MutableRefObject<AppListPosition | undefined>;
+  onOpenUi?: (name: string, route: string) => void;
   kind?: 'app' | 'connector';
   initialTab?: AppHubTab;
   onTabChange?: (tab: AppHubTab) => void;
@@ -314,13 +319,14 @@ export function AppsPanel({ apps, loading, onLaunch, onRefresh, initialTab = 'ma
   onRefresh: () => Promise<unknown>;
 }) {
   const [builtins, setBuiltins] = React.useState<BuiltinApp[]>([]);
-  const [builtinsOpen, setBuiltinsOpen] = React.useState(false);
+  const [builtinsOpen, setBuiltinsOpen] = React.useState(position?.current?.builtins ?? false);
   const [builtinsError, setBuiltinsError] = React.useState('');
   React.useEffect(() => { let active = true; void window.agentDesktop.listBuiltinApps?.().then(items => { if (active) { setBuiltins(items); setBuiltinsError(''); } }).catch(error => { if (active) setBuiltinsError(String(error)); }); return () => { active = false; }; }, [apps]);
-  const [tab, setTab] = React.useState<AppHubTab>(initialTab);
+  const [selection, setTab] = React.useState<AppHubTab | undefined>(initialTab);
+  const viewport = React.useRef<HTMLDivElement>(null);
   const changeTab = (value: AppHubTab) => { setTab(value); setBuiltinsOpen(false); onTabChange?.(value); };
-  const [category, setCategory] = React.useState('all');
-  const [query, setQuery] = React.useState('');
+  const [category, setCategory] = React.useState(position?.current?.category ?? 'all');
+  const [query, setQuery] = React.useState(position?.current?.query ?? '');
   const { detail: builtinId, open: openBuiltin, close: closeBuiltin } = useResourceDetail<string>();
   const [busy, setBusy] = React.useState<string | null>(null);
   const [error, setError] = React.useState("");
@@ -328,6 +334,13 @@ export function AppsPanel({ apps, loading, onLaunch, onRefresh, initialTab = 'ma
   const [pendingToggle, setPendingToggle] = React.useState<{ title: string; enabled: boolean } | null>(null);
   const { progress: archiveProgress, clearProgress: clearArchiveProgress } = useAppInstallProgress('local');
   const scopedApps = kind ? apps.filter(app => getAppKind(app) === (kind === 'connector' ? 'tool' : 'app')) : apps;
+  const tab = selection ?? (kind === 'app' && scopedApps.length ? 'installed' : 'marketplace');
+  React.useLayoutEffect(() => {
+    if (!loading && viewport.current && position?.current) {
+      viewport.current.scrollTop = position.current.top;
+      position.current = undefined;
+    }
+  }, [loading, position, tab]);
   const installedById = new Map(scopedApps.map(app => [app.id || app.name, app]));
   const builtinCatalog = kind === 'connector' ? [] : builtins.map(item => {
     const app = installedById.get(item.id);
@@ -355,7 +368,11 @@ export function AppsPanel({ apps, loading, onLaunch, onRefresh, initialTab = 'ma
   const openApp = (id: string, name: string) => {
     const builtin = builtinsOpen && builtins.find(item => item.id === id);
     if (builtin && !builtin.installed && !installedById.has(id)) openBuiltin(id);
-    else onLaunch(name);
+    else {
+      if (position) position.current = { category, query, top: viewport.current?.scrollTop ?? 0, builtins: builtinsOpen };
+      changeTab('installed');
+      onLaunch(name);
+    }
   };
 
   const run = async (key: string, operation: () => Promise<unknown>) => {
@@ -375,6 +392,7 @@ export function AppsPanel({ apps, loading, onLaunch, onRefresh, initialTab = 'ma
     setError("");
     try {
       await setAppEnabled(app, next);
+      await onRefresh();
     } catch (operationError) {
       setEnabledOverrides(current => ({ ...current, [id]: previous }));
       setError(errorMessage(operationError));
@@ -392,6 +410,7 @@ export function AppsPanel({ apps, loading, onLaunch, onRefresh, initialTab = 'ma
     });
   };
 
+  if (!selection && loading && kind === 'app') return <div role="status" className="p-5 text-sm text-muted-foreground">正在加载应用…</div>;
   if (tab === 'marketplace') {
     return <AppMarketplacePanel kind={kind} installedApps={apps} onBack={() => changeTab('installed')} onInstalled={onRefresh} hub />;
   }
@@ -404,26 +423,31 @@ export function AppsPanel({ apps, loading, onLaunch, onRefresh, initialTab = 'ma
         refresh={<Button size="icon-sm" variant="ghost" className="h-8 w-8 rounded-lg" title="刷新" aria-label="刷新" disabled={loading || busy === 'refresh'} onClick={() => void run('refresh', onRefresh)}><RefreshCw className={`h-4 w-4 ${loading || busy === 'refresh' ? 'animate-spin' : ''}`} /></Button>}
         busy={busy === 'install'} actions={<>
           {kind !== 'connector' && builtins.length > 0 && <Button size="sm" variant={builtinsOpen ? 'secondary' : 'outline'} aria-pressed={builtinsOpen} className="h-8 rounded-lg px-3 text-xs" onClick={() => { setBuiltinsOpen(value => !value); setCategory('all'); }}>内置应用</Button>}
-          <Button size="sm" variant="outline" className="h-8 rounded-lg px-3 text-xs" title="本地安装 ZIP" aria-label="本地安装 ZIP" disabled={busy === 'install' || isAppInstallActive(archiveProgress.local) || !supportsHostFeature('appInstallation')} onClick={() => void installArchive()}><Upload className="h-4 w-4" />{busy === 'install' ? '安装中…' : '添加应用'}</Button>
+          <Button size="sm" variant="outline" className="h-8 rounded-lg px-3 text-xs" title="本地安装 ZIP" aria-label="本地安装 ZIP" disabled={busy === 'install' || isAppInstallActive(archiveProgress.local) || !supportsHostFeature('appInstallation')} onClick={() => void installArchive()}><Upload className="h-4 w-4" /><span className="@max-[24rem]:hidden">{busy === 'install' ? '安装中…' : '添加应用'}</span></Button>
         </>} />
-      <div className="min-h-0 flex-1 overflow-y-auto">
-      <div className="mx-auto w-full max-w-[1180px] px-4 py-2.5 sm:px-5">
+      <div ref={viewport} className="min-h-0 flex-1 overflow-y-auto">
+      <div className="w-full px-4 py-2.5 sm:px-5">
         {builtinsError && <p role="alert" className="py-3 text-sm text-destructive">内置应用列表加载失败：{builtinsError}</p>}
         {archiveProgress.local && <div className="mb-3"><AppInstallProgressView progress={archiveProgress.local} /></div>}
         <AppCategoryTabs apps={searchedApps} value={category} onChange={setCategory} panelId="installed-apps" />
         {error && <div className="mb-4 flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive"><AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />{error}</div>}
         <div role="tabpanel" id="installed-apps" aria-labelledby={`installed-apps-${category}`} className="mt-3">
-        {loading ? <div role="status" className="flex h-44 items-center justify-center text-sm text-muted-foreground">正在加载 Apps…</div> : visibleApps.length === 0 ? (
+        {loading ? <div role="status" className="flex h-44 items-center justify-center text-sm text-muted-foreground">正在加载{kind === 'connector' ? '连接器' : '应用'}…</div> : visibleApps.length === 0 ? (
           <div className="flex h-44 items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">{scopedApps.length || builtinsOpen ? '没有匹配的 App，可切换到全部或调整筛选' : '暂无 App，请从应用市场安装'}</div>
         ) : (
-          <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 lg:grid-cols-3">
-            {visibleApps.map(app => <AppHubCard key={app.id || app.name} id={app.id || app.name} category={app.category}
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,21rem),1fr))] gap-3">
+            {visibleApps.map(app => {
+              const entry = kind === 'app' && !builtinsOpen && getAppUiEntry(app);
+              return <AppHubCard key={app.id || app.name} id={app.id || app.name} category={app.category}
               title={app.displayName || app.title || app.name} description={app.description}
               publisher={app.publisher?.name || app.trust?.publisher?.name || (app.builtin ? 'Moss' : '本地应用')}
               icon={<AppIcon icon={app.icon} className="h-9 w-9 shrink-0 rounded-lg" />} onOpen={() => openApp(app.id || app.name, app.name)}
               enabled={kind === 'app' && !builtinsOpen ? appEnabled(app) : undefined}
               onToggleEnabled={kind === 'app' && !builtinsOpen ? (next) => void toggleAppEnabled(app, next) : undefined}
-              toggleBusy={Boolean(pendingToggle)} />)}
+              unavailable={app.packageStatus === 'invalid' || app.packageStatus === 'incompatible'}
+              onLaunchUi={entry && !entry.unavailableReason && onOpenUi ? () => onOpenUi(app.name, entry.route) : undefined}
+              toggleBusy={Boolean(pendingToggle)} />;
+            })}
           </div>
         )}
         </div>
@@ -434,7 +458,7 @@ export function AppsPanel({ apps, loading, onLaunch, onRefresh, initialTab = 'ma
       <div className="flex w-full max-w-sm items-start gap-3 rounded-xl border border-border bg-card p-5 shadow-2xl">
         <LoaderCircle className="mt-0.5 h-5 w-5 shrink-0 animate-spin text-primary" />
         <div className="min-w-0">
-          <h2 className="text-sm font-semibold">{pendingToggle.enabled ? '正在启用' : '正在停用'} {pendingToggle.title}</h2>
+          <h2 className="text-sm font-semibold [overflow-wrap:anywhere]">{pendingToggle.enabled ? '正在启用' : '正在停用'} {pendingToggle.title}</h2>
           <p className="mt-1 text-xs leading-5 text-muted-foreground">正在{pendingToggle.enabled ? '准备应用运行环境' : '停止应用服务并清理运行状态'}，请稍候。完成前页面不会响应其它 App 操作。</p>
         </div>
       </div>

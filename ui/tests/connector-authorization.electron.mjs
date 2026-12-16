@@ -26,14 +26,7 @@ try {
   };
   const click = selector => evaluate(selector => document.querySelector(selector).click(), selector);
   const clickText = (text, scope = 'button') => evaluate((text, scope) => ([...document.querySelectorAll(scope)].find(button => button.textContent.trim() === text) || [...document.querySelectorAll(scope)].find(button => button.textContent.trim().startsWith(text))).click(), text, scope);
-  const openManagement = async () => {
-    await evaluate(() => {
-      const trigger = document.querySelector('header [data-app-management-menu]');
-      trigger.focus(); trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-    });
-    await until(() => Boolean(document.querySelector('[role="menu"]')));
-  };
-  const manage = async text => { await openManagement(); await clickText(text, '[role="menuitem"]'); };
+  const manage = text => click(`[data-app-management] button[aria-label="${text}"]`);
   const capture = async name => { await fs.mkdir(output, { recursive: true }); await new Promise(resolve => setTimeout(resolve, 200)); await fs.writeFile(path.join(output, `${name}.png`), (await win.webContents.capturePage()).toPNG()); };
   await win.loadURL(`http://127.0.0.1:${server.httpServer.address().port}/tests/fixtures/connector-authorization.html`);
   await until(() => !!document.querySelector('[data-app-open]'));
@@ -47,14 +40,9 @@ try {
   assert.doesNotMatch(await evaluate(() => document.querySelector('[aria-label="应用设置"]').textContent), /连接设置|配置凭据、登录授权/);
   assert.equal((await evaluate(() => JSON.parse(JSON.stringify(window.__authorization)))).calls.length, 0, 'details have no connector or MCP side effects');
   await capture('details-top-actions');
-  assert.equal(await evaluate(() => document.querySelectorAll('[data-app-management-menu]').length), 1);
+  assert.equal(await evaluate(() => document.querySelectorAll('[data-app-management]').length), 1);
   assert.equal(await evaluate(() => Boolean(document.querySelector('[data-app-details-section="应用管理"]'))), false);
-  await openManagement();
-  assert.deepEqual(await evaluate(() => [...document.querySelectorAll('[role="menuitem"]')].map(el => el.textContent)), ['版本历史', '更新应用', '卸载应用']);
-  await capture('details-management-menu');
-  await evaluate(() => document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
-  await until(() => !document.querySelector('[role="menu"]'));
-  assert.equal(await evaluate(() => document.activeElement.hasAttribute('data-app-management-menu')), true);
+  assert.deepEqual(await evaluate(() => [...document.querySelectorAll('[data-app-management] button')].map(el => el.getAttribute('aria-label'))), ['版本历史', '更新应用', '卸载应用']);
   await click('[data-app-connection-open]');
   await until(() => !!document.querySelector('aside input[type=password]'));
   assert.equal(await evaluate(() => document.querySelectorAll('dialog[open], webview, iframe').length), 0);
@@ -80,7 +68,7 @@ try {
   await click('aside button[type=submit]');
   await until(() => document.querySelector('[aria-label="关闭连接设置"]').disabled);
   assert.equal(await evaluate(() => document.querySelector('[data-app-connection-open]').disabled), true);
-  assert.equal(await evaluate(() => document.querySelector('[data-app-management-menu]').disabled), true);
+  assert.equal(await evaluate(() => [...document.querySelectorAll('[data-app-management] button')].every(button => button.disabled)), true);
   assert.equal(await evaluate(() => document.querySelector('[aria-label="应用详情导航"] button').disabled), true);
   assert.equal(await evaluate(() => [...document.querySelectorAll('[role=switch]')].every(input => input.disabled)), true, 'saving blocks concurrent enable and permission changes');
   let state = await evaluate(() => JSON.parse(JSON.stringify(window.__authorization)));
@@ -152,10 +140,9 @@ try {
     backend: { lifecycle: 'on-demand', actions: [{ name: 'engine.prepare' }] },
     instances: [{ id: 'default', enabled: true, config: { name: 'fixture' }, secretRefs: { token: { configured: true } } }] }));
   await until(() => !!document.querySelector('[data-app-details="fixture.runtime"]'));
-  await openManagement();
-  assert.deepEqual(await evaluate(() => [...document.querySelectorAll('[role="menuitem"]')].map(el => el.textContent)), ['后台服务', '版本历史', '更新应用', '迭代此 App', '卸载应用']);
+  assert.deepEqual(await evaluate(() => [...document.querySelectorAll('[data-app-management] button')].map(el => el.getAttribute('aria-label'))), ['后台服务', '版本历史', '更新应用', '迭代此 App', '卸载应用']);
   await capture('runtime-management-narrow-dark');
-  await clickText('后台服务', '[role="menuitem"]');
+  await manage('后台服务');
   await until(() => !!document.querySelector('aside button[title="日志"]'));
   await click('aside button[title="日志"]');
   await until(() => document.querySelector('aside')?.textContent.includes('fixture service ready'));

@@ -104,7 +104,7 @@ async function run(win) {
   const call = (method, args) => js('window.agentDesktop.' + method + '(' + (args ? JSON.stringify(args) : '') + ')')
   await until(() => js("!!document.querySelector('[aria-label=添加内容]')"),'new session composer')
   await js("document.querySelector('button[title=插件]').click()")
-  const marketTab = "[...document.querySelectorAll('[role=tab]')].find(el => el.textContent === 'Apps')"
+  const marketTab = "[...document.querySelectorAll('[role=tab]')].find(el => el.textContent === '应用')"
   await until(() => js('!!(' + marketTab + ')'), 'Apps tab')
   await js('(' + marketTab + ').click()')
   await until(() => js("!!document.querySelector('[data-app-market-open]')"), 'signed-out public marketplace entries', 45000)

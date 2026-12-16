@@ -51,22 +51,21 @@ try {
   await ready; win.setSize(1440, 1000);
   await until(() => js(() => !!document.querySelector('button[title="插件"]')), 'plugins navigation');
   await click('button[title="插件"]');
-  await js(() => [...document.querySelectorAll('[aria-label="资源分类"] [role=tab]')].find(tab => tab.textContent === 'Apps').click());
-  await until(() => js(() => document.querySelector('[data-app-hub-tab="marketplace"]')?.getAttribute('aria-selected') === 'true'), 'Apps defaults to marketplace');
-  await click('[data-app-hub-tab="installed"]');
+  await js(() => [...document.querySelectorAll('[aria-label="资源分类"] [role=tab]')].find(tab => tab.textContent === '应用').click());
+  await until(() => js(() => document.querySelector('[data-app-hub-tab="installed"]')?.getAttribute('aria-selected') === 'true'), 'Apps defaults to installed');
   await until(() => js(() => !!document.querySelector('[data-app-open="moss.database"]')), 'installed Apps');
   assert.equal(await js(() => {
     const cards = [...document.querySelectorAll('[data-app-category]')];
     return cards.filter(card => card.getBoundingClientRect().top === cards[0].getBoundingClientRect().top).length;
   }), 3);
-  assert.match(await js(() => document.querySelector('[data-app-open="moss.database"]').closest('section').textContent), /已启用|未启用/);
+  assert.match(await js(() => document.querySelector('[data-app-open="moss.database"]').closest('section').textContent), /已启用|已停用/);
   await capture('apps-installed-three-columns');
   await click('[data-app-open="moss.database"]');
   await until(() => js(() => !!document.querySelector('[data-app-details="moss.database"]')), 'installed card opens details');
   await click('[aria-label="应用详情导航"] button');
   await until(() => js(() => document.querySelector('[data-app-hub-tab="installed"]')?.getAttribute('aria-selected') === 'true'), 'return preserves installed tab');
   await js(() => [...document.querySelectorAll('[aria-label="资源分类"] [role=tab]')].find(tab => tab.textContent === '常用').click());
-  checks.push('App hub defaults to marketplace, installed list has three columns without status/actions, returning from details preserves the installed tab');
+  checks.push('App hub defaults to installed, installed list has three columns and status, returning from details preserves the installed tab');
   for (const manifest of definitions) {
     const open = `[aria-label="打开 ${manifest.displayName}"]`;
     console.log("Checking", manifest.id);
@@ -81,7 +80,8 @@ try {
     assert.equal(await js(() => {
       const open = document.querySelector('header [data-app-ui-open]');
       const buttons = [...open.parentElement.querySelectorAll('button')].map(button => button.getBoundingClientRect());
-      return buttons.length === 2 && buttons[0].y === buttons[1].y && buttons.every(rect => rect.x >= 0 && rect.right <= innerWidth);
+      return buttons.length >= 3 && buttons.every((rect, i) => rect.x >= 0 && rect.right <= innerWidth &&
+        buttons.slice(i + 1).every(other => rect.right <= other.left || rect.bottom <= other.top));
     }), true, 'header actions aligned at narrow width');
     await capture(`${manifest.id}-details-narrow`);
     win.setSize(1440, 1000);

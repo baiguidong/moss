@@ -71,7 +71,7 @@ test('遍历插件页实际展示的每个资源分类', async ({ mobile: page }
   const tabs = page.getByRole('tablist', { name: '资源分类' }).getByRole('tab');
   await expect(tabs.first()).toBeVisible();
   const labels = await tabs.allTextContents();
-  expect(labels).toEqual(expect.arrayContaining(['常用', '技能', '专家', '连接器', 'Apps', '企业应用']));
+  expect(labels).toEqual(expect.arrayContaining(['常用', '技能', '专家', '连接器', '应用', '企业应用']));
   for (const name of labels) {
     await test.step(name, async () => {
       const tab = page.getByRole('tab', { name, exact: true });

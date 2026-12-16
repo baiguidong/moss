@@ -20,7 +20,7 @@ import { composerIsEmpty, messageFromDraft, reconcileQueuedMessages, recoverQueu
 import { HostConfirmations } from '@/components/host-confirmations';
 import { ComputerUseControl } from '@/components/computer-use';
 import { AppSidebar, PendingWorkButton, type MainView } from '@/components/app-sidebar';
-import { AppsPanel } from '@/components/apps-panel';
+import { AppsPanel, type AppListPosition } from '@/components/apps-panel';
 import { authorizeAppConnector } from '@/lib/connector-auth-flow';
 import { appPageUnavailableReason, getAppPrimaryEntry, getAppSettingsEntries, isAppSharedSettingsRoute } from '@/lib/app-navigation';
 import { CronView } from '@/components/cron-view';
@@ -516,7 +516,9 @@ export default function App() {
   const [projectRefreshSignal, setProjectRefreshSignal] = React.useState(0);
   const [apps, setApps] = React.useState<StoredApp[]>([]);
   const [appsLoaded, setAppsLoaded] = React.useState(false);
-  const [appHubTab, setAppHubTab] = React.useState<'marketplace' | 'installed'>('marketplace');
+  const [appHubTab, setAppHubTab] = React.useState<'marketplace' | 'installed'>();
+  const [connectorTab, setConnectorTab] = React.useState<'marketplace' | 'installed'>();
+  const appListPosition = React.useRef<AppListPosition | undefined>(undefined);
   const [appSelection, setAppSelection] = React.useState<AppComposerResource | null>(null);
   // An untouched home can recover its draft folder. A fresh chat explicitly uses the default.
   const [homeWorkspaceChoice, setHomeWorkspaceChoice] = React.useState<string | null>();
@@ -3943,11 +3945,11 @@ export default function App() {
                   setDraftAppServiceIds([]);
                 }} />}
               appsContent={
-                <AppsPanel kind="app" apps={apps} loading={!appsLoaded} onLaunch={handleLaunchApp} onRefresh={refreshApps} initialTab={appHubTab} onTabChange={setAppHubTab}
+                <AppsPanel key="app" kind="app" position={appListPosition} onOpenUi={handleOpenEmbeddedApp} apps={apps} loading={!appsLoaded} onLaunch={handleLaunchApp} onRefresh={refreshApps} initialTab={appHubTab} onTabChange={setAppHubTab}
                 />
               }
               connectorsContent={
-                <AppsPanel kind="connector" apps={apps} loading={!appsLoaded} onLaunch={handleLaunchApp} onRefresh={refreshApps} initialTab={appHubTab} onTabChange={setAppHubTab}
+                <AppsPanel key="connector" kind="connector" apps={apps} loading={!appsLoaded} onLaunch={handleLaunchApp} onRefresh={refreshApps} initialTab={connectorTab} onTabChange={setConnectorTab}
                 />
               }
             />

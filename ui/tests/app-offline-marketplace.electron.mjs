@@ -279,7 +279,7 @@ async function run() {
       () =>
         js(win, () => {
           const tab = [...document.querySelectorAll('[aria-label="资源分类"] [role=tab]')].find(
-            (item) => item.textContent === 'Apps',
+            (item) => item.textContent === '应用',
           )
           if (tab) {
             tab.click()

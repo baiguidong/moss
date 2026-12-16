@@ -12,12 +12,12 @@ describe('unified resource hub tabs', () => {
     expect(html).toContain('>常用</button>');
     expect(html).toContain('>技能</button>');
     expect(html).toContain('>专家</button>');
-    expect(html).toContain('>Apps</button>');
+    expect(html).toContain('>应用</button>');
     expect(html).toContain('>连接器</button>');
     expect(html.indexOf('>常用</button>')).toBeLessThan(html.indexOf('>技能</button>'));
     expect(html.indexOf('>技能</button>')).toBeLessThan(html.indexOf('>专家</button>'));
     expect(html.indexOf('>专家</button>')).toBeLessThan(html.indexOf('>连接器</button>'));
-    expect(html.indexOf('>连接器</button>')).toBeLessThan(html.indexOf('>Apps</button>'));
+    expect(html.indexOf('>连接器</button>')).toBeLessThan(html.indexOf('>应用</button>'));
     expect(html).not.toContain('伙伴');
     expect(html).not.toContain('border-b');
     expect(html).toContain('py-1');
@@ -27,7 +27,7 @@ describe('unified resource hub tabs', () => {
   });
 
   test('marks direct resource entries as the active tab', () => {
-    for (const [tab, label] of [['skills', '技能'], ['apps', 'Apps'], ['enterprise-apps', '企业应用']] as const) {
+    for (const [tab, label] of [['skills', '技能'], ['apps', '应用'], ['enterprise-apps', '企业应用']] as const) {
       const html = renderToStaticMarkup(
         <ResourceHubTabs activeTab={tab} onChangeTab={() => {}} />,
       );

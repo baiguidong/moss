@@ -182,7 +182,7 @@ export function AppMarketplacePanel({ installedApps, onBack, onInstalled, hub = 
   const selected = catalog?.apps.find(entry => entry.id === selectedId);
   const activeInstall = pendingAppIds.size > 0 || importing || Object.values(progress).some(isAppInstallActive) || Object.values(kitProgress).some(isAppInstallActive) || isAppInstallActive(archiveProgress.local);
   const toolbarActions = <>
-    <Button size="sm" variant="outline" className="h-8 rounded-lg px-3 text-xs" title="本地安装 ZIP" aria-label="本地安装 ZIP" disabled={importing || isAppInstallActive(archiveProgress.local) || !supportsHostFeature('appInstallation')} onClick={() => void importArchive()}><Upload className="h-4 w-4" />{importing ? '安装中…' : '添加应用'}</Button>
+    <Button size="sm" variant="outline" className="h-8 rounded-lg px-3 text-xs" title="本地安装 ZIP" aria-label="本地安装 ZIP" disabled={importing || isAppInstallActive(archiveProgress.local) || !supportsHostFeature('appInstallation')} onClick={() => void importArchive()}><Upload className="h-4 w-4" /><span className="@max-[24rem]:hidden">{importing ? '安装中…' : '添加应用'}</span></Button>
   </>;
   return <>
     <div className={`${selected ? 'hidden' : 'flex'} h-full min-h-0 flex-col bg-background`}>
@@ -202,7 +202,7 @@ export function AppMarketplacePanel({ installedApps, onBack, onInstalled, hub = 
       </div>}
 
       <div className="min-h-0 flex-1 overflow-y-auto">
-      <div className="mx-auto w-full max-w-[1180px] px-4 py-2.5 sm:px-5">
+      <div className="w-full px-4 py-2.5 sm:px-5">
         {archiveProgress.local && <div className="mb-3"><AppInstallProgressView progress={archiveProgress.local} /></div>}
         <AppCategoryTabs apps={searchedApps} value={category} onChange={setCategory} panelId="marketplace-apps" />
         <div role="tabpanel" id="marketplace-apps" aria-labelledby={`marketplace-apps-${category}`} className="mt-3">
@@ -212,7 +212,7 @@ export function AppMarketplacePanel({ installedApps, onBack, onInstalled, hub = 
         ) : visibleApps.length === 0 ? (
           <div className="flex h-44 items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">{!catalog && refreshResult?.kind === "error" ? `${resourceLabel}市场加载失败，请点击刷新重试` : category !== 'all' || query ? `没有匹配的${resourceLabel}，可切换到全部或调整筛选` : `暂无适用于当前系统的${resourceLabel}`}</div>
         ) : (
-          <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,21rem),1fr))] gap-3">
             {visibleApps.map(entry => <AppHubCard key={entry.id} id={entry.id} marketplace category={entry.category}
               title={entry.displayName} publisher={entry.publisher?.name || '应用市场'} description={
                 entry.installedVersion !== entry.latestVersion && (progress[entry.id] ? progress[entry.id]?.phase === 'downloaded' : entry.latest.downloadJob?.state === 'succeeded')

@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, MessageSquareText, MonitorPlay, Settings2 } from 'lucide-react';
 import type { StoredApp } from '@/types';
+import { AppAction, AppEnabledSwitch, AppStatus } from '@/components/app-action';
 import { AppIcon } from '@/components/app-icon';
 import { AppDetailsEntry, AppDetailsSection, APP_DETAILS_LIST_CLASS, APP_DETAILS_ROW_CLASS } from '@/components/app-details-section';
 import { AppDetailsTools } from '@/components/app-details-tools';
@@ -34,6 +35,7 @@ export function AppDetailsView({ app, installedApps, onBack, onTry, onOpenApp, o
   const skills = app.declaredSkills || app.contributes?.skills || [];
   const settings = app.contributes?.settings || [];
   const forms = settings.filter(setting => setting.form);
+  const publisher = app.publisher?.name || app.trust?.publisher?.name || 'Moss App';
   const uiEntry = getAppUiEntry(app);
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState('');
@@ -53,6 +55,7 @@ export function AppDetailsView({ app, installedApps, onBack, onTry, onOpenApp, o
   const sidePanelId = React.useId();
   const request = React.useRef(0);
   React.useEffect(() => () => { request.current++; }, []);
+  const [toggling, setToggling] = React.useState(false);
   const unavailable = app.packageStatus === 'invalid' || app.packageStatus === 'incompatible';
   const enabled = isAppEnabled(app);
   const isStandaloneApp = getAppKind(app) === 'app';
@@ -87,20 +90,32 @@ export function AppDetailsView({ app, installedApps, onBack, onTry, onOpenApp, o
           <Button variant="ghost" size="sm" className="-ml-2 gap-1.5 px-2" disabled={operationBusy} onClick={onBack}><ArrowLeft className="h-4 w-4" />插件</Button>
           <ChevronRight className="h-3.5 w-3.5" /><span className="truncate text-foreground">{title}</span>
         </nav>
-        <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-5 @2xl:grid-cols-[auto_minmax(0,1fr)_auto]">
-          <AppIcon icon={app.icon} className="h-16 w-16 shrink-0 rounded-2xl" />
-          <div className="min-w-0 flex-1"><h1 className="text-2xl font-semibold tracking-tight">{title}</h1><p className="mt-1.5 text-sm text-muted-foreground">{app.publisher?.name || app.trust?.publisher?.name || 'Moss App'} · {app.description}</p></div>
-          <div className="col-span-2 flex shrink-0 flex-wrap items-center gap-2 @2xl:col-span-1">
-            {uiEntry && <Button variant="outline" className="rounded-full" data-app-ui-open={appId} disabled={Boolean(uiEntry.unavailableReason) || operationBusy || !onOpenApp} title={uiEntry.unavailableReason || undefined} onClick={() => onOpenApp?.(uiEntry.route)}><MonitorPlay className="h-4 w-4" />打开</Button>}
-            {app.connectorApp && <Button variant="outline" className="rounded-full" data-app-connection-open={appId} disabled={unavailable || operationBusy} aria-expanded={settingsKind === 'connector'} aria-controls={settingsKind === 'connector' ? sidePanelId : undefined} onClick={() => { request.current++; setSkill(null); setSettingsKind('connector'); }}><Settings2 className="h-4 w-4" />连接设置</Button>}
-            <Button className="rounded-full" disabled={!enabled || unavailable || operationBusy} onClick={() => onTry()}><MessageSquareText className="h-4 w-4" />试用</Button>
+        <header className="flex min-w-0 items-center gap-1.5 @min-[30rem]:gap-3">
+          <AppIcon icon={app.icon} className="size-8 shrink-0 rounded-lg @min-[30rem]:size-11" />
+          <h1 className="min-w-0 shrink-0 max-w-[28%] truncate text-sm font-semibold @min-[30rem]:max-w-[32%] @min-[30rem]:text-lg"
+            title={`${title} · ${publisher}`}>{title}</h1>
+          {isStandaloneApp && <AppStatus enabled={enabled} compact />}
+          <span className="hidden min-w-0 truncate text-sm text-muted-foreground @min-[30rem]:block" title={publisher}>{publisher}</span>
+          <div role="group" aria-label="应用操作" className="ml-auto flex min-w-0 items-center gap-0.5 overflow-x-auto py-1 @min-[30rem]:gap-1">
+            {isStandaloneApp && <AppEnabledSwitch enabled={enabled} disabled={operationBusy || unavailable} busy={toggling}
+              onToggle={async () => {
+                setToggling(true);
+                try { await run(() => setAppEnabled(app, !enabled)); }
+                finally { setToggling(false); }
+              }} />}
+            {uiEntry && enabled && <AppAction iconOnly icon={MonitorPlay} label="打开应用" data-app-ui-open={appId}
+              disabled={Boolean(uiEntry.unavailableReason) || operationBusy || !onOpenApp || unavailable}
+              title={uiEntry.unavailableReason || '打开应用'} onClick={() => onOpenApp?.(uiEntry.route)} />}
+            {app.connectorApp && <AppAction iconOnly icon={Settings2} label="连接设置" data-app-connection-open={appId} disabled={unavailable || operationBusy} aria-expanded={settingsKind === 'connector'} aria-controls={settingsKind === 'connector' ? sidePanelId : undefined} onClick={() => { request.current++; setSkill(null); setSettingsKind('connector'); }} />}
+            {(enabled || !isStandaloneApp) && <AppAction iconOnly icon={MessageSquareText} label="在会话中使用"
+              disabled={!enabled || unavailable || operationBusy} onClick={() => onTry()} />}
             <AppDetailsManagement app={app} busy={operationBusy} onOpen={page => { request.current++; setSkill(null); setSettingsKind(page); }}
               onUpdate={() => setMarketOpen(true)} onIterate={onIterate ? name => run(() => onIterate(name)) : undefined} />
           </div>
         </header>
         {error && <p role="alert" className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
-        {unavailable && <p role="alert" className="text-sm text-destructive">{app.packageStatus === 'incompatible' ? '当前版本与 Moss 不兼容，请从顶部管理菜单更新应用。' : '安装包不可用，请从顶部管理菜单更新或重新安装。'}</p>}
-        {examples.length > 0 && <section aria-label="试用示例" className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-950 via-indigo-900 to-violet-800 px-5 py-8 sm:p-10">
+        {unavailable && <p role="alert" className="text-sm text-destructive">{app.packageStatus === 'incompatible' ? '当前版本与 Moss 不兼容，请点击“更新应用”。' : '安装包不可用，请更新或重新安装应用。'}</p>}
+        {examples.length > 0 && <section aria-label="使用示例" className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-950 via-indigo-900 to-violet-800 px-5 py-8 sm:p-10">
           <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-blue-400/20 blur-3xl" />
           <div className="relative mx-auto max-w-lg space-y-3">
             {examples.map((prompt, index) => <button type="button" key={index} disabled={!enabled || unavailable || operationBusy} onClick={() => onTry(prompt)} className="group flex w-full items-center gap-4 rounded-2xl border border-white/10 bg-slate-950/65 px-5 py-4 text-left text-white shadow-lg transition-colors hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-50">
@@ -109,14 +124,13 @@ export function AppDetailsView({ app, installedApps, onBack, onTry, onOpenApp, o
           </div>
         </section>}
         <div data-app-introduction className="space-y-3">
-          <p className="whitespace-pre-line text-sm leading-7">{app.overview?.description || app.description}</p>
+          <p className="whitespace-pre-line text-sm leading-7 [overflow-wrap:anywhere]">{app.overview?.description || app.description}</p>
           {isMcp && app.mcpPresentation?.usage && <p className="whitespace-pre-line text-sm leading-7">{app.mcpPresentation.usage}</p>}
-          {(!uiEntry || !enabled || scope === 'global') && <p className="text-sm text-muted-foreground">{!enabled ? '启用后即可在主会话使用。' : scope === 'global' ? app.toolLoading === 'always' ? '全局常驻，工具直接可用。无需选择 App，在主会话描述需求即可。' : '全局按需，模型需要时查找并加载工具。无需手动选择 App。' : scopeFixed ? '当前按会话使用，试用时会为你选择此 App。' : '当前按会话使用，试用时会为你选择此 App。可在下方切换为全局按需或全局常驻。'}</p>}
+          {(!uiEntry || !enabled || scope === 'global') && <p className="text-sm text-muted-foreground">{!enabled ? '启用后即可在主会话使用。' : scope === 'global' ? app.toolLoading === 'always' ? '全局常驻，工具直接可用。无需选择 App，在主会话描述需求即可。' : '全局按需，模型需要时查找并加载工具。无需手动选择 App。' : scopeFixed ? '进入会话时会自动选择此 App。' : '进入会话时会自动选择此 App。可在下方切换为全局按需或全局常驻。'}</p>}
         </div>
         <AppDetailsSection title="基本信息">
           <dl className={APP_DETAILS_LIST_CLASS}>
-            {isStandaloneApp && <div className={APP_DETAILS_ROW_CLASS}><dt className="text-muted-foreground">启用状态</dt><dd><label className="flex cursor-pointer items-center gap-2"><input type="checkbox" role="switch" aria-label="启用应用" checked={enabled} disabled={operationBusy || unavailable} onChange={event => void run(() => setAppEnabled(app, event.target.checked))} className="h-4 w-4 accent-primary" />{enabled ? '已启用' : '已停用'}</label></dd></div>}
-            <div className={APP_DETAILS_ROW_CLASS}><dt className="text-muted-foreground">使用范围</dt><dd><select aria-label="工具使用范围" value={loadingMode} disabled={operationBusy || unavailable || scopeFixed} onChange={event => void run(() => window.agentDesktop.setAppToolScope({ appId, scope: event.target.value === 'session' ? 'session' : 'global', loading: event.target.value === 'global-always' ? 'always' : 'on-demand' }))} className="max-w-full rounded-md border bg-background px-3 py-1.5"><option value="global-demand">全局按需</option><option value="global-always">全局常驻</option><option value="session">按会话选择</option></select></dd></div>
+            <div className={APP_DETAILS_ROW_CLASS}><dt className="text-muted-foreground">工具使用范围</dt><dd><select aria-label="工具使用范围" value={loadingMode} disabled={operationBusy || unavailable || scopeFixed} onChange={event => void run(() => window.agentDesktop.setAppToolScope({ appId, scope: event.target.value === 'session' ? 'session' : 'global', loading: event.target.value === 'global-always' ? 'always' : 'on-demand' }))} className="max-w-full rounded-md border bg-background px-3 py-1.5"><option value="global-demand">全局按需</option><option value="global-always">全局常驻</option><option value="session">按会话选择</option></select></dd></div>
             <div className={APP_DETAILS_ROW_CLASS}><dt className="text-muted-foreground">版本</dt><dd>{app.currentVersion || '—'}</dd></div>
             <div className={APP_DETAILS_ROW_CLASS}><dt className="text-muted-foreground">开发者</dt><dd>{app.publisher?.name || app.trust?.publisher?.name || '未提供'}</dd></div>
             <div className={APP_DETAILS_ROW_CLASS}><dt className="text-muted-foreground">安装包签名</dt><dd>{app.trust?.status === 'trusted' ? '可信发布者' : app.trust?.status === 'untrusted' ? '签名未受信任' : app.trust?.status === 'unsigned' ? '未签名' : '使用时校验'}</dd></div>

@@ -49,15 +49,60 @@ try {
   assert.deepEqual(await page.locator('[data-app-details-section]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-app-details-section'))), ['基本信息', '应用设置', '技能', '工具', '资源与展示能力']);
   assert.equal(await page.getByRole('combobox', { name: '工具使用范围' }).inputValue(), 'global-always');
   assert.equal((await resolveAppSkills(host, [])).skills.length, 1);
-  assert.equal((await host.listContributions({ kinds: ['tools'], selectedAppIds: [] })).tools.length, 5);
-  assert.equal((await host.getApp('moss.visualize')).instances[0].status?.state, 'stopped');
+  const originalSize = page.viewportSize();
   await fs.mkdir(output, { recursive: true });
+  for (const width of [280, 320, 390, 480, 768, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const actions = page.locator('[data-app-details] header');
+    const strip = actions.getByRole('group', { name: '应用操作' });
+    await strip.evaluate(node => { node.scrollLeft = 0; });
+    const management = actions.getByRole('group', { name: '应用管理' });
+    assert.deepEqual(await management.getByRole('button').evaluateAll(items => items.map(b => b.getAttribute('aria-label'))), ['后台服务', '版本历史', '更新应用', '卸载应用']);
+    if (width === 1440) await actions.screenshot({ animations: 'disabled', path: path.join(output, 'management-wide.png') });
+    if (width === 390) await actions.screenshot({ animations: 'disabled', path: path.join(output, 'management-narrow.png') });
+    const layout = await actions.evaluate(header => {
+      const title = header.querySelector('h1').getBoundingClientRect();
+      const buttons = [...header.querySelectorAll('button')].map(button => button.getBoundingClientRect());
+      return {
+        fit: buttons.every((b, i) => Math.abs(b.top + b.height / 2 - title.top - title.height / 2) < 1 &&
+          b.left >= title.right && (!i || buttons[i - 1].right <= b.left)),
+        overflow: header.scrollWidth > header.clientWidth,
+        labels: header.querySelectorAll('[data-action-label]').length,
+      };
+    });
+    assert.ok(layout.fit && !layout.overflow, 'Header misaligned at ' + width);
+    assert.equal(layout.labels, 0);
+    const uninstall = management.getByRole('button', { name: '卸载应用' });
+    await uninstall.scrollIntoViewIfNeeded();
+    assert.ok(await uninstall.evaluate(button => {
+      const strip = button.closest('[aria-label="应用操作"]').getBoundingClientRect();
+      const b = button.getBoundingClientRect();
+      return b.left >= strip.left - 1 && b.right <= strip.right + 1;
+    }));
+  }
+  const header = page.locator('[data-app-details] header');
+  const power = header.getByRole('switch', { name: '启用应用' });
+  assert.ok(await power.isChecked());
+  assert.equal(await header.locator('button').first().getAttribute('role'), 'switch');
+  await power.hover();
+  await page.getByRole('tooltip', { name: '停用应用' }).waitFor({ timeout: 3000 });
+  await page.mouse.move(0, 0);
+  for (const name of ['在会话中使用', '后台服务', '版本历史', '更新应用', '卸载应用']) {
+    await header.getByRole('button', { name, exact: true }).hover();
+    await page.getByRole('tooltip', { name, exact: true }).waitFor({ timeout: 3000 });
+    await page.mouse.move(0, 0);
+  }
+  await page.setViewportSize(originalSize);
+  const nativeCount = manifest.contributes.tools.length;
+  assert.ok(nativeCount > 0);
+  assert.equal((await host.listContributions({ kinds: ['tools'], selectedAppIds: [] })).tools.length, nativeCount);
+  assert.equal((await host.getApp('moss.visualize')).instances[0].status?.state, 'stopped');
   await page.screenshot({ animations: 'disabled', path: path.join(output, 'overview-light.png') });
-  mark('Common opens the information page; installed ZIP supplies examples; global skill and five tools available without selection; backend stays stopped');
+  mark('Common opens the information page; installed ZIP supplies examples; global skill and declared tools available without selection; backend stays stopped');
   await page.getByRole('region', { name: '工具', exact: true }).scrollIntoViewIfNeeded();
   const toolList = page.getByRole('region', { name: '工具', exact: true });
-  assert.equal(await toolList.locator('[data-app-tool]').count(), 5);
-  const toolName = await toolList.locator('[data-app-tool]').first().getAttribute('data-app-tool');
+  assert.equal(await toolList.locator('[data-app-tool]').count(), nativeCount);
+  const toolName = await toolList.locator('[data-app-tool]').evaluateAll(nodes => nodes.map(node => node.dataset.appTool).sort((a, b) => b.length - a.length)[0]);
   await toolList.getByRole('textbox', { name: '搜索工具' }).fill(toolName);
   assert.equal(await toolList.locator('[data-app-tool]').count(), 1);
   await toolList.getByRole('textbox', { name: '搜索工具' }).fill('');
@@ -92,7 +137,7 @@ try {
   await page.locator('[data-app-details]').waitFor();
   mark('Apps Open and Common share the same view; back/forward work; declared SKILL.md opens in the side panel');
   await page.getByRole('combobox', { name: '工具使用范围' }).selectOption('session');
-  await page.getByText('当前按会话使用，试用时会为你选择此 App。可在下方切换为全局按需或全局常驻。', { exact: true }).waitFor();
+  await page.getByText('进入会话时会自动选择此 App。可在下方切换为全局按需或全局常驻。', { exact: true }).waitFor();
   assert.equal((await resolveAppSkills(host, [])).skills.length, 0);
   assert.equal((await host.listContributions({ kinds: ['tools'], selectedAppIds: [] })).tools.length, 0);
   await page.getByRole('combobox', { name: '工具使用范围' }).selectOption('global-demand');
@@ -102,13 +147,15 @@ try {
   await page.getByText('全局常驻，工具直接可用。无需选择 App，在主会话描述需求即可。', { exact: true }).waitFor();
   assert.ok((await host.listContributions({ kinds: ['tools'], selectedAppIds: [] })).tools.every(tool => tool.toolLoading === 'always'));
   assert.equal((await resolveAppSkills(host, [])).skills.length, 1);
-  await page.getByRole('switch', { name: '启用应用' }).click();
+  await power.click();
   await page.getByText('启用后即可在主会话使用。', { exact: true }).waitFor();
-  assert.equal(await page.getByRole('button', { name: '试用', exact: true }).isDisabled(), true);
+  assert.equal(await page.getByRole('button', { name: '在会话中使用', exact: true }).count(), 0);
   assert.equal((await resolveAppSkills(host, [])).skills.length, 0);
   await page.getByRole('button', { name: 'Apps', exact: true }).click();
   await page.locator('[data-app-open="moss.visualize"]').click();
-  await page.getByRole('switch', { name: '启用应用' }).click();
+  assert.equal(await power.isChecked(), false);
+  await header.screenshot({ animations: 'disabled', path: path.join(output, 'management-disabled.png') });
+  await power.click();
   await page.getByText('全局常驻，工具直接可用。无需选择 App，在主会话描述需求即可。', { exact: true }).waitFor();
   mark('Scope changes affect real tool/skill discovery; disabled App remains openable and can be re-enabled');
   assert.equal(await page.getByRole('button', { name: '应用设置', exact: true }).count(), 0);
@@ -135,7 +182,7 @@ try {
   await page.locator('aside pre').waitFor();
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
   await page.getByRole('button', { name: '关闭技能说明' }).click();
-  await page.getByRole('region', { name: '试用示例' }).getByRole('button').first().click();
+  await page.getByRole('region', { name: '使用示例' }).getByRole('button').first().click();
   const draft = await page.getByRole('textbox', { name: '主会话输入', exact: true }).inputValue();
   assert.equal(draft, `保留原有草稿\n\n${manifest.overview.examples[0]}`);
   assert.ok(!draft.includes('moss-visualize://'));
@@ -150,26 +197,29 @@ try {
   assert.equal(mixedInspections, 0);
   const mcpServices = page.getByRole('region', { name: 'MCP 服务', exact: true });
   assert.equal(await mcpServices.locator('[data-app-tool]').count(), 0);
-  assert.equal(await page.locator('[data-app-tool]').count(), 6);
+  assert.equal(await page.locator('[data-app-tool]').count(), nativeCount + 1);
+  await mcpServices.getByRole('button', { name: /demo-data/ }).click();
   await page.getByRole('button', { name: '检查 demo-data 服务' }).click();
   await page.locator('[data-app-tool="demo_schema"]').waitFor();
+  await page.locator('aside').getByRole('button', { name: /^关闭/ }).click();
   assert.equal(mixedInspections, 1);
-  assert.equal(await page.locator('[data-app-tool]').count(), 7);
+  assert.equal(await page.locator('[data-app-tool]').count(), nativeCount + 2);
   await page.getByRole('textbox', { name: '搜索工具' }).fill('demo-data');
   assert.equal(await page.locator('[data-app-tool]').count(), 2);
   await page.getByRole('textbox', { name: '搜索工具' }).fill('');
   await page.getByRole('region', { name: '技能', exact: true }).scrollIntoViewIfNeeded();
   await page.screenshot({ animations: 'disabled', path: path.join(output, 'mixed-modules-light.png') });
-  await page.getByRole('switch', { name: '启用应用', exact: true }).click();
-  await page.waitForFunction(() => !document.querySelector('[aria-label="启用应用"]').checked);
+  await power.click();
+  await header.getByRole('switch', { name: '启用应用', checked: false }).waitFor();
   assert.equal(await page.getByRole('button', { name: '检查 demo-data 服务' }).count(), 0);
-  assert.equal(await page.locator('[data-app-tool]').count(), 7);
+  assert.equal(await page.locator('[data-app-tool]').count(), nativeCount + 2);
   mark('Mixed fixture shows all six modules, native/MCP sources and search; only explicit inspection loads tools; disabling preserves information');
 
   await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/tests/fixtures/tool-sources.html`);
-  for (const label of ['可视化 · App', '浏览器 · MCP', 'Moss 内置', '来源未记录']) {
+  for (const label of ['可视化 · App', '浏览器 · MCP', '来源未记录']) {
     await page.getByLabel(`来源：${label}`, { exact: true }).waitFor();
   }
+  assert.equal(await page.getByLabel('来源：Moss 内置', { exact: true }).count(), 0);
   await page.setViewportSize({ width: 960, height: 620 });
   await page.screenshot({ animations: 'disabled', path: path.join(output, 'tool-sources.png') });
   await page.getByRole('button', { name: '切换展示' }).click();
@@ -179,6 +229,6 @@ try {
   await page.getByLabel('来源：可视化 · App', { exact: true }).waitFor();
   await page.screenshot({ animations: 'disabled', path: path.join(output, 'tool-sources-narrow.png') });
   assert.deepEqual(errors, []);
-  mark('Conversation tool cards and compact rows show App, MCP and builtin sources; legacy records are explicitly unknown; 390px layout fits');
+  mark('Conversation tool cards and compact rows show App and MCP sources and omit builtin labels; legacy records are explicitly unknown; 390px layout fits');
   await fs.writeFile(path.join(output, 'validation.json'), JSON.stringify({ checks, errors }, null, 2));
 } catch (error) { console.error(error.stack); throw error; } finally { await browser?.close(); await server?.close(); await host?.shutdown(); await fs.rm(temp, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); }

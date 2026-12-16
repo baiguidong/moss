@@ -44,7 +44,7 @@ test('custom UI has one header launch entry without embedding or individual sett
   expect(html).toContain('data-app-ui-open="example.settings"');
   expect(html).not.toContain('data-app-view-setting');
   expect(html).not.toContain('连接管理');
-  expect(html.match(/<header[\s\S]*?<\/header>/)?.[0]).toMatch(/打开[\s\S]*试用/);
+  expect(html.match(/<header[\s\S]*?<\/header>/)?.[0]).toMatch(/打开应用[\s\S]*在会话中使用/);
   expect(html).not.toContain('<webview');
   expect(html).not.toContain('<iframe');
 });

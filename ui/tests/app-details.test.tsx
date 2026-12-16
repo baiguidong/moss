@@ -73,7 +73,7 @@ test('settings and tool sections are visible by default, match basic information
   expect(html).not.toContain('运行管理');
   expect(html).not.toMatch(/<button[^>]*aria-label="应用设置"/);
   expect([...html.matchAll(/data-app-details-section="([^"]+)"/g)].map(match => match[1])).toEqual(['基本信息', '应用设置', '技能', '工具']);
-  expect(html.match(/<header[\s\S]*?<\/header>/)?.[0]).toContain('data-app-management-menu');
+  expect(html.match(/<header[\s\S]*?<\/header>/)?.[0]).toMatch(/data-app-management[\s\S]*版本历史[\s\S]*更新应用[\s\S]*卸载应用/);
   expect(html.match(/class="divide-y divide-border\/50 text-sm"/g)).toHaveLength(3);
   const empty = render({ permissions: [], agentTools: [], contributes: {}, declaredSkills: [] });
   expect(empty).not.toContain('aria-label="应用设置"');

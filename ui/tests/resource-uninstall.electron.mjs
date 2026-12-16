@@ -72,7 +72,7 @@ app.whenReady().then(async () => {
     assert.equal(await evaluate(() => window.__uninstall.confirmations.at(-1)), '确定卸载专家团“研究团队”？')
     assert.deepEqual(await evaluate(() => window.__uninstall.calls.at(-1)), { kind: 'expert', sourcePath: '/fixture/assistants/team' })
 
-    for (const [tab, title, installedTab] of [['技能', '资料整理', '已安装'], ['专家', '分析专家', '我安装的']]) {
+    for (const [tab, title, installedTab] of [['技能', '资料整理', '已安装'], ['专家', '分析专家', '已安装']]) {
       await load()
       await clickText(tab, '[role="tablist"] button')
       await clickText(installedTab)
