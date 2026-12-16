@@ -45,6 +45,7 @@ import {
 import {
   getClaudeCodeMcpConfigs,
   isMcpServerDisabled,
+  getMcpPolicyBlockReason,
   setMcpServerEnabled,
 } from 'src/services/mcp/config.js'
 import { logForDebugging } from 'src/utils/debug.js'
@@ -732,6 +733,8 @@ export function useManageMCPConnections(
           config: client.config,
         })
       } else {
+        const blocked = getMcpPolicyBlockReason(serverName, client.config)
+        if (blocked) throw new Error(blocked)
         // Enabling: persist enabled state to disk first
         setMcpServerEnabled(serverName, true)
 

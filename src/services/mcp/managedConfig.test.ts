@@ -5,12 +5,39 @@ import { join } from 'node:path'
 import { getCurrentProjectConfig } from '../../utils/config.js'
 import { getFsImplementation } from '../../utils/fsOperations.js'
 import { getManagedFilePath } from '../../utils/settings/managedPath.js'
+import { getInitialSettings } from '../../utils/settings/settings.js'
 import {
   doesEnterpriseMcpConfigExist,
   getAllMcpConfigs,
   getMcpConfigByName,
+  getMcpPolicyBlockReason,
   parseMcpConfigFromFilePath,
 } from './config.js'
+
+test('reconnect rechecks current policy for settings servers only', () => {
+  const settings = getInitialSettings()
+  const snapshot = { ...settings }
+  const config = { command: 'fixture', args: [], scope: 'local' as const }
+  try {
+    settings.allowedMcpServers = [{ serverName: 'fixture' }]
+    settings.deniedMcpServers = []
+    expect(getMcpPolicyBlockReason('fixture', config)).toBeNull()
+    settings.deniedMcpServers = [{ serverName: 'fixture' }]
+    for (const scope of ['project', 'user', 'local', 'enterprise'] as const) {
+      expect(getMcpPolicyBlockReason('fixture', { ...config, scope })).toContain('managed policy')
+    }
+    expect(getMcpPolicyBlockReason('fixture', { ...config, scope: 'dynamic' })).toBeNull()
+    settings.deniedMcpServers = []
+    settings.allowedMcpServers = []
+    expect(getMcpPolicyBlockReason('fixture', config)).toContain('managed policy')
+    settings.allowedMcpServers = [{ serverName: 'fixture' }]
+    expect(getMcpPolicyBlockReason('fixture', config)).toBeNull()
+  } finally {
+    delete settings.allowedMcpServers
+    delete settings.deniedMcpServers
+    Object.assign(settings, snapshot)
+  }
+})
 
 test('broken managed MCP files retain exclusive control and warn once', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'moss-policy-'))

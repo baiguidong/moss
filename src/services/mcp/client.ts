@@ -145,7 +145,7 @@ import {
   hasMcpDiscoveryButNoToken,
   wrapFetchWithStepUpDetection,
 } from './auth.js'
-import { getAllMcpConfigs, isMcpServerDisabled } from './config.js'
+import { getAllMcpConfigs, getMcpPolicyBlockReason, isMcpServerDisabled } from './config.js'
 import { getMcpServerHeaders } from './headersHelper.js'
 import { SdkControlClientTransport } from './SdkControlTransport.js'
 import type {
@@ -2005,6 +2005,10 @@ export async function reconnectMcpServerImpl(
   resources?: ServerResource[]
 }> {
   try {
+    const blocked = getMcpPolicyBlockReason(name, config)
+    if (blocked) {
+      return { client: { name, type: 'failed', config, error: blocked }, tools: [], commands: [] }
+    }
     // Invalidate the keychain cache so we read fresh credentials from disk.
     // This is necessary when another process (e.g. the VS Code extension host)
     // has modified stored tokens (cleared auth, saved new OAuth tokens) and then

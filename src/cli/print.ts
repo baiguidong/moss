@@ -209,6 +209,7 @@ import {
 import {
   filterMcpServersByPolicy,
   getMcpConfigByName,
+  getMcpPolicyBlockReason,
   isMcpServerDisabled,
   setMcpServerEnabled,
 } from 'src/services/mcp/config.js'
@@ -2751,7 +2752,6 @@ function runHeadlessStreaming(
         } else if (message.request.subtype === 'mcp_reconnect') {
           const currentAppState = getAppState()
           const { serverName } = message.request
-          elicitationRegistered.delete(serverName)
           // Config-existence gate must cover the SAME sources as the
           // operations below. SDK-injected servers (query({mcpServers:{...}}))
           // and dynamically-added servers were missing here, so
@@ -2768,6 +2768,12 @@ function runHeadlessStreaming(
           if (!config) {
             sendControlResponseError(message, `Server not found: ${serverName}`)
           } else {
+            const blocked = getMcpPolicyBlockReason(serverName, config)
+            if (blocked) {
+              sendControlResponseError(message, blocked)
+              continue
+            }
+            elicitationRegistered.delete(serverName)
             const result = await reconnectMcpServerImpl(serverName, config)
             // Update appState.mcp with the new client, tools, commands, and resources
             setAppState(prev => ({
@@ -2822,7 +2828,6 @@ function runHeadlessStreaming(
         } else if (message.request.subtype === 'mcp_toggle') {
           const currentAppState = getAppState()
           const { serverName, enabled } = message.request
-          elicitationRegistered.delete(serverName)
           // Gate must match the client-lookup spread below (which
           // includes sdkClients and dynamicMcpState.clients). Same fix as
           // mcp_reconnect above (gh-31339 / CC-314).
@@ -2838,6 +2843,7 @@ function runHeadlessStreaming(
           if (!config) {
             sendControlResponseError(message, `Server not found: ${serverName}`)
           } else if (!enabled) {
+            elicitationRegistered.delete(serverName)
             // Disabling: persist + disconnect (matches TUI toggleMcpServer behavior)
             setMcpServerEnabled(serverName, false)
             const client = [
@@ -2868,6 +2874,12 @@ function runHeadlessStreaming(
             }))
             sendControlResponseSuccess(message)
           } else {
+            const blocked = getMcpPolicyBlockReason(serverName, config)
+            if (blocked) {
+              sendControlResponseError(message, blocked)
+              continue
+            }
+            elicitationRegistered.delete(serverName)
             // Enabling: persist + reconnect
             setMcpServerEnabled(serverName, true)
             const result = await reconnectMcpServerImpl(serverName, config)

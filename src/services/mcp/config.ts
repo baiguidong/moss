@@ -1213,6 +1213,24 @@ export function isMcpServerDisabled(name: string): boolean {
   return Array.isArray(disabledMcpServers) && disabledMcpServers.includes(name)
 }
 
+export function getMcpPolicyBlockReason(
+  name: string,
+  config: ScopedMcpServerConfig,
+): string | null {
+  // Recheck settings-file servers against current policy, including cached clients.
+  const { scope } = config
+  if (scope !== 'local' && scope !== 'user' && scope !== 'project' && scope !== 'enterprise') {
+    return null
+  }
+  if (
+    !isMcpServerAllowedByPolicy(name, config) ||
+    (scope !== 'enterprise' && doesEnterpriseMcpConfigExist())
+  ) {
+    return `MCP server ${name} is blocked by enterprise managed policy`
+  }
+  return null
+}
+
 function toggleMembership(
   list: string[],
   name: string,
