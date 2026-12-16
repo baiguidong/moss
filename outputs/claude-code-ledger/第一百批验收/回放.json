@@ -1,0 +1,986 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 522,
+      "id": "CC-117-4c17fc70a3",
+      "version": "2.1.117",
+      "official": "Agent frontmatter `mcpServers` are now loaded for main-thread agent sessions via `--agent`",
+      "lines": [
+        10248
+      ],
+      "status": "已迁移"
+    },
+    {
+      "row": 1264,
+      "id": "CC-153-4fed46a586",
+      "version": "2.1.153",
+      "official": "Fixed subagent (Agent tool) frontmatter MCP servers ignoring `--strict-mcp-config`, `--bare`, remote mode, enterprise managed MCP config, and managed-settings MCP server allow/deny policies",
+      "lines": [
+        9430
+      ],
+      "status": "部分覆盖"
+    },
+    {
+      "row": 1265,
+      "id": "CC-153-1217faa780",
+      "version": "2.1.153",
+      "official": "`--strict-mcp-config` no longer strips inline `mcpServers` from explicitly-passed agent definitions (`--agents` / SDK `agents`), and blocked subagent MCP servers now surface a visible warning",
+      "lines": [
+        9431
+      ],
+      "status": "部分覆盖"
+    }
+  ],
+  "sessions": {
+    "346-mainmcp": {
+      "evidence": "ev_5cb7244bf2787bb7b43077bc88c85441d9eabc4f6a0f21abc732245e7aa774e7",
+      "selected": {
+        "loaded": true,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "normal": {
+        "loaded": true,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "bare": {
+        "loaded": true,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "other": {
+        "loaded": false,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "project": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "user": {
+        "loaded": true,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "projectStrict": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "userStrict": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      }
+    },
+    "346-moremcp": {
+      "evidence": "ev_c8d1040ba6d1a0bbcc6aad503e06a513a2cb724f7911b3bc8b8d312e43b58ac0",
+      "collision": {
+        "loaded": true,
+        "events": [
+          "flag",
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "denied": {
+        "loaded": true,
+        "events": [],
+        "warning": "Warning: agent frontmatter MCP server blocked by enterprise policy: localfixture\n",
+        "registered": false
+      },
+      "allowNone": {
+        "loaded": true,
+        "events": [],
+        "warning": "Warning: agent frontmatter MCP server blocked by enterprise policy: localfixture\n",
+        "registered": false
+      },
+      "ref": {
+        "loaded": true,
+        "events": [
+          "flag",
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "refStrict": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "multi": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "reserved": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "disabled": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      }
+    },
+    "346-submcp": {
+      "evidence": "ev_087317e921183d386ab643a596178b2db4fed970387b92c2632be0a0031917dc",
+      "selected": {
+        "loaded": true,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "normal": {
+        "loaded": true,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "bare": {
+        "loaded": false,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "project": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "user": {
+        "loaded": true,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "userStrict": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "projectStrict": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "denied": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "allowNone": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "refStrict": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "disabled": {
+        "loaded": true,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "reserved": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      }
+    },
+    "346-defaultmcp": {
+      "evidence": "ev_8a47f0fe176a478edd0a8a9ecdae38f288cd670b044dcd5878842c63e92d4ba0",
+      "selected": {
+        "loaded": true,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "normal": {
+        "loaded": true,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "bare": {
+        "loaded": true,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "other": {
+        "loaded": false,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "project": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "user": {
+        "loaded": true,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "projectStrict": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "userStrict": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      }
+    },
+    "before-mainmcp": {
+      "evidence": "ev_4ad59f52283a2e0233da42dd69be48a11a6ece51846926c1f71b7cf91c864e97",
+      "selected": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "normal": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "bare": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "other": {
+        "loaded": false,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "project": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "user": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "projectStrict": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "userStrict": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      }
+    },
+    "before-moremcp": {
+      "evidence": "ev_7c8384f5a75264f5b18611fdd1fa48c55283c71212efbe01af9093d522e8bdd5",
+      "collision": {
+        "loaded": true,
+        "events": [
+          "flag",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "denied": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "allowNone": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "ref": {
+        "loaded": true,
+        "events": [
+          "flag",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "refStrict": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "multi": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "reserved": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "disabled": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      }
+    },
+    "before-submcp": {
+      "evidence": "ev_143005bfff820ec1e2608ab0106ff60cc04a0d556fc19e43f15ed4607da2c0fc",
+      "selected": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "normal": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "bare": {
+        "loaded": false,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "project": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "user": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "userStrict": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "projectStrict": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "denied": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "allowNone": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "refStrict": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "disabled": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "reserved": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": false
+      }
+    },
+    "before-defaultmcp": {
+      "evidence": "ev_84a1a5609997320bdb28eaec1fb638e788e4cce8c2c12ce2bbca0c16fd8ce765",
+      "selected": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "normal": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "bare": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "other": {
+        "loaded": false,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "project": {
+        "loaded": false,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "user": {
+        "loaded": false,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "projectStrict": {
+        "loaded": false,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "userStrict": {
+        "loaded": false,
+        "events": [],
+        "warning": "",
+        "registered": false
+      }
+    },
+    "fixed-mainmcp": {
+      "evidence": "ev_3d2d2c0c6853173bad1b8cd0a05b55c7792c9dd86b3eb4b2cfff69de29f1a5ed",
+      "selected": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "normal": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "bare": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "other": {
+        "loaded": false,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "project": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "user": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "projectStrict": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "userStrict": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      }
+    },
+    "fixed-moremcp": {
+      "evidence": "ev_e5a17fa00fd27d057bf4f11ea7715c3f78673ac00b9acba9247e61d2c798fcb2",
+      "collision": {
+        "loaded": true,
+        "events": [
+          "flag",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "denied": {
+        "loaded": true,
+        "events": [],
+        "warning": "Warning: agent frontmatter MCP server blocked by enterprise policy: localfixture\n",
+        "registered": false
+      },
+      "allowNone": {
+        "loaded": true,
+        "events": [],
+        "warning": "Warning: agent frontmatter MCP server blocked by enterprise policy: localfixture\n",
+        "registered": false
+      },
+      "ref": {
+        "loaded": true,
+        "events": [
+          "flag",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "refStrict": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "multi": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "reserved": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "disabled": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      }
+    },
+    "fixed-submcp": {
+      "evidence": "ev_0108808c48cc4689f51a82115113d6c5c095c086add99b150515f0e9acbfb584",
+      "selected": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "normal": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "bare": {
+        "loaded": false,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "project": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "user": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "userStrict": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "projectStrict": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "denied": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "allowNone": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "refStrict": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "disabled": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "reserved": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      }
+    },
+    "fixed-defaultmcp": {
+      "evidence": "ev_a9414e83ba2845ec96cda04491c98f2aa206b342565db06722c6d58add527b31",
+      "selected": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "normal": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "bare": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "other": {
+        "loaded": false,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "project": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "user": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": true
+      },
+      "projectStrict": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      },
+      "userStrict": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      }
+    },
+    "desktop-subinspect": {
+      "evidence": "ev_22812c783fed1558aac4fba3b990c8c901356939e182bad7378394b87df18818",
+      "user": {
+        "loaded": false,
+        "events": [],
+        "warning": "",
+        "registered": false
+      }
+    },
+    "desktop-fixedallowed": {
+      "evidence": "ev_1dc5a3fe07138f625dbae05db3a69de051ee4cdfb9ebb99d87068aa39cd925ba",
+      "user": {
+        "loaded": true,
+        "events": [
+          "start",
+          "initialize",
+          "notifications/initialized",
+          "tools/list"
+        ],
+        "warning": "",
+        "registered": false
+      }
+    },
+    "desktop-retrydenied": {
+      "evidence": "ev_ebbe58e4ea7540fc309bc85fe8b2fff11e50886a64690f46262c394b1df753b1",
+      "user": {
+        "loaded": true,
+        "events": [],
+        "warning": "",
+        "registered": false
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
