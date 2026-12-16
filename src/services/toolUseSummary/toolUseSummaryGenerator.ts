@@ -80,6 +80,7 @@ export async function generateToolUseSummary({
       },
     })
 
+    if (response.isApiErrorMessage) return null
     const summary = response.message.content
       .filter(block => block.type === 'text')
       .map(block => (block.type === 'text' ? block.text : ''))

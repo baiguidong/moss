@@ -99,6 +99,22 @@ test('fast model title generation lets the endpoint choose reasoning and retains
   expect(requests[0]).toHaveProperty('output_config.format.type', 'json_schema')
 })
 
+test('tool summaries never expose API errors as successful labels', async () => {
+  const { generateToolUseSummary } = await import('../../toolUseSummary/toolUseSummaryGenerator.js')
+  let calls = 0
+  fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(Object.assign(async () => {
+    calls++
+    return Response.json({ type: 'error', error: { type: 'invalid_request_error', message: 'Bad request' } }, { status: 400 })
+  }, { preconnect: () => {} }))
+  const result = await generateToolUseSummary({
+    tools: [{ name: 'Read', input: {}, output: 'example' }],
+    signal: new AbortController().signal,
+    isNonInteractiveSession: true,
+  })
+  expect(calls).toBe(1)
+  expect(result).toBeNull()
+})
+
 async function runQuery(
   settings: Partial<AdvancedSettings>,
   firstResponse = sse([]),
