@@ -860,6 +860,7 @@ export function getMcpConfigsByScope(
  */
 export function getMcpConfigByName(name: string): ScopedMcpServerConfig | null {
   const { servers: enterpriseServers } = getMcpConfigsByScope('enterprise')
+  if (doesEnterpriseMcpConfigExist()) return enterpriseServers[name] ?? null
   const { servers: userServers } = getMcpConfigsByScope('user')
   const { servers: projectServers } = getMcpConfigsByScope('project')
   const { servers: localServers } = getMcpConfigsByScope('local')
@@ -1053,6 +1054,7 @@ export function parseMcpConfigFromFilePath(params: {
   expandVars: boolean
   scope: ConfigScope
 }): {
+  present: boolean
   config: McpJsonConfig | null
   errors: ValidationError[]
 } {
@@ -1067,6 +1069,7 @@ export function parseMcpConfigFromFilePath(params: {
       const stats = fs.statSync(filePath)
       if (!stats.isFile() || stats.size > maxMcpConfigBytes) {
         return {
+          present: true,
           config: null,
           errors: [{
             file: filePath,
@@ -1083,6 +1086,7 @@ export function parseMcpConfigFromFilePath(params: {
     const code = getErrnoCode(error)
     if (code === 'ENOENT' || code === 'ENOTDIR') {
       return {
+        present: false,
         config: null,
         errors: [
           {
@@ -1102,7 +1106,14 @@ export function parseMcpConfigFromFilePath(params: {
       `MCP config read error for ${filePath} (scope=${scope}): ${error}`,
       { level: 'error' },
     )
+    // On POSIX an unsearchable ancestor can prevent even checking for deployment.
+    const syscall = (error as NodeJS.ErrnoException | null)?.syscall
+    const inaccessibleAncestor =
+      code === 'EACCES' &&
+      getPlatform() !== 'windows' &&
+      (syscall === 'stat' || syscall === 'statx' || syscall === 'lstat')
     return {
+      present: !inaccessibleAncestor,
       config: null,
       errors: [
         {
@@ -1127,6 +1138,7 @@ export function parseMcpConfigFromFilePath(params: {
       { level: 'error' },
     )
     return {
+      present: true,
       config: null,
       errors: [
         {
@@ -1143,21 +1155,25 @@ export function parseMcpConfigFromFilePath(params: {
     }
   }
 
-  return parseMcpConfig({
-    configObject: parsedJson,
-    expandVars,
-    scope,
-    filePath,
-  })
+  return {
+    present: true,
+    ...parseMcpConfig({ configObject: parsedJson, expandVars, scope, filePath }),
+  }
 }
 
 export const doesEnterpriseMcpConfigExist = memoize((): boolean => {
-  const { config } = parseMcpConfigFromFilePath({
-    filePath: getEnterpriseMcpFilePath(),
+  const filePath = getEnterpriseMcpFilePath()
+  const { config, present } = parseMcpConfigFromFilePath({
+    filePath,
     expandVars: true,
     scope: 'enterprise',
   })
-  return config !== null
+  if (present && !config) {
+    process.stderr.write(
+      `Enterprise MCP config ${filePath} cannot be read or parsed. It keeps exclusive control until it is fixed or removed and Moss is restarted.\n`,
+    )
+  }
+  return present
 })
 
 /**
