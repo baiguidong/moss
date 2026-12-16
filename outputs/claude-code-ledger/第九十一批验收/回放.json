@@ -1,0 +1,491 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 128,
+      "id": "CC-90-795290dc3a",
+      "version": "2.1.90",
+      "official": "Fixed UI crash when malformed tool input reached the permission dialog",
+      "lines": [
+        10744
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 1692,
+      "id": "CC-186-217914b4cd",
+      "version": "2.1.186",
+      "official": "Fixed misaligned option numbers in permission prompts when the option text overflows",
+      "lines": [
+        8930
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 3495,
+      "id": "CC-268-b8d1844ecc",
+      "version": "2.1.268",
+      "official": "Improved the terminal permission prompt for artifacts: it now leads with the ask's question",
+      "lines": [
+        6919
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4622,
+      "id": "CC-286-4d60fb55a1",
+      "version": "2.1.286",
+      "official": "Added a count such as \"2 of 5\" to the permission prompt when several permission requests stack up",
+      "lines": [
+        5468
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4725,
+      "id": "CC-287-e00a643278",
+      "version": "2.1.287",
+      "official": "Fixed screen reader mode showing a \"Tab to amend\" hint on approval prompts, where Tab does nothing",
+      "lines": [
+        5387
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 4727,
+      "id": "CC-287-6291d576be",
+      "version": "2.1.287",
+      "official": "Fixed screen reader mode leaving out the changed lines in file edit approval prompts and other diffs",
+      "lines": [
+        5389
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 6942,
+      "id": "CC-325-9272f0e590",
+      "version": "2.1.325",
+      "official": "Fixed long options in lists and permission prompts being partly overwritten when they wrap, and first-run screens losing lines on narrow terminals",
+      "lines": [
+        2765
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7091,
+      "id": "CC-326-1776ac9e46",
+      "version": "2.1.326",
+      "official": "Fixed a note typed on a permission prompt being sent to Claude after Tab had hidden it",
+      "lines": [
+        2407
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7558,
+      "id": "CC-327-7156e9b169",
+      "version": "2.1.327",
+      "official": "Changed the arrow keys on most permission prompts to stop at No instead of wrapping around; a number past the last answer moves to No",
+      "lines": [
+        2337
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 7892,
+      "id": "CC-330-269b7b2145",
+      "version": "2.1.330",
+      "official": "Fixed text and images added when approving a permission prompt being dropped when the approved command or tool then failed",
+      "lines": [
+        1799
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9127,
+      "id": "CC-337-94f317636d",
+      "version": "2.1.337",
+      "official": "Improved the spacing and wording of permission prompts: shorter for shell commands and plan mode, with the command set apart",
+      "lines": [
+        576
+      ],
+      "status": "待迁移（第二批）"
+    },
+    {
+      "row": 9183,
+      "id": "CC-339-8091cf2d3b",
+      "version": "2.1.339",
+      "official": "Fixed text that you paste, dictate or type in Japanese, Chinese or Korean at a permission prompt being lost: it now goes to your message",
+      "lines": [
+        386
+      ],
+      "status": "待迁移（第二批）"
+    }
+  ],
+  "sessions": [
+    {
+      "toolName": "Bash",
+      "i": 0,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Bash",
+      "i": 1,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Bash",
+      "i": 2,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Bash",
+      "i": 3,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Bash",
+      "i": 4,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Bash",
+      "i": 5,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Bash",
+      "i": 6,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Bash",
+      "i": 7,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Edit",
+      "i": 0,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Edit",
+      "i": 1,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Edit",
+      "i": 2,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Edit",
+      "i": 3,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Edit",
+      "i": 4,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Edit",
+      "i": 5,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Edit",
+      "i": 6,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Edit",
+      "i": 7,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Write",
+      "i": 0,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Write",
+      "i": 1,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Write",
+      "i": 2,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Write",
+      "i": 3,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Write",
+      "i": 4,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Write",
+      "i": 5,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Write",
+      "i": 6,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Write",
+      "i": 7,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Read",
+      "i": 0,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Read",
+      "i": 1,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Read",
+      "i": 2,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Read",
+      "i": 3,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Read",
+      "i": 4,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Read",
+      "i": 5,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Read",
+      "i": 6,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Read",
+      "i": 7,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Unknown",
+      "i": 0,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Unknown",
+      "i": 1,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Unknown",
+      "i": 2,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Unknown",
+      "i": 3,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Unknown",
+      "i": 4,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Unknown",
+      "i": 5,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Unknown",
+      "i": 6,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    },
+    {
+      "toolName": "Unknown",
+      "i": 7,
+      "approve": true,
+      "reject": true,
+      "longLabel": true,
+      "buttons": 3,
+      "editor": false
+    }
+  ],
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
