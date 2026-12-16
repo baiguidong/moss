@@ -13,14 +13,13 @@ import {
   getProjectRoot,
 } from '../bootstrap/state.js'
 import { logForDebugging } from './debug.js'
-import { getMossConfigHomeDir, isEnvTruthy } from './envUtils.js'
+import { getMossConfigHomeDir } from './envUtils.js'
 import { isFsInaccessible } from './errors.js'
 import { normalizePathForComparison } from './file.js'
 import type { FrontmatterData } from './frontmatterParser.js'
 import { parseFrontmatter } from './frontmatterParser.js'
 import { findCanonicalGitRoot, findGitRoot } from './git.js'
 import { parseToolListFromCLI } from './permissions/permissionSetup.js'
-import { ripGrep } from './ripgrep.js'
 import {
   isSettingSourceEnabled,
   type SettingSource,
@@ -447,11 +446,6 @@ export const loadMarkdownFilesForSubdir = memoize(
 /**
  * Native implementation to find markdown files using Node.js fs APIs
  *
- * This implementation exists alongside ripgrep for the following reasons:
- * 1. Ripgrep has poor startup performance in native builds (noticeable on app startup)
- * 2. Provides a fallback when ripgrep is unavailable
- * 3. Can be explicitly enabled via CLAUDE_CODE_USE_NATIVE_FILE_SEARCH env var
- *
  * Symlink handling:
  * - Follows symlinks (equivalent to ripgrep's --follow flag)
  * - Uses device+inode tracking to detect cycles (same as ripgrep's same_file library)
@@ -565,32 +559,11 @@ async function loadMarkdownFiles(dir: string): Promise<
     content: string
   }[]
 > {
-  // File search strategy:
-  // - Default: ripgrep (faster, battle-tested)
-  // - Fallback: native Node.js (when CLAUDE_CODE_USE_NATIVE_FILE_SEARCH is set)
-  //
-  // Why both? Ripgrep has poor startup performance in native builds.
-  const useNative = isEnvTruthy(process.env.CLAUDE_CODE_USE_NATIVE_FILE_SEARCH)
-  const signal = AbortSignal.timeout(3000)
-  let files: string[]
-  try {
-    files = useNative
-      ? await findMarkdownFilesNative(dir, signal)
-      : await ripGrep(
-          ['--files', '--hidden', '--follow', '--no-ignore', '--glob', '*.md'],
-          dir,
-          signal,
-        )
-  } catch (e: unknown) {
-    // Handle missing/inaccessible dir directly instead of pre-checking
-    // existence (TOCTOU). findMarkdownFilesNative already catches internally;
-    // ripGrep rejects on inaccessible target paths.
-    if (isFsInaccessible(e)) return []
-    throw e
-  }
+  // A missing optional directory must not discard agents from other sources.
+  const files = await findMarkdownFilesNative(dir, AbortSignal.timeout(3000))
 
   const results = await Promise.all(
-    files.map(async filePath => {
+    files.sort().map(async filePath => {
       try {
         const rawContent = await readFile(filePath, { encoding: 'utf-8' })
         const { frontmatter, content } = parseFrontmatter(rawContent, filePath)
