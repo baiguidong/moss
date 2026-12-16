@@ -100,6 +100,7 @@ type State = {
   sessionSource: string | undefined
   questionPreviewFormat: 'markdown' | 'html' | undefined
   flagSettingsPath: string | undefined
+  flagAgentsFilePaths: readonly string[]
   flagSettingsInline: Record<string, unknown> | null
   allowedSettingSources: SettingSource[]
   sessionIngressToken: string | null | undefined
@@ -279,6 +280,7 @@ function getInitialState(): State {
     sessionIngressToken: undefined,
     apiKeyFromFd: undefined,
     flagSettingsPath: undefined,
+    flagAgentsFilePaths: [],
     flagSettingsInline: null,
     allowedSettingSources: [
       'userSettings',
@@ -1191,6 +1193,14 @@ export function getFlagSettingsPath(): string | undefined {
 
 export function setFlagSettingsPath(path: string | undefined): void {
   STATE.flagSettingsPath = path
+}
+
+export function getFlagAgentsFilePaths(): readonly string[] {
+  return STATE.flagAgentsFilePaths
+}
+
+export function setFlagAgentsFilePaths(paths: readonly string[]): void {
+  STATE.flagAgentsFilePaths = [...new Set(paths)]
 }
 
 export function getFlagSettingsInline(): Record<string, unknown> | null {

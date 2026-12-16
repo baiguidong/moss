@@ -1,6 +1,7 @@
 import { constants } from 'node:fs'
 import { open, realpath, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { setFlagAgentsFilePaths } from '../../bootstrap/state.js'
 import { safeParseJSON } from '../../utils/json.js'
 import { validateAgentsFlag } from './loadAgentsDir.js'
 
@@ -12,7 +13,8 @@ async function readAgentsFile(path: string): Promise<string> {
     const info = await handle.stat({ bigint: true })
     if (!info.isFile()) throw new Error('expected a regular file')
     if (info.size > maxBytes) throw new Error('file is larger than 256 MiB')
-    const actual = await stat(await realpath(path), { bigint: true })
+    const resolved = await realpath(path)
+    const actual = await stat(resolved, { bigint: true })
     if (actual.dev !== info.dev || actual.ino !== info.ino) {
       throw new Error('file changed while it was read')
     }
@@ -25,6 +27,7 @@ async function readAgentsFile(path: string): Promise<string> {
       offset += bytesRead
     }
     if (offset !== Number(info.size)) throw new Error('file changed while it was read')
+    setFlagAgentsFilePaths([path, resolved])
     return bytes.toString('utf8', 0, offset)
   } finally {
     await handle.close()

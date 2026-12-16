@@ -14,6 +14,7 @@ import {
 } from 'src/tools/FileEditTool/constants.js'
 import type { z } from 'zod/v4'
 import {
+  getFlagAgentsFilePaths,
   getOriginalCwd,
   getSessionEngineDir,
   getSessionId,
@@ -286,6 +287,9 @@ function isGlobalMossConfigDirSegment(
 
 // Always ask when Moss tries to edit its own config files
 function isMossConfigFilePath(filePath: string): boolean {
+  if (getFlagAgentsFilePaths().some(path => pathsAreSameForSecurityComparison(path, filePath))) {
+    return true
+  }
   if (isMossSettingsPath(filePath)) {
     return true
   }

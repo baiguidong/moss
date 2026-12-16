@@ -1,8 +1,11 @@
 import { expect, test } from 'bun:test'
-import { mkdtemp, rm, truncate, writeFile } from 'node:fs/promises'
+import { mkdtemp, realpath, rm, symlink, truncate, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { parseAgentsFlag } from './agentsFlag.js'
+import { getFlagAgentsFilePaths, setFlagAgentsFilePaths } from '../../bootstrap/state.js'
+import { checkPathSafetyForAutoEdit } from '../../utils/permissions/filesystem.js'
+import { convertToSandboxRuntimeConfig } from '../../utils/sandbox/sandbox-adapter.js'
 import { parseAgentsFromJson, validateAgentsFlag } from './loadAgentsDir.js'
 
 test('agent CLI rejects invalid entries together and keeps empty prompts', () => {
@@ -27,6 +30,7 @@ test('agent CLI bounds diagnostics and strips control characters', () => {
 test('agent files require print mode, preserve BOM JSON and validate on resume', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'agent-config-'))
   const path = join(dir, 'agents.json')
+  const previous = getFlagAgentsFilePaths()
   const options = { print: true, resume: false }
   try {
     await expect(parseAgentsFlag(path, options)).rejects.toThrow('file not found')
@@ -40,6 +44,28 @@ test('agent files require print mode, preserve BOM JSON and validate on resume',
     await truncate(path, 256 * 1024 * 1024 + 1)
     await expect(parseAgentsFlag(path, options)).rejects.toThrow('larger than 256 MiB')
   } finally {
+    setFlagAgentsFilePaths(previous)
+    await rm(dir, { recursive: true, force: true })
+  }
+})
+
+test('agent launch file and its real path are protected independently of ordinary files', async () => {
+  const previous = getFlagAgentsFilePaths()
+  const dir = await mkdtemp(join(tmpdir(), 'agent-path-'))
+  try {
+    const path = join(dir, 'agents.json')
+    const alias = join(dir, 'alias.json')
+    await writeFile(path, '{}')
+    await symlink(path, alias)
+    await parseAgentsFlag(alias, { print: true, resume: false })
+    const blocked = convertToSandboxRuntimeConfig({}).filesystem.denyWrite
+    for (const file of [alias, await realpath(path)]) {
+      expect(checkPathSafetyForAutoEdit(file).safe).toBe(false)
+      expect(blocked).toContain(file)
+    }
+    expect(checkPathSafetyForAutoEdit(join(dir, 'copy.json')).safe).toBe(true)
+  } finally {
+    setFlagAgentsFilePaths(previous)
     await rm(dir, { recursive: true, force: true })
   }
 })

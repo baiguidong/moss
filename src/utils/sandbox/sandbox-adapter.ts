@@ -27,6 +27,7 @@ import { tmpdir } from 'os'
 import { join, resolve, sep } from 'path'
 import {
   getAdditionalDirectoriesForMossMd,
+  getFlagAgentsFilePaths,
   getOriginalCwd,
 } from '../../bootstrap/state.js'
 import { getCwd } from '../cwd.js'
@@ -236,7 +237,7 @@ export function convertToSandboxRuntimeConfig(
   const settingsPaths = SETTING_SOURCES.map(source =>
     getSettingsFilePathForSource(source),
   ).filter((p): p is string => p !== undefined)
-  denyWrite.push(...settingsPaths)
+  denyWrite.push(...settingsPaths, ...getFlagAgentsFilePaths())
   denyWrite.push(getManagedSettingsDropInDir())
 
   // Also block settings files in the current working directory if it differs from original
