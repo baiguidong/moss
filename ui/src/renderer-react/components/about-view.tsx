@@ -1,5 +1,5 @@
 import { mossIconUrl } from '@/lib/moss-icon';
-import { ExternalLink, RefreshCw } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import appPackage from '../../../package.json';
 
@@ -17,14 +17,13 @@ export function AboutView() {
           <dt className="text-muted-foreground">邮箱</dt>
           <dd className="select-text break-all"><a href="mailto:baigdmoss@gmail.com" className="text-primary hover:underline">baigdmoss@gmail.com</a></dd>
         </dl>
-        <div className="mt-5 flex flex-wrap justify-center gap-2">
-          {!window.mossWeb && <Button onClick={() => window.dispatchEvent(new Event('moss:open-update-modal'))}>
-            <RefreshCw />检查更新
-          </Button>}
-          <Button asChild variant="outline">
-            <a href="https://github.com/baiguidong/moss/releases" target="_blank" rel="noopener noreferrer"><ExternalLink />GitHub 发布页</a>
-          </Button>
-        </div>
+        {!window.mossWeb && (
+          <div className="mt-5 flex justify-center">
+            <Button onClick={() => window.dispatchEvent(new Event('moss:open-update-modal'))}>
+              <RefreshCw />检查更新
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   );
