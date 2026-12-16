@@ -124,6 +124,23 @@ test('away summary leaves reasoning to the configured endpoint', async () => {
   expect(requests[0]).not.toHaveProperty('thinking')
 })
 
+test('prompt hooks preserve reasoning and still honor negative decisions', async () => {
+  const { execPromptHook } = await import('../../../utils/hooks/execPromptHook.js')
+  const requests = captureHelperRequests('{"ok":false,"reason":"Missing review"}')
+  const context = {
+    options: { tools: [], thinkingConfig: { type: 'adaptive' } },
+    getAppState: () => ({ toolPermissionContext: getEmptyToolPermissionContext(), effortValue: 'low' }),
+    setResponseLength: () => {},
+  } as unknown as Parameters<typeof execPromptHook>[5]
+  const result = await execPromptHook(
+    { type: 'prompt', prompt: 'Check review', model: 'gpt-6.1-sol' },
+    'Review', 'Stop', '{}', new AbortController().signal, context,
+  )
+  expect(result.outcome).toBe('blocking')
+  expect(requests[0]?.thinking).toEqual({ type: 'adaptive' })
+  expect(requests[0]).toHaveProperty('output_config.effort', 'low')
+})
+
 async function runQuery(
   settings: Partial<AdvancedSettings>,
   firstResponse = sse([]),

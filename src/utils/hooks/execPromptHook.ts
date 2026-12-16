@@ -68,7 +68,7 @@ Your response must be a JSON object matching one of the following schemas:
 1. If the condition is met, return: {"ok": true}
 2. If the condition is not met, return: {"ok": false, "reason": "Reason for why it is not met"}`,
         ]),
-        thinkingConfig: { type: 'disabled' as const },
+        thinkingConfig: toolUseContext.options.thinkingConfig ?? { type: 'auto' },
         tools: toolUseContext.options.tools,
         signal: combinedSignal,
         options: {
@@ -83,6 +83,7 @@ Your response must be a JSON object matching one of the following schemas:
           hasAppendSystemPrompt: false,
           agents: [],
           querySource: 'hook_prompt',
+          effortValue: toolUseContext.getAppState().effortValue,
           mcpTools: [],
           agentId: toolUseContext.agentId,
           outputFormat: {
