@@ -3343,7 +3343,8 @@ export async function queryFastModel({
       const result = await queryModelWithoutStreaming({
         messages,
         systemPrompt,
-        thinkingConfig: { type: 'disabled' },
+        // Let the endpoint choose its default. Some adapters translate disabled to an unsupported effort of "none".
+        thinkingConfig: { type: 'auto' },
         tools: [],
         signal,
         options: {

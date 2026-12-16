@@ -74,6 +74,31 @@ function sse(events: { type: string; [key: string]: unknown }[]): Response {
   )).join(''), { headers: { 'content-type': 'text/event-stream' } })
 }
 
+function captureHelperRequests(text: string) {
+  const requests: Record<string, unknown>[] = []
+  fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(Object.assign(async (_input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
+    requests.push(JSON.parse(String(init?.body)))
+    return sse([
+      messageStart,
+      { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } },
+      { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text } },
+      { type: 'content_block_stop', index: 0 },
+      { type: 'message_delta', delta: { stop_reason: 'end_turn' }, usage: { output_tokens: 5 } },
+      { type: 'message_stop' },
+    ])
+  }, { preconnect: () => {} }))
+  return requests
+}
+
+test('fast model title generation lets the endpoint choose reasoning and retains JSON output', async () => {
+  const { generateSessionTitle } = await import('../../../utils/sessionTitle.js')
+  const requests = captureHelperRequests('{"title":"Review documents"}')
+  expect(await generateSessionTitle('Review two documents', new AbortController().signal)).toBe('Review documents')
+  expect(requests).toHaveLength(1)
+  expect(requests[0]).not.toHaveProperty('thinking')
+  expect(requests[0]).toHaveProperty('output_config.format.type', 'json_schema')
+})
+
 async function runQuery(
   settings: Partial<AdvancedSettings>,
   firstResponse = sse([]),
