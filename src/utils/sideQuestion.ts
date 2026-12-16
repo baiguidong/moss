@@ -101,10 +101,11 @@ export async function runIsolatedContextQuery(
       stripMainSessionSystemPrompt(cacheSafeParams.systemPrompt, context.options.mainSessionSystemPrompt),
       cacheSafeParams.systemContext,
     )),
-    tools: [], thinkingConfig: querySource === 'away_summary' ? { type: 'disabled' } : context.options.thinkingConfig, signal,
+    tools: [], thinkingConfig: context.options.thinkingConfig, signal,
     options: { model: context.options.mainLoopModel, isNonInteractiveSession: true,
       querySource, agents: [], mcpTools: [], hasAppendSystemPrompt: false,
-      maxOutputTokensOverride: querySource === 'away_summary' ? 512 : 4096, skipCacheWrite: true,
+      // A recap shares the session's reasoning budget. Its display limit is applied after generation.
+      maxOutputTokensOverride: querySource === 'side_question' ? 4096 : undefined, skipCacheWrite: true,
       effortValue: context.getAppState().effortValue,
       getToolPermissionContext: async () => context.getAppState().toolPermissionContext },
   })) {

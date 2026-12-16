@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { Button } from '@/components/ui/button';
+import { cleanIpcErrorMessage } from '@/lib/app-notifications';
 
 export const SessionRecap = React.forwardRef<{ open: () => void }, { sessionId: string }>(function SessionRecap({ sessionId }, ref) {
   const [notice, setNotice] = React.useState<{ title: string; text: string }>();
@@ -25,7 +26,7 @@ export const SessionRecap = React.forwardRef<{ open: () => void }, { sessionId: 
           text: result.text || '还没有可回顾的已完成对话。',
         });
       }).catch(error => {
-        if (active.current === id) setNotice({ title: '无法生成会话回顾', text: error.message || String(error) });
+        if (active.current === id) setNotice({ title: '无法生成会话回顾', text: cleanIpcErrorMessage(error) });
       }).finally(() => { if (active.current === id) { active.current = null; setPending(false); } });
     },
   }), [sessionId]);

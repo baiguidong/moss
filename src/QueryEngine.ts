@@ -272,8 +272,16 @@ export class QueryEngine {
       { ...context, forkContextMessages: messages, toolUseContext: { ...context.toolUseContext,
         options: { ...context.toolUseContext.options, mainLoopModel: model } } }, abortController, 'away_summary',
     )
-    if (!result.response?.trim() || result.status !== 'completed') throw new Error('回顾生成失败，请重试。')
     abortController.signal.throwIfAborted()
+    if (result.status === 'failed') {
+      if (/reasoning effort|thinking\.type/i.test(result.response ?? '')) {
+        throw new Error('当前模型不支持这组思考设置，请调整思考模式或推理强度后重试。')
+      }
+      throw new Error('回顾请求失败，请检查当前模型的连接和配置。')
+    }
+    if (result.status === 'truncated') throw new Error('回顾达到模型输出上限，请降低推理强度后重试。')
+    if (result.status === 'tool_unavailable') throw new Error('模型尝试调用工具，回顾仅支持文本回复。')
+    if (!result.response?.trim()) throw new Error('模型没有返回回顾文本，请重试。')
     const chars = Array.from(result.response.trim())
     const text = chars.length > 400 ? chars.slice(0, 399).join('') + '…' : chars.join('')
     this.lastRecap = { key, text }

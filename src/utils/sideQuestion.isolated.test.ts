@@ -103,6 +103,32 @@ test.each(['auto', 'adaptive', 'disabled'])('gpt-6.1-sol side question inherits 
   expect(result.response).toBe('The worker was stopped.')
 })
 
+test.each(['auto', 'adaptive', 'enabled', 'disabled'])('manual recap inherits %s thinking and effort without exposing tools', async type => {
+  const { QueryEngine } = await import('../QueryEngine')
+  const context = params()
+  context.toolUseContext.options.thinkingConfig = type === 'enabled' ? { type, budgetTokens: 2048 } : { type }
+  context.toolUseContext.getAppState = () => ({ toolPermissionContext: getEmptyToolPermissionContext(), effortValue: 'low' })
+  const engine = new QueryEngine({
+    initialMessages: [...context.forkContextMessages, createAssistantMessage({ content: 'Ready for review.' })],
+    userSpecifiedModel: 'gpt-6.2-sol',
+  } as any)
+  Object.assign(engine, { sideQuestionContext: context })
+  const requests: any[] = []
+  fetchMock = spyOn(globalThis, 'fetch').mockImplementation(Object.assign(async (_input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
+    requests.push(JSON.parse(String(init?.body)))
+    return stream([{ type: 'text', text: 'Waiting for review.' }])
+  }, { preconnect: () => {} }))
+  expect((await engine.recap(new AbortController())).text).toBe('Waiting for review.')
+  expect(requests).toHaveLength(1)
+  const [request] = requests
+  expect(request.model).toBe('gpt-6.2-sol')
+  expect(request.output_config?.effort).toBe('low')
+  expect(request.tools ?? []).toHaveLength(0)
+  if (type === 'auto') expect(request).not.toHaveProperty('thinking')
+  else if (type === 'enabled') expect(request.thinking).toEqual({ type, budget_tokens: 2048 })
+  else expect(request.thinking).toEqual({ type })
+})
+
 test('manual recap follows compaction, completed turns, rewinds and the selected model', async () => {
   const { QueryEngine } = await import('../QueryEngine')
   const { createCompactBoundaryMessage } = await import('./messages')
