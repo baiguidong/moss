@@ -1,0 +1,310 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 89,
+      "id": "CC-89-8487514f83",
+      "version": "2.1.89",
+      "official": "Fixed `--resume` crash when transcript contains a tool result from an older CLI version or interrupted write",
+      "lines": [
+        10779
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 299,
+      "id": "CC-101-053203c866",
+      "version": "2.1.101",
+      "official": "Fixed a crash on `--resume` when a persisted Edit/Write tool result was missing its `file_path`",
+      "lines": [
+        10523
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 357,
+      "id": "CC-105-9c0e16f9b7",
+      "version": "2.1.105",
+      "official": "Fixed crash on resume when session contains malformed text blocks",
+      "lines": [
+        10495
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 1412,
+      "id": "CC-161-d5527a4612",
+      "version": "2.1.161",
+      "official": "Fixed a potential crash when rendering Write tool results after resuming a session",
+      "lines": [
+        9286
+      ],
+      "status": "样本一致"
+    },
+    {
+      "row": 2494,
+      "id": "CC-229-11b3c2e630",
+      "version": "2.1.229",
+      "official": "Fixed a crash to the error screen (including on `--resume` of the affected session) when a tool call had a non-string `glob`, `file_path`, or `command` value",
+      "lines": [
+        7992
+      ],
+      "status": "样本一致"
+    }
+  ],
+  "sessions": {
+    "history": [
+      {
+        "name": "Write",
+        "i": 0,
+        "rendered": true
+      },
+      {
+        "name": "Write",
+        "i": 1,
+        "rendered": true
+      },
+      {
+        "name": "Write",
+        "i": 2,
+        "rendered": true
+      },
+      {
+        "name": "Write",
+        "i": 3,
+        "rendered": true
+      },
+      {
+        "name": "Write",
+        "i": 4,
+        "rendered": true
+      },
+      {
+        "name": "Write",
+        "i": 5,
+        "rendered": true
+      },
+      {
+        "name": "Write",
+        "i": 6,
+        "rendered": true
+      },
+      {
+        "name": "Edit",
+        "i": 0,
+        "rendered": true
+      },
+      {
+        "name": "Edit",
+        "i": 1,
+        "rendered": true
+      },
+      {
+        "name": "Edit",
+        "i": 2,
+        "rendered": true
+      },
+      {
+        "name": "Edit",
+        "i": 3,
+        "rendered": true
+      },
+      {
+        "name": "Edit",
+        "i": 4,
+        "rendered": true
+      },
+      {
+        "name": "Edit",
+        "i": 5,
+        "rendered": true
+      },
+      {
+        "name": "Edit",
+        "i": 6,
+        "rendered": true
+      },
+      {
+        "name": "Glob",
+        "i": 0,
+        "rendered": true
+      },
+      {
+        "name": "Glob",
+        "i": 1,
+        "rendered": true
+      },
+      {
+        "name": "Glob",
+        "i": 2,
+        "rendered": true
+      },
+      {
+        "name": "Glob",
+        "i": 3,
+        "rendered": true
+      },
+      {
+        "name": "Glob",
+        "i": 4,
+        "rendered": true
+      },
+      {
+        "name": "Glob",
+        "i": 5,
+        "rendered": true
+      },
+      {
+        "name": "Glob",
+        "i": 6,
+        "rendered": true
+      },
+      {
+        "name": "Grep",
+        "i": 0,
+        "rendered": true
+      },
+      {
+        "name": "Grep",
+        "i": 1,
+        "rendered": true
+      },
+      {
+        "name": "Grep",
+        "i": 2,
+        "rendered": true
+      },
+      {
+        "name": "Grep",
+        "i": 3,
+        "rendered": true
+      },
+      {
+        "name": "Grep",
+        "i": 4,
+        "rendered": true
+      },
+      {
+        "name": "Grep",
+        "i": 5,
+        "rendered": true
+      },
+      {
+        "name": "Grep",
+        "i": 6,
+        "rendered": true
+      },
+      {
+        "name": "Bash",
+        "i": 0,
+        "rendered": true
+      },
+      {
+        "name": "Bash",
+        "i": 1,
+        "rendered": true
+      },
+      {
+        "name": "Bash",
+        "i": 2,
+        "rendered": true
+      },
+      {
+        "name": "Bash",
+        "i": 3,
+        "rendered": true
+      },
+      {
+        "name": "Bash",
+        "i": 4,
+        "rendered": true
+      },
+      {
+        "name": "Bash",
+        "i": 5,
+        "rendered": true
+      },
+      {
+        "name": "Bash",
+        "i": 6,
+        "rendered": true
+      },
+      {
+        "name": "Read",
+        "i": 0,
+        "rendered": true
+      },
+      {
+        "name": "Read",
+        "i": 1,
+        "rendered": true
+      },
+      {
+        "name": "Read",
+        "i": 2,
+        "rendered": true
+      },
+      {
+        "name": "Read",
+        "i": 3,
+        "rendered": true
+      },
+      {
+        "name": "Read",
+        "i": 4,
+        "rendered": true
+      },
+      {
+        "name": "Read",
+        "i": 5,
+        "rendered": true
+      },
+      {
+        "name": "Read",
+        "i": 6,
+        "rendered": true
+      }
+    ],
+    "textHistory": [
+      {
+        "name": "Write",
+        "i": 0,
+        "rendered": true
+      },
+      {
+        "name": "Write",
+        "i": 1,
+        "rendered": true
+      },
+      {
+        "name": "Write",
+        "i": 2,
+        "rendered": true
+      },
+      {
+        "name": "Write",
+        "i": 3,
+        "rendered": true
+      },
+      {
+        "name": "Write",
+        "i": 4,
+        "rendered": true
+      },
+      {
+        "name": "Write",
+        "i": 5,
+        "rendered": true
+      },
+      {
+        "name": "Write",
+        "i": 6,
+        "rendered": true
+      }
+    ]
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
