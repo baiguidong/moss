@@ -547,6 +547,8 @@ export const SettingsSchema = lazySchema(() =>
         .describe(
           'Whether /rename updates the terminal tab title (defaults to true). Set to false to keep auto-generated topic titles.',
         ),
+      promptCacheTtl: z.enum(['5m', '1h']).optional().catch(undefined),
+      subagentPromptCacheTtl: z.enum(['5m', '1h']).optional().catch(undefined),
       alwaysThinkingEnabled: z
         .boolean()
         .optional()

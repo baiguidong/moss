@@ -129,6 +129,7 @@ import {
   TASK_BUDGETS_BETA_HEADER,
 } from 'src/constants/betas.js'
 import type { QuerySource } from 'src/constants/querySource.js'
+import { getInitialSettings } from '../../utils/settings/settings.js'
 import type { Notification } from 'src/context/notifications.js'
 import { addToTotalSessionCost } from 'src/cost-tracker.js'
 import { getFeatureValue_CACHED_MAY_BE_STALE } from 'src/services/analytics/featureFlags.js'
@@ -332,9 +333,11 @@ export function getPromptCachingEnabled(model: string): boolean {
 export function getCacheControl({
   scope,
   querySource,
+  message = false,
 }: {
   scope?: CacheScope
   querySource?: QuerySource
+  message?: boolean
 } = {}): {
   type: 'ephemeral'
   ttl?: '1h'
@@ -342,7 +345,8 @@ export function getCacheControl({
 } {
   return {
     type: 'ephemeral',
-    ...(should1hCacheTTL(querySource) && { ttl: '1h' }),
+    ...(!(message && process.env.CLAUDE_CODE_MESSAGES_PROMPT_CACHE_TTL === '5m') &&
+      should1hCacheTTL(querySource) && { ttl: '1h' }),
     ...(scope === 'global' && { scope }),
   }
 }
@@ -350,9 +354,7 @@ export function getCacheControl({
 /**
  * Determines if 1h TTL should be used for prompt caching.
  *
- * Only applied when:
- * 1. User is eligible
- * 2. The query source matches a pattern in the feature flag allowlist
+ * Explicit cache TTLs take precedence over automatic eligibility and allowlists.
  *
  * feature flag config shape: { allowlist: string[] }
  * Patterns support trailing '*' for prefix matching.
@@ -365,6 +367,17 @@ export function getCacheControl({
  * TTLs when feature flag disk cache updates mid-request.
  */
 function should1hCacheTTL(querySource?: QuerySource): boolean {
+  if (isEnvTruthy(process.env.FORCE_PROMPT_CACHING_5M)) return false
+  const main = querySource?.startsWith('repl_main_thread') ||
+    querySource === 'sdk' || querySource === 'auto_mode' || querySource === 'memdir_relevance'
+  const override = main
+    ? process.env.CLAUDE_CODE_PROMPT_CACHE_TTL
+    : process.env.CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL
+  if (override === '5m' || override === '1h') return override === '1h'
+  const settings = getInitialSettings()
+  const configured = main ? settings.promptCacheTtl : settings.subagentPromptCacheTtl
+  if (configured) return configured === '1h'
+  if (isEnvTruthy(process.env.ENABLE_PROMPT_CACHING_1H)) return true
   // 3P Bedrock users get 1h TTL when opted in via env var — they manage their own billing
   // No feature flag gating needed since 3P users don't have feature flag configured
   if (
@@ -564,7 +577,7 @@ export function userMessageToMessageParam(
             type: 'text',
             text: message.message.content,
             ...(enablePromptCaching && {
-              cache_control: getCacheControl({ querySource }),
+              cache_control: getCacheControl({ querySource, message: true }),
             }),
           },
         ],
@@ -576,7 +589,7 @@ export function userMessageToMessageParam(
           ..._,
           ...(i === message.message.content.length - 1
             ? enablePromptCaching
-              ? { cache_control: getCacheControl({ querySource }) }
+              ? { cache_control: getCacheControl({ querySource, message: true }) }
               : {}
             : {}),
         })),
@@ -609,7 +622,7 @@ export function assistantMessageToMessageParam(
             type: 'text',
             text: message.message.content,
             ...(enablePromptCaching && {
-              cache_control: getCacheControl({ querySource }),
+              cache_control: getCacheControl({ querySource, message: true }),
             }),
           },
         ],
@@ -623,7 +636,7 @@ export function assistantMessageToMessageParam(
           _.type !== 'thinking' &&
           _.type !== 'redacted_thinking'
             ? enablePromptCaching
-              ? { cache_control: getCacheControl({ querySource }) }
+              ? { cache_control: getCacheControl({ querySource, message: true }) }
               : {}
             : {}),
         })),
