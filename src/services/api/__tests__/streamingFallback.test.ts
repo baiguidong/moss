@@ -115,6 +115,15 @@ test('tool summaries never expose API errors as successful labels', async () => 
   expect(result).toBeNull()
 })
 
+test('away summary leaves reasoning to the configured endpoint', async () => {
+  const { generateAwaySummary } = await import('../../awaySummary.js')
+  const requests = captureHelperRequests('Ready for review.')
+  const summary = await generateAwaySummary([createUserMessage({ content: 'Review a document' })], new AbortController().signal)
+  expect(summary).toBe('Ready for review.')
+  expect(requests).toHaveLength(1)
+  expect(requests[0]).not.toHaveProperty('thinking')
+})
+
 async function runQuery(
   settings: Partial<AdvancedSettings>,
   firstResponse = sse([]),

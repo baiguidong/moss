@@ -41,7 +41,7 @@ export async function generateAwaySummary(
     const response = await queryModelWithoutStreaming({
       messages: recent,
       systemPrompt: asSystemPrompt([]),
-      thinkingConfig: { type: 'disabled' },
+      thinkingConfig: { type: 'auto' },
       tools: [],
       signal,
       options: {
