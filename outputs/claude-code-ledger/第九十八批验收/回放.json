@@ -1,0 +1,186 @@
+{
+  "changelogSHA256": "dd62e42013f31dff726b3b2ffd9bda05f70c9ffd497df4fecd83dee6eae202c7",
+  "entries": [
+    {
+      "row": 587,
+      "id": "CC-119-a725bd51df",
+      "version": "2.1.119",
+      "official": "`--print` mode now honors the agent's `tools:` and `disallowedTools:` frontmatter, matching interactive-mode behavior",
+      "lines": [
+        10160
+      ],
+      "status": "已迁移"
+    }
+  ],
+  "sessions": {
+    "346-agenttools": {
+      "evidence": "ev_f045b8ff0525bfd766680f74e9189b7d80ecc8771bd511e38baab8f2c488c855",
+      "readOnly": {
+        "tools": [
+          "Read"
+        ],
+        "error": false,
+        "hookCalls": 1
+      },
+      "denyRead": {
+        "tools": [
+          "Edit",
+          "NotebookEdit",
+          "Write"
+        ],
+        "error": true,
+        "hookCalls": 0
+      },
+      "emptyList": {
+        "tools": [],
+        "error": true,
+        "hookCalls": 0
+      },
+      "normal": {
+        "tools": [
+          "Edit",
+          "NotebookEdit",
+          "Read",
+          "Write"
+        ],
+        "error": false,
+        "hookCalls": 1
+      },
+      "both": {
+        "tools": [
+          "Edit"
+        ],
+        "error": true,
+        "hookCalls": 0
+      },
+      "wildcard": {
+        "tools": [
+          "Edit",
+          "NotebookEdit",
+          "Read",
+          "Write"
+        ],
+        "error": false,
+        "hookCalls": 1
+      }
+    },
+    "before-agenttools": {
+      "evidence": "ev_7ee46aa329edd9bc0257431b9b0ba11b17208ffc73392b8523dc9b1eac4afd8f",
+      "readOnly": {
+        "tools": [
+          "Edit",
+          "NotebookEdit",
+          "Read",
+          "Write"
+        ],
+        "error": false,
+        "hookCalls": 1
+      },
+      "denyRead": {
+        "tools": [
+          "Edit",
+          "NotebookEdit",
+          "Read",
+          "Write"
+        ],
+        "error": false,
+        "hookCalls": 1
+      },
+      "emptyList": {
+        "tools": [
+          "Edit",
+          "NotebookEdit",
+          "Read",
+          "Write"
+        ],
+        "error": false,
+        "hookCalls": 1
+      },
+      "normal": {
+        "tools": [
+          "Edit",
+          "NotebookEdit",
+          "Read",
+          "Write"
+        ],
+        "error": false,
+        "hookCalls": 1
+      },
+      "both": {
+        "tools": [
+          "Edit",
+          "NotebookEdit",
+          "Read",
+          "Write"
+        ],
+        "error": false,
+        "hookCalls": 1
+      },
+      "wildcard": {
+        "tools": [
+          "Edit",
+          "NotebookEdit",
+          "Read",
+          "Write"
+        ],
+        "error": false,
+        "hookCalls": 1
+      }
+    },
+    "fixed-agenttools": {
+      "evidence": "ev_3d41be07768dbe5203bdf59850fcf3f5fa526d503ea210baff12af14ec1657cf",
+      "readOnly": {
+        "tools": [
+          "Read"
+        ],
+        "error": false,
+        "hookCalls": 1
+      },
+      "denyRead": {
+        "tools": [
+          "Edit",
+          "NotebookEdit",
+          "Write"
+        ],
+        "error": true,
+        "hookCalls": 0
+      },
+      "emptyList": {
+        "tools": [],
+        "error": true,
+        "hookCalls": 0
+      },
+      "normal": {
+        "tools": [
+          "Edit",
+          "NotebookEdit",
+          "Read",
+          "Write"
+        ],
+        "error": false,
+        "hookCalls": 1
+      },
+      "both": {
+        "tools": [
+          "Edit"
+        ],
+        "error": true,
+        "hookCalls": 0
+      },
+      "wildcard": {
+        "tools": [
+          "Edit",
+          "NotebookEdit",
+          "Read",
+          "Write"
+        ],
+        "error": false,
+        "hookCalls": 1
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "Linux"
+  ]
+}
