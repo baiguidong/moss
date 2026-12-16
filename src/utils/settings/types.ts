@@ -420,6 +420,10 @@ export const SettingsSchema = lazySchema(() =>
         })
         .optional()
         .describe('Git worktree configuration for --worktree flag.'),
+      disableSkillShellExecution: z
+        .boolean()
+        .optional()
+        .describe('Disable inline shell execution in skills and custom slash commands'),
       // Whether to disable all hooks and statusLine
       disableAllHooks: z
         .boolean()

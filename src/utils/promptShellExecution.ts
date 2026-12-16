@@ -7,6 +7,7 @@ import type { FrontmatterShell } from './frontmatterParser.js'
 import { createAssistantMessage } from './messages.js'
 import { hasPermissionsToUseTool } from './permissions/permissions.js'
 import { processToolResultBlock } from './toolResultStorage.js'
+import { getInitialSettings, getSettingsForSource } from './settings/settings.js'
 
 // Narrow structural slice both BashTool and PowerShellTool satisfy. We can't
 // use the base Tool type: it marks call()'s canUseTool/parentMessage as
@@ -55,6 +56,22 @@ const BLOCK_PATTERN = /```!\s*\n?([\s\S]*?)\n?```/g
 // eslint-disable-next-line custom-rules/no-lookbehind-regex -- gated by text.includes('!`') below (PR#22986)
 const INLINE_PATTERN = /(?<=^|\s)!`([^`]+)`/gm
 
+export function maskDisabledShellCommands(text: string): string {
+  const placeholder = '[shell command execution disabled by policy]'
+  let result = text.replace(BLOCK_PATTERN, placeholder)
+  if (!result.includes('!`')) return result
+  // Keep offsets intact while excluding ordinary Markdown code spans.
+  const masked = result.replace(/`[^`\n]+`/g, (span, offset) =>
+    result[offset - 1] === '!' || result[offset - 1] === '`'
+      ? span
+      : '`' + ' '.repeat(span.length - 2) + '`',
+  )
+  for (const match of [...masked.matchAll(INLINE_PATTERN)].reverse()) {
+    result = result.slice(0, match.index) + placeholder + result.slice(match.index + match[0].length)
+  }
+  return result
+}
+
 /**
  * Parses prompt text and executes any embedded shell commands.
  * Supports two syntaxes:
@@ -72,6 +89,12 @@ export async function executeShellCommandsInPrompt(
   slashCommandName: string,
   shell?: FrontmatterShell,
 ): Promise<string> {
+  if (
+    getSettingsForSource('policySettings')?.disableSkillShellExecution === true ||
+    getInitialSettings().disableSkillShellExecution === true
+  ) {
+    return maskDisabledShellCommands(text)
+  }
   let result = text
 
   // Resolve the tool once. `shell === undefined` and `shell === 'bash'` both
