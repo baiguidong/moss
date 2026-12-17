@@ -3,7 +3,7 @@
 // they did in the locked build; frontend/build dependencies stay in that stage.
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { prepareBuiltinApps } from './prepare-builtin-apps.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -46,8 +46,10 @@ async function copyPackage(name, from, optional = false) {
   for (const dependency of Object.keys(manifest.optionalDependencies || {})) await copyPackage(dependency, source, true);
   for (const dependency of Object.keys(manifest.peerDependencies || {})) await copyPackage(dependency, source, true);
 }
-const dependencies = ['@xmldom/xmldom', 'ajv', 'diff', 'electron', 'electron-log', 'electron-updater', 'js-yaml', 'jszip', 'mammoth', 'mdast-util-from-markdown', 'node-pty', 'proper-lockfile', 'semver', 'sharp', 'turndown', 'typescript', 'ws', 'xlsx-republish', 'yauzl'];
+const dependencies = ['@modelcontextprotocol/sdk', '@xmldom/xmldom', 'ajv', 'diff', 'electron', 'electron-log', 'electron-updater', 'js-yaml', 'jszip', 'mammoth', 'mdast-util-from-markdown', 'node-pty', 'proper-lockfile', 'semver', 'sharp', 'turndown', 'typescript', 'ws', 'xlsx-republish', 'yauzl'];
 for (const name of dependencies) await copyPackage(name, path.join(repo, 'ui'));
 // Shared packages resolve above ui/; preserve their root-level dependencies too.
 for (const name of ['ajv', 'proper-lockfile', 'sharp', 'typescript']) await copyPackage(name, repo);
+// Resolve the browser Host's imports from the staged runtime, outside the workspace.
+await import(pathToFileURL(path.join(target, 'ui/src/apps/browser-connections.mjs')).href);
 console.log(`Prepared WebUI release with ${copied.size} runtime packages at ${target}`);
