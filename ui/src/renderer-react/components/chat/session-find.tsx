@@ -10,7 +10,7 @@ import type { TranscriptRenderMessage } from '@/lib/agent-transcript';
 export const SessionFindContext = React.createContext<FindHit | undefined>(undefined);
 
 export function SessionFind({ toolbarTarget, messages, pane, onHit, locate }: {
-  toolbarTarget: HTMLElement;
+  toolbarTarget?: HTMLElement | null;
   messages: TranscriptRenderMessage[]; pane: React.RefObject<HTMLDivElement | null>;
   onHit: (hit?: FindHit) => void; locate: (id: string) => void;
 }) {
@@ -71,17 +71,18 @@ export function SessionFind({ toolbarTarget, messages, pane, onHit, locate }: {
     setRevealHit(true);
     setIndex((active + step + hits.length) % hits.length);
   };
+  const searchTrigger = <PopoverTrigger asChild>
+    <Button ref={trigger} type="button" variant="ghost" size="icon-sm" className={cn('chat-transcript-control h-8 w-8 text-muted-foreground', open && 'bg-accent')}
+      title="在当前会话中查找" aria-label="在当前会话中查找"><Search /></Button>
+  </PopoverTrigger>;
   return <Popover open={open} onOpenChange={next => {
     if (next) {
       previous.current = trigger.current;
       setOpen(true);
     } else close();
   }}>
-    {createPortal(<PopoverTrigger asChild>
-      <Button ref={trigger} type="button" variant="ghost" size="icon-sm" className={cn('chat-transcript-control h-8 w-8', open && 'bg-accent')}
-        title="在当前会话中查找" aria-label="在当前会话中查找"><Search /></Button>
-    </PopoverTrigger>, toolbarTarget)}
-    <PopoverContent side="bottom" align="end" sideOffset={6} collisionPadding={8} aria-label="会话搜索"
+    {toolbarTarget ? createPortal(searchTrigger, toolbarTarget) : searchTrigger}
+    <PopoverContent side={toolbarTarget ? 'bottom' : 'right'} align={toolbarTarget ? 'end' : 'center'} sideOffset={6} collisionPadding={8} aria-label="会话搜索"
       className="max-h-[var(--radix-popover-content-available-height)] w-72 max-w-[var(--radix-popover-content-available-width)] overflow-y-auto rounded-lg p-1.5 text-xs"
       onOpenAutoFocus={event => {
         event.preventDefault();

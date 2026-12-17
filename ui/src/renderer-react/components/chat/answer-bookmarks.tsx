@@ -1,6 +1,8 @@
 import * as React from 'react';
 import { Bookmark, BookmarkMinus } from 'lucide-react';
-import { SessionDialog } from '../session-dialog';
+import { Button } from '@/components/ui/button';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { cn } from '@/lib/utils';
 import type { AssistantTextRenderMessage, TranscriptRenderMessage } from '@/lib/agent-transcript';
 
 type Entry = { messageId: string; addedAt: number };
@@ -69,17 +71,27 @@ export function SaveAnswer({ message }: { message: AssistantTextRenderMessage })
   </button>;
 }
 
-export function AnswerBookmarksButton({ onJump }: { onJump: (id: string) => void }) {
+export function AnswerBookmarksButton({ onJump, inNavigation = false }: { onJump: (id: string) => void; inNavigation?: boolean }) {
   const state = React.useContext(Bookmarks);
   const [open, setOpen] = React.useState(false);
-  if (!state) return null;
-  return <>
-    <button type="button" aria-label="回答书签" title="回答书签" className="flex h-7 items-center gap-1 rounded-md px-1.5 text-xs hover:bg-muted"
-      onClick={() => { state.refresh(); setOpen(true); }}><Bookmark className="size-3.5" />{state.entries.length || null}</button>
-    {state.error && !open && <button role="alert" className="text-xs text-destructive" onClick={() => setOpen(true)}>书签读写失败</button>}
-    {open && <SessionDialog draggable placement="right" title="回答书签" onClose={() => setOpen(false)}>
+  const count = state?.entries.length || 0;
+  React.useEffect(() => { if (!count) setOpen(false); }, [count]);
+  if (!state || !count) return null;
+  return <Popover open={open} onOpenChange={next => { if (next) state.refresh(); setOpen(next); }}>
+    <PopoverTrigger asChild>
+      <Button type="button" variant="ghost" size={inNavigation ? 'icon-sm' : 'sm'} aria-label="回答书签"
+        title={`回答书签${state.entries.length ? ` · ${state.entries.length} 条` : ''}${state.error ? ' · 读取失败' : ''}`}
+        className={cn('relative chat-transcript-control', inNavigation ? 'text-muted-foreground' : 'h-7 gap-1 px-1.5', open && 'bg-accent', state.error && 'text-destructive')}>
+        <Bookmark className="size-4" />
+        {state.entries.length > 0 && <span className={cn('text-[10px]', inNavigation && 'absolute right-0 top-0 rounded-full bg-primary px-1 leading-3 text-primary-foreground')}>
+          {state.entries.length > 99 ? '99+' : state.entries.length}
+        </span>}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent side={inNavigation ? 'right' : 'bottom'} align={inNavigation ? 'center' : 'end'} sideOffset={8} collisionPadding={8}
+      aria-label="回答书签" className="w-80 max-w-[var(--radix-popover-content-available-width)] max-h-[min(24rem,var(--radix-popover-content-available-height))] overflow-y-auto rounded-lg p-1">
+      <div className="px-3 py-2 text-xs font-medium text-muted-foreground">回答书签{state.entries.length ? ` · ${state.entries.length} 条` : ''}</div>
       {state.error && <p role="alert" className="p-3 text-xs text-destructive">{state.error} <button onClick={state.refresh}>重新读取</button></p>}
-      {!state.error && !state.entries.length && <p className="p-4 text-sm text-muted-foreground">{state.ready ? '还没有收藏的回答。' : '正在读取书签…'}</p>}
       {state.entries.map(entry => {
         const answer = state.answers.get(entry.messageId);
         return <div key={entry.messageId} className="flex items-center gap-2 border-b border-border px-3 py-2 last:border-0">
@@ -91,6 +103,6 @@ export function AnswerBookmarksButton({ onJump }: { onJump: (id: string) => void
           <button aria-label="移除书签" title="移除书签" disabled={state.pending} onClick={() => state.set(entry.messageId, false)} className="rounded p-1.5 hover:bg-muted"><BookmarkMinus className="size-4" /></button>
         </div>;
       })}
-    </SessionDialog>}
-  </>;
+    </PopoverContent>
+  </Popover>;
 }

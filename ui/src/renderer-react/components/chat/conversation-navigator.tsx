@@ -2,6 +2,12 @@
 
 import * as React from "react";
 import { createPortal } from "react-dom";
+import { cn } from "@/lib/utils";
+
+export type ConversationScrollControls = {
+  top: React.ReactNode;
+  bottom: React.ReactNode;
+};
 
 export type ConversationNavigationSource = {
   id: string;
@@ -81,10 +87,14 @@ export function ConversationNavigator({
   items,
   activeItemId,
   onNavigate,
+  scrollControls,
+  navigationActions,
 }: {
   items: ConversationNavigationItem[];
   activeItemId: string | null;
   onNavigate: (item: ConversationNavigationItem) => void;
+  scrollControls?: ConversationScrollControls;
+  navigationActions?: React.ReactNode;
 }) {
   const [previewItemId, setPreviewItemId] = React.useState<string | null>(null);
   const [previewPosition, setPreviewPosition] = React.useState({ left: 0, top: 0 });
@@ -99,7 +109,7 @@ export function ConversationNavigator({
     markerRefs.current.get(activeItemId)?.scrollIntoView({ block: "nearest" });
   }, [activeItemId]);
 
-  if (items.length < 4) return null;
+  if (items.length < 4 && !scrollControls && !navigationActions) return null;
 
   const openPreview = (itemId: string, marker: HTMLButtonElement) => {
     const rect = marker.getBoundingClientRect();
@@ -113,10 +123,13 @@ export function ConversationNavigator({
   return (
     <nav
       aria-label="对话导航"
-      className="absolute start-1.5 top-1/2 z-20 hidden max-h-[min(64%,calc(100%_-_6rem))] -translate-y-1/2 flex-col overflow-visible @3xl/chat-transcript:flex"
+      className={cn("absolute start-1.5 top-1/2 z-20 hidden max-h-[min(64%,calc(100%_-_6rem))] -translate-y-1/2 flex-col items-center overflow-visible @3xl/chat-transcript:flex",
+        (scrollControls || navigationActions) && "chat-navigation-with-scroll-controls")}
     >
-      <div
-        className="flex w-8 max-h-full flex-col items-start gap-px overflow-y-auto overflow-x-hidden py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      {navigationActions && <div className={cn("flex shrink-0 flex-col items-center empty:hidden", (scrollControls || items.length >= 4) && "mb-4")}>{navigationActions}</div>}
+      {scrollControls && <div className="shrink-0 mobile:hidden">{scrollControls.top}</div>}
+      {items.length >= 4 && <div
+        className="flex w-8 min-h-0 flex-col items-center gap-px overflow-y-auto overflow-x-hidden py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         onMouseMove={(event) => {
           const rect = event.currentTarget.getBoundingClientRect();
           const firstCenter = NAVIGATION_PADDING + NAVIGATION_ITEM_HEIGHT / 2;
@@ -155,12 +168,12 @@ export function ConversationNavigator({
                 setPreviewItemId(null);
               }}
               onClick={() => onNavigate(item)}
-              className="group flex h-3 w-8 shrink-0 items-center rounded-sm pl-0.5 focus-visible:outline-none"
+              className="group flex h-3 w-8 shrink-0 items-center justify-center rounded-sm focus-visible:outline-none"
             >
               <span
                 aria-hidden="true"
                 className={[
-                  "block h-px origin-left rounded-full transition-[transform,background-color,opacity] duration-200 ease-out motion-reduce:transition-none group-focus-visible:ring-1 group-focus-visible:ring-ring",
+                  "block h-px origin-center rounded-full transition-[transform,background-color,opacity] duration-200 ease-out motion-reduce:transition-none group-focus-visible:ring-1 group-focus-visible:ring-ring",
                   active
                     ? "h-0.5 bg-[#a24632] opacity-100 dark:bg-[#ef8d78]"
                     : interactionTarget
@@ -172,7 +185,8 @@ export function ConversationNavigator({
             </button>
           );
         })}
-      </div>
+      </div>}
+      {scrollControls && <div className="shrink-0 mobile:hidden">{scrollControls.bottom}</div>}
 
       {previewItem ? createPortal(
         <div

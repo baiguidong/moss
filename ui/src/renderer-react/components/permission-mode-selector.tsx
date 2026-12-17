@@ -1,9 +1,8 @@
 import * as React from 'react';
-import { Check, ChevronDown, ShieldCheck } from 'lucide-react';
+import { ChevronDown, ShieldCheck } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 
 import { ResourceTooltip } from './resource-tooltip';
-import { SessionDialog } from './session-dialog';
 import { cn } from '@/lib/utils';
 import {
   DropdownMenu,
@@ -36,15 +35,14 @@ export function PermissionModeSelector({
   onChange,
   disabled = false,
   compact = true,
-  centered = false,
+  triggerClassName,
 }: {
   value: PermissionMode;
   onChange: (mode: PermissionMode) => void | Promise<boolean | void>;
   disabled?: boolean;
   compact?: boolean;
-  centered?: boolean;
+  triggerClassName?: string;
 }) {
-  const [open, setOpen] = useState(false);
   const [confirmBypass, setConfirmBypass] = useState(false);
   const confirmation = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -85,29 +83,12 @@ export function PermissionModeSelector({
   const hoverTitle = `权限模式 · ${getPermissionModeLabel(value)}`;
   return (
     <>
-    {centered ? <>
-      <ResourceTooltip title={hoverTitle} details={[currentOption?.description]}>
-        <button type="button" disabled={disabled} onClick={() => setOpen(true)} aria-haspopup="dialog"
-          aria-label={`权限模式：${getPermissionModeLabel(value)}`}
-          className="composer-picker-trigger session-permission">
-          <ShieldCheck className="size-3.5 shrink-0" /><span className="composer-control-label truncate">{getPermissionModeLabel(value)}</span>
-        </button>
-      </ResourceTooltip>
-      {open && <SessionDialog title="权限模式" onClose={() => setOpen(false)}>
-        <div className="p-2">{PERMISSION_MODE_OPTIONS.map(option =>
-          <button key={option.id} type="button" disabled={disabled} aria-pressed={value === option.id}
-            className="flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 text-left hover:bg-muted"
-            onClick={() => { setOpen(false); selectMode(option.id); }}>
-            <span><span className="block text-sm">{option.label}</span><span className="text-xs text-muted-foreground">{option.description}</span></span>
-            {value === option.id && <Check className="size-4 shrink-0 text-primary" />}
-          </button>)}</div>
-      </SessionDialog>}
-    </> : <DropdownMenu>
+    <DropdownMenu modal={false}>
       <ResourceTooltip title={hoverTitle} details={[currentOption?.description]}>
         <DropdownMenuTrigger asChild disabled={disabled}>
           <button
             type="button"
-            className={cn(
+            className={triggerClassName ?? cn(
               'composer-picker-trigger composer-control inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border/70 bg-muted/35 text-xs text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50',
               compact ? 'px-2.5 py-1.5' : 'h-9 px-3',
             )}
@@ -119,7 +100,7 @@ export function PermissionModeSelector({
           </button>
         </DropdownMenuTrigger>
       </ResourceTooltip>
-      <DropdownMenuContent align="start" className="w-72">
+      <DropdownMenuContent side="top" align="start" sideOffset={6} collisionPadding={8} className="w-72 max-w-[calc(100vw-16px)]">
         <DropdownMenuLabel>权限模式</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={value} onValueChange={selectMode}>
           {PERMISSION_MODE_OPTIONS.map((option) => (
@@ -134,7 +115,7 @@ export function PermissionModeSelector({
           ))}
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
-    </DropdownMenu>}
+    </DropdownMenu>
     <dialog ref={confirmation} aria-labelledby={titleId} aria-describedby={descriptionId}
       onCancel={() => setConfirmBypass(false)} onClose={() => setConfirmBypass(false)}
       className="fixed inset-0 m-auto w-[calc(100%_-_2rem)] max-w-md rounded-xl border border-border bg-card p-6 text-foreground shadow-2xl backdrop:bg-black/45">

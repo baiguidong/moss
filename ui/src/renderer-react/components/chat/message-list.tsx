@@ -33,6 +33,7 @@ import {
   getActiveConversationNavigationItemId,
   type ConversationNavigationItem,
   type ConversationNavigationSource,
+  type ConversationScrollControls,
 } from "@/components/chat/conversation-navigator";
 import { WorkspacePathProvider } from "@/components/workspace-path-context";
 import { extractShellResult, getToolKind } from "@/components/chat/tool-utils";
@@ -604,6 +605,9 @@ export const VirtualMessageList = React.forwardRef<
     emptyState?: React.ReactNode;
     onAtTopChange?: (atTop: boolean) => void;
     onAtBottomChange?: (atBottom: boolean) => void;
+    onOverflowChange?: (overflow: boolean) => void;
+    scrollControls?: ConversationScrollControls;
+    navigationActions?: React.ReactNode;
     focusedToolUseId?: string;
     contentClassName?: string;
     sessionId?: string;
@@ -625,6 +629,9 @@ export const VirtualMessageList = React.forwardRef<
     emptyState,
     onAtTopChange,
     onAtBottomChange,
+    onOverflowChange,
+    scrollControls,
+    navigationActions,
     focusedToolUseId,
     contentClassName,
     sessionId,
@@ -643,9 +650,18 @@ export const VirtualMessageList = React.forwardRef<
     () => renderItems.reduce((sum, item) => sum + extractItemCopyText(item).length, 0),
     [renderItems],
   );
-  const { scroller, scrollerRef, isSelecting, selectionActive, increaseViewportBy, totalListHeightChanged } = useChatTextSelection(
+  const { scroller, scrollerRef, isSelecting, selectionActive, increaseViewportBy, totalHeight, totalListHeightChanged } = useChatTextSelection(
     renderItems.length, contentCharacters,
   );
+  React.useLayoutEffect(() => {
+    if (!onOverflowChange) return;
+    if (!scroller) { onOverflowChange(false); return; }
+    const measure = () => onOverflowChange(scroller.clientHeight > 0 && scroller.scrollHeight > scroller.clientHeight + 1);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(scroller);
+    return () => observer.disconnect();
+  }, [scroller, totalHeight, onOverflowChange]);
   const followOutput = React.useCallback(
     (isAtBottom: boolean) => isAtBottom && !isSelecting() ? "auto" as const : false,
     [isSelecting],
@@ -846,6 +862,14 @@ export const VirtualMessageList = React.forwardRef<
     }
   }, [messages, loading, footer, scrollToBottom, isSelecting]);
 
+  const conversationNavigator = <ConversationNavigator
+    items={conversationNavigationItems}
+    activeItemId={activeConversationItemId}
+    onNavigate={navigateToConversationItem}
+    scrollControls={scrollControls}
+    navigationActions={navigationActions}
+  />;
+
   if (renderItems.length === 0) {
     return (
       <WorkspacePathProvider workspace={workspace || ""}>
@@ -861,6 +885,7 @@ export const VirtualMessageList = React.forwardRef<
           {loading && <LoadingIndicator startTime={loadingStartTime} tokens={loadingTokens} label={loadingLabel} />}
           {footer}
         </div>
+        {conversationNavigator}
       </WorkspacePathProvider>
     );
   }
@@ -961,11 +986,7 @@ export const VirtualMessageList = React.forwardRef<
           );
         }}
       />
-      <ConversationNavigator
-        items={conversationNavigationItems}
-        activeItemId={activeConversationItemId}
-        onNavigate={navigateToConversationItem}
-      />
+      {conversationNavigator}
     </WorkspacePathProvider>
   );
 });
@@ -978,6 +999,8 @@ export const MessageListPane = React.forwardRef<
   {
     messages: TranscriptRenderMessage[];
     searchable?: boolean;
+    bookmarkAction?: React.ReactNode;
+    changesAction?: React.ReactNode;
     toolbarTarget?: HTMLElement | null;
     toolbarHidden?: boolean;
     canStepPrompt?: boolean;
@@ -997,7 +1020,7 @@ export const MessageListPane = React.forwardRef<
     latestMessageActions?: React.ReactNode;
     sessionShareAction?: React.ReactNode;
   }
->(function MessageListPane({ className, searchable, toolbarTarget, toolbarHidden, canStepPrompt, ...listProps }, ref) {
+>(function MessageListPane({ className, searchable, bookmarkAction, changesAction, toolbarTarget, toolbarHidden, canStepPrompt, ...listProps }, ref) {
   const pane = React.useRef<HTMLDivElement>(null);
   const [localToolbar, setLocalToolbar] = React.useState<HTMLDivElement | null>(null);
   const actionsTarget = toolbarTarget ?? localToolbar;
@@ -1036,6 +1059,16 @@ export const MessageListPane = React.forwardRef<
   React.useEffect(() => { setSelectedCompactId(null); }, [listProps.sessionId]);
   const [atTop, setAtTop] = React.useState(false);
   const [atBottom, setAtBottom] = React.useState(true);
+  const [hasOverflow, setHasOverflow] = React.useState(false);
+  const mobile = typeof document !== 'undefined' && document.documentElement.classList.contains('moss-mobile');
+  const searchControl = searchable && hasOverflow && (!mobile || actionsTarget) ? (
+    <SessionFind toolbarTarget={mobile ? actionsTarget : undefined} messages={listProps.messages}
+      pane={pane} onHit={setFindHit} locate={locateFind} />
+  ) : undefined;
+  const compactionControl = !toolbarHidden && compactions.length > 0 ? <CompactionNavigator key={listProps.sessionId} items={compactions}
+    inNavigation={!mobile} onNavigate={messageId => innerRef.current?.scrollToMessage(messageId)} /> : undefined;
+  const navigationActions = !mobile && (bookmarkAction || changesAction || searchControl || compactionControl)
+    ? <>{searchControl}{changesAction}{compactionControl}{bookmarkAction}</> : undefined;
   const longConversation = React.useMemo(
     () => listProps.messages.filter((message) => (
       message.type === "user_text"
@@ -1043,39 +1076,45 @@ export const MessageListPane = React.forwardRef<
     )).length >= 4,
     [listProps.messages],
   );
+  const scrollControls: ConversationScrollControls | undefined = longConversation ? {
+    top: <Button type="button" variant="ghost" size="icon-sm" className="chat-transcript-control" disabled={atTop}
+      title="回到顶部" aria-label="回到顶部" onClick={() => innerRef.current?.scrollToTop("auto")}>
+      <ArrowUpToLine />
+    </Button>,
+    bottom: <Button type="button" variant="ghost" size="icon-sm" className="chat-transcript-control" disabled={atBottom}
+      title="回到底部" aria-label="回到底部" onClick={() => innerRef.current?.scrollToBottom("auto")}>
+      <ArrowDownToLine />
+    </Button>,
+  } : undefined;
 
   return (
     <div ref={pane} className={cn("relative flex min-h-0 min-w-0 flex-col", className)}>
       {!toolbarTarget && <div ref={setLocalToolbar} className="flex shrink-0 items-center justify-end gap-1 px-2 py-1 empty:hidden" />}
-      {searchable && actionsTarget && <SessionFind toolbarTarget={actionsTarget} messages={listProps.messages}
-        pane={pane} onHit={setFindHit} locate={locateFind} />}
+      {mobile && searchControl}
       {!toolbarHidden && actionsTarget && createPortal(<>
-        <CompactionNavigator key={listProps.sessionId} items={compactions}
-          onNavigate={messageId => innerRef.current?.scrollToMessage(messageId)} />
+        {mobile && compactionControl}
         <AppAuthoringOperations sessionId={listProps.sessionId} />
       </>, actionsTarget)}
       <div data-chat-transcript className="@container/chat-transcript relative min-h-0 flex-1">
         {listProps.replyActions && <ReplySelectionToolbar pane={pane} actions={listProps.replyActions} />}
-        <SessionFindContext.Provider value={searchable ? findHit : undefined}>
+        <SessionFindContext.Provider value={searchable && hasOverflow ? findHit : undefined}>
           <VirtualMessageList
             ref={innerRef}
             onAtTopChange={setAtTop}
             onAtBottomChange={setAtBottom}
+            onOverflowChange={setHasOverflow}
             {...listProps}
+            scrollControls={scrollControls}
+            navigationActions={navigationActions}
+            contentClassName={cn(listProps.contentClassName ?? "max-w-[1180px] px-3 sm:px-4", (longConversation || navigationActions) && "chat-with-scroll-controls")}
             onInspectCompaction={record => setSelectedCompactId(record.id)}
           />
         </SessionFindContext.Provider>
       </div>
-      {longConversation && (
-        <div role="group" aria-label="会话滚动" className={cn("mx-auto flex w-full shrink-0 justify-end gap-1", listProps.contentClassName ?? "max-w-[1180px] px-3 sm:px-4")}>
-          <Button type="button" variant="ghost" size="icon-sm" className="chat-transcript-control" disabled={atTop}
-            title="回到顶部" aria-label="回到顶部" onClick={() => innerRef.current?.scrollToTop("auto")}>
-            <ArrowUpToLine />
-          </Button>
-          <Button type="button" variant="ghost" size="icon-sm" className="chat-transcript-control" disabled={atBottom}
-            title="回到底部" aria-label="回到底部" onClick={() => innerRef.current?.scrollToBottom("auto")}>
-            <ArrowDownToLine />
-          </Button>
+      {scrollControls && (
+        <div role="group" aria-label="会话滚动" className={cn("mx-auto hidden w-full shrink-0 justify-end gap-1 mobile:flex", listProps.contentClassName ?? "max-w-[1180px] px-3 sm:px-4")}>
+          {scrollControls.top}
+          {scrollControls.bottom}
         </div>
       )}
       {selectedCompaction && <CompactionDetails key={`${listProps.sessionId}:${selectedCompaction.record.id}`}

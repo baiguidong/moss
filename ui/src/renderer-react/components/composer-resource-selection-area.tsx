@@ -11,6 +11,7 @@ import {
   type InstalledAssistant,
 } from '@/components/assistant-selection-area';
 import { SelectionPickerDialog } from '@/components/selection-picker-dialog';
+import { Popover, PopoverTrigger } from '@/components/ui/popover';
 import {
   getSelectableInstalledSkills,
   SkillIcon,
@@ -267,16 +268,17 @@ export function ComposerResourceSelectionArea({
       : '没有匹配的资源';
 
   return (
-    <>
+    <Popover open={pickerOpen} onOpenChange={nextOpen => nextOpen ? setOpen(true) : closePicker()} modal={false}>
       {triggerVisible ? (
-        <ResourcePickerButton selectedCount={selectedCount} onClick={() => setOpen(true)} details={[
+        <PopoverTrigger asChild><ResourcePickerButton selectedCount={selectedCount} details={[
           selectedCount ? `已选 · ${selectedNames.join('、')}` : `可选 · ${tabs.map(tab => RESOURCE_TAB_META[tab].label).join('、')}`,
           onDemandApps.length ? `按需加载 · ${onDemandApps.join('、')}` : undefined,
-        ]} />
+        ]} /></PopoverTrigger>
       ) : null}
 
       <SelectionPickerDialog
         open={pickerOpen}
+        anchored={triggerVisible}
         title={serviceApp ? `选择${toolAppTitle(serviceApp)}的服务` : openTab ? `选择${meta.label}` : "选择资源"}
         description={serviceApp ? `可多选，已选 ${selectedServiceIds.filter(id => getAppToolServices(serviceApp).some(service => service.id === id)).length} 个服务` : openTab ? `选择会话所需${meta.label}` : `选择会话所需资源，已选 ${selectedCount} 项`}
         searchPlaceholder={serviceApp ? `搜索当前${isConnectorTab ? '连接器' : 'App'}的服务` : meta.searchPlaceholder}
@@ -375,6 +377,6 @@ export function ComposerResourceSelectionArea({
           )) : null}
         </div>
       </SelectionPickerDialog>
-    </>
+    </Popover>
   );
 }

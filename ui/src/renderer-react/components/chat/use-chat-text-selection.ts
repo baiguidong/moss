@@ -108,5 +108,5 @@ export function useChatTextSelection(itemCount: number, contentCharacters: numbe
     bottom: Math.max(retainedViewport.bottom, keepFullHistory ? totalHeight : 0),
   }), [retainedViewport, keepFullHistory, totalHeight]);
 
-  return { scroller, scrollerRef, isSelecting, selectionActive, increaseViewportBy, totalListHeightChanged: setTotalHeight };
+  return { scroller, scrollerRef, isSelecting, selectionActive, increaseViewportBy, totalHeight, totalListHeightChanged: setTotalHeight };
 }

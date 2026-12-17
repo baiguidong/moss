@@ -1,6 +1,7 @@
 import React from 'react';
 import { SessionInteractions, SideQuestionPanel } from '@/components/chat/session-interactions';
 import type { SessionInteraction } from '@/lib/session-interactions';
+import type { PermissionMode } from '@/types';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import { ComposerPanel, SessionTabBar } from '@/components/chat-area';
@@ -36,6 +37,7 @@ function InteractionHarness({ text = '补充当前任务', files = [], busy = tr
   const [value, setValue] = React.useState(text);
   const [items, setItems] = React.useState<SessionInteraction[]>([]);
   const [open, setOpen] = React.useState(false);
+  const [permissionMode, setPermissionMode] = React.useState<PermissionMode>('default');
 
   const [attachments, setAttachments] = React.useState(files);
   const commands = React.useRef<string[]>([]);
@@ -60,7 +62,7 @@ function InteractionHarness({ text = '补充当前任务', files = [], busy = tr
     <div className="min-h-0 flex-1 p-4 text-sm text-muted-foreground">主任务正在处理文件…</div>
     <div><SessionInteractions sessionId="interactions" items={items} busy onRestore={item => setValue(item.prompt)} />
     <ComposerPanel value={value} loading={busy} hasActiveSession sessionId="interactions" workspace="/workspace" sessionAgentMode="local"
-      composerIntent="chat" onComposerIntentChange={() => {}} onChange={setValue} permissionMode="default" onPermissionModeChange={() => {}}
+      composerIntent="chat" onComposerIntentChange={() => {}} onChange={setValue} permissionMode={permissionMode} onPermissionModeChange={setPermissionMode}
       attachments={attachments} onAttachmentsChange={setAttachments} onStop={() => { mainStops++; }}
       modelSettings={{ model: 'default-model', availableModels: ['default-model', 'alternative-model'] }}
       onModelChange={async () => {}}
@@ -287,6 +289,17 @@ api.runSessionInteractionReview = async () => {
   }
   document.documentElement.classList.remove('moss-mobile');
   passed.push('桌面、窄栏和手机布局中停止紧邻发送，生成结束后发送位置不变');
+  render(<InteractionHarness key="permission" busy={false} />); await delay();
+  const permissionTrigger = document.querySelector<HTMLButtonElement>('button[aria-label^="权限模式"]')!;
+  permissionTrigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  await until(() => !!document.querySelector('[role="menu"]'), 'Permission menu did not open');
+  await delay(120);
+  const permissionMenu = document.querySelector<HTMLElement>('[role="menu"]')!;
+  assert(permissionMenu.getBoundingClientRect().bottom <= permissionTrigger.getBoundingClientRect().top + 1,
+    'Permission menu should open above its trigger');
+  [...permissionMenu.querySelectorAll<HTMLElement>('[role="menuitemradio"]')].find(option => option.textContent?.includes('计划模式'))!.click();
+  await until(() => permissionTrigger.getAttribute('aria-label') === '权限模式：计划模式', 'Permission selection did not apply');
+  passed.push('权限模式在按钮上方展开，选择后更新当前模式');
   render(<InteractionHarness key="live" />); await delay();
   const toolbar = document.querySelector('.composer-toolbar')!;
   const file = toolbar.querySelector('[aria-label="添加文件"]')!;
@@ -326,7 +339,12 @@ api.runSessionInteractionReview = async () => {
   compact.click(); await delay(); click('确认压缩'); await delay();
   assert(api.compactCommands.join() === '/compact', 'Confirmation should dispatch exactly once');
   resources.click(); await delay();
-  assert(document.querySelector('[role="dialog"][aria-label="选择资源"]'), 'Resource picker did not open from the footer');
+  const picker = document.querySelector<HTMLElement>('[role="dialog"][aria-label="选择资源"]')!;
+  assert(picker && picker.getAttribute('aria-modal') !== 'true', 'Resource picker should be non-modal');
+  assert(picker.getBoundingClientRect().bottom <= resources.getBoundingClientRect().top + 1,
+    'Resource picker should open above its trigger');
+  const editor = document.querySelector<HTMLTextAreaElement>('[data-session-composer-input]')!;
+  assert(!editor.closest('[aria-hidden="true"], [inert]') && document.body.style.pointerEvents !== 'none', 'Resource picker blocked the background');
   click('确定'); await delay();
   assert(!document.querySelector('[aria-label="消息发送方式"]') && !document.body.textContent?.includes('下一轮'), 'Customer still needs to select a send mode');
   click('发送'); await delay();

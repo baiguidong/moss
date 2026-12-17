@@ -81,16 +81,17 @@ app.whenReady().then(async () => {
       check();
     })`);
     console.log('MODEL_MENU_POSITION_PASSED');
-    for (const label of ['推理强度', '压缩会话']) {
+    for (const [label, tooltipLabel] of [['推理强度', '推理强度'], ['压缩会话', '压缩会话'], ['添加文件', '上传文件']]) {
       const point = await win.webContents.executeJavaScript(`(() => {
         const button = document.querySelector('button[aria-label^="' + ${JSON.stringify(label)} + '"]');
+        button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         const bounds = button.getBoundingClientRect();
         return {x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2};
       })()`);
       await cdp.sendCommand('Input.dispatchMouseEvent', {type: 'mouseMoved', ...point});
       await new Promise(resolve => setTimeout(resolve, 300));
-      const tooltip = await win.webContents.executeJavaScript(`document.querySelector('[role="tooltip"]')?.textContent`);
-      if (!tooltip?.includes(label)) throw Error(label + ' hover tooltip missing');
+      const tooltips = await win.webContents.executeJavaScript(`Array.from(document.querySelectorAll('[role="tooltip"]'), element => element.textContent)`);
+      if (!tooltips.some(tooltip => tooltip.includes(tooltipLabel))) throw Error(label + ' hover tooltip missing');
     }
     await cdp.sendCommand('Input.dispatchMouseEvent', {type: 'mouseMoved', x: 10, y: 10});
 

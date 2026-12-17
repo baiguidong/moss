@@ -1,22 +1,20 @@
 import { ListFilter } from 'lucide-react';
+import type * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { ResourceTooltip } from '@/components/resource-tooltip';
 
-export function ResourcePickerButton({ label = '选择资源', selectedCount, details, disabled, onClick }: {
+export function ResourcePickerButton({ label = '选择资源', selectedCount, details, ...props }: {
   label?: string;
   selectedCount: number;
   details?: (string | undefined)[];
-  disabled?: boolean;
-  onClick: () => void;
-}) {
+} & React.ComponentProps<'button'>) {
   return <ResourceTooltip title={label} details={details}>
     <Button
+      {...props}
       type="button"
       variant="outline"
       size="sm"
       className="composer-picker-trigger composer-control h-7 shrink-0 rounded-full border-border/70 bg-muted/35 px-2.5 text-xs text-muted-foreground hover:bg-muted/60 hover:text-foreground"
-      onClick={onClick}
-      disabled={disabled}
       aria-label={selectedCount > 0 ? `${label}，已选 ${selectedCount} 项` : label}
     >
       <ListFilter className="h-3.5 w-3.5" />

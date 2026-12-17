@@ -13,7 +13,7 @@ import { ThinkingBlock } from "@/components/chat/thinking-block";
 import { ActivityGroup } from "@/components/chat/activity-group";
 import { ToolDisplaySettingsProvider } from "@/components/chat/tool-display-settings";
 import { DEFAULT_APPEARANCE, normalizeAppearance } from "../../src/appearance-settings.mjs";
-import type { DesktopSettings } from "@/types";
+import type { DesktopSettings, SessionChanges } from "@/types";
 import { buildMainChatRenderMessagesFromHistory, type TranscriptRenderMessage, type ToolUseRenderMessage } from "@/lib/agent-transcript";
 import "@/globals.css";
 
@@ -133,7 +133,8 @@ api.runSelectionChecks = async () => {
         assert(!shareButton(), "share was shown in a session without a model reply");
       }
     }
-    for (const { width, gutter } of [{ width: 1963, gutter: 100 }, { width: 1280, gutter: 68 }, { width: 390, gutter: 12 }]) {
+    const longMessages = Array.from({ length: 24 }, (_, index) => ({ ...user, id: `long-${index}` }));
+    for (const { width, gutter } of [{ width: 1963, gutter: 100 }, { width: 1280, gutter: 68 }, { width: 800, gutter: 44 }, { width: 390, gutter: 44 }]) {
       showChat(buildMainChatRenderMessagesFromHistory([prompt, text]), false, width);
       await waitFor(() => Boolean(shareButton()), "chat did not render");
       const row = document.querySelector<HTMLElement>("[data-chat-message-list]")!;
@@ -147,7 +148,121 @@ api.runSelectionChecks = async () => {
       assert(Math.abs(parseFloat(rowStyle.paddingLeft) - gutter) < 2
         && Math.abs(parseFloat(rowStyle.paddingRight) - gutter) < 2,
       `messages do not align with the composer in the ${width}px pane`);
+
+      const shortHeight = scroller().getBoundingClientRect().height;
+      showChat(longMessages, false, width);
+      await waitFor(() => Boolean(document.querySelector('[aria-label="对话导航"] [aria-label="回到顶部"]')), "scroll controls did not mount in the turn navigation");
+      await delay();
+      const transcript = scroller().getBoundingClientRect();
+      const navigation = document.querySelector<HTMLElement>('[aria-label="对话导航"]')!;
+      const topButton = navigation.querySelector<HTMLButtonElement>('[aria-label="回到顶部"]')!.getBoundingClientRect();
+      const bottomButton = navigation.querySelector<HTMLButtonElement>('[aria-label="回到底部"]')!.getBoundingClientRect();
+      const markers = navigation.querySelector<HTMLElement>('[data-turn-number]')!.parentElement!.getBoundingClientRect();
+      const longRow = document.querySelector<HTMLElement>("[data-chat-message-list]")!;
+      const longRowStyle = getComputedStyle(longRow);
+      assert(Math.abs(transcript.height - shortHeight) < 2, `scroll controls take up message height in the ${width}px pane`);
+      assert(Math.abs(topButton.left - bottomButton.left) < 1 && topButton.bottom <= markers.top + 1
+        && markers.bottom <= bottomButton.top + 1 && markers.height > 0,
+      `scroll controls do not bracket the turn navigation in the ${width}px pane`);
+      assert(Math.abs((topButton.top + bottomButton.bottom) / 2 - (transcript.top + transcript.height / 2)) < 2,
+        `turn navigation is not vertically centered in the ${width}px pane`);
+      assert(topButton.right <= longRow.getBoundingClientRect().left + parseFloat(longRowStyle.paddingLeft)
+        && topButton.left >= transcript.left && bottomButton.bottom <= transcript.bottom,
+      `scroll controls overlap messages or leave the message area in the ${width}px pane`);
+      assert(Math.abs(parseFloat(longRowStyle.paddingLeft) - gutter) < 2 && Math.abs(parseFloat(longRowStyle.paddingRight) - gutter) < 2,
+        `long conversation gutters are incorrect in the ${width}px pane`);
     }
+  });
+
+  await check("conversation tools appear only with content and open beside the left navigation", async () => {
+    const { ChatArea } = await import("@/components/chat-area");
+    const noop = () => {};
+    const savedAnswer = { ...assistant, id: "bookmarked-answer", sourceMessageIds: ["bookmark-source"], content: "收藏的回答" };
+    let entries: { messageId: string; addedAt: number }[] = [];
+    api.agentDesktop.getBookmarks = async () => entries;
+    api.agentDesktop.setBookmark = async ({ messageId, saved }: { messageId: string; saved: boolean }) => {
+      entries = saved ? [{ messageId, addedAt: 0 }] : [];
+    };
+    let files: SessionChanges['files'] = [];
+    const observers = new Set<(event: { sessionId: string }) => void>();
+    api.agentDesktop.onTurnObservation = (listener: (event: { sessionId: string }) => void) => {
+      observers.add(listener); return () => observers.delete(listener);
+    };
+    api.agentDesktop.getSessionChanges = async () => ({ partial: false, files, diff: { detail: '测试文件改动详情' } });
+    api.agentDesktop.getTurnChanges = async () => ({ turns: [], rewind: { supported: false } });
+    api.agentDesktop.listAppCommands = async () => [];
+    const showChat = (messages: TranscriptRenderMessage[]) => render(
+      <div style={{ height: 600, width: 800 }}><ChatArea messages={messages} loading={false} value="" hasActiveSession
+        sessionId="bookmark-search-test" sessionAgentMode="local"
+        sessionTitle="导航测试" pendingPlanApproval={null} planDecisionBusy={false} leftCollapsed rightCollapsed
+        composerIntent="chat" permissionMode="default" onChange={noop} onComposerIntentChange={noop}
+        onPermissionModeChange={noop} onToggleLeftSidebar={noop} onToggleRightSidebar={noop}
+        onApprovePlan={noop} onRejectPlan={noop} onSend={noop} onStop={noop} /></div>,
+    );
+    const navigation = () => document.querySelector<HTMLElement>('[aria-label="对话导航"]')!;
+    const search = () => navigation()?.querySelector<HTMLButtonElement>('[aria-label="在当前会话中查找"]');
+    const changes = () => navigation()?.querySelector<HTMLButtonElement>('[aria-label="会话改动总览"]');
+    const bookmark = () => navigation()?.querySelector<HTMLButtonElement>('[aria-label="回答书签"]');
+    showChat([user, savedAnswer]);
+    await waitFor(() => Boolean(document.querySelector('button[aria-label="收藏回答"]:not(:disabled)')), 'save answer did not become available');
+    assert(!bookmark() && !changes() && !search(), 'empty navigation tools appeared');
+    document.querySelector<HTMLButtonElement>('button[aria-label="收藏回答"]')!.click();
+    await waitFor(() => Boolean(navigation()?.querySelector('[aria-label="回答书签"]')?.textContent?.includes('1')), "bookmark count did not load");
+    assert(!search(), "search appeared in a one-screen conversation");
+    const bookmarks = navigation().querySelector<HTMLButtonElement>('[aria-label="回答书签"]')!;
+    bookmarks.click();
+    await waitFor(() => Boolean(document.querySelector('[role="dialog"][aria-label="回答书签"]')), "bookmark popover did not open");
+    await delay();
+    const bookmarkPopup = document.querySelector<HTMLElement>('[role="dialog"][aria-label="回答书签"]')!;
+    assert(bookmarkPopup.getBoundingClientRect().left >= bookmarks.getBoundingClientRect().right - 1,
+      "bookmark popover was not beside its trigger");
+    [...bookmarkPopup.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent?.includes(savedAnswer.content))!.click();
+    await waitFor(() => !document.querySelector('[role="dialog"][aria-label="回答书签"]'), "bookmark jump did not close the popover");
+    files = [{ filePath: '/workspace/test.ts', path: 'test.ts', mixed: false, status: 'modified', additions: 2, deletions: 1 }];
+    observers.forEach(listener => listener({ sessionId: 'bookmark-search-test' }));
+    await waitFor(() => Boolean(changes()), 'file changes did not show the change overview');
+    changes()!.click();
+    await waitFor(() => Boolean(document.querySelector('[role="dialog"][aria-label="会话改动总览"]')?.textContent?.includes('测试文件改动详情')), 'change overview did not show file details');
+    const changePopup = document.querySelector<HTMLElement>('[role="dialog"][aria-label="会话改动总览"]')!;
+    assert(changePopup.getBoundingClientRect().left >= changes()!.getBoundingClientRect().right - 1, 'change overview was not beside its trigger');
+    changes()!.click();
+    showChat([user, { ...savedAnswer, content: `${savedAnswer.content}\n\n`.repeat(60) }]);
+    await waitFor(() => Boolean(search()), "search did not appear when a single response exceeded the viewport");
+    assert(search()!.getBoundingClientRect().bottom <= changes()!.getBoundingClientRect().top + 1
+      && changes()!.getBoundingClientRect().bottom <= bookmark()!.getBoundingClientRect().top + 1, 'search, changes and bookmarks are out of order');
+    const searchButton = search()!;
+    searchButton.click();
+    await waitFor(() => Boolean(document.querySelector('[role="dialog"][aria-label="会话搜索"]')), "search popover did not open");
+    await delay();
+    const searchPopup = document.querySelector<HTMLElement>('[role="dialog"][aria-label="会话搜索"]')!;
+    assert(searchPopup.getBoundingClientRect().left >= searchButton.getBoundingClientRect().right - 1,
+      "search popover was not beside its trigger");
+    assert(document.activeElement?.getAttribute('aria-label') === '查找会话正文', "search input did not receive focus");
+    const input = searchPopup.querySelector('input')!;
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, savedAnswer.content);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    await waitFor(() => Boolean(document.querySelector('mark[data-session-find-hit]')), "search did not highlight the matched answer");
+    showChat([user, savedAnswer]);
+    await waitFor(() => !search(), "search did not hide when the conversation fit the viewport again");
+    const compaction = buildMainChatRenderMessagesFromHistory([{ type: 'system', subtype: 'compact_boundary', uuid: 'test-compaction', compact_metadata: { trigger: 'auto' } }]);
+    const extraTurns = Array.from({ length: 8 }, (_, index) => ({ ...user, id: `tool-nav-${index}` }));
+    showChat([user, savedAnswer, ...extraTurns, ...compaction]);
+    await waitFor(() => Boolean(navigation()?.querySelector('[aria-label^="压缩记录"]') && search()), 'compaction or search navigation is missing');
+    const compact = navigation().querySelector<HTMLElement>('[aria-label^="压缩记录"]')!;
+    const top = navigation().querySelector<HTMLElement>('[aria-label="回到顶部"]')!;
+    assert(changes()!.getBoundingClientRect().bottom <= compact.getBoundingClientRect().top + 1
+      && compact.getBoundingClientRect().bottom <= bookmark()!.getBoundingClientRect().top + 1, 'compaction is out of order');
+    assert(top.getBoundingClientRect().top - bookmark()!.getBoundingClientRect().bottom >= 15, 'tool and turn navigation have no separation');
+    showChat([user, savedAnswer]);
+    await waitFor(() => !search(), 'short conversation still shows search');
+    bookmark()!.click();
+    await waitFor(() => Boolean(document.querySelector('button[aria-label="移除书签"]')), 'bookmark remove button is missing');
+    document.querySelector<HTMLButtonElement>('button[aria-label="移除书签"]')!.click();
+    await waitFor(() => !bookmark(), 'bookmark entry remained after removing the last bookmark');
+    files = [];
+    observers.forEach(listener => listener({ sessionId: 'bookmark-search-test' }));
+    await waitFor(() => !changes(), 'change overview remained with no changed files');
+    assert(!navigation()?.getClientRects().length, 'empty navigation still occupies space');
   });
 
   await check("slash commands open recap, switch plan mode, or send supported prompts", async () => {

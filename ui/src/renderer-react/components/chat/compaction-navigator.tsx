@@ -1,12 +1,14 @@
 import * as React from 'react';
+import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import type { CompactionRecord } from '@/lib/compaction';
 
 const compactIcon = new URL('../../assets/compact.svg', import.meta.url).href;
 
-export function CompactionNavigator({ items, onNavigate }: {
+export function CompactionNavigator({ items, onNavigate, inNavigation = false }: {
   items: { messageId: string; record: CompactionRecord }[];
   onNavigate: (messageId: string) => void;
+  inNavigation?: boolean;
 }) {
   const [open, setOpen] = React.useState(false);
   const closeTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -30,8 +32,8 @@ export function CompactionNavigator({ items, onNavigate }: {
 
   return <Popover open={open} onOpenChange={changeOpen}>
     <PopoverTrigger asChild>
-      <button type="button" aria-label={`压缩记录，共 ${items.length} 次`}
-        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border/60 bg-card/95 text-muted-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-accent data-[state=open]:text-accent-foreground"
+      <Button type="button" variant="ghost" size="icon-sm" aria-label={`压缩记录，共 ${items.length} 次`}
+        title={`压缩记录 · ${items.length} 次`} className="chat-transcript-control text-muted-foreground data-[state=open]:bg-accent"
         onPointerEnter={event => {
           if (event.pointerType !== 'mouse') return;
           if (!open) openedByHover.current = true;
@@ -44,9 +46,9 @@ export function CompactionNavigator({ items, onNavigate }: {
           openedByHover.current = false;
         }}
         onKeyDown={() => { openedByHover.current = false; cancelClose(); }}
-      ><img src={compactIcon} alt="" aria-hidden="true" draggable={false} className="pointer-events-none h-5 w-5" /></button>
+      ><img src={compactIcon} alt="" aria-hidden="true" draggable={false} className="pointer-events-none h-5 w-5" /></Button>
     </PopoverTrigger>
-    <PopoverContent align="end" side="bottom" sideOffset={6} aria-label="压缩记录"
+    <PopoverContent align={inNavigation ? 'center' : 'end'} side={inNavigation ? 'right' : 'bottom'} sideOffset={6} aria-label="压缩记录"
       className="max-h-[min(20rem,var(--radix-popover-content-available-height))] w-56 overflow-y-auto p-1"
       onPointerEnter={cancelClose} onPointerLeave={event => { if (event.pointerType === 'mouse') scheduleClose(); }}
       onKeyDown={() => { openedByHover.current = false; cancelClose(); }}

@@ -1,10 +1,12 @@
 import * as React from 'react';
 import { FileDiff } from 'lucide-react';
 import type { SessionChanges } from '@/types';
-import { SessionDialog } from '../session-dialog';
+import { Button } from '@/components/ui/button';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { cn } from '@/lib/utils';
 import { DiffViewer } from './diff-viewer';
 
-export function SessionChangesButton({ sessionId, busy }: { sessionId: string; busy: boolean }) {
+export function SessionChangesButton({ sessionId, busy, inNavigation = false }: { sessionId: string; busy: boolean; inNavigation?: boolean }) {
   const [open, setOpen] = React.useState(false);
   const [summary, setSummary] = React.useState<SessionChanges>();
   const [selected, setSelected] = React.useState('');
@@ -16,7 +18,6 @@ export function SessionChangesButton({ sessionId, busy }: { sessionId: string; b
   }), [sessionId]);
   React.useEffect(() => {
     let active = true;
-    if (busy && !open) return;
     void window.agentDesktop.getSessionChanges?.({ sessionId }).then(value => {
       if (!active) return;
       setSummary(value);
@@ -34,17 +35,23 @@ export function SessionChangesButton({ sessionId, busy }: { sessionId: string; b
     return () => { active = false; };
   }, [open, sessionId, selected, revision, summary]);
   const files = summary?.files || [];
+  React.useEffect(() => { if (!files.length) setOpen(false); }, [files.length]);
   const confirmed = files.filter(file => !file.mixed);
   const counts = confirmed.reduce((sum, file) => [sum[0]! + file.additions, sum[1]! + file.deletions], [0, 0]);
-  return <>
-    <button type="button" aria-label="会话改动总览" title="会话改动总览" onClick={() => setOpen(true)}
-      className="flex h-7 shrink-0 items-center gap-1 rounded-md px-1.5 text-xs hover:bg-muted">
-      <FileDiff className="size-3.5" /><span className="hidden sm:inline">改动</span>
-      {confirmed.length > 0 && <span className="tabular-nums">+{counts[0]} −{counts[1]}</span>}
-    </button>
-    {open && <SessionDialog wide draggable title="会话改动总览" onClose={() => setOpen(false)}>
+  if (!files.length) return null;
+  return <Popover open={open} onOpenChange={setOpen}>
+    <PopoverTrigger asChild>
+      <Button type="button" variant="ghost" size={inNavigation ? 'icon-sm' : 'sm'} aria-label="会话改动总览"
+        title={`会话改动总览 · ${files.length} 个文件 · +${counts[0]} −${counts[1]}`}
+        className={cn('chat-transcript-control', inNavigation ? 'text-muted-foreground' : 'h-7 gap-1 px-1.5', open && 'bg-accent')}>
+        <FileDiff className="size-4" />
+        {!inNavigation && <><span className="hidden sm:inline">改动</span>{confirmed.length > 0 && <span className="tabular-nums">+{counts[0]} −{counts[1]}</span>}</>}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent side={inNavigation ? 'right' : 'bottom'} align={inNavigation ? 'center' : 'end'} sideOffset={8} collisionPadding={8}
+      aria-label="会话改动总览" className="w-[min(760px,calc(100vw-16px))] max-w-[var(--radix-popover-content-available-width)] max-h-[min(70vh,var(--radix-popover-content-available-height))] overflow-y-auto rounded-lg p-0">
       <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-2 text-xs text-muted-foreground">
-        <span>截至已完成轮次 · 工具涉及 {confirmed.length} 个文件</span>
+        <span>会话改动 · {files.length} 个文件 · +{counts[0]} −{counts[1]}</span>
         <button onClick={refresh} className="rounded px-2 py-1 hover:bg-muted">刷新</button>
       </div>
       {error || !summary ? <p role="status" className="p-4 text-sm">{error || '正在读取快照…'}</p> : <>
@@ -61,6 +68,6 @@ export function SessionChangesButton({ sessionId, busy }: { sessionId: string; b
           ? <DiffViewer filePath={selected} structuredPatch={detail.structuredPatch} oldString="" newString="" variant="transcript" maxLines={120} />
           : <p role="status" className="p-2 text-xs text-muted-foreground">{detail?.detail || '正在读取差异…'}</p>}</div>}
       </>}
-    </SessionDialog>}
-  </>;
+    </PopoverContent>
+  </Popover>;
 }

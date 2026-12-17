@@ -3,10 +3,13 @@ import { createPortal } from 'react-dom';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { PopoverContent } from '@/components/ui/popover';
+import { cn } from '@/lib/utils';
 import { acquireNativeOverlayVisibility } from '@/lib/native-overlay-visibility';
 
 type SelectionPickerDialogProps = {
   open: boolean;
+  anchored?: boolean;
   title: string;
   description: string;
   searchPlaceholder: string;
@@ -28,6 +31,7 @@ type SelectionPickerDialogProps = {
 
 export function SelectionPickerDialog({
   open,
+  anchored = false,
   title,
   description,
   searchPlaceholder,
@@ -47,13 +51,13 @@ export function SelectionPickerDialog({
   children,
 }: SelectionPickerDialogProps) {
   React.useEffect(() => {
-    if (!open) return;
+    if (!open || anchored) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose, open]);
+  }, [onClose, open, anchored]);
 
   React.useEffect(() => {
     if (!open) return;
@@ -62,19 +66,7 @@ export function SelectionPickerDialog({
 
   if (!open) return null;
 
-  return createPortal(
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-background/70 p-4 backdrop-blur-sm"
-      onMouseDown={(event) => {
-        if (event.currentTarget === event.target) onClose();
-      }}
-    >
-      <section
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-        className="flex h-[calc(100vh-32px)] min-h-0 w-full max-w-[520px] flex-col overflow-hidden rounded-lg border border-border bg-background shadow-2xl sm:max-h-[640px]"
-      >
+  const content = <>
         <div className="flex shrink-0 items-start gap-3 border-b border-border px-4 py-3.5">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
             {icon}
@@ -107,7 +99,7 @@ export function SelectionPickerDialog({
           </div>
         ) : null}
 
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2">
+        <div className={cn("flex-1 overflow-y-auto overscroll-contain p-2", anchored ? "min-h-24" : "min-h-0")}>
           {resultCount > 0 ? children : (
             <div className="flex h-32 items-center justify-center text-sm text-muted-foreground">
               {emptyLabel}
@@ -164,6 +156,29 @@ export function SelectionPickerDialog({
             ) : null}
           </div>
         </div>
+  </>;
+
+  if (anchored) return (
+    <PopoverContent side="top" align="start" sideOffset={8} collisionPadding={8} aria-label={title}
+      className="flex h-[min(480px,var(--radix-popover-content-available-height))] w-[min(520px,calc(100vw-16px))] min-h-0 flex-col overflow-y-auto rounded-lg bg-background p-0 shadow-xl">
+      {content}
+    </PopoverContent>
+  );
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-background/70 p-4 backdrop-blur-sm"
+      onMouseDown={(event) => {
+        if (event.currentTarget === event.target) onClose();
+      }}
+    >
+      <section
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        className="flex h-[calc(100vh-32px)] min-h-0 w-full max-w-[520px] flex-col overflow-hidden rounded-lg border border-border bg-background shadow-2xl sm:max-h-[640px]"
+      >
+        {content}
       </section>
     </div>,
     document.body,

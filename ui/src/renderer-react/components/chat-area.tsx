@@ -28,6 +28,7 @@ import {
   Cloud,
   Copy,
   FileText,
+  FileUp,
   Feather,
   FolderOpen,
   GitFork,
@@ -1556,9 +1557,11 @@ export function ComposerPanel({
           <div key={sessionId} className="composer-toolbar flex items-center justify-between gap-2">
             <div className="composer-toolbar-options flex min-w-0 flex-1 items-center gap-2 overflow-x-auto">
               {plainConversation ? <span className="text-sm text-muted-foreground">对话</span> : <>
-                <button type="button" onClick={handleSelectFile} className="session-composer-icon" title="添加文件" aria-label="添加文件">
-                  <Plus className="size-4" />
-                </button>
+                <ResourceTooltip title="上传文件">
+                  <button type="button" onClick={handleSelectFile} className="session-composer-icon" aria-label="添加文件">
+                    <FileUp className="size-4" />
+                  </button>
+                </ResourceTooltip>
                 {screenCaptureButton}
                 <ComposerResourceSelectionArea
                   appResources={appResources.items}
@@ -1580,7 +1583,7 @@ export function ComposerPanel({
                 />
 
                 <PermissionModeSelector
-                  centered
+                  triggerClassName="composer-picker-trigger session-permission"
                   value={permissionMode}
                   onChange={onPermissionModeChange}
                   disabled={loading || permissionModeChanging || Boolean(readOnlyReason)}
@@ -2954,8 +2957,17 @@ export function ChatArea({
 
   const canStepPrompt = Boolean(sessionNavigation) && !appWorkbench.open && !showAgentTeamsWorkbench && !showCoordinatorWorkers
     && messages.some(message => message.type === 'user_text');
+  const bookmarkSessionId = sessionAgentMode === "local" && !onReturnToParentSession ? sessionId : undefined;
+  const navigationActionsInHeader = Boolean(mobileBack || appWorkbench.open || showAgentTeamsWorkbench || showCoordinatorWorkers);
+  const bookmarkAction = bookmarkSessionId ? <AnswerBookmarksButton key={`bookmarks:${sessionId}`} inNavigation={!navigationActionsInHeader} onJump={id => {
+    appWorkbench.close();
+    setAgentTeamsOpen(false);
+    setCoordinatorWorkersOpen(false);
+    requestAnimationFrame(() => virtualListRef.current?.scrollToMessage(id));
+  }} /> : undefined;
+  const changesAction = bookmarkSessionId && !plainConversation ? <SessionChangesButton key={`changes:${sessionId}`} sessionId={bookmarkSessionId} busy={loading} inNavigation={!navigationActionsInHeader} /> : undefined;
   return (
-    <AnswerBookmarksProvider sessionId={sessionAgentMode === "local" && !onReturnToParentSession ? sessionId : undefined} messages={messages}>
+    <AnswerBookmarksProvider sessionId={bookmarkSessionId} messages={messages}>
     <div className="@container/chat-pane relative flex h-full w-full min-h-0 min-w-0 flex-col overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(58,191,129,0.08),transparent_22%),var(--background)]">
       <SessionTabBar
         key={`toolbar:${sessionId}`}
@@ -2993,12 +3005,7 @@ export function ChatArea({
         onTogglePin={onTogglePin}
         childSessions={childSessions}
         onReturnToParentSession={onReturnToParentSession}
-        sessionActions={<><div ref={setTranscriptToolbar} className="chat-transcript-toolbar moss-no-drag flex shrink-0 items-center gap-1 empty:hidden" /><AnswerBookmarksButton key={`bookmarks:${sessionId}`} onJump={id => {
-          appWorkbench.close();
-          setAgentTeamsOpen(false);
-          setCoordinatorWorkersOpen(false);
-          requestAnimationFrame(() => virtualListRef.current?.scrollToMessage(id));
-        }} />{sessionId && !plainConversation && !onReturnToParentSession && sessionAgentMode === 'local' && <SessionChangesButton key={`changes:${sessionId}`} sessionId={sessionId} busy={loading} />}</>}
+        sessionActions={<><div ref={setTranscriptToolbar} className="chat-transcript-toolbar moss-no-drag flex shrink-0 items-center gap-1 empty:hidden" />{navigationActionsInHeader && <>{changesAction}{bookmarkAction}</>}</>}
         appWorkbenchAction={<AppWorkbenchButton entries={appWorkbench.entries} entry={appWorkbench.entry} open={appWorkbench.open} onClick={() => {
           if (appWorkbench.open) appWorkbench.close();
           else { setAgentTeamsOpen(false); setCoordinatorWorkersOpen(false); appWorkbench.show(); }
@@ -3048,6 +3055,8 @@ export function ChatArea({
             key={sessionId || "default"}
             ref={virtualListRef}
             searchable={Boolean(sessionId && sessionAgentMode === 'local' && !appWorkbench.open)}
+            bookmarkAction={!navigationActionsInHeader ? bookmarkAction : undefined}
+            changesAction={!navigationActionsInHeader ? changesAction : undefined}
             toolbarTarget={transcriptToolbar}
             toolbarHidden={appWorkbench.open}
             canStepPrompt={canStepPrompt}
