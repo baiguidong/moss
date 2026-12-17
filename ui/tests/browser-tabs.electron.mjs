@@ -1,0 +1,110 @@
+import { app, BrowserWindow, nativeImage } from 'electron';
+import { chromium } from '@playwright/test';
+import { createServer } from 'node:http';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import assert from 'node:assert/strict';
+import { setTimeout as delay } from 'node:timers/promises';
+import { browserWindows, createBrowserBridge } from '../src/apps/browser-cdp.mjs';
+
+const home = mkdtempSync(join(tmpdir(), 'moss-tabs-'));
+app.setPath('userData', home);
+app.on('window-all-closed', () => {});
+app.whenReady().then(async () => {
+  setTimeout(() => app.exit(2), 40000);
+  const server = createServer((req, res) => {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.end('<title>Page ' + req.url + '</title><body style="background:#249265"><h1>' + req.url +
+      '</h1><input><a href="/next">next</a><a target="_blank" href="/popup">popup</a></body>');
+  });
+  await new Promise(ok => server.listen(0, '127.0.0.1', ok));
+  const url = 'http://127.0.0.1:' + server.address().port;
+  const bridge = await createBrowserBridge({ openPage: browserWindows(BrowserWindow) });
+  const endpoint = bridge.endpoint('tabs', () => true);
+  const connect = () => chromium.connectOverCDP(endpoint, { timeout: 6000 });
+  const visible = () => BrowserWindow.getAllWindows().filter(w => w.isVisible());
+  try {
+    const browser = await connect();
+    const ctx = browser.contexts()[0];
+    ctx.setDefaultTimeout(4000);
+    assert.equal(visible().length, 0);
+    const first = ctx.pages()[0];
+    await first.goto(url + '/first');
+    await first.locator('a').first().click();
+    await first.waitForURL('**/next');
+    await first.fill('input', 'preserved');
+    const window = visible()[0];
+    const second = await ctx.newPage();
+    await second.goto(url + '/second');
+    console.log('CDP pages', ctx.pages().length, 'visible windows', visible().length);
+    assert.equal(visible().length, 1);
+    assert.equal(visible()[0], window);
+    const ui = js => window.webContents.executeJavaScript(js);
+    const waitUI = async js => {
+      for (let i = 0; i < 60; i++) {
+        if (await ui(js)) return;
+        await delay(50);
+      }
+      assert.fail('Toolbar timed out: ' + js);
+    };
+    await waitUI("document.querySelectorAll('[role=tab]').length === 2");
+    if (process.argv[2]) writeFileSync(process.argv[2], (await window.webContents.capturePage({x:0,y:0,width:1120,height:86})).toPNG());
+    await ui("document.querySelector('[role=tab]').click()");
+    await waitUI("document.querySelector('input').value.endsWith('/next')");
+    assert.equal(window.contentView.children.filter(v => v.getVisible()).length, 1);
+    await ui("document.querySelector('[title=新建标签页]').click()");
+    await waitUI("document.querySelectorAll('[role=tab]').length === 3");
+    await ui(`Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(document.querySelector('input'),'${url}/manual'); document.querySelector('input').dispatchEvent(new Event('input',{bubbles:true})); document.querySelector('form').requestSubmit()`);
+    await waitUI("document.querySelector('[aria-selected=true]').textContent.includes('/manual')");
+    await ui("document.querySelector('[aria-selected=true] + button').click()");
+    await waitUI("document.querySelectorAll('[role=tab]').length === 2");
+    await first.bringToFront();
+    assert.equal(await first.inputValue('input'), 'preserved');
+    const image = nativeImage.createFromBuffer(await first.screenshot());
+    const [b, g, r] = image.crop({ x: 300, y: 300, width: 1, height: 1 }).toBitmap();
+    assert.ok(g > r && g > b, 'blank screenshot');
+    await second.close();
+    const popupPromise = first.waitForEvent('popup');
+    await first.locator('a').last().click();
+    const popup = await popupPromise;
+    assert.equal(popup.url(), url + '/popup');
+    assert.equal(visible().length, 1);
+    await popup.close();
+    await browser.close();
+    await delay(150);
+    const again = await connect();
+    const restored = again.contexts()[0].pages()[0];
+    assert.equal(restored.url(), url + '/next');
+    assert.equal(await restored.inputValue('input'), 'preserved');
+    await restored.goto(url + '/third');
+    assert.equal(visible()[0], window);
+    assert.equal(visible().length, 1);
+    await ui("document.querySelector('[title=后退]').click()");
+    await restored.waitForURL('**/next', {timeout: 4000});
+    await waitUI("!document.querySelector('[title=前进]').disabled");
+    await ui("document.querySelector('[title=前进]').click()");
+    await restored.waitForURL('**/third', {timeout: 4000});
+    const loaded = restored.waitForEvent('load', { timeout: 4000 });
+    await ui("document.querySelector('[title=刷新]').click()");
+    await loaded;
+    await restored.evaluate(() => localStorage.setItem('private', 'first-session'));
+    const other = await chromium.connectOverCDP(bridge.endpoint('other', () => true), {timeout: 5000});
+    const isolated = other.contexts()[0].pages()[0];
+    await isolated.goto(url + '/other');
+    assert.equal(await isolated.evaluate(() => localStorage.getItem('private')), null);
+    assert.equal(visible().length, 2);
+    assert.deepEqual(again.contexts()[0].pages().map(p => p.url()), [url + '/third']);
+    await isolated.close();
+    await other.close();
+    await delay(100);
+    assert.equal(visible().length, 1);
+    await again.close();
+    console.log('PASS real CDP navigation, click, tabs, screenshot and reconnect');
+  } finally {
+    bridge.close();
+    server.close();
+    for (const win of BrowserWindow.getAllWindows()) win.destroy();
+    rmSync(home, { recursive: true, force: true });
+  }
+}).then(() => app.exit(0), error => { console.error(error); app.exit(1); });

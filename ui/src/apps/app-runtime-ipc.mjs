@@ -233,7 +233,8 @@ export function registerAppRuntimeIpc(options) {
     } finally { await handle.close() }
   })
   ipcMain.handle('app:settings-form', async (_event, { appId, version, settingId, operation, values }) => {
-    if (!['read', 'save'].includes(operation)) throw new Error('无效的设置操作。')
+    const browserAction = appId === 'moss.browser-use' && settingId === 'connection' && operation === 'browser'
+    if (!browserAction && !['read', 'save'].includes(operation)) throw new Error('无效的设置操作。')
     const host = runtime(), pkg = await host.getActivePackage(appId)
     const setting = pkg.manifest.contributes?.settings?.find(item => item.id === settingId && item.form)
     if (!setting) throw new Error('App 未声明此设置表单。')
@@ -247,6 +248,15 @@ export function registerAppRuntimeIpc(options) {
     const schema = loadJsonSchema(pkg.root, action.inputSchema, 'settings form')
     const instance = await host.ensureDefaultInstance(appId)
     const invoke = (name, input) => host.invoke(appId, instance.id, name, input, { authorizeDispatch: assertCurrent, invocation: { surface: 'app', origin: 'settings' } })
+    if (browserAction) {
+      if (!pkg.manifest.backend.actions.some(item => item.name === 'browser.candidate')) throw new Error('请先更新网页操控 App。')
+      const connections = options.getMcpHost?.()?.browserConnections
+      if (!connections) throw new Error('浏览器服务尚未就绪。')
+      const result = await connections.operation({ pkg, instance, invoke, assertCurrent, action: values.action, values: values.input || {} })
+      assertCurrent()
+      if (result.saved) await emitChanged?.({ action: 'settings-saved', appId })
+      return { schema: {}, values: result }
+    }
     if (operation === 'save') {
       await invoke(setting.form.saveAction, values)
       assertCurrent()

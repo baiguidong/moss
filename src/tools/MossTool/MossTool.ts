@@ -14,6 +14,7 @@ import { PRESENTATION_INPUT_SCHEMA, validatePresentationInput } from '../../../u
 import { jsonStringify } from '../../utils/slowOperations.js'
 import { getProjectConnectorScopeError } from '../AgentTool/projectResourceScope.js'
 import type { MossToolName } from './toolLoading.js'
+import { embeddedBrowserHint, usesEmbeddedBrowser } from './browserRouting.js'
 
 const mossOutputSchema = z.object({
   presentationResult: z.unknown().optional(),
@@ -95,6 +96,10 @@ async function callMossHost(
   event: MossAppEvent,
   context: ToolUseContext,
 ): Promise<{ data: MossOutput }> {
+  if (event.type === 'browser_open' && event.input.url && /^https?:\/\//i.test(event.input.url)
+      && usesEmbeddedBrowser(context)) {
+    return { data: { ok: false, error: embeddedBrowserHint } }
+  }
   if (event.type === 'connector_cli_setup' || event.type === 'connector_mcp_authenticate') {
     const scopeError = getProjectConnectorScopeError(getTaskScopeContext(), {
       connectorId: event.input.connector_id,
@@ -299,7 +304,7 @@ export const MossBrowserOpenTool = createMossTool({
     'Open a URL or search query ONLY in the Moss embedded right-side browser for manual viewing. Provide either url or query.',
     'This tool cannot open system Chrome, enable CDP, read page contents, take screenshots, click, or type. Moss browser tabs are separate from the Chrome browser controlled by the Browser Use App; opening a Moss tab does not make it available to CDP tools.',
     'For browser automation, use ToolSearch to discover browser_navigate from the enabled Browser Use App (moss.browser-use, MCP service moss_browser_use__playwright-cdp) and use that service for navigation and all subsequent page operations. Never call moss_browser_open to prepare a page for CDP. If the browser MCP service is unavailable, ask the user to install or enable the Browser Use App; this tool is not an automation fallback.',
-    'Browser Use offers a managed Chrome for Testing with a persistent profile (default), or a Playwright extension connection to the user’s daily Chrome, selectable in the App settings. The managed browser has a separate application identity and reuses one instance. Never launch the user’s system Chrome with an automation user-data-dir, copy their personal profile, or restart their browser with remote-debugging flags. For daily Chrome, guide the user through extension setup if needed; the App can store an optional extension token for subsequent connections.',
+    'Browser Use follows the selected connection: Moss embedded browser (default), managed Chrome for Testing, daily Chrome extension, or configured CDP. For a separate browser window use browser_navigate. Never substitute a system browser launched by shell, copy a personal profile, or restart Chrome with debugging flags. On certificate errors pause for manual confirmation in the browser.',
     'Use engine "baidu" when the user asks for Baidu or requests a Chinese search without naming another engine.',
     'When this returns ok, do not repeat the call merely because the user cannot see the panel; explain that the Moss browser panel is on the right and provide the exact URL.',
   ].join(' '),

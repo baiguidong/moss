@@ -62,7 +62,7 @@ function AppOwnedMcpPanel({ app, settingsOpen, settingsBusy, settingsPanelId, se
         {services.map(service => {
           const key = serviceKey(service);
           const expanded = settingsOpen && selected === `${service.instanceId}/${service.name}`;
-          return <AppDetailsEntry key={key} title={service.name} trailing={<span className="text-xs text-muted-foreground">{busy[key] ? '正在检查' : statusLabels[service.status]}</span>}
+          return <AppDetailsEntry key={key} title={service.name} trailing={<span className="text-xs text-muted-foreground">{busy[key] ? '正在检查' : service.status === 'connected' && app.id === 'moss.browser-use' ? '工具清单已获取' : statusLabels[service.status]}</span>}
             description={hasMcpCatalog(service) ? `${service.tools.length} 个工具${service.truncated ? ' · 仅展示部分工具' : ''}` : '首次使用或检查服务后显示工具。'}
             disabled={settingsBusy} aria-expanded={Boolean(expanded)} aria-controls={expanded ? settingsPanelId : undefined}
             onClick={() => { setSelected(`${service.instanceId}/${service.name}`); onOpenSettings(); }} />;

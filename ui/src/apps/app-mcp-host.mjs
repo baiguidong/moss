@@ -386,6 +386,13 @@ export class AppMcpHost {
     }
     return result
   }
+  browserProvider(instanceId) {
+    const provider = [...this.providers.values()].find(p => p.appId === 'moss.browser-use' &&
+      p.instanceId === instanceId && this.sameOwner(p) && this.active(p))
+    const entry = provider?.document.servers['playwright-cdp']
+    if (!entry) throw new Error('请先启用网页操控并授予 MCP 权限。')
+    return { provider, entry, previous: restoreConfig(entry, provider.secrets), revision: this.toolRevision(provider, entry) }
+  }
   serverOwners() {
     const result = Object.fromEntries([...this.providers.values()].filter(provider => this.sameOwner(provider)).flatMap(provider =>
       Object.keys(provider.document.servers).map(name => [runtimeName(provider.appId, name, provider.owner), this.owner(provider, provider.document.servers[name])]),
@@ -792,8 +799,13 @@ export class AppMcpHost {
         const config = validateMcpServerConfig(input.config)
         if (config.roots || config.pathBindings) await validateMcpPathSettings(config)
         const previous = entry && restoreConfig(entry, secrets)
+        // Compare effective settings, including values redacted by servers.list.
         for (const field of ['env', 'headers']) for (const name of Object.keys(config[field] || {})) {
           if (config[field][name] === '' && previous?.[field]?.[name] !== undefined) config[field][name] = previous[field][name]
+        }
+        if (this.browserConnections && context.appId === 'moss.browser-use' && input.name === 'playwright-cdp') {
+          const supported = (await this.getRuntime().getActivePackage(context.appId)).manifest.backend?.actions?.some(action => action.name === 'browser.candidate')
+          if (supported) this.browserConnections.guard({ context, config, previous, revision: entry && this.toolRevision(provider, entry) })
         }
         if (input.previousName && input.previousName !== input.name) delete document.servers[input.previousName]
         document.servers[input.name] = this.encode(config, input.enabled, secrets, entry?.id)

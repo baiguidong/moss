@@ -34,7 +34,10 @@ export async function prepareBuiltinApps({ platform = `${process.platform}-${pro
 export default async function beforePack(context) {
   const arch = typeof context.arch === 'string' ? context.arch : ({ 0: 'ia32', 1: 'x64', 2: 'armv7l', 3: 'arm64', 4: 'universal' })[context.arch]
   if (!arch) throw new Error(`Unsupported package architecture: ${context.arch}`)
-  await prepareBuiltinApps({ platform: `${context.electronPlatformName}-${arch}` })
+  const archive = process.env.MOSS_LOCAL_BROWSER_ARCHIVE
+  if (archive && process.env.CI) throw new Error('CI requires a signed browser-use release')
+  await prepareBuiltinApps({ platform: `${context.electronPlatformName}-${arch}`,
+    ...(archive ? { localArchives: { 'moss.browser-use': path.resolve(archive) } } : {}) })
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const target = process.argv.find(arg => arg.startsWith('--platform='))?.slice(11)

@@ -25,6 +25,7 @@ import { lazySchema } from '../../utils/lazySchema.js';
 import { expandPath } from '../../utils/path.js';
 import type { PermissionResult } from '../../utils/permissions/PermissionResult.js';
 import { exec } from '../../utils/Shell.js';
+import { embeddedBrowserHint, opensExternalBrowser, usesEmbeddedBrowser } from '../MossTool/browserRouting.js';
 import type { ExecResult } from '../../utils/ShellCommand.js';
 import { SandboxManager } from '../../utils/sandbox/sandbox-adapter.js';
 import { semanticBoolean } from '../../utils/semanticBoolean.js';
@@ -501,7 +502,10 @@ export const BashTool = buildTool({
     const desc = input.description ?? truncate(input.command, TOOL_SUMMARY_MAX_LENGTH);
     return `Running ${desc}`;
   },
-  async validateInput(_input: BashToolInput): Promise<ValidationResult> {
+  async validateInput(input: BashToolInput, context): Promise<ValidationResult> {
+    if (context && usesEmbeddedBrowser(context) && opensExternalBrowser(input.command)) {
+      return { result: false, message: embeddedBrowserHint, errorCode: 1 };
+    }
     return {
       result: true
     };

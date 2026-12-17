@@ -312,7 +312,7 @@ function DesktopBrowserPanel({ sessionId, tabId, onReady }: { sessionId?: string
   }, [processAuthNavigation, sessionKey]);
 
   const tabTarget = activeTab ? { sessionId: sessionKey, tabId: activeTab.id } : null;
-  const isSecure = Boolean(activeTab?.url.startsWith("https://"));
+  const isSecure = !activeTab?.error && !activeTab?.certificate && Boolean(activeTab?.url.startsWith("https://"));
 
   const addTab = React.useCallback(() => {
     void applyState(window.agentDesktop.browser.openTab({ sessionId: sessionKey, url: DEFAULT_URL }))
@@ -511,6 +511,37 @@ function DesktopBrowserPanel({ sessionId, tabId, onReady }: { sessionId?: string
         {!state ? (
           <div className="flex h-full items-center justify-center bg-background text-muted-foreground">
             <Loader2 className="h-5 w-5 animate-spin" />
+          </div>
+        ) : activeTab?.error && activeTab.certificate && tabTarget && window.agentDesktop.browser.trustCertificate ? (
+          <div className="h-full overflow-auto bg-background px-6 py-12 text-foreground" role="alert">
+            <div className="mx-auto max-w-xl space-y-5 pt-[6vh]">
+              <AlertTriangle className="size-12 text-destructive" strokeWidth={1.7} />
+              <h1 className="text-2xl font-medium">您的连接不是私密连接</h1>
+              <p className="break-words text-sm leading-6 text-muted-foreground">
+                无法验证 <strong className="break-all text-foreground">{new URL(activeTab.certificate.origin).host}</strong> 的身份。
+                继续访问可能会泄露密码或其他敏感信息。
+              </p>
+              <p className="select-text break-all font-mono text-xs text-muted-foreground">{activeTab.error}</p>
+              <details key={activeTab.id + activeTab.certificate.fingerprint} className="group">
+                <summary className="inline-flex cursor-pointer items-center rounded-full border px-4 py-2 text-sm hover:bg-muted">
+                  <span className="group-open:hidden">高级</span><span className="hidden group-open:inline">收起</span>
+                </summary>
+                <div className="mt-5 space-y-3 border-t pt-4 text-sm">
+                  <p>请向管理员核对证书指纹。确认后，Moss 将信任此站点和端口的这张证书。</p>
+                  <p className="select-text break-all font-mono text-xs leading-5 text-muted-foreground">SHA-256 {activeTab.certificate.fingerprint}</p>
+                  <button type="button" className="break-all text-left text-primary underline underline-offset-4"
+                    onClick={() => void applyState(window.agentDesktop.browser.trustCertificate!(tabTarget))}>
+                    继续访问 {new URL(activeTab.certificate.origin).host}（不安全）
+                  </button>
+                </div>
+              </details>
+              <button type="button" className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground"
+                onClick={() => void applyState(activeTab.canGoBack
+                  ? window.agentDesktop.browser.goBack(tabTarget)
+                  : window.agentDesktop.browser.closeTab(tabTarget))}>
+                <ArrowLeft className="size-4" />{activeTab.canGoBack ? '返回安全页面' : '关闭此标签页'}
+              </button>
+            </div>
           </div>
         ) : activeTab?.error ? (
           <div className="flex h-full flex-col items-center justify-center gap-3 bg-background px-6 text-center">

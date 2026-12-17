@@ -1344,6 +1344,7 @@ export type BrowserMcpAuthContext = {
 };
 
 export type BrowserTabState = {
+  certificate?: { origin: string; fingerprint: string };
   id: string;
   title: string;
   url: string;
@@ -1756,7 +1757,7 @@ declare global {
       openAppResource: (uri: string) => Promise<{ opened: boolean }>;
       getAppRuntimeState: (payload: { appId: string }) => Promise<any>;
       readAppSkill: (payload: { appId: string; skillId: string }) => Promise<{ title: string; content: string }>;
-      appSettingsForm: (payload: { appId: string; version: string; settingId: string; operation: 'read' | 'save'; values?: Record<string, unknown> }) => Promise<{ schema: Record<string, any>; values: Record<string, any>; configuredFields?: string[] }>;
+      appSettingsForm: (payload: { appId: string; version: string; settingId: string; operation: 'read' | 'save' | 'browser'; values?: Record<string, unknown> }) => Promise<{ schema: Record<string, any>; values: Record<string, any>; configuredFields?: string[] }>;
       setAppToolScope: (payload: { appId: string; scope: 'global' | 'session' | null; loading?: 'always' | 'on-demand' | null }) => Promise<{ scope: 'global' | 'session' }>;
       appToolCallPolicies: (payload: { appId: string; identity?: { kind: 'app'; contributionId: string } | { kind: 'mcp'; instanceId: string; server: string; serviceId?: string; toolName: string }; mode?: 'normal' | 'draft' }) => Promise<Record<string, 'draft'>>;
       listAppResources: (payload: {sessionId?:string;workspace?:string;query?:string;offset?:number}) => Promise<{items:import('./lib/app-composer').AppComposerResource[];providers:Array<{id:string;title:string}>}>;
@@ -1843,6 +1844,7 @@ declare global {
         reload: (payload: BrowserTabTarget) => Promise<BrowserState>;
         stop: (payload: BrowserTabTarget) => Promise<BrowserState>;
         toggleDevTools: (payload: BrowserTabTarget) => Promise<BrowserState>;
+        trustCertificate?: (payload: BrowserTabTarget) => Promise<BrowserState>;
         completeAuth: (payload: BrowserTabTarget & {
           title?: string;
           authKind?: "connector" | "mcp";

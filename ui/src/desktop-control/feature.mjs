@@ -4,6 +4,31 @@ import { pathToFileURL } from 'node:url';
 import { DesktopControlSession } from '../../../packages/app-runtime/src/desktop-control/session.mjs';
 import { parseAppServiceKey } from '../../../packages/app-sdk/src/tool-services.mjs';
 
+export function browserCertificateBlocked(history = []) {
+  const results = new Map();
+  let followErrorPage = false;
+  for (let i = history.length - 1; i >= 0; i--) {
+    const event = history[i];
+    if (event.type === 'user' && typeof event.prompt === 'string' && !followErrorPage) break;
+    const blocks = event.message?.content;
+    if (!Array.isArray(blocks)) continue;
+    for (const block of blocks) {
+      if (block.type === 'tool_result') results.set(block.tool_use_id, block);
+      if (block.type !== 'tool_use' || !/(?:^|__)(?:browser_navigate|browser_tabs|browser_snapshot)$/.test(block.name)) continue;
+      if (block.name.endsWith('browser_tabs') && block.input?.action !== 'new') continue;
+      const result = results.get(block.id);
+      if (!result) continue;
+      if (block.name.endsWith('browser_snapshot')) {
+        if (JSON.stringify(result.content).includes('chrome-error://')) followErrorPage = true;
+        continue;
+      }
+      if (!result.is_error) return false;
+      if (/net::ERR_(?:CERT_|SSL_)/.test(JSON.stringify(result.content))) return true;
+    }
+  }
+  return false;
+}
+
 export function createDesktopControlFeature({ app, ipcMain, shell, powerMonitor, getMainWindow,
   getRuntime, getSettings, saveSettings, publish, expectedBundleId, loadModule = url => import(url) }) {
   const pending = new Map();
@@ -129,6 +154,9 @@ export function createDesktopControlFeature({ app, ipcMain, shell, powerMonitor,
     async removedFromSession(id, removed) { if (removed.includes(pinned?.appId)) await control.disposeSession(id); },
     async invoke(pkg, action, input, options) {
       control.assertLocal(options.sessionRecord);
+      if (browserCertificateBlocked(options.sessionRecord.history)) {
+        throw new Error('浏览器证书校验失败，本轮未启动电脑操控。请停止重试并告知用户检查站点证书或浏览器连接设置。');
+      }
       const adapter = await load(pkg);
       if (!current(options.sessionRecord, action)) throw new Error('控制 App 已移出当前会话。');
       options.signal?.throwIfAborted();

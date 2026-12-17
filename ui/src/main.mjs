@@ -73,6 +73,8 @@ import { isAppResourceUri } from './shared/app-resource-uri.mjs';
 import { createLocalFilesProtocolDefinition, createRuntimesProtocolDefinition, createLocalAppHostHandlers } from './apps/app-local-host.mjs';
 import { createAppArtifactProtocolDefinition, createAppArtifactUrls } from './apps/app-artifacts.mjs';
 import { AppMcpHost, createMcpProtocolDefinition, MCP_PROTOCOL, MCP_METHODS } from './apps/app-mcp-host.mjs';
+import { browserWindows, createBrowserBridge } from './apps/browser-cdp.mjs';
+import { browserConnections } from './apps/browser-connections.mjs';
 import electron from 'electron';
 import { hostIpc as ipcMain } from './host/ipc.mjs';
 import { continueFailedReply, latestReplyRecovery } from './shared/reply-recovery.mjs';
@@ -672,6 +674,7 @@ ipcMain.handle('preview:report-editors', (event, rows) => {
 let revealPreviewWindowWhenReady = false;
 let pendingPreviewMessages = [];
 let browserViewManager = null;
+let browserBridge;
 const browserAutomationSessionOrigins = new Map();
 const pendingBrowserAutomationGrants = new Map();
 let claudeSessionCtorPromise = null;
@@ -3016,9 +3019,23 @@ function getSessionMcpServers(sessionRecord, runtimeCredentialValues = {}, appId
       runtimeCredentialValues,
     );
   }
+  const local = appMcpHost?.enabledServers(appIds, sessionRecord?.workspace, appServiceIds) || {};
+  for (const [name, config] of Object.entries(local)) {
+    if (!config.args?.includes('--moss-embedded')) continue;
+    const found = appMcpHost.findServer(name);
+    if (found?.provider?.appId !== 'moss.browser-use' || !sessionRecord?.id || !browserBridge ||
+        sessionRecord.agentMode === 'remote-direct') { delete local[name]; continue; }
+    const id = sessionRecord.id;
+    const alive = () => !sessionRecord.deleted && (sessions.get(id) || subAgentSessions.get(id)) === sessionRecord
+      && appMcpHost.findServer(name)?.secretId === found.secretId;
+    const key = createHash('sha256').update(JSON.stringify([found.provider.owner.key, id])).digest('hex');
+    config.env.MOSS_BROWSER_ENDPOINT = browserBridge.endpoint(key, alive, false,
+      () => appMcpHost.browserConnections.ensureEmbedded(found, alive));
+    config.disabledTools = [...new Set([...(config.disabledTools || []), 'browser_run_code_unsafe', 'browser_file_upload'])];
+  }
   return {
     ...getEnabledDesktopMcpServers(),
-    ...appMcpHost?.enabledServers(appIds, sessionRecord?.workspace, appServiceIds),
+    ...local,
     ...getConnectorMcpServers(
       connectorIds,
       runtimeCredentialValues,
@@ -7984,6 +8001,27 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
       } finally { pendingMcpAuthCallbacks.delete(name); }
     },
     clearAuth: async (name, config) => (await getClearDesktopMcpServerAuthFn())(name, config),
+  });
+  if (!isWebHost) {
+    browserBridge = await createBrowserBridge({ openPage: browserWindows(BrowserWindow) });
+    app.once('will-quit', () => browserBridge.close());
+  }
+  appMcpHost.browserConnections = browserConnections({
+    mcp: appMcpHost, bridge: browserBridge, dialog, shell,
+    busy: () => [...sessions.values(), ...subAgentSessions.values()].some(record => {
+      if (!record.busy) return false;
+      const finished = new Set();
+      for (const item of (record.history || []).slice(-100).reverse()) {
+        const blocks = item.message?.content;
+        if (!Array.isArray(blocks)) continue;
+        for (const block of blocks) {
+          if (block.type === 'tool_result') finished.add(block.tool_use_id);
+          if (block.type === 'tool_use' && block.name?.includes('__browser_') && !finished.has(block.id)) return true;
+        }
+      }
+      return false;
+    }),
+    decode: bytes => !nativeImage.createFromBuffer(bytes).isEmpty(),
   });
   appTraceHost = new AppTraceHost({ mossHome: MOSS_HOME, traceScope: APP_TRACE_SCOPE, getRuntime: () => appRuntime, getCore: getClaudeRuntimeModule,
     getSessions: () => [...sessions.values(), ...subAgentSessions.values()], log: error => mossLog('warn', 'trace', error.message) });

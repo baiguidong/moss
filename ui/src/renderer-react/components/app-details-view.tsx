@@ -9,6 +9,7 @@ import { AppDetailsResources } from '@/components/app-details-resources';
 import { AppDetailsSidePanel } from '@/components/app-details-side-panel';
 import { AppConnectorSettings } from '@/components/app-connector-settings';
 import { AppSettingsForm } from '@/components/app-settings-form';
+import { BrowserConnectionEntry, BrowserConnectionSettings } from '@/components/browser-connection-settings';
 import { isAppEnabled, setAppEnabled } from '@/components/apps-panel';
 import { AppDetailsManagement, AppManagementPanel, APP_MANAGEMENT_TITLES, type AppManagementActions, type AppManagementPage } from '@/components/app-details-management';
 import { AppMarketplacePanel } from '@/components/app-marketplace-panel';
@@ -35,6 +36,7 @@ export function AppDetailsView({ app, installedApps, onBack, onTry, onOpenApp, o
   const skills = app.declaredSkills || app.contributes?.skills || [];
   const settings = app.contributes?.settings || [];
   const forms = settings.filter(setting => setting.form);
+  const browser = appId === 'moss.browser-use' && app.backend?.actions?.some(action => action.name === 'browser.candidate') && forms.some(f => f.id === 'connection');
   const publisher = app.publisher?.name || app.trust?.publisher?.name || 'Moss App';
   const uiEntry = getAppUiEntry(app);
   const [busy, setBusy] = React.useState(false);
@@ -113,6 +115,8 @@ export function AppDetailsView({ app, installedApps, onBack, onTry, onOpenApp, o
               onUpdate={() => setMarketOpen(true)} onIterate={onIterate ? name => run(() => onIterate(name)) : undefined} />
           </div>
         </header>
+        {browser && <BrowserConnectionEntry app={app} disabled={unavailable || !enabled || operationBusy || !app.grants?.includes('mcp:manage')}
+          open={settingsKind === 'form'} onOpen={() => { request.current++; setSkill(null); setFormId('connection'); setSettingsKind('form'); }} />}
         {error && <p role="alert" className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
         {unavailable && <p role="alert" className="text-sm text-destructive">{app.packageStatus === 'incompatible' ? '当前版本与 Moss 不兼容，请点击“更新应用”。' : '安装包不可用，请更新或重新安装应用。'}</p>}
         {examples.length > 0 && <section aria-label="使用示例" className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-950 via-indigo-900 to-violet-800 px-5 py-8 sm:p-10">
@@ -149,7 +153,7 @@ export function AppDetailsView({ app, installedApps, onBack, onTry, onOpenApp, o
               </div>;
             })}
           </dl>
-          {forms.map(form => <AppDetailsEntry key={form.id} title={form.title} disabled={unavailable || !enabled || operationBusy || Boolean(form.permission && !app.grants?.includes(form.permission))} aria-expanded={settingsKind === 'form' && formId === form.id} aria-controls={settingsKind === 'form' && formId === form.id ? sidePanelId : undefined} onClick={() => { request.current++; setSkill(null); setFormId(form.id); setSettingsKind('form'); }} />)}
+          {forms.filter(form => !browser || form.id !== 'connection').map(form => <AppDetailsEntry key={form.id} title={form.title} disabled={unavailable || !enabled || operationBusy || Boolean(form.permission && !app.grants?.includes(form.permission))} aria-expanded={settingsKind === 'form' && formId === form.id} aria-controls={settingsKind === 'form' && formId === form.id ? sidePanelId : undefined} onClick={() => { request.current++; setSkill(null); setFormId(form.id); setSettingsKind('form'); }} />)}
           {settingsPages.map(entry => <AppDetailsEntry key={entry.id} title={entry.title} data-app-setting={entry.id} disabled={operationBusy || Boolean(entry.unavailableReason) || !onOpenApp} description={entry.unavailableReason || undefined} onClick={() => onOpenApp?.(entry.route)} />)}
         </AppDetailsSection>}
         {skills.length > 0 && <AppDetailsSection title="技能" count={skills.length}>
@@ -168,6 +172,7 @@ export function AppDetailsView({ app, installedApps, onBack, onTry, onOpenApp, o
       {managementPage ? <AppManagementPanel key={`${appId}/${managementPage}`} app={app} page={managementPage} onLoadVersions={onLoadVersions} onRollback={onRollback} onDelete={onDelete} onRefresh={onRefresh} onBusyChange={setSettingsBusy}
           onOpenSettings={() => { if (uiEntry) onOpenApp?.(uiEntry.route); else if (app.connectorApp) setSettingsKind('connector'); else if (forms.length) { setFormId(forms[0].id); setSettingsKind('form'); } }} />
         : settingsKind === 'mcp' ? <div ref={setSettingsContainer} className="flex min-h-0 flex-1 flex-col" />
+        : settingsKind === 'form' && browser ? <BrowserConnectionSettings app={app} onBusyChange={setSettingsBusy} onSaved={onRefresh} onClose={() => setSettingsKind(null)} />
         : settingsKind === 'form' && formId ? <AppSettingsForm key={`${appId}/${app.currentVersion}/${formId}`} app={app} settingId={formId} onBusyChange={setSettingsBusy} onSaved={onRefresh} onClose={() => setSettingsKind(null)} />
         : <AppConnectorSettings app={app} panel onChanged={onRefresh} onAuthorize={onAuthorize} onBusyChange={setSettingsBusy} />}
     </AppDetailsSidePanel> : skill && <AppDetailsSidePanel id={sidePanelId} label="技能说明" title={`${skill.title} · SKILL.md`} icon={<BookOpen className="h-4 w-4" />} onClose={() => { request.current++; setSkill(null); }}>
