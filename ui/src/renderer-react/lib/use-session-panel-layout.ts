@@ -3,6 +3,21 @@ import * as React from 'react';
 export const MIN_CONVERSATION_WIDTH = 360;
 export const MIN_PRESENTATION_WIDTH = 320;
 
+const MIN_RESPONSIVE_CONVERSATION_WIDTH = 320;
+const MAX_RESPONSIVE_CONVERSATION_WIDTH = 440;
+const MIN_RESPONSIVE_PRESENTATION_WIDTH = 280;
+const MAX_RESPONSIVE_PRESENTATION_WIDTH = 360;
+
+function getResponsiveMinimums(availableWidth: number) {
+  if (availableWidth <= 0) {
+    return { conversation: MIN_CONVERSATION_WIDTH, presentation: MIN_PRESENTATION_WIDTH };
+  }
+  return {
+    conversation: Math.round(Math.min(MAX_RESPONSIVE_CONVERSATION_WIDTH, Math.max(MIN_RESPONSIVE_CONVERSATION_WIDTH, availableWidth * 0.28))),
+    presentation: Math.round(Math.min(MAX_RESPONSIVE_PRESENTATION_WIDTH, Math.max(MIN_RESPONSIVE_PRESENTATION_WIDTH, availableWidth * 0.22))),
+  };
+}
+
 export type SessionPanelLayout = {
   rightWidth: number;
   rightCollapsed: boolean;
@@ -29,27 +44,44 @@ export function useSessionPanelLayout({ enabled, singlePane = false, layout, onC
     return () => observer.disconnect();
   }, []);
 
+  const minimums = getResponsiveMinimums(availableWidth);
+  const maxSplitWidth = Math.max(minimums.presentation, availableWidth - minimums.conversation);
+  const splitRightWidth = Math.max(minimums.presentation, Math.min(maxSplitWidth, layout.rightWidth));
   const tabbed = enabled && !layout.rightCollapsed && (singlePane || layout.rightExpanded
-    || (availableWidth > 0 && availableWidth - layout.rightWidth < MIN_CONVERSATION_WIDTH));
+    || (availableWidth > 0 && availableWidth - splitRightWidth < minimums.conversation));
   const conversationHidden = tabbed && activeTab === 'presentation';
   const presentationHidden = !enabled || layout.rightCollapsed || (tabbed && activeTab === 'conversation');
-  const rightWidth = presentationHidden ? 0 : tabbed ? availableWidth : layout.rightWidth;
+  const rightWidth = presentationHidden ? 0 : tabbed ? availableWidth : splitRightWidth;
 
   const restoreSplit = () => {
     onChange({
       rightExpanded: false,
-      rightWidth: Math.max(MIN_PRESENTATION_WIDTH, Math.min(layout.rightWidth, availableWidth - MIN_CONVERSATION_WIDTH)),
+      rightWidth: Math.max(minimums.presentation, Math.min(layout.rightWidth, availableWidth - minimums.conversation)),
       // A narrow window cannot fit both panes. Keep the conversation reachable.
-      rightCollapsed: availableWidth < MIN_CONVERSATION_WIDTH + MIN_PRESENTATION_WIDTH,
+      rightCollapsed: availableWidth < minimums.conversation + minimums.presentation,
     });
     selectTab('conversation');
   };
 
   const beginResize = () => {
     const startWidth = rightWidth;
+    const maxWidth = maxSplitWidth;
+    const startsCollapsed = layout.rightCollapsed || startWidth === 0;
     return (delta: number) => {
-      const nextWidth = Math.max(Math.min(MIN_PRESENTATION_WIDTH, availableWidth), Math.min(availableWidth, startWidth - delta));
-      const expanded = availableWidth - nextWidth < MIN_CONVERSATION_WIDTH;
+      if (startsCollapsed) {
+        if (delta >= 0) return;
+        const nextWidth = Math.min(maxWidth, Math.max(minimums.presentation, -delta));
+        onChange({ rightCollapsed: false, rightExpanded: false, rightWidth: nextWidth });
+        selectTab('presentation');
+        return;
+      }
+      const nextWidth = Math.max(minimums.presentation, Math.min(maxWidth, startWidth - delta));
+      if (delta > 0 && nextWidth <= minimums.presentation) {
+        onChange({ rightCollapsed: true, rightExpanded: false, rightWidth: minimums.presentation });
+        selectTab('conversation');
+        return;
+      }
+      const expanded = availableWidth - nextWidth < minimums.conversation;
       // Preserve the last split width so restoring the split is predictable.
       onChange(expanded ? { rightExpanded: true } : { rightExpanded: false, rightWidth: nextWidth });
       selectTab('presentation');

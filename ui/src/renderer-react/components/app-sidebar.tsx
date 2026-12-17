@@ -807,7 +807,7 @@ export function AppSidebar({
         </>
       )}
 
-      <div className={cn("border-t border-sidebar-border py-2.5", collapsed ? "px-2.5" : "px-3")}>
+      <div className={cn("border-t border-sidebar-border py-2.5", collapsed ? "px-2" : "px-3")}>
         {typeof window !== 'undefined' && window.mossWeb ? (
           <div id="moss-web-account-slot" data-collapsed={collapsed}>{webAccountMenu}</div>
         ) : (

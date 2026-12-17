@@ -212,12 +212,29 @@ const LAYOUT_STORAGE_KEY = 'ui.panelLayout.v1';
 const DESKTOP_SIDEBAR_WIDTH = { initial: 224, min: 210 };
 const WEB_SIDEBAR_WIDTH = { initial: 280, min: 272 };
 const MAX_SIDEBAR_WIDTH = 420;
+// Keep collapsed navigation usable while scaling it down on smaller desktop windows.
+const COLLAPSED_SIDEBAR_WIDTH = 'clamp(48px, 3vw, 56px)';
+const COLLAPSED_SIDEBAR_MIN_WIDTH = 48;
+const COLLAPSED_SIDEBAR_MAX_WIDTH = 56;
 const DEFAULT_LAYOUT = {
   rightWidth: 320,
   leftCollapsed: false,
   rightCollapsed: false,
   rightExpanded: false,
 };
+
+function getResponsiveSidebarWidth(viewportWidth: number, webToolbar: boolean) {
+  const base = webToolbar ? WEB_SIDEBAR_WIDTH : DESKTOP_SIDEBAR_WIDTH;
+  const scale = clamp(viewportWidth / 1440, 0.82, 1.12);
+  return {
+    initial: Math.round(base.initial * scale),
+    min: Math.round(base.min * scale),
+  };
+}
+
+function getCollapsedSidebarWidth(viewportWidth: number): number {
+  return clamp(viewportWidth * 0.03, COLLAPSED_SIDEBAR_MIN_WIDTH, COLLAPSED_SIDEBAR_MAX_WIDTH);
+}
 
 function canEditPreviewType(contentType: WorkspacePreviewData['contentType']): boolean {
   return ['markdown', 'html', 'text', 'code', 'diff', 'url', 'unsupported'].includes(contentType);
@@ -368,7 +385,10 @@ export default function App() {
   const [selectedOperationDraftId, setSelectedOperationDraftId] = React.useState<string | null>(null);
   const mobile = document.documentElement.classList.contains('moss-mobile');
   const webToolbar = Boolean(window.mossWeb) && !window.mossDesktopShell?.getPresentation && !mobile;
-  const sidebarWidth = webToolbar ? WEB_SIDEBAR_WIDTH : DESKTOP_SIDEBAR_WIDTH;
+  const [viewportWidth, setViewportWidth] = React.useState(() => window.innerWidth);
+  const compactViewport = viewportWidth < 720;
+  const sidebarWidth = React.useMemo(() => getResponsiveSidebarWidth(viewportWidth, webToolbar), [viewportWidth, webToolbar]);
+  const collapsedSidebarWidth = React.useMemo(() => getCollapsedSidebarWidth(viewportWidth), [viewportWidth]);
   const [showMobileSessions, setShowMobileSessions] = React.useState(mobile);
   const [mobileSearch, setMobileSearch] = React.useState<string | null>(null);
   const searchToggle = React.useRef<HTMLButtonElement>(null);
@@ -418,7 +438,6 @@ export default function App() {
   }, [mobile, setActiveView]);
   const [settingsInitialSection, setSettingsInitialSection] = React.useState<'basic-info' | 'model' | 'permission' | 'agents'>('basic-info');
   const [settingsInitialAppId, setSettingsInitialAppId] = React.useState<string | null>(null);
-  const [compactViewport, setCompactViewport] = React.useState(() => window.innerWidth < 720);
   const [toolFocusTarget, setToolFocusTarget] = React.useState<{
     sessionId: string;
     toolUseId: string;
@@ -485,10 +504,15 @@ export default function App() {
   const effectiveLeftCollapsed = layout.leftCollapsed || compactViewport;
 
   React.useEffect(() => {
-    const updateViewport = () => setCompactViewport(window.innerWidth < 720);
+    const updateViewport = () => setViewportWidth(window.innerWidth);
     window.addEventListener('resize', updateViewport);
     return () => window.removeEventListener('resize', updateViewport);
   }, []);
+
+  React.useEffect(() => {
+    if (effectiveLeftCollapsed) return;
+    setLayout(previous => ({ ...previous, leftWidth: clamp(previous.leftWidth, sidebarWidth.min, MAX_SIDEBAR_WIDTH) }));
+  }, [effectiveLeftCollapsed, sidebarWidth.min]);
 
   React.useEffect(() => {
     let active = true;
@@ -704,8 +728,9 @@ export default function App() {
   const rightCollapsed = !presentation.snapshot?.state.visible;
   const updateSessionPanelLayout = React.useCallback((patch: Partial<SessionPanelLayout>) => {
     if (patch.rightCollapsed) presentation.action({ type: 'close' });
+    else if (patch.rightCollapsed === false && rightCollapsed) presentation.action({ type: 'select', id: presentation.snapshot?.state.activeId || 'workspace' });
     setLayout(previous => ({ ...previous, ...patch }));
-  }, [presentation.action]);
+  }, [presentation.action, presentation.snapshot?.state.activeId, rightCollapsed]);
   const sessionPanel = useSessionPanelLayout({ enabled: activeView === 'chat' && Boolean(activeSessionId), singlePane: mobile, layout: { ...layout, rightCollapsed }, onChange: updateSessionPanelLayout });
   const selectSessionTab = sessionPanel.selectTab;
   React.useLayoutEffect(() => {
@@ -2040,14 +2065,26 @@ export default function App() {
   }, [presentation.action, presentation.snapshot?.state.activeId, rightCollapsed]);
 
   const startResize = React.useCallback((clientX: number) => {
+    if (compactViewport) return;
     const start = layoutRef.current;
-    if (start.leftCollapsed) return;
+    const startsCollapsed = start.leftCollapsed || effectiveLeftCollapsed;
+    const startWidth = startsCollapsed ? collapsedSidebarWidth : start.leftWidth;
 
     document.body.classList.add('layout-resizing');
 
     const onMouseMove = (event: MouseEvent) => {
       const delta = event.clientX - clientX;
-      setLayout((prev) => ({ ...prev, leftWidth: clamp(start.leftWidth + delta, sidebarWidth.min, MAX_SIDEBAR_WIDTH) }));
+      const nextWidth = startWidth + delta;
+      if (startsCollapsed) {
+        if (nextWidth < sidebarWidth.min) return;
+        setLayout(prev => ({ ...prev, leftCollapsed: false, leftWidth: clamp(nextWidth, sidebarWidth.min, MAX_SIDEBAR_WIDTH) }));
+        return;
+      }
+      if (delta < 0 && nextWidth <= sidebarWidth.min) {
+        setLayout(prev => ({ ...prev, leftCollapsed: true }));
+        return;
+      }
+      setLayout(prev => ({ ...prev, leftWidth: clamp(nextWidth, sidebarWidth.min, MAX_SIDEBAR_WIDTH) }));
     };
 
     const onMouseUp = () => {
@@ -2058,7 +2095,7 @@ export default function App() {
 
     window.addEventListener('mousemove', onMouseMove);
     window.addEventListener('mouseup', onMouseUp);
-  }, [sidebarWidth]);
+  }, [collapsedSidebarWidth, compactViewport, effectiveLeftCollapsed, sidebarWidth]);
 
   const handleNewProjectSession = React.useCallback(async (project: Project) => {
     try {
@@ -3586,7 +3623,7 @@ export default function App() {
       <div className={mobile && showMobileSessions ? 'hidden' : 'flex min-h-0 flex-1 overflow-hidden'}>
         {!mobile && <div
           className="relative min-h-0 shrink-0 border-r border-border/70"
-          style={{ width: effectiveLeftCollapsed ? 68 : layout.leftWidth }}
+          style={{ width: effectiveLeftCollapsed ? COLLAPSED_SIDEBAR_WIDTH : layout.leftWidth }}
         >
           <ComputerUseControl />
           <AppSidebar
@@ -3636,16 +3673,24 @@ export default function App() {
             onSearchChange={setSessionSearchQuery}
             onOpenGlobalSearch={() => setGlobalSearchOpen(true)}
           />
-          {!effectiveLeftCollapsed && <div
+          {!mobile && !compactViewport && <div
             role="separator" aria-label="调整左侧栏宽度" aria-orientation="vertical"
-            aria-valuenow={Math.round(layout.leftWidth)} aria-valuemin={sidebarWidth.min} aria-valuemax={MAX_SIDEBAR_WIDTH}
+            aria-valuenow={Math.round(effectiveLeftCollapsed ? collapsedSidebarWidth : layout.leftWidth)} aria-valuemin={Math.round(effectiveLeftCollapsed ? collapsedSidebarWidth : sidebarWidth.min)} aria-valuemax={MAX_SIDEBAR_WIDTH}
             tabIndex={0}
-            className="session-panel-resize-handle absolute inset-y-0 -right-1.5 z-30 hidden w-3 cursor-col-resize focus-visible:outline-none lg:block"
+            className="session-panel-resize-handle absolute inset-y-0 -right-1.5 z-30 hidden w-3 cursor-col-resize focus-visible:outline-none md:block"
             onMouseDown={(event) => { event.preventDefault(); startResize(event.clientX); }}
             onKeyDown={event => {
               if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
               event.preventDefault();
               const delta = event.key === 'ArrowLeft' ? -16 : 16;
+              if (effectiveLeftCollapsed) {
+                if (event.key === 'ArrowRight') setLayout(prev => ({ ...prev, leftCollapsed: false, leftWidth: sidebarWidth.min }));
+                return;
+              }
+              if (event.key === 'ArrowLeft' && layout.leftWidth + delta <= sidebarWidth.min) {
+                setLayout(prev => ({ ...prev, leftCollapsed: true }));
+                return;
+              }
               setLayout(prev => ({ ...prev, leftWidth: clamp(prev.leftWidth + delta, sidebarWidth.min, MAX_SIDEBAR_WIDTH) }));
             }}
           />}
@@ -3662,6 +3707,14 @@ export default function App() {
             onTouchEnd={showMobileChat ? endMobileSwipe : undefined}
             onTouchCancel={() => { swipeStart.current = null; }}>
         <div className={`relative min-h-0 min-w-0 flex-1 overflow-hidden ${sessionPanel.conversationHidden ? 'hidden' : ''}`}>
+          {!mobile && activeView === 'chat' && activeSessionId && rightCollapsed && (
+            <PanelResizeHandle
+              edge="right"
+              onBeginResize={sessionPanel.beginResize}
+              onRestoreSplit={sessionPanel.restoreSplit}
+              width={0}
+            />
+          )}
           {(bootError || permissionNotice) && (
             <div className="pointer-events-none absolute right-4 top-4 z-20 flex max-w-md flex-col items-end gap-2">
               {bootError ? (
