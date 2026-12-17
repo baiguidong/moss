@@ -40,7 +40,7 @@ export function BrowserConnectionEntry({ app, disabled, open, onOpen }: { app: S
     <Globe className="size-5 text-primary" />
     <div className="min-w-0 flex-1 basis-36"><h3 className="text-sm font-semibold">浏览器连接设置</h3>
       <p role="status" className="mt-1 flex flex-wrap items-center gap-2 break-words text-sm text-muted-foreground">
-        {disabled ? '请启用应用并授权' : summary.text || '正在读取…'}
+        {disabled && !open ? '请启用应用并授权' : summary.text || '正在读取…'}
         {!disabled && summary.verified && <span className="inline-flex items-center gap-1 font-medium text-green-700 dark:text-green-400">
           <CheckCircle2 className="size-4" />验证通过</span>}
       </p></div>
@@ -56,6 +56,7 @@ export function BrowserConnectionSettings({ app, onSaved, onClose, onBusyChange 
   const [values, setValues] = React.useState<Fields>({});
   const [info, setInfo] = React.useState<Fields>({});
   const [job, setJob] = React.useState<Fields>({});
+  const pending = React.useRef<AbortController | null>(null);
   const [error, setError] = React.useState('');
   const [busy, setBusy] = React.useState(false);
   const [advanced, setAdvanced] = React.useState(false);
@@ -70,43 +71,62 @@ export function BrowserConnectionSettings({ app, onSaved, onClose, onBusyChange 
       setForm(result); setValues(result.values); setAdvanced(result.values.mode === 'cdp'); refresh();
     }).catch(fail);
     window.addEventListener('focus', refresh);
-    return () => { live = false; window.removeEventListener('focus', refresh); };
+    return () => { live = false; pending.current?.abort(); window.removeEventListener('focus', refresh); };
   }, [client]);
-  React.useEffect(() => {
-    if (!job.id) return;
-    let live = true, timer: ReturnType<typeof setTimeout>;
-    const poll = async () => {
-      try {
-        const result = await client.action('status', { id: job.id });
-        if (!live) return;
-        if (result.error) { setError(result.error); setJob({}); return; }
-        setJob({ id: job.id, ...result });
-        if (result.expires && changed) {
-          timer = setTimeout(() => { setJob({}); setError('验证已过期，请重新验证。'); }, Math.max(0, result.expires - Date.now()));
-        } else if (!result.expires) timer = setTimeout(poll, 500);
-      } catch (cause) { if (live) { fail(cause); setJob({}); } }
-    };
-    void poll();
-    return () => { live = false; clearTimeout(timer); };
-  }, [client, job.id]);
 
   if (!form) return <p className="p-5 text-sm">{error || '正在读取设置…'}</p>;
   const mode = values.mode, current = form.values.mode;
-  const running = !!job.id && !job.expires;
+  const running = !!job.stage;
   const { properties } = settingsFormFields(form.schema, values);
   const input = Object.fromEntries(Object.keys(properties).map(k => [k, values[k] ?? '']));
   const changed = Object.keys(input).some(k => input[k] !== (form.values[k] ?? ''));
+  const switching = mode !== current;
+  const run = async () => {
+    if (pending.current) return;
+    const controller = new AbortController();
+    pending.current = controller;
+    const { signal } = controller;
+    setError(''); setJob({ stage: '正在准备…' }); onBusyChange(true);
+    let id: string | undefined;
+    try {
+      id = (await client.action('start', input)).id;
+      if (!id) throw new Error('无法启动浏览器验证，请重试。');
+      while (!signal.aborted) {
+        const result = await client.action('status', { id });
+        if (signal.aborted) return;
+        if (result.error) throw new Error(result.error);
+        if (result.expires) {
+          if (!changed) {
+            setInfo(previous => ({ ...previous, verified: true }));
+            return;
+          }
+          setJob({ saving: true, stage: switching ? '正在切换到' + title(mode) + '…' : '正在保存设置…' });
+          const saved = await client.action('commit', { id });
+          if (!saved.saved) throw new Error('浏览器设置未保存，请重试。');
+          id = undefined;
+          try { await onSaved(); } finally { onClose(); }
+          return;
+        }
+        setJob({ stage: mode === 'embedded' ? '正在后台验证内置浏览器…' : result.stage || '正在验证连接…', progress: result.progress });
+        await new Promise(resolve => setTimeout(resolve, 500));
+      }
+    } catch (cause) {
+      if (!signal.aborted) fail(cause);
+    } finally {
+      // Discard unused verification results, including late replies after cancellation.
+      if (id) await client.action('cancel', { id }).catch(() => {});
+      pending.current = null;
+      setJob({}); onBusyChange(false);
+    }
+  };
   const update = (patch: Fields) => { setError(''); setJob({}); setValues(v => ({ ...v, ...patch })); };
   const act = async (action: string, payload: Fields = {}) => {
     setBusy(true); setError(''); onBusyChange(true);
     try {
       const result = await client.action(action, payload);
-      if (action === 'start') setJob({ id: result.id, stage: '正在准备' });
-      if (action === 'cancel') setJob({});
       if (result.exported) setGuide(true);
       if (result.certificates) setInfo(previous => ({ ...previous, certificates: result.certificates }));
-      if (result.saved) { await onSaved(); onClose(); }
-    } catch (cause) { fail(cause); if (action === 'commit') setJob({}); }
+    } catch (cause) { fail(cause); }
     finally { setBusy(false); onBusyChange(false); }
   };
   const choice = ({ id, name, note, icon: Icon }: typeof modes[number]) => (
@@ -147,7 +167,7 @@ export function BrowserConnectionSettings({ app, onSaved, onClose, onBusyChange 
               <li>开启右上角的「开发者模式」。</li>
               <li>将下载的 .crx 文件拖到扩展程序管理页。</li>
               <li>如果弹出安装确认，点击「添加扩展程序」。</li>
-              <li>返回这里验证连接，在 Chrome 中允许连接。</li>
+              <li>返回这里点击「{switching ? '切换到日常 Chrome' : changed ? '保存设置' : '验证连接'}」，在 Chrome 中允许连接。</li>
             </ol>
             <p className="my-2 text-xs leading-5 text-muted-foreground">若无法拖入且允许本地安装，解压备用 ZIP，点击「加载已解压的扩展程序」，选择包含 manifest.json 的文件夹并保留它。组织限制安装时请联系管理员。</p>
             <Button size="sm" variant="outline" onClick={() => void act('export', { format: 'zip' })}><Download />下载备用 ZIP</Button>
@@ -177,20 +197,23 @@ export function BrowserConnectionSettings({ app, onSaved, onClose, onBusyChange 
     <footer className="space-y-3 border-t p-4">
       {error && <p role="alert" className="break-words text-destructive">{error}</p>}
       {running && <div role="status" className="flex items-center gap-2"><Loader2 className="size-4 animate-spin" />
-        {mode === 'embedded' ? '正在后台验证内置浏览器…' : job.stage} {job.progress != null && job.progress + '%'}</div>}
-      {!error && !running && (job.expires || (!changed && info.verified)) && (
+        {job.stage} {job.progress != null && job.progress + '%'}</div>}
+      {!error && !running && !changed && info.verified && (
         <div role="status" className="flex items-center gap-2 rounded-md bg-green-500/10 p-3 text-green-800 dark:text-green-300">
           <CheckCircle2 className="size-5 shrink-0" />
-          <span><strong>验证通过</strong> · {title(mode)}{changed ? current === mode ? '，待保存' : '，待切换' : '，正在使用'}</span>
+          <span><strong>验证通过</strong> · {title(mode)}，正在使用</span>
         </div>
       )}
       {job.progress != null && <progress className="w-full accent-primary" max="100" value={job.progress} />}
       <div className="flex flex-wrap justify-end gap-2">
-        <Button variant="outline" disabled={busy} onClick={() => running ? void act('cancel', { id: job.id }) : onClose()}>{running ? '取消验证' : '关闭'}</Button>
-        {!running && (!job.expires || !changed) && <Button disabled={busy} onClick={() => void act('start', input)}>
-          {download ? <Download /> : <RefreshCw />}{download ? '下载并验证' : '验证连接'}</Button>}
-        {changed && <Button disabled={busy || !job.expires} onClick={() => void act('commit', { id: job.id })}>
-          {current === mode ? '保存设置' : '切换到' + title(mode)}</Button>}
+        <Button variant="outline" disabled={busy || job.saving} onClick={() => running ? pending.current?.abort() : onClose()}>
+          {running ? switching ? '取消切换' : '取消验证' : '关闭'}
+        </Button>
+        {!running && <Button disabled={busy} onClick={() => void run()}>
+          {download ? <Download /> : switching ? <ArrowRightLeft /> : <RefreshCw />}
+          {switching ? download ? '下载并切换到独立浏览器' : '切换到' + title(mode)
+            : changed ? '保存设置' : download ? '下载并验证' : '验证连接'}
+        </Button>}
       </div>
     </footer>
   </div>;

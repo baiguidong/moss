@@ -1,6 +1,6 @@
 // Run with Node and a freshly packaged browser-use ZIP.
 import assert from 'node:assert/strict';
-import { mkdtemp, rm, stat } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -22,7 +22,8 @@ mcp.browserConnections = browserConnections({ mcp, bridge: { endpoint: () => 'ht
 for (const method of MCP_METHODS) runtime.registerHostHandler(MCP_PROTOCOL, method, (input, context) => mcp.handle(method, input, context));
 const handlers = new Map();
 registerAppRuntimeIpc({ ipcMain: { handle: (k, v) => handlers.set(k, v) }, getRuntime: () => runtime, getMcpHost: () => mcp });
-const form = (operation, values, version = '0.1.12') => handlers.get('app:settings-form')({}, { appId: 'moss.browser-use', version, settingId: 'connection', operation, values });
+const pinned = JSON.parse(await readFile(new URL('../../packages/app-sdk/src/builtin-apps.json', import.meta.url), 'utf8')).versions['moss.browser-use'];
+const form = (operation, values, version = pinned) => handlers.get('app:settings-form')({}, { appId: 'moss.browser-use', version, settingId: 'connection', operation, values });
 const action = async (action, input) => (await form('browser', { action, input })).values;
 const extensionToken = process.argv.includes('--no-token') ? '' : 'upgrade-fixture';
 try {
@@ -33,14 +34,14 @@ try {
     await form('save', { mode: 'extension', outputDirectory: old.values.outputDirectory, extensionToken }, '0.1.11');
   }
   await installAppArchive(runtime, resolve(process.argv[2]));
-  if (process.argv[3]) await runtime.activateVersion('moss.browser-use', '0.1.12');
+  if (process.argv[3]) await runtime.activateVersion('moss.browser-use', pinned);
   const read = async () => (await form('read')).values;
   const first = await read();
   const initial = process.argv[3] ? 'extension' : 'embedded';
   assert.equal(first.mode, initial);
   const server = () => Object.values(mcp.enabledServers())[0];
   if (process.argv[3]) {
-    assert.match(server().args[0], /0\.1\.12/);
+    assert.ok(server().args[0].split(/[/\\]/).includes(pinned));
     assert.deepEqual((await form('read')).configuredFields, extensionToken ? ['extensionToken'] : []);
     await assert.rejects(form('save', { mode: 'extension', outputDirectory: first.outputDirectory, extensionToken: 'changed' }), /请重新验证/);
     assert.equal(server().env.PLAYWRIGHT_MCP_EXTENSION_TOKEN, extensionToken || undefined);
