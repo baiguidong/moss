@@ -68,7 +68,7 @@ export function createWebApps({ registry, resources, resolveApp, appearance = ()
     if (pending.canceled || (offer && offers.get(input.previewRef) !== offer)) throw new Error('App 页面已关闭，请重新打开。');
     validate(page);
     const scope = createAppUiRequestScope({ getState: () => validate(page), sourceId: 'web-app-' + id,
-      invocation: () => ({ surface: 'app', origin: state.preview ? 'preview' : 'ui', sessionId: state.sessionId, workspace: state.workspace }),
+      invocation: () => ({ surface: 'app', webConnectionId: page.connectionId, origin: state.preview ? 'preview' : 'ui', sessionId: state.sessionId, workspace: state.workspace }),
       send: (method, payload) => registry.publish('web:app-event', { embedId: id, method, payload }) });
     Object.assign(page, { handle, scope }); pages.set(id, page);
     return { ok: true, embedId: id, url: view ? handle.url.split('#')[0] + view.route : handle.url, preload: 'web', app: { id: state.id, name: state.name || state.id, displayName: state.manifest.displayName || state.id, description: state.manifest.description || '' } };

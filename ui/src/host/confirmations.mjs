@@ -35,7 +35,9 @@ export function createHostConfirmations({ broker, ownerId = 'owner', mode = 'des
     const serialized = JSON.stringify(content);
     if (Buffer.byteLength(serialized) > 256 * 1024) throw new Error('确认内容过长，无法完整展示，请缩小操作范围。');
     const contentRevision = createHash('sha256').update(serialized).digest('hex');
-    const originViewId = getHostRequestContext()?.viewId || null;
+    const requestContext = getHostRequestContext();
+    const originViewId = requestContext?.viewId || null;
+    const webRequest = requestContext?.transport === 'web';
     const expiresAt = now() + timeoutMs;
     return new Promise((resolve, reject) => {
       let id;
@@ -68,11 +70,11 @@ export function createHostConfirmations({ broker, ownerId = 'owner', mode = 'des
         signal?.addEventListener('abort', cancel, { once: true });
         if (signal?.aborted) cancel();
         changed();
-        if (mode === 'desktop' && content.disclosure) {
+        if (!webRequest && mode === 'desktop' && content.disclosure) {
           // Structured installation reviews need a bounded, scrollable UI. A
           // native message box grows with every tool and can hide its buttons.
           showRenderer?.();
-        } else if (mode === 'desktop') {
+        } else if (!webRequest && mode === 'desktop') {
           void Promise.resolve().then(() => showNative({ type: 'question', title: item.title,
             message: item.message, detail: item.detail, buttons: [item.cancelLabel, item.confirmLabel],
             defaultId: 0, cancelId: 0, noLink: true,

@@ -39,7 +39,7 @@ function fixture(projectId: string | null = 'project') {
     randomUUID: () => `request-${++requestNumber}`,
     pendingQuestionRequests: pending,
     sessions: new Map([[record.id, record]]),
-    isWebHost: false,
+    isWebHost: false, tunnelWebHostController: null,
     mainWindow: { isDestroyed: () => false },
     readProjectSync: () => project,
     desktopSettings: { permissionMode: 'default' },

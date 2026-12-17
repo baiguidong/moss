@@ -113,6 +113,9 @@ Source: `src/*` contract modules. DTO definitions: [generated types](src/generat
 | moss.operations/v1 / draft.create | operations:propose | title*, summary, channel*, accountId*, accountLabel, target*, content*, attachments, baseVersion, expiresAt, actionRefs*, metadata | backend |  |
 | moss.operations/v1 / draft.list | operations:propose | {} | backend |  |
 | moss.operations/v1 / draft.get | operations:propose | draftId* | backend |  |
+| moss.tunnel/v1 / web.start | tunnel:control | origin* | backend |  |
+| moss.tunnel/v1 / web.stop | tunnel:control | hostId* | backend |  |
+| moss.tunnel/v1 / web.status | tunnel:control | {} | backend |  |
 
 ## Events
 
@@ -126,6 +129,7 @@ Source: `src/*` contract modules. DTO definitions: [generated types](src/generat
 | moss.apps/v1 / authoring.changed | null | { "revision": number } |
 | moss.apps/v1 / operation.changed | apps:read | AuthoringOperation |
 | moss.testing/v1 / target.changed | testing:control | { [key: string]: unknown } |
+| moss.tunnel/v1 / web.changed | tunnel:control | { "hostId": string \| null; "state": "stopped" \| "starting" \| "running" \| "stopping" \| "error"; "port": number \| null; "startedAt": string \| null } |
 
 ## Errors
 

@@ -7,6 +7,30 @@ export const getHostRequestContext = () => requestContext.getStore();
 
 export function createRequestRegistry(electronIpc) {
   const handlers = new Map();
+  const pending = new Map();
+  function dispatch(method, handler, context, args) {
+    const input = args[0];
+    const key = ['agent:send', 'agent:approve-plan', 'agent:reject-plan'].includes(method)
+      ? 'turn:' + String(input?.sessionId || '').trim()
+      : ['agent:answer-question', 'agent:reject-question'].includes(method) ? 'question:' + input?.requestId
+      : method === 'host:confirmations-respond' ? 'confirmation:' + input?.id
+      : method === 'workspace.write-file' ? 'write:' + input?.sessionId : null;
+    if (!key) return handler(context, ...args);
+    const web = context?.transport === 'web';
+    const entry = pending.get(key) || { web, count: 0 };
+    if (entry.count && (entry.web !== web || web || !key.startsWith('turn:'))) {
+      throw new Error('另一项操作正在处理，请等待完成后再试。');
+    }
+    entry.count++;
+    pending.set(key, entry);
+    const release = () => { if (!--entry.count) pending.delete(key); };
+    try {
+      const result = handler(context, ...args);
+      if (result && typeof result.then === 'function') return Promise.resolve(result).finally(release);
+      release();
+      return result;
+    } catch (error) { release(); throw error; }
+  }
   const events = new EventEmitter();
   events.setMaxListeners(100);
   let beginTiming;
@@ -15,9 +39,9 @@ export function createRequestRegistry(electronIpc) {
     handle(method, handler) {
       const invoke = (context, ...args) => requestContext.run(context, () => {
         const finish = beginTiming?.(method);
-        if (!finish) return handler(context, ...args);
+        if (!finish) return dispatch(method, handler, context, args);
         try {
-          const result = handler(context, ...args);
+          const result = dispatch(method, handler, context, args);
           if (result && typeof result.then === 'function') return Promise.resolve(result).finally(finish);
           finish();
           return result;

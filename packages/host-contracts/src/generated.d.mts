@@ -338,6 +338,19 @@ export interface OperationsHostOutputMap {
 }
 export interface OperationsHostEventMap {
 }
+export interface TunnelHostInputMap {
+  "web.start": { "origin": string }
+  "web.stop": { "hostId": string }
+  "web.status": Record<string, never>
+}
+export interface TunnelHostOutputMap {
+  "web.start": { "hostId": string; "port": number; "token": string; "state": "stopped" | "starting" | "running" | "stopping" | "error"; "startedAt": string }
+  "web.stop": { "stopped": boolean }
+  "web.status": { "hostId": string | null; "state": "stopped" | "starting" | "running" | "stopping" | "error"; "port": number | null; "startedAt": string | null }
+}
+export interface TunnelHostEventMap {
+  "web.changed": { "hostId": string | null; "state": "stopped" | "starting" | "running" | "stopping" | "error"; "port": number | null; "startedAt": string | null }
+}
 export interface HostInputMap {
   "moss.tasks/v1": TasksHostInputMap
   "moss.agent-execution/v1": ExecutionHostInputMap
@@ -354,6 +367,7 @@ export interface HostInputMap {
   "moss.notifications/v1": NotificationsHostInputMap
   "moss.testing/v1": TestingHostInputMap
   "moss.operations/v1": OperationsHostInputMap
+  "moss.tunnel/v1": TunnelHostInputMap
 }
 export interface HostOutputMap {
   "moss.tasks/v1": TasksHostOutputMap
@@ -371,6 +385,7 @@ export interface HostOutputMap {
   "moss.notifications/v1": NotificationsHostOutputMap
   "moss.testing/v1": TestingHostOutputMap
   "moss.operations/v1": OperationsHostOutputMap
+  "moss.tunnel/v1": TunnelHostOutputMap
 }
 export interface HostEventMap {
   "moss.tasks/v1": TasksHostEventMap
@@ -388,4 +403,5 @@ export interface HostEventMap {
   "moss.notifications/v1": NotificationsHostEventMap
   "moss.testing/v1": TestingHostEventMap
   "moss.operations/v1": OperationsHostEventMap
+  "moss.tunnel/v1": TunnelHostEventMap
 }

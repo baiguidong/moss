@@ -92,6 +92,7 @@ import { createWebOAuth } from './web/oauth.mjs';
 import { registerTerminalChat } from './apps/app-terminal-chat.mjs';
 import { terminalApps, resolveAppTerminal } from './apps/app-terminal.mjs';
 import { createWebTerminals } from './web/terminal.mjs';
+import { createDesktopTunnel } from './web/desktop-tunnel.mjs';
 import { createOfflineAwareFetch } from './remote-network-fetch.mjs';
 import { registerProcessOutputErrorHandlers } from './process-output.mjs';
 import { closeWindowBeforeQuit } from './desktop-quit.mjs';
@@ -455,9 +456,13 @@ let webServer = null;
 let webTerminals = null;
 let hostConfirmations = null;
 let webOAuth = null;
+function currentWebOAuth() {
+  return isWebHost ? webOAuth : getHostRequestContext()?.transport === 'web' && tunnelWebHostController?.current?.oauth;
+}
 let webResources = null;
 let webApps = null;
 let webInteractions = null;
+let tunnelWebHostController = null;
 if (isWebHost) {
   if (!process.env.MOSS_HOME) throw new Error('Web Host requires a dedicated MOSS_HOME.');
   if (headlessWebHost) {
@@ -733,7 +738,8 @@ let lastRemoteSessionSyncErrorMessage = '';
 
 if (hasSingleInstanceLock) {
   app.on('second-instance', () => {
-    if (appQuitting || !mainWindow || mainWindow.isDestroyed()) return;
+    if (isWebHost || appQuitting || appQuitPending || !app.isReady()) return;
+    if (!mainWindow || mainWindow.isDestroyed()) { if (tunnelWebHostController) createWindow(); return; }
     if (mainWindow.isMinimized()) mainWindow.restore();
     mainWindow.show();
     mainWindow.focus();
@@ -4833,7 +4839,7 @@ async function rejectPendingQuestionRequestsForProject(projectId, message) {
 
 async function requestAskUserQuestion(sessionRecord, input, form, signal = form?.signal) {
   if (signal?.aborted) return form ? {action:'cancel'} : {behavior:'deny',message:'请求已取消。'};
-  if (!isWebHost && (!mainWindow || mainWindow.isDestroyed())) {
+  if (!isWebHost && !tunnelWebHostController?.current && (!mainWindow || mainWindow.isDestroyed())) {
     if (form) return { action: 'cancel' };
     return {
       behavior: 'deny',
@@ -5456,7 +5462,7 @@ function validateAppStorageValue(value) {
 }
 
 function closePublishedAppViews(appId) {
-  webApps?.closeApp(appId);
+  (webApps || tunnelWebHostController?.current?.apps)?.closeApp(appId);
   let standalone = false;
   let embedded = false;
   for (const [key, win] of appWindows.entries()) {
@@ -5570,7 +5576,7 @@ async function openExternalHttpUrl(url) {
 }
 
 function openConnectorAuthorizationUrl(payload, browserMode = 'system') {
-  if (isWebHost) { webOAuth.show(payload.url); return; }
+  if (isWebHost || getHostRequestContext()?.transport === 'web') { currentWebOAuth().show(payload.url); return; }
   if (browserMode === 'moss') {
     emitToRenderer('browser:open', payload);
     return;
@@ -7690,8 +7696,14 @@ function createWindow() {
     }
     void mainWindow.loadFile(rendererHtml, selfTestTarget ? { query: { 'moss-self-test': selfTestTarget.id } } : undefined);
   }
+  mainWindow.on('close', event => {
+    if (!appQuitting && !appQuitPending && tunnelWebHostController?.current) {
+      event.preventDefault();
+      mainWindow.hide();
+    }
+  });
   mainWindow.on('closed', () => {
-    for (const pending of pendingQuestionRequests.values()) {
+    if (!tunnelWebHostController?.current) for (const pending of pendingQuestionRequests.values()) {
       void respondToPendingQuestionRequest(pending, {
         permissionDecision: {
           behavior: 'deny',
@@ -7841,6 +7853,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
   });
   hostConfirmations.register(ipcMain);
   if (isWebHost) {
+    webResources = createWebResources({ maxEntries: 2048 });
     webInteractions = createWebInteractions({ registry: ipcMain });
     webOAuth = createWebOAuth({ publish: emitToRenderer });
     ipcMain.handle('web:oauth-list', () => webOAuth.list());
@@ -7892,25 +7905,38 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     },
     log: (level, message, details) => mossLog(level, 'agent-channel', message, details),
   });
-  const appDialog = isWebHost ? webInteractions.dialog : dialog;
-  const appShell = isWebHost ? {
-    openExternal: url => webInteractions.request('link', { url }),
-    openPath: async file => { const allowed = await webInteractions.request('download', { path: file }); return allowed ? '' : '操作已取消'; },
-    showItemInFolder: file => webInteractions.request('reveal', { path: file }),
-  } : shell;
-  const appPlatformHandlers = createAppPlatformHandlers({
-    web: isWebHost,
-    webCapture: async context => (await webInteractions.request('screen', { title: `${context.appId} 请求截取你的浏览器设备屏幕` }, context))?.[0],
-    ...(isWebHost ? { resolveMediaUrl: async file => { const handle = await webResources.create({ root: path.dirname(file), entryPath: file, ownerId: process.env.MOSS_WEB_OWNER_ID || 'owner' }); return (process.env.MOSS_WEB_ORIGIN ? new URL(handle.url, process.env.MOSS_WEB_ORIGIN).href : handle.url); } } : {}),
-    desktopCapturer,
-    dialog: appDialog,
-    nativeImage,
-    screen,
-    shell: appShell,
-    systemPreferences,
-    allowMediaFile,
-    fetchImpl: enterpriseAccountNetFetch,
-  });
+  function createAppServices({ resources, interactions, origin, web = true }) {
+    const appDialog = web ? interactions.dialog : dialog;
+    const appShell = web ? {
+      openExternal: url => interactions.request('link', { url }),
+      openPath: async file => { const allowed = await interactions.request('download', { path: file }); return allowed ? '' : '操作已取消'; },
+      showItemInFolder: file => interactions.request('reveal', { path: file }),
+    } : shell;
+    const appPlatformHandlers = createAppPlatformHandlers({
+      web: web,
+      webCapture: async context => (await interactions.request('screen', { title: `${context.appId} 请求截取你的浏览器设备屏幕` }, context))?.[0],
+      ...(web ? { resolveMediaUrl: async file => { const handle = await resources.create({ root: path.dirname(file), entryPath: file, ownerId: process.env.MOSS_WEB_OWNER_ID || 'owner' }); return (origin ? new URL(handle.url, origin).href : handle.url); } } : {}),
+      desktopCapturer,
+      dialog: appDialog,
+      nativeImage,
+      screen,
+      shell: appShell,
+      systemPreferences,
+      allowMediaFile,
+      fetchImpl: enterpriseAccountNetFetch,
+    });
+    const local = createLocalAppHostHandlers({ dialog: appDialog, shell: appShell, BrowserWindow, getManagedRuntimeStatus, ensurePython: () => ensureManagedRuntimeOnUse('python'), ...(web ? { preview: async file => { const handle = await resources.create({ root: path.dirname(file), entryPath: file, ownerId: process.env.MOSS_WEB_OWNER_ID || 'owner' }); if (!await interactions.request('link', { title: '打开 App 文件预览', url: (origin ? new URL(handle.url, origin).href : handle.url) })) throw new Error('文件预览已取消。'); } } : {}) });
+    return { appDialog, platform: appPlatformHandlers, local };
+  }
+  const defaultServices = createAppServices({ resources: webResources, interactions: webInteractions,
+    origin: process.env.MOSS_WEB_ORIGIN, web: isWebHost });
+  function servicesFor(context) {
+    if (isWebHost || !context.invocation?.webConnectionId) return defaultServices;
+    const services = tunnelWebHostController?.current?.services;
+    if (!services) throw new Error('内网穿透已关闭。');
+    return services;
+  }
+  const { appDialog } = defaultServices;
   cloudStorageHost = new CloudStorageHost({
     deferInitialize: true,
     directory: path.join(MOSS_HOME, 'cloud-transfers'),
@@ -7994,7 +8020,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
       try {
         return await authenticate(name, config, {
           signal, skipBrowserOpen: true,
-          ...(isWebHost ? { webCallback: { redirectUri: webOAuth.redirectUri, listen: state => webOAuth.listen(state, { label: name, signal }) } } : {}),
+          ...(currentWebOAuth() ? { webCallback: { redirectUri: currentWebOAuth().redirectUri, listen: state => currentWebOAuth().listen(state, { label: name, signal }) } } : {}),
           onWaitingForCallback: (submit) => pendingMcpAuthCallbacks.set(name, { submit, createdAt: Date.now(), sessionId: null, displayName: name }),
           onAuthorizationUrl: (url) => openConnectorAuthorizationUrl({ url, mcpAuth: { serverName: name, displayName: name } }, 'moss'),
         });
@@ -8211,6 +8237,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     nativeAdapterHost: computerUseService,
     nativePublishers: ['moss'],
     beforeAppDeactivation: async appId => {
+      if (appId === 'moss.frp') await tunnelWebHostController?.ownerGone({ appId });
       await appTestingHost.deactivate(appId);
       await appAuthoring?.deactivate(appId);
       appExecutionHost?.deactivate(appId);
@@ -8248,6 +8275,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
       createPlatformProtocolDefinition(),
       createOpenIMProtocolDefinition(),
       createCloudStorageProtocolDefinition(),
+      ...isWebHost ? [] : [contractDefinition('moss.tunnel/v1')],
     ],
     hostHandlers: {
       'moss.operations/v1': createAppOperationDraftHandlers(operationDraftService),
@@ -8271,9 +8299,13 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
         method, (input, context) => appSessionSourceHost.handle(method, input, context),
       ])),
       [TRACE_PROTOCOL]: { status: (_input, context) => appTraceHost.status(context) },
-      ...createLocalAppHostHandlers({ dialog: appDialog, shell: appShell, BrowserWindow, getManagedRuntimeStatus, ensurePython: () => ensureManagedRuntimeOnUse('python'), ...(isWebHost ? { preview: async file => { const handle = await webResources.create({ root: path.dirname(file), entryPath: file, ownerId: process.env.MOSS_WEB_OWNER_ID || 'owner' }); if (!await webInteractions.request('link', { title: '打开 App 文件预览', url: (process.env.MOSS_WEB_ORIGIN ? new URL(handle.url, process.env.MOSS_WEB_ORIGIN).href : handle.url) })) throw new Error('文件预览已取消。'); } } : {}) }),
+      ...Object.fromEntries(Object.entries(defaultServices.local).map(([protocol, handlers]) => [
+        protocol, Object.fromEntries(Object.keys(handlers).map(method => [
+          method, (input, context) => servicesFor(context).local[protocol][method](input, context),
+        ])),
+      ])),
       'moss.session-storage/v1': { 'scopes.pending': (_input, context) => appSessionStorage.pendingScopes(context.appId, context.instanceId) },
-      'moss.artifacts/v1': { 'url.get': (input, context) => appArtifacts.url(input, context) },
+      'moss.artifacts/v1': { 'url.get': (input, context) => (servicesFor(context).artifacts || appArtifacts).url(input, context) },
       [MCP_PROTOCOL]: Object.fromEntries(MCP_METHODS.map(method => [method, (input, context) => appMcpHost.handle(method, input, context)])),
       [MOSS_CLOUD_STORAGE_PROTOCOL]: Object.fromEntries(CLOUD_STORAGE_HOST_METHODS.map(method => [
         method, (input, context) => cloudStorageHost.handle(method, input, context),
@@ -8289,12 +8321,23 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
       ])),
       [MOSS_PLATFORM_PROTOCOL]: Object.fromEntries(PLATFORM_HOST_METHODS.map((method) => [
         method,
-        (input, context) => appPlatformHandlers[method](input, context),
+        (input, context) => servicesFor(context).platform[method](input, context),
       ])),
       [MOSS_OPENIM_PROTOCOL]: Object.fromEntries(OPENIM_HOST_METHODS.map((method) => [
         method,
         (input, context) => handleAppOpenIMRequest(method, input, context),
       ])),
+      ...!isWebHost && { 'moss.tunnel/v1': {
+        'web.start': (input, context) => tunnelWebHostController.start({
+          origin: input.origin, signal: context.signal, assertCurrent: context.assertCurrent,
+          owner: { appId: context.appId, instanceId: context.instanceId, generation: context.generation },
+        }),
+        'web.stop': (input, context) => tunnelWebHostController.stop({
+          hostId: input.hostId,
+          owner: { appId: context.appId, instanceId: context.instanceId, generation: context.generation },
+        }),
+        'web.status': () => tunnelWebHostController.status(),
+      } },
     },
     onEvent: (event) => {
       // Shutdown still emits status events after renderer frames start closing.
@@ -8302,9 +8345,10 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
       if (appQuitting) return;
       if (event.type === 'status' && ['stopping', 'stopped', 'failed', 'crashed', 'crash_loop'].includes(event.state)) {
         void appTestingHost.deactivate(event.appId, event.instanceId).catch(error => mossLog('error', 'app-testing', error.message));
+        if (event.appId === 'moss.frp') void tunnelWebHostController?.ownerGone(event).catch(error => mossLog('error', 'tunnel', error.message));
       }
       if (event.type === 'status' && ['stopping', 'stopped', 'failed', 'crashed', 'crash_loop'].includes(event.state)) appExecutionHost?.deactivate(event.appId, 'App Backend 已停止', event.instanceId);
-      webApps?.publishRuntime(event);
+      (webApps || tunnelWebHostController?.current?.apps)?.publishRuntime(event);
       emitToRenderer('app:runtime-event', event);
       if (!appRuntimeRestorePending && shouldRefreshAppCatalogForRuntimeEvent(event)) {
         void emitAppsChanged({ action: 'runtime', appId: event.appId, instanceId: event.instanceId });
@@ -8360,14 +8404,14 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     },
   });
   appRuntime.setAppToolBridge(appMcpHost);
-  if (isWebHost) {
-    webResources = createWebResources({ maxEntries: 2048 });
-    webApps = createWebApps({ registry: ipcMain, resources: webResources, assertWorkAllowed: assertUpdateWorkAllowed,
+  function createApps(registry, resources) {
+    return createWebApps({ registry, resources, assertWorkAllowed: assertUpdateWorkAllowed,
       appearance: () => desktopSettings.appearance, listVersions: listAppVersions,
       resolveApp: ({ name, sessionId, workspace }) => {
         const stored = listAllStoredApps().find(app => app.name === name || app.id === name);
         if (!stored) throw new Error('找不到 App。');
         const entry = getPublishedApp(stored.id || name), id = entry.id || entry.name;
+        if (!isWebHost && id === 'moss.frp') throw new Error('请在本机管理内网穿透。');
         requireEnabledAppForLaunch({ runtime: appRuntime, appId: id });
         return { ...entry, id, runtime: appRuntime, entryPath: entry.filePath || entry.entryPath,
           sessionId, workspace: sessionId ? getSessionRecord(sessionId).workspace : workspace,
@@ -8391,6 +8435,9 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
         return { ok: true };
       },
     });
+  }
+  if (isWebHost) {
+    webApps = createApps(ipcMain, webResources);
   }
   const previewRoot = path.join(MOSS_HOME, 'app-authoring-previews');
   appAuthoring = await createAppAuthoringHost({
@@ -8873,6 +8920,44 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     getWindow: () => mainWindow,
   });
 
+  const resolvePreviewResource = async file => {
+    if (file.metadata?.remote) {
+      const reference = parseRemoteWorkspaceUrl(file.metadata.remoteContentUrl);
+      const record = getSessionRecord(reference.sessionId);
+      return { entryPath: reference.filePath.replace(/^\/+/, ''), read: relative => fetchRemoteWorkspaceProtocolContent(record, relative, new Request('https://preview.invalid')) };
+    }
+    const target = await fsp.realpath(file.path);
+    const record = file.metadata?.sessionId ? getSessionRecord(file.metadata.sessionId) : null;
+    const workspace = record?.workspace ? await fsp.realpath(record.workspace) : null;
+    const relative = workspace ? path.relative(workspace, target) : '..';
+    return { root: workspace && relative !== '..' && !relative.startsWith('..' + path.sep) && !path.isAbsolute(relative) ? workspace : path.dirname(target), entryPath: target };
+  };
+  const webSnapshot = async () => ({ confirmations: hostConfirmations.snapshot(), questions: [...pendingQuestionRequests.values()].map(publicPendingQuestion) });
+  if (!isWebHost) tunnelWebHostController = createDesktopTunnel({
+    registry: ipcMain, home: MOSS_HOME, rendererRoot: path.dirname(rendererHtml), createApps,
+    resolveLaunch: resolveTerminalLaunch, assertWorkAllowed: assertUpdateWorkAllowed,
+    resolvePreviewResource, snapshot: webSnapshot,
+    createAppServices: options => {
+      const artifacts = createAppArtifactUrls({ sessionStorage: appSessionStorage, web: true,
+        webOwnerId: 'owner', getWebResources: () => options.resources });
+      return { ...createAppServices(options), artifacts, close: () => artifacts.close() };
+    },
+    createBrowser: emit => {
+      const partition = 'moss-tunnel-' + randomUUID();
+      const manager = createBrowserViewManager({
+        createView: options => new BrowserWindow({ ...options, show: false, useContentSize: true,
+          webPreferences: { ...options.webPreferences, partition, offscreen: true } }),
+        getWindow: () => null, emit,
+      });
+      return { ...createWebBrowser(manager, getSessionRecord), close: () => manager.disposeAll() };
+    },
+    publish: (state, owner) => {
+      if (!owner || !appRuntime || appQuitting) return;
+      void appRuntime.publishHostEvent(owner.appId, owner.instanceId, 'moss.tunnel/v1', 'web.changed', state,
+        { onlyIfRunning: true }).catch(() => {});
+    },
+  });
+
   agentTeamsService = createAgentTeamsService({
     mossHome: MOSS_HOME,
     getSessionRecords: () => sessions.values(),
@@ -8934,20 +9019,9 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
       },
       registry: ipcMain, home: MOSS_HOME, rendererRoot: path.dirname(rendererHtml), overrides, oauth: webOAuth, resources: webResources, apps: webApps,
       onDisconnect: connectionId => webTerminals?.disconnect(connectionId),
-      resolvePreviewResource: async file => {
-        if (file.metadata?.remote) {
-          const reference = parseRemoteWorkspaceUrl(file.metadata.remoteContentUrl);
-          const record = getSessionRecord(reference.sessionId);
-          return { entryPath: reference.filePath.replace(/^\/+/, ''), read: relative => fetchRemoteWorkspaceProtocolContent(record, relative, new Request('https://preview.invalid')) };
-        }
-        const target = await fsp.realpath(file.path);
-        const record = file.metadata?.sessionId ? getSessionRecord(file.metadata.sessionId) : null;
-        const workspace = record?.workspace ? await fsp.realpath(record.workspace) : null;
-        const relative = workspace ? path.relative(workspace, target) : '..';
-        return { root: workspace && relative !== '..' && !relative.startsWith('..' + path.sep) && !path.isAbsolute(relative) ? workspace : path.dirname(target), entryPath: target };
-      },
+      resolvePreviewResource,
       getBlockers: () => [...getInstallBlockers(), ...(webOAuth?.list().some(entry => ['preparing', 'waiting', 'received'].includes(entry.status)) ? ['账号授权'] : []), ...(pendingQuestionRequests.size || hostConfirmations.snapshot().requests.length ? ['待确认请求'] : []), ...(webTerminals?.activeCount() ? ['运行中的终端'] : [])],
-      snapshot: async () => ({ confirmations: hostConfirmations.snapshot(), questions: [...pendingQuestionRequests.values()].map(publicPendingQuestion) }),
+      snapshot: webSnapshot,
     });
     console.log(`[moss-web] Ready on ${webServer.address.address}:${webServer.address.port}`);
     if (webServer.auth.mode === 'token') console.log(`[moss-web] Access token file: ${webServer.auth.tokenPath}`);
@@ -9055,7 +9129,8 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
 
   app.on('activate', () => {
     if (isWebHost || appQuitting || appQuitPending) return;
-    if (BrowserWindow.getAllWindows().length === 0) {
+    if (mainWindow && !mainWindow.isDestroyed()) { mainWindow.show(); mainWindow.focus(); return; }
+    if (!mainWindow || mainWindow.isDestroyed()) {
       createWindow();
       mossLog('info', 'app', 'Main window recreated on activate');
     }
@@ -9080,6 +9155,7 @@ function getInstallBlockers() {
     isSessionBusyForRenderer(record) || Object.values(record.runtime?.getAppState?.()?.tasks || {}).some(task => task?.status === 'running')
   )) blockers.push('会话或后台任务');
   if (records.some(hasActiveAgentTeam)) blockers.push('Agent Team');
+  if (tunnelWebHostController?.current) blockers.push('内网穿透');
   if (terminalManager?.hasOpenTerminals()) blockers.push('终端窗口');
   if (activeAppUpdateOperations || appRuntime?.supervisor?.listStatuses().some(status =>
     status.pendingActions || status.pendingHostRequests || status.pendingHostEvents || status.activeWork)) blockers.push('App 操作');
@@ -9112,6 +9188,7 @@ function shutdownDesktop() {
     await attempt(() => appRuntimeRestoreController?.abort());
     await attempt(() => stopMossCronScheduler());
     await attempt(() => localTranscriptSync.dispose());
+    await attempt(() => tunnelWebHostController?.stop());
     await attempt(() => webTerminals?.close());
     await attempt(() => webInteractions?.close());
     await attempt(() => webApps?.close());
@@ -9148,6 +9225,7 @@ function shutdownDesktop() {
     await attempt(async () => { await appRuntime?.shutdown(); appRuntime = null; });
     await attempt(() => appArtifacts.close());
     void fsp.rm(REMOTE_PREVIEW_CACHE_DIR, { recursive: true, force: true }).catch(() => {});
+    await attempt(() => tunnelWebHostController?.shutdown());
     await attempt(() => webServer?.close());
     if (errors.length) throw new Error(`退出准备未完成：${errors.map(error => error?.message || String(error)).join('；')}`);
     appShutdownComplete = true;
@@ -9158,6 +9236,7 @@ function shutdownDesktop() {
 app.on('window-all-closed', () => {
   if (isWebHost || appQuitting || appQuitPending) return;
   if (selfTestTarget) { app.quit(); return; }
+  if (tunnelWebHostController?.current) return;
   void computerUseService.stop('window-closed').catch(() => {});
   if (process.platform !== 'darwin') {
     app.quit();
@@ -9395,7 +9474,7 @@ async function confirmRemoteDirectCertificateChange({
     cancelId: 0,
     noLink: true,
   };
-  const result = isTunnelHost ? await dialog.showMessageBox(options) : await hostConfirmations.dialog.showMessageBox(options);
+  const result = (isTunnelHost || (!isWebHost && getHostRequestContext()?.transport === 'web')) ? await dialog.showMessageBox(options) : await hostConfirmations.dialog.showMessageBox(options);
   return result.response === 1;
 }
 
@@ -9639,7 +9718,7 @@ async function authenticateMcpServerByName(name, { sessionId = null } = {}) {
 
   const configuredAuthUrl = connectorServer ? getConnectorProviderAuthUrl(connectorServer) : '';
   if (connectorServer && configuredAuthUrl) {
-    if (isWebHost) throw new Error('此连接器需要专用浏览器登录并读取登录状态，请使用连接器的 API Key 配置；标准 MCP OAuth 可在 WebUI 中授权。');
+    if (isWebHost || getHostRequestContext()?.transport === 'web') throw new Error('此连接器需要专用浏览器登录并读取登录状态，请使用连接器的 API Key 配置；标准 MCP OAuth 可在 WebUI 中授权。');
     const configuredAuthContext = getConnectorProviderAuthContext(connectorServer);
     const { browserMode, ...captureContext } = configuredAuthContext || {};
     openConnectorAuthorizationUrl({
@@ -9697,7 +9776,7 @@ async function authenticateMcpServerByName(name, { sessionId = null } = {}) {
   let authorizationUrlOpened = false;
   try {
     authResult = await authenticateDesktopMcpServer(serverName, serverConfig, {
-      ...(isWebHost ? { webCallback: { redirectUri: webOAuth.redirectUri, listen: state => webOAuth.listen(state, { label: connectorServer?.connectorName || serverName }) } } : {}),
+      ...(currentWebOAuth() ? { webCallback: { redirectUri: currentWebOAuth().redirectUri, listen: state => currentWebOAuth().listen(state, { label: connectorServer?.connectorName || serverName }) } } : {}),
       onWaitingForCallback: (submit) => {
         pendingMcpAuthCallbacks.set(serverName, {
           submit,

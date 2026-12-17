@@ -6,6 +6,7 @@ import os from 'node:os';
 import http from 'node:http';
 import { randomUUID } from 'node:crypto';
 import { WebSocket } from 'ws';
+import { createDesktopTunnel } from '../src/web/desktop-tunnel.mjs';
 import { startWebServer } from '../src/web/server.mjs';
 import { createRequestRegistry } from '../src/host/request-registry.mjs';
 import { createOperationStore } from '../src/web/operation-store.mjs';
@@ -300,4 +301,51 @@ test('Web Host routes Moss login according to the workspace authentication mode'
     assert.equal(opens, canOpen ? 1 : 0);
     ws.terminate();
   }
+});
+
+test('desktop tunnel shares live sessions and keeps accepted work across restart', { timeout: 10000 }, async t => {
+  const home = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-tunnel-'));
+  const registry = createRequestRegistry();
+  const owner = { appId: 'moss.frp', instanceId: 'test' };
+  const origin = 'https://example.test';
+  const settings = { enterpriseAccountAccessToken: 'secret', enterpriseAccount: { userPassword: 'secret' }, runtimeModel: { apiKey: 'secret' } };
+  const turn = Promise.withResolvers();
+  const accepted = Promise.withResolvers();
+  let count = 0;
+  registry.handle('agent:get-settings', () => settings);
+  registry.handle('agent:send', async () => { count++; accepted.resolve(); return turn.promise; });
+  registry.handle('agent:get-session', () => ({ id: 'one', history: [], busy: true }));
+  const host = createDesktopTunnel({ home, registry, rendererRoot: home, assertWorkAllowed() {},
+    createApps: () => ({ handlers: [], close() {}, disconnect() {} }), createBrowser: () => null });
+  t.after(async () => { turn.resolve(); await host.shutdown(); await fs.rm(home, { recursive: true, force: true }); });
+  const connect = async (info, previous) => {
+    const url = 'http://127.0.0.1:' + info.port;
+    if (previous) assert.equal((await (await fetch(url + '/api/auth', { headers: { Cookie: previous } })).json()).authenticated, false);
+    const response = await fetch(url + '/api/login', { method: 'POST', headers: { Origin: origin }, body: JSON.stringify({ token: info.token }) });
+    const cookie = response.headers.get('set-cookie').split(';')[0];
+    const ws = new WebSocket(url.replace('http:', 'ws:') + '/api/ws', { headers: { Origin: origin, Cookie: cookie } });
+    const next = mailbox(ws);
+    await new Promise((resolve, reject) => { ws.once('open', resolve); ws.once('error', reject); });
+    ws.send(stringifyWire({ type: 'hello', version: 1 }));
+    await next(message => message.type === 'ready');
+    const invoke = req => { ws.send(stringifyWire(req)); return next(msg => msg.id === req.id); };
+    return { invoke, next, ws, cookie };
+  };
+  const first = await connect(await host.start({ origin, owner }));
+  const session = { sessionId: 'one' };
+  assert.equal((await first.invoke(request('agent:get-session', session))).value.busy, true);
+  registry.publish('agent:settings-changed', settings);
+  assert.doesNotMatch(JSON.stringify(await first.next()), /secret/);
+  assert.doesNotMatch(JSON.stringify(await first.invoke(request('agent:get-settings'))), /secret/);
+  assert.equal(settings.enterpriseAccountAccessToken, 'secret');
+  assert.equal((await first.invoke(request('app:update-instance', { appId: 'moss.frp' }))).ok, false);
+  const send = request('agent:send', session);
+  first.ws.send(stringifyWire(send));
+  await accepted.promise;
+  await assert.rejects(registry.invoke('agent:send', {}, session), /正在处理/);
+  await host.stop();
+  const second = await connect(await host.start({ origin, owner }), first.cookie);
+  turn.resolve({ done: true });
+  assert.deepEqual((await second.invoke(send)).value, { done: true });
+  assert.equal(count, 1);
 });

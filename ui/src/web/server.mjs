@@ -1,3 +1,4 @@
+import { assertTunnelAccess, tunnelSettings, tunnelEventVisible } from './tunnel-access.mjs';
 import http from 'node:http';
 import { runWithHostRequestContext } from '../host/request-registry.mjs';
 import fs from 'node:fs';
@@ -44,9 +45,10 @@ async function readJson(req) {
   return JSON.parse(body || '{}');
 }
 
-export async function startWebServer({ registry, home, rendererRoot, browser, env = process.env, overrides = new Map(), snapshot = async () => ({}), oauth, apps, onDisconnect, onServerLogin, resources: providedResources, resolvePreviewResource, getBlockers = () => [], restoreState, onDrain, onResume }) {
+export async function startWebServer({ registry, home, rendererRoot, browser, env = process.env, overrides = new Map(), snapshot = async () => ({}), oauth, apps, onDisconnect, onServerLogin, resources: providedResources, resolvePreviewResource, getBlockers = () => [], restoreState, onDrain, onResume, sharedOperations }) {
   restoreState ||= createRestoreState(env);
   const tunnelMode = env.MOSS_WEB_TUNNEL_MODE === '1';
+  const embedded = Boolean(sharedOperations);
   const auth = createWebAuth({ home, env, onServerLogin });
   const accountMode = getServerAccountMode({ mode: auth.mode, tunnelMode });
   await fsp.mkdir(path.join(home, 'web'), { recursive: true, mode: 0o700 });
@@ -66,12 +68,12 @@ export async function startWebServer({ registry, home, rendererRoot, browser, en
   for (const [method, handler] of ports.handlers) overrides.set(method, handler);
   for (const [method, handler] of browser?.handlers || []) overrides.set(method, handler);
   const capabilities = createHostCapabilities({ mode: 'web', nativeBrowser: Boolean(browser), confirmations: registry.has('host:confirmations-list'),
-    remoteOAuth: Boolean(oauth?.enabled), previewWindows: true, embeddedApps: Boolean(apps), portPreview: ports.enabled, appInstallation: registry.has('host:confirmations-list') && registry.has('app:install-archive') });
+    remoteOAuth: Boolean(oauth?.enabled), previewWindows: true, embeddedApps: Boolean(apps), portPreview: ports.enabled, appInstallation: !embedded && registry.has('host:confirmations-list') && registry.has('app:install-archive') });
   const resources = providedResources || createWebResources({ env });
   const previews = createWebPreviews({ registry, resources, resolveResource: resolvePreviewResource });
   for (const [method, handler] of previews.handlers) overrides.set(method, handler);
   const fileBrowser = createFileBrowser();
-  const operations = createOperationStore(path.join(home, 'web', 'requests.sqlite'));
+  const operations = sharedOperations || createOperationStore(path.join(home, 'web', 'requests.sqlite'));
   const epoch = randomUUID();
   let sequence = 0;
   let eventBytes = 0;
@@ -97,6 +99,8 @@ export async function startWebServer({ registry, home, rendererRoot, browser, en
     ws.send(stringifyWire(value));
   };
   const unsubscribe = registry.subscribe((method, payload) => {
+    if (embedded && !tunnelEventVisible(method, payload)) return;
+    if (embedded && method === 'agent:settings-changed') payload = tunnelSettings(payload);
     const event = { type: 'event', epoch, sequence: ++sequence, method, payload };
     const size = stringifyWire(event).length;
     history.push({ event, size }); eventBytes += size;
@@ -322,6 +326,7 @@ export async function startWebServer({ registry, home, rendererRoot, browser, en
             if (!ws.initialized || request.type !== 'request' || typeof request.method !== 'string' || !Array.isArray(request.args) || request.args.length > 4) throw new Error('请求格式无效。');
             const { method, args } = request;
             if (!allowed.has(method) && !overrides.has(method)) throw new Error('这项功能需要桌面客户端，当前 Web Host 尚未提供。');
+            if (embedded) assertTunnelAccess(method, args);
             if (method === 'agent:remote-authenticate') {
               if (accountMode === 'web-session') throw new Error('当前 WebUI 已使用 Moss 账号登录。');
               if (accountMode === 'web-token' && !capabilities.features.remoteOAuth) throw new Error('此 Host 尚未配置公开 HTTPS 登录回调。');
@@ -339,7 +344,10 @@ export async function startWebServer({ registry, home, rendererRoot, browser, en
               if (key) activeOperations.add(key);
               try {
                 if (method === 'host:capabilities') return capabilities;
-                return await (overrides.has(method) ? runWithHostRequestContext(context, () => overrides.get(method)(context, ...args)) : registry.invoke(method, context, ...args));
+                const value = await (overrides.has(method) ? runWithHostRequestContext(context, () => overrides.get(method)(context, ...args)) : registry.invoke(method, context, ...args));
+                if (embedded && ['agent:get-settings', 'agent:update-settings', 'agent:remote-authenticate', 'agent:probe-web-search'].includes(method) && value) return tunnelSettings(value);
+                if (embedded && method === 'agent:get-status') return { ...value, hostMode: 'web', capabilities };
+                return value;
               } finally { if (key) activeOperations.delete(key); }
             });
             } finally { activeRequests--; }
@@ -361,15 +369,27 @@ export async function startWebServer({ registry, home, rendererRoot, browser, en
       });
     } catch { socket.destroy(); }
   });
-  await new Promise((resolve, reject) => { server.once('error', reject); server.listen(Number(env.MOSS_WEB_PORT || 43128), env.MOSS_WEB_HOST || '127.0.0.1', resolve); });
+  function release() {
+    unsubscribe(); ports.close(); previews.close(); resources.close();
+    for (const ws of connections) ws.terminate();
+    wss.close();
+  }
+  try {
+    await new Promise((resolve, reject) => { server.once('error', reject); server.listen(Number(env.MOSS_WEB_PORT || 43128), env.MOSS_WEB_HOST || '127.0.0.1', resolve); });
+  } catch (error) {
+    release();
+    if (!sharedOperations) await operations.close();
+    throw error;
+  }
   return {
     address: server.address(), auth, assertWorkAllowed: () => lifecycle.assertWorkAllowed(),
     async close() {
-      unsubscribe(); ports.close(); previews.close(); resources.close();
-      for (const ws of connections) ws.terminate();
-      await new Promise(resolve => server.close(resolve));
-      wss.close();
-      await operations.close();
+      release();
+      await new Promise(resolve => {
+        server.close(resolve);
+        if (embedded) server.closeAllConnections();
+      });
+      if (!sharedOperations) await operations.close();
     },
   };
 }

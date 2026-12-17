@@ -11,7 +11,7 @@ export function createAuthoringPreview({ root, getRuntime, nodeExecutable, openW
     const host = getRuntime().hostCapabilities
     const clean = definition => Object.fromEntries(Object.entries(definition).filter(([, value]) => value != null))
     const members = entries => Object.fromEntries([...entries].map(([name, definition]) => [name, clean(definition)]))
-    const protocols = [...host.protocols.values()].filter(protocol => protocol.protocol !== 'moss.host/v1').map(protocol => ({
+    const protocols = [...host.protocols.values()].filter(protocol => !['moss.host/v1', 'moss.tunnel/v1'].includes(protocol.protocol)).map(protocol => ({
       ...clean(protocol), methods: members(protocol.methods), events: members(protocol.events),
     }))
     let runtime, window, closed = false
@@ -32,6 +32,7 @@ export function createAuthoringPreview({ root, getRuntime, nodeExecutable, openW
       // Built-in handlers capture the new runtime's identity and state. Copy
       // only additional Desktop handlers, never handlers from the parent runtime.
       for (const [protocol, methods] of host.handlers) {
+        if (protocol === 'moss.tunnel/v1') continue
         for (const [name, handler] of methods) {
           if (!runtime.hostCapabilities.handlers.get(protocol)?.has(name)) runtime.registerHostHandler(protocol, name, handler)
         }

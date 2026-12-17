@@ -34,7 +34,7 @@ function fixture(extra: Record<string, any> = {}) {
     appArtifacts: { close: async () => { calls.push('artifacts-close'); } },
     fsp: { rm: async () => {} }, REMOTE_PREVIEW_CACHE_DIR: '/test-only',
     webTerminals: null, webInteractions: null, webApps: null, webOAuth: null,
-    hostConfirmations: null, webServer: null, ...extra,
+    hostConfirmations: null, webServer: null, tunnelWebHostController: null, ...extra,
   };
   const shutdown = runInNewContext(`${body}\nshutdownDesktop`, context);
   return { shutdown, context, calls };
@@ -124,7 +124,7 @@ test('Windows installation blockers include queued work, teams, terminals, App b
     sessions: new Map([['session', { busy: true }]]), subAgentSessions: new Map(),
     sessionPromptQueues: new Map(), sessionSendQueues: new Map(), projectCoordinatorTaskRuns: new Map(),
     isSessionBusyForRenderer: (record: any) => record.busy, hasActiveAgentTeam: () => true,
-    terminalManager: { hasOpenTerminals: () => true }, activeAppUpdateOperations: 0,
+    tunnelWebHostController: null, terminalManager: { hasOpenTerminals: () => true }, activeAppUpdateOperations: 0,
     appTestingHost: { isRunning: () => false },
     computerUseService: { owner: null, inFlight: false },
     appRuntime: { supervisor: { listStatuses: () => [{ activeWork: 1 }] } }, managedRuntimeInstallPromise: Promise.resolve(),

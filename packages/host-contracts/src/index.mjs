@@ -5,10 +5,11 @@ import { hostContracts } from './host.mjs'
 import { appsContracts } from './apps.mjs'
 import { settingsContracts } from './settings.mjs'
 import { testingContracts } from './testing.mjs'
+import { tunnelContracts } from './tunnel.mjs'
 export { authoringLimits } from './apps.mjs'
 export { platformLimits } from './local.mjs'
 import { executionContracts } from './execution.mjs'
 import { mcpContracts } from './mcp.mjs'
 export { executionLimits } from './execution.mjs'
 export { mcpLimits } from './mcp.mjs'
-export const contracts = { ...executionContracts, ...mcpContracts, ...localContracts, ...cloudContracts, ...hostContracts, ...appsContracts, ...settingsContracts, ...testingContracts, ...operationsContracts }
+export const contracts = { ...executionContracts, ...mcpContracts, ...localContracts, ...cloudContracts, ...hostContracts, ...appsContracts, ...settingsContracts, ...testingContracts, ...operationsContracts, ...tunnelContracts }
