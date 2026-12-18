@@ -1,13 +1,27 @@
-# Moss 单用户 WebUI
+# Moss WebUI 与手机端
 
-同一份 React 界面通过 IPC 服务 Desktop，通过 HTTP/WebSocket 服务浏览器。Web 镜像运行完整的 Moss Host，Agent 和工具在容器内使用本地模式执行。Moss Server 可作为认证中心；本次不新增或删减 Server 的会话能力。
+用电脑或手机浏览器打开 Moss，继续处理云电脑上的项目。消息、文件预览和终端都在浏览器里，任务在云电脑上运行。
 
-本目录提供独立单用户部署；同一镜像也提供统一云电脑门户，通过 [Server 部署](../server/README.md) 为每个账号自动创建并长期保留一个容器。系统盘灾难恢复与跨节点调度另行安排。
+<p align="center">
+  <img src="../../docs/images/moss-webui.webp" width="77%" alt="WebUI 会话和销售演示文稿预览">
+  <img src="../../docs/images/moss-mobile.webp" width="20%" alt="手机端会话列表">
+</p>
 
-正式版优先使用 GitHub Release 的 `install-moss-server.sh`。它固定 Server、
-WebUI 和 runtime 到同一个版本并默认启动云电脑门户。登录页提供同版本 Mac 和
-Windows 桌面安装包的下载链接。下面的独立构建用于单独测试 WebUI；它不会生成
-配套的 runtime 镜像。
+## 如何开始
+
+| 使用场景 | 操作 |
+| --- | --- |
+| 已有团队账号 | 用浏览器打开管理员提供的 HTTPS 地址，用团队账号登录。首次登录会创建个人云电脑。 |
+| 从桌面切到手机 | 桌面端选择「我的云电脑」，在手机浏览器用同一账号登录。打开会话列表就能继续上次的工作。 |
+| 为团队搭建服务 | 按 [Moss Server 安装指南](../server/README.md#正式版一键安装) 安装。正式版默认包含云电脑门户，桌面端和浏览器共用团队账号。 |
+| 个人独立部署 | 使用 [单用户离线包](#独立离线部署)。默认通过本机端口和访问密钥登录，可单独配置外部访问。 |
+
+桌面端「此电脑」的项目文件保存在本机。需要从其他设备访问这台电脑时，可在桌面应用市场安装 FRP，配置访问权限并保持本机在线。
+
+[团队部署](#随-moss-server-一键部署) · [运行与数据](#运行与数据) · [能力范围](#当前能力边界) · [环境快照](#环境快照与独立运行)
+
+<details>
+<summary>维护者指南 · 构建和发布 WebUI 镜像</summary>
 
 ## GitHub CLI 构建与发布（Linux AMD64）
 
@@ -32,16 +46,18 @@ gh run download <run-id> --dir artifacts
 
 `release.yml` 的正式版本发布也会调用此构建流程，将 WebUI 包加入完整 Release。独立构建仅发布指定版本；正式稳定版发布才更新 `latest`。Server 与 runtime 的现有构建和会话功能保持原有职责。
 
+</details>
+
 ## 随 Moss Server 一键部署
 
-解压上面的 Server Compose 包，在 Linux AMD64 主机执行：
+新安装优先使用 [正式版安装脚本](../server/README.md#正式版一键安装)，让 Server、WebUI 与运行时保持版本一致。已有配套的 Server Compose 包时，解压后在 Linux AMD64 主机执行以下命令。
 
 ```sh
 cd moss-server
 sudo env MOSS_PUBLIC_HOST=你的服务器IP bash install.sh
 ```
 
-Server 管理界面仍为 `https://服务器IP/admin/`；WebUI 为 `https://服务器IP:8444/`。cloud 模式复用 Server 账号认证，每名用户首次登录创建专属 Linux 容器，后续回到同一容器，项目和聊天不会创建新电脑。
+成员入口为 `https://服务器地址/`，管理入口为 `https://服务器地址/admin/`。旧端口 `:8444` 会重定向到统一入口。每个账号首次登录时创建专属 Linux 容器，以后登录时复用原环境。
 
 使用 `./webui.sh list` 查看环境，`./webui.sh stop <environment-id>` 停止空闲环境，`./webui.sh upgrade <environment-id> <image>` 在保留原容器与 apt 安装的前提下更新 Moss 程序。统一入口的网关持有 Docker socket，个人容器没有该权限。旧 Server 固定用户容器在升级时归档为本地镜像，HOME 卷保留；数据不会自动导入新环境。
 

@@ -1,10 +1,18 @@
-# Moss Server Docker Compose deployment
+# Moss Server 团队部署
 
-This deployment runs the Moss control plane, personal-computer gateway, and HTTPS
-Nginx proxy in containers. Agent execution runs on Desktop or a persistent personal
-cloud computer. Each cloud Worker manages its own Docker Engine. The Web Gateway stores placements and proxies sessions over mutual TLS.
-The deployment also creates the external `moss-integrations` network so managed
-dependencies can use stable container DNS names instead of host IP addresses.
+在自己的 Linux 主机上为团队提供个人云电脑，集中管理成员、模型和企业 App。单台主机可以同时承担管理与计算工作，后续可以按需接入更多 Worker。
+
+[一键安装](#正式版一键安装) · [离线部署](#完全离线安装) · [增加计算节点](#在另一台-docker-主机增加云电脑容量) · [WebUI 与手机端](../webui/README.md)
+
+| 角色 | 安装后从这里开始 |
+| --- | --- |
+| 管理员 | 打开 `https://服务器地址/admin/`，创建成员，配置模型和应用权限。 |
+| 团队成员 | 打开 `https://服务器地址/`，或在桌面端选择「我的云电脑」，用团队账号登录。 |
+| 运维人员 | 访问 `https://服务器地址/readyz` 检查控制服务，正常时返回 `"ready":true`。 |
+
+![Moss 团队部署架构，控制主机与可选的云电脑 Worker](../../docs/images/deployment.svg)
+
+Nginx 提供 HTTPS 入口，Web Gateway 保存用户与节点的对应关系，通过双向 TLS 把会话转发给所属 Worker。每个 Worker 只管理本机 Docker。部署时还会创建外部网络 `moss-integrations`，托管服务可以通过稳定的容器 DNS 名称互相访问。
 
 ## 统一 OIDC 登录
 
@@ -86,7 +94,7 @@ gh run list --workflow build-release.yml
 ./install.sh
 ```
 
-统一入口为 `https://10.0.1.181/`，Server 管理入口为 `/admin/`；旧 `:8444` 入口重定向到统一地址。用户以现有 Server 账号登录，首次创建个人 Linux 容器，后续复用同一容器。一个用户的全部聊天、项目和终端共享环境，退出浏览器不会停止它。Server 仅提供控制平面；旧 `/api/v1/sessions` 和 `/api/v1/cron` 返回 HTTP 410，历史读取改为 `/api/v1/archives/sessions`。
+统一入口为 `https://服务器地址/`，管理入口为 `/admin/`。旧端口 `:8444` 会重定向到统一地址。首次登录时创建个人 Linux 容器，之后复用同一容器。一个用户的聊天、项目和终端共享环境，退出浏览器不会停止它。Server 仅提供控制平面，旧 `/api/v1/sessions` 和 `/api/v1/cron` 返回 HTTP 410，历史读取改为 `/api/v1/archives/sessions`。
 
 Server 安装始终启用多用户 cloud WebUI。升级旧版时，脚本会将旧固定用户 `webui` 容器提交为本地 `moss-legacy-webui:<container-id>` 镜像，记录原 HOME 卷名到 `legacy-webui-backups.tsv`，随后移除旧容器及两个旧代理容器。旧 HOME 卷不会删除。新的多用户环境独立创建，旧数据不会自动导入；需要迁移时先保留备份镜像和 HOME 卷。
 
