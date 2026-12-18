@@ -10,9 +10,10 @@
     "build:hostd": "node scripts/build-hostd.mjs",
     "build:direct": "node scripts/build-direct.mjs",
     "build:renderer": "node scripts/build-renderer.mjs",
+    "build:native-voice": "node scripts/build-native-voice.mjs",
     "runtimes:download": "node scripts/download-runtimes.mjs",
     "runtimes:download:all": "node scripts/download-runtimes.mjs --all",
-    "start": "node scripts/build-hostd.mjs && node scripts/build-direct.mjs && node scripts/build-renderer.mjs && electron .",
+    "start": "node scripts/build-hostd.mjs && node scripts/build-direct.mjs && node scripts/build-renderer.mjs && node scripts/build-native-voice.mjs && electron .",
     "dev": "node scripts/dev.mjs start",
     "dev:renderer": "vite",
     "test": "node scripts/run-tests.mjs",
@@ -202,6 +203,14 @@
         ]
       },
       {
+        "from": "build/native-voice",
+        "to": "native-voice",
+        "filter": [
+          "macos/moss-speech.swift",
+          "windows/voice-input.ps1"
+        ]
+      },
+      {
         "from": "../packages/host-contracts",
         "to": "packages/host-contracts",
         "filter": [
@@ -220,7 +229,8 @@
     "mac": {
       "category": "public.app-category.developer-tools",
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "Moss uses the microphone only when an authorized App requests it.",
+        "NSMicrophoneUsageDescription": "Moss uses the microphone only when you start voice input or authorize an App.",
+        "NSSpeechRecognitionUsageDescription": "Moss uses system speech recognition only when you start voice input.",
         "NSCameraUsageDescription": "Moss uses the camera only when an authorized App requests it.",
         "NSScreenCaptureUsageDescription": "Moss reads windows of applications you authorize for Computer Use.",
         "NSAccessibilityUsageDescription": "Moss controls applications only after you enable Computer Use and authorize the application."

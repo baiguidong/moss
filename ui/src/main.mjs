@@ -97,6 +97,7 @@ import { createOfflineAwareFetch } from './remote-network-fetch.mjs';
 import { registerProcessOutputErrorHandlers } from './process-output.mjs';
 import { closeWindowBeforeQuit } from './desktop-quit.mjs';
 import { createScreenCaptureController } from './screen-capture.mjs';
+import { createNativeVoiceInputController } from './native-voice-input.mjs';
 import { screenCaptureShortcuts } from './shared/screen-capture-shortcuts.mjs';
 const { app, BrowserWindow, WebContentsView, clipboard, desktopCapturer, dialog, nativeImage, nativeTheme, net, screen, session, shell, systemPreferences, Menu, protocol, webContents, powerMonitor, globalShortcut } = electron;
 registerProcessOutputErrorHandlers();
@@ -655,6 +656,10 @@ if (process.env.MOSS_WEB_MODE === '1' || !fs.existsSync(bundledRipgrepPath)) {
 }
 
 let mainWindow = null;
+const nativeVoiceInput = createNativeVoiceInputController({
+  emit: (channel, payload) => emitToRenderer(channel, payload),
+  packaged: app.isPackaged,
+});
 const screenCapture = createScreenCaptureController({
   app,
   BrowserWindow,
@@ -1002,6 +1007,7 @@ app.whenReady().then(() => {
   powerMonitor.on('resume', stallDiagnostics.resume);
 });
 app.once('will-quit', () => { void stallDiagnostics.stop(); });
+app.once('will-quit', () => { nativeVoiceInput.dispose(); });
 app.once('will-quit', () => {
   if (isWebHost || !globalShortcut) return;
   for (const { accelerator } of screenCaptureShortcuts) globalShortcut.unregister(accelerator);
@@ -9292,6 +9298,26 @@ app.on('before-quit', (event) => {
 });
 
 ipcMain.handle('agent:get-status', () => getBootStatus());
+ipcMain.handle('voice-native:status', async () => {
+  if (isWebHost) return { available: false, platform: process.platform, reason: 'web-host' };
+  return nativeVoiceInput.status();
+});
+ipcMain.handle('voice-native:start', async (event, payload = {}) => {
+  if (isWebHost || event.sender !== mainWindow?.webContents) throw new Error('语音输入请求来源无效');
+  if (process.platform === 'darwin' && systemPreferences.askForMediaAccess) {
+    const microphoneAllowed = await systemPreferences.askForMediaAccess('microphone');
+    if (!microphoneAllowed) throw new Error('麦克风权限被拒绝，请在系统设置中允许 Moss 使用麦克风。');
+  }
+  return nativeVoiceInput.start(payload);
+});
+ipcMain.handle('voice-native:stop', (event, { sessionId } = {}) => {
+  if (event.sender !== mainWindow?.webContents) return;
+  nativeVoiceInput.stop(sessionId);
+});
+ipcMain.handle('voice-native:cancel', (event, { sessionId } = {}) => {
+  if (event.sender !== mainWindow?.webContents) return;
+  nativeVoiceInput.cancel(sessionId);
+});
 ipcMain.handle('screen-capture:start', async (event, payload = {}) => {
   if (event.sender !== mainWindow?.webContents) throw new Error('截图请求来源无效');
   return screenCapture.capture(payload);

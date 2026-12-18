@@ -480,6 +480,20 @@ export default function App() {
       : null;
   }, []);
 
+  React.useEffect(() => {
+    const showToast = (event: Event) => {
+      const detail = (event as CustomEvent<{ message?: unknown; severity?: unknown; durationMs?: unknown }>).detail;
+      if (!detail || typeof detail.message !== 'string' || !detail.message.trim()) return;
+      const severity: AppNotificationSeverity = detail.severity === 'error'
+        ? 'error'
+        : detail.severity === 'warning' ? 'warning' : 'info';
+      const durationMs = Number(detail.durationMs);
+      showPermissionNotice(detail.message, severity, Number.isFinite(durationMs) ? durationMs : 5000);
+    };
+    window.addEventListener('moss:toast', showToast);
+    return () => window.removeEventListener('moss:toast', showToast);
+  }, [showPermissionNotice]);
+
   const pushAppNotification = React.useCallback((notification: NewAppNotification) => {
     void window.agentDesktop.notifications.create(notification).catch(() => {
       setAppNotifications((current) => appendAppNotification(current, notification));

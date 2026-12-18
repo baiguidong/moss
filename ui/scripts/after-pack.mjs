@@ -47,6 +47,15 @@ export default async function afterPack(context) {
   buildHostd({ directory: path.join(resourcesDir, 'hostd'), platform, arch, version: context.packager.appInfo.version });
   await requireFile(path.join(resourcesDir, 'cli', 'cli.js'), 'Moss terminal CLI');
   if (platform === 'darwin') {
+    const voiceRoot = path.join(resourcesDir, 'native-voice', 'macos');
+    const voiceSource = path.join(voiceRoot, 'moss-speech.swift');
+    const voiceHelper = path.join(voiceRoot, 'moss-speech');
+    await fsp.mkdir(voiceRoot, { recursive: true });
+    execFileSync('xcrun', [
+      'swiftc', '-O', '-target', `${arch === 'arm64' ? 'arm64' : 'x86_64'}-apple-macosx12.0`,
+      '-framework', 'AVFoundation', '-framework', 'Speech', voiceSource, '-o', voiceHelper,
+    ]);
+    await fsp.chmod(voiceHelper, 0o755);
     const helpersDir = path.resolve(resourcesDir, '../Helpers');
     await fsp.mkdir(helpersDir, { recursive: true });
     execFileSync('xcrun', ['clang', '-arch', arch === 'arm64' ? 'arm64' : 'x86_64',

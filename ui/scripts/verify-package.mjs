@@ -493,6 +493,10 @@ async function main() {
   requireFile(path.join(paths.resourcesDir, 'licenses', 'open-file-viewer.LICENSE'), 'Open File Viewer license');
   requireFile(path.join(paths.resourcesDir, 'cli', 'cli.js'), 'Moss terminal CLI');
   requireFile(path.join(paths.resourcesDir, 'hostd', platform === 'win32' ? 'moss-hostd.exe' : 'moss-hostd'), 'Moss host service');
+  requireFile(
+    path.join(paths.resourcesDir, 'native-voice', platform === 'win32' ? 'windows/voice-input.ps1' : 'macos/moss-speech'),
+    'Native voice helper',
+  );
 
   const ripgrepPath = requireFile(
     path.join(paths.resourcesDir, 'ripgrep', `${arch}-${platform}`, platform === 'win32' ? 'rg.exe' : 'rg'),

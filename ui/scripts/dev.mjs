@@ -205,6 +205,7 @@ async function shutdown(viteProcess) {
 }
 
 async function main() {
+  await import('./build-native-voice.mjs');
   buildHostd();
   await buildElectronDirect();
 
