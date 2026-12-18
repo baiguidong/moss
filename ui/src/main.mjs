@@ -8242,6 +8242,13 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     trustedPublishers,
     nativeAdapterHost: computerUseService,
     nativePublishers: ['moss'],
+    confirmUnsignedNative: ({ displayName, signal }) => hostConfirmations.request({
+      title: '允许未签名桌面控制 App',
+      message: `“${displayName}”请求控制本机桌面`,
+      detail: '该 App 未使用受信任签名。允许后，它可以在当前 Moss 中执行点击、键盘输入和滚动操作。只允许你明确安装和信任的本地 App。',
+      confirmLabel: '允许',
+      cancelLabel: '取消',
+    }, { signal, kind: 'native_app_trust' }),
     beforeAppDeactivation: async appId => {
       if (appId === 'moss.frp') await tunnelWebHostController?.ownerGone({ appId });
       await appTestingHost.deactivate(appId);

@@ -108,7 +108,13 @@ export class JsonAppStateStore {
         const owner = recordOwner(item)
         const incarnationId = validIncarnationId(item.incarnationId) ? item.incarnationId : randomUUID()
         if (incarnationId !== item.incarnationId) migrated = true
-        const normalized = { ...item, owner, incarnationId, grants: normalizeGrants(Array.isArray(item?.grants) ? item.grants : []) }
+        const normalized = {
+          ...item,
+          owner,
+          incarnationId,
+          grants: normalizeGrants(Array.isArray(item?.grants) ? item.grants : []),
+          nativeTrusted: item.nativeTrusted === true,
+        }
         installations[scopedRecordKey(owner, normalized.appId)] = normalized
       }
       const instances = {}
@@ -209,6 +215,7 @@ export class SqliteAppStateStore {
           record_key TEXT PRIMARY KEY, owner_key TEXT NOT NULL, owner_scope TEXT NOT NULL,
           org_id TEXT, user_id TEXT, app_id TEXT NOT NULL, active_version TEXT,
           enabled INTEGER NOT NULL DEFAULT 0, grants_json TEXT NOT NULL DEFAULT '[]',
+          native_trusted INTEGER NOT NULL DEFAULT 0,
           incarnation_id TEXT NOT NULL DEFAULT '',
           created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL,
           UNIQUE(owner_key, app_id)
@@ -234,6 +241,9 @@ export class SqliteAppStateStore {
       if (!columns('app_installations').has('incarnation_id')) {
         this.db.exec("ALTER TABLE app_installations ADD COLUMN incarnation_id TEXT NOT NULL DEFAULT ''")
       }
+      if (!columns('app_installations').has('native_trusted')) {
+        this.db.exec("ALTER TABLE app_installations ADD COLUMN native_trusted INTEGER NOT NULL DEFAULT 0")
+      }
       if (!columns('app_instances').has('incarnation_id')) {
         this.db.exec("ALTER TABLE app_instances ADD COLUMN incarnation_id TEXT NOT NULL DEFAULT ''")
       }
@@ -242,9 +252,9 @@ export class SqliteAppStateStore {
         const grantsExpression = legacyColumns.has('grants_json') ? 'grants_json' : "'[]'"
         this.db.exec(`
           INSERT INTO app_installations
-            (record_key, owner_key, owner_scope, org_id, user_id, app_id, active_version, enabled, grants_json, created_at, updated_at)
+            (record_key, owner_key, owner_scope, org_id, user_id, app_id, active_version, enabled, grants_json, native_trusted, created_at, updated_at)
           SELECT app_id, 'host', 'host', NULL, NULL, app_id, active_version, enabled,
-            ${grantsExpression}, created_at, updated_at
+            ${grantsExpression}, 0, created_at, updated_at
           FROM app_installations_legacy_owner;
           DROP TABLE app_installations_legacy_owner;
         `)
@@ -282,6 +292,7 @@ export class SqliteAppStateStore {
       installations[row.record_key] = {
         appId: row.app_id, activeVersion: row.active_version, enabled: Boolean(row.enabled),
         grants: normalizeGrants(JSON.parse(row.grants_json || '[]')),
+        nativeTrusted: Boolean(row.native_trusted),
         owner,
         incarnationId: row.incarnation_id, createdAt: row.created_at, updatedAt: row.updated_at,
       }
@@ -341,8 +352,8 @@ export class SqliteAppStateStore {
     this.db.exec('DELETE FROM app_installations; DELETE FROM app_instances; DELETE FROM app_runtimes;')
     const insertInstallation = this.db.prepare(`
       INSERT INTO app_installations
-        (record_key, owner_key, owner_scope, org_id, user_id, app_id, active_version, enabled, grants_json, incarnation_id, created_at, updated_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        (record_key, owner_key, owner_scope, org_id, user_id, app_id, active_version, enabled, grants_json, native_trusted, incarnation_id, created_at, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `)
     for (const [recordKey, item] of Object.entries(state.installations)) {
       const owner = recordOwner(item)
@@ -356,6 +367,7 @@ export class SqliteAppStateStore {
         item.activeVersion,
         item.enabled ? 1 : 0,
         JSON.stringify(item.grants || []),
+        item.nativeTrusted ? 1 : 0,
         item.incarnationId,
         item.createdAt,
         item.updatedAt,
@@ -426,6 +438,8 @@ export class InstallationStore {
         activeVersion: patch.activeVersion ?? previous?.activeVersion ?? null,
         enabled: patch.enabled ?? previous?.enabled ?? false,
         grants: normalizeGrants(patch.grants ?? previous?.grants ?? []),
+        nativeTrusted: (patch.activeVersion ?? previous?.activeVersion ?? null) !== previous?.activeVersion
+          ? false : patch.nativeTrusted ?? previous?.nativeTrusted ?? false,
         incarnationId: previous?.incarnationId || randomUUID(),
         createdAt: previous?.createdAt || timestamp,
         updatedAt: timestamp,

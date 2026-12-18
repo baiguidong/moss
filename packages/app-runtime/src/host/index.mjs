@@ -134,6 +134,9 @@ export class AppRuntimeHost {
     this.automaticStartAllowed = options.automaticStartAllowed || (() => true)
     this.nativeAdapterHost = options.nativeAdapterHost
     this.nativePublishers = new Set(options.nativePublishers || [])
+    this.confirmUnsignedNative = options.confirmUnsignedNative || null
+    this.allowUnsignedNative = options.allowUnsignedNative === true
+      || typeof this.confirmUnsignedNative === 'function'
     this.hostRequests = new HostRequests(options.hostRequestOptions)
     this.uiHostSubscriptions = new Set()
     this.capabilityAvailability = options.capabilityAvailability || (() => ({ available: true, reason: null }))
@@ -198,9 +201,49 @@ export class AppRuntimeHost {
     this.hostCapabilities.registerHandler('moss.host/v1', 'tools.scope.get', (_input, context) => this.toolScopeSettings(context))
     this.hostCapabilities.registerHandler('moss.host/v1', 'tools.scope.set', (input, context) => this.toolScopeSettings(context, input.scope))
     this.hostCapabilities.registerHandler('moss.host/v1', 'native.settings', async (input, context) => {
+      const pkg = input.operation === 'status'
+        ? await this.getActivePackage(context.appId)
+        : await this.requireNativePackage(context.appId, { signal: context.signal })
+      context.assertCurrent()
+      if (input.operation === 'status' && !this.nativeAvailable(pkg)) {
+        const installation = this.installations.get(context.appId)
+        const needsConfirmation = this.allowUnsignedNative
+          && pkg.trust?.status === 'unsigned'
+          && installation?.nativeTrusted !== true
+        return {
+          supported: false,
+          phase: needsConfirmation ? 'untrusted' : 'unavailable',
+          error: needsConfirmation
+            ? '首次启用桌面控制时需要确认未签名 App。'
+            : 'Native adapter is unavailable for this App.',
+        }
+      }
+      return this.nativeAdapterHost.settings(pkg, input, context)
+    })
+    this.hostCapabilities.registerHandler('moss.host/v1', 'native.invoke', async (input, context) => {
       const pkg = await this.requireNativePackage(context.appId)
       context.assertCurrent()
-      return this.nativeAdapterHost.settings(pkg, input, context)
+      if (!this.nativeAdapterHost?.invoke) throw new AppServiceError(APP_ERROR_CODES.hostUnavailable, 'Native adapter host is unavailable')
+      const sessionRecord = {
+        id: `app-ui:${context.appId}:${context.instanceId}:${context.requestId}`,
+        title: pkg.manifest.displayName || context.appId,
+        originChannel: 'local',
+        appIds: [context.appId],
+      }
+      try {
+        const result = await this.nativeAdapterHost.invoke(pkg, input.action, input.input, {
+          sessionRecord,
+          signal: context.signal,
+          requestId: context.requestId,
+          principal: context.principal,
+          invocation: { surface: 'app', origin: 'ui', appId: context.appId, instanceId: context.instanceId },
+        })
+        context.assertCurrent()
+        return result
+      } finally {
+        await this.nativeAdapterHost.finish?.(sessionRecord.id)
+        await this.nativeAdapterHost.disposeSession?.(sessionRecord.id)
+      }
     })
     this.hostCapabilities.registerProtocol({ protocol: 'moss.runtime/v1', methods: Object.fromEntries(
       ['begin', 'renew', 'end'].map(name => [`activity.${name}`, { surfaces: ['backend'], validateInput: activityInput,
@@ -527,14 +570,34 @@ export class AppRuntimeHost {
   }
 
   nativeAvailable(pkg) {
-    return Boolean(this.nativeAdapterHost && pkg.manifest.nativeAdapter
-      && pkg.trust?.status === 'trusted' && this.nativePublishers.has(pkg.trust.publisherId))
+    const trusted = pkg.trust?.status === 'trusted' && this.nativePublishers.has(pkg.trust.publisherId)
+    const installation = this.installations.get(pkg.manifest.id)
+    const confirmed = installation?.nativeTrusted === true
+    const unsigned = this.allowUnsignedNative
+      && pkg.trust?.status === 'unsigned'
+      && Boolean(pkg.manifest.publisher?.id)
+      && (confirmed || typeof this.confirmUnsignedNative !== 'function')
+    return Boolean(this.nativeAdapterHost && pkg.manifest.nativeAdapter && (trusted || unsigned))
   }
 
-  async requireNativePackage(appId) {
+  async requireNativePackage(appId, { confirm = true, signal } = {}) {
     const installation = this.installations.get(appId)
     if (!installation?.enabled || !installation.grants?.includes('desktop:control')) throw new Error('Native App is disabled or desktop:control was revoked')
     const pkg = await this.packages.get(appId, installation.activeVersion)
+    if (this.allowUnsignedNative && pkg.trust?.status === 'unsigned' && !installation.nativeTrusted && confirm) {
+      if (typeof this.confirmUnsignedNative === 'function') {
+        signal?.throwIfAborted()
+        const allowed = await this.confirmUnsignedNative({
+          appId,
+          displayName: pkg.manifest.displayName || appId,
+          signal,
+        })
+        signal?.throwIfAborted()
+        if (!allowed) throw new Error('未签名桌面控制 App 未获允许。')
+        await this.installations.upsert(appId, { nativeTrusted: true })
+        this.publishRuntimeEvent({ type: 'installation-changed', appId })
+      }
+    }
     if (!this.nativeAvailable(pkg)) throw new Error('Native adapters require a trusted signature from a Host-approved native publisher')
     const current = this.installations.get(appId)
     if (!current?.enabled || current.activeVersion !== pkg.manifest.version || !current.grants?.includes('desktop:control')) throw new Error('Native App changed during authorization')

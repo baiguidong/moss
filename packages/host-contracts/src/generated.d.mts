@@ -195,6 +195,7 @@ export interface HostHostInputMap {
   "tools.scope.get": Record<string, never>
   "tools.scope.set": { "scope": "session" | "global" | null }
   "native.settings": { "operation": "status" | "enable" | "check" | "request-permissions" | "open-settings" | "reveal-host-app" | "stop" | "revoke"; "enabled"?: boolean; "permission"?: "accessibility" | "screen"; "bundleId"?: string }
+  "native.invoke": { "action": string; "input": { [key: string]: unknown } }
   "capabilities.get": { "protocols"?: Array<string> }
   "info.get": Record<string, never>
   "contracts.list": { "kind"?: string; "offset"?: number; "limit"?: number }
@@ -205,6 +206,7 @@ export interface HostHostOutputMap {
   "tools.scope.get": { "scope": "session" | "global"; "defaultScope": "session" | "global"; "overridden": boolean }
   "tools.scope.set": { "scope": "session" | "global"; "defaultScope": "session" | "global"; "overridden": boolean }
   "native.settings": { [key: string]: unknown }
+  "native.invoke": { [key: string]: unknown }
   "capabilities.get": { "capabilities": Array<HostCapability> }
   "info.get": { "provider"?: string; "hostApiVersion": string; "sdkVersion": string; "coreVersion"?: string; "manifestSchemaVersion": number; "contractHash": string; "sdkHash": string; "coreHash"?: string }
   "contracts.list": { "contractHash": string; "items": Array<{ "kind": string; "member": string }>; "nextOffset": number | null }

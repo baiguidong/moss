@@ -62,6 +62,7 @@ Source: `src/*` contract modules. DTO definitions: [generated types](src/generat
 | moss.host/v1 / tools.scope.get | null | {} | ui |  |
 | moss.host/v1 / tools.scope.set | null | scope* | ui |  |
 | moss.host/v1 / native.settings | desktop:control | operation*, enabled, permission, bundleId | ui |  |
+| moss.host/v1 / native.invoke | desktop:control | action*, input* | ui |  |
 | moss.host/v1 / capabilities.get | null | protocols | ui, backend |  |
 | moss.host/v1 / info.get | null | {} | ui, backend |  |
 | moss.host/v1 / contracts.list | null | kind, offset, limit | ui, backend |  |

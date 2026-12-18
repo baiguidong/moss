@@ -223,6 +223,8 @@ export async function createAppRuntime(options) {
     beforeAppDeactivation: options.beforeAppDeactivation,
     nativeAdapterHost: options.nativeAdapterHost,
     nativePublishers: options.nativePublishers,
+    allowUnsignedNative: options.allowUnsignedNative ?? Boolean(options.confirmUnsignedNative),
+    confirmUnsignedNative: options.confirmUnsignedNative,
     capabilityAvailability: options.capabilityAvailability,
     appsDir: options.appsDir,
     dataDir: path.join(options.mossHome, 'apps-data'),
