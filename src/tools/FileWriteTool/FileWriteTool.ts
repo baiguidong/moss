@@ -160,6 +160,7 @@ export const FileWriteTool = buildTool({
     if (denyRule !== null) {
       return {
         result: false,
+        deniedByPermissionRule: true,
         message:
           'File is in a directory that is denied by your permission settings.',
         errorCode: 1,

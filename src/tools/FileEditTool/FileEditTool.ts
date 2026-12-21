@@ -178,6 +178,7 @@ export const FileEditTool = buildTool({
     if (denyRule !== null) {
       return {
         result: false,
+        deniedByPermissionRule: true,
         behavior: 'ask',
         message:
           'File is in a directory that is denied by your permission settings.',

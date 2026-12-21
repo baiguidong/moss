@@ -726,6 +726,13 @@ async function checkPermissionsAndCallTool(
     toolUseContext,
   )
   if (isValidCall?.result === false) {
+    // Path rules can reject before canUseTool. Report the same observable
+    // input as the normal permission path without modifying the transcript.
+    if (isValidCall.deniedByPermissionRule && toolUseContext.reportPermissionDenial) {
+      const deniedInput = { ...parsedInput.data }
+      tool.backfillObservableInput?.(deniedInput)
+      toolUseContext.reportPermissionDenial(tool.name, toolUseID, deniedInput)
+    }
     logForDebugging(
       `${tool.name} tool validation error: ${isValidCall.message?.slice(0, 200)}`,
     )

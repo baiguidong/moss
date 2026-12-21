@@ -99,6 +99,7 @@ export type ValidationResult =
       result: false
       message: string
       errorCode: number
+      deniedByPermissionRule?: boolean
     }
 
 export type SetToolJSXFn = (
