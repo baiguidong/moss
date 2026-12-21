@@ -1,0 +1,2682 @@
+{
+  "ccAll": {
+    "evidence_id": "ev_cd26afaf4559774d5f3c147d4db18077174458d0fb3fd88fa376e2686d9a79ea",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "simple",
+        "patterns": [
+          "Bash",
+          "Read",
+          "Read,Bash",
+          "Bash,PowerShell",
+          "Read,Write",
+          "Bash|Read",
+          "Read|Bash",
+          "Read,ash",
+          "BashX,Read",
+          "bash,read",
+          "read,Bash,Edit",
+          "Bash,Bash",
+          "Bash,Read,Write"
+        ],
+        "hits": [
+          {
+            "name": "Bash",
+            "index": 0
+          },
+          {
+            "name": "Bash",
+            "index": 2
+          },
+          {
+            "name": "Bash",
+            "index": 3
+          },
+          {
+            "name": "Bash",
+            "index": 5
+          },
+          {
+            "name": "Bash",
+            "index": 6
+          },
+          {
+            "name": "Bash",
+            "index": 10
+          },
+          {
+            "name": "Bash",
+            "index": 11
+          },
+          {
+            "name": "Bash",
+            "index": 12
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "HOOK_VALUE=ran"
+      },
+      {
+        "kind": "space",
+        "patterns": [
+          "Bash ",
+          " Bash",
+          "Bash | Read",
+          "ash |Read",
+          "ash, Read",
+          "Bash , PowerShell",
+          "Read, Bash",
+          "Read,Bash ",
+          "Read,\tBash",
+          " Bash,Read",
+          "Bash  Read",
+          "  Bash  ",
+          "Read|ash ",
+          "Bash| Read",
+          "Read |Bash"
+        ],
+        "hits": [
+          {
+            "name": "Bash",
+            "index": 0
+          },
+          {
+            "name": "Bash",
+            "index": 1
+          },
+          {
+            "name": "Bash",
+            "index": 2
+          },
+          {
+            "name": "Bash",
+            "index": 5
+          },
+          {
+            "name": "Bash",
+            "index": 6
+          },
+          {
+            "name": "Bash",
+            "index": 7
+          },
+          {
+            "name": "Bash",
+            "index": 9
+          },
+          {
+            "name": "Bash",
+            "index": 11
+          },
+          {
+            "name": "Bash",
+            "index": 13
+          },
+          {
+            "name": "Bash",
+            "index": 14
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "HOOK_VALUE=ran"
+      },
+      {
+        "kind": "regex",
+        "patterns": [
+          "^Bash$,Read",
+          "Read,^Bash$",
+          "^Ba.*,Read",
+          "Read,Ba.*",
+          "Bash{1,2}",
+          "Bash,.*",
+          ".*,Read",
+          "Bash|Read,Edit",
+          "Read,Bash|Edit",
+          "ash|Read,Edit",
+          "ash|Read",
+          "ash",
+          "Ba",
+          "Ba.*",
+          "[",
+          ".*",
+          "*",
+          "Bash,",
+          "Bash,,Read",
+          ",Bash",
+          "|",
+          "Read|",
+          "Read,",
+          "Bash,Power-Shell"
+        ],
+        "hits": [
+          {
+            "name": "Bash",
+            "index": 4
+          },
+          {
+            "name": "Bash",
+            "index": 7
+          },
+          {
+            "name": "Bash",
+            "index": 8
+          },
+          {
+            "name": "Bash",
+            "index": 13
+          },
+          {
+            "name": "Bash",
+            "index": 15
+          },
+          {
+            "name": "Bash",
+            "index": 16
+          },
+          {
+            "name": "Bash",
+            "index": 17
+          },
+          {
+            "name": "Bash",
+            "index": 18
+          },
+          {
+            "name": "Bash",
+            "index": 19
+          },
+          {
+            "name": "Bash",
+            "index": 23
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "HOOK_VALUE=ran"
+      },
+      {
+        "kind": "block",
+        "patterns": [
+          "Bash",
+          "Read",
+          "Read,Bash",
+          "Bash,PowerShell",
+          "Read,Write",
+          "Bash|Read",
+          "Read|Bash",
+          "Read,ash",
+          "BashX,Read",
+          "bash,read",
+          "read,Bash,Edit",
+          "Bash,Bash",
+          "Bash,Read,Write"
+        ],
+        "hits": [
+          {
+            "name": "Bash",
+            "index": 0
+          },
+          {
+            "name": "Bash",
+            "index": 2
+          },
+          {
+            "name": "Bash",
+            "index": 3
+          },
+          {
+            "name": "Bash",
+            "index": 5
+          },
+          {
+            "name": "Bash",
+            "index": 6
+          },
+          {
+            "name": "Bash",
+            "index": 10
+          },
+          {
+            "name": "Bash",
+            "index": 11
+          },
+          {
+            "name": "Bash",
+            "index": 12
+          }
+        ],
+        "effect": null,
+        "reply": "MATCH_BLOCKED_128"
+      },
+      {
+        "kind": "mcp",
+        "patterns": [
+          "mcp__local-service__read-file",
+          "local-service",
+          "mcp__local-service",
+          "mcp__local-service__.*",
+          "read-file",
+          "read-fi",
+          "read.*",
+          "Read|read-file",
+          "Read|mcp__local-service__read-file",
+          "Read,mcp__local-service__read-file",
+          "mcp__local-service__read",
+          "^mcp__local-service",
+          "[a-z]-file",
+          "read-file$",
+          "read-file|Read",
+          "-",
+          "mcp__local-service__",
+          "Read,read-file",
+          "*"
+        ],
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 0
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 3
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 6
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 8
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 9
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 11
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 12
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 13
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 18
+          }
+        ],
+        "effect": "ran",
+        "reply": "HOOK_VALUE=local"
+      },
+      {
+        "kind": "mcpBlock",
+        "patterns": [
+          "mcp__local-service__read-file",
+          "local-service",
+          "mcp__local-service",
+          "mcp__local-service__.*",
+          "read-file",
+          "read-fi",
+          "read.*",
+          "Read|read-file",
+          "Read|mcp__local-service__read-file",
+          "Read,mcp__local-service__read-file",
+          "mcp__local-service__read",
+          "^mcp__local-service",
+          "[a-z]-file",
+          "read-file$",
+          "read-file|Read",
+          "-",
+          "mcp__local-service__",
+          "Read,read-file",
+          "*"
+        ],
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 0
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 3
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 6
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 8
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 9
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 11
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 12
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 13
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 18
+          }
+        ],
+        "effect": "ran",
+        "reply": "HOOK_VALUE=local"
+      }
+    ]
+  },
+  "oldAll": {
+    "evidence_id": "ev_8059f621382f2ad5b69f5d2c6b4f8dda3cce0299cbe87edf7e2955b03d606b32",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "simple",
+        "patterns": [
+          "Bash",
+          "Read",
+          "Read,Bash",
+          "Bash,PowerShell",
+          "Read,Write",
+          "Bash|Read",
+          "Read|Bash",
+          "Read,ash",
+          "BashX,Read",
+          "bash,read",
+          "read,Bash,Edit",
+          "Bash,Bash",
+          "Bash,Read,Write"
+        ],
+        "hits": [
+          {
+            "name": "Bash",
+            "index": 0
+          },
+          {
+            "name": "Bash",
+            "index": 5
+          },
+          {
+            "name": "Bash",
+            "index": 6
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "HOOK_VALUE=ran"
+      },
+      {
+        "kind": "space",
+        "patterns": [
+          "Bash ",
+          " Bash",
+          "Bash | Read",
+          "ash |Read",
+          "ash, Read",
+          "Bash , PowerShell",
+          "Read, Bash",
+          "Read,Bash ",
+          "Read,\tBash",
+          " Bash,Read",
+          "Bash  Read",
+          "  Bash  ",
+          "Read|ash ",
+          "Bash| Read",
+          "Read |Bash"
+        ],
+        "hits": [
+          {
+            "name": "Bash",
+            "index": 13
+          },
+          {
+            "name": "Bash",
+            "index": 14
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "HOOK_VALUE=ran"
+      },
+      {
+        "kind": "regex",
+        "patterns": [
+          "^Bash$,Read",
+          "Read,^Bash$",
+          "^Ba.*,Read",
+          "Read,Ba.*",
+          "Bash{1,2}",
+          "Bash,.*",
+          ".*,Read",
+          "Bash|Read,Edit",
+          "Read,Bash|Edit",
+          "ash|Read,Edit",
+          "ash|Read",
+          "ash",
+          "Ba",
+          "Ba.*",
+          "[",
+          ".*",
+          "*",
+          "Bash,",
+          "Bash,,Read",
+          ",Bash",
+          "|",
+          "Read|",
+          "Read,",
+          "Bash,Power-Shell"
+        ],
+        "hits": [
+          {
+            "name": "Bash",
+            "index": 4
+          },
+          {
+            "name": "Bash",
+            "index": 7
+          },
+          {
+            "name": "Bash",
+            "index": 9
+          },
+          {
+            "name": "Bash",
+            "index": 13
+          },
+          {
+            "name": "Bash",
+            "index": 15
+          },
+          {
+            "name": "Bash",
+            "index": 16
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "HOOK_VALUE=ran"
+      },
+      {
+        "kind": "block",
+        "patterns": [
+          "Bash",
+          "Read",
+          "Read,Bash",
+          "Bash,PowerShell",
+          "Read,Write",
+          "Bash|Read",
+          "Read|Bash",
+          "Read,ash",
+          "BashX,Read",
+          "bash,read",
+          "read,Bash,Edit",
+          "Bash,Bash",
+          "Bash,Read,Write"
+        ],
+        "hits": [
+          {
+            "name": "Bash",
+            "index": 0
+          },
+          {
+            "name": "Bash",
+            "index": 5
+          },
+          {
+            "name": "Bash",
+            "index": 6
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "HOOK_VALUE=ran"
+      },
+      {
+        "kind": "mcp",
+        "patterns": [
+          "mcp__local-service__read-file",
+          "local-service",
+          "mcp__local-service",
+          "mcp__local-service__.*",
+          "read-file",
+          "read-fi",
+          "read.*",
+          "Read|read-file",
+          "Read|mcp__local-service__read-file",
+          "Read,mcp__local-service__read-file",
+          "mcp__local-service__read",
+          "^mcp__local-service",
+          "[a-z]-file",
+          "read-file$",
+          "read-file|Read",
+          "-",
+          "mcp__local-service__",
+          "Read,read-file",
+          "*"
+        ],
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 0
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 1
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 2
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 3
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 4
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 5
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 6
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 7
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 8
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 10
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 11
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 12
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 13
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 14
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 15
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 16
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 18
+          }
+        ],
+        "effect": "ran",
+        "reply": "HOOK_VALUE=local"
+      },
+      {
+        "kind": "mcpBlock",
+        "patterns": [
+          "mcp__local-service__read-file",
+          "local-service",
+          "mcp__local-service",
+          "mcp__local-service__.*",
+          "read-file",
+          "read-fi",
+          "read.*",
+          "Read|read-file",
+          "Read|mcp__local-service__read-file",
+          "Read,mcp__local-service__read-file",
+          "mcp__local-service__read",
+          "^mcp__local-service",
+          "[a-z]-file",
+          "read-file$",
+          "read-file|Read",
+          "-",
+          "mcp__local-service__",
+          "Read,read-file",
+          "*"
+        ],
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 0
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 1
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 2
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 3
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 4
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 5
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 6
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 7
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 8
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 10
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 11
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 12
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 13
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 14
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 15
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 16
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 18
+          }
+        ],
+        "effect": null,
+        "reply": "MATCH_BLOCKED_128"
+      }
+    ]
+  },
+  "listFixed": {
+    "evidence_id": "ev_1a28d5c4b457eb286622de60dc2428bf723f3af3ffdcbc478bc831b5fb54c197",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "simple",
+        "patterns": [
+          "Bash",
+          "Read",
+          "Read,Bash",
+          "Bash,PowerShell",
+          "Read,Write",
+          "Bash|Read",
+          "Read|Bash",
+          "Read,ash",
+          "BashX,Read",
+          "bash,read",
+          "read,Bash,Edit",
+          "Bash,Bash",
+          "Bash,Read,Write"
+        ],
+        "hits": [
+          {
+            "name": "Bash",
+            "index": 0
+          },
+          {
+            "name": "Bash",
+            "index": 2
+          },
+          {
+            "name": "Bash",
+            "index": 3
+          },
+          {
+            "name": "Bash",
+            "index": 5
+          },
+          {
+            "name": "Bash",
+            "index": 6
+          },
+          {
+            "name": "Bash",
+            "index": 10
+          },
+          {
+            "name": "Bash",
+            "index": 11
+          },
+          {
+            "name": "Bash",
+            "index": 12
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "HOOK_VALUE=ran"
+      },
+      {
+        "kind": "space",
+        "patterns": [
+          "Bash ",
+          " Bash",
+          "Bash | Read",
+          "ash |Read",
+          "ash, Read",
+          "Bash , PowerShell",
+          "Read, Bash",
+          "Read,Bash ",
+          "Read,\tBash",
+          " Bash,Read",
+          "Bash  Read",
+          "  Bash  ",
+          "Read|ash ",
+          "Bash| Read",
+          "Read |Bash"
+        ],
+        "hits": [
+          {
+            "name": "Bash",
+            "index": 0
+          },
+          {
+            "name": "Bash",
+            "index": 1
+          },
+          {
+            "name": "Bash",
+            "index": 2
+          },
+          {
+            "name": "Bash",
+            "index": 5
+          },
+          {
+            "name": "Bash",
+            "index": 6
+          },
+          {
+            "name": "Bash",
+            "index": 7
+          },
+          {
+            "name": "Bash",
+            "index": 9
+          },
+          {
+            "name": "Bash",
+            "index": 11
+          },
+          {
+            "name": "Bash",
+            "index": 13
+          },
+          {
+            "name": "Bash",
+            "index": 14
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "HOOK_VALUE=ran"
+      },
+      {
+        "kind": "regex",
+        "patterns": [
+          "^Bash$,Read",
+          "Read,^Bash$",
+          "^Ba.*,Read",
+          "Read,Ba.*",
+          "Bash{1,2}",
+          "Bash,.*",
+          ".*,Read",
+          "Bash|Read,Edit",
+          "Read,Bash|Edit",
+          "ash|Read,Edit",
+          "ash|Read",
+          "ash",
+          "Ba",
+          "Ba.*",
+          "[",
+          ".*",
+          "*",
+          "Bash,",
+          "Bash,,Read",
+          ",Bash",
+          "|",
+          "Read|",
+          "Read,",
+          "Bash,Power-Shell"
+        ],
+        "hits": [
+          {
+            "name": "Bash",
+            "index": 4
+          },
+          {
+            "name": "Bash",
+            "index": 7
+          },
+          {
+            "name": "Bash",
+            "index": 8
+          },
+          {
+            "name": "Bash",
+            "index": 13
+          },
+          {
+            "name": "Bash",
+            "index": 15
+          },
+          {
+            "name": "Bash",
+            "index": 16
+          },
+          {
+            "name": "Bash",
+            "index": 17
+          },
+          {
+            "name": "Bash",
+            "index": 18
+          },
+          {
+            "name": "Bash",
+            "index": 19
+          },
+          {
+            "name": "Bash",
+            "index": 23
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "HOOK_VALUE=ran"
+      },
+      {
+        "kind": "block",
+        "patterns": [
+          "Bash",
+          "Read",
+          "Read,Bash",
+          "Bash,PowerShell",
+          "Read,Write",
+          "Bash|Read",
+          "Read|Bash",
+          "Read,ash",
+          "BashX,Read",
+          "bash,read",
+          "read,Bash,Edit",
+          "Bash,Bash",
+          "Bash,Read,Write"
+        ],
+        "hits": [
+          {
+            "name": "Bash",
+            "index": 0
+          },
+          {
+            "name": "Bash",
+            "index": 2
+          },
+          {
+            "name": "Bash",
+            "index": 3
+          },
+          {
+            "name": "Bash",
+            "index": 5
+          },
+          {
+            "name": "Bash",
+            "index": 6
+          },
+          {
+            "name": "Bash",
+            "index": 10
+          },
+          {
+            "name": "Bash",
+            "index": 11
+          },
+          {
+            "name": "Bash",
+            "index": 12
+          }
+        ],
+        "effect": null,
+        "reply": "MATCH_BLOCKED_128"
+      },
+      {
+        "kind": "mcp",
+        "patterns": [
+          "mcp__local-service__read-file",
+          "local-service",
+          "mcp__local-service",
+          "mcp__local-service__.*",
+          "read-file",
+          "read-fi",
+          "read.*",
+          "Read|read-file",
+          "Read|mcp__local-service__read-file",
+          "Read,mcp__local-service__read-file",
+          "mcp__local-service__read",
+          "^mcp__local-service",
+          "[a-z]-file",
+          "read-file$",
+          "read-file|Read",
+          "-",
+          "mcp__local-service__",
+          "Read,read-file",
+          "*"
+        ],
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 0
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 1
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 2
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 3
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 4
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 5
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 6
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 7
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 8
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 9
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 10
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 11
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 12
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 13
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 14
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 15
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 16
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 18
+          }
+        ],
+        "effect": "ran",
+        "reply": "HOOK_VALUE=local"
+      },
+      {
+        "kind": "mcpBlock",
+        "patterns": [
+          "mcp__local-service__read-file",
+          "local-service",
+          "mcp__local-service",
+          "mcp__local-service__.*",
+          "read-file",
+          "read-fi",
+          "read.*",
+          "Read|read-file",
+          "Read|mcp__local-service__read-file",
+          "Read,mcp__local-service__read-file",
+          "mcp__local-service__read",
+          "^mcp__local-service",
+          "[a-z]-file",
+          "read-file$",
+          "read-file|Read",
+          "-",
+          "mcp__local-service__",
+          "Read,read-file",
+          "*"
+        ],
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 0
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 1
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 2
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 3
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 4
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 5
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 6
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 7
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 8
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 9
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 10
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 11
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 12
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 13
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 14
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 15
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 16
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 18
+          }
+        ],
+        "effect": null,
+        "reply": "MATCH_BLOCKED_128"
+      }
+    ]
+  },
+  "ccExact": {
+    "evidence_id": "ev_429063a484a67ca7e23d3fe86d5398d0dd2c1145dfce01e5354344692b02a3df",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "mcpBlock",
+        "patterns": [
+          "mcp__local-service__read-file",
+          "local-service",
+          "mcp__local-service",
+          "mcp__local-service__.*",
+          "read-file",
+          "read-fi",
+          "read.*",
+          "Read|read-file",
+          "Read|mcp__local-service__read-file",
+          "Read,mcp__local-service__read-file",
+          "mcp__local-service__read",
+          "^mcp__local-service",
+          "[a-z]-file",
+          "read-file$",
+          "read-file|Read",
+          "-",
+          "mcp__local-service__",
+          "Read,read-file",
+          "*"
+        ],
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 0
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 3
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 6
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 8
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 9
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 11
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 12
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 13
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 18
+          }
+        ],
+        "effect": "ran",
+        "reply": "HOOK_VALUE=local"
+      },
+      {
+        "kind": "mcpExact",
+        "patterns": [
+          "mcp__local-service__read-file",
+          "local-service",
+          "mcp__local-service",
+          "mcp__local-service__.*",
+          "read-file",
+          "read-fi",
+          "read.*",
+          "Read|read-file",
+          "Read|mcp__local-service__read-file",
+          "Read,mcp__local-service__read-file",
+          "mcp__local-service__read",
+          "^mcp__local-service",
+          "[a-z]-file",
+          "read-file$",
+          "read-file|Read",
+          "-",
+          "mcp__local-service__",
+          "Read,read-file",
+          "*"
+        ],
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 0
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 3
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 6
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 8
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 9
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 11
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 12
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 13
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 18
+          }
+        ],
+        "effect": null,
+        "reply": "MATCH_BLOCKED_128"
+      },
+      {
+        "kind": "mcpRegex",
+        "patterns": [
+          "mcp__local-service__read-file",
+          "local-service",
+          "mcp__local-service",
+          "mcp__local-service__.*",
+          "read-file",
+          "read-fi",
+          "read.*",
+          "Read|read-file",
+          "Read|mcp__local-service__read-file",
+          "Read,mcp__local-service__read-file",
+          "mcp__local-service__read",
+          "^mcp__local-service",
+          "[a-z]-file",
+          "read-file$",
+          "read-file|Read",
+          "-",
+          "mcp__local-service__",
+          "Read,read-file",
+          "*"
+        ],
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 0
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 3
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 6
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 8
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 9
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 11
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 12
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 13
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 18
+          }
+        ],
+        "effect": null,
+        "reply": "MATCH_BLOCKED_128"
+      }
+    ]
+  },
+  "oldExact": {
+    "evidence_id": "ev_8fb50f29dedb0920e662acfa5deab4c07bca625a066f8809e6db8ed24dbe45d7",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "mcpBlock",
+        "patterns": [
+          "mcp__local-service__read-file",
+          "local-service",
+          "mcp__local-service",
+          "mcp__local-service__.*",
+          "read-file",
+          "read-fi",
+          "read.*",
+          "Read|read-file",
+          "Read|mcp__local-service__read-file",
+          "Read,mcp__local-service__read-file",
+          "mcp__local-service__read",
+          "^mcp__local-service",
+          "[a-z]-file",
+          "read-file$",
+          "read-file|Read",
+          "-",
+          "mcp__local-service__",
+          "Read,read-file",
+          "*"
+        ],
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 0
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 1
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 2
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 3
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 4
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 5
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 6
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 7
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 8
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 9
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 10
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 11
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 12
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 13
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 14
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 15
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 16
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 18
+          }
+        ],
+        "effect": null,
+        "reply": "MATCH_BLOCKED_128"
+      },
+      {
+        "kind": "mcpExact",
+        "patterns": [
+          "mcp__local-service__read-file",
+          "local-service",
+          "mcp__local-service",
+          "mcp__local-service__.*",
+          "read-file",
+          "read-fi",
+          "read.*",
+          "Read|read-file",
+          "Read|mcp__local-service__read-file",
+          "Read,mcp__local-service__read-file",
+          "mcp__local-service__read",
+          "^mcp__local-service",
+          "[a-z]-file",
+          "read-file$",
+          "read-file|Read",
+          "-",
+          "mcp__local-service__",
+          "Read,read-file",
+          "*"
+        ],
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 0
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 1
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 2
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 3
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 4
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 5
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 6
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 7
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 8
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 9
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 10
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 11
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 12
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 13
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 14
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 15
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 16
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 18
+          }
+        ],
+        "effect": null,
+        "reply": "MATCH_BLOCKED_128"
+      },
+      {
+        "kind": "mcpRegex",
+        "patterns": [
+          "mcp__local-service__read-file",
+          "local-service",
+          "mcp__local-service",
+          "mcp__local-service__.*",
+          "read-file",
+          "read-fi",
+          "read.*",
+          "Read|read-file",
+          "Read|mcp__local-service__read-file",
+          "Read,mcp__local-service__read-file",
+          "mcp__local-service__read",
+          "^mcp__local-service",
+          "[a-z]-file",
+          "read-file$",
+          "read-file|Read",
+          "-",
+          "mcp__local-service__",
+          "Read,read-file",
+          "*"
+        ],
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 0
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 1
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 2
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 3
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 4
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 5
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 6
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 7
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 8
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 9
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 10
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 11
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 12
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 13
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 14
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 15
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 16
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 18
+          }
+        ],
+        "effect": null,
+        "reply": "MATCH_BLOCKED_128"
+      }
+    ]
+  },
+  "finalAll": {
+    "evidence_id": "ev_4cf5abffe32c53cea14c126d10577ec3e3e7d18173a076f2d8aa9042a5f83aba",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "simple",
+        "patterns": [
+          "Bash",
+          "Read",
+          "Read,Bash",
+          "Bash,PowerShell",
+          "Read,Write",
+          "Bash|Read",
+          "Read|Bash",
+          "Read,ash",
+          "BashX,Read",
+          "bash,read",
+          "read,Bash,Edit",
+          "Bash,Bash",
+          "Bash,Read,Write"
+        ],
+        "hits": [
+          {
+            "name": "Bash",
+            "index": 0
+          },
+          {
+            "name": "Bash",
+            "index": 2
+          },
+          {
+            "name": "Bash",
+            "index": 3
+          },
+          {
+            "name": "Bash",
+            "index": 5
+          },
+          {
+            "name": "Bash",
+            "index": 6
+          },
+          {
+            "name": "Bash",
+            "index": 10
+          },
+          {
+            "name": "Bash",
+            "index": 11
+          },
+          {
+            "name": "Bash",
+            "index": 12
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "HOOK_VALUE=ran"
+      },
+      {
+        "kind": "space",
+        "patterns": [
+          "Bash ",
+          " Bash",
+          "Bash | Read",
+          "ash |Read",
+          "ash, Read",
+          "Bash , PowerShell",
+          "Read, Bash",
+          "Read,Bash ",
+          "Read,\tBash",
+          " Bash,Read",
+          "Bash  Read",
+          "  Bash  ",
+          "Read|ash ",
+          "Bash| Read",
+          "Read |Bash"
+        ],
+        "hits": [
+          {
+            "name": "Bash",
+            "index": 0
+          },
+          {
+            "name": "Bash",
+            "index": 1
+          },
+          {
+            "name": "Bash",
+            "index": 2
+          },
+          {
+            "name": "Bash",
+            "index": 5
+          },
+          {
+            "name": "Bash",
+            "index": 6
+          },
+          {
+            "name": "Bash",
+            "index": 7
+          },
+          {
+            "name": "Bash",
+            "index": 9
+          },
+          {
+            "name": "Bash",
+            "index": 11
+          },
+          {
+            "name": "Bash",
+            "index": 13
+          },
+          {
+            "name": "Bash",
+            "index": 14
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "HOOK_VALUE=ran"
+      },
+      {
+        "kind": "regex",
+        "patterns": [
+          "^Bash$,Read",
+          "Read,^Bash$",
+          "^Ba.*,Read",
+          "Read,Ba.*",
+          "Bash{1,2}",
+          "Bash,.*",
+          ".*,Read",
+          "Bash|Read,Edit",
+          "Read,Bash|Edit",
+          "ash|Read,Edit",
+          "ash|Read",
+          "ash",
+          "Ba",
+          "Ba.*",
+          "[",
+          ".*",
+          "*",
+          "Bash,",
+          "Bash,,Read",
+          ",Bash",
+          "|",
+          "Read|",
+          "Read,",
+          "Bash,Power-Shell"
+        ],
+        "hits": [
+          {
+            "name": "Bash",
+            "index": 4
+          },
+          {
+            "name": "Bash",
+            "index": 7
+          },
+          {
+            "name": "Bash",
+            "index": 8
+          },
+          {
+            "name": "Bash",
+            "index": 13
+          },
+          {
+            "name": "Bash",
+            "index": 15
+          },
+          {
+            "name": "Bash",
+            "index": 16
+          },
+          {
+            "name": "Bash",
+            "index": 17
+          },
+          {
+            "name": "Bash",
+            "index": 18
+          },
+          {
+            "name": "Bash",
+            "index": 19
+          },
+          {
+            "name": "Bash",
+            "index": 23
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "HOOK_VALUE=ran"
+      },
+      {
+        "kind": "block",
+        "patterns": [
+          "Bash",
+          "Read",
+          "Read,Bash",
+          "Bash,PowerShell",
+          "Read,Write",
+          "Bash|Read",
+          "Read|Bash",
+          "Read,ash",
+          "BashX,Read",
+          "bash,read",
+          "read,Bash,Edit",
+          "Bash,Bash",
+          "Bash,Read,Write"
+        ],
+        "hits": [
+          {
+            "name": "Bash",
+            "index": 0
+          },
+          {
+            "name": "Bash",
+            "index": 2
+          },
+          {
+            "name": "Bash",
+            "index": 3
+          },
+          {
+            "name": "Bash",
+            "index": 5
+          },
+          {
+            "name": "Bash",
+            "index": 6
+          },
+          {
+            "name": "Bash",
+            "index": 10
+          },
+          {
+            "name": "Bash",
+            "index": 11
+          },
+          {
+            "name": "Bash",
+            "index": 12
+          }
+        ],
+        "effect": null,
+        "reply": "MATCH_BLOCKED_128"
+      },
+      {
+        "kind": "mcp",
+        "patterns": [
+          "mcp__local-service__read-file",
+          "local-service",
+          "mcp__local-service",
+          "mcp__local-service__.*",
+          "read-file",
+          "read-fi",
+          "read.*",
+          "Read|read-file",
+          "Read|mcp__local-service__read-file",
+          "Read,mcp__local-service__read-file",
+          "mcp__local-service__read",
+          "^mcp__local-service",
+          "[a-z]-file",
+          "read-file$",
+          "read-file|Read",
+          "-",
+          "mcp__local-service__",
+          "Read,read-file",
+          "*"
+        ],
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 0
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 3
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 6
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 8
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 9
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 11
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 12
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 13
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 18
+          }
+        ],
+        "effect": "ran",
+        "reply": "HOOK_VALUE=local"
+      },
+      {
+        "kind": "mcpBlock",
+        "patterns": [
+          "mcp__local-service__read-file",
+          "local-service",
+          "mcp__local-service",
+          "mcp__local-service__.*",
+          "read-file",
+          "read-fi",
+          "read.*",
+          "Read|read-file",
+          "Read|mcp__local-service__read-file",
+          "Read,mcp__local-service__read-file",
+          "mcp__local-service__read",
+          "^mcp__local-service",
+          "[a-z]-file",
+          "read-file$",
+          "read-file|Read",
+          "-",
+          "mcp__local-service__",
+          "Read,read-file",
+          "*"
+        ],
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 0
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 3
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 6
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 8
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 9
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 11
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 12
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 13
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 18
+          }
+        ],
+        "effect": "ran",
+        "reply": "HOOK_VALUE=local"
+      },
+      {
+        "kind": "mcpExact",
+        "patterns": [
+          "mcp__local-service__read-file",
+          "local-service",
+          "mcp__local-service",
+          "mcp__local-service__.*",
+          "read-file",
+          "read-fi",
+          "read.*",
+          "Read|read-file",
+          "Read|mcp__local-service__read-file",
+          "Read,mcp__local-service__read-file",
+          "mcp__local-service__read",
+          "^mcp__local-service",
+          "[a-z]-file",
+          "read-file$",
+          "read-file|Read",
+          "-",
+          "mcp__local-service__",
+          "Read,read-file",
+          "*"
+        ],
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 0
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 3
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 6
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 8
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 9
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 11
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 12
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 13
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 18
+          }
+        ],
+        "effect": null,
+        "reply": "MATCH_BLOCKED_128"
+      },
+      {
+        "kind": "mcpRegex",
+        "patterns": [
+          "mcp__local-service__read-file",
+          "local-service",
+          "mcp__local-service",
+          "mcp__local-service__.*",
+          "read-file",
+          "read-fi",
+          "read.*",
+          "Read|read-file",
+          "Read|mcp__local-service__read-file",
+          "Read,mcp__local-service__read-file",
+          "mcp__local-service__read",
+          "^mcp__local-service",
+          "[a-z]-file",
+          "read-file$",
+          "read-file|Read",
+          "-",
+          "mcp__local-service__",
+          "Read,read-file",
+          "*"
+        ],
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 0
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 3
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 6
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 8
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 9
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 11
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 12
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 13
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 18
+          }
+        ],
+        "effect": null,
+        "reply": "MATCH_BLOCKED_128"
+      }
+    ]
+  },
+  "oldCDP": {
+    "cases": [
+      {
+        "kind": "block",
+        "patterns": [
+          "Bash",
+          "Read",
+          "Read,Bash",
+          "Bash,PowerShell",
+          "Read,Write",
+          "Bash|Read",
+          "Read|Bash",
+          "Read,ash",
+          "BashX,Read",
+          "bash,read",
+          "read,Bash,Edit",
+          "Bash,Bash",
+          "Bash,Read,Write"
+        ],
+        "hits": [
+          {
+            "name": "Bash",
+            "index": 0
+          },
+          {
+            "name": "Bash",
+            "index": 5
+          },
+          {
+            "name": "Bash",
+            "index": 6
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "HOOK_VALUE=ran",
+        "ui": {
+          "actual": "bypassPermissions",
+          "visible": "DESKTOP127_HOOK_VALUE=ran"
+        }
+      },
+      {
+        "kind": "mcpBlock",
+        "patterns": [
+          "mcp__local-service__read-file",
+          "local-service",
+          "mcp__local-service",
+          "mcp__local-service__.*",
+          "read-file",
+          "read-fi",
+          "read.*",
+          "Read|read-file",
+          "Read|mcp__local-service__read-file",
+          "Read,mcp__local-service__read-file",
+          "mcp__local-service__read",
+          "^mcp__local-service",
+          "[a-z]-file",
+          "read-file$",
+          "read-file|Read",
+          "-",
+          "mcp__local-service__",
+          "Read,read-file",
+          "*"
+        ],
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 0
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 1
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 2
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 3
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 4
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 5
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 6
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 7
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 8
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 10
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 11
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 12
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 13
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 14
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 15
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 16
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 18
+          }
+        ],
+        "effect": null,
+        "reply": "MATCH_BLOCKED_128",
+        "ui": {
+          "actual": "bypassPermissions",
+          "visible": "DESKTOP127_NO_VALUE"
+        }
+      }
+    ]
+  },
+  "listCDP": {
+    "cases": [
+      {
+        "kind": "block",
+        "patterns": [
+          "Bash",
+          "Read",
+          "Read,Bash",
+          "Bash,PowerShell",
+          "Read,Write",
+          "Bash|Read",
+          "Read|Bash",
+          "Read,ash",
+          "BashX,Read",
+          "bash,read",
+          "read,Bash,Edit",
+          "Bash,Bash",
+          "Bash,Read,Write"
+        ],
+        "hits": [
+          {
+            "name": "Bash",
+            "index": 0
+          },
+          {
+            "name": "Bash",
+            "index": 2
+          },
+          {
+            "name": "Bash",
+            "index": 3
+          },
+          {
+            "name": "Bash",
+            "index": 5
+          },
+          {
+            "name": "Bash",
+            "index": 6
+          },
+          {
+            "name": "Bash",
+            "index": 10
+          },
+          {
+            "name": "Bash",
+            "index": 11
+          },
+          {
+            "name": "Bash",
+            "index": 12
+          }
+        ],
+        "effect": null,
+        "reply": "MATCH_BLOCKED_128",
+        "ui": {
+          "actual": "bypassPermissions",
+          "visible": "DESKTOP127_NO_VALUE"
+        }
+      },
+      {
+        "kind": "simple",
+        "patterns": [
+          "Bash",
+          "Read",
+          "Read,Bash",
+          "Bash,PowerShell",
+          "Read,Write",
+          "Bash|Read",
+          "Read|Bash",
+          "Read,ash",
+          "BashX,Read",
+          "bash,read",
+          "read,Bash,Edit",
+          "Bash,Bash",
+          "Bash,Read,Write"
+        ],
+        "hits": [
+          {
+            "name": "Bash",
+            "index": 0
+          },
+          {
+            "name": "Bash",
+            "index": 2
+          },
+          {
+            "name": "Bash",
+            "index": 3
+          },
+          {
+            "name": "Bash",
+            "index": 5
+          },
+          {
+            "name": "Bash",
+            "index": 6
+          },
+          {
+            "name": "Bash",
+            "index": 10
+          },
+          {
+            "name": "Bash",
+            "index": 11
+          },
+          {
+            "name": "Bash",
+            "index": 12
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "HOOK_VALUE=ran",
+        "ui": {
+          "actual": "bypassPermissions",
+          "visible": "DESKTOP127_HOOK_VALUE=ran"
+        }
+      }
+    ]
+  },
+  "verifiedCDP": {
+    "cases": [
+      {
+        "kind": "mcpBlock",
+        "patterns": [
+          "mcp__local-service__read-file",
+          "local-service",
+          "mcp__local-service",
+          "mcp__local-service__.*",
+          "read-file",
+          "read-fi",
+          "read.*",
+          "Read|read-file",
+          "Read|mcp__local-service__read-file",
+          "Read,mcp__local-service__read-file",
+          "mcp__local-service__read",
+          "^mcp__local-service",
+          "[a-z]-file",
+          "read-file$",
+          "read-file|Read",
+          "-",
+          "mcp__local-service__",
+          "Read,read-file",
+          "*"
+        ],
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 0
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 3
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 6
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 8
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 9
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 11
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 12
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 13
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 18
+          }
+        ],
+        "effect": "ran",
+        "reply": "HOOK_VALUE=local",
+        "ui": {
+          "actual": "bypassPermissions",
+          "visible": "DESKTOP127_HOOK_VALUE=local"
+        }
+      },
+      {
+        "kind": "mcpExact",
+        "patterns": [
+          "mcp__local-service__read-file",
+          "local-service",
+          "mcp__local-service",
+          "mcp__local-service__.*",
+          "read-file",
+          "read-fi",
+          "read.*",
+          "Read|read-file",
+          "Read|mcp__local-service__read-file",
+          "Read,mcp__local-service__read-file",
+          "mcp__local-service__read",
+          "^mcp__local-service",
+          "[a-z]-file",
+          "read-file$",
+          "read-file|Read",
+          "-",
+          "mcp__local-service__",
+          "Read,read-file",
+          "*"
+        ],
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 0
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 3
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 6
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 8
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 9
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 11
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 12
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 13
+          },
+          {
+            "name": "mcp__local-service__read-file",
+            "index": 18
+          }
+        ],
+        "effect": null,
+        "reply": "MATCH_BLOCKED_128",
+        "ui": {
+          "actual": "bypassPermissions",
+          "visible": "DESKTOP127_MATCH_BLOCKED_128"
+        }
+      },
+      {
+        "kind": "block",
+        "patterns": [
+          "Bash",
+          "Read",
+          "Read,Bash",
+          "Bash,PowerShell",
+          "Read,Write",
+          "Bash|Read",
+          "Read|Bash",
+          "Read,ash",
+          "BashX,Read",
+          "bash,read",
+          "read,Bash,Edit",
+          "Bash,Bash",
+          "Bash,Read,Write"
+        ],
+        "hits": [
+          {
+            "name": "Bash",
+            "index": 0
+          },
+          {
+            "name": "Bash",
+            "index": 2
+          },
+          {
+            "name": "Bash",
+            "index": 3
+          },
+          {
+            "name": "Bash",
+            "index": 5
+          },
+          {
+            "name": "Bash",
+            "index": 6
+          },
+          {
+            "name": "Bash",
+            "index": 10
+          },
+          {
+            "name": "Bash",
+            "index": 11
+          },
+          {
+            "name": "Bash",
+            "index": 12
+          }
+        ],
+        "effect": null,
+        "reply": "MATCH_BLOCKED_128",
+        "ui": {
+          "actual": "bypassPermissions",
+          "visible": "DESKTOP127_MATCH_BLOCKED_128"
+        }
+      }
+    ]
+  }
+}
