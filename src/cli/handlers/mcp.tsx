@@ -12,6 +12,7 @@ import { connectToServer, getMcpServerConnectionBatchSize } from '../../services
 import { addMcpConfig, expandEnvVars, getAllMcpConfigs, getMcpConfigByName, getMcpConfigsByScope, removeMcpConfig } from '../../services/mcp/config.js';
 import type { ConfigScope, ScopedMcpServerConfig } from '../../services/mcp/types.js';
 import { describeMcpConfigFilePath, ensureConfigScope, getScopeLabel } from '../../services/mcp/utils.js';
+import { mcpConfigFromArgs, type McpAddOptions } from './mcpAdd.js';
 import { getCurrentProjectConfig, getGlobalConfig, saveCurrentProjectConfig } from '../../utils/config.js';
 import { isFsInaccessible } from '../../utils/errors.js';
 import { gracefulShutdown } from '../../utils/gracefulShutdown.js';
@@ -304,7 +305,22 @@ export async function mcpGetHandler(name: string): Promise<void> {
   await gracefulShutdown(0);
 }
 
-// mcp add-json (lines 4801–4870)
+export async function mcpAddHandler(name: string, commandOrUrl: string, args: string[], options: McpAddOptions): Promise<void> {
+  try {
+    const scope = ensureConfigScope(options.scope);
+    const config = mcpConfigFromArgs(commandOrUrl, args, options);
+    if (config.type === 'stdio' && !options.transport && /^https?:\/\//i.test(commandOrUrl)) {
+      console.error('Warning: treating the URL as a stdio command. Use --transport http or --transport sse for remote servers.');
+    }
+    if (config.type === 'stdio' && (options.clientId || options.callbackPort || options.clientSecret)) {
+      console.error('Warning: OAuth options only apply to HTTP and SSE servers.');
+    }
+    await saveMcpServer(name, config, scope, options.clientSecret, 'cli');
+  } catch (error) {
+    cliError((error as Error).message);
+  }
+}
+
 export async function mcpAddJsonHandler(name: string, json: string, options: {
   scope?: string;
   clientSecret?: true;
@@ -312,27 +328,36 @@ export async function mcpAddJsonHandler(name: string, json: string, options: {
   try {
     const scope = ensureConfigScope(options.scope);
     const parsedJson = safeParseJSON(json === '-' ? await readMcpConfig() : json);
-
-    // Read secret before writing config so cancellation doesn't leave partial state
-    const needsSecret = options.clientSecret && parsedJson && typeof parsedJson === 'object' && 'type' in parsedJson && (parsedJson.type === 'sse' || parsedJson.type === 'http') && 'url' in parsedJson && typeof parsedJson.url === 'string' && 'oauth' in parsedJson && parsedJson.oauth && typeof parsedJson.oauth === 'object' && 'clientId' in parsedJson.oauth;
-    const clientSecret = needsSecret ? await readClientSecret() : undefined;
-    await addMcpConfig(name, parsedJson, scope);
-    const transportType = parsedJson && typeof parsedJson === 'object' && 'type' in parsedJson ? String(parsedJson.type || 'stdio') : 'stdio';
-    if (clientSecret && parsedJson && typeof parsedJson === 'object' && 'type' in parsedJson && (parsedJson.type === 'sse' || parsedJson.type === 'http') && 'url' in parsedJson && typeof parsedJson.url === 'string') {
-      saveMcpClientSecret(name, {
-        type: parsedJson.type,
-        url: parsedJson.url
-      }, clientSecret);
-    }
-    logEvent('tengu_mcp_add', {
-      scope: scope as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
-      source: 'json' as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
-      type: transportType as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS
-    });
-    cliOk(`Added ${transportType} MCP server ${name} to ${scope} config`);
+    await saveMcpServer(name, parsedJson, scope, options.clientSecret, 'json');
   } catch (error) {
     cliError((error as Error).message);
   }
+}
+
+async function saveMcpServer(
+  name: string,
+  parsedJson: unknown,
+  scope: ReturnType<typeof ensureConfigScope>,
+  promptForSecret: boolean | undefined,
+  source: 'cli' | 'json',
+): Promise<void> {
+  // Read secret before writing config so cancellation doesn't leave partial state
+  const needsSecret = promptForSecret && parsedJson && typeof parsedJson === 'object' && 'type' in parsedJson && (parsedJson.type === 'sse' || parsedJson.type === 'http') && 'url' in parsedJson && typeof parsedJson.url === 'string' && 'oauth' in parsedJson && parsedJson.oauth && typeof parsedJson.oauth === 'object' && 'clientId' in parsedJson.oauth;
+  const clientSecret = needsSecret ? await readClientSecret() : undefined;
+  await addMcpConfig(name, parsedJson, scope);
+  const transportType = parsedJson && typeof parsedJson === 'object' && 'type' in parsedJson ? String(parsedJson.type || 'stdio') : 'stdio';
+  if (clientSecret && parsedJson && typeof parsedJson === 'object' && 'type' in parsedJson && (parsedJson.type === 'sse' || parsedJson.type === 'http') && 'url' in parsedJson && typeof parsedJson.url === 'string') {
+    saveMcpClientSecret(name, {
+      type: parsedJson.type,
+      url: parsedJson.url
+    }, clientSecret);
+  }
+  logEvent('tengu_mcp_add', {
+    scope: scope as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
+    source: source as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
+    type: transportType as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS
+  });
+  cliOk(`Added ${transportType} MCP server ${name} to ${scope} config`);
 }
 
 // mcp reset-project-choices (lines 4935–4952)

@@ -2175,6 +2175,19 @@ async function run(): Promise<CommanderCommand> {
     });
   });
 
+  mcp.command('add <name> <commandOrUrl> [args...]')
+    .description('Add an MCP server. Use -- before a command with flags.')
+    .option('-s, --scope <scope>', 'Configuration scope (local, user, or project)', 'local')
+    .option('-t, --transport <transport>', 'Transport (stdio, sse, http or streamable-http)')
+    .option('-e, --env <env...>', 'Set environment variables for stdio (KEY=value)')
+    .option('-H, --header <header...>', 'Set HTTP or SSE headers (Name: value)')
+    .option('--client-id <clientId>', 'OAuth client ID')
+    .option('--client-secret', 'Prompt for OAuth client secret or use MCP_CLIENT_SECRET')
+    .option('--callback-port <port>', 'Fixed OAuth callback port')
+    .action(async (name, commandOrUrl, args, options) => {
+      const { mcpAddHandler } = await import('./cli/handlers/mcp.js');
+      await mcpAddHandler(name, commandOrUrl, args, options);
+    });
   mcp.command('remove <name>').description('Remove an MCP server').option('-s, --scope <scope>', 'Configuration scope (local, user, or project) - if not specified, removes from whichever scope it exists in').action(async (name: string, options: {
     scope?: string;
   }) => {
