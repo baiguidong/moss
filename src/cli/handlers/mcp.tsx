@@ -357,7 +357,8 @@ async function saveMcpServer(
     source: source as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
     type: transportType as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS
   });
-  cliOk(`Added ${transportType} MCP server ${name} to ${scope} config`);
+  const location = source === 'cli' ? `\nFile modified: ${singleLine(describeMcpConfigFilePath(scope))}` : '';
+  cliOk(`Added ${transportType} MCP server ${name} to ${scope} config${location}`);
 }
 
 // mcp reset-project-choices (lines 4935–4952)

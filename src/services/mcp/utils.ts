@@ -6,6 +6,7 @@ import type { AgentMcpServerInfo } from '../../components/mcp/types.js'
 import type { Tool } from '../../Tool.js'
 import type { AgentDefinition } from '../../tools/AgentTool/loadAgentsDir.js'
 import { getCwd } from '../../utils/cwd.js'
+import { getProjectPathForConfig } from '../../utils/config.js'
 import { getGlobalMossFile } from '../../utils/env.js'
 import { isSettingSourceEnabled } from '../../utils/settings/constants.js'
 import {
@@ -263,7 +264,7 @@ export function describeMcpConfigFilePath(scope: ConfigScope): string {
     case 'project':
       return join(getCwd(), '.mcp.json')
     case 'local':
-      return `${getGlobalMossFile()} [project: ${getCwd()}]`
+      return `${getGlobalMossFile()} [project: ${getProjectPathForConfig()}]`
     case 'dynamic':
       return 'Dynamically configured'
     case 'enterprise':
