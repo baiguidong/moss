@@ -17,6 +17,38 @@ beforeEach(() => {
 
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
+test('MCP edits never bypass a held config lock and retry on release', async () => {
+  const child = Bun.spawn([process.execPath, '-e', `
+    import { mock } from 'bun:test'
+    import assert from 'node:assert/strict'
+    import { mkdirSync, readFileSync, rmdirSync, writeFileSync } from 'node:fs'
+    mock.module('color-diff-napi', () => ({ ColorDiff: {}, ColorFile: {}, getSyntaxTheme: () => ({}) }))
+    const { enableConfigs } = await import('./src/utils/config.ts')
+    const { addMcpConfig, removeMcpConfig } = await import('./src/services/mcp/config.ts')
+    enableConfigs()
+    const path = process.env.MOSS_CONFIG_DIR + '/moss.json'
+    const read = () => JSON.parse(readFileSync(path, 'utf8'))
+    const server = { command: 'fixture', args: [] }
+    await addMcpConfig('fixture', server, 'user')
+    mkdirSync(path + '.lock')
+    process.env.CLAUDE_CODE_CONFIG_LOCK_WAIT_MS = '0'
+    await assert.rejects(removeMcpConfig('fixture', 'user'), /locked/)
+    await assert.rejects(addMcpConfig('blocked', server, 'local'), /locked/)
+    assert.equal(read().mcpServers.fixture.command, 'fixture')
+    assert.ok(!JSON.stringify(read()).includes('blocked'))
+    process.env.CLAUDE_CODE_CONFIG_LOCK_WAIT_MS = '2000'
+    setTimeout(() => {
+      writeFileSync(path, JSON.stringify({ ...read(), numStartups: 47 }))
+      rmdirSync(path + '.lock')
+    }, 50)
+    await removeMcpConfig('fixture', 'user')
+    assert.equal(read().numStartups, 47)
+    assert.ok(!read().mcpServers?.fixture)
+  `], { env: { ...process.env, NODE_ENV: 'production', MOSS_CONFIG_DIR: root, HOME: root }, stderr: 'pipe', stdout: 'ignore' })
+  const output = await new Response(child.stderr).text()
+  expect(await child.exited, output).toBe(0)
+})
+
 function backup(stamp: string, content: string, dir = backups) {
   const path = join(dir, 'moss.json.backup.' + stamp)
   writeFileSync(path, content)

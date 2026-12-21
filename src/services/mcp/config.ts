@@ -503,6 +503,27 @@ export function describeMcpConfigError(config: unknown): string {
   return issue.code === 'invalid_type' ? `${field}: expected ${issue.expected}` : `${field}: invalid value`
 }
 
+async function saveMcpServerChange(name: string, save: () => void): Promise<void> {
+  const configured = Number(process.env.CLAUDE_CODE_CONFIG_LOCK_WAIT_MS)
+  const wait = Number.isSafeInteger(configured) && configured >= 0 ? configured : 3000
+  const deadline = Date.now() + wait
+  for (;;) {
+    try {
+      save()
+      return
+    } catch (error) {
+      if (getErrnoCode(error) !== 'ELOCKED') throw error
+      const remaining = deadline - Date.now()
+      if (remaining <= 0) {
+        throw new Error(
+          `MCP server "${name}" was not updated because the config file is locked. Retry or increase CLAUDE_CODE_CONFIG_LOCK_WAIT_MS.`,
+        )
+      }
+      await new Promise(resolve => setTimeout(resolve, Math.min(100, remaining)))
+    }
+  }
+}
+
 /**
  * Add a new MCP server configuration
  * @param name The name of the server
@@ -595,24 +616,24 @@ export async function addMcpConfig(
     }
 
     case 'user': {
-      saveGlobalConfig(current => ({
+      await saveMcpServerChange(name, () => saveGlobalConfig(current => ({
         ...current,
         mcpServers: {
           ...current.mcpServers,
           [name]: validatedConfig,
         },
-      }))
+      }), { requireLock: true }))
       break
     }
 
     case 'local': {
-      saveCurrentProjectConfig(current => ({
+      await saveMcpServerChange(name, () => saveCurrentProjectConfig(current => ({
         ...current,
         mcpServers: {
           ...current.mcpServers,
           [name]: validatedConfig,
         },
-      }))
+      }), { requireLock: true }))
       break
     }
 
@@ -651,13 +672,13 @@ export async function removeMcpConfig(
       if (!config.mcpServers?.[name]) {
         throw new Error(`No user-scoped MCP server found with name: ${name}`)
       }
-      saveGlobalConfig(current => {
+      await saveMcpServerChange(name, () => saveGlobalConfig(current => {
         const { [name]: _, ...restMcpServers } = current.mcpServers ?? {}
         return {
           ...current,
           mcpServers: restMcpServers,
         }
-      })
+      }, { requireLock: true }))
       break
     }
 
@@ -667,13 +688,13 @@ export async function removeMcpConfig(
       if (!config.mcpServers?.[name]) {
         throw new Error(`No project-local MCP server found with name: ${name}`)
       }
-      saveCurrentProjectConfig(current => {
+      await saveMcpServerChange(name, () => saveCurrentProjectConfig(current => {
         const { [name]: _, ...restMcpServers } = current.mcpServers ?? {}
         return {
           ...current,
           mcpServers: restMcpServers,
         }
-      })
+      }, { requireLock: true }))
       break
     }
 

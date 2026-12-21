@@ -564,8 +564,12 @@ function wouldLoseAuthState(fresh: {
 
 export function saveGlobalConfig(
   updater: (currentConfig: GlobalConfig) => GlobalConfig,
+  options?: { requireLock: boolean },
 ): void {
-  if (invalidConfigAtExit !== undefined && invalidConfigAtExit === getGlobalMossFile()) return
+  if (invalidConfigAtExit !== undefined && invalidConfigAtExit === getGlobalMossFile()) {
+    if (options?.requireLock) throw new Error('Cannot update an invalid config file')
+    return
+  }
   if (process.env.NODE_ENV === 'test') {
     const config = updater(TEST_GLOBAL_CONFIG_FOR_TESTING)
     // Skip if no changes (same reference returned)
@@ -593,7 +597,9 @@ export function saveGlobalConfig(
         }
         return written
       },
+      options?.requireLock,
     )
+    if (!didWrite && options?.requireLock) throw new Error('Config update was skipped')
     // Only write-through if we actually wrote. If the auth-loss guard
     // tripped (or the updater made no changes), the file is untouched and
     // the cache is still valid -- touching it would corrupt the guard.
@@ -604,6 +610,7 @@ export function saveGlobalConfig(
     logForDebugging(`Failed to save config with lock: ${error}`, {
       level: 'error',
     })
+    if (options?.requireLock) throw error
     // Fall back to non-locked version on error. This fallback is a race
     // window: if another process is mid-write (or the file got truncated),
     // getConfig returns defaults. Refuse to write those over a good cached
@@ -867,6 +874,7 @@ function saveConfigWithLock<A extends object>(
   file: string,
   createDefault: () => A,
   mergeFn: (current: A) => A,
+  lockBeforeCreation = false,
 ): boolean {
   const defaultConfig = createDefault()
   const dir = dirname(file)
@@ -881,6 +889,8 @@ function saveConfigWithLock<A extends object>(
     const startTime = Date.now()
     release = lockfile.lockSync(file, {
       lockfilePath: lockFilePath,
+      // The first save also needs a lock, before the config file exists.
+      ...(lockBeforeCreation && { realpath: false }),
       onCompromised: err => {
         // Default onCompromised throws from a setTimeout callback, which
         // becomes an unhandled exception. Log instead -- the lock being
@@ -1283,8 +1293,12 @@ export function getCurrentProjectConfig(): ProjectConfig {
 
 export function saveCurrentProjectConfig(
   updater: (currentConfig: ProjectConfig) => ProjectConfig,
+  options?: { requireLock: boolean },
 ): void {
-  if (invalidConfigAtExit !== undefined && invalidConfigAtExit === getGlobalMossFile()) return
+  if (invalidConfigAtExit !== undefined && invalidConfigAtExit === getGlobalMossFile()) {
+    if (options?.requireLock) throw new Error('Cannot update an invalid config file')
+    return
+  }
   if (process.env.NODE_ENV === 'test') {
     const config = updater(TEST_PROJECT_CONFIG_FOR_TESTING)
     // Skip if no changes (same reference returned)
@@ -1318,11 +1332,14 @@ export function saveCurrentProjectConfig(
         }
         return written
       },
+      options?.requireLock,
     )
+    if (!didWrite && options?.requireLock) throw new Error('Config update was skipped')
     if (didWrite && written) {
       writeThroughGlobalConfigCache(written)
     }
   } catch (error) {
+    if (options?.requireLock) throw error
     logForDebugging(`Failed to save config with lock: ${error}`, {
       level: 'error',
     })
