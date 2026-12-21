@@ -1935,10 +1935,12 @@ export const fetchCommandsForClient = memoizeWithLRU(
 
       // Convert MCP prompts to our Command format
       return promptsToProcess.map(prompt => {
-        const argNames = Object.values(prompt.arguments ?? {}).map(k => k.name)
+        const commandName = 'mcp__' + normalizeNameForMCP(client.name) + '__' + prompt.name
+        const parameters = prompt.arguments ?? []
+        const argNames = parameters.map(parameter => parameter.name)
         return {
           type: 'prompt' as const,
-          name: 'mcp__' + normalizeNameForMCP(client.name) + '__' + prompt.name,
+          name: commandName,
           description: prompt.description ?? '',
           hasUserSpecifiedDescription: !!prompt.description,
           contentLength: 0, // Dynamic MCP content
@@ -1955,6 +1957,16 @@ export const fetchCommandsForClient = memoizeWithLRU(
           source: 'mcp',
           async getPromptForCommand(args: string) {
             const argsArray = parsePromptArguments(args)
+            const missing = parameters
+              .slice(argsArray.length)
+              .filter(parameter => parameter.required)
+              .map(parameter => parameter.name)
+            if (missing.length) {
+              const label = missing.length === 1 ? 'argument' : 'arguments'
+              throw new Error(
+                `Missing required ${label}: ${missing.join(', ')}. Usage: /${commandName} ${argNames.join(' ')}`,
+              )
+            }
             try {
               const connectedClient = await ensureConnectedClient(client)
               const result = await connectedClient.client.getPrompt({

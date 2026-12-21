@@ -798,6 +798,7 @@ void command.load().then(mod => mod.call(onDone, {
                 content: `<local-command-stderr>${String(e)}</local-command-stderr>`
               })],
               shouldQuery: false,
+              ...(command.isMcp && { resultText: String(e) }),
               command
             };
           }

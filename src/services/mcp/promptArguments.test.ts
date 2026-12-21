@@ -11,7 +11,10 @@ test('MCP prompts receive positional arguments without shell expansion', async (
     capabilities: { prompts: {} },
     client: {
       async request() {
-        return { prompts: [{ name: 'greet', arguments: ['a', 'b', 'c', 'd'].map(name => ({ name })) }] }
+        return { prompts: [
+          { name: 'greet', arguments: ['a', 'b', 'c', 'd'].map(name => ({ name })) },
+          { name: 'need', arguments: ['who', 'note', 'where'].map(name => ({ name, required: name !== 'note' })) },
+        ] }
       },
       async getPrompt(input: { arguments: unknown }) {
         calls.push(JSON.parse(JSON.stringify(input.arguments)))
@@ -19,7 +22,7 @@ test('MCP prompts receive positional arguments without shell expansion', async (
       },
     },
   } as unknown as ConnectedMCPServer
-  const [command] = await fetchCommandsForClient(server)
+  const [command, required] = await fetchCommandsForClient(server)
   if (command?.type !== 'prompt') throw new Error('Missing prompt')
   for (const [args, expected] of [
     ['"hello world" \'你好 世界\'', { a: 'hello world', b: '你好 世界' }],
@@ -35,4 +38,14 @@ test('MCP prompts receive positional arguments without shell expansion', async (
     await command.getPromptForCommand(args, {} as never)
     expect(calls.pop()).toEqual(expected)
   }
+  if (required?.type !== 'prompt') throw new Error('Missing prompt')
+  await expect(required.getPromptForCommand('', {} as never)).rejects.toThrow(
+    'Missing required arguments: who, where. Usage: /mcp__prompt-args-fixture__need who note where',
+  )
+  await expect(required.getPromptForCommand('hello', {} as never)).rejects.toThrow(
+    'Missing required argument: where.',
+  )
+  expect(calls).toHaveLength(0)
+  await required.getPromptForCommand('"" note world', {} as never)
+  expect(calls).toEqual([{ who: '', note: 'note', where: 'world' }])
 })
