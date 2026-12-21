@@ -1,0 +1,2322 @@
+{
+  "ccPaths": {
+    "evidence_id": "ev_1c5ac3fc019cc4918cf75cf2fa83ed296601d162b65762ad2e8fba25c725f3f3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "RootAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1075,
+        "out": "Added stdio MCP server demo with command: test to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "test",
+          "args": [],
+          "env": {}
+        },
+        "scopes": [
+          [
+            "<tmp>/work",
+            "test"
+          ]
+        ]
+      },
+      {
+        "kind": "SubAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 71,
+        "out": "Added stdio MCP server demo with command: test to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "test",
+          "args": [],
+          "env": {}
+        },
+        "scopes": [
+          [
+            "<tmp>/work",
+            "test"
+          ]
+        ]
+      },
+      {
+        "kind": "SubJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 109,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "config": {
+          "command": "test",
+          "args": []
+        },
+        "scopes": [
+          [
+            "<tmp>/work",
+            "test"
+          ]
+        ]
+      },
+      {
+        "kind": "SubRemove",
+        "args": [
+          "remove",
+          "-s",
+          "local",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 105,
+        "out": "Removed MCP server demo from local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "scopes": [
+          [
+            "<tmp>/work",
+            null
+          ]
+        ]
+      },
+      {
+        "kind": "SubAutoRemove",
+        "args": [
+          "remove",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 76,
+        "out": "Removed MCP server \"demo\" from local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "scopes": [
+          [
+            "<tmp>/work",
+            null
+          ]
+        ]
+      },
+      {
+        "kind": "SubUserAdd",
+        "args": [
+          "add",
+          "-s",
+          "user",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 71,
+        "out": "Added stdio MCP server demo with command: test to user config\nFile modified: <tmp>/config/.claude.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "test",
+          "args": [],
+          "env": {}
+        },
+        "scopes": [
+          [
+            "<tmp>/work",
+            null
+          ]
+        ]
+      },
+      {
+        "kind": "SubUserRemove",
+        "args": [
+          "remove",
+          "-s",
+          "user",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 77,
+        "out": "Removed MCP server demo from user config\nFile modified: <tmp>/config/.claude.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "scopes": [
+          [
+            "<tmp>/work",
+            null
+          ]
+        ]
+      },
+      {
+        "kind": "SubProjectAdd",
+        "args": [
+          "add",
+          "-s",
+          "project",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 72,
+        "out": "Added stdio MCP server demo with command: test to project config\nFile modified: <tmp>/work/nested folder/.mcp.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "scopes": [
+          [
+            "<tmp>/work",
+            null
+          ]
+        ],
+        "project": {
+          "mcpServers": {
+            "demo": {
+              "type": "stdio",
+              "command": "test",
+              "args": [],
+              "env": {}
+            }
+          }
+        }
+      },
+      {
+        "kind": "PlainAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 74,
+        "out": "Added stdio MCP server demo with command: test to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work/nested folder]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "scopes": [
+          [
+            "<tmp>/work",
+            null
+          ],
+          [
+            "<tmp>/work/nested folder",
+            "test"
+          ]
+        ]
+      }
+    ]
+  },
+  "oldPaths": {
+    "evidence_id": "ev_e9886d7f1545188eccde272eca35b5de8b2acee1e16e2d8ac3074428d22dbba8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "RootAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 488,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "test",
+          "args": [],
+          "env": {}
+        },
+        "scopes": [
+          [
+            "<tmp>/work",
+            "test"
+          ]
+        ]
+      },
+      {
+        "kind": "SubAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 463,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "test",
+          "args": [],
+          "env": {}
+        },
+        "scopes": [
+          [
+            "<tmp>/work",
+            "test"
+          ]
+        ]
+      },
+      {
+        "kind": "SubJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 469,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "config": {
+          "command": "test",
+          "args": []
+        },
+        "scopes": [
+          [
+            "<tmp>/work",
+            "test"
+          ]
+        ]
+      },
+      {
+        "kind": "SubRemove",
+        "args": [
+          "remove",
+          "-s",
+          "local",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 473,
+        "out": "Removed MCP server demo from local config\nFile modified: <tmp>/config/moss.json [project: <tmp>/work/nested folder]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "scopes": [
+          [
+            "<tmp>/work",
+            null
+          ]
+        ]
+      },
+      {
+        "kind": "SubAutoRemove",
+        "args": [
+          "remove",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 436,
+        "out": "Removed MCP server \"demo\" from local config\nFile modified: <tmp>/config/moss.json [project: <tmp>/work/nested folder]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "scopes": [
+          [
+            "<tmp>/work",
+            null
+          ]
+        ]
+      },
+      {
+        "kind": "SubUserAdd",
+        "args": [
+          "add",
+          "-s",
+          "user",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 430,
+        "out": "Added stdio MCP server demo to user config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "test",
+          "args": [],
+          "env": {}
+        },
+        "scopes": [
+          [
+            "<tmp>/work",
+            null
+          ]
+        ]
+      },
+      {
+        "kind": "SubUserRemove",
+        "args": [
+          "remove",
+          "-s",
+          "user",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 424,
+        "out": "Removed MCP server demo from user config\nFile modified: <tmp>/config/moss.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "scopes": [
+          [
+            "<tmp>/work",
+            null
+          ]
+        ]
+      },
+      {
+        "kind": "SubProjectAdd",
+        "args": [
+          "add",
+          "-s",
+          "project",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 436,
+        "out": "Added stdio MCP server demo to project config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "scopes": [
+          [
+            "<tmp>/work",
+            null
+          ]
+        ],
+        "project": {
+          "mcpServers": {
+            "demo": {
+              "type": "stdio",
+              "command": "test",
+              "args": [],
+              "env": {}
+            }
+          }
+        }
+      },
+      {
+        "kind": "PlainAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 429,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "scopes": [
+          [
+            "<tmp>/work",
+            null
+          ],
+          [
+            "<tmp>/work/nested folder",
+            "test"
+          ]
+        ]
+      }
+    ]
+  },
+  "fixedPaths": {
+    "evidence_id": "ev_dad6345695d1de766dd20850310c6ee7b9003f04fd65087e8f5fd19487b40176",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "RootAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 528,
+        "out": "Added stdio MCP server demo to local config\nFile modified: <tmp>/config/moss.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "test",
+          "args": [],
+          "env": {}
+        },
+        "scopes": [
+          [
+            "<tmp>/work",
+            "test"
+          ]
+        ]
+      },
+      {
+        "kind": "SubAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 564,
+        "out": "Added stdio MCP server demo to local config\nFile modified: <tmp>/config/moss.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "test",
+          "args": [],
+          "env": {}
+        },
+        "scopes": [
+          [
+            "<tmp>/work",
+            "test"
+          ]
+        ]
+      },
+      {
+        "kind": "SubJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 562,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "config": {
+          "command": "test",
+          "args": []
+        },
+        "scopes": [
+          [
+            "<tmp>/work",
+            "test"
+          ]
+        ]
+      },
+      {
+        "kind": "SubRemove",
+        "args": [
+          "remove",
+          "-s",
+          "local",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 581,
+        "out": "Removed MCP server demo from local config\nFile modified: <tmp>/config/moss.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "scopes": [
+          [
+            "<tmp>/work",
+            null
+          ]
+        ]
+      },
+      {
+        "kind": "SubAutoRemove",
+        "args": [
+          "remove",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 593,
+        "out": "Removed MCP server \"demo\" from local config\nFile modified: <tmp>/config/moss.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "scopes": [
+          [
+            "<tmp>/work",
+            null
+          ]
+        ]
+      },
+      {
+        "kind": "SubUserAdd",
+        "args": [
+          "add",
+          "-s",
+          "user",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 513,
+        "out": "Added stdio MCP server demo to user config\nFile modified: <tmp>/config/moss.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "test",
+          "args": [],
+          "env": {}
+        },
+        "scopes": [
+          [
+            "<tmp>/work",
+            null
+          ]
+        ]
+      },
+      {
+        "kind": "SubUserRemove",
+        "args": [
+          "remove",
+          "-s",
+          "user",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 484,
+        "out": "Removed MCP server demo from user config\nFile modified: <tmp>/config/moss.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "scopes": [
+          [
+            "<tmp>/work",
+            null
+          ]
+        ]
+      },
+      {
+        "kind": "SubProjectAdd",
+        "args": [
+          "add",
+          "-s",
+          "project",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 565,
+        "out": "Added stdio MCP server demo to project config\nFile modified: <tmp>/work/nested folder/.mcp.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "scopes": [
+          [
+            "<tmp>/work",
+            null
+          ]
+        ],
+        "project": {
+          "mcpServers": {
+            "demo": {
+              "type": "stdio",
+              "command": "test",
+              "args": [],
+              "env": {}
+            }
+          }
+        }
+      },
+      {
+        "kind": "PlainAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 494,
+        "out": "Added stdio MCP server demo to local config\nFile modified: <tmp>/config/moss.json [project: <tmp>/work/nested folder]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "scopes": [
+          [
+            "<tmp>/work",
+            null
+          ],
+          [
+            "<tmp>/work/nested folder",
+            "test"
+          ]
+        ]
+      }
+    ]
+  },
+  "ccSearch": {
+    "evidence_id": "ev_6716016ea47b40196637651c1f101e13e8a854a928465fd68936c99302f2dce2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "search",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 51057
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Found 1 file\\nneedle.txt\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 51380
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Found 1 file\\nneedle.txt\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 51714
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "searchStale",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 51057
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Found 1 file\\nneedle.txt\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 51380
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Found 1 file\\nneedle.txt\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 51714
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "moved": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "rg:--version",
+          "rg:--hidden --no-follow --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l --null SEARCH_PROBE_124 .",
+          "rg:--hidden --no-follow --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l --null SEARCH_PROBE_124 ."
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "searchStaleGlob",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 51057
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"needle.txt\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 51355
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"needle.txt\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 51664
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "moved": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "rg:--version",
+          "rg:--files --null --glob *.txt --no-ignore --hidden --sort=modified .",
+          "rg:--files --null --glob *.txt --no-ignore --hidden --sort=modified ."
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "searchDeny",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 37901
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Found 1 file\\nneedle.txt\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 38224
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Found 1 file\\nneedle.txt\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 38558
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Glob",
+          "Grep"
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "searchSystem",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 51057
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Found 1 file\\nneedle.txt\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 51380
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Found 1 file\\nneedle.txt\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 51714
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "rg:--version",
+          "rg:--hidden --no-follow --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l --null SEARCH_PROBE_124 .",
+          "rg:--hidden --no-follow --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l --null SEARCH_PROBE_124 ."
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "oldSearch": {
+    "evidence_id": "ev_ad4c72c17521e663ca403a3f67564ed974490958ca7197ab68bbd140f2144f60",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "search",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 46301
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files\\nneedle.txt\"",
+            "bytes": 46549
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files\\nneedle.txt\"",
+            "bytes": 46808
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "rg:--version",
+          "rg:--hidden --with-filename --crlf --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l SEARCH_PROBE_124 .",
+          "rg:--files --hidden <tmp>/work",
+          "rg:--hidden --with-filename --crlf --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l SEARCH_PROBE_124 ."
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "searchStale",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 46301
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": true,
+            "reply": "\"spawn <tmp>/missing ENOENT\"",
+            "bytes": 46615
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": true,
+            "reply": "\"spawn <tmp>/missing ENOENT\"",
+            "bytes": 46940
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "moved": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "searchStaleGlob",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 46301
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": true,
+            "reply": "\"spawn <tmp>/missing ENOENT\"",
+            "bytes": 46604
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": true,
+            "reply": "\"spawn <tmp>/missing ENOENT\"",
+            "bytes": 46918
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "moved": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "searchDeny",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 34589
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files\\nneedle.txt\"",
+            "bytes": 34837
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files\\nneedle.txt\"",
+            "bytes": 35096
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Glob",
+          "Grep"
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "rg:--hidden --with-filename --crlf --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l SEARCH_PROBE_124 .",
+          "rg:--hidden --with-filename --crlf --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l SEARCH_PROBE_124 ."
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "searchSystem",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 46301
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files\\nneedle.txt\"",
+            "bytes": 46549
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files\\nneedle.txt\"",
+            "bytes": 46808
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "rg:--files --hidden <tmp>/work",
+          "rg:--hidden --with-filename --crlf --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l SEARCH_PROBE_124 .",
+          "rg:--version",
+          "rg:--hidden --with-filename --crlf --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l SEARCH_PROBE_124 ."
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "ccMissing": {
+    "evidence_id": "ev_b25c1dfc9c12b2dadfc40a6a6e6115ce02ed1c34f11ae0f6ba68007c26290f5e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "searchStaleAccess",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 51057
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Found 1 file\\nneedle.txt\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 51380
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Found 1 file\\nneedle.txt\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 51714
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "moved": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "rg:--hidden --no-follow --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l --null SEARCH_PROBE_124 .",
+          "rg:--version",
+          "rg:--hidden --no-follow --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l --null SEARCH_PROBE_124 ."
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "searchStaleAbsent",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 51057
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": true,
+            "reply": "\"ENOENT: no such file or directory, posix_spawn 'rg'\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 51423
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": true,
+            "reply": "\"ENOENT: no such file or directory, posix_spawn 'rg'\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 51800
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "moved": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "oldMissing": {
+    "evidence_id": "ev_a2741b9f6a125b2854b323ee1d38491f34d2243c4db9bd2d8399a0499e66abff",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "searchStaleAccess",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 46301
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": true,
+            "reply": "\"spawn <tmp>/not-executable EACCES\"",
+            "bytes": 46622
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": true,
+            "reply": "\"spawn <tmp>/not-executable EACCES\"",
+            "bytes": 46954
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "moved": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "searchStaleAbsent",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 46301
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": true,
+            "reply": "\"spawn <tmp>/missing ENOENT\"",
+            "bytes": 46615
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": true,
+            "reply": "\"spawn <tmp>/missing ENOENT\"",
+            "bytes": 46940
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "moved": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "fixedSearch": {
+    "evidence_id": "ev_96cb6dc22f9a53ae7fa26f391c026497fd29d812cb433cc9c4bd57aa9f55320e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "search",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 46301
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files\\nneedle.txt\"",
+            "bytes": 46549
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files\\nneedle.txt\"",
+            "bytes": 46808
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "rg:--version",
+          "rg:--hidden --with-filename --crlf --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l SEARCH_PROBE_124 .",
+          "rg:--hidden --with-filename --crlf --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l SEARCH_PROBE_124 ."
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "searchStale",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 46301
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files\\nneedle.txt\"",
+            "bytes": 46549
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files\\nneedle.txt\"",
+            "bytes": 46808
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "moved": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "rg:--hidden --with-filename --crlf --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l SEARCH_PROBE_124 .",
+          "rg:--hidden --with-filename --crlf --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l SEARCH_PROBE_124 ."
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "searchStaleGlob",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 46301
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files.\\nneedle.txt\"",
+            "bytes": 46539
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files.\\nneedle.txt\"",
+            "bytes": 46788
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "moved": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "rg:--files --glob *.txt --sort=modified --no-ignore --hidden .",
+          "rg:--files --glob *.txt --sort=modified --no-ignore --hidden ."
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "searchDeny",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 34589
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files\\nneedle.txt\"",
+            "bytes": 34837
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files\\nneedle.txt\"",
+            "bytes": 35096
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Glob",
+          "Grep"
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "rg:--hidden --with-filename --crlf --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l SEARCH_PROBE_124 .",
+          "rg:--hidden --with-filename --crlf --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l SEARCH_PROBE_124 ."
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "searchSystem",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 46301
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files\\nneedle.txt\"",
+            "bytes": 46549
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files\\nneedle.txt\"",
+            "bytes": 46808
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "rg:--version",
+          "rg:--hidden --with-filename --crlf --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l SEARCH_PROBE_124 .",
+          "rg:--hidden --with-filename --crlf --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l SEARCH_PROBE_124 ."
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "searchStaleAccess",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 46301
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files\\nneedle.txt\"",
+            "bytes": 46549
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files\\nneedle.txt\"",
+            "bytes": 46808
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "moved": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "rg:--hidden --with-filename --crlf --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l SEARCH_PROBE_124 .",
+          "rg:--hidden --with-filename --crlf --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l SEARCH_PROBE_124 ."
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "searchStaleAbsent",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 46301
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": true,
+            "reply": "\"spawn rg ENOENT\"",
+            "bytes": 46539
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": true,
+            "reply": "\"spawn rg ENOENT\"",
+            "bytes": 46788
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": []
+        },
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "moved": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "uiSearchOld": {
+    "cases": [
+      {
+        "kind": "searchStale",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 100240
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files\\nneedle.txt\"",
+            "bytes": 100488
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files\\nneedle.txt\"",
+            "bytes": 100747
+          }
+        ],
+        "fields": {},
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "moved": true,
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "uiMissingOld": {
+    "cases": [
+      {
+        "kind": "searchStale",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 99593
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": true,
+            "reply": "\"spawn <tmp>/vendor/ripgrep/arm64-darwin/rg ENOENT\"",
+            "bytes": 99930
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": true,
+            "reply": "\"spawn <tmp>/vendor/ripgrep/arm64-darwin/rg ENOENT\"",
+            "bytes": 100278
+          }
+        ],
+        "fields": {},
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "moved": true,
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "uiSearchSolo": {
+    "cases": [
+      {
+        "kind": "searchStale",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 99593
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files\\nneedle.txt\"",
+            "bytes": 99841
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files\\nneedle.txt\"",
+            "bytes": 100100
+          }
+        ],
+        "fields": {},
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "moved": true,
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "rg:--hidden --with-filename --crlf --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l SEARCH_PROBE_124 .",
+          "rg:--hidden --with-filename --crlf --glob !.git --glob !.svn --glob !.hg --glob !.bzr --glob !.jj --glob !.sl --max-columns 500 -l SEARCH_PROBE_124 ."
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "kind": "searchStaleGlob",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 99593
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files.\\nneedle.txt\"",
+            "bytes": 99831
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"Showing 1 of 1 matching files.\\nneedle.txt\"",
+            "bytes": 100080
+          }
+        ],
+        "fields": {},
+        "tools": [
+          "Bash",
+          "Glob",
+          "Grep"
+        ],
+        "moved": true,
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "rg:--files --glob *.txt --sort=modified --no-ignore --hidden .",
+          "rg:--files --glob *.txt --sort=modified --no-ignore --hidden ."
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  }
+}
