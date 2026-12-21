@@ -926,6 +926,7 @@ async function execCommandHook(
   const envVars: NodeJS.ProcessEnv = {
     ...subprocessEnv(),
     CLAUDE_PROJECT_DIR: toHookPath(projectDir),
+    CLAUDE_CODE_CHILD_SESSION: '1',
   }
 
   if (skillRoot) {

@@ -321,6 +321,7 @@ export async function exec(
         GIT_EDITOR: 'true',
         CLAUDECODE: '1',
         ...envOverrides,
+        CLAUDE_CODE_CHILD_SESSION: '1',
       },
       cwd,
       stdio: usePipeMode

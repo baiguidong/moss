@@ -18,6 +18,7 @@ import { gracefulShutdown } from '../../utils/gracefulShutdown.js';
 import { safeParseJSON } from '../../utils/json.js';
 import { cliError, cliOk } from '../exit.js';
 import { displayValue, healthIssue, inspectionBlock, singleLine } from './mcpInspection.js';
+import { readMcpConfig } from './mcpStdin.js';
 async function checkMcpServerHealth(name: string, server: ScopedMcpServerConfig): Promise<string> {
   try {
     const blocked = inspectionBlock(name, server);
@@ -310,7 +311,7 @@ export async function mcpAddJsonHandler(name: string, json: string, options: {
 }): Promise<void> {
   try {
     const scope = ensureConfigScope(options.scope);
-    const parsedJson = safeParseJSON(json);
+    const parsedJson = safeParseJSON(json === '-' ? await readMcpConfig() : json);
 
     // Read secret before writing config so cancellation doesn't leave partial state
     const needsSecret = options.clientSecret && parsedJson && typeof parsedJson === 'object' && 'type' in parsedJson && (parsedJson.type === 'sse' || parsedJson.type === 'http') && 'url' in parsedJson && typeof parsedJson.url === 'string' && 'oauth' in parsedJson && parsedJson.oauth && typeof parsedJson.oauth === 'object' && 'clientId' in parsedJson.oauth;
