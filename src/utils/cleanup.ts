@@ -19,6 +19,16 @@ import { cleanupStaleAgentWorktrees } from './worktree.js'
 
 const DEFAULT_CLEANUP_PERIOD_DAYS = 30
 
+// These project-level directories are not sessions, even if they contain tool-results.
+const projectEntries = new Set([
+  'memory', 'tiny_memory', 'bagel', 'cloud-snapshots',
+  'connector-downloads', 'bridge-pointer.json', '.session-aliases',
+])
+
+export function isProjectStorageEntry(name: string): boolean {
+  return projectEntries.has(name.toLowerCase())
+}
+
 function getCutoffDate(): Date {
   const settings = getSettings_DEPRECATED() || {}
   const cleanupPeriodDays =
@@ -190,6 +200,7 @@ export async function cleanupOldSessionFiles(): Promise<CleanupResult> {
           result.errors++
         }
       } else if (entry.isDirectory()) {
+        if (isProjectStorageEntry(entry.name)) continue
         // Session directory — clean up tool-results/<toolDir>/* beneath it
         const sessionDir = join(projectDir, entry.name)
         const toolResultsDir = join(sessionDir, TOOL_RESULTS_SUBDIR)
