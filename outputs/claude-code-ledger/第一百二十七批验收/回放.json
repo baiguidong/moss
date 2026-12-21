@@ -1,0 +1,410 @@
+{
+  "scripts": {
+    "plain": "export LEDGER_ENV_TEST=good",
+    "comment": "export LEDGER_ENV_TEST=good\n# end",
+    "inline": "export LEDGER_ENV_TEST=good # end",
+    "only": "# comment",
+    "quoted": "export LEDGER_ENV_TEST=\"x#y\"",
+    "tail": "export LEDGER_ENV_TEST=good\n# end\n\n",
+    "fail": "export LEDGER_ENV_TEST=bad\nfalse",
+    "failComment": "export LEDGER_ENV_TEST=bad\nfalse\n#end",
+    "syntax": "export LEDGER_ENV_TEST=\"bad",
+    "empty": "",
+    "commentCr": "export LEDGER_ENV_TEST=good\n# end\r\n",
+    "semicolon": "export LEDGER_ENV_TEST=good;",
+    "return": "export LEDGER_ENV_TEST=good\nreturn 2",
+    "exit": "exit 5"
+  },
+  "oldCDP": [
+    {
+      "kind": "comment",
+      "turns": [],
+      "requests": [
+        {
+          "turn": 1,
+          "tokens": [
+            "TURN_125_1"
+          ],
+          "requestTool": true,
+          "reply": "null"
+        },
+        {
+          "turn": 1,
+          "tokens": [
+            "TURN_125_1"
+          ],
+          "requestTool": false,
+          "reply": "\"(Bash completed with no output)\""
+        }
+      ],
+      "ui": {
+        "actual": "bypassPermissions",
+        "visible": "DESKTOP127_NO_VALUE"
+      }
+    },
+    {
+      "kind": "plain",
+      "turns": [],
+      "requests": [
+        {
+          "turn": 1,
+          "tokens": [
+            "TURN_125_1"
+          ],
+          "requestTool": true,
+          "reply": "null"
+        },
+        {
+          "turn": 1,
+          "tokens": [
+            "TURN_125_1"
+          ],
+          "requestTool": false,
+          "reply": "\"HOOK_VALUE=good\""
+        }
+      ],
+      "ui": {
+        "actual": "bypassPermissions",
+        "visible": "DESKTOP127_HOOK_VALUE=good"
+      }
+    }
+  ],
+  "finalCDP": [
+    {
+      "kind": "comment",
+      "turns": [],
+      "requests": [
+        {
+          "turn": 1,
+          "tokens": [
+            "TURN_125_1"
+          ],
+          "requestTool": true,
+          "reply": "null"
+        },
+        {
+          "turn": 1,
+          "tokens": [
+            "TURN_125_1"
+          ],
+          "requestTool": false,
+          "reply": "\"HOOK_VALUE=good\""
+        }
+      ],
+      "ui": {
+        "actual": "bypassPermissions",
+        "visible": "DESKTOP127_HOOK_VALUE=good"
+      }
+    },
+    {
+      "kind": "plain",
+      "turns": [],
+      "requests": [
+        {
+          "turn": 1,
+          "tokens": [
+            "TURN_125_1"
+          ],
+          "requestTool": true,
+          "reply": "null"
+        },
+        {
+          "turn": 1,
+          "tokens": [
+            "TURN_125_1"
+          ],
+          "requestTool": false,
+          "reply": "\"HOOK_VALUE=good\""
+        }
+      ],
+      "ui": {
+        "actual": "bypassPermissions",
+        "visible": "DESKTOP127_HOOK_VALUE=good"
+      }
+    },
+    {
+      "kind": "only",
+      "turns": [],
+      "requests": [
+        {
+          "turn": 1,
+          "tokens": [
+            "TURN_125_1"
+          ],
+          "requestTool": true,
+          "reply": "null"
+        },
+        {
+          "turn": 1,
+          "tokens": [
+            "TURN_125_1"
+          ],
+          "requestTool": false,
+          "reply": "\"HOOK_VALUE=\""
+        }
+      ],
+      "ui": {
+        "actual": "bypassPermissions",
+        "visible": "DESKTOP127_HOOK_VALUE="
+      }
+    }
+  ],
+  "ccComment": {
+    "evidence_id": "ev_c5069dcfaaaf703c678882b1fad1046a4e3050cabeaafeff458df8372c46708e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "off",
+        "reply": "HOOK_VALUE="
+      },
+      {
+        "kind": "plain",
+        "reply": "HOOK_VALUE=good"
+      },
+      {
+        "kind": "comment",
+        "reply": "HOOK_VALUE=good"
+      },
+      {
+        "kind": "inline",
+        "reply": "HOOK_VALUE=good"
+      },
+      {
+        "kind": "only",
+        "reply": "HOOK_VALUE="
+      },
+      {
+        "kind": "quoted",
+        "reply": "HOOK_VALUE=x#y"
+      },
+      {
+        "kind": "tail",
+        "reply": "HOOK_VALUE=good"
+      },
+      {
+        "kind": "fail",
+        "reply": "HOOK_VALUE=bad"
+      },
+      {
+        "kind": "failComment",
+        "reply": "HOOK_VALUE=bad"
+      },
+      {
+        "kind": "syntax",
+        "reply": "Exit code 1\nzsh:2: unmatched \""
+      },
+      {
+        "kind": "empty",
+        "reply": "HOOK_VALUE="
+      },
+      {
+        "kind": "commentCr",
+        "reply": "HOOK_VALUE=good"
+      },
+      {
+        "kind": "semicolon",
+        "reply": "HOOK_VALUE=good"
+      },
+      {
+        "kind": "return",
+        "reply": "Exit code 2"
+      },
+      {
+        "kind": "exit",
+        "reply": "Exit code 5"
+      },
+      {
+        "kind": "hook_comment",
+        "reply": "HOOK_VALUE=good"
+      },
+      {
+        "kind": "hook_inline",
+        "reply": "HOOK_VALUE=good"
+      },
+      {
+        "kind": "hook_only",
+        "reply": "HOOK_VALUE="
+      },
+      {
+        "kind": "hook_fail",
+        "reply": "HOOK_VALUE=bad"
+      }
+    ]
+  },
+  "oldComment": {
+    "evidence_id": "ev_b01aa02335a0223f0444c5991183fc29f79ca7b4c4a4fcdc50fa2aa71e3c0670",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "off",
+        "reply": "HOOK_VALUE="
+      },
+      {
+        "kind": "plain",
+        "reply": "HOOK_VALUE=good"
+      },
+      {
+        "kind": "comment",
+        "reply": "(Bash completed with no output)"
+      },
+      {
+        "kind": "inline",
+        "reply": "(Bash completed with no output)"
+      },
+      {
+        "kind": "only",
+        "reply": "(Bash completed with no output)"
+      },
+      {
+        "kind": "quoted",
+        "reply": "HOOK_VALUE=x#y"
+      },
+      {
+        "kind": "tail",
+        "reply": "(Bash completed with no output)"
+      },
+      {
+        "kind": "fail",
+        "reply": "HOOK_VALUE=bad"
+      },
+      {
+        "kind": "failComment",
+        "reply": "Exit code 1"
+      },
+      {
+        "kind": "syntax",
+        "reply": "Exit code 1\nzsh:1: unmatched \""
+      },
+      {
+        "kind": "empty",
+        "reply": "HOOK_VALUE="
+      },
+      {
+        "kind": "commentCr",
+        "reply": "(Bash completed with no output)"
+      },
+      {
+        "kind": "semicolon",
+        "reply": "Exit code 1\nzsh:1: parse error near `&&'"
+      },
+      {
+        "kind": "return",
+        "reply": "Exit code 2"
+      },
+      {
+        "kind": "exit",
+        "reply": "Exit code 5"
+      },
+      {
+        "kind": "hook_comment",
+        "reply": "(Bash completed with no output)"
+      },
+      {
+        "kind": "hook_inline",
+        "reply": "(Bash completed with no output)"
+      },
+      {
+        "kind": "hook_only",
+        "reply": "(Bash completed with no output)"
+      },
+      {
+        "kind": "hook_fail",
+        "reply": "HOOK_VALUE=bad"
+      }
+    ]
+  },
+  "fixedComment": {
+    "evidence_id": "ev_7b9ead4f4c7ae92db0b32a48f2280d9987fd723f057853733630b752973e08e3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "off",
+        "reply": "HOOK_VALUE="
+      },
+      {
+        "kind": "plain",
+        "reply": "HOOK_VALUE=good"
+      },
+      {
+        "kind": "comment",
+        "reply": "HOOK_VALUE=good"
+      },
+      {
+        "kind": "inline",
+        "reply": "HOOK_VALUE=good"
+      },
+      {
+        "kind": "only",
+        "reply": "HOOK_VALUE="
+      },
+      {
+        "kind": "quoted",
+        "reply": "HOOK_VALUE=x#y"
+      },
+      {
+        "kind": "tail",
+        "reply": "HOOK_VALUE=good"
+      },
+      {
+        "kind": "fail",
+        "reply": "HOOK_VALUE=bad"
+      },
+      {
+        "kind": "failComment",
+        "reply": "HOOK_VALUE=bad"
+      },
+      {
+        "kind": "syntax",
+        "reply": "Exit code 1\nzsh:2: unmatched \""
+      },
+      {
+        "kind": "empty",
+        "reply": "HOOK_VALUE="
+      },
+      {
+        "kind": "commentCr",
+        "reply": "HOOK_VALUE=good"
+      },
+      {
+        "kind": "semicolon",
+        "reply": "HOOK_VALUE=good"
+      },
+      {
+        "kind": "return",
+        "reply": "Exit code 2"
+      },
+      {
+        "kind": "exit",
+        "reply": "Exit code 5"
+      },
+      {
+        "kind": "hook_comment",
+        "reply": "HOOK_VALUE=good"
+      },
+      {
+        "kind": "hook_inline",
+        "reply": "HOOK_VALUE=good"
+      },
+      {
+        "kind": "hook_only",
+        "reply": "HOOK_VALUE="
+      },
+      {
+        "kind": "hook_fail",
+        "reply": "HOOK_VALUE=bad"
+      }
+    ]
+  }
+}
