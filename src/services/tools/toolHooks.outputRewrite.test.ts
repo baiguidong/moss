@@ -2,6 +2,20 @@ import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 import { syncHookResponseSchema } from '../../types/hooks.js'
+import { z } from 'zod/v4'
+import { validateRewrittenOutput } from './validateRewrittenOutput.js'
+
+test('built-in rewrites require the output shape and retain extra fields', () => {
+  const tool = { outputSchema: z.object({ stdout: z.string(), interrupted: z.boolean() }) }
+  const original = { stdout: 'original', interrupted: false }
+  const replacement = { stdout: 'changed', interrupted: false, extra: 1 }
+  expect(validateRewrittenOutput(tool, original, replacement)).toBe(replacement)
+  for (const value of [null, false, '', { stdout: 'changed' }, { ...replacement, interrupted: 'false' }]) {
+    expect(validateRewrittenOutput(tool, original, value)).toBe(original)
+  }
+  expect(validateRewrittenOutput({}, original, replacement)).toBe(original)
+  expect(validateRewrittenOutput({ outputSchema: z.boolean() }, true, false)).toBe(false)
+})
 
 test('PostToolUse accepts updatedToolOutput for any tool output value', () => {
   for (const updatedToolOutput of [null, false, '', { rewritten: true }]) {

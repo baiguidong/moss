@@ -129,6 +129,7 @@ import {
   runPreToolUseHooks,
 } from './toolHooks.js'
 import { validateRewrittenInput } from './validateRewrittenInput.js'
+import { validateRewrittenOutput } from './validateRewrittenOutput.js'
 import { traceToolExecution } from '../trace/toolTrace.js'
 
 /** Minimum total hook duration (ms) to show inline timing summary */
@@ -1481,11 +1482,7 @@ async function checkPermissionsAndCallTool(
       })
     }
 
-    // TOOD(hackyon): refactor so we don't have different experiences for MCP tools
-    if (!isMcpTool(tool)) {
-      await addToolResult(toolOutput, mappedToolResultBlock)
-    }
-
+    const mcp = isMcpTool(tool)
     const postToolHookInfos: StopHookInfo[] = []
     const postToolHookStart = Date.now()
     for await (const hookResult of runPostToolUseHooks(
@@ -1501,25 +1498,11 @@ async function checkPermissionsAndCallTool(
       durationMs,
     )) {
       if ('updatedToolOutput' in hookResult) {
-        toolOutput = hookResult.updatedToolOutput
-      } else if (isMcpTool(tool)) {
-        hookResults.push(hookResult)
-        if (hookResult.message.type === 'attachment') {
-          const att = hookResult.message.attachment
-          if (
-            'command' in att &&
-            att.command !== undefined &&
-            'durationMs' in att &&
-            att.durationMs !== undefined
-          ) {
-            postToolHookInfos.push({
-              command: att.command,
-              durationMs: att.durationMs,
-            })
-          }
-        }
+        toolOutput = mcp
+          ? hookResult.updatedToolOutput
+          : validateRewrittenOutput(tool, toolOutput, hookResult.updatedToolOutput)
       } else {
-        resultingMessages.push(hookResult)
+        hookResults.push(hookResult)
         if (hookResult.message.type === 'attachment') {
           const att = hookResult.message.attachment
           if (
@@ -1544,8 +1527,17 @@ async function checkPermissionsAndCallTool(
       )
     }
 
-    if (isMcpTool(tool)) {
+    if (mcp) {
       await addToolResult(toolOutput)
+    } else {
+      const block = toolOutput === result.data
+        ? mappedToolResultBlock
+        : tool.mapToolResultToToolResultBlockParam(toolOutput, toolUseID)
+      if (block !== mappedToolResultBlock && inputRepairNote && typeof block.content === 'string') {
+        block.content += '\n\n' + inputRepairNote
+      }
+      await addToolResult(toolOutput, block)
+      resultingMessages.push(...hookResults)
     }
 
     // If the tool provided new messages, add them to the list to return.
@@ -1568,9 +1560,7 @@ async function checkPermissionsAndCallTool(
     }
 
     // Yield the remaining hook results after the other messages are sent
-    for (const hookResult of hookResults) {
-      resultingMessages.push(hookResult)
-    }
+    if (mcp) resultingMessages.push(...hookResults)
     return resultingMessages
   } catch (error) {
     const durationMs = Date.now() - startTime
