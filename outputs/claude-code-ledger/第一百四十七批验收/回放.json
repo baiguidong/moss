@@ -1,0 +1,305 @@
+{
+  "ccAgent": {
+    "id": "ev_98459bc30c5869cac2cbff094c60c9f605721c6fd06f850eaf6bb6aed9054f49",
+    "exit": 0,
+    "results": [
+      {
+        "kind": "branch",
+        "sid": "c95d8ab5-4d2f-43f8-a390-e6504922838d",
+        "code": 0,
+        "first": [
+          {
+            "marker": true,
+            "resume": false
+          }
+        ],
+        "resumes": [
+          {
+            "id": "d07e534b-50a4-452d-b060-8d0e268f83c7",
+            "code": 0,
+            "requests": [
+              {
+                "marker": true,
+                "resume": true
+              }
+            ],
+            "ok": true
+          },
+          {
+            "id": "c95d8ab5-4d2f-43f8-a390-e6504922838d",
+            "code": 0,
+            "requests": [
+              {
+                "marker": true,
+                "resume": true
+              }
+            ],
+            "ok": true
+          }
+        ],
+        "settings": [
+          {
+            "id": "d07e534b-50a4-452d-b060-8d0e268f83c7",
+            "agent": [
+              {
+                "type": "agent-setting",
+                "agentSetting": "test147",
+                "sessionId": "d07e534b-50a4-452d-b060-8d0e268f83c7"
+              }
+            ]
+          },
+          {
+            "id": "c95d8ab5-4d2f-43f8-a390-e6504922838d",
+            "agent": [
+              {
+                "type": "agent-setting",
+                "agentSetting": "test147",
+                "sessionId": "c95d8ab5-4d2f-43f8-a390-e6504922838d"
+              },
+              {
+                "type": "agent-setting",
+                "agentSetting": "test147",
+                "sessionId": "c95d8ab5-4d2f-43f8-a390-e6504922838d"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "ccDefaultRetry": {
+    "id": "ev_5ee3b0a0dbe799529fc0b54252426f7044ceadbd9dcc3f6999a3490b0b7741f9",
+    "exit": 0,
+    "results": [
+      {
+        "kind": "default",
+        "sid": "bd60e752-d423-4d95-bd26-24bf72db3199",
+        "code": 0,
+        "first": [
+          {
+            "marker": false,
+            "resume": false
+          }
+        ],
+        "resumes": [
+          {
+            "id": "c89b75e9-510c-4a35-b4b8-a8f82e8cf75f",
+            "code": 0,
+            "requests": [
+              {
+                "marker": false,
+                "resume": true
+              }
+            ],
+            "ok": true
+          },
+          {
+            "id": "bd60e752-d423-4d95-bd26-24bf72db3199",
+            "code": 0,
+            "requests": [
+              {
+                "marker": false,
+                "resume": true
+              }
+            ],
+            "ok": true
+          }
+        ],
+        "settings": [
+          {
+            "id": "c89b75e9-510c-4a35-b4b8-a8f82e8cf75f",
+            "agent": []
+          },
+          {
+            "id": "bd60e752-d423-4d95-bd26-24bf72db3199",
+            "agent": []
+          }
+        ]
+      }
+    ]
+  },
+  "oldAgent": {
+    "id": "ev_5b525f9a59540a19f0dd0f6f14551d8d1e33fc00ef94ad4ed48f68187a70b50d",
+    "exit": 0,
+    "results": [
+      {
+        "kind": "branch",
+        "sid": "e4231ef8-4b26-4e9b-b419-5682a0a350ae",
+        "code": 0,
+        "first": [
+          {
+            "marker": true,
+            "resume": false
+          }
+        ],
+        "resumes": [
+          {
+            "id": "e4231ef8-4b26-4e9b-b419-5682a0a350ae",
+            "code": 0,
+            "requests": [
+              {
+                "marker": true,
+                "resume": true
+              }
+            ],
+            "ok": true
+          },
+          {
+            "id": "88c85bc8-e6fc-419e-a6af-fcbabecacc87",
+            "code": 0,
+            "requests": [
+              {
+                "marker": false,
+                "resume": true
+              }
+            ],
+            "ok": true
+          }
+        ],
+        "settings": [
+          {
+            "id": "e4231ef8-4b26-4e9b-b419-5682a0a350ae",
+            "agent": [
+              {
+                "type": "agent-setting",
+                "agentSetting": "test147",
+                "sessionId": "e4231ef8-4b26-4e9b-b419-5682a0a350ae"
+              },
+              {
+                "type": "agent-setting",
+                "agentSetting": "test147",
+                "sessionId": "e4231ef8-4b26-4e9b-b419-5682a0a350ae"
+              }
+            ]
+          },
+          {
+            "id": "88c85bc8-e6fc-419e-a6af-fcbabecacc87",
+            "agent": []
+          }
+        ]
+      }
+    ]
+  },
+  "newAgent": {
+    "id": "ev_af5e9248ece65f8a74ce131986dab1e3168d9682b66d48cd07d7a8410c259afd",
+    "exit": 0,
+    "results": [
+      {
+        "kind": "branch",
+        "sid": "d6fcd1b6-f5a2-4e59-9cad-c93f41987580",
+        "code": 0,
+        "first": [
+          {
+            "marker": true,
+            "resume": false
+          }
+        ],
+        "resumes": [
+          {
+            "id": "d6fcd1b6-f5a2-4e59-9cad-c93f41987580",
+            "code": 0,
+            "requests": [
+              {
+                "marker": true,
+                "resume": true
+              }
+            ],
+            "ok": true
+          },
+          {
+            "id": "704b22b7-e12f-4a25-9516-21376c1dd1ea",
+            "code": 0,
+            "requests": [
+              {
+                "marker": true,
+                "resume": true
+              }
+            ],
+            "ok": true
+          }
+        ],
+        "settings": [
+          {
+            "id": "d6fcd1b6-f5a2-4e59-9cad-c93f41987580",
+            "agent": [
+              {
+                "type": "agent-setting",
+                "agentSetting": "test147",
+                "sessionId": "d6fcd1b6-f5a2-4e59-9cad-c93f41987580"
+              },
+              {
+                "type": "agent-setting",
+                "agentSetting": "test147",
+                "sessionId": "d6fcd1b6-f5a2-4e59-9cad-c93f41987580"
+              }
+            ]
+          },
+          {
+            "id": "704b22b7-e12f-4a25-9516-21376c1dd1ea",
+            "agent": [
+              {
+                "type": "agent-setting",
+                "sessionId": "704b22b7-e12f-4a25-9516-21376c1dd1ea",
+                "agentSetting": "test147"
+              },
+              {
+                "type": "agent-setting",
+                "agentSetting": "test147",
+                "sessionId": "704b22b7-e12f-4a25-9516-21376c1dd1ea"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "default",
+        "sid": "e990919e-4618-4f85-8ccd-0e7d47393fa1",
+        "code": 0,
+        "first": [
+          {
+            "marker": false,
+            "resume": false
+          },
+          {
+            "marker": false,
+            "resume": false
+          }
+        ],
+        "resumes": [
+          {
+            "id": "03262969-2df2-4904-bd22-88e3e156b9aa",
+            "code": 0,
+            "requests": [
+              {
+                "marker": false,
+                "resume": true
+              }
+            ],
+            "ok": true
+          },
+          {
+            "id": "e990919e-4618-4f85-8ccd-0e7d47393fa1",
+            "code": 0,
+            "requests": [
+              {
+                "marker": false,
+                "resume": true
+              }
+            ],
+            "ok": true
+          }
+        ],
+        "settings": [
+          {
+            "id": "03262969-2df2-4904-bd22-88e3e156b9aa",
+            "agent": []
+          },
+          {
+            "id": "e990919e-4618-4f85-8ccd-0e7d47393fa1",
+            "agent": []
+          }
+        ]
+      }
+    ]
+  }
+}
