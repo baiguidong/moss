@@ -23,6 +23,7 @@ import {
   type SSEClientTransportOptions,
 } from '@modelcontextprotocol/sdk/client/sse.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
+import { mcpShellCommand } from './mcpShellCommand.js'
 import {
   StreamableHTTPClientTransport,
   type StreamableHTTPClientTransportOptions,
@@ -922,7 +923,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         const finalCommand =
           process.env.CLAUDE_CODE_SHELL_PREFIX || command
         const finalArgs = process.env.CLAUDE_CODE_SHELL_PREFIX
-          ? [[command, ...args].join(' ')]
+          ? [mcpShellCommand(command, args)]
           : args
         transport = new StdioClientTransport({
           command: finalCommand,
