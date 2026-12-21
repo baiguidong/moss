@@ -1,10 +1,15 @@
 import { randomUUID, type UUID } from 'crypto'
 import { mkdir, readFile, writeFile } from 'fs/promises'
-import { getOriginalCwd, getSessionId } from '../../bootstrap/state.js'
+import {
+  getMainThreadAgentType,
+  getOriginalCwd,
+  getSessionId,
+} from '../../bootstrap/state.js'
 import type { LocalJSXCommandContext } from '../../commands.js'
 import { logEvent } from '../../services/analytics/index.js'
 import type { LocalJSXCommandOnDone } from '../../types/command.js'
 import type {
+  AgentSettingMessage,
   ContentReplacementEntry,
   Entry,
   LogOption,
@@ -60,6 +65,7 @@ export function deriveFirstPrompt(
  */
 async function createFork(customTitle?: string): Promise<{
   sessionId: UUID
+  agentSetting: string | undefined
   title: string | undefined
   forkPath: string
   serializedMessages: SerializedMessage[]
@@ -67,6 +73,7 @@ async function createFork(customTitle?: string): Promise<{
 }> {
   const forkSessionId = randomUUID() as UUID
   const originalSessionId = getSessionId()
+  const agentSetting = getMainThreadAgentType()
   const projectDir = getProjectDir(getOriginalCwd())
   const forkSessionPath = getTranscriptPathForSession(forkSessionId)
   const currentTranscriptPath = getTranscriptPath()
@@ -157,6 +164,15 @@ async function createFork(customTitle?: string): Promise<{
     lines.push(jsonStringify(forkedReplacementEntry))
   }
 
+  if (agentSetting) {
+    const setting: AgentSettingMessage = {
+      type: 'agent-setting',
+      sessionId: forkSessionId,
+      agentSetting,
+    }
+    lines.push(jsonStringify(setting))
+  }
+
   // Write the fork session file
   await writeFile(forkSessionPath, lines.join('\n') + '\n', {
     encoding: 'utf8',
@@ -165,6 +181,7 @@ async function createFork(customTitle?: string): Promise<{
 
   return {
     sessionId: forkSessionId,
+    agentSetting,
     title: customTitle,
     forkPath: forkSessionPath,
     serializedMessages,
@@ -231,6 +248,7 @@ export async function call(
   try {
     const {
       sessionId,
+      agentSetting,
       title,
       forkPath,
       serializedMessages,
@@ -267,6 +285,7 @@ export async function call(
       messageCount: serializedMessages.length,
       isSidechain: false,
       sessionId,
+      agentSetting,
       customTitle: effectiveTitle,
       contentReplacements: contentReplacementRecords,
     }
