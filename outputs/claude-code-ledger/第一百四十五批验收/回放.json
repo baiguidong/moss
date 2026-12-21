@@ -1,0 +1,82 @@
+[
+  {
+    "key": "ccTTY",
+    "evidence": "ev_75461ec7dea24540d6d43466dd0dfe6a0302d54fbe15ec69a3e5c01b6e302e6f",
+    "exit": 0,
+    "samples": [
+      {
+        "kind": "named",
+        "sid": "5929759a-0882-4206-8731-bbed867d90dc",
+        "code": 0,
+        "files": [
+          "history.jsonl",
+          "5929759a-0882-4206-8731-bbed867d90dc.jsonl"
+        ],
+        "hint": "claude --model claude-sonnet-4-6 --resume 5929759a-0882-4206-8731-bbed867d90dc"
+      },
+      {
+        "kind": "blank",
+        "sid": "2a297e96-4835-4880-8f8f-ea2549ab8c80",
+        "code": 0,
+        "files": [
+          "history.jsonl"
+        ],
+        "hint": null
+      }
+    ]
+  },
+  {
+    "key": "oldTTY",
+    "evidence": "ev_a238164c4412dc3c06dfa99d3c89ba226795bbf2e93767f63690324213a3ade9",
+    "exit": 0,
+    "samples": [
+      {
+        "kind": "named",
+        "sid": "e5662259-0561-4a8e-8f46-350da4b56673",
+        "code": 0,
+        "files": [
+          "history.jsonl",
+          "e5662259-0561-4a8e-8f46-350da4b56673.jsonl"
+        ],
+        "hint": "claude --resume \"Atlas Notes\""
+      },
+      {
+        "kind": "blank",
+        "sid": "fda31910-66fb-412b-a7fc-b1017f91463d",
+        "code": 0,
+        "files": [
+          "history.jsonl",
+          "fda31910-66fb-412b-a7fc-b1017f91463d.jsonl"
+        ],
+        "hint": null
+      }
+    ]
+  },
+  {
+    "key": "newTTY",
+    "evidence": "ev_4e84ff2721eefa59105ff218f4496fd48b422984cfda1b55991cd312db82c60b",
+    "exit": 0,
+    "samples": [
+      {
+        "kind": "named",
+        "sid": "90491036-84c5-4c49-ad55-7895c6a0d08f",
+        "code": 0,
+        "files": [
+          "history.jsonl",
+          "90491036-84c5-4c49-ad55-7895c6a0d08f.jsonl"
+        ],
+        "hint": "claude --resume 90491036-84c5-4c49-ad55-7895c6a0d08f"
+      },
+      {
+        "kind": "blank",
+        "sid": "c794965f-b0b1-4886-ae9c-fec4286a5800",
+        "code": 0,
+        "files": [
+          "history.jsonl",
+          "c794965f-b0b1-4886-ae9c-fec4286a5800.jsonl"
+        ],
+        "hint": null
+      }
+    ]
+  }
+]
