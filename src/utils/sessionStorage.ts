@@ -571,6 +571,7 @@ const REMOTE_FLUSH_INTERVAL_MS = 10
 // single-session-per-process case).
 type SessionStorageRecord = {
   sessionFile: string | null
+  costSnapshot?: Record<string, unknown>
   // Entries buffered while sessionFile is null. Flushed by materializeSessionFile
   // on the first user/assistant message — prevents metadata-only session files.
   pendingEntries: Entry[]
@@ -961,13 +962,20 @@ class Project {
    * session context and must not rely on the global session fallback.
    */
   reAppendAllSessionMetadata(): void {
-    for (const sessionId of this.sessionRecords.keys()) {
+    for (const [sessionId, record] of this.sessionRecords) {
       try {
         this.reAppendSessionMetadata(false, sessionId)
+        if (record.sessionFile && record.costSnapshot) {
+          appendEntryToFile(record.sessionFile, record.costSnapshot)
+        }
       } catch {
         // Best-effort per session
       }
     }
+  }
+
+  cacheCostSnapshot(snapshot: { sessionId: string; type: 'cost-state' }): void {
+    this.recordFor(snapshot.sessionId).costSnapshot = snapshot
   }
 
   async flush(): Promise<void> {
@@ -1602,6 +1610,14 @@ export function adoptResumedSessionFile(): void {
   const project = getProject()
   project.sessionFile = getTranscriptPath()
   project.reAppendSessionMetadata(true, undefined, true)
+}
+
+export function cacheSessionCost(snapshot: { sessionId: string; type: 'cost-state' }): void {
+  getProject().cacheCostSnapshot(snapshot)
+}
+
+export function readSessionMetadataTail(sessionId: string, fullPath?: string): string {
+  return readFileTailSync(fullPath ?? getTranscriptPathForSession(sessionId as UUID))
 }
 
 export async function flushSessionStorage(): Promise<void> {

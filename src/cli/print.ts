@@ -187,7 +187,10 @@ import {
 } from 'src/bootstrap/state.js'
 import { createSyntheticOutputTool } from 'src/tools/SyntheticOutputTool/SyntheticOutputTool.js'
 import { parseSessionIdentifier } from 'src/utils/sessionUrl.js'
+import { captureSessionCost, restoreSessionCost } from './sessionCostState.js'
 import {
+  cacheSessionCost,
+  readSessionMetadataTail,
   getSessionIdFromLog,
   flushSessionStorage,
   searchSessionsByCustomTitle,
@@ -1957,6 +1960,9 @@ function runHeadlessStreaming(
               },
             })) {
               if (message.type === 'result') {
+                if (!isSessionPersistenceDisabled()) {
+                  cacheSessionCost(captureSessionCost(getSessionId()))
+                }
                 // Flush pending SDK events so they appear before result on the stream.
                 for (const event of drainSdkEvents()) {
                   output.enqueue(event)
@@ -4148,6 +4154,9 @@ async function loadInitialMessages(
             }
           }
         }
+        if (result.sessionId) {
+          restoreSessionCost(result.sessionId, readSessionMetadataTail(result.sessionId, result.fullPath))
+        }
         restoreSessionStateFromLog(result, setAppState)
 
         // Restore session metadata so it's re-appended on exit via reAppendSessionMetadata
@@ -4306,6 +4315,9 @@ async function loadInitialMessages(
         if (persistSession) {
           await resetSessionFilePointer()
         }
+      }
+      if (result.sessionId) {
+        restoreSessionCost(result.sessionId, readSessionMetadataTail(result.sessionId, result.fullPath))
       }
       restoreSessionStateFromLog(result, setAppState)
 
