@@ -1295,6 +1295,13 @@ export class ClaudeSession {
     const commandsStart = Date.now()
     if (!plainConversation) {
       try { commands = await getCommands(cwd) } catch {}
+      const names = new Set(commands.map(command => command.name))
+      commands = [...commands]
+      for (const command of mcp.commands) {
+        if (command.type !== 'prompt' || !command.isMcp || names.has(command.name)) continue
+        names.add(command.name)
+        commands.push(command)
+      }
     }
     this.#mcpLifetime.controller.signal.throwIfAborted()
     logForDiagnosticsNoPII('info', 'local_agent_engine_commands_loaded', {
