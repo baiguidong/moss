@@ -393,14 +393,23 @@ function toBlocks(v: PromptValue): ContentBlockParam[] {
 /**
  * Join prompt values from multiple queued commands into one. Strings are
  * newline-joined; if any value is a block array, all values are normalized
- * to blocks and concatenated.
+ * to blocks and adjacent text from different prompts gets a separator.
  */
 export function joinPromptValues(values: PromptValue[]): PromptValue {
   if (values.length === 1) return values[0]!
   if (values.every(v => typeof v === 'string')) {
     return values.join('\n')
   }
-  return values.flatMap(toBlocks)
+  const joined: ContentBlockParam[] = []
+  for (const value of values) {
+    const blocks = toBlocks(value)
+    const last = joined.at(-1)
+    if (last?.type === 'text' && blocks[0]?.type === 'text') {
+      joined[joined.length - 1] = { ...last, text: last.text + '\n' }
+    }
+    for (const block of blocks) joined.push(block)
+  }
+  return joined
 }
 
 /**
