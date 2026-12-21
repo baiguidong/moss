@@ -1,0 +1,206 @@
+{
+  "base": "28fe68ce",
+  "method": "静态入口核查，未运行产品对照",
+  "items": [
+    {
+      "id": "CC-92-fbcad897b9",
+      "version": "2.1.92",
+      "line": "10712",
+      "text": "Removed `/tag` command",
+      "path": "src/commands.ts",
+      "why": "没有内置 /tag 可移除。保留列表的标签筛选和用户同名技能。",
+      "status": "范围外",
+      "os": "不适用"
+    },
+    {
+      "id": "CC-98-724739bc71",
+      "version": "2.1.98",
+      "line": "10597",
+      "text": "Improved `/resume` filter hint labels and added project/worktree/branch names in the filter indicator",
+      "path": "src/components/LogSelector.tsx",
+      "why": "列表已有分支和标签过滤。调整选择器时再核对项目、工作树和分支提示。",
+      "status": "待迁移（第二批）",
+      "os": "需单验"
+    },
+    {
+      "id": "CC-108-dc44c5008c",
+      "version": "2.1.108",
+      "line": "10448",
+      "text": "Fixed session titles showing placeholder example text when the first message is a short greeting",
+      "path": "src/utils/sessionTitle.ts",
+      "why": "生成提示含标题示例。优化命名时用简短问候检查是否照抄示例。",
+      "status": "待迁移（第二批）",
+      "os": "共享回归"
+    },
+    {
+      "id": "CC-121-21cbe5289a",
+      "version": "2.1.121",
+      "line": "10100",
+      "text": "The terminal tab session title is now generated in your configured `language` setting",
+      "path": "src/utils/sessionTitle.ts",
+      "why": "终端标签语言只影响显示。接入语言偏好时对照显式设置和默认值。",
+      "status": "待迁移（第二批）",
+      "os": "共享回归"
+    },
+    {
+      "id": "CC-122-ac7ba98705",
+      "version": "2.1.122",
+      "line": "10069",
+      "text": "Pasting a PR URL into the `/resume` search box now finds the session that created that PR (GitHub, GitHub Enterprise, GitLab, and Bitbucket)",
+      "path": "src/components/LogSelector.tsx",
+      "why": "目前按 PR 编号和仓库文本匹配。扩展检索时补测四类托管站点链接。",
+      "status": "待迁移（第二批）",
+      "os": "共享回归"
+    },
+    {
+      "id": "CC-128-516aef69c8",
+      "version": "2.1.128",
+      "line": "9989",
+      "text": "Bare `/color` (no args) now picks a random session color",
+      "path": "src/commands/color/color.ts",
+      "why": "无参数时列出颜色。调整终端配色交互时再查随机选择、重置与持久化。",
+      "status": "待迁移（第二批）",
+      "os": "需单验"
+    },
+    {
+      "id": "CC-128-b1b4a0b50d",
+      "version": "2.1.128",
+      "line": "10018",
+      "text": "Fixed `/rename` without args failing on resumed sessions whose last entry is a compact boundary",
+      "path": "src/commands/rename/rename.ts",
+      "why": "自动取名使用压缩后的消息。优化时验证末条为压缩边界，保留手动命名。",
+      "status": "待迁移（第二批）",
+      "os": "共享回归"
+    },
+    {
+      "id": "CC-129-fe58ddf8d4",
+      "version": "2.1.129",
+      "line": "9971",
+      "text": "Fixed session title chip from `/rename` disappearing while a permission or other dialog is active",
+      "path": "src/screens/REPL.tsx",
+      "why": "终端对话框会切换输入区域。调整布局时核对会话名在各种弹窗中的位置。",
+      "status": "待迁移（第二批）",
+      "os": "需单验"
+    },
+    {
+      "id": "CC-129-2e5c446f70",
+      "version": "2.1.129",
+      "line": "9976",
+      "text": "Fixed `/branch` success message not including the new branch's session id for `/resume`",
+      "path": "src/commands/branch/branch.ts",
+      "why": "切入分支后只提示原会话编号。调整成功提示时补查新旧编号与回退路径。",
+      "status": "待迁移（第二批）",
+      "os": "共享回归"
+    },
+    {
+      "id": "CC-136-465befa835",
+      "version": "2.1.136",
+      "line": "9876",
+      "text": "Fixed `/branch` saving a multi-line session title when given a pasted multi-line name",
+      "path": "src/commands/branch/branch.ts",
+      "why": "显式分支名只去首尾空白。整理标题时核对多行粘贴、重名和列表显示。",
+      "status": "待迁移（第二批）",
+      "os": "共享回归"
+    },
+    {
+      "id": "CC-142-6ff3fa2179",
+      "version": "2.1.142",
+      "line": "9695",
+      "text": "Fixed session titles being derived from the URL when the first message is a link",
+      "path": "ui/src/main.mjs",
+      "why": "桌面默认取首个非空行。改进标题时验证纯链接及链接加文字，避免额外联网。",
+      "status": "待迁移（第二批）",
+      "os": "共享回归"
+    },
+    {
+      "id": "CC-176-1ad0d1b57f",
+      "version": "2.1.176",
+      "line": "9057",
+      "text": "Session titles are now generated in the language of your conversation (set the `language` setting to pin a specific language)",
+      "path": "src/utils/sessionTitle.ts",
+      "why": "标题提示使用英文示例。改进多语言命名时验证会话语言和指定语言的优先级。",
+      "status": "待迁移（第二批）",
+      "os": "共享回归"
+    },
+    {
+      "id": "CC-198-372c6267bf",
+      "version": "2.1.198",
+      "line": "8787",
+      "text": "Fixed `/branch` deriving its default fork name from the compaction summary instead of the first real prompt",
+      "path": "src/commands/branch/branch.ts",
+      "why": "默认分支名取首条用户消息。优化命名时区分压缩摘要和真实提问。",
+      "status": "待迁移（第二批）",
+      "os": "共享回归"
+    },
+    {
+      "id": "CC-234-d5eb43cf6b",
+      "version": "2.1.234",
+      "line": "7890",
+      "text": "Improved auto-generated session titles to read as short, specific names (e.g. \"Login button bug\") rather than sentences restating your request (e.g. \"Fix the login button on mobile\")",
+      "path": "src/utils/sessionTitle.ts",
+      "why": "当前提示要求简短句式。更新命名提示时比较任务短名和复述式标题。",
+      "status": "待迁移（第二批）",
+      "os": "共享回归"
+    },
+    {
+      "id": "CC-243-2497447f93",
+      "version": "2.1.243",
+      "line": "7645",
+      "text": "Fixed `/clear` removing the `/rename` session name from the prompt bar even though the name was kept for the new session",
+      "path": "src/screens/REPL.tsx",
+      "why": "会话名由独立代理状态提供。调整提示栏时区分清屏后名字隐藏和持久化丢失。",
+      "status": "待迁移（第二批）",
+      "os": "需单验"
+    },
+    {
+      "id": "CC-281-d0ed9cd59c",
+      "version": "2.1.281",
+      "line": "6060",
+      "text": "Fixed the session name from /rename disappearing while Claude asks a multiple-choice question, so side-by-side sessions stay identifiable",
+      "path": "src/screens/REPL.tsx",
+      "why": "多选提问会占用终端交互区。改版时复核并排会话中标题可见性与焦点。",
+      "status": "待迁移（第二批）",
+      "os": "需单验"
+    },
+    {
+      "id": "CC-314-26efc228e4",
+      "version": "2.1.314",
+      "line": "3723",
+      "text": "Fixed the /resume picker showing the text of CLAUDE.md or CLAUDE.local.md as a session's title when the session only ran slash commands",
+      "path": "src/utils/sessionStorage.ts",
+      "why": "恢复列表有完整记录和片段两种标题提取路径。优化时验证仅执行命令的会话。",
+      "status": "待迁移（第二批）",
+      "os": "共享回归"
+    },
+    {
+      "id": "CC-314-334c8942e9",
+      "version": "2.1.314",
+      "line": "3761",
+      "text": "Fixed the session name from /rename disappearing while Claude asks for permission or a plan decision, so side-by-side sessions stay identifiable",
+      "path": "src/screens/REPL.tsx",
+      "why": "权限和计划确认使用交互区域。改布局时检查名称可见性，保留原授权流程。",
+      "status": "待迁移（第二批）",
+      "os": "需单验"
+    },
+    {
+      "id": "CC-314-9b7fc957c0",
+      "version": "2.1.314",
+      "line": "3776",
+      "text": "Improved session auto-titles: a session that starts with a skill or a prompt-based command such as `/security-review` now gets a title from it instead of staying untitled",
+      "path": "src/utils/sessionTitle.ts",
+      "why": "标题生成依赖输入文本。优化时检查首轮为技能或提示命令的命名与手动覆盖。",
+      "status": "待迁移（第二批）",
+      "os": "共享回归"
+    },
+    {
+      "id": "CC-326-52ece5bf0a",
+      "version": "2.1.326",
+      "line": "2543",
+      "text": "Fixed `/resume` search saying \"No sessions match\" for older sessions that exist, and a typed number opening a session instead of searching",
+      "path": "src/components/LogSelector.tsx",
+      "why": "列表结合标题与正文搜索。优化检索时验证旧记录加载和数字查询的选择行为。",
+      "status": "待迁移（第二批）",
+      "os": "需单验"
+    }
+  ]
+}
