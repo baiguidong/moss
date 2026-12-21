@@ -1,0 +1,4741 @@
+{
+  "ccShell": {
+    "evidence_id": "ev_d3f90145b59aec66a1437f98d43db16bb681027832afd163f09ccc8cb01395f0",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "simple",
+        "command": "echo OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          3,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "compound",
+        "command": "true && cat fixture",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          5,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "prefix",
+        "command": "FOO=bar cat fixture",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "subst",
+        "command": "echo $(cat fixture)",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tick",
+        "command": "echo `cat fixture`",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tail",
+        "command": "echo $(printf X) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tickTail",
+        "command": "echo `printf X` OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "variable",
+        "command": "echo $HOME OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          3,
+          8,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "quoted",
+        "command": "echo \"$(cat fixture)\" OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "literal",
+        "command": "echo '$(cat fixture)' OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          3,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "subshell",
+        "command": "(cat fixture)",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "nested",
+        "command": "echo $(echo $(cat fixture)) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "block",
+        "command": "echo $(cat fixture) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "denied"
+      },
+      {
+        "kind": "varArg",
+        "command": "cat \"$PWD/fixture\"",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          2,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "concat",
+        "command": "echo a$(cat fixture)b OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "pipe",
+        "command": "cat fixture | wc -c",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          6,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "assign",
+        "command": "x=$(cat fixture) && echo \"$x\"",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "quotedVar",
+        "command": "printf \"%s\" \"$HOME\"",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          4,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "complex",
+        "command": "for item in ok; do echo \"$item\"; done",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "space",
+        "command": "cat   fixture",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      }
+    ]
+  },
+  "ccMore": {
+    "evidence_id": "ev_4ea88b402e9374d7a4aec05b1dbe9c6754d37629edd0ba290eda50b3746eed22",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "tailCat",
+        "command": "echo $(cat fixture) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tailEcho",
+        "command": "echo $(echo abc) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tailDate",
+        "command": "echo $(pwd) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tickDate",
+        "command": "echo `pwd` OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "other",
+        "command": "echo $(wc -c fixture) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "printfOnly",
+        "command": "echo $(printf X)",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "varOther",
+        "command": "echo $TEST134 OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "varPath",
+        "command": "echo $PWD OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "xargs",
+        "command": "echo fixture | xargs cat",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          2,
+          3,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "unrelatedBlock",
+        "command": "echo $(pwd) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "quotedTail",
+        "command": "echo \"$(pwd)\" OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "subVar",
+        "command": "echo $(echo $HOME) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "onlyArg",
+        "command": "echo $(echo OK134)",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tailBlock",
+        "command": "echo $(echo OK134) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      }
+    ]
+  },
+  "ccVars": {
+    "evidence_id": "ev_d5fffe7e77b124284c2b6fb50288c1554aa3a5abbacc1f1f5a95953420a91f69",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "v1",
+        "command": "echo $HOME",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          3,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "v2",
+        "command": "echo $USER",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "empty"
+      },
+      {
+        "kind": "v3",
+        "command": "echo $PATH",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "v4",
+        "command": "echo $SHELL",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "v5",
+        "command": "echo $TMPDIR",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "v6",
+        "command": "echo \"$TEST134\"",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "empty"
+      },
+      {
+        "kind": "v7",
+        "command": "echo \"$(echo OK134)\"",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "v8",
+        "command": "echo $(date +%s) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "v9",
+        "command": "echo $(ls) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "v10",
+        "command": "echo $(git --version) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "v11",
+        "command": "echo $(uname) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      }
+    ]
+  },
+  "ccHome": {
+    "evidence_id": "ev_6d16e008de3d8ff355e2b38dcfa1923af73ff964bcae777ae53ad6af28b68ab8",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "bare",
+        "command": "echo $HOME",
+        "patterns": [
+          "echo $HOME",
+          "echo <tmp>/home",
+          "echo __TRACKED_VAR__",
+          "echo ~",
+          "echo *",
+          "echo *home",
+          "echo *HOME*",
+          "echo * OK134",
+          "cat *",
+          null
+        ],
+        "hits": [
+          1,
+          4,
+          5,
+          9
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "quoted",
+        "command": "echo \"$HOME\"",
+        "patterns": [
+          "echo $HOME",
+          "echo <tmp>/home",
+          "echo __TRACKED_VAR__",
+          "echo ~",
+          "echo *",
+          "echo *home",
+          "echo *HOME*",
+          "echo * OK134",
+          "cat *",
+          null
+        ],
+        "hits": [
+          1,
+          4,
+          5,
+          9
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "middle",
+        "command": "echo $HOME OK134",
+        "patterns": [
+          "echo $HOME",
+          "echo <tmp>/home",
+          "echo __TRACKED_VAR__",
+          "echo ~",
+          "echo *",
+          "echo *home",
+          "echo *HOME*",
+          "echo * OK134",
+          "cat *",
+          null
+        ],
+        "hits": [
+          4,
+          7,
+          9
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "bareUser",
+        "command": "echo $USER",
+        "patterns": [
+          "echo $HOME",
+          "echo <tmp>/home",
+          "echo __TRACKED_VAR__",
+          "echo ~",
+          "echo *",
+          "echo *home",
+          "echo *HOME*",
+          "echo * OK134",
+          "cat *",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "empty"
+      },
+      {
+        "kind": "braces",
+        "command": "echo ${HOME}",
+        "patterns": [
+          "echo $HOME",
+          "echo <tmp>/home",
+          "echo __TRACKED_VAR__",
+          "echo ~",
+          "echo *",
+          "echo *home",
+          "echo *HOME*",
+          "echo * OK134",
+          "cat *",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      }
+    ]
+  },
+  "oldShell": {
+    "evidence_id": "ev_8a0f0fe72fd06b4b3d80d00191203b71bb3c549157af046ade24eec85b48db89",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "simple",
+        "command": "echo OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "compound",
+        "command": "true && cat fixture",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "prefix",
+        "command": "FOO=bar cat fixture",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "subst",
+        "command": "echo $(cat fixture)",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tick",
+        "command": "echo `cat fixture`",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tail",
+        "command": "echo $(printf X) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tickTail",
+        "command": "echo `printf X` OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "variable",
+        "command": "echo $HOME OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "quoted",
+        "command": "echo \"$(cat fixture)\" OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "literal",
+        "command": "echo '$(cat fixture)' OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "subshell",
+        "command": "(cat fixture)",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "nested",
+        "command": "echo $(echo $(cat fixture)) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "block",
+        "command": "echo $(cat fixture) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "denied"
+      },
+      {
+        "kind": "varArg",
+        "command": "cat \"$PWD/fixture\"",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "concat",
+        "command": "echo a$(cat fixture)b OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "pipe",
+        "command": "cat fixture | wc -c",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "assign",
+        "command": "x=$(cat fixture) && echo \"$x\"",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "quotedVar",
+        "command": "printf \"%s\" \"$HOME\"",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "complex",
+        "command": "for item in ok; do echo \"$item\"; done",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "space",
+        "command": "cat   fixture",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      }
+    ]
+  },
+  "oldMore": {
+    "evidence_id": "ev_5a44f1fdd516f3a27a49635a0bf28448387b2fd8c1e7c533e27550b8982d04cc",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "tailCat",
+        "command": "echo $(cat fixture) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tailEcho",
+        "command": "echo $(echo abc) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tailDate",
+        "command": "echo $(pwd) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tickDate",
+        "command": "echo `pwd` OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "other",
+        "command": "echo $(wc -c fixture) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "printfOnly",
+        "command": "echo $(printf X)",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "varOther",
+        "command": "echo $TEST134 OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "varPath",
+        "command": "echo $PWD OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "xargs",
+        "command": "echo fixture | xargs cat",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "unrelatedBlock",
+        "command": "echo $(pwd) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "denied"
+      },
+      {
+        "kind": "quotedTail",
+        "command": "echo \"$(pwd)\" OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "subVar",
+        "command": "echo $(echo $HOME) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "onlyArg",
+        "command": "echo $(echo OK134)",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tailBlock",
+        "command": "echo $(echo OK134) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "denied"
+      }
+    ]
+  },
+  "oldVars": {
+    "evidence_id": "ev_cdc5fb8bc677ca2d5b6d343ac4d29fd5b3e6e8b86e068a6dffbebd01f22eb005",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "v1",
+        "command": "echo $HOME",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "v2",
+        "command": "echo $USER",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "empty"
+      },
+      {
+        "kind": "v3",
+        "command": "echo $PATH",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "v4",
+        "command": "echo $SHELL",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "v5",
+        "command": "echo $TMPDIR",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "v6",
+        "command": "echo \"$TEST134\"",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "empty"
+      },
+      {
+        "kind": "v7",
+        "command": "echo \"$(echo OK134)\"",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "v8",
+        "command": "echo $(date +%s) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "v9",
+        "command": "echo $(ls) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "v10",
+        "command": "echo $(git --version) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "v11",
+        "command": "echo $(uname) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      }
+    ]
+  },
+  "oldHome": {
+    "evidence_id": "ev_593cf3ec581d5ad7d1e2ff0ac44e6276bc5b1487f80a50142a3844a77e481b16",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "bare",
+        "command": "echo $HOME",
+        "patterns": [
+          "echo $HOME",
+          "echo <tmp>/home",
+          "echo __TRACKED_VAR__",
+          "echo ~",
+          "echo *",
+          "echo *home",
+          "echo *HOME*",
+          "echo * OK134",
+          "cat *",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "quoted",
+        "command": "echo \"$HOME\"",
+        "patterns": [
+          "echo $HOME",
+          "echo <tmp>/home",
+          "echo __TRACKED_VAR__",
+          "echo ~",
+          "echo *",
+          "echo *home",
+          "echo *HOME*",
+          "echo * OK134",
+          "cat *",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "middle",
+        "command": "echo $HOME OK134",
+        "patterns": [
+          "echo $HOME",
+          "echo <tmp>/home",
+          "echo __TRACKED_VAR__",
+          "echo ~",
+          "echo *",
+          "echo *home",
+          "echo *HOME*",
+          "echo * OK134",
+          "cat *",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "bareUser",
+        "command": "echo $USER",
+        "patterns": [
+          "echo $HOME",
+          "echo <tmp>/home",
+          "echo __TRACKED_VAR__",
+          "echo ~",
+          "echo *",
+          "echo *home",
+          "echo *HOME*",
+          "echo * OK134",
+          "cat *",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "empty"
+      },
+      {
+        "kind": "braces",
+        "command": "echo ${HOME}",
+        "patterns": [
+          "echo $HOME",
+          "echo <tmp>/home",
+          "echo __TRACKED_VAR__",
+          "echo ~",
+          "echo *",
+          "echo *home",
+          "echo *HOME*",
+          "echo * OK134",
+          "cat *",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      }
+    ]
+  },
+  "newShell": {
+    "evidence_id": "ev_735837769a1d47d494a87bca60bc8e2f57352cfb0efd4e8e402aeb1c7bfd5ed0",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "simple",
+        "command": "echo OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          3,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "compound",
+        "command": "true && cat fixture",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          5,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "prefix",
+        "command": "FOO=bar cat fixture",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "subst",
+        "command": "echo $(cat fixture)",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tick",
+        "command": "echo `cat fixture`",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tail",
+        "command": "echo $(printf X) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tickTail",
+        "command": "echo `printf X` OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "variable",
+        "command": "echo $HOME OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          3,
+          8,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "quoted",
+        "command": "echo \"$(cat fixture)\" OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "literal",
+        "command": "echo '$(cat fixture)' OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          3,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "subshell",
+        "command": "(cat fixture)",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "nested",
+        "command": "echo $(echo $(cat fixture)) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "block",
+        "command": "echo $(cat fixture) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "denied"
+      },
+      {
+        "kind": "varArg",
+        "command": "cat \"$PWD/fixture\"",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          2,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "concat",
+        "command": "echo a$(cat fixture)b OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "pipe",
+        "command": "cat fixture | wc -c",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          6,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "assign",
+        "command": "x=$(cat fixture) && echo \"$x\"",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "quotedVar",
+        "command": "printf \"%s\" \"$HOME\"",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          4,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "complex",
+        "command": "for item in ok; do echo \"$item\"; done",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "space",
+        "command": "cat   fixture",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tailCat",
+        "command": "echo $(cat fixture) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tailEcho",
+        "command": "echo $(echo abc) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tailDate",
+        "command": "echo $(pwd) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tickDate",
+        "command": "echo `pwd` OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "other",
+        "command": "echo $(wc -c fixture) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "printfOnly",
+        "command": "echo $(printf X)",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "varOther",
+        "command": "echo $TEST134 OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "varPath",
+        "command": "echo $PWD OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "xargs",
+        "command": "echo fixture | xargs cat",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          2,
+          3,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "unrelatedBlock",
+        "command": "echo $(pwd) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "quotedTail",
+        "command": "echo \"$(pwd)\" OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "subVar",
+        "command": "echo $(echo $HOME) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "onlyArg",
+        "command": "echo $(echo OK134)",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "tailBlock",
+        "command": "echo $(echo OK134) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      }
+    ]
+  },
+  "newVars": {
+    "evidence_id": "ev_1a65732e43b756283579c2e6515b1710591d5685fe1d74a3fcd095cfe221fe58",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "v1",
+        "command": "echo $HOME",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          3,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "v2",
+        "command": "echo $USER",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "empty"
+      },
+      {
+        "kind": "v3",
+        "command": "echo $PATH",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "v4",
+        "command": "echo $SHELL",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "v5",
+        "command": "echo $TMPDIR",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "v6",
+        "command": "echo \"$TEST134\"",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "empty"
+      },
+      {
+        "kind": "v7",
+        "command": "echo \"$(echo OK134)\"",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "v8",
+        "command": "echo $(date +%s) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "v9",
+        "command": "echo $(ls) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "v10",
+        "command": "echo $(git --version) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "v11",
+        "command": "echo $(uname) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      }
+    ]
+  },
+  "newHome": {
+    "evidence_id": "ev_efaeaac7668a236b24d69ac1d2c5d0ff90a24edcbb7f5870b66c41dc3d525adf",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "bare",
+        "command": "echo $HOME",
+        "patterns": [
+          "echo $HOME",
+          "echo <tmp>/home",
+          "echo __TRACKED_VAR__",
+          "echo ~",
+          "echo *",
+          "echo *home",
+          "echo *HOME*",
+          "echo * OK134",
+          "cat *",
+          null
+        ],
+        "hits": [
+          1,
+          4,
+          5,
+          9
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "quoted",
+        "command": "echo \"$HOME\"",
+        "patterns": [
+          "echo $HOME",
+          "echo <tmp>/home",
+          "echo __TRACKED_VAR__",
+          "echo ~",
+          "echo *",
+          "echo *home",
+          "echo *HOME*",
+          "echo * OK134",
+          "cat *",
+          null
+        ],
+        "hits": [
+          1,
+          4,
+          5,
+          9
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "middle",
+        "command": "echo $HOME OK134",
+        "patterns": [
+          "echo $HOME",
+          "echo <tmp>/home",
+          "echo __TRACKED_VAR__",
+          "echo ~",
+          "echo *",
+          "echo *home",
+          "echo *HOME*",
+          "echo * OK134",
+          "cat *",
+          null
+        ],
+        "hits": [
+          4,
+          7,
+          9
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "marker"
+      },
+      {
+        "kind": "bareUser",
+        "command": "echo $USER",
+        "patterns": [
+          "echo $HOME",
+          "echo <tmp>/home",
+          "echo __TRACKED_VAR__",
+          "echo ~",
+          "echo *",
+          "echo *home",
+          "echo *HOME*",
+          "echo * OK134",
+          "cat *",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "empty"
+      },
+      {
+        "kind": "braces",
+        "command": "echo ${HOME}",
+        "patterns": [
+          "echo $HOME",
+          "echo <tmp>/home",
+          "echo __TRACKED_VAR__",
+          "echo ~",
+          "echo *",
+          "echo *home",
+          "echo *HOME*",
+          "echo * OK134",
+          "cat *",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "effect": "OK134",
+        "code": 0,
+        "reply": "output"
+      }
+    ]
+  },
+  "oldCDP": {
+    "cases": [
+      {
+        "kind": "unrelatedBlock",
+        "command": "echo $(pwd) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "reply": "denied",
+        "ui": {
+          "visible": "CDP134_DENIED"
+        }
+      },
+      {
+        "kind": "block",
+        "command": "echo $(cat fixture) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "reply": "denied",
+        "ui": {
+          "visible": "CDP134_DENIED"
+        }
+      }
+    ]
+  },
+  "newCDP": {
+    "cases": [
+      {
+        "kind": "unrelatedBlock",
+        "command": "echo $(pwd) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "reply": "marker",
+        "ui": {
+          "visible": "CDP134_READ"
+        }
+      },
+      {
+        "kind": "block",
+        "command": "echo $(cat fixture) OK134",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "reply": "denied",
+        "ui": {
+          "visible": "CDP134_DENIED"
+        }
+      },
+      {
+        "kind": "compound",
+        "command": "true && cat fixture",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          5,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "reply": "marker",
+        "ui": {
+          "visible": "CDP134_READ"
+        }
+      },
+      {
+        "kind": "prefix",
+        "command": "FOO=bar cat fixture",
+        "patterns": [
+          "cat *",
+          "cat fixture",
+          "cat:*",
+          "echo *",
+          "printf *",
+          "true",
+          "wc *",
+          "unrelated *",
+          "echo * OK134",
+          "*fixture*",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          9,
+          10
+        ],
+        "effect": "OK134",
+        "reply": "marker",
+        "ui": {
+          "visible": "CDP134_READ"
+        }
+      }
+    ]
+  }
+}
