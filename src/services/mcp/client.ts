@@ -26,6 +26,7 @@ import {
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { mcpShellCommand } from './mcpShellCommand.js'
 import { discoveryPages } from './discoveryPages.js'
+import { parsePromptArguments } from './promptArguments.js'
 import {
   StreamableHTTPClientTransport,
   type StreamableHTTPClientTransportOptions,
@@ -1953,7 +1954,7 @@ export const fetchCommandsForClient = memoizeWithLRU(
           argNames,
           source: 'mcp',
           async getPromptForCommand(args: string) {
-            const argsArray = args.split(' ')
+            const argsArray = parsePromptArguments(args)
             try {
               const connectedClient = await ensureConnectedClient(client)
               const result = await connectedClient.client.getPrompt({
