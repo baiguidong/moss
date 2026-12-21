@@ -125,32 +125,31 @@ export function matchWildcardPattern(
   // Escape regex special characters except *
   const escaped = processed.replace(/[.+?^${}()|[\]\\'"]/g, '\\$&')
 
-  // Convert unescaped * to .* for wildcard matching
-  const withWildcards = escaped.replace(/\*/g, '.*')
+  // Match literal pieces in order. A single regex with repeated .* can
+  // backtrack through every partition of the command on a failed suffix.
+  const parts = escaped.split('*')
+  let offset = 0
+  for (let index = 0; index < parts.length; index++) {
+    let source = parts[index]!
+      .replace(ESCAPED_STAR_PLACEHOLDER_RE, '\\*')
+      .replace(ESCAPED_BACKSLASH_PLACEHOLDER_RE, '\\\\')
 
-  // Convert placeholders back to escaped regex literals
-  let regexPattern = withWildcards
-    .replace(ESCAPED_STAR_PLACEHOLDER_RE, '\\*')
-    .replace(ESCAPED_BACKSLASH_PLACEHOLDER_RE, '\\\\')
-
-  // When a pattern ends with ' *' (space + unescaped wildcard) AND the trailing
-  // wildcard is the ONLY unescaped wildcard, make the trailing space-and-args
-  // optional so 'git *' matches both 'git add' and bare 'git'.
-  // This aligns wildcard matching with prefix rule semantics (git:*).
-  // Multi-wildcard patterns like '* run *' are excluded — making the last
-  // wildcard optional would incorrectly match 'npm run' (no trailing arg).
-  const unescapedStarCount = (processed.match(/\*/g) || []).length
-  if (regexPattern.endsWith(' .*') && unescapedStarCount === 1) {
-    regexPattern = regexPattern.slice(0, -3) + '( .*)?'
+    // Only a single trailing wildcard makes the argument list optional.
+    if (index === 0 && parts.length === 2 && parts[1] === '' && source.endsWith(' ')) {
+      source = source.slice(0, -1) + '(?: |$)'
+    }
+    if (!source) {
+      if (parts.length === 1) return command.length === 0
+      continue
+    }
+    if (index === 0) source = '^' + source
+    if (index === parts.length - 1) source += '$'
+    const segment = new RegExp(source, caseInsensitive ? 'gi' : 'g')
+    segment.lastIndex = offset
+    if (!segment.test(command)) return false
+    offset = segment.lastIndex
   }
-
-  // Create regex that matches the entire string.
-  // The 's' (dotAll) flag makes '.' match newlines, so wildcards match
-  // commands containing embedded newlines (e.g. heredoc content after splitCommand_DEPRECATED).
-  const flags = 's' + (caseInsensitive ? 'i' : '')
-  const regex = new RegExp(`^${regexPattern}$`, flags)
-
-  return regex.test(command)
+  return true
 }
 
 /**
