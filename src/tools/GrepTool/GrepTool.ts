@@ -1,5 +1,5 @@
 import { dirname, resolve, relative, sep, isAbsolute } from 'node:path'
-import { splitGrepGlobs } from '../../utils/glob.js'
+import { searchIgnorePatterns, splitGrepGlobs } from '../../utils/glob.js'
 import { z } from 'zod/v4'
 import type { ValidationResult } from '../../Tool.js'
 import { buildTool, type ToolDef } from '../../Tool.js'
@@ -12,7 +12,6 @@ import { expandPath, toRelativePath } from '../../utils/path.js'
 import {
   checkReadPermissionForTool,
   getFileReadIgnorePatterns,
-  normalizePatternsToPath,
 } from '../../utils/permissions/filesystem.js'
 import type { PermissionDecision } from '../../utils/permissions/PermissionResult.js'
 import { matchWildcardPattern } from '../../utils/permissions/shellRuleMatching.js'
@@ -403,7 +402,7 @@ export const GrepTool = buildTool({
       args.push('--glob', negated ? '!' + scoped : scoped)
     }
 
-    const ignorePatterns = normalizePatternsToPath(rules, globRoot)
+    const ignorePatterns = searchIgnorePatterns(rules, searchDir, globRoot)
     for (const ignorePattern of ignorePatterns) {
       // Note: ripgrep only applies gitignore patterns relative to the working directory
       // So for non-absolute paths, we need to prefix them with '**'

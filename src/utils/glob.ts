@@ -1,12 +1,67 @@
-import { basename, dirname, isAbsolute, join, sep } from 'path'
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'path'
+import picomatch from 'picomatch'
 import type { ToolPermissionContext } from '../Tool.js'
+import { getCwd } from './cwd.js'
 import { isEnvTruthy } from './envUtils.js'
+import { getFsImplementation, safeResolvePath } from './fsOperations.js'
 import {
   getFileReadIgnorePatterns,
   normalizePatternsToPath,
 } from './permissions/filesystem.js'
 import { getPlatform } from './platform.js'
 import { searchForTool } from './ripgrep.js'
+
+// Translate the fixed directory prefix of each deny rule into the path
+// ripgrep will see. Resolve directories once per search, never per result.
+export function searchIgnorePatterns(
+  rules: Map<string | null, string[]>,
+  searchDir: string,
+  globRoot = searchDir,
+): string[] {
+  if (!rules.size) return []
+  const result = new Set(normalizePatternsToPath(rules, globRoot))
+  const directories = new Map<string, string>()
+  const canonical = (path: string) => {
+    let value = directories.get(path)
+    if (value === undefined) {
+      value = safeResolvePath(getFsImplementation(), path).resolvedPath
+      directories.set(path, value)
+    }
+    return value
+  }
+  const base = canonical(searchDir)
+  const add = (directory: string, suffix: string[]) => {
+    const local = relative(globRoot, directory)
+      .split(sep).join('/').replace(/[?*{}[\]\\]/g, '\\$&')
+    result.add('/' + (local ? local + '/' : '') + suffix.join('/'))
+  }
+  for (const [root, patterns] of rules) {
+    for (const pattern of patterns) {
+      const parts = pattern.replace(/^\//, '').split('/')
+      const firstGlob = parts.findIndex(part => /[?*{}[\]\\]/.test(part))
+      const split = firstGlob < 0 ? parts.length - 1 : firstGlob
+      if (root === null && parts.length === 1) continue
+      const prefix = resolve(root ?? getCwd(), parts.slice(0, split).join('/'))
+      const within = relative(base, canonical(prefix))
+      if (isAbsolute(within)) continue
+      if (within !== '..' && !within.startsWith('..' + sep)) {
+        add(join(searchDir, within), parts.slice(split))
+        continue
+      }
+      // A wildcard may already cover part of the search directory. Keep a
+      // trailing globstar active for descendants of the current directory.
+      const fromPrefix = relative(canonical(prefix), base)
+      if (fromPrefix === '..' || fromPrefix.startsWith('..' + sep)) continue
+      const subdir = fromPrefix.split(sep).join('/')
+      for (let end = split + 1; end < parts.length; end++) {
+        if (picomatch.isMatch(subdir, parts.slice(split, end).join('/'), { dot: true })) {
+          add(searchDir, parts.slice(parts[end - 1] === '**' ? end - 1 : end))
+        }
+      }
+    }
+  }
+  return [...result]
+}
 
 // ripgrep treats a leading slash as relative to its working directory.
 export function anchorDotGlob(pattern: string): string {
@@ -105,7 +160,7 @@ export async function glob(
     }
   }
 
-  const ignorePatterns = normalizePatternsToPath(
+  const ignorePatterns = searchIgnorePatterns(
     getFileReadIgnorePatterns(toolPermissionContext),
     searchDir,
   )

@@ -1,5 +1,5 @@
 import { afterAll, afterEach, expect, test } from 'bun:test'
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { getEmptyToolPermissionContext, type ToolUseContext } from '../../Tool.js'
@@ -163,6 +163,60 @@ test('Glob reports the complete matching count before applying its display limit
   ))
   expect(data).toMatchObject({ numFiles: 1, totalMatches: 3, countIsComplete: true, truncated: true })
   expect(GlobTool.mapToolResultToToolResultBlockParam(data, 'glob').content).toContain('Showing 1 of 3')
+})
+
+test('search exclusions follow the directory through aliases in both directions', async () => {
+  const root = await fixture()
+  const dir = join(root, 'real')
+  await mkdir(dir)
+  await symlink(dir, join(root, 'alias'), 'junction')
+  for (const name of ['visible.txt', 'hidden.txt']) {
+    await writeFile(join(dir, name), 'needle ' + name)
+  }
+  for (const [target, denied] of [['real', 'real'], ['alias', 'real'], ['real', 'alias']] as const) {
+    const path = join(root, target)
+    const toolPermissionContext = {
+      ...getEmptyToolPermissionContext(),
+      alwaysDenyRules: { session: ['Read(./' + denied + '/hidden.txt)'] },
+    }
+    const ctx = { ...context(), getAppState: () => ({ toolPermissionContext }) } as ToolUseContext
+    await runWithCwdOverride(root, async () => {
+      const { data } = await GlobTool.call(
+        { pattern: '**/*.txt', path }, ctx, hasPermissionsToUseTool, createAssistantMessage({ content: [] }),
+      )
+      expect(data.totalMatches).toBe(1)
+      expect(data.filenames[0]).toContain('visible.txt')
+      for (const mode of ['files_with_matches', 'count', 'content']) {
+        const input = GrepTool.inputSchema.parse({ pattern: 'needle', path, output_mode: mode })
+        const result = await GrepTool.call(input, ctx, hasPermissionsToUseTool, createAssistantMessage({ content: [] }))
+        const text = GrepTool.mapToolResultToToolResultBlockParam(result.data, 'search').content
+        expect(text).toContain('visible.txt')
+        expect(text).not.toContain('hidden.txt')
+      }
+    })
+  }
+})
+
+test('search roots can consume a wildcard directory in a read denial', async () => {
+  const root = await fixture()
+  const dir = join(root, 'real', 'deep')
+  await mkdir(join(dir, 'sub'), { recursive: true })
+  await symlink(join(root, 'real'), join(root, 'alias'), 'junction')
+  for (const name of ['visible.txt', 'hidden.txt', 'sub/hidden.txt']) {
+    await writeFile(join(dir, name), 'needle')
+  }
+  for (const wildcard of ['*', '**']) {
+    const toolPermissionContext = {
+      ...getEmptyToolPermissionContext(),
+      alwaysDenyRules: { session: ['Read(./real/' + wildcard + '/hidden.txt)'] },
+    }
+    const ctx = { ...context(), getAppState: () => ({ toolPermissionContext }) } as ToolUseContext
+    const { data } = await runWithCwdOverride(root, () =>
+      GlobTool.call({ pattern: '**/*.txt', path: join(root, 'alias', 'deep') },
+        ctx, hasPermissionsToUseTool, createAssistantMessage({ content: [] })))
+    expect(data.totalMatches).toBe(wildcard === '*' ? 2 : 1)
+    expect(data.filenames.some((file: string) => file.endsWith('visible.txt'))).toBe(true)
+  }
 })
 
 test('rooted globs in a subdirectory still respect workspace read exclusions', async () => {
