@@ -1,0 +1,444 @@
+{
+  "ccNul": {
+    "evidence_id": "ev_ec24099ac6dba00f22e2378cefcf231a8d27c43b2dd19f6d8a0ebf93c894ddbf",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "invalid",
+        "command": "echo word OK136",
+        "patterns": [
+          "echo \u0000ESCAPED_STAR\u0000 *",
+          "echo *",
+          "echo \u0000 *",
+          "echo *OK136",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          4
+        ],
+        "effect": "OK136",
+        "code": 0,
+        "reply": "output",
+        "elapsed": 1279,
+        "signal": null
+      },
+      {
+        "kind": "invalidLiteral",
+        "command": "echo '*' OK136",
+        "patterns": [
+          "echo \u0000ESCAPED_STAR\u0000 *",
+          "echo *",
+          "echo \u0000 *",
+          "echo *OK136",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          4
+        ],
+        "effect": "OK136",
+        "code": 0,
+        "reply": "output",
+        "elapsed": 174,
+        "signal": null
+      },
+      {
+        "kind": "invalidLiteralBlock",
+        "command": "echo '*' OK136",
+        "patterns": [
+          "echo \u0000ESCAPED_STAR\u0000 *",
+          "echo *",
+          "echo \u0000 *",
+          "echo *OK136",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          4
+        ],
+        "effect": "OK136",
+        "code": 0,
+        "reply": "output",
+        "elapsed": 172,
+        "signal": null
+      },
+      {
+        "kind": "validLiteralBlock",
+        "command": "echo '*' OK136",
+        "patterns": [
+          "echo \\* *",
+          "echo *",
+          "echo \u0000 *",
+          "echo *OK136",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "effect": "OK136",
+        "code": 0,
+        "reply": "hook deny",
+        "elapsed": 157,
+        "signal": null
+      },
+      {
+        "kind": "invalidLiteralRule",
+        "command": "echo '*' OK136",
+        "patterns": [
+          null
+        ],
+        "hits": [
+          0
+        ],
+        "effect": "OK136",
+        "code": 0,
+        "reply": "output",
+        "elapsed": 171,
+        "signal": null
+      },
+      {
+        "kind": "validLiteralRule",
+        "command": "echo '*' OK136",
+        "patterns": [
+          null
+        ],
+        "hits": [
+          0
+        ],
+        "effect": "OK136",
+        "code": 0,
+        "reply": "permission deny",
+        "elapsed": 151,
+        "signal": null
+      }
+    ]
+  },
+  "oldNul": {
+    "evidence_id": "ev_7c52779919d8abffa3ac5227298fd5309108a1e6fda4fecfc63f1db7e47b0543",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "invalid",
+        "command": "echo word OK136",
+        "patterns": [
+          "echo \u0000ESCAPED_STAR\u0000 *",
+          "echo *",
+          "echo \u0000 *",
+          "echo *OK136",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          4
+        ],
+        "effect": "OK136",
+        "code": 0,
+        "reply": "output",
+        "elapsed": 642,
+        "signal": null
+      },
+      {
+        "kind": "invalidLiteral",
+        "command": "echo '*' OK136",
+        "patterns": [
+          "echo \u0000ESCAPED_STAR\u0000 *",
+          "echo *",
+          "echo \u0000 *",
+          "echo *OK136",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "effect": "OK136",
+        "code": 0,
+        "reply": "output",
+        "elapsed": 621,
+        "signal": null
+      },
+      {
+        "kind": "invalidLiteralBlock",
+        "command": "echo '*' OK136",
+        "patterns": [
+          "echo \u0000ESCAPED_STAR\u0000 *",
+          "echo *",
+          "echo \u0000 *",
+          "echo *OK136",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "effect": "OK136",
+        "code": 0,
+        "reply": "hook deny",
+        "elapsed": 598,
+        "signal": null
+      },
+      {
+        "kind": "validLiteralBlock",
+        "command": "echo '*' OK136",
+        "patterns": [
+          "echo \\* *",
+          "echo *",
+          "echo \u0000 *",
+          "echo *OK136",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "effect": "OK136",
+        "code": 0,
+        "reply": "hook deny",
+        "elapsed": 596,
+        "signal": null
+      },
+      {
+        "kind": "invalidLiteralRule",
+        "command": "echo '*' OK136",
+        "patterns": [
+          null
+        ],
+        "hits": [
+          0
+        ],
+        "effect": "OK136",
+        "code": 0,
+        "reply": "permission deny",
+        "elapsed": 592,
+        "signal": null
+      },
+      {
+        "kind": "validLiteralRule",
+        "command": "echo '*' OK136",
+        "patterns": [
+          null
+        ],
+        "hits": [
+          0
+        ],
+        "effect": "OK136",
+        "code": 0,
+        "reply": "permission deny",
+        "elapsed": 583,
+        "signal": null
+      }
+    ]
+  },
+  "newNul": {
+    "evidence_id": "ev_e9925fe0d44ef67039522087b88d462e16a2abdfc3f91ade17f609989e4fac92",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "invalid",
+        "command": "echo word OK136",
+        "patterns": [
+          "echo \u0000ESCAPED_STAR\u0000 *",
+          "echo *",
+          "echo \u0000 *",
+          "echo *OK136",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          4
+        ],
+        "effect": "OK136",
+        "code": 0,
+        "reply": "output",
+        "elapsed": 850,
+        "signal": null
+      },
+      {
+        "kind": "invalidLiteral",
+        "command": "echo '*' OK136",
+        "patterns": [
+          "echo \u0000ESCAPED_STAR\u0000 *",
+          "echo *",
+          "echo \u0000 *",
+          "echo *OK136",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          4
+        ],
+        "effect": "OK136",
+        "code": 0,
+        "reply": "output",
+        "elapsed": 615,
+        "signal": null
+      },
+      {
+        "kind": "invalidLiteralBlock",
+        "command": "echo '*' OK136",
+        "patterns": [
+          "echo \u0000ESCAPED_STAR\u0000 *",
+          "echo *",
+          "echo \u0000 *",
+          "echo *OK136",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          4
+        ],
+        "effect": "OK136",
+        "code": 0,
+        "reply": "output",
+        "elapsed": 624,
+        "signal": null
+      },
+      {
+        "kind": "validLiteralBlock",
+        "command": "echo '*' OK136",
+        "patterns": [
+          "echo \\* *",
+          "echo *",
+          "echo \u0000 *",
+          "echo *OK136",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "effect": "OK136",
+        "code": 0,
+        "reply": "hook deny",
+        "elapsed": 595,
+        "signal": null
+      },
+      {
+        "kind": "invalidLiteralRule",
+        "command": "echo '*' OK136",
+        "patterns": [
+          null
+        ],
+        "hits": [
+          0
+        ],
+        "effect": "OK136",
+        "code": 0,
+        "reply": "output",
+        "elapsed": 616,
+        "signal": null
+      },
+      {
+        "kind": "validLiteralRule",
+        "command": "echo '*' OK136",
+        "patterns": [
+          null
+        ],
+        "hits": [
+          0
+        ],
+        "effect": "OK136",
+        "code": 0,
+        "reply": "permission deny",
+        "elapsed": 586,
+        "signal": null
+      }
+    ]
+  },
+  "newCDP": {
+    "cases": [
+      {
+        "kind": "invalidLiteralRule",
+        "command": "echo '*' OK136",
+        "patterns": [
+          null
+        ],
+        "hits": [
+          0
+        ],
+        "effect": "OK136",
+        "reply": "output",
+        "ui": {
+          "visible": "CDP136_READ"
+        }
+      },
+      {
+        "kind": "validLiteralRule",
+        "command": "echo '*' OK136",
+        "patterns": [
+          null
+        ],
+        "hits": [
+          0
+        ],
+        "effect": "OK136",
+        "reply": "permission deny",
+        "ui": {
+          "visible": "CDP136_DENIED"
+        }
+      },
+      {
+        "kind": "invalidLiteralBlock",
+        "command": "echo '*' OK136",
+        "patterns": [
+          "echo \u0000ESCAPED_STAR\u0000 *",
+          "echo *",
+          "echo \u0000 *",
+          "echo *OK136",
+          null
+        ],
+        "hits": [
+          1,
+          3,
+          4
+        ],
+        "effect": "OK136",
+        "reply": "output",
+        "ui": {
+          "visible": "CDP136_READ"
+        }
+      },
+      {
+        "kind": "validLiteralBlock",
+        "command": "echo '*' OK136",
+        "patterns": [
+          "echo \\* *",
+          "echo *",
+          "echo \u0000 *",
+          "echo *OK136",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "effect": "OK136",
+        "reply": "hook deny",
+        "ui": {
+          "visible": "CDP136_DENIED"
+        }
+      }
+    ]
+  }
+}
