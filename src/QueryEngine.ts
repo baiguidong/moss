@@ -420,6 +420,14 @@ export class QueryEngine {
       persist_session: persistSession,
     })
 
+    const reportPermissionDenial = (name: string, id: string, input: Record<string, unknown>) => {
+      this.permissionDenials.push({
+        tool_name: sdkCompatToolName(name),
+        tool_use_id: id,
+        tool_input: input,
+      })
+    }
+
     // Wrap canUseTool to track permission denials
     const wrappedCanUseTool: CanUseToolFn = async (
       tool,
@@ -440,11 +448,7 @@ export class QueryEngine {
 
       // Track denials for SDK reporting
       if (result.behavior !== 'allow') {
-        this.permissionDenials.push({
-          tool_name: sdkCompatToolName(tool.name),
-          tool_use_id: toolUseID,
-          tool_input: input,
-        })
+        reportPermissionDenial(tool.name, toolUseID, input)
       }
 
       return result
@@ -535,6 +539,7 @@ export class QueryEngine {
       },
       onChangeAPIKey: () => {},
       handleElicitation: this.config.handleElicitation,
+      reportPermissionDenial,
       options: {
         commands,
         debug: false, // we use stdout, so don't want to clobber it
@@ -736,6 +741,7 @@ export class QueryEngine {
       setMessages: () => {},
       onChangeAPIKey: () => {},
       handleElicitation: this.config.handleElicitation,
+      reportPermissionDenial,
       options: {
         commands,
         debug: false,

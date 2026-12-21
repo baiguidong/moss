@@ -27,6 +27,20 @@ test('hook rewrites are checked before permission approval, including value cons
     expect(approvals).toBe(0)
   }
 })
+test('a hook ask respects deny on the effective input without opening a prompt', async () => {
+  const f = fixture(input => input.path === '/denied' ? { behavior: 'deny', message: 'blocked' } : null)
+  const reports: unknown[] = []
+  f.context.reportPermissionDenial = (...args: unknown[]) => reports.push(args)
+  let prompts = 0
+  const confirm = async () => { prompts++; return { behavior: 'allow' } }
+  const hook = { behavior: 'ask', updatedInput: { path: '/denied' } }
+  expect((await f.run(hook, confirm)).decision.behavior).toBe('deny')
+  expect(prompts).toBe(0)
+  expect(reports).toEqual([['fixture', 'id', hook.updatedInput]])
+  expect((await f.run({ behavior: 'ask' }, confirm)).decision.behavior).toBe('allow')
+  expect(prompts).toBe(1)
+})
+
 test('permission rewrites and in-place mutation cannot bypass final validation', async () => {
   for (const mutate of [false, true]) {
     const f = fixture()

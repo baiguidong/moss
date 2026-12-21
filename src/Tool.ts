@@ -262,6 +262,8 @@ export type ToolUseContext = {
   /** When true, canUseTool must always be called even when hooks auto-approve.
    *  Used by speculation for overlay file path rewriting. */
   requireCanUseTool?: boolean
+  /** Report a denial resolved before the host's canUseTool callback. */
+  reportPermissionDenial?: (toolName: string, toolUseID: string, input: Record<string, unknown>) => void
   /** Per-agent Bash sandbox policy. When present, Bash cannot opt out of the
    * sandbox and permission checks may rely on this OS-level boundary. */
   bashSandboxConfig?: Partial<SandboxRuntimeConfig>

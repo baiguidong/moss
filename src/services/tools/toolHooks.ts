@@ -530,6 +530,15 @@ async function resolveHookPermissionDecisionUnchecked(
     hookPermissionResult.updatedInput
       ? hookPermissionResult.updatedInput
       : input
+  // A forced ask skips the host's normal permission check. Resolve explicit
+  // denials on the final arguments before giving the host a chance to prompt.
+  if (forceDecision) {
+    const rule = await checkRuleBasedPermissions(tool, askInput, toolUseContext)
+    if (rule?.behavior === 'deny') {
+      toolUseContext.reportPermissionDenial?.(tool.name, toolUseID, askInput)
+      return { decision: rule, input: askInput }
+    }
+  }
   return {
     decision: await canUseTool(
       tool,
