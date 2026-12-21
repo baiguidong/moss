@@ -120,7 +120,7 @@ function quoteProblematicValues(frontmatterText: string): string {
   return result.join('\n')
 }
 
-export const FRONTMATTER_REGEX = /^---\s*\n([\s\S]*?)---\s*\n?/
+export const FRONTMATTER_REGEX = /^\uFEFF?---\s*\n([\s\S]*?)---\s*\n?/
 
 /**
  * Parses markdown content to extract frontmatter and content
