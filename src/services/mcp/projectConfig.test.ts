@@ -1,5 +1,13 @@
 import { expect, test } from 'bun:test'
 import { parseMcpConfig } from './config.js'
+import { expandEnvVarsInString } from './envExpansion.js'
+
+test('shell parameter operators survive MCP expansion without missing-variable warnings', () => {
+  const shell = '${name%pattern} ${var#pattern}'
+  expect(expandEnvVarsInString(shell)).toEqual({ expanded: shell, missingVars: [] })
+  expect(expandEnvVarsInString('${MOSS_UNSET_FIXTURE_117:-x:-y}').expanded).toBe('x:-y')
+  expect(expandEnvVarsInString('${MOSS_UNSET_FIXTURE_117}').missingVars).toEqual(['MOSS_UNSET_FIXTURE_117'])
+})
 
 test('project file warnings isolate invalid entries without relaxing managed validation', () => {
   const options = { expandVars: false, configObject: { mcpServers: {
