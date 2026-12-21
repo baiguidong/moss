@@ -20,12 +20,29 @@ function fixture(rule: (input: any) => any = () => null) {
     validateInput: async (input: any) => ({ result: input.path !== '/invalid', message: 'invalid path' }) }
   return { tool, context, run: (hook: any, permission: any, input = { path: '/original' }) => scope.resolve(hook, tool, input, context, permission, {}, 'id') }
 }
-test('hook rewrites are checked before permission approval, including value constraints and unknown fields', async () => {
-  for (const input of [{ path: 5 }, { path: '/invalid' }, { path: '/ok', extra: 'ignored?' }]) {
+test('hook rewrites are checked before permission approval, including value constraints', async () => {
+  for (const input of [{ path: 5, extra: 1 }, { path: '/invalid' }]) {
     const f = fixture(); let approvals = 0
     await expect(f.run({ behavior: 'allow', updatedInput: input }, async () => { approvals++; return { behavior: 'allow' } })).rejects.toThrow('InputValidationError')
     expect(approvals).toBe(0)
   }
+})
+test('only hook answers drop unknown fields, including inside arrays', async () => {
+  const f = fixture()
+  f.tool.inputSchema = z.strictObject({
+    path: z.string(),
+    items: z.array(z.strictObject({ n: z.number() })),
+    options: z.record(z.string(), z.string()),
+  })
+  const updatedInput = { path: '/ok', items: [{ n: 1, extra: true }], options: { keep: 'yes' }, extra: 1 }
+  const expected = { path: '/ok', items: [{ n: 1 }], options: { keep: 'yes' } }
+  const allow = { behavior: 'allow', updatedInput }
+  const hook = { ...allow, decisionReason: { type: 'hook', hookName: 'PermissionRequest' } }
+  expect((await f.run(allow, async () => allow)).input).toEqual(expected)
+  expect((await f.run(undefined, async () => hook)).input).toEqual(expected)
+  expect(updatedInput.items[0]?.extra).toBe(true)
+  await expect(f.run(undefined, async () => allow)).rejects.toThrow('InputValidationError')
+  await expect(f.run({ ...allow, updatedInput: { ...updatedInput, __ArtifactFoo: true } }, async () => allow)).rejects.toThrow('reserved')
 })
 test('a hook ask respects deny on the effective input without opening a prompt', async () => {
   const f = fixture(input => input.path === '/denied' ? { behavior: 'deny', message: 'blocked' } : null)

@@ -409,7 +409,7 @@ export async function resolveHookPermissionDecision(
 ): Promise<{ decision: PermissionDecision; input: Record<string, unknown> }> {
   if (hookPermissionResult?.behavior === 'deny') return { decision: hookPermissionResult, input }
   if (hookPermissionResult && 'updatedInput' in hookPermissionResult && hookPermissionResult.updatedInput !== undefined) {
-    input = await validateRewrittenInput(tool, hookPermissionResult.updatedInput, toolUseContext)
+    input = await validateRewrittenInput(tool, hookPermissionResult.updatedInput, toolUseContext, 'hook')
     hookPermissionResult = { ...hookPermissionResult, updatedInput: input }
   }
   // Snapshot before invoking permission code: it may mutate input in place.
@@ -418,7 +418,8 @@ export async function resolveHookPermissionDecision(
   if (resolved.decision.behavior !== 'allow') return resolved
   let final = resolved.decision.updatedInput ?? resolved.input
   if (!isDeepStrictEqual(final, before)) {
-    final = await validateRewrittenInput(tool, final, toolUseContext, true)
+    final = await validateRewrittenInput(tool, final, toolUseContext,
+      resolved.decision.decisionReason?.type === 'hook' ? 'hook' : 'permissionUI')
     // Permission UI callbacks may return edited commands/paths. Deny rules
     // still bind the actual action; a newly applicable ask needs that action.
     const { _simulatedSedEdit, ...withoutSedEdit } = final
@@ -429,7 +430,8 @@ export async function resolveHookPermissionDecision(
       const approvedInput = structuredClone(final)
       const decision = await canUseTool(tool, final, toolUseContext, assistantMessage, toolUseID, rule)
       if (decision.behavior !== 'allow') return { decision, input: final }
-      const checked = await validateRewrittenInput(tool, decision.updatedInput ?? final, toolUseContext, true)
+      const checked = await validateRewrittenInput(tool, decision.updatedInput ?? final, toolUseContext,
+        decision.decisionReason?.type === 'hook' ? 'hook' : 'permissionUI')
       if (!isDeepStrictEqual(checked, approvedInput)) {
         return { decision: { behavior: 'deny', decisionReason: { type: 'other', reason: 'Parameters changed after final approval' }, message: 'Tool parameters changed again during approval. Submit a new tool call with the final parameters.' }, input: checked }
       }

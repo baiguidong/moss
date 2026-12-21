@@ -862,7 +862,7 @@ async function checkPermissionsAndCallTool(
       case 'hookUpdatedInput':
         // Hook provided updatedInput without making a permission decision (passthrough)
         // Update processedInput so it's used in the normal permission flow
-        processedInput = await validateRewrittenInput(tool, result.updatedInput, toolUseContext)
+        processedInput = await validateRewrittenInput(tool, result.updatedInput, toolUseContext, 'hook')
         break
       case 'preventContinuation':
         shouldPreventContinuation = result.shouldPreventContinuation
