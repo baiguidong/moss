@@ -1,5 +1,35 @@
-import { expect, test } from 'bun:test'
-import { joinPromptValues } from './print.js'
+import { expect, spyOn, test } from 'bun:test'
+import * as permissions from '../utils/permissions/permissions.js'
+import { getCanUseToolFn, joinPromptValues } from './print.js'
+
+test('plain print offers only unresolved asks to PermissionRequest hooks', async () => {
+  const canUse = getCanUseToolFn(undefined, {} as never, () => [])
+  const args: Parameters<typeof canUse> = [
+    {} as never, { path: 'a' },
+    { getAppState: () => ({ toolPermissionContext: { mode: 'default' } }) } as never,
+    {} as never, 'id',
+  ]
+  const ask = { behavior: 'ask' as const, message: 'confirm', suggestions: [] }
+  const deny = { behavior: 'deny' as const, message: 'blocked', decisionReason: { type: 'other' as const, reason: 'test' } }
+  const check = spyOn(permissions, 'hasPermissionsToUseTool').mockResolvedValue(ask)
+  const hook = spyOn(permissions, 'runPermissionRequestHooksForHeadlessAgent')
+    .mockResolvedValueOnce(deny).mockResolvedValue(null)
+  try {
+    expect(await canUse(...args)).toBe(deny)
+    expect(hook).toHaveBeenCalledWith(args[0], args[1], 'id', args[2], 'default', [])
+    expect(await canUse(...args)).toBe(ask)
+    args[5] = ask
+    expect(await canUse(...args)).toBe(ask)
+    args[5] = undefined
+    check.mockResolvedValue(deny)
+    expect(await canUse(...args)).toBe(deny)
+    expect(hook).toHaveBeenCalledTimes(2)
+    expect(check).toHaveBeenCalledTimes(3)
+  } finally {
+    hook.mockRestore()
+    check.mockRestore()
+  }
+})
 
 const text = (value: string) => ({ type: 'text' as const, text: value })
 

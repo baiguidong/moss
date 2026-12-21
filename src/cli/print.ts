@@ -127,7 +127,10 @@ import omit from 'lodash-es/omit.js'
 import reject from 'lodash-es/reject.js'
 import { resolveAndPrepend } from 'src/cli/inboundAttachments.js'
 import type { CanUseToolFn } from 'src/hooks/useCanUseTool.js'
-import { hasPermissionsToUseTool } from 'src/utils/permissions/permissions.js'
+import {
+  hasPermissionsToUseTool,
+  runPermissionRequestHooksForHeadlessAgent,
+} from 'src/utils/permissions/permissions.js'
 import { safeParseJSON } from 'src/utils/json.js'
 import {
   outputSchema as permissionToolOutputSchema,
@@ -3633,15 +3636,25 @@ export function getCanUseToolFn(
       assistantMessage,
       toolUseId,
       forceDecision,
-    ) =>
-      forceDecision ??
-      (await hasPermissionsToUseTool(
+    ) => {
+      if (forceDecision) return forceDecision
+      const decision = await hasPermissionsToUseTool(
         tool,
         input,
         toolUseContext,
         assistantMessage,
         toolUseId,
-      ))
+      )
+      if (decision.behavior !== 'ask') return decision
+      return (await runPermissionRequestHooksForHeadlessAgent(
+        tool,
+        input,
+        toolUseId,
+        toolUseContext,
+        toolUseContext.getAppState().toolPermissionContext.mode,
+        decision.suggestions,
+      )) ?? decision
+    }
   }
   // Lazy lookup: MCP connects are per-server incremental in print mode, so
   // the tool may not be in appState yet at init time. Resolve on first call
