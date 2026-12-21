@@ -1,5 +1,9 @@
 import { expect, test } from 'bun:test'
-import { displayValue, healthIssue, projectApproval } from './mcpInspection.js'
+import { displayValue, healthIssue, projectApproval, singleLine } from './mcpInspection.js'
+
+test('MCP display preserves variable names without showing defaults', () => {
+  expect(singleLine('${NAME:-value} ${other%prefix}')).toBe('${NAME} ${other%prefix}')
+})
 
 test('health details are single-line, deduplicated and redact configured values', () => {
   const server = { scope: 'local', type: 'stdio', command: 'node', args: [], env: { TOKEN: 'fixture-secret' } } as const

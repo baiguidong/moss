@@ -174,11 +174,16 @@ export async function mcpListHandler(): Promise<void> {
     }), {
       concurrency: getMcpServerConnectionBatchSize()
     });
+    const displayConfigs = new Map<ConfigScope, Record<string, ScopedMcpServerConfig>>();
     for (const {
       name,
-      server,
+      server: { scope },
       status
     } of results) {
+      if (scope !== 'user' && scope !== 'local' && scope !== 'project' && scope !== 'enterprise') continue;
+      if (!displayConfigs.has(scope)) displayConfigs.set(scope, getMcpConfigsByScope(scope, false).servers);
+      const server = displayConfigs.get(scope)?.[name];
+      if (!server) continue;
       // Intentionally excluding sse-ide servers here since they're internal
       if (server.type === 'sse') {
         // biome-ignore lint/suspicious/noConsole:: intentional console output

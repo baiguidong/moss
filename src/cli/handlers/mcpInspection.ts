@@ -12,6 +12,7 @@ export function displayValue(key: string, value: string): string {
 
 export function singleLine(text: string): string {
   return text.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, ' ')
+    .replace(/\$\{([A-Za-z_][A-Za-z0-9_]*):-[^}]*\}/g, '${$1}')
 }
 
 export function healthIssue(message: string, server: ScopedMcpServerConfig): string {
