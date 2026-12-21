@@ -1,0 +1,1739 @@
+{
+  "ccEnv": {
+    "evidence_id": "ev_5900f58c4476ab6eb8aa5e9b40d26370cad7d125ae820558579965f86a0cf7a6",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "continue",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_resume"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "normal",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_resume"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "fork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "fork",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_fork"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "resumeOnlyContinue",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_resume"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "startupOnlyContinue",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          }
+        ]
+      },
+      {
+        "kind": "streamContinue",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_resume"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "off",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          }
+        ]
+      }
+    ]
+  },
+  "oldEnv": {
+    "evidence_id": "ev_3a7697e78cd500083051fabd2384a64c09da71f39d55e8c7a2dd32e0a2bce717",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "continue",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": false,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": false,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE="
+          }
+        ]
+      },
+      {
+        "kind": "normal",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": false,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": false,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE="
+          }
+        ]
+      },
+      {
+        "kind": "fork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": false,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_resume"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": false,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE="
+          }
+        ]
+      },
+      {
+        "kind": "resumeOnlyContinue",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": false,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": false,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE="
+          }
+        ]
+      },
+      {
+        "kind": "startupOnlyContinue",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          }
+        ]
+      },
+      {
+        "kind": "streamContinue",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": false,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": false,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE="
+          }
+        ]
+      },
+      {
+        "kind": "off",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          }
+        ]
+      }
+    ]
+  },
+  "finalEnv": {
+    "evidence_id": "ev_3f1836ed194fadef46f273a02e3b23bc9fc990fc515cccd66e33868436db9f9b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "continue",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_resume"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "normal",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_resume"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "fork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": false,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_resume"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "resumeOnlyContinue",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_resume"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "startupOnlyContinue",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          }
+        ]
+      },
+      {
+        "kind": "streamContinue",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_resume"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh"
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "off",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          }
+        ]
+      }
+    ]
+  },
+  "ccBranch": {
+    "evidence_id": "ev_e4a097802e6a1177cc7cbc370f27e137facb52e6f3c5e33e98d46cdc3502f47f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "fork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "fork",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_fork"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "forkOnlyFork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "fork",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_fork"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          }
+        ]
+      },
+      {
+        "kind": "resumeOnlyFork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "startupOnlyFork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          }
+        ]
+      },
+      {
+        "kind": "customFork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "fork",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_fork"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "forkContinue",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "fork",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_fork"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "streamFork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "fork",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_fork"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      }
+    ]
+  },
+  "oldBranch": {
+    "evidence_id": "ev_696aa20409843f1e2e0d05b97dba5f85aca77c60126740b492f8a9b9a733c68d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "fork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": false,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": false
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_resume"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "forkOnlyFork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          }
+        ]
+      },
+      {
+        "kind": "resumeOnlyFork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": false,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": false
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_resume"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "startupOnlyFork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          }
+        ]
+      },
+      {
+        "kind": "customFork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": false,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": false
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_resume"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "forkContinue",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": false,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": false
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_resume"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "streamFork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": false,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": false
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_resume"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      }
+    ]
+  },
+  "fixedBranch": {
+    "evidence_id": "ev_ad850fd3c6321b724d03406147175013e911589d0ebf4b683afb3a13517e5cc7",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "fork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "fork",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_fork"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "forkOnlyFork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "fork",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_fork"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          }
+        ]
+      },
+      {
+        "kind": "resumeOnlyFork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "startupOnlyFork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [],
+            "bash": "HOOK_VALUE="
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          }
+        ]
+      },
+      {
+        "kind": "customFork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "fork",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_fork"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "forkContinue",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "fork",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_fork"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      },
+      {
+        "kind": "streamFork",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "startup",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_1_startup"
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "sameId": false,
+            "hooks": [
+              {
+                "source": "fork",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_2_fork"
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "sameId": true,
+            "hooks": [
+              {
+                "source": "resume",
+                "match": true,
+                "file": "sessionstart-hook-0.sh",
+                "resultIdMatch": true
+              }
+            ],
+            "bash": "HOOK_VALUE=ENV126_3_resume"
+          }
+        ]
+      }
+    ]
+  }
+}
