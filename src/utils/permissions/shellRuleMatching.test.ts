@@ -1,6 +1,15 @@
 import { expect, test } from 'bun:test'
 import { matchWildcardPattern as matches } from './shellRuleMatching.js'
 
+test('rejects NUL in rules before interpreting internal escape markers', () => {
+  for (const insensitive of [false, true]) {
+    expect(matches('echo \0ESCAPED_STAR\0 *', 'echo * ok', insensitive)).toBe(false)
+    expect(matches('echo \0ESCAPED_BACKSLASH\0 *', 'echo \\ ok', insensitive)).toBe(false)
+    expect(matches('a\0*', 'a\0b', insensitive)).toBe(false)
+    expect(matches('echo \\* *', 'echo * ok', insensitive)).toBe(true)
+  }
+})
+
 test('many wildcard segments finish even when the final word differs', () => {
   const pattern = 'echo *word *word *word *word *word *END'
   const cmd = 'echo ' + 'word '.repeat(160)

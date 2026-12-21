@@ -92,6 +92,9 @@ export function matchWildcardPattern(
   command: string,
   caseInsensitive = false,
 ): boolean {
+  // NUL is reserved for the internal escape markers below.
+  if (pattern.includes('\0')) return false
+
   // Trim leading/trailing whitespace from pattern
   const trimmedPattern = pattern.trim()
 
