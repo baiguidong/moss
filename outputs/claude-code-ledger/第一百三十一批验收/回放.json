@@ -1,0 +1,353 @@
+{
+  "ccStop": {
+    "evidence_id": "ev_bc4721d7febad525d9fe0fcae21d5f191f23e577da126b7a908ee3060ce9ea29",
+    "cases": [
+      {
+        "kind": "normal",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": true,
+            "seen": "ANSWER_125_1"
+          }
+        ]
+      },
+      {
+        "kind": "tool",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": true,
+            "seen": "ANSWER_125_1"
+          }
+        ]
+      },
+      {
+        "kind": "stream",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": true,
+            "seen": "ANSWER_125_1"
+          }
+        ]
+      },
+      {
+        "kind": "noPersist",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": false
+          }
+        ]
+      },
+      {
+        "kind": "normal2",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": true,
+            "seen": "ANSWER_125_1"
+          }
+        ]
+      },
+      {
+        "kind": "normal3",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": true,
+            "seen": "ANSWER_125_1"
+          }
+        ]
+      },
+      {
+        "kind": "normal4",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": true,
+            "seen": "ANSWER_125_1"
+          }
+        ]
+      }
+    ]
+  },
+  "oldStop": {
+    "evidence_id": "ev_0d7facb9a2cd8bae42eb9c9281d1b7c905e9b7ed24efb42aafd1b36f840e5174",
+    "cases": [
+      {
+        "kind": "normal",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": false
+          }
+        ]
+      },
+      {
+        "kind": "tool",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": true,
+            "seen": "ANSWER_125_1"
+          }
+        ]
+      },
+      {
+        "kind": "stream",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": false
+          }
+        ]
+      },
+      {
+        "kind": "noPersist",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": false
+          }
+        ]
+      },
+      {
+        "kind": "normal2",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": false
+          }
+        ]
+      },
+      {
+        "kind": "normal3",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": false
+          }
+        ]
+      },
+      {
+        "kind": "normal4",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": false
+          }
+        ]
+      }
+    ]
+  },
+  "fixedStop": {
+    "evidence_id": "ev_4ea99bdb4596b671410127f29f65d12b6935e550f0ef6b8725f739dfb1227b33",
+    "cases": [
+      {
+        "kind": "normal",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": true,
+            "seen": "ANSWER_125_1"
+          }
+        ]
+      },
+      {
+        "kind": "tool",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": true,
+            "seen": "ANSWER_125_1"
+          }
+        ]
+      },
+      {
+        "kind": "stream",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": true,
+            "seen": "ANSWER_125_1"
+          }
+        ]
+      },
+      {
+        "kind": "noPersist",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": false
+          }
+        ]
+      },
+      {
+        "kind": "normal2",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": true,
+            "seen": "ANSWER_125_1"
+          }
+        ]
+      },
+      {
+        "kind": "normal3",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": true,
+            "seen": "ANSWER_125_1"
+          }
+        ]
+      },
+      {
+        "kind": "normal4",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "ANSWER_125_1",
+            "exists": true,
+            "seen": "ANSWER_125_1"
+          }
+        ]
+      }
+    ]
+  },
+  "oldCDP": {
+    "cases": [
+      {
+        "kind": "normal",
+        "visible1": "DESKTOP131_1",
+        "visible2": "DESKTOP131_2",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "DESKTOP131_1",
+            "exists": true,
+            "seen": "DESKTOP131_1"
+          },
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "DESKTOP131_2",
+            "exists": true,
+            "seen": "DESKTOP131_2"
+          }
+        ]
+      },
+      {
+        "kind": "tool",
+        "visible1": "DESKTOP131_1",
+        "visible2": "DESKTOP131_2",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "DESKTOP131_1",
+            "exists": true,
+            "seen": "DESKTOP131_1"
+          },
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "DESKTOP131_2",
+            "exists": true,
+            "seen": "DESKTOP131_2"
+          }
+        ]
+      }
+    ]
+  },
+  "newCDP": {
+    "cases": [
+      {
+        "kind": "normal",
+        "visible1": "DESKTOP131_1",
+        "visible2": "DESKTOP131_2",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "DESKTOP131_1",
+            "exists": true,
+            "seen": "DESKTOP131_1"
+          },
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "DESKTOP131_2",
+            "exists": true,
+            "seen": "DESKTOP131_2"
+          }
+        ]
+      },
+      {
+        "kind": "tool",
+        "visible1": "DESKTOP131_1",
+        "visible2": "DESKTOP131_2",
+        "hits": [
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "DESKTOP131_1",
+            "exists": true,
+            "seen": "DESKTOP131_1"
+          },
+          {
+            "event": "Stop",
+            "active": false,
+            "expected": "DESKTOP131_2",
+            "exists": true,
+            "seen": "DESKTOP131_2"
+          }
+        ]
+      }
+    ]
+  }
+}
