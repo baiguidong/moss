@@ -2898,7 +2898,10 @@ async function* executeHooks({
     // Yield permission request result if provided (from PermissionRequest hooks)
     if (result.permissionRequestResult) {
       yield {
-        permissionRequestResult: result.permissionRequestResult,
+        permissionRequestResult: restrictHookPermissionUpdates(
+          result.permissionRequestResult,
+          toolUseContext?.getAppState().toolPermissionContext.isBypassPermissionsModeAvailable === true,
+        ),
       }
     }
     // Yield retry flag if provided (from PermissionDenied hooks)
@@ -4225,6 +4228,22 @@ export async function* executePermissionRequestHooks<ToolInput>(
     requestPrompt,
     toolInputSummary,
   })
+}
+
+// Filter before any host applies or persists updates from PermissionRequest.
+export function restrictHookPermissionUpdates(
+  decision: PermissionRequestResult,
+  bypassAvailable: boolean,
+): PermissionRequestResult {
+  if (bypassAvailable || decision.behavior !== 'allow' || !decision.updatedPermissions) {
+    return decision
+  }
+  return {
+    ...decision,
+    updatedPermissions: decision.updatedPermissions.filter(
+      update => update.type !== 'setMode' || update.mode !== 'bypassPermissions',
+    ),
+  }
 }
 
 export type ConfigChangeSource =
