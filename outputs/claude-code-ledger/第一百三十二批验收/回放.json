@@ -1,0 +1,679 @@
+{
+  "ccContext": {
+    "evidence_id": "ev_2c59dc6780274869b0131442a4866194813374f4203ef52d64fe53d1df90dc50",
+    "cases": [
+      {
+        "kind": "off",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false
+        ],
+        "code": 0
+      },
+      {
+        "kind": "normal",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          },
+          {
+            "feedback": true,
+            "block": false,
+            "wrapped": true
+          }
+        ],
+        "active": [
+          false,
+          true
+        ],
+        "code": 0
+      },
+      {
+        "kind": "empty",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false
+        ],
+        "code": 0
+      },
+      {
+        "kind": "space",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          },
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": true
+          }
+        ],
+        "active": [
+          false,
+          true
+        ],
+        "code": 0
+      },
+      {
+        "kind": "block",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          },
+          {
+            "feedback": false,
+            "block": true,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false,
+          true
+        ],
+        "code": 0
+      },
+      {
+        "kind": "both",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          },
+          {
+            "feedback": true,
+            "block": true,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false,
+          true
+        ],
+        "code": 0
+      },
+      {
+        "kind": "stop",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false
+        ],
+        "code": 0
+      },
+      {
+        "kind": "suppress",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          },
+          {
+            "feedback": true,
+            "block": false,
+            "wrapped": true
+          }
+        ],
+        "active": [
+          false,
+          true
+        ],
+        "code": 0
+      },
+      {
+        "kind": "twice",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          },
+          {
+            "feedback": true,
+            "block": false,
+            "wrapped": true
+          },
+          {
+            "feedback": true,
+            "block": false,
+            "wrapped": true
+          }
+        ],
+        "active": [
+          false,
+          true,
+          true
+        ],
+        "code": 0
+      },
+      {
+        "kind": "stream",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          },
+          {
+            "feedback": true,
+            "block": false,
+            "wrapped": true
+          }
+        ],
+        "active": [
+          false,
+          true
+        ],
+        "code": 0
+      }
+    ]
+  },
+  "oldContext": {
+    "evidence_id": "ev_6bdf7f91cde32a51c839fdec9a0ba33b986d825a21dc3e4492f974c0377a6215",
+    "cases": [
+      {
+        "kind": "off",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false
+        ],
+        "code": 0
+      },
+      {
+        "kind": "normal",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false
+        ],
+        "code": 0
+      },
+      {
+        "kind": "empty",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false
+        ],
+        "code": 0
+      },
+      {
+        "kind": "space",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false
+        ],
+        "code": 0
+      },
+      {
+        "kind": "block",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          },
+          {
+            "feedback": false,
+            "block": true,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false,
+          true
+        ],
+        "code": 0
+      },
+      {
+        "kind": "both",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false
+        ],
+        "code": 0
+      },
+      {
+        "kind": "stop",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false
+        ],
+        "code": 0
+      },
+      {
+        "kind": "suppress",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false
+        ],
+        "code": 0
+      },
+      {
+        "kind": "twice",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false
+        ],
+        "code": 0
+      },
+      {
+        "kind": "stream",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false
+        ],
+        "code": 0
+      }
+    ]
+  },
+  "newContext": {
+    "evidence_id": "ev_a1875695b44a44f876f883963cdeb27706f08ecb25cd5986c92cce1f634e2492",
+    "cases": [
+      {
+        "kind": "off",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false
+        ],
+        "code": 0
+      },
+      {
+        "kind": "normal",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          },
+          {
+            "feedback": true,
+            "block": false,
+            "wrapped": true
+          }
+        ],
+        "active": [
+          false,
+          true
+        ],
+        "code": 0
+      },
+      {
+        "kind": "empty",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false
+        ],
+        "code": 0
+      },
+      {
+        "kind": "space",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          },
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": true
+          }
+        ],
+        "active": [
+          false,
+          true
+        ],
+        "code": 0
+      },
+      {
+        "kind": "block",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          },
+          {
+            "feedback": false,
+            "block": true,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false,
+          true
+        ],
+        "code": 0
+      },
+      {
+        "kind": "both",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          },
+          {
+            "feedback": true,
+            "block": true,
+            "wrapped": true
+          }
+        ],
+        "active": [
+          false,
+          true
+        ],
+        "code": 0
+      },
+      {
+        "kind": "stop",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false
+        ],
+        "code": 0
+      },
+      {
+        "kind": "suppress",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          },
+          {
+            "feedback": true,
+            "block": false,
+            "wrapped": true
+          }
+        ],
+        "active": [
+          false,
+          true
+        ],
+        "code": 0
+      },
+      {
+        "kind": "twice",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          },
+          {
+            "feedback": true,
+            "block": false,
+            "wrapped": true
+          },
+          {
+            "feedback": true,
+            "block": false,
+            "wrapped": true
+          }
+        ],
+        "active": [
+          false,
+          true,
+          true
+        ],
+        "code": 0
+      },
+      {
+        "kind": "stream",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          },
+          {
+            "feedback": true,
+            "block": false,
+            "wrapped": true
+          }
+        ],
+        "active": [
+          false,
+          true
+        ],
+        "code": 0
+      }
+    ]
+  },
+  "ccCap": {
+    "evidence_id": "ev_a8ba50c671be5b428a40b7d5474c1586baea0eaa8eddb1015aac574394c9d404",
+    "cases": [
+      {
+        "kind": "cap1",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false
+        ],
+        "code": 1
+      },
+      {
+        "kind": "cap2",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          },
+          {
+            "feedback": true,
+            "block": false,
+            "wrapped": true
+          }
+        ],
+        "active": [
+          false,
+          true
+        ],
+        "code": 0
+      }
+    ]
+  },
+  "newCap": {
+    "evidence_id": "ev_425216977ec1d9f571e0e6ad6d33bb322efcd3a216e6c14814c196b3915bc13f",
+    "cases": [
+      {
+        "kind": "cap1",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false
+        ],
+        "code": 1
+      },
+      {
+        "kind": "cap2",
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          },
+          {
+            "feedback": true,
+            "block": false,
+            "wrapped": true
+          }
+        ],
+        "active": [
+          false,
+          true
+        ],
+        "code": 0
+      }
+    ]
+  },
+  "oldCDP": {
+    "cases": [
+      {
+        "kind": "normal",
+        "visible1": "FIRST_132",
+        "after": false,
+        "errorLabel": false,
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false
+        ]
+      }
+    ]
+  },
+  "newCDP": {
+    "cases": [
+      {
+        "kind": "normal",
+        "visible1": "AFTER_132",
+        "after": true,
+        "errorLabel": false,
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          },
+          {
+            "feedback": true,
+            "block": false,
+            "wrapped": true
+          }
+        ],
+        "active": [
+          false,
+          true
+        ]
+      },
+      {
+        "kind": "off",
+        "visible1": "FIRST_132",
+        "after": false,
+        "errorLabel": false,
+        "requests": [
+          {
+            "feedback": false,
+            "block": false,
+            "wrapped": false
+          }
+        ],
+        "active": [
+          false
+        ]
+      }
+    ]
+  }
+}
