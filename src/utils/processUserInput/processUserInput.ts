@@ -292,6 +292,23 @@ async function processUserInputBase(
   skipAttachments?: boolean,
   preExpansionInput?: string,
 ): Promise<ProcessUserInputBaseResult> {
+  if (
+    mode === 'prompt' &&
+    context.options.isNonInteractiveSession &&
+    !isMeta &&
+    typeof input === 'string' &&
+    input !== '' &&
+    input.trim() === '' &&
+    !Object.values(pastedContents ?? {}).some(isValidImagePaste)
+  ) {
+    const resultText = 'Blank prompt — the message was only whitespace, so nothing was sent to the model.'
+    return {
+      messages: [createSystemMessage(resultText, 'warning')],
+      shouldQuery: false,
+      resultText,
+    }
+  }
+
   let inputString: string | null = null
   let precedingInputBlocks: ContentBlockParam[] = []
 
