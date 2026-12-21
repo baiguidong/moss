@@ -2,6 +2,7 @@ import { feature } from 'bun:bundle'
 import { readFile, stat } from 'fs/promises'
 import { dirname } from 'path'
 import { StructuredIO } from 'src/cli/structuredIO.js'
+import { ndjsonSafeStringify } from './ndjsonSafeStringify.js'
 import { RemoteIO } from 'src/cli/remoteIO.js'
 import {
   type Command,
@@ -792,7 +793,7 @@ export async function runHeadless(
   await ensureModelStringsInitialized()
   headlessProfilerCheckpoint('after_modelStrings')
 
-  // Only `json` + `verbose` needs the full array (jsonStringify(messages) below).
+  // Only verbose JSON needs the full array.
   // For stream-json/SDK and default text output, only the last message is
   // read for the exit code / final result. Avoid accumulating every message in
   // memory for the entire session.
@@ -869,10 +870,10 @@ export async function runHeadless(
         throw new Error('No messages returned')
       }
       if (options.verbose) {
-        writeToStdout(jsonStringify(messages) + '\n')
+        writeToStdout(ndjsonSafeStringify(messages) + '\n')
         break
       }
-      writeToStdout(jsonStringify(lastMessage) + '\n')
+      writeToStdout(ndjsonSafeStringify(lastMessage) + '\n')
       break
     case 'stream-json':
       // already logged above
@@ -3998,7 +3999,7 @@ function emitLoadError(
       uuid: randomUUID(),
       errors: [message],
     }
-    writeToStdout(jsonStringify(errorResult) + '\n')
+    writeToStdout(ndjsonSafeStringify(errorResult) + '\n')
   } else {
     process.stderr.write(message + '\n')
   }
