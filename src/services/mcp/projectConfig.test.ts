@@ -1,0 +1,15 @@
+import { expect, test } from 'bun:test'
+import { parseMcpConfig } from './config.js'
+
+test('project file warnings isolate invalid entries without relaxing managed validation', () => {
+  const options = { expandVars: false, configObject: { mcpServers: {
+    good: { command: 'node' }, bad: { command: 123 }, remote: { url: 'http://localhost' },
+    sdk: { type: 'sdk', name: 'fixture' }, spaced: { command: 'node ' },
+  } } }
+  const { config, errors } = parseMcpConfig({ ...options, scope: 'project' })
+  expect(Object.keys(config!.mcpServers)).toEqual(['good', 'spaced'])
+  expect(errors.map(e => e.path)).toEqual(['mcpServers.bad', 'mcpServers.remote', 'mcpServers.sdk', 'mcpServers.spaced'])
+  expect(errors[1]?.message).toContain('"type": "http"')
+  expect(parseMcpConfig({ ...options, scope: 'enterprise' }).config).toBeNull()
+  expect(parseMcpConfig({ ...options, scope: 'project', configObject: { servers: {} } }).config).toBeNull()
+})

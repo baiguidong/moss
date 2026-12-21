@@ -973,7 +973,41 @@ export function parseMcpConfig(params: {
   errors: ValidationError[]
 } {
   const { configObject, expandVars, scope, filePath } = params
-  const schemaResult = McpJsonConfigSchema().safeParse(configObject)
+  const errors: ValidationError[] = []
+  let document = configObject
+  if (scope === 'project' && configObject && typeof configObject === 'object' &&
+      'mcpServers' in configObject && configObject.mcpServers &&
+      typeof configObject.mcpServers === 'object' && !Array.isArray(configObject.mcpServers)) {
+    const servers: Record<string, McpServerConfig> = Object.create(null)
+    for (const [name, entry] of Object.entries(configObject.mcpServers)) {
+      const warn = (message: string) => errors.push({
+        ...(filePath && { file: filePath }),
+        path: `mcpServers.${name}`,
+        message: `MCP server "${name}": ${message}`,
+        mcpErrorMetadata: { scope, serverName: name, severity: 'warning' },
+      })
+      const result = McpServerConfigSchema().safeParse(entry)
+      if (!result.success) {
+        if (entry && typeof entry === 'object' && 'url' in entry && !('type' in entry)) {
+          warn('URL without a type. Add "type": "http" (or "sse" / "ws").')
+        } else {
+          warn('Skipped invalid configuration. Check command, args and transport type.')
+        }
+        continue
+      }
+      const server = result.data
+      if (server.type === 'sdk') {
+        warn('Skipped type "sdk". Only an SDK host can register an in-process server.')
+        continue
+      }
+      const field = 'command' in server ? 'command' : 'url'
+      const value = 'command' in server ? server.command : server.url
+      if (value.trim() !== value) warn(`Leading or trailing whitespace in: ${field}`)
+      servers[name] = server
+    }
+    document = { mcpServers: servers }
+  }
+  const schemaResult = McpJsonConfigSchema().safeParse(document)
   if (!schemaResult.success) {
     return {
       config: null,
@@ -993,7 +1027,6 @@ export function parseMcpConfig(params: {
   }
 
   // Validate each server and expand variables if requested
-  const errors: ValidationError[] = []
   const validatedServers: Record<string, McpServerConfig> = {}
 
   for (const [name, config] of Object.entries(schemaResult.data.mcpServers)) {
