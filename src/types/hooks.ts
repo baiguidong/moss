@@ -97,6 +97,10 @@ export const syncHookResponseSchema = lazySchema(() =>
           additionalContext: z.string().optional(),
         }),
         z.object({
+          hookEventName: z.enum(['Stop', 'SubagentStop']),
+          additionalContext: z.string().optional(),
+        }),
+        z.object({
           hookEventName: z.literal('PostToolUse'),
           additionalContext: z.string().optional(),
           updatedToolOutput: z

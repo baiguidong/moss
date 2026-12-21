@@ -258,6 +258,20 @@ export async function* handleStopHooks(
           }
         }
       }
+      if (result.additionalContexts?.length) {
+        const event = toolUseContext.agentId ? 'SubagentStop' : 'Stop'
+        const feedback = createAttachmentMessage({
+          type: 'hook_additional_context',
+          content: result.additionalContexts,
+          hookName: event,
+          hookEvent: event,
+          toolUseID: stopHookToolUseID,
+        })
+        // Continue through the bounded Stop loop without reporting an error.
+        blockingErrors.push(feedback)
+        yield feedback
+        hasOutput = true
+      }
       if (result.blockingError) {
         const userMessage = createUserMessage({
           content: getStopHookMessage(result.blockingError),

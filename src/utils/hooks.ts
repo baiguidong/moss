@@ -709,6 +709,8 @@ function processHookJSONOutput({
         result.additionalContext = json.hookSpecificOutput.additionalContext
         break
       case 'SubagentStart':
+      case 'Stop':
+      case 'SubagentStop':
         result.additionalContext = json.hookSpecificOutput.additionalContext
         break
       case 'PostToolUse':

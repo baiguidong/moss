@@ -907,6 +907,10 @@ export const SyncHookJSONOutputSchema = lazySchema(() =>
         SessionStartHookSpecificOutputSchema(),
         SetupHookSpecificOutputSchema(),
         SubagentStartHookSpecificOutputSchema(),
+        z.object({
+          hookEventName: z.enum(['Stop', 'SubagentStop']),
+          additionalContext: z.string().optional(),
+        }),
         PostToolUseHookSpecificOutputSchema(),
         PostToolUseFailureHookSpecificOutputSchema(),
         PermissionDeniedHookSpecificOutputSchema(),
