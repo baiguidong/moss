@@ -1541,6 +1541,17 @@ export async function ensureConnectedClient(
     return client
   }
 
+  // A cached permission prompt can outlive the server removed by mcp_toggle.
+  // Never acquire a new connection for it, including while the old one closes.
+  if (
+    isMcpServerDisabled(client.name) &&
+    !connectionPool.isConnected(getServerCacheKey(client.name, client.config))
+  ) {
+    throw new TelemetrySafeError_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS(
+      `MCP server "${client.name}" is disabled — re-enable it via /mcp to use its tools`,
+      'MCP server disabled',
+    )
+  }
   const connectedClient = await connectToServer(client.name, client.config)
   if (connectedClient.type !== 'connected') {
     throw new TelemetrySafeError_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS(

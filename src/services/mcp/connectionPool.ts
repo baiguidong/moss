@@ -24,6 +24,10 @@ export class McpConnectionPool<T extends Resource> {
 
   stats() { return { connections: this.live, starting: this.starting, queued: this.queue.length, entries: this.entries.size } }
   has(key: string) { return this.entries.has(key) }
+  isConnected(key: string) {
+    const entry = this.entries.get(key)
+    return entry?.resource?.type === 'connected' && !entry.closing
+  }
   get(key: string) { return this.entries.get(key)?.promise }
 
   ownerStats(ownerId: string) {

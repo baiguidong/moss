@@ -5,6 +5,7 @@ import path from 'node:path'
 import { asSessionId } from '../../types/ids'
 import { runWithSessionIdContext } from '../../utils/sessionIdContext'
 import { runWithCwdOverride } from '../../utils/cwd'
+import { getCurrentProjectConfig } from '../../utils/config'
 import { connectToServer, clearServerCache, releaseMcpLifetime, releaseMcpServers, getMcpRuntimeStats, prefetchAllMcpResources, ensureConnectedClient, fetchToolsForClient, refreshMcpToolCatalog, getMcpToolCatalogState } from './client'
 import { CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js'
 import type { ConnectedMCPServer, ScopedMcpServerConfig } from './types'
@@ -28,6 +29,36 @@ async function call(client: ConnectedMCPServer, name: string, args: Record<strin
   const result = await connected.client.request({ method: 'tools/call', params: { name, arguments: args } }, CallToolResultSchema)
   return JSON.parse((result.content[0] as { text: string }).text)
 }
+
+test('a cached tool cannot restart a disabled server after disconnect', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'moss-mcp-disabled-'))
+  const log = path.join(root, 'pids')
+  const config: ScopedMcpServerConfig = { command: 'node', args: [fixture], env: { MCP_TEST_PID_LOG: log }, scope: 'local' }
+  const owner = session(root)
+  try {
+    await owner.run(async () => {
+      const project = getCurrentProjectConfig()
+      const previous = project.disabledMcpServers
+      try {
+        const client = await connectToServer('fixture', config) as ConnectedMCPServer
+        project.disabledMcpServers = ['fixture']
+        expect(await ensureConnectedClient(client)).toBe(client)
+        await clearServerCache('fixture', config)
+        await expect(ensureConnectedClient(client)).rejects.toThrow('is disabled')
+        expect((await readFile(log, 'utf8')).trim().split('\n')).toHaveLength(1)
+        project.disabledMcpServers = []
+        expect((await ensureConnectedClient(client)).type).toBe('connected')
+        expect((await readFile(log, 'utf8')).trim().split('\n')).toHaveLength(2)
+      } finally {
+        if (previous === undefined) delete project.disabledMcpServers
+        else project.disabledMcpServers = previous
+      }
+    })
+  } finally {
+    await owner.dispose()
+    await rm(root, { recursive: true, force: true })
+  }
+})
 
 test('cached startup defers MCP launch, and first actual use refreshes the catalog once per connection', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'moss-mcp-live-catalog-'))
