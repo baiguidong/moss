@@ -1,0 +1,2651 @@
+{
+  "ccSpace": {
+    "evidence_id": "ev_194662273d8a3c18a46586ea35736f4047ccfd9dadd7df7b90d111f796c232b9",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "prefix",
+        "command": "echo word OK137",
+        "rule": "echo word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "prefixSpaces",
+        "command": "echo   word   OK137",
+        "rule": "echo word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "prefixTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "echo word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "prefixOther",
+        "command": "echo wordz OK137",
+        "rule": "echo word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "wildcard",
+        "command": "echo word OK137",
+        "rule": "echo word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "wildcardSpaces",
+        "command": "echo   word   OK137",
+        "rule": "echo word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "wildcardTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "echo word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "wildcardOther",
+        "command": "echo wordz OK137",
+        "rule": "echo word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "wildcardQuote",
+        "command": "echo \"word   X\" OK137",
+        "rule": "echo \"word X\" *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "pattern",
+        "command": "echo word OK137",
+        "rule": "echo   word   *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "exact",
+        "command": "echo word OK137",
+        "rule": "echo word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "exactSpaces",
+        "command": "echo   word   OK137",
+        "rule": "echo word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "exactTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "echo word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      }
+    ]
+  },
+  "ccMore": {
+    "evidence_id": "ev_d7bd096c9f97358022ffc23d5173b72721931dc883463ed4abab7cecccb0e606",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "prefixAllowSpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "prefixAllowTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "node ./local.cjs word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "wildcardAllowSpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "wildcardAllowTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "node ./local.cjs word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "wildcardAllowOther",
+        "command": "echo wordz OK137",
+        "rule": "node ./local.cjs word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "patternAllow",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word   *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "paddedAllow",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "patternAsk",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word   *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "paddedAsk",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "wildcardAskQuote",
+        "command": "echo \"word   X\" OK137",
+        "rule": "node ./local.cjs \"word X\" *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "wildcardAllowQuote",
+        "command": "echo \"word   X\" OK137",
+        "rule": "node ./local.cjs \"word X\" *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "exactAllowSpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "paddedDeny",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      }
+    ]
+  },
+  "ccExact": {
+    "evidence_id": "ev_36c03823a2f2317a9a53b39343f12aa4b62fbba4cdca55b35f6eb8feb3067d76",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "preciseAllow",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word   OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "preciseAllowSpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs   word   OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "preciseDeny",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word   OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "exactAllow",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "exactAllowSpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "exactAllowTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "exactAllowCompound",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "exactAllowSpacesCompound",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "exactDenySpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "exactDenyTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      }
+    ]
+  },
+  "oldSpace": {
+    "evidence_id": "ev_6c3338d28aeef7836a68e188ac81ac22c8085e1b4dc33c42b40f6a249899c7f6",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "prefix",
+        "command": "echo word OK137",
+        "rule": "echo word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "prefixSpaces",
+        "command": "echo   word   OK137",
+        "rule": "echo word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "prefixTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "echo word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "prefixOther",
+        "command": "echo wordz OK137",
+        "rule": "echo word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "wildcard",
+        "command": "echo word OK137",
+        "rule": "echo word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "wildcardSpaces",
+        "command": "echo   word   OK137",
+        "rule": "echo word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "wildcardTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "echo word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "wildcardOther",
+        "command": "echo wordz OK137",
+        "rule": "echo word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "wildcardQuote",
+        "command": "echo \"word   X\" OK137",
+        "rule": "echo \"word X\" *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "pattern",
+        "command": "echo word OK137",
+        "rule": "echo   word   *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "exact",
+        "command": "echo word OK137",
+        "rule": "echo word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "exactSpaces",
+        "command": "echo   word   OK137",
+        "rule": "echo word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "exactTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "echo word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      }
+    ]
+  },
+  "oldMore": {
+    "evidence_id": "ev_b152cb5146432a66fa596feaf8d0ac9a24a525b757a4f8a845d3999ccd183ba0",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "prefixAllowSpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "prefixAllowTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "node ./local.cjs word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "wildcardAllowSpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "wildcardAllowTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "node ./local.cjs word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "wildcardAllowOther",
+        "command": "echo wordz OK137",
+        "rule": "node ./local.cjs word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "patternAllow",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word   *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "paddedAllow",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "patternAsk",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word   *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "paddedAsk",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "wildcardAskQuote",
+        "command": "echo \"word   X\" OK137",
+        "rule": "node ./local.cjs \"word X\" *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "wildcardAllowQuote",
+        "command": "echo \"word   X\" OK137",
+        "rule": "node ./local.cjs \"word X\" *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "exactAllowSpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "paddedDeny",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      }
+    ]
+  },
+  "oldExact": {
+    "evidence_id": "ev_f29cd112d1298d2c57b58a1c95b7f4b4f4b2dc905963ee199da0ce7b604b754d",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "preciseAllow",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word   OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "preciseAllowSpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs   word   OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "preciseDeny",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word   OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "exactAllow",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "exactAllowSpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "exactAllowTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "exactAllowCompound",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "exactAllowSpacesCompound",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "exactDenySpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "exactDenyTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      }
+    ]
+  },
+  "firstExact": {
+    "evidence_id": "ev_8ac1c3d56ef7eb53fdf2062120eb9bedf7fe38f35985ace4e2d888e050c36629",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "preciseAllow",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word   OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "preciseAllowSpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs   word   OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "preciseDeny",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word   OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "exactAllow",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "exactAllowSpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "exactAllowTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "exactAllowCompound",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "exactAllowSpacesCompound",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "exactDenySpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "exactDenyTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      }
+    ]
+  },
+  "ccEdges": {
+    "evidence_id": "ev_05aa02197ee9374c9979202bb3ee1744a9ee2747706d211ab0167c0e5f6119df",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "exactAllowOut",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "redirect"
+      },
+      {
+        "kind": "exactAllowSpacesOut",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "redirect"
+      },
+      {
+        "kind": "exactAllowQuoted",
+        "command": "echo \"word   X\" OK137",
+        "rule": "node ./local.cjs \"word\" OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "exactAllowQuotedCompound",
+        "command": "echo \"word   X\" OK137",
+        "rule": "node ./local.cjs \"word\" OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "exactDenySpacesOut",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      }
+    ]
+  },
+  "firstEdges": {
+    "evidence_id": "ev_0bb5baad5709ce611c18225178a13f83eb47ae48aef17637b555be152c72aefe",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "exactAllowOut",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "redirect"
+      },
+      {
+        "kind": "exactAllowSpacesOut",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "redirect"
+      },
+      {
+        "kind": "exactAllowQuoted",
+        "command": "echo \"word   X\" OK137",
+        "rule": "node ./local.cjs \"word\" OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "exactAllowQuotedCompound",
+        "command": "echo \"word   X\" OK137",
+        "rule": "node ./local.cjs \"word\" OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "exactDenySpacesOut",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      }
+    ]
+  },
+  "finalSpace": {
+    "evidence_id": "ev_6581bd5b29f76930783d9aa632fba26fe45a461fa6d686f7cf4eeb9d6fc98dd7",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "prefix",
+        "command": "echo word OK137",
+        "rule": "echo word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "prefixSpaces",
+        "command": "echo   word   OK137",
+        "rule": "echo word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "prefixTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "echo word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "prefixOther",
+        "command": "echo wordz OK137",
+        "rule": "echo word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "wildcard",
+        "command": "echo word OK137",
+        "rule": "echo word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "wildcardSpaces",
+        "command": "echo   word   OK137",
+        "rule": "echo word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "wildcardTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "echo word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "wildcardOther",
+        "command": "echo wordz OK137",
+        "rule": "echo word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "wildcardQuote",
+        "command": "echo \"word   X\" OK137",
+        "rule": "echo \"word X\" *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "pattern",
+        "command": "echo word OK137",
+        "rule": "echo   word   *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "exact",
+        "command": "echo word OK137",
+        "rule": "echo word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "exactSpaces",
+        "command": "echo   word   OK137",
+        "rule": "echo word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "exactTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "echo word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      }
+    ]
+  },
+  "finalMore": {
+    "evidence_id": "ev_6e1a8fa88f7f0b3cc0d893385f71ae86c4582f4cdcb553a5c1ee3ef5bfc838ab",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "prefixAllowSpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "prefixAllowTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "node ./local.cjs word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "wildcardAllowSpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "wildcardAllowTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "node ./local.cjs word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "wildcardAllowOther",
+        "command": "echo wordz OK137",
+        "rule": "node ./local.cjs word *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "patternAllow",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word   *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "paddedAllow",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "patternAsk",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word   *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "paddedAsk",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "wildcardAskQuote",
+        "command": "echo \"word   X\" OK137",
+        "rule": "node ./local.cjs \"word X\" *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "wildcardAllowQuote",
+        "command": "echo \"word   X\" OK137",
+        "rule": "node ./local.cjs \"word X\" *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "exactAllowSpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "paddedDeny",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      }
+    ]
+  },
+  "finalExact": {
+    "evidence_id": "ev_c5c46c2770c4c50a9aea1e66840d6f99df4fa6602a403e4cac3dc99e895e075f",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "preciseAllow",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word   OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "preciseAllowSpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs   word   OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "preciseDeny",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word   OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "exactAllow",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "exactAllowSpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "exactAllowTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "exactAllowCompound",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "exactAllowSpacesCompound",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "ask"
+      },
+      {
+        "kind": "exactDenySpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "exactDenyTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "code": 0,
+        "reply": "deny"
+      }
+    ]
+  },
+  "exactCDP": {
+    "cases": [
+      {
+        "kind": "exactAllowSpaces",
+        "command": "echo   word   OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "reply": "user deny",
+        "ui": {
+          "prompted": true,
+          "visible": "CDP137_DONE"
+        }
+      },
+      {
+        "kind": "exactAllow",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "reply": "output",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP137_READ"
+        }
+      },
+      {
+        "kind": "exactDenyTabs",
+        "command": "echo\tword\tOK137",
+        "rule": "node ./local.cjs word OK137",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "reply": "deny",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP137_DENIED"
+        }
+      }
+    ]
+  },
+  "finalCDP": {
+    "cases": [
+      {
+        "kind": "patternAllow",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word   *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "reply": "output",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP137_READ"
+        }
+      },
+      {
+        "kind": "paddedDeny",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word:*",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "reply": "deny",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP137_DENIED"
+        }
+      },
+      {
+        "kind": "patternAsk",
+        "command": "echo word OK137",
+        "rule": "node ./local.cjs   word   *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "OK137",
+        "reply": "user deny",
+        "ui": {
+          "prompted": true,
+          "visible": "CDP137_DONE"
+        }
+      },
+      {
+        "kind": "wildcardAllowQuote",
+        "command": "echo \"word   X\" OK137",
+        "rule": "node ./local.cjs \"word X\" *",
+        "patterns": [
+          "echo word:*",
+          "echo word *",
+          "echo   word   *",
+          "echo word OK137",
+          null
+        ],
+        "hits": [
+          4
+        ],
+        "effect": "RAN",
+        "reply": "output",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP137_READ"
+        }
+      }
+    ]
+  }
+}
