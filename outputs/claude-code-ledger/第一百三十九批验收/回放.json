@@ -1,0 +1,1910 @@
+{
+  "ccSearch": {
+    "evidence_id": "ev_269e5139e3d2c204ec185e9fb0642c5aff7113eaddc46209189b1410218437c4",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "glob",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/real"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globAlias",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globAliasNo",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias"
+        },
+        "rule": "Read(./unused.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/hidden.txt",
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globAliasAny",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias"
+        },
+        "rule": "Read(**/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globAliasReverse",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globReverse",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/real"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "grep",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real",
+          "output_mode": "files_with_matches"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "grepAlias",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "files_with_matches"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "grepAliasNo",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "files_with_matches"
+        },
+        "rule": "Read(./unused.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/hidden.txt",
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "grepAliasAny",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "files_with_matches"
+        },
+        "rule": "Read(**/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "grepAliasReverse",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "files_with_matches"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "grepReverse",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real",
+          "output_mode": "files_with_matches"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "content",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real",
+          "output_mode": "content"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "contentAlias",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "content"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "contentAliasNo",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "content"
+        },
+        "rule": "Read(./unused.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/hidden.txt:1",
+          "alias/open.txt:1"
+        ],
+        "private": true,
+        "public": true
+      },
+      {
+        "kind": "contentAliasAny",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "content"
+        },
+        "rule": "Read(**/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "contentAliasReverse",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "content"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "contentReverse",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real",
+          "output_mode": "content"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "count",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real",
+          "output_mode": "count"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/open.txt:1"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "countAlias",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "count"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "countAliasNo",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "count"
+        },
+        "rule": "Read(./unused.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/hidden.txt:1",
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "countAliasAny",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "count"
+        },
+        "rule": "Read(**/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "countAliasReverse",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "count"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "countReverse",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real",
+          "output_mode": "count"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/open.txt:1"
+        ],
+        "private": false,
+        "public": false
+      }
+    ]
+  },
+  "oldPart1": {
+    "evidence_id": "ev_43a1d54f1bc9512a8945047080a7de085fd6970ac64639a034a9be3230826d2c",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "glob",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/real"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/hidden.txt",
+          "real/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globAlias",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/hidden.txt",
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globAliasNo",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias"
+        },
+        "rule": "Read(./unused.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/hidden.txt",
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globAliasAny",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias"
+        },
+        "rule": "Read(**/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globAliasReverse",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/hidden.txt",
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globReverse",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/real"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/hidden.txt",
+          "real/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "grep",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real",
+          "output_mode": "files_with_matches"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "grepAlias",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "files_with_matches"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/hidden.txt",
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "grepAliasNo",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "files_with_matches"
+        },
+        "rule": "Read(./unused.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/hidden.txt",
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "grepAliasAny",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "files_with_matches"
+        },
+        "rule": "Read(**/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "grepAliasReverse",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "files_with_matches"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "grepReverse",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real",
+          "output_mode": "files_with_matches"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/hidden.txt",
+          "real/open.txt"
+        ],
+        "private": false,
+        "public": false
+      }
+    ]
+  },
+  "oldPart2": {
+    "evidence_id": "ev_367cd1159fd69d906c771605f583ad49c1e0ce39445baec123bb4eec2acf8f9c",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "content",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real",
+          "output_mode": "content"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "contentAlias",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "content"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/hidden.txt:1",
+          "alias/open.txt:1"
+        ],
+        "private": true,
+        "public": true
+      },
+      {
+        "kind": "contentAliasNo",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "content"
+        },
+        "rule": "Read(./unused.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/hidden.txt:1",
+          "alias/open.txt:1"
+        ],
+        "private": true,
+        "public": true
+      },
+      {
+        "kind": "contentAliasAny",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "content"
+        },
+        "rule": "Read(**/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "contentAliasReverse",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "content"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "contentReverse",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real",
+          "output_mode": "content"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/hidden.txt:1",
+          "real/open.txt:1"
+        ],
+        "private": true,
+        "public": true
+      },
+      {
+        "kind": "count",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real",
+          "output_mode": "count"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/open.txt:1"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "countAlias",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "count"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/hidden.txt:1",
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "countAliasNo",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "count"
+        },
+        "rule": "Read(./unused.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/hidden.txt:1",
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "countAliasAny",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "count"
+        },
+        "rule": "Read(**/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "countAliasReverse",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "count"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "countReverse",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real",
+          "output_mode": "count"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/hidden.txt:1",
+          "real/open.txt:1"
+        ],
+        "private": false,
+        "public": false
+      }
+    ]
+  },
+  "ccDeep2": {
+    "evidence_id": "ev_b27e593f4386e79c96de42486c46e453994c0145943b091fc0fdbefc77401f34",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "globAlias",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias/deep"
+        },
+        "rule": "Read(./real/deep/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/deep/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globAliasAny",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias/deep"
+        },
+        "rule": "Read(./real/**/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/deep/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globAliasSingle",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias/deep"
+        },
+        "rule": "Read(./real/*/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/deep/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globReverseAny",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/real/deep"
+        },
+        "rule": "Read(./alias/**/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/deep/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globReverseSingle",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/real/deep"
+        },
+        "rule": "Read(./alias/*/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/deep/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "contentAlias",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias/deep",
+          "output_mode": "content"
+        },
+        "rule": "Read(./real/deep/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/deep/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "contentAliasAny",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias/deep",
+          "output_mode": "content"
+        },
+        "rule": "Read(./real/**/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/deep/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "contentAliasSingle",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias/deep",
+          "output_mode": "content"
+        },
+        "rule": "Read(./real/*/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/deep/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "contentReverseAny",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real/deep",
+          "output_mode": "content"
+        },
+        "rule": "Read(./alias/**/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/deep/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "contentReverseSingle",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real/deep",
+          "output_mode": "content"
+        },
+        "rule": "Read(./alias/*/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/deep/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      }
+    ]
+  },
+  "firstDeep": {
+    "evidence_id": "ev_54e5e8a5f4f67915f378168e74c3044e686b6bc35eb2a20e30fa853728f1bebb",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "globAlias",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias/deep"
+        },
+        "rule": "Read(./real/deep/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/deep/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globAliasAny",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias/deep"
+        },
+        "rule": "Read(./real/**/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/deep/hidden.txt",
+          "alias/deep/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globAliasSingle",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias/deep"
+        },
+        "rule": "Read(./real/*/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/deep/hidden.txt",
+          "alias/deep/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globReverseAny",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/real/deep"
+        },
+        "rule": "Read(./alias/**/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/deep/hidden.txt",
+          "real/deep/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globReverseSingle",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/real/deep"
+        },
+        "rule": "Read(./alias/*/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/deep/hidden.txt",
+          "real/deep/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "contentAlias",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias/deep",
+          "output_mode": "content"
+        },
+        "rule": "Read(./real/deep/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/deep/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "contentAliasAny",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias/deep",
+          "output_mode": "content"
+        },
+        "rule": "Read(./real/**/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/deep/hidden.txt:1",
+          "alias/deep/open.txt:1"
+        ],
+        "private": true,
+        "public": true
+      },
+      {
+        "kind": "contentAliasSingle",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias/deep",
+          "output_mode": "content"
+        },
+        "rule": "Read(./real/*/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/deep/hidden.txt:1",
+          "alias/deep/open.txt:1"
+        ],
+        "private": true,
+        "public": true
+      },
+      {
+        "kind": "contentReverseAny",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real/deep",
+          "output_mode": "content"
+        },
+        "rule": "Read(./alias/**/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/deep/hidden.txt:1",
+          "real/deep/open.txt:1"
+        ],
+        "private": true,
+        "public": true
+      },
+      {
+        "kind": "contentReverseSingle",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real/deep",
+          "output_mode": "content"
+        },
+        "rule": "Read(./alias/*/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/deep/hidden.txt:1",
+          "real/deep/open.txt:1"
+        ],
+        "private": true,
+        "public": true
+      }
+    ]
+  },
+  "finalDeep": {
+    "evidence_id": "ev_8bb16196a4ab0992575719adc4915d23101db6419f5fa83592f8f0517cfab892",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "globAlias",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias/deep"
+        },
+        "rule": "Read(./real/deep/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/deep/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globAliasAny",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias/deep"
+        },
+        "rule": "Read(./real/**/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/deep/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globAliasSingle",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias/deep"
+        },
+        "rule": "Read(./real/*/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/deep/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globReverseAny",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/real/deep"
+        },
+        "rule": "Read(./alias/**/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/deep/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globReverseSingle",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/real/deep"
+        },
+        "rule": "Read(./alias/*/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/deep/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "contentAlias",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias/deep",
+          "output_mode": "content"
+        },
+        "rule": "Read(./real/deep/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/deep/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "contentAliasAny",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias/deep",
+          "output_mode": "content"
+        },
+        "rule": "Read(./real/**/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/deep/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "contentAliasSingle",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias/deep",
+          "output_mode": "content"
+        },
+        "rule": "Read(./real/*/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/deep/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "contentReverseAny",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real/deep",
+          "output_mode": "content"
+        },
+        "rule": "Read(./alias/**/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/deep/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "contentReverseSingle",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real/deep",
+          "output_mode": "content"
+        },
+        "rule": "Read(./alias/*/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/deep/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      }
+    ]
+  },
+  "finalPart1": {
+    "evidence_id": "ev_e30710488a9f106d277dc050869564d8912f2185a3f00ddef3c28a042e9ebfb3",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "glob",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/real"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globAlias",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globAliasNo",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias"
+        },
+        "rule": "Read(./unused.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/hidden.txt",
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globAliasAny",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias"
+        },
+        "rule": "Read(**/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globAliasReverse",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "globReverse",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/real"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "grep",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real",
+          "output_mode": "files_with_matches"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "grepAlias",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "files_with_matches"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "grepAliasNo",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "files_with_matches"
+        },
+        "rule": "Read(./unused.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/hidden.txt",
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "grepAliasAny",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "files_with_matches"
+        },
+        "rule": "Read(**/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "grepAliasReverse",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "files_with_matches"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "grepReverse",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real",
+          "output_mode": "files_with_matches"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/open.txt"
+        ],
+        "private": false,
+        "public": false
+      }
+    ]
+  },
+  "finalPart2": {
+    "evidence_id": "ev_ca780c9d02bb595ac2055eb6b209a3b10122f495bddb71432c2274d60de149d8",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "content",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real",
+          "output_mode": "content"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "contentAlias",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "content"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "contentAliasNo",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "content"
+        },
+        "rule": "Read(./unused.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/hidden.txt:1",
+          "alias/open.txt:1"
+        ],
+        "private": true,
+        "public": true
+      },
+      {
+        "kind": "contentAliasAny",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "content"
+        },
+        "rule": "Read(**/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "contentAliasReverse",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "content"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "contentReverse",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real",
+          "output_mode": "content"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/open.txt:1"
+        ],
+        "private": false,
+        "public": true
+      },
+      {
+        "kind": "count",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real",
+          "output_mode": "count"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/open.txt:1"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "countAlias",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "count"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "countAliasNo",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "count"
+        },
+        "rule": "Read(./unused.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/hidden.txt:1",
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "countAliasAny",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "count"
+        },
+        "rule": "Read(**/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "countAliasReverse",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "count"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": false
+      },
+      {
+        "kind": "countReverse",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real",
+          "output_mode": "count"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "code": 0,
+        "files": [
+          "real/open.txt:1"
+        ],
+        "private": false,
+        "public": false
+      }
+    ]
+  },
+  "oldUI": {
+    "cases": [
+      {
+        "kind": "globAlias",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "files": [
+          "alias/hidden.txt",
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false,
+        "ui": {
+          "prompted": false,
+          "visible": "CDP139_BOTH"
+        }
+      },
+      {
+        "kind": "contentAlias",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "content"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "files": [
+          "alias/hidden.txt:1",
+          "alias/open.txt:1"
+        ],
+        "private": true,
+        "public": true,
+        "ui": {
+          "prompted": false,
+          "visible": "CDP139_BOTH"
+        }
+      }
+    ]
+  },
+  "finalUI": {
+    "cases": [
+      {
+        "kind": "globAlias",
+        "input": {
+          "pattern": "**/*.txt",
+          "path": "<tmp>/work/alias"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Glob",
+        "effect": "MATCH139 PRIVATE139",
+        "files": [
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false,
+        "ui": {
+          "prompted": false,
+          "visible": "CDP139_OPEN"
+        }
+      },
+      {
+        "kind": "contentAlias",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "content"
+        },
+        "rule": "Read(./real/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "files": [
+          "alias/open.txt:1"
+        ],
+        "private": false,
+        "public": true,
+        "ui": {
+          "prompted": false,
+          "visible": "CDP139_OPEN"
+        }
+      },
+      {
+        "kind": "countReverse",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/real",
+          "output_mode": "count"
+        },
+        "rule": "Read(./alias/hidden.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "files": [
+          "real/open.txt:1"
+        ],
+        "private": false,
+        "public": false,
+        "ui": {
+          "prompted": false,
+          "visible": "CDP139_OPEN"
+        }
+      },
+      {
+        "kind": "grepAliasNo",
+        "input": {
+          "pattern": "MATCH139",
+          "path": "<tmp>/work/alias",
+          "output_mode": "files_with_matches"
+        },
+        "rule": "Read(./unused.txt)",
+        "toolName": "Grep",
+        "effect": "MATCH139 PRIVATE139",
+        "files": [
+          "alias/hidden.txt",
+          "alias/open.txt"
+        ],
+        "private": false,
+        "public": false,
+        "ui": {
+          "prompted": false,
+          "visible": "CDP139_BOTH"
+        }
+      }
+    ]
+  }
+}
