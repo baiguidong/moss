@@ -16,6 +16,7 @@ import { escapeXml } from '../../utils/xml.js';
 import { backgroundAgentTask, isLocalAgentTask } from '../LocalAgentTask/LocalAgentTask.js';
 import { isMainSessionTask } from '../LocalMainSessionTask.js';
 import { isLocalShellTask, type LocalShellTaskState } from './guards.js';
+import { shellCompletion } from './completion.js';
 import { killTask } from './killShellTasks.js';
 
 /** Prefix that identifies a LocalShellTask summary to the UI collapse transform. */
@@ -101,7 +102,7 @@ The command is likely blocked on an interactive prompt. Kill this task and re-ru
     clearInterval(timer);
   };
 }
-function enqueueShellNotification(taskId: string, description: string, status: 'completed' | 'failed' | 'killed', exitCode: number | undefined, setAppState: SetAppState, toolUseId?: string, agentId?: AgentId): void {
+function enqueueShellNotification(taskId: string, description: string, status: 'completed' | 'failed' | 'killed', exitCode: number | undefined, setAppState: SetAppState, toolUseId?: string, agentId?: AgentId, reason?: string): void {
   // Atomically check and set notified flag to prevent duplicate notifications.
   // If the task was already marked as notified (e.g., by TaskStopTool), skip
   // enqueueing to avoid sending redundant messages to the model.
@@ -127,7 +128,7 @@ function enqueueShellNotification(taskId: string, description: string, status: '
   let summary: string;
   switch (status) {
     case 'completed':
-      summary = `${BACKGROUND_BASH_SUMMARY_PREFIX}"${description}" completed${exitCode !== undefined ? ` (exit code ${exitCode})` : ''}`;
+      summary = `${BACKGROUND_BASH_SUMMARY_PREFIX}"${description}" completed${exitCode !== undefined ? ` (exit code ${exitCode}${reason ? `: ${reason}` : ''})` : ''}`;
       break;
     case 'failed':
       summary = `${BACKGROUND_BASH_SUMMARY_PREFIX}"${description}" failed${exitCode !== undefined ? ` with exit code ${exitCode}` : ''}`;
@@ -204,6 +205,7 @@ export async function spawnShellTask(input: LocalShellSpawnInput & {
   void shellCommand.result.then(async result => {
     cancelStallWatchdog();
     await flushAndCleanup(shellCommand);
+    const completion = shellCompletion(command, result);
     let wasKilled = false;
     updateTaskState<LocalShellTaskState>(taskId, setAppState, task => {
       if (task.status === 'killed') {
@@ -212,7 +214,7 @@ export async function spawnShellTask(input: LocalShellSpawnInput & {
       }
       return {
         ...task,
-        status: result.code === 0 ? 'completed' : 'failed',
+        status: completion.status,
         result: {
           code: result.code,
           interrupted: result.interrupted
@@ -222,7 +224,7 @@ export async function spawnShellTask(input: LocalShellSpawnInput & {
         endTime: Date.now()
       };
     });
-    enqueueShellNotification(taskId, description, wasKilled ? 'killed' : result.code === 0 ? 'completed' : 'failed', result.code, setAppState, toolUseId, agentId);
+    enqueueShellNotification(taskId, description, wasKilled ? 'killed' : completion.status, result.code, setAppState, toolUseId, agentId, completion.reason);
     void evictTaskOutput(taskId);
   });
   return {
@@ -312,6 +314,7 @@ function backgroundTask(taskId: string, getAppState: () => AppState, setAppState
   void shellCommand.result.then(async result => {
     cancelStallWatchdog();
     await flushAndCleanup(shellCommand);
+    const completion = shellCompletion(task.command, result);
     let wasKilled = false;
     let cleanupFn: (() => void) | undefined;
     updateTaskState<LocalShellTaskState>(taskId, setAppState, t => {
@@ -324,7 +327,7 @@ function backgroundTask(taskId: string, getAppState: () => AppState, setAppState
       cleanupFn = t.unregisterCleanup;
       return {
         ...t,
-        status: result.code === 0 ? 'completed' : 'failed',
+        status: completion.status,
         result: {
           code: result.code,
           interrupted: result.interrupted
@@ -340,8 +343,8 @@ function backgroundTask(taskId: string, getAppState: () => AppState, setAppState
     if (wasKilled) {
       enqueueShellNotification(taskId, description, 'killed', result.code, setAppState, toolUseId, agentId);
     } else {
-      const finalStatus = result.code === 0 ? 'completed' : 'failed';
-      enqueueShellNotification(taskId, description, finalStatus, result.code, setAppState, toolUseId, agentId);
+      const finalStatus = completion.status;
+      enqueueShellNotification(taskId, description, finalStatus, result.code, setAppState, toolUseId, agentId, completion.reason);
     }
     void evictTaskOutput(taskId);
   });
@@ -403,12 +406,14 @@ export function backgroundExistingForegroundTask(taskId: string, shellCommand: S
     return false;
   }
   let agentId: AgentId | undefined;
+  let command = '';
   setAppState(prev => {
     const prevTask = prev.tasks[taskId];
     if (!isLocalShellTask(prevTask) || prevTask.isBackgrounded) {
       return prev;
     }
     agentId = prevTask.agentId;
+    command = prevTask.command;
     return {
       ...prev,
       tasks: {
@@ -427,6 +432,7 @@ export function backgroundExistingForegroundTask(taskId: string, shellCommand: S
   void shellCommand.result.then(async result => {
     cancelStallWatchdog();
     await flushAndCleanup(shellCommand);
+    const completion = shellCompletion(command, result);
     let wasKilled = false;
     let cleanupFn: (() => void) | undefined;
     updateTaskState<LocalShellTaskState>(taskId, setAppState, t => {
@@ -437,7 +443,7 @@ export function backgroundExistingForegroundTask(taskId: string, shellCommand: S
       cleanupFn = t.unregisterCleanup;
       return {
         ...t,
-        status: result.code === 0 ? 'completed' : 'failed',
+        status: completion.status,
         result: {
           code: result.code,
           interrupted: result.interrupted
@@ -448,8 +454,8 @@ export function backgroundExistingForegroundTask(taskId: string, shellCommand: S
       };
     });
     cleanupFn?.();
-    const finalStatus = wasKilled ? 'killed' : result.code === 0 ? 'completed' : 'failed';
-    enqueueShellNotification(taskId, description, finalStatus, result.code, setAppState, toolUseId, undefined, agentId);
+    const finalStatus = wasKilled ? 'killed' : completion.status;
+    enqueueShellNotification(taskId, description, finalStatus, result.code, setAppState, toolUseId, undefined, agentId, completion.reason);
     void evictTaskOutput(taskId);
   });
   return true;
