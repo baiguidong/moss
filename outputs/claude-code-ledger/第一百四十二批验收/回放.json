@@ -1,0 +1,397 @@
+{
+  "ccSelf": {
+    "evidence_id": "ev_303287892e26b5ffbd3304f91b8d5efe4b0c91c0df2478cbb32b7f4bf385ad56",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "grep",
+        "command": "grep missing fixture",
+        "code": 0,
+        "reply": "Bash completed with no output",
+        "error": false
+      },
+      {
+        "kind": "diff",
+        "command": "diff fixture other",
+        "code": 0,
+        "reply": "1c1",
+        "error": false
+      },
+      {
+        "kind": "killGrep",
+        "command": "kill -KILL $$; grep missing fixture",
+        "code": 0,
+        "reply": "Exit code 1",
+        "error": true
+      },
+      {
+        "kind": "killDiff",
+        "command": "kill -KILL $$; diff fixture other",
+        "code": 0,
+        "reply": "Exit code 1",
+        "error": true
+      },
+      {
+        "kind": "termGrep",
+        "command": "kill -TERM $$; grep missing fixture",
+        "code": 0,
+        "reply": "Exit code 144",
+        "error": true
+      },
+      {
+        "kind": "hupDiff",
+        "command": "kill -HUP $$; diff fixture other",
+        "code": 0,
+        "reply": "Bash completed with no output",
+        "error": false
+      },
+      {
+        "kind": "error",
+        "command": "grep OK missing-file",
+        "code": 0,
+        "reply": "Exit code 2",
+        "error": true
+      },
+      {
+        "kind": "exit",
+        "command": "exit 1",
+        "code": 0,
+        "reply": "Exit code 1",
+        "error": true
+      }
+    ]
+  },
+  "oldSelf": {
+    "evidence_id": "ev_d0fa3da166a50df7163b48a4da7101e96aaa619abe46a9394a3fc12ba9606ec6",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "grep",
+        "command": "grep missing fixture",
+        "code": 0,
+        "reply": "Bash completed with no output",
+        "error": false
+      },
+      {
+        "kind": "diff",
+        "command": "diff fixture other",
+        "code": 0,
+        "reply": "1c1",
+        "error": false
+      },
+      {
+        "kind": "killGrep",
+        "command": "kill -KILL $$; grep missing fixture",
+        "code": null
+      },
+      {
+        "kind": "killDiff",
+        "command": "kill -KILL $$; diff fixture other",
+        "code": 0,
+        "reply": "Bash completed with no output",
+        "error": false
+      },
+      {
+        "kind": "termGrep",
+        "command": "kill -TERM $$; grep missing fixture",
+        "code": 0,
+        "reply": "Exit code 144",
+        "error": true
+      },
+      {
+        "kind": "hupDiff",
+        "command": "kill -HUP $$; diff fixture other",
+        "code": 0,
+        "reply": "Bash completed with no output",
+        "error": false
+      },
+      {
+        "kind": "error",
+        "command": "grep OK missing-file",
+        "code": 0,
+        "reply": "Exit code 2",
+        "error": true
+      },
+      {
+        "kind": "exit",
+        "command": "exit 1",
+        "code": 0,
+        "reply": "Exit code 1",
+        "error": true
+      }
+    ]
+  },
+  "oldRetry": {
+    "evidence_id": "ev_1cba06a5eaee83f00aacb8fa892d30ce477f29b66e377a49ba4050e315a4dfb8",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "killGrep",
+        "command": "kill -KILL $$; grep missing fixture",
+        "code": 0,
+        "reply": "Bash completed with no output",
+        "error": false
+      },
+      {
+        "kind": "killDiff",
+        "command": "kill -KILL $$; diff fixture other",
+        "code": 0,
+        "reply": "Bash completed with no output",
+        "error": false
+      }
+    ]
+  },
+  "ccBg": {
+    "evidence_id": "ev_11a935befeeb5f3c15207f52569ddedc49f3107ef4764f6e25871069038b31a0",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "killGrep",
+        "command": "kill -KILL $$; grep missing fixture",
+        "code": 0,
+        "status": "failed",
+        "summary": "Background command \\\"TASK142\\\" failed with exit code 1"
+      },
+      {
+        "kind": "killDiff",
+        "command": "kill -KILL $$; diff fixture other",
+        "code": 0,
+        "status": "failed",
+        "summary": "Background command \\\"TASK142\\\" failed with exit code 1"
+      },
+      {
+        "kind": "termGrep",
+        "command": "kill -TERM $$; grep missing fixture",
+        "code": 0,
+        "status": "failed",
+        "summary": "Background command \\\"TASK142\\\" failed with exit code 144"
+      },
+      {
+        "kind": "grep",
+        "command": "grep missing fixture",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK142\\\" completed (exit code 1: No matches found)"
+      },
+      {
+        "kind": "diff",
+        "command": "diff fixture other",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK142\\\" completed (exit code 1: Files differ)"
+      }
+    ]
+  },
+  "oldBg": {
+    "evidence_id": "ev_d3487d24e8d5038d3823022f101341b5c87a9c8c1f6ff1fa59f3c2e0fdeb1de4",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "killGrep",
+        "command": "kill -KILL $$; grep missing fixture",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK142\\\" completed (exit code 1: No matches found)"
+      },
+      {
+        "kind": "killDiff",
+        "command": "kill -KILL $$; diff fixture other",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK142\\\" completed (exit code 1: Files differ)"
+      },
+      {
+        "kind": "termGrep",
+        "command": "kill -TERM $$; grep missing fixture",
+        "code": 0,
+        "status": "failed",
+        "summary": "Background command \\\"TASK142\\\" failed with exit code 144"
+      },
+      {
+        "kind": "grep",
+        "command": "grep missing fixture",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK142\\\" completed (exit code 1: No matches found)"
+      },
+      {
+        "kind": "diff",
+        "command": "diff fixture other",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK142\\\" completed (exit code 1: Files differ)"
+      }
+    ]
+  },
+  "newSelf": {
+    "evidence_id": "ev_e29248e9d053de1fbe1c7822fa4d8f29d841652ecc1b7eccd7a6e1707b75dba9",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "grep",
+        "command": "grep missing fixture",
+        "code": 0,
+        "reply": "Bash completed with no output",
+        "error": false
+      },
+      {
+        "kind": "diff",
+        "command": "diff fixture other",
+        "code": 0,
+        "reply": "1c1",
+        "error": false
+      },
+      {
+        "kind": "killGrep",
+        "command": "kill -KILL $$; grep missing fixture",
+        "code": 0,
+        "reply": "Exit code 1",
+        "error": true
+      },
+      {
+        "kind": "killDiff",
+        "command": "kill -KILL $$; diff fixture other",
+        "code": 0,
+        "reply": "Exit code 1",
+        "error": true
+      },
+      {
+        "kind": "termGrep",
+        "command": "kill -TERM $$; grep missing fixture",
+        "code": 0,
+        "reply": "Exit code 144",
+        "error": true
+      },
+      {
+        "kind": "hupDiff",
+        "command": "kill -HUP $$; diff fixture other",
+        "code": 0,
+        "reply": "Bash completed with no output",
+        "error": false
+      },
+      {
+        "kind": "error",
+        "command": "grep OK missing-file",
+        "code": 0,
+        "reply": "Exit code 2",
+        "error": true
+      },
+      {
+        "kind": "exit",
+        "command": "exit 1",
+        "code": 0,
+        "reply": "Exit code 1",
+        "error": true
+      }
+    ]
+  },
+  "newBg": {
+    "evidence_id": "ev_abc758c51b2a72b2b075f913d39ddfa37dbe0aab141146edac18bc3a9bf4d8e0",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "killGrep",
+        "command": "kill -KILL $$; grep missing fixture",
+        "code": 0,
+        "status": "failed",
+        "summary": "Background command \\\"TASK142\\\" failed with exit code 1"
+      },
+      {
+        "kind": "killDiff",
+        "command": "kill -KILL $$; diff fixture other",
+        "code": 0,
+        "status": "failed",
+        "summary": "Background command \\\"TASK142\\\" failed with exit code 1"
+      },
+      {
+        "kind": "termGrep",
+        "command": "kill -TERM $$; grep missing fixture",
+        "code": 0,
+        "status": "failed",
+        "summary": "Background command \\\"TASK142\\\" failed with exit code 144"
+      },
+      {
+        "kind": "grep",
+        "command": "grep missing fixture",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK142\\\" completed (exit code 1: No matches found)"
+      },
+      {
+        "kind": "diff",
+        "command": "diff fixture other",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK142\\\" completed (exit code 1: Files differ)"
+      }
+    ]
+  },
+  "newUI": {
+    "cases": [
+      {
+        "kind": "killGrep",
+        "command": "kill -KILL $$; grep missing fixture",
+        "ui": {
+          "prompted": true,
+          "visible": "CDP142_ERROR"
+        },
+        "reply": "User denied tool permission",
+        "error": true
+      },
+      {
+        "kind": "killDiff",
+        "command": "kill -KILL $$; diff fixture other",
+        "ui": {
+          "prompted": true,
+          "visible": "CDP142_ERROR"
+        },
+        "reply": "User denied tool permission",
+        "error": true
+      },
+      {
+        "kind": "grep",
+        "command": "grep missing fixture",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP142_DONE"
+        },
+        "reply": "Bash completed with no output",
+        "error": false
+      }
+    ]
+  },
+  "runUI": {
+    "cases": [
+      {
+        "kind": "killGrep",
+        "command": "kill -KILL $$; grep missing fixture",
+        "ui": {
+          "prompted": true,
+          "visible": "CDP142_ERROR"
+        },
+        "reply": "Exit code 1",
+        "error": true
+      },
+      {
+        "kind": "killDiff",
+        "command": "kill -KILL $$; diff fixture other",
+        "ui": {
+          "prompted": true,
+          "visible": "CDP142_ERROR"
+        },
+        "reply": "Exit code 1",
+        "error": true
+      },
+      {
+        "kind": "grep",
+        "command": "grep missing fixture",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP142_DONE"
+        },
+        "reply": "Bash completed with no output",
+        "error": false
+      }
+    ]
+  }
+}
