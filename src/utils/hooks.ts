@@ -1344,8 +1344,7 @@ function matchesPattern(matchQuery: string, matcher: string): boolean {
     return true
   }
   // Keep regexes such as Bash{1,2} intact.
-  if (/^[a-zA-Z0-9_ ,|]+$/.test(matcher) ||
-      (matcher.includes(',') && /^[a-zA-Z0-9_ ,|-]+$/.test(matcher))) {
+  if (/^[a-zA-Z0-9_ ,|-]+$/.test(matcher)) {
     return matcher.split(/[,|]/).some(
       name => normalizeLegacyToolName(name.trim()) === matchQuery,
     )

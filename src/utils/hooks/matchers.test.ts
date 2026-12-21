@@ -17,3 +17,15 @@ test('regex hook patterns keep commas, alternations and invalid pattern handling
   expect(matchesPattern('Bash', '^Bash$,Read')).toBe(false)
   expect(matchesPattern('Bash', '[')).toBe(false)
 })
+
+test('hyphenated hook names match exactly unless an explicit regex is used', () => {
+  const tool = 'mcp__local-service__read-file'
+  for (const pattern of ['mcp__local-service', 'read-file', 'Read|read-file', 'read-fi']) {
+    expect(matchesPattern(tool, pattern)).toBe(false)
+  }
+  for (const pattern of [tool, 'Read|' + tool, 'mcp__local-service__.*', 'read-file$']) {
+    expect(matchesPattern(tool, pattern)).toBe(true)
+  }
+  expect(matchesPattern('code-reviewer', 'code-reviewer')).toBe(true)
+  expect(matchesPattern('code-reviewer-other', 'code-reviewer')).toBe(false)
+})
