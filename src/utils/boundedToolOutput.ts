@@ -1,7 +1,10 @@
 import { constants } from 'node:fs'
-import { open, link, unlink } from 'node:fs/promises'
+import { open, link, unlink, lstat } from 'node:fs/promises'
 import { createHash, randomUUID } from 'node:crypto'
 import { MAX_PERSISTED_TOOL_RESULT_BYTES } from '../constants/toolLimits.js'
+import { registerCleanup } from './cleanupRegistry.js'
+
+type SnapshotOptions = { maxBytes?: number; signal?: AbortSignal; cleanupOnExit?: boolean }
 
 /** Keep a UTF-8 prefix without cutting a multi-byte character. */
 export function utf8Prefix(text: string, maxBytes: number): string {
@@ -18,7 +21,7 @@ export class SnapshotMismatchError extends Error {}
 export function persistBoundedOutput(
   filepath: string,
   source: { text: string } | { file: string },
-  options: { maxBytes?: number; signal?: AbortSignal } = {},
+  options: SnapshotOptions = {},
 ) {
   const previous = publications.get(filepath) ?? Promise.resolve()
   const result = previous.catch(() => {}).then(() => writeSnapshot(filepath, source, options))
@@ -31,7 +34,7 @@ export function persistBoundedOutput(
 async function writeSnapshot(
   filepath: string,
   source: { text: string } | { file: string },
-  options: { maxBytes?: number; signal?: AbortSignal } = {},
+  options: SnapshotOptions = {},
 ) {
   const limit = options.maxBytes ?? MAX_PERSISTED_TOOL_RESULT_BYTES
   if (!Number.isSafeInteger(limit) || limit < 0 || limit > MAX_PERSISTED_TOOL_RESULT_BYTES) throw new Error('Invalid tool output storage limit')
@@ -81,6 +84,7 @@ async function writeSnapshot(
         offset = end
       }
     }
+    const owned = options.cleanupOnExit ? await output.stat({ bigint: true }) : undefined
     await output.close(); output = undefined
     options.signal?.throwIfAborted()
     const digest = hash.digest('hex')
@@ -88,6 +92,16 @@ async function writeSnapshot(
       // Atomic publication: readers never see a half-written result. The
       // temporary hard link is removed below, leaving an independent file.
       await link(temp, filepath)
+      // Never claim a reused snapshot or remove a replacement at shutdown.
+      if (owned) {
+        registerCleanup(async () => {
+          const file = await lstat(filepath, { bigint: true }).catch(() => undefined)
+          if (file?.isFile() && file.dev === owned.dev && file.ino === owned.ino &&
+              file.size === owned.size && file.mtimeNs === owned.mtimeNs) {
+            await unlink(filepath).catch(() => {})
+          }
+        })
+      }
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error
       // A replay may reuse only the same complete snapshot, never a symlink,

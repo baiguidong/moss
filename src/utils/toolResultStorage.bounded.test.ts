@@ -3,6 +3,7 @@ import { mkdtemp, rm, readFile, writeFile, stat, symlink, link, readdir, mkdir }
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { persistBoundedOutput } from './boundedToolOutput'
+import { runCleanupFunctions } from './cleanupRegistry'
 import { persistToolResult, buildLargeToolResultMessage, generatePreview, getToolResultPath, processPreMappedToolResultBlock, persistLargeHookOutput } from './toolResultStorage'
 import { getLargeOutputInstructions } from './mcpOutputStorage'
 import { runWithSessionIdContext } from './sessionIdContext'
@@ -13,6 +14,19 @@ async function isolated(run: (root: string) => Promise<void>) {
   try { await runWithSessionIdContext(asSessionId('fixture-session'), root, () => run(root)) }
   finally { await rm(root, { recursive: true, force: true }) }
 }
+test('temporary cleanup leaves reused, edited and replaced files alone', () => isolated(async root => {
+  const files = ['fresh', 'existing', 'modified', 'replaced'].map(name => join(root, name))
+  await writeFile(files[1]!, 'original')
+  for (const path of files) {
+    await persistBoundedOutput(path, { text: 'original' }, { cleanupOnExit: true })
+  }
+  await writeFile(files[2]!, 'changed')
+  await rm(files[3]!)
+  await writeFile(files[3]!, 'replacement')
+  await runCleanupFunctions()
+  expect((await readdir(root)).sort()).toEqual(['existing', 'modified', 'replaced'])
+}))
+
 test('bounded UTF-8 previews and storage preserve characters and disclose truncation', () => isolated(async root => {
   const text = '中文😀'.repeat(8)
   const file = join(root, 'out.txt')

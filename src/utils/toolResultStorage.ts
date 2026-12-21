@@ -10,6 +10,7 @@ import {
   getOriginalCwd,
   getSessionId,
   getSessionEngineDir,
+  isSessionPersistenceDisabled,
 } from '../bootstrap/state.js'
 import {
   BYTES_PER_TOKEN,
@@ -234,7 +235,10 @@ export async function persistToolResult(
   // bounded and atomic; existing files are never silently overwritten.
   let stored
   try {
-    stored = await persistBoundedOutput(filepath, { text: contentStr }, options)
+    stored = await persistBoundedOutput(filepath, { text: contentStr }, {
+      ...options,
+      cleanupOnExit: isSessionPersistenceDisabled(),
+    })
     logForDebugging(
       `Persisted tool result to ${filepath} (${formatFileSize(stored.storedBytes)} saved of ${formatFileSize(originalBytes)})`,
     )
