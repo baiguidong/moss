@@ -24,6 +24,7 @@ import {
 } from '@modelcontextprotocol/sdk/client/sse.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { mcpShellCommand } from './mcpShellCommand.js'
+import { discoveryPages } from './discoveryPages.js'
 import {
   StreamableHTTPClientTransport,
   type StreamableHTTPClientTransportOptions,
@@ -40,7 +41,6 @@ import {
   type ElicitResult,
   ErrorCode,
   type JSONRPCMessage,
-  type ListPromptsResult,
   ListPromptsResultSchema,
   ListResourcesResultSchema,
   ListRootsRequestSchema,
@@ -1890,15 +1890,13 @@ export const fetchResourcesForClient = memoizeWithLRU(
         return []
       }
 
-      const result = await client.client.request(
-        { method: 'resources/list' },
+      const pages = await discoveryPages(cursor => client.client.request(
+        { method: 'resources/list', ...(cursor && { params: { cursor } }) },
         ListResourcesResultSchema,
-      )
-
-      if (!result.resources) return []
+      ))
 
       // Add server name to each resource
-      return result.resources.map(resource => ({
+      return pages.flatMap(page => page.resources).map(resource => ({
         ...resource,
         server: client.name,
       }))
@@ -1924,15 +1922,13 @@ export const fetchCommandsForClient = memoizeWithLRU(
       }
 
       // Request prompts list from client
-      const result = (await client.client.request(
-        { method: 'prompts/list' },
+      const pages = await discoveryPages(cursor => client.client.request(
+        { method: 'prompts/list', ...(cursor && { params: { cursor } }) },
         ListPromptsResultSchema,
-      )) as ListPromptsResult
-
-      if (!result.prompts) return []
+      ))
 
       // Sanitize prompt data from MCP server
-      const promptsToProcess = recursivelySanitizeUnicode(result.prompts)
+      const promptsToProcess = recursivelySanitizeUnicode(pages.flatMap(page => page.prompts))
 
       // Convert MCP prompts to our Command format
       return promptsToProcess.map(prompt => {
