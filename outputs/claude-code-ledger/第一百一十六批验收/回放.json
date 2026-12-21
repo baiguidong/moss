@@ -1,0 +1,5248 @@
+{
+  "client": {
+    "cc": {
+      "evidence_id": "ev_f2865ff8a3d276a229b3af766523d75cc9e6e8801de237f36389d868d00532fc",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cases": {
+        "preExtra": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PreToolUse"
+          ],
+          "files": [
+            "",
+            "",
+            "MARKER"
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            },
+            {
+              "tools": [],
+              "bytes": 36412,
+              "reply": "\"File created successfully at: <tmp>/work/other.txt (file state is current in your context — no need to Read it back)"
+            }
+          ]
+        },
+        "preInvalid": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PreToolUse"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 36485,
+              "reply": "\"PreToolUse hook for Write returned updatedInput that failed schema validation: Write failed due to the following issue:\\nThe required parameter `content` is missing\\nThe tool input from the model was valid; the hook's rewrite of "
+            }
+          ]
+        },
+        "preNested": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PreToolUse"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 36519,
+              "reply": "\"PreToolUse hook for Write returned updatedInput that failed schema validation: Write failed due to the following issue:\\nThe parameter `content` type is expected as `string` but provided as `object`\\nThe tool input from the model"
+            }
+          ]
+        },
+        "preRewrite": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PreToolUse"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 36458,
+              "reply": "\"PreToolUse hook for Write returned updatedInput that the tool refused: File is in a directory that is denied by your permission settings.\\nThe tool input from the model was valid; the hook's rewrite of it was not.\\n\\n<system-remi"
+            }
+          ]
+        },
+        "sdkExtra": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            "MARKER"
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "asked": true,
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            },
+            {
+              "tools": [],
+              "bytes": 36412,
+              "reply": "\"File created successfully at: <tmp>/work/other.txt (file state is current in your context — no need to Read it back)"
+            }
+          ]
+        },
+        "sdkInvalid": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "asked": true,
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 36492,
+              "reply": "\"PermissionRequest hook for Write returned updatedInput that failed schema validation: Write failed due to the following issue:\\nThe required parameter `content` is missing\\nThe tool input from the model was valid; the hook's rewr"
+            }
+          ]
+        },
+        "sdkRewrite": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "asked": true,
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 36465,
+              "reply": "\"PermissionRequest hook for Write returned updatedInput that the tool refused: File is in a directory that is denied by your permission settings.\\nThe tool input from the model was valid; the hook's rewrite of it was not.\\n\\n<syst"
+            }
+          ]
+        },
+        "sdkAllow": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "MARKER",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "asked": true,
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            },
+            {
+              "tools": [],
+              "bytes": 36410,
+              "reply": "\"File created successfully at: <tmp>/work/new.txt (file state is current in your context — no need to Read it back)"
+            }
+          ]
+        },
+        "planPrExtra": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            "MARKER"
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 45391
+            },
+            {
+              "tools": [],
+              "bytes": 45962,
+              "reply": "\"File created successfully at: <tmp>/work/other.txt (file state is current in your context — no need to Read it back)"
+            }
+          ]
+        },
+        "planPrInvalid": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 45389
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 46040,
+              "reply": "\"PermissionRequest hook for Write returned updatedInput that failed schema validation: Write failed due to the following issue:\\nThe required parameter `content` is missing\\nThe tool input from the model was valid; the hook's rewr"
+            }
+          ]
+        },
+        "prAllow": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "MARKER",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            },
+            {
+              "tools": [],
+              "bytes": 36410,
+              "reply": "\"File created successfully at: <tmp>/work/new.txt (file state is current in your context — no need to Read it back)"
+            }
+          ]
+        },
+        "prDenyHook": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 36258,
+              "reply": "\"HOOK_DECLINED"
+            }
+          ]
+        },
+        "prEmpty": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 36402,
+              "reply": "\"Claude requested permissions to write to <tmp>/work/new.txt, but you haven't granted it yet."
+            }
+          ]
+        },
+        "prExit": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 36402,
+              "reply": "\"Claude requested permissions to write to <tmp>/work/new.txt, but you haven't granted it yet."
+            }
+          ]
+        },
+        "prTimeout": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 36402,
+              "reply": "\"Claude requested permissions to write to <tmp>/work/new.txt, but you haven't granted it yet."
+            }
+          ]
+        },
+        "prStop": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 36402,
+              "reply": "\"Claude requested permissions to write to <tmp>/work/new.txt, but you haven't granted it yet."
+            }
+          ]
+        },
+        "prAsk": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PreToolUse"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 36303,
+              "reply": "\"Hook PreToolUse:Write asked for confirmation for this tool"
+            }
+          ]
+        },
+        "prRewrite": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 36465,
+              "reply": "\"PermissionRequest hook for Write returned updatedInput that the tool refused: File is in a directory that is denied by your permission settings.\\nThe tool input from the model was valid; the hook's rewrite of it was not.\\n\\n<syst"
+            }
+          ]
+        },
+        "prExtra": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            "MARKER"
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            },
+            {
+              "tools": [],
+              "bytes": 36412,
+              "reply": "\"File created successfully at: <tmp>/work/other.txt (file state is current in your context — no need to Read it back)"
+            }
+          ]
+        },
+        "prInvalid": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 36492,
+              "reply": "\"PermissionRequest hook for Write returned updatedInput that failed schema validation: Write failed due to the following issue:\\nThe required parameter `content` is missing\\nThe tool input from the model was valid; the hook's rewr"
+            }
+          ]
+        },
+        "prNoPrompt": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "files": [
+            "MARKER",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            },
+            {
+              "tools": [],
+              "bytes": 36410,
+              "reply": "\"File created successfully at: <tmp>/work/new.txt (file state is current in your context — no need to Read it back)"
+            }
+          ]
+        },
+        "listOK": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [
+                "mcp__fixture__confirm",
+                "mcp__fixture__probe"
+              ],
+              "bytes": 36105
+            }
+          ]
+        },
+        "listEmpty": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            }
+          ]
+        },
+        "listRetry": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list",
+            "head",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [
+                "mcp__fixture__confirm",
+                "mcp__fixture__probe"
+              ],
+              "bytes": 36105
+            }
+          ]
+        },
+        "listFail": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list",
+            "head",
+            "tools/list",
+            "head",
+            "tools/list",
+            "head",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            }
+          ]
+        },
+        "listNetwork": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list",
+            "head",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [
+                "mcp__fixture__confirm",
+                "mcp__fixture__probe"
+              ],
+              "bytes": 36105
+            }
+          ]
+        },
+        "listMissing": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            }
+          ]
+        },
+        "listPage": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list",
+            "head",
+            "tools/list",
+            "next"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [
+                "mcp__fixture__confirm",
+                "mcp__fixture__page1",
+                "mcp__fixture__probe"
+              ],
+              "bytes": 36186
+            }
+          ]
+        },
+        "listPageRetry": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list",
+            "head",
+            "tools/list",
+            "next",
+            "tools/list",
+            "head",
+            "tools/list",
+            "next"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [
+                "mcp__fixture__confirm",
+                "mcp__fixture__page1",
+                "mcp__fixture__probe"
+              ],
+              "bytes": 36186
+            }
+          ]
+        },
+        "listPageFail": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list",
+            "head",
+            "tools/list",
+            "next",
+            "tools/list",
+            "head",
+            "tools/list",
+            "next",
+            "tools/list",
+            "head",
+            "tools/list",
+            "next",
+            "tools/list",
+            "head",
+            "tools/list",
+            "next"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            }
+          ]
+        },
+        "listMalformed": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list",
+            "head",
+            "tools/list",
+            "head",
+            "tools/list",
+            "head",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            }
+          ]
+        }
+      }
+    },
+    "before": {
+      "evidence_id": "ev_9e51a8745177f643aba8d74c09a9a215668f0e7523ec4a8a6109bff34af78f3d",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cases": {
+        "preExtra": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PreToolUse"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32753,
+              "reply": "\"<tool_use_error>Error calling tool (Write): InputValidationError: Write failed due to the following issue:\\nAn unexpected parameter `unexpected` was provided</tool_use_error>\""
+            }
+          ]
+        },
+        "preInvalid": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PreToolUse"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32747,
+              "reply": "\"<tool_use_error>Error calling tool (Write): InputValidationError: Write failed due to the following issue:\\nThe required parameter `content` is missing</tool_use_error>\""
+            }
+          ]
+        },
+        "preNested": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PreToolUse"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32781,
+              "reply": "\"<tool_use_error>Error calling tool (Write): InputValidationError: Write failed due to the following issue:\\nThe parameter `content` type is expected as `string` but provided as `object`</tool_use_error>\""
+            }
+          ]
+        },
+        "preRewrite": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PreToolUse"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32728,
+              "reply": "\"<tool_use_error>Error calling tool (Write): InputValidationError: File is in a directory that is denied by your permission settings.</tool_use_error>\""
+            }
+          ]
+        },
+        "sdkExtra": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "asked": true,
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32753,
+              "reply": "\"<tool_use_error>Error calling tool (Write): InputValidationError: Write failed due to the following issue:\\nAn unexpected parameter `unexpected` was provided</tool_use_error>\""
+            }
+          ]
+        },
+        "sdkInvalid": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "asked": true,
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32747,
+              "reply": "\"<tool_use_error>Error calling tool (Write): InputValidationError: Write failed due to the following issue:\\nThe required parameter `content` is missing</tool_use_error>\""
+            }
+          ]
+        },
+        "sdkRewrite": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "asked": true,
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32728,
+              "reply": "\"<tool_use_error>Error calling tool (Write): InputValidationError: File is in a directory that is denied by your permission settings.</tool_use_error>\""
+            }
+          ]
+        },
+        "sdkAllow": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "MARKER",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "asked": true,
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "bytes": 32676,
+              "reply": "\"File created successfully at: <tmp>/work/new.txt\""
+            }
+          ]
+        },
+        "planPrExtra": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 36145
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 36576,
+              "reply": "\"Cannot write to <tmp>/work/new.txt while in plan mode.\""
+            }
+          ]
+        },
+        "planPrInvalid": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 36148
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 36579,
+              "reply": "\"Cannot write to <tmp>/work/new.txt while in plan mode.\""
+            }
+          ]
+        },
+        "prAllow": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32736,
+              "reply": "\"Claude requested permissions to write to <tmp>/work/new.txt, but you haven't granted it yet.\""
+            }
+          ]
+        },
+        "prDenyHook": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32736,
+              "reply": "\"Claude requested permissions to write to <tmp>/work/new.txt, but you haven't granted it yet.\""
+            }
+          ]
+        },
+        "prEmpty": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32736,
+              "reply": "\"Claude requested permissions to write to <tmp>/work/new.txt, but you haven't granted it yet.\""
+            }
+          ]
+        },
+        "prExit": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32736,
+              "reply": "\"Claude requested permissions to write to <tmp>/work/new.txt, but you haven't granted it yet.\""
+            }
+          ]
+        },
+        "prTimeout": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32736,
+              "reply": "\"Claude requested permissions to write to <tmp>/work/new.txt, but you haven't granted it yet.\""
+            }
+          ]
+        },
+        "prStop": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32736,
+              "reply": "\"Claude requested permissions to write to <tmp>/work/new.txt, but you haven't granted it yet.\""
+            }
+          ]
+        },
+        "prAsk": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PreToolUse"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32637,
+              "reply": "\"Hook PreToolUse:Write asked for confirmation for this tool\""
+            }
+          ]
+        },
+        "prRewrite": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32736,
+              "reply": "\"Claude requested permissions to write to <tmp>/work/new.txt, but you haven't granted it yet.\""
+            }
+          ]
+        },
+        "prExtra": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32736,
+              "reply": "\"Claude requested permissions to write to <tmp>/work/new.txt, but you haven't granted it yet.\""
+            }
+          ]
+        },
+        "prInvalid": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32736,
+              "reply": "\"Claude requested permissions to write to <tmp>/work/new.txt, but you haven't granted it yet.\""
+            }
+          ]
+        },
+        "prNoPrompt": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "files": [
+            "MARKER",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "bytes": 32676,
+              "reply": "\"File created successfully at: <tmp>/work/new.txt\""
+            }
+          ]
+        },
+        "listOK": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [
+                "mcp__fixture__confirm",
+                "mcp__fixture__probe"
+              ],
+              "bytes": 32531
+            }
+          ]
+        },
+        "listEmpty": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            }
+          ]
+        },
+        "listRetry": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            }
+          ]
+        },
+        "listFail": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            }
+          ]
+        },
+        "listNetwork": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            }
+          ]
+        },
+        "listMissing": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            }
+          ]
+        },
+        "listPage": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head",
+            "tools/list",
+            "next"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [
+                "mcp__fixture__confirm",
+                "mcp__fixture__page1",
+                "mcp__fixture__probe"
+              ],
+              "bytes": 32612
+            }
+          ]
+        },
+        "listPageRetry": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head",
+            "tools/list",
+            "next"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            }
+          ]
+        },
+        "listPageFail": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head",
+            "tools/list",
+            "next"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            }
+          ]
+        },
+        "listMalformed": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            }
+          ]
+        }
+      }
+    },
+    "rewrite": {
+      "evidence_id": "ev_d337f107a34b01fde40ed291d4ee2ad775696d9d9e6d8be99cfd714b6574721c",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cases": {
+        "preExtra": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PreToolUse"
+          ],
+          "files": [
+            "",
+            "",
+            "MARKER"
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "bytes": 32678,
+              "reply": "\"File created successfully at: <tmp>/work/other.txt\""
+            }
+          ]
+        },
+        "preInvalid": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PreToolUse"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32747,
+              "reply": "\"<tool_use_error>Error calling tool (Write): InputValidationError: Write failed due to the following issue:\\nThe required parameter `content` is missing</tool_use_error>\""
+            }
+          ]
+        },
+        "preNested": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PreToolUse"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32781,
+              "reply": "\"<tool_use_error>Error calling tool (Write): InputValidationError: Write failed due to the following issue:\\nThe parameter `content` type is expected as `string` but provided as `object`</tool_use_error>\""
+            }
+          ]
+        },
+        "preRewrite": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PreToolUse"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32728,
+              "reply": "\"<tool_use_error>Error calling tool (Write): InputValidationError: File is in a directory that is denied by your permission settings.</tool_use_error>\""
+            }
+          ]
+        },
+        "sdkExtra": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            "MARKER"
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "asked": true,
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "bytes": 32678,
+              "reply": "\"File created successfully at: <tmp>/work/other.txt\""
+            }
+          ]
+        },
+        "sdkInvalid": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "asked": true,
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32747,
+              "reply": "\"<tool_use_error>Error calling tool (Write): InputValidationError: Write failed due to the following issue:\\nThe required parameter `content` is missing</tool_use_error>\""
+            }
+          ]
+        },
+        "sdkRewrite": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "asked": true,
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32728,
+              "reply": "\"<tool_use_error>Error calling tool (Write): InputValidationError: File is in a directory that is denied by your permission settings.</tool_use_error>\""
+            }
+          ]
+        },
+        "sdkAllow": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "MARKER",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "asked": true,
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "bytes": 32676,
+              "reply": "\"File created successfully at: <tmp>/work/new.txt\""
+            }
+          ]
+        }
+      }
+    },
+    "print": {
+      "evidence_id": "ev_07c5718f583e2b951a34efd44fc66768db445cbbfca2ecd1be82147d27ca4f72",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cases": {
+        "preExtra": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PreToolUse"
+          ],
+          "files": [
+            "",
+            "",
+            "MARKER"
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "bytes": 32678,
+              "reply": "\"File created successfully at: <tmp>/work/other.txt\""
+            }
+          ]
+        },
+        "preInvalid": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PreToolUse"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32747,
+              "reply": "\"<tool_use_error>Error calling tool (Write): InputValidationError: Write failed due to the following issue:\\nThe required parameter `content` is missing</tool_use_error>\""
+            }
+          ]
+        },
+        "preNested": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PreToolUse"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32781,
+              "reply": "\"<tool_use_error>Error calling tool (Write): InputValidationError: Write failed due to the following issue:\\nThe parameter `content` type is expected as `string` but provided as `object`</tool_use_error>\""
+            }
+          ]
+        },
+        "preRewrite": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PreToolUse"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32728,
+              "reply": "\"<tool_use_error>Error calling tool (Write): InputValidationError: File is in a directory that is denied by your permission settings.</tool_use_error>\""
+            }
+          ]
+        },
+        "sdkExtra": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            "MARKER"
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "asked": true,
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "bytes": 32678,
+              "reply": "\"File created successfully at: <tmp>/work/other.txt\""
+            }
+          ]
+        },
+        "sdkInvalid": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "asked": true,
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32747,
+              "reply": "\"<tool_use_error>Error calling tool (Write): InputValidationError: Write failed due to the following issue:\\nThe required parameter `content` is missing</tool_use_error>\""
+            }
+          ]
+        },
+        "sdkRewrite": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "asked": true,
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32728,
+              "reply": "\"<tool_use_error>Error calling tool (Write): InputValidationError: File is in a directory that is denied by your permission settings.</tool_use_error>\""
+            }
+          ]
+        },
+        "sdkAllow": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "MARKER",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "asked": true,
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "bytes": 32676,
+              "reply": "\"File created successfully at: <tmp>/work/new.txt\""
+            }
+          ]
+        },
+        "planPrExtra": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 36140
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 36573,
+              "reply": "\"Cannot write to <tmp>/work/other.txt while in plan mode.\""
+            }
+          ]
+        },
+        "planPrInvalid": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 36148
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 36628,
+              "reply": "\"<tool_use_error>Error calling tool (Write): InputValidationError: Write failed due to the following issue:\\nThe required parameter `content` is missing</tool_use_error>\""
+            }
+          ]
+        },
+        "prAllow": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "MARKER",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "bytes": 32676,
+              "reply": "\"File created successfully at: <tmp>/work/new.txt\""
+            }
+          ]
+        },
+        "prDenyHook": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32592,
+              "reply": "\"HOOK_DECLINED\""
+            }
+          ]
+        },
+        "prEmpty": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32736,
+              "reply": "\"Claude requested permissions to write to <tmp>/work/new.txt, but you haven't granted it yet.\""
+            }
+          ]
+        },
+        "prExit": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32736,
+              "reply": "\"Claude requested permissions to write to <tmp>/work/new.txt, but you haven't granted it yet.\""
+            }
+          ]
+        },
+        "prTimeout": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32736,
+              "reply": "\"Claude requested permissions to write to <tmp>/work/new.txt, but you haven't granted it yet.\""
+            }
+          ]
+        },
+        "prStop": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32736,
+              "reply": "\"Claude requested permissions to write to <tmp>/work/new.txt, but you haven't granted it yet.\""
+            }
+          ]
+        },
+        "prAsk": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PreToolUse"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": [
+                "Write"
+              ]
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32637,
+              "reply": "\"Hook PreToolUse:Write asked for confirmation for this tool\""
+            }
+          ]
+        },
+        "prRewrite": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32728,
+              "reply": "\"<tool_use_error>Error calling tool (Write): InputValidationError: File is in a directory that is denied by your permission settings.</tool_use_error>\""
+            }
+          ]
+        },
+        "prExtra": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            "MARKER"
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "bytes": 32678,
+              "reply": "\"File created successfully at: <tmp>/work/other.txt\""
+            }
+          ]
+        },
+        "prInvalid": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "PermissionRequest"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "error": true,
+              "bytes": 32747,
+              "reply": "\"<tool_use_error>Error calling tool (Write): InputValidationError: Write failed due to the following issue:\\nThe required parameter `content` is missing</tool_use_error>\""
+            }
+          ]
+        },
+        "prNoPrompt": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "files": [
+            "MARKER",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            },
+            {
+              "tools": [],
+              "bytes": 32676,
+              "reply": "\"File created successfully at: <tmp>/work/new.txt\""
+            }
+          ]
+        }
+      }
+    },
+    "catalog": {
+      "evidence_id": "ev_ac6732664f36437fed3bdd7f395b3acebd8c57de5a1a4cf412f260884960c931",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cases": {
+        "listOK": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [
+                "mcp__fixture__confirm",
+                "mcp__fixture__probe"
+              ],
+              "bytes": 32531
+            }
+          ]
+        },
+        "listEmpty": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            }
+          ]
+        },
+        "listRetry": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [
+                "mcp__fixture__confirm",
+                "mcp__fixture__probe"
+              ],
+              "bytes": 32531
+            }
+          ]
+        },
+        "listFail": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head",
+            "tools/list",
+            "head",
+            "tools/list",
+            "head",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            }
+          ]
+        },
+        "listNetwork": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [
+                "mcp__fixture__confirm",
+                "mcp__fixture__probe"
+              ],
+              "bytes": 32531
+            }
+          ]
+        },
+        "listMissing": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            }
+          ]
+        },
+        "listPage": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head",
+            "tools/list",
+            "next"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [
+                "mcp__fixture__confirm",
+                "mcp__fixture__page1",
+                "mcp__fixture__probe"
+              ],
+              "bytes": 32612
+            }
+          ]
+        },
+        "listPageRetry": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head",
+            "tools/list",
+            "next",
+            "tools/list",
+            "head",
+            "tools/list",
+            "next"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [
+                "mcp__fixture__confirm",
+                "mcp__fixture__page1",
+                "mcp__fixture__probe"
+              ],
+              "bytes": 32612
+            }
+          ]
+        },
+        "listPageFail": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head",
+            "tools/list",
+            "next",
+            "tools/list",
+            "head",
+            "tools/list",
+            "next",
+            "tools/list",
+            "head",
+            "tools/list",
+            "next",
+            "tools/list",
+            "head",
+            "tools/list",
+            "next"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            }
+          ]
+        },
+        "listMalformed": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head",
+            "tools/list",
+            "head",
+            "tools/list",
+            "head",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            }
+          ]
+        }
+      }
+    },
+    "ccCli": {
+      "evidence_id": "ev_5f3cffa0c21d4d82a497e317e59009d6c520e84cdfd5e5b74c60a309e74e9e46",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cases": {
+        "OffList": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "Checking MCP server health…\n\nfixture: <node> <tmp>/server.cjs - ⊘ Disabled for this project (re-enable via /mcp)\n",
+          "args": [
+            "list"
+          ]
+        },
+        "OffGet": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ⊘ Disabled for this project (re-enable via /mcp)\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: claude mcp remove fixture -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "PendingList": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "Checking MCP server health…\n\nfixture: <node> <tmp>/server.cjs - ⏸ Pending approval (run `claude` to approve)\n",
+          "args": [
+            "list"
+          ]
+        },
+        "PendingGet": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "fixture:\n  Scope: Project config (shared via .mcp.json)\n  Status: ⏸ Pending approval (run `claude` to approve)\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: claude mcp remove fixture -s project\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "SelfList": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "Checking MCP server health…\n\nfixture: <node> <tmp>/server.cjs - ⏸ Pending approval (run `claude` to approve)\n",
+          "args": [
+            "list"
+          ]
+        },
+        "SelfGet": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "fixture:\n  Scope: Project config (shared via .mcp.json)\n  Status: ⏸ Pending approval (run `claude` to approve)\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: claude mcp remove fixture -s project\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "ApprovedList": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list"
+          ],
+          "out": "Checking MCP server health…\n\nfixture: <node> <tmp>/server.cjs - ✔ Connected\n",
+          "args": [
+            "list"
+          ]
+        },
+        "ApprovedGet": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list"
+          ],
+          "out": "fixture:\n  Scope: Project config (shared via .mcp.json)\n  Status: ✔ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: claude mcp remove fixture -s project\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "FailList": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list"
+          ],
+          "out": "Checking MCP server health…\n\nfixture: <node> <tmp>/server.cjs - ! Connected · tools fetch failed — TEMPORARY\n",
+          "args": [
+            "list"
+          ]
+        },
+        "FailGet": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list"
+          ],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ! Connected · tools fetch failed\n  Issue: TEMPORARY\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: claude mcp remove fixture -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "Env": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list"
+          ],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✔ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n  Environment:\n    TOKEN=[REDACTED]\n    API_KEY=[REDACTED]\n    PASSWORD=[REDACTED]\n    CLIENT_SECRET=[REDACTED]\n    DEBUG=debug\n    PUBLIC=public\n    X_CUSTOM=custom\n    SESSION_ID=[REDACTED]\n    URL=url\n    PATH_INFO=path\n    KEY=key\n    AUTH=auth\n    COOKIE=[REDACTED]\n    MY_TOKEN_VALUE=[REDACTED]\n    DB_PASS=db\n    ACCESS_KEY_ID=[REDACTED]\n    FOO=${PUBLIC_FIXTURE}\n\nTo remove this server, run: claude mcp remove fixture -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "Implicit": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list"
+          ],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✔ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n  Environment:\n    TOKEN=[REDACTED]\n    API_KEY=[REDACTED]\n    PASSWORD=[REDACTED]\n    CLIENT_SECRET=[REDACTED]\n    DEBUG=debug\n    PUBLIC=public\n    X_CUSTOM=custom\n    SESSION_ID=[REDACTED]\n    URL=url\n    PATH_INFO=path\n    KEY=key\n    AUTH=auth\n    COOKIE=[REDACTED]\n    MY_TOKEN_VALUE=[REDACTED]\n    DB_PASS=db\n    ACCESS_KEY_ID=[REDACTED]\n    FOO=${PUBLIC_FIXTURE}\n\nTo remove this server, run: claude mcp remove fixture -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "Http": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✘ Failed to connect\n  Issue: ECONNREFUSED: Unable to connect. Is the computer able to access the url?\n  Type: http\n  URL: http://127.0.0.1:1/mcp\n  Headers:\n    Authorization: [REDACTED]\n    X-Api-Key: [REDACTED]\n    X-Trace: trace\n    Cookie: [REDACTED]\n    Content-Type: json\n    Accept: accept\n    X-Secret: [REDACTED]\n    User-Agent: test\n    X-Public: ${PUBLIC_FIXTURE}\n\nTo remove this server, run: claude mcp remove fixture -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "Sse": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✘ Failed to connect\n  Issue: SSE error: ECONNREFUSED: Unable to connect. Is the computer able to access the url?\n  Type: sse\n  URL: http://127.0.0.1:1/mcp\n  Headers:\n    Authorization: [REDACTED]\n    X-Api-Key: [REDACTED]\n    X-Trace: trace\n    Cookie: [REDACTED]\n    Content-Type: json\n    Accept: accept\n    X-Secret: [REDACTED]\n    User-Agent: test\n    X-Public: ${PUBLIC_FIXTURE}\n\nTo remove this server, run: claude mcp remove fixture -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "Ws": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "Checking MCP server health…\n\nfixture: ws://127.0.0.1:1/mcp (WS) - ✘ Failed to connect — ECONNREFUSED: WebSocket connection to 'ws://127.0.0.1:1' failed: Failed to connect\n",
+          "args": [
+            "list"
+          ]
+        },
+        "Short": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list"
+          ],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✔ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n  Timeout: 100ms (ignored: below 1000ms minimum)\n\nTo remove this server, run: claude mcp remove fixture -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "Empty": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "No MCP servers configured. Use `claude mcp add` to add a server.\n",
+          "args": [
+            "list"
+          ]
+        },
+        "Invalid": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "No MCP servers configured. Use `claude mcp add` to add a server.\n\nMCP config diagnostics ✘\n\nFor help configuring MCP servers, see: https://code.claude.com/docs/en/mcp\n\n[Has errors] Project config (shared via .mcp.json)\nLocation: <tmp>/work/.mcp.json\n └ [Error] MCP config is not a valid JSON (line 1, column 2)\n\n",
+          "args": [
+            "list"
+          ]
+        },
+        "Wrong": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "No MCP servers configured. Use `claude mcp add` to add a server.\n\nMCP config diagnostics ✘\n\nFor help configuring MCP servers, see: https://code.claude.com/docs/en/mcp\n\n[Has errors] Project config (shared via .mcp.json)\nLocation: <tmp>/work/.mcp.json\n └ [Error] mcpServers: Missing \"mcpServers\" — found \"servers\" instead. Claude Code reads MCP servers from the \"mcpServers\" key.\n\n",
+          "args": [
+            "list"
+          ]
+        },
+        "Missing": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "Checking MCP server health…\n\nfixture: ledger-fake-missing-116 <tmp>/server.cjs - ✘ Failed to connect — ENOENT: Executable not found in $PATH: \"ledger-fake-missing-116\"\n",
+          "args": [
+            "list"
+          ]
+        },
+        "Escape": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list"
+          ],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✔ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs ABC DEF [31m\n\nTo remove this server, run: claude mcp remove fixture -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        }
+      }
+    },
+    "oldCli": {
+      "evidence_id": "ev_1ad250873d23de68661310f409e267483c98eb726bd210ac6540818582cbc39e",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cases": {
+        "OffList": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs - ✓ Connected\n",
+          "args": [
+            "list"
+          ]
+        },
+        "OffGet": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "PendingList": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs - ✓ Connected\n",
+          "args": [
+            "list"
+          ]
+        },
+        "PendingGet": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "fixture:\n  Scope: Project config (shared via .mcp.json)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: moss mcp remove \"fixture\" -s project\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "SelfList": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs - ✓ Connected\n",
+          "args": [
+            "list"
+          ]
+        },
+        "SelfGet": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "fixture:\n  Scope: Project config (shared via .mcp.json)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: moss mcp remove \"fixture\" -s project\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "ApprovedList": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs - ✓ Connected\n",
+          "args": [
+            "list"
+          ]
+        },
+        "ApprovedGet": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "fixture:\n  Scope: Project config (shared via .mcp.json)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: moss mcp remove \"fixture\" -s project\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "FailList": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs - ✓ Connected\n",
+          "args": [
+            "list"
+          ]
+        },
+        "FailGet": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "Env": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n  Environment:\n    TOKEN=tok\n    API_KEY=api\n    PASSWORD=pass\n    CLIENT_SECRET=sec\n    DEBUG=debug\n    PUBLIC=public\n    X_CUSTOM=custom\n    SESSION_ID=sid\n    URL=url\n    PATH_INFO=path\n    KEY=key\n    AUTH=auth\n    COOKIE=cookie\n    MY_TOKEN_VALUE=val\n    DB_PASS=db\n    ACCESS_KEY_ID=access\n    FOO=expanded\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "Implicit": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "Http": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✗ Failed to connect\n  Type: http\n  URL: http://127.0.0.1:1/mcp\n  Headers:\n    Authorization: Bearer abc\n    X-Api-Key: api\n    X-Trace: trace\n    Cookie: cookie\n    Content-Type: json\n    Accept: accept\n    X-Secret: secret\n    User-Agent: test\n    X-Public: expanded\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "Sse": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✗ Failed to connect\n  Type: sse\n  URL: http://127.0.0.1:1/mcp\n  Headers:\n    Authorization: Bearer abc\n    X-Api-Key: api\n    X-Trace: trace\n    Cookie: cookie\n    Content-Type: json\n    Accept: accept\n    X-Secret: secret\n    User-Agent: test\n    X-Public: expanded\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "Ws": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "Checking MCP server health...\n\n",
+          "args": [
+            "list"
+          ]
+        },
+        "Short": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "Empty": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "No MCP servers configured. Use `moss mcp add` to add a server.\n",
+          "args": [
+            "list"
+          ]
+        },
+        "Invalid": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "No MCP servers configured. Use `moss mcp add` to add a server.\n",
+          "args": [
+            "list"
+          ]
+        },
+        "Wrong": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "No MCP servers configured. Use `moss mcp add` to add a server.\n",
+          "args": [
+            "list"
+          ]
+        },
+        "Missing": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "Checking MCP server health...\n\nfixture: ledger-fake-missing-116 <tmp>/server.cjs - ✗ Failed to connect\n",
+          "args": [
+            "list"
+          ]
+        },
+        "Escape": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs ABC\nDEF\u001b[31m\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        }
+      }
+    },
+    "ccTrust": {
+      "evidence_id": "ev_0622f4f40d9d45f1536a752a1831f7d97ee49cd4450db3624760c05bc06bee8f",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cases": {
+        "TrustList": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "Checking MCP server health…\n\nfixture: <node> <tmp>/server.cjs - ⏸ Pending approval (run `claude` to approve)\n",
+          "args": [
+            "list"
+          ]
+        },
+        "TrustGet": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "fixture:\n  Scope: Project config (shared via .mcp.json)\n  Status: ⏸ Pending approval (run `claude` to approve)\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: claude mcp remove fixture -s project\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "UserList": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list"
+          ],
+          "out": "Checking MCP server health…\n\nfixture: <node> <tmp>/server.cjs - ✔ Connected\n",
+          "args": [
+            "list"
+          ]
+        },
+        "UserGet": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list"
+          ],
+          "out": "fixture:\n  Scope: Project config (shared via .mcp.json)\n  Status: ✔ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: claude mcp remove fixture -s project\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "RejectList": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "No MCP servers configured. Use `claude mcp add` to add a server.\n",
+          "args": [
+            "list"
+          ]
+        },
+        "RejectGet": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "fixture:\n  Scope: Project config (shared via .mcp.json)\n  Status: ✘ Rejected (see disabledMcpjsonServers in settings)\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: claude mcp remove fixture -s project\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        }
+      }
+    },
+    "oldTrust": {
+      "evidence_id": "ev_a172e1255a98d5acc113015a94140e853af5629a661ac257cea7457e8ba62b56",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cases": {
+        "TrustList": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs - ✓ Connected\n",
+          "args": [
+            "list"
+          ]
+        },
+        "TrustGet": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "fixture:\n  Scope: Project config (shared via .mcp.json)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: moss mcp remove \"fixture\" -s project\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "UserList": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs - ✓ Connected\n",
+          "args": [
+            "list"
+          ]
+        },
+        "UserGet": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "fixture:\n  Scope: Project config (shared via .mcp.json)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: moss mcp remove \"fixture\" -s project\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "RejectList": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "No MCP servers configured. Use `moss mcp add` to add a server.\n",
+          "args": [
+            "list"
+          ]
+        },
+        "RejectGet": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "fixture:\n  Scope: Project config (shared via .mcp.json)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: moss mcp remove \"fixture\" -s project\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        }
+      }
+    },
+    "gate": {
+      "evidence_id": "ev_c2061a4ff91635ce1f5b0c3771e9fd171e4821326d6a8be6e83b8e4051372999",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cases": {
+        "OffList": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs - ⊘ Disabled for this project (re-enable via /mcp)\n",
+          "args": [
+            "list"
+          ]
+        },
+        "OffGet": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ⊘ Disabled for this project (re-enable via /mcp)\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "PendingList": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs - ⏸ Pending approval\n",
+          "args": [
+            "list"
+          ]
+        },
+        "PendingGet": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "fixture:\n  Scope: Project config (shared via .mcp.json)\n  Status: ⏸ Pending approval\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: moss mcp remove \"fixture\" -s project\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "SelfList": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs - ⏸ Pending approval\n",
+          "args": [
+            "list"
+          ]
+        },
+        "SelfGet": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "fixture:\n  Scope: Project config (shared via .mcp.json)\n  Status: ⏸ Pending approval\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: moss mcp remove \"fixture\" -s project\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "ApprovedList": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs - ✓ Connected\n",
+          "args": [
+            "list"
+          ]
+        },
+        "ApprovedGet": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "fixture:\n  Scope: Project config (shared via .mcp.json)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: moss mcp remove \"fixture\" -s project\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "TrustList": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs - ⏸ Pending approval\n",
+          "args": [
+            "list"
+          ]
+        },
+        "TrustGet": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "fixture:\n  Scope: Project config (shared via .mcp.json)\n  Status: ⏸ Pending approval\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: moss mcp remove \"fixture\" -s project\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "UserList": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs - ✓ Connected\n",
+          "args": [
+            "list"
+          ]
+        },
+        "UserGet": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "fixture:\n  Scope: Project config (shared via .mcp.json)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: moss mcp remove \"fixture\" -s project\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "RejectList": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "No MCP servers configured. Use `moss mcp add` to add a server.\n",
+          "args": [
+            "list"
+          ]
+        },
+        "RejectGet": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "fixture:\n  Scope: Project config (shared via .mcp.json)\n  Status: ✗ Rejected (see disabledMcpjsonServers in settings)\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: moss mcp remove \"fixture\" -s project\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        }
+      }
+    },
+    "ccNames": {
+      "evidence_id": "ev_1e94652f4824b536f7cc926cfc78cb8ec8f89a38db3a81785ba4ccb42f8df8fc",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cases": {
+        "Names": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list"
+          ],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✔ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n  Environment:\n    authorization=[REDACTED]\n    proxy_authorization=[REDACTED]\n    tokenized=[REDACTED]\n    SESSION=demo\n    MY_SESSION_VALUE=demo\n    CREDENTIAL=[REDACTED]\n    CREDENTIALS=[REDACTED]\n    CERT=demo\n    PRIVATE_KEY=[REDACTED]\n    PRIVATEKEY=[REDACTED]\n    PUBLIC_KEY=demo\n    ACCESS_KEY=[REDACTED]\n    APIKEY=[REDACTED]\n    APIKEY2=[REDACTED]\n    API_TOKEN=[REDACTED]\n    PASSWD=[REDACTED]\n    PASS=demo\n    PASSWORD=[REDACTED]\n    DB_PASSWORD=[REDACTED]\n    SECRETARY=[REDACTED]\n    API_SECRET=[REDACTED]\n    CLIENT_ID=demo\n    BEARER=[REDACTED]\n    AUTH_TOKEN=[REDACTED]\n    REFRESH_TOKEN=[REDACTED]\n    passwd=[REDACTED]\n    Cookie=[REDACTED]\n    myCookie=[REDACTED]\n    xkey=demo\n    key=demo\n    SECRET=[REDACTED]\n    test_secret_key=[REDACTED]\n    SIGNATURE=demo\n    SIGNING_KEY=[REDACTED]\n\nTo remove this server, run: claude mcp remove fixture -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        }
+      }
+    },
+    "oldNames": {
+      "evidence_id": "ev_dfd36e888edc8ba41c0b509e72619e2ec9db93cb94c56da5cc9ab10b29ec832d",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cases": {
+        "Names": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n  Environment:\n    authorization=demo\n    proxy_authorization=demo\n    tokenized=demo\n    SESSION=demo\n    MY_SESSION_VALUE=demo\n    CREDENTIAL=demo\n    CREDENTIALS=demo\n    CERT=demo\n    PRIVATE_KEY=demo\n    PRIVATEKEY=demo\n    PUBLIC_KEY=demo\n    ACCESS_KEY=demo\n    APIKEY=demo\n    APIKEY2=demo\n    API_TOKEN=demo\n    PASSWD=demo\n    PASS=demo\n    PASSWORD=demo\n    DB_PASSWORD=demo\n    SECRETARY=demo\n    API_SECRET=demo\n    CLIENT_ID=demo\n    BEARER=demo\n    AUTH_TOKEN=demo\n    REFRESH_TOKEN=demo\n    passwd=demo\n    Cookie=demo\n    myCookie=demo\n    xkey=demo\n    key=demo\n    SECRET=demo\n    test_secret_key=demo\n    SIGNATURE=demo\n    SIGNING_KEY=demo\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        }
+      }
+    },
+    "maskFinal": {
+      "evidence_id": "ev_805e82832373dd24cb7e6d96d8e015a3fbd34560217901c85660f271c2dd7636",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cases": {
+        "Env": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n  Environment:\n    TOKEN=[REDACTED]\n    API_KEY=[REDACTED]\n    PASSWORD=[REDACTED]\n    CLIENT_SECRET=[REDACTED]\n    DEBUG=debug\n    PUBLIC=public\n    X_CUSTOM=custom\n    SESSION_ID=[REDACTED]\n    URL=url\n    PATH_INFO=path\n    KEY=key\n    AUTH=auth\n    COOKIE=[REDACTED]\n    MY_TOKEN_VALUE=[REDACTED]\n    DB_PASS=db\n    ACCESS_KEY_ID=[REDACTED]\n    FOO=${PUBLIC_FIXTURE}\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "Names": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize"
+          ],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n  Environment:\n    authorization=[REDACTED]\n    proxy_authorization=[REDACTED]\n    tokenized=[REDACTED]\n    SESSION=demo\n    MY_SESSION_VALUE=demo\n    CREDENTIAL=[REDACTED]\n    CREDENTIALS=[REDACTED]\n    CERT=demo\n    PRIVATE_KEY=[REDACTED]\n    PRIVATEKEY=[REDACTED]\n    PUBLIC_KEY=demo\n    ACCESS_KEY=[REDACTED]\n    APIKEY=[REDACTED]\n    APIKEY2=[REDACTED]\n    API_TOKEN=[REDACTED]\n    PASSWD=[REDACTED]\n    PASS=demo\n    PASSWORD=[REDACTED]\n    DB_PASSWORD=[REDACTED]\n    SECRETARY=[REDACTED]\n    API_SECRET=[REDACTED]\n    CLIENT_ID=demo\n    BEARER=[REDACTED]\n    AUTH_TOKEN=[REDACTED]\n    REFRESH_TOKEN=[REDACTED]\n    passwd=[REDACTED]\n    Cookie=[REDACTED]\n    myCookie=[REDACTED]\n    xkey=demo\n    key=demo\n    SECRET=[REDACTED]\n    test_secret_key=[REDACTED]\n    SIGNATURE=demo\n    SIGNING_KEY=[REDACTED]\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "Http": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✗ Failed to connect\n  Type: http\n  URL: http://127.0.0.1:1/mcp\n  Headers:\n    Authorization: [REDACTED]\n    X-Api-Key: [REDACTED]\n    X-Trace: trace\n    Cookie: [REDACTED]\n    Content-Type: json\n    Accept: accept\n    X-Secret: [REDACTED]\n    User-Agent: test\n    X-Public: ${PUBLIC_FIXTURE}\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "Sse": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✗ Failed to connect\n  Type: sse\n  URL: http://127.0.0.1:1/mcp\n  Headers:\n    Authorization: [REDACTED]\n    X-Api-Key: [REDACTED]\n    X-Trace: trace\n    Cookie: [REDACTED]\n    Content-Type: json\n    Accept: accept\n    X-Secret: [REDACTED]\n    User-Agent: test\n    X-Public: ${PUBLIC_FIXTURE}\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        }
+      }
+    },
+    "health": {
+      "evidence_id": "ev_0a65cf6270ea2fa818205396453888bc346bc8ac1fd7af3f2f4e6ca0e0089952",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cases": {
+        "FailGet": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list"
+          ],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ! Connected · tools fetch failed - TEMPORARY\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "FailList": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list"
+          ],
+          "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs - ! Connected · tools fetch failed - TEMPORARY\n",
+          "args": [
+            "list"
+          ]
+        },
+        "Missing": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "Checking MCP server health...\n\nfixture: ledger-fake-missing-116 <tmp>/server.cjs - ✗ Failed to connect - spawn ledger-fake-missing-116 ENOENT\n",
+          "args": [
+            "list"
+          ]
+        },
+        "OffGet": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ⊘ Disabled for this project (re-enable via /mcp)\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "ApprovedList": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list"
+          ],
+          "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs - ✓ Connected\n",
+          "args": [
+            "list"
+          ]
+        },
+        "Http": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✗ Failed to connect - fetch failed\n  Type: http\n  URL: http://127.0.0.1:1/mcp\n  Headers:\n    Authorization: [REDACTED]\n    X-Api-Key: [REDACTED]\n    X-Trace: trace\n    Cookie: [REDACTED]\n    Content-Type: json\n    Accept: accept\n    X-Secret: [REDACTED]\n    User-Agent: test\n    X-Public: ${PUBLIC_FIXTURE}\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        }
+      }
+    },
+    "implicit": {
+      "evidence_id": "ev_afe9d0138d7f89b7b1104db93f40e663cfe4e8893dc545734c8335950ba5036b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cases": {
+        "Implicit": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list"
+          ],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n  Environment:\n    TOKEN=[REDACTED]\n    API_KEY=[REDACTED]\n    PASSWORD=[REDACTED]\n    CLIENT_SECRET=[REDACTED]\n    DEBUG=debug\n    PUBLIC=public\n    X_CUSTOM=custom\n    SESSION_ID=[REDACTED]\n    URL=url\n    PATH_INFO=path\n    KEY=key\n    AUTH=auth\n    COOKIE=[REDACTED]\n    MY_TOKEN_VALUE=[REDACTED]\n    DB_PASS=db\n    ACCESS_KEY_ID=[REDACTED]\n    FOO=${PUBLIC_FIXTURE}\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        }
+      }
+    },
+    "ws": {
+      "evidence_id": "ev_9c855910f1b02047da2214542f9b9f70bdd0e84695f72c744fc5c96a5bea1703",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cases": {
+        "Ws": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "Checking MCP server health...\n\nfixture: ws://127.0.0.1:1/mcp (WS) - ✗ Failed to connect - connect ECONNREFUSED 127.0.0.1:1\n",
+          "args": [
+            "list"
+          ]
+        }
+      }
+    },
+    "escape": {
+      "evidence_id": "ev_1ade4daa50cfbd06fdeca4eeeb69f90dbb444ca3dd2531ad6554a06957647631",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cases": {
+        "Escape": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list"
+          ],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs ABC DEF [31m\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "Env": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list"
+          ],
+          "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n  Environment:\n    TOKEN=[REDACTED]\n    API_KEY=[REDACTED]\n    PASSWORD=[REDACTED]\n    CLIENT_SECRET=[REDACTED]\n    DEBUG=debug\n    PUBLIC=public\n    X_CUSTOM=custom\n    SESSION_ID=[REDACTED]\n    URL=url\n    PATH_INFO=path\n    KEY=key\n    AUTH=auth\n    COOKIE=[REDACTED]\n    MY_TOKEN_VALUE=[REDACTED]\n    DB_PASS=db\n    ACCESS_KEY_ID=[REDACTED]\n    FOO=${PUBLIC_FIXTURE}\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+          "args": [
+            "get",
+            "fixture"
+          ]
+        },
+        "Ws": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "Checking MCP server health...\n\nfixture: ws://127.0.0.1:1/mcp (WS) - ✗ Failed to connect - connect ECONNREFUSED 127.0.0.1:1\n",
+          "args": [
+            "list"
+          ]
+        }
+      }
+    },
+    "diag": {
+      "evidence_id": "ev_e1ea427132fdb97b731c4a1c8d0ad5d13707aa5302891a7ebc4c8a999237873a",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cases": {
+        "Invalid": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "No MCP servers configured. Use `moss mcp add` to add a server.\n",
+          "args": [
+            "list"
+          ],
+          "err": "<tmp>/work/.mcp.json: MCP config is not a valid JSON\n"
+        },
+        "Wrong": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "No MCP servers configured. Use `moss mcp add` to add a server.\n",
+          "args": [
+            "list"
+          ],
+          "err": "<tmp>/work/.mcp.json: Missing \"mcpServers\" — found \"servers\" instead\n"
+        },
+        "Empty": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "out": "No MCP servers configured. Use `moss mcp add` to add a server.\n",
+          "args": [
+            "list"
+          ]
+        },
+        "ApprovedList": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list"
+          ],
+          "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs - ✓ Connected\n",
+          "args": [
+            "list"
+          ]
+        }
+      }
+    },
+    "ccStart": {
+      "evidence_id": "ev_ce3166b56476d971b8030b54b193567ab0a3d9a185d002ecec901186d1c8e6d1",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cases": {
+        "listConfig": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "server/discover",
+            "initialize",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [
+                "mcp__fixture__confirm",
+                "mcp__fixture__probe"
+              ],
+              "bytes": 36105
+            }
+          ]
+        },
+        "listStrict": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 35841
+            }
+          ]
+        }
+      }
+    },
+    "currentStart": {
+      "evidence_id": "ev_310be79a155664293d64135b3f5d1e2a2943070e02d39afdfac1e74e4a4929aa",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cases": {
+        "listConfig": {
+          "code": 0,
+          "signal": null,
+          "events": [
+            "start",
+            "initialize",
+            "tools/list",
+            "head"
+          ],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [
+                "mcp__fixture__confirm",
+                "mcp__fixture__probe"
+              ],
+              "bytes": 32531
+            }
+          ]
+        },
+        "listStrict": {
+          "code": 0,
+          "signal": null,
+          "events": [],
+          "files": [
+            "",
+            "",
+            ""
+          ],
+          "turns": [
+            {
+              "out": "DONE_115",
+              "is_error": false,
+              "denials": []
+            }
+          ],
+          "replies": [
+            [
+              "init",
+              "success",
+              null
+            ]
+          ],
+          "requests": [
+            {
+              "tools": [],
+              "bytes": 32267
+            }
+          ]
+        }
+      }
+    }
+  },
+  "desktop": {
+    "uiBefore": [
+      {
+        "kind": "preExtra",
+        "events": [
+          "PreToolUse"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "ui": {
+          "mode": "default",
+          "actual": "default",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "tools": [
+          [],
+          []
+        ]
+      },
+      {
+        "kind": "planPrExtra",
+        "events": [
+          "PermissionRequest"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "ui": {
+          "mode": "plan",
+          "actual": "plan",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "tools": [
+          [],
+          []
+        ]
+      },
+      {
+        "kind": "listRetry",
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "head"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "tools": [
+          []
+        ]
+      },
+      {
+        "kind": "listFail",
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "head"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "tools": [
+          []
+        ]
+      }
+    ],
+    "uiRewrite": [
+      {
+        "kind": "preExtra",
+        "events": [
+          "PreToolUse"
+        ],
+        "files": [
+          "",
+          "",
+          "MARKER"
+        ],
+        "ui": {
+          "mode": "default",
+          "actual": "default",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "tools": [
+          [],
+          []
+        ]
+      },
+      {
+        "kind": "planPrExtra",
+        "events": [
+          "PermissionRequest",
+          "PermissionRequest"
+        ],
+        "files": [
+          "",
+          "",
+          "MARKER"
+        ],
+        "ui": {
+          "mode": "plan",
+          "actual": "plan",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "tools": [
+          [],
+          []
+        ]
+      },
+      {
+        "kind": "preInvalid",
+        "events": [
+          "PreToolUse"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "ui": {
+          "mode": "default",
+          "actual": "default",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "tools": [
+          [],
+          []
+        ]
+      },
+      {
+        "kind": "planPrInvalid",
+        "events": [
+          "PermissionRequest"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "ui": {
+          "mode": "plan",
+          "actual": "plan",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "tools": [
+          [],
+          []
+        ]
+      }
+    ],
+    "uiCatalog": [
+      {
+        "kind": "listRetry",
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "head",
+          "tools/list",
+          "head",
+          "start",
+          "initialize",
+          "tools/list",
+          "head",
+          "tools/list",
+          "head",
+          "tools/call"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "tools": [
+          [
+            "mcp__fixture__confirm",
+            "mcp__fixture__probe"
+          ],
+          [
+            "mcp__fixture__confirm",
+            "mcp__fixture__probe"
+          ]
+        ]
+      },
+      {
+        "kind": "listFail",
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "head",
+          "tools/list",
+          "head",
+          "tools/list",
+          "head",
+          "tools/list",
+          "head"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "tools": [
+          []
+        ]
+      },
+      {
+        "kind": "listPageRetry",
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "head",
+          "tools/list",
+          "next",
+          "tools/list",
+          "head",
+          "tools/list",
+          "next",
+          "start",
+          "initialize",
+          "tools/list",
+          "head",
+          "tools/list",
+          "next",
+          "tools/list",
+          "head",
+          "tools/list",
+          "next",
+          "tools/call"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "tools": [
+          [
+            "mcp__fixture__confirm",
+            "mcp__fixture__page1",
+            "mcp__fixture__probe"
+          ],
+          [
+            "mcp__fixture__confirm",
+            "mcp__fixture__page1",
+            "mcp__fixture__probe"
+          ]
+        ]
+      }
+    ]
+  }
+}
