@@ -1,0 +1,4179 @@
+{
+  "ccTime": {
+    "evidence_id": "ev_8915b3baf3f064a276b7ede9b75b28b6ab69f8bc196c08f7e2242422dd4dc206",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "timeBase",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36449
+          }
+        ],
+        "fields": {},
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "time999",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36449
+          }
+        ],
+        "fields": {
+          "timeout": 999
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "time1000",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"MCP server \\\"fixture\\\" tool \\\"probe\\\" timed out after 1s\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 36463
+          }
+        ],
+        "fields": {
+          "timeout": 1000
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeReq",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36449
+          }
+        ],
+        "fields": {
+          "request_timeout_ms": 1000
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeReqLow",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36449
+          }
+        ],
+        "fields": {
+          "request_timeout_ms": 999
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeBoth",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"MCP server \\\"fixture\\\" tool \\\"probe\\\" timed out after 1s\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 36463
+          }
+        ],
+        "fields": {
+          "timeout": 1000,
+          "request_timeout_ms": 2500
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeOther",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36449
+          }
+        ],
+        "fields": {
+          "timeout": 2500,
+          "request_timeout_ms": 1000
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeEnv",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36449
+          }
+        ],
+        "fields": {
+          "timeout": 2500
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeEnvLow",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"MCP server \\\"fixture\\\" tool \\\"probe\\\" timed out after 1s\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 36463
+          }
+        ],
+        "fields": {
+          "timeout": 999
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeProject",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36449
+          }
+        ],
+        "fields": {
+          "request_timeout_ms": 1000
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "oldTime": {
+    "evidence_id": "ev_c057c1e8753730edf524840461a5b5b26b8913701bb97a2ad40f7c7b33f41224",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "timeBase",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\"}]",
+            "bytes": 32759
+          }
+        ],
+        "fields": {},
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "time999",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\"}]",
+            "bytes": 32759
+          }
+        ],
+        "fields": {
+          "timeout": 999
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "time1000",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\"}]",
+            "bytes": 32759
+          }
+        ],
+        "fields": {
+          "timeout": 1000
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeReq",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\"}]",
+            "bytes": 32759
+          }
+        ],
+        "fields": {
+          "request_timeout_ms": 1000
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeReqLow",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\"}]",
+            "bytes": 32759
+          }
+        ],
+        "fields": {
+          "request_timeout_ms": 999
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeBoth",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\"}]",
+            "bytes": 32759
+          }
+        ],
+        "fields": {
+          "timeout": 1000,
+          "request_timeout_ms": 2500
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeOther",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\"}]",
+            "bytes": 32759
+          }
+        ],
+        "fields": {
+          "timeout": 2500,
+          "request_timeout_ms": 1000
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeEnv",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"MCP server \\\"fixture\\\" tool \\\"probe\\\" timed out (first_byte) after 30s\"",
+            "bytes": 32811
+          }
+        ],
+        "fields": {
+          "timeout": 2500
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeEnvLow",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"MCP server \\\"fixture\\\" tool \\\"probe\\\" timed out (first_byte) after 30s\"",
+            "bytes": 32811
+          }
+        ],
+        "fields": {
+          "timeout": 999
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeProject",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\"}]",
+            "bytes": 32759
+          }
+        ],
+        "fields": {
+          "request_timeout_ms": 1000
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "newTime": {
+    "evidence_id": "ev_9964bd7645e94e1a383cfd6f3628e4da97833d1d27acb15dc6fe451d761fb69a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "timeBase",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\"}]",
+            "bytes": 32759
+          }
+        ],
+        "fields": {},
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "time999",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\"}]",
+            "bytes": 32759
+          }
+        ],
+        "fields": {
+          "timeout": 999
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "time1000",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"MCP server \\\"fixture\\\" tool \\\"probe\\\" timed out (first_byte) after 30s\"",
+            "bytes": 32811
+          }
+        ],
+        "fields": {
+          "timeout": 1000
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeReq",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\"}]",
+            "bytes": 32759
+          }
+        ],
+        "fields": {
+          "request_timeout_ms": 1000
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeReqLow",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\"}]",
+            "bytes": 32759
+          }
+        ],
+        "fields": {
+          "request_timeout_ms": 999
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeBoth",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"MCP server \\\"fixture\\\" tool \\\"probe\\\" timed out (first_byte) after 30s\"",
+            "bytes": 32811
+          }
+        ],
+        "fields": {
+          "timeout": 1000,
+          "request_timeout_ms": 2500
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeOther",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\"}]",
+            "bytes": 32759
+          }
+        ],
+        "fields": {
+          "timeout": 2500,
+          "request_timeout_ms": 1000
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeEnv",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\"}]",
+            "bytes": 32759
+          }
+        ],
+        "fields": {
+          "timeout": 2500
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeEnvLow",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"MCP server \\\"fixture\\\" tool \\\"probe\\\" timed out (first_byte) after 30s\"",
+            "bytes": 32811
+          }
+        ],
+        "fields": {
+          "timeout": 999
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "timeProject",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\"}]",
+            "bytes": 32759
+          }
+        ],
+        "fields": {
+          "request_timeout_ms": 1000
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "getTime": {
+    "evidence_id": "ev_3f764d8bc8f250e85810fa441266794f89160dac2120c62f3b6bb477a889855b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "Short",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n  Timeout: 100ms (ignored: below 1000ms minimum)\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+        "err": ""
+      }
+    ]
+  },
+  "ccDesc": {
+    "evidence_id": "ev_125b134c907d969fdbe24ce4e85ddb9d48e4b1d0b4fba9552b2b6fe8e02a480d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listDesc2047",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 42462
+          }
+        ],
+        "fields": {},
+        "desc": [
+          [
+            2053,
+            "KKKKKKKKKKKKKKKKKKKKKKKK🙂TAIL",
+            true
+          ],
+          null
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listDesc2048",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 42465
+          }
+        ],
+        "fields": {},
+        "desc": [
+          [
+            2054,
+            "KKKKKKKKKKKKKKKKKKKKKKKK🙂TAIL",
+            true
+          ],
+          null
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listDesc4095",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 48627
+          }
+        ],
+        "fields": {},
+        "desc": [
+          [
+            4108,
+            "KKKKKKKKKKKKKKKKK… [truncated]",
+            true
+          ],
+          null
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listDesc4096",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 48630
+          }
+        ],
+        "fields": {},
+        "desc": [
+          [
+            4109,
+            "KKKKKKKKKKKKKKKKK… [truncated]",
+            true
+          ],
+          null
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listDesc4097",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 48630
+          }
+        ],
+        "fields": {},
+        "desc": [
+          [
+            4109,
+            "KKKKKKKKKKKKKKKKK… [truncated]",
+            true
+          ],
+          null
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listDesc6500",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 48630
+          }
+        ],
+        "fields": {},
+        "desc": [
+          [
+            4109,
+            "KKKKKKKKKKKKKKKKK… [truncated]",
+            true
+          ],
+          null
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "server/discover",
+          "initialize",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "oldDesc": {
+    "evidence_id": "ev_56ea57e36aafcb2a603e6a00bfe494291deec71ba31b6c4bdb2eeb2f38de5592",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listDesc2047",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 38866
+          }
+        ],
+        "fields": {},
+        "desc": [
+          [
+            2061,
+            "KKKKKKKKKKKKKKKK\ud83d… [truncated]",
+            false
+          ],
+          [
+            2069,
+            "QQQQQQQQ\\ud83d… [truncated]\\n\\",
+            true
+          ]
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listDesc2048",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 38851
+          }
+        ],
+        "fields": {},
+        "desc": [
+          [
+            2061,
+            "KKKKKKKKKKKKKKKKK… [truncated]",
+            true
+          ],
+          [
+            2070,
+            "QQQQQQQQ… [truncated]\\n\\nWhen ",
+            true
+          ]
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listDesc4095",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 38851
+          }
+        ],
+        "fields": {},
+        "desc": [
+          [
+            2061,
+            "KKKKKKKKKKKKKKKKK… [truncated]",
+            true
+          ],
+          [
+            2070,
+            "QQQQQQQQ… [truncated]\\n\\nWhen ",
+            true
+          ]
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listDesc4096",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 38851
+          }
+        ],
+        "fields": {},
+        "desc": [
+          [
+            2061,
+            "KKKKKKKKKKKKKKKKK… [truncated]",
+            true
+          ],
+          [
+            2070,
+            "QQQQQQQQ… [truncated]\\n\\nWhen ",
+            true
+          ]
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listDesc4097",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 38851
+          }
+        ],
+        "fields": {},
+        "desc": [
+          [
+            2061,
+            "KKKKKKKKKKKKKKKKK… [truncated]",
+            true
+          ],
+          [
+            2070,
+            "QQQQQQQQ… [truncated]\\n\\nWhen ",
+            true
+          ]
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listDesc6500",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 38851
+          }
+        ],
+        "fields": {},
+        "desc": [
+          [
+            2061,
+            "KKKKKKKKKKKKKKKKK… [truncated]",
+            true
+          ],
+          [
+            2070,
+            "QQQQQQQQ… [truncated]\\n\\nWhen ",
+            true
+          ]
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "newDesc": {
+    "evidence_id": "ev_557bd20cb4289b7862f9919ea94164df1a819271ee1bf7990766244d3068191f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listDesc2047",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 38827
+          }
+        ],
+        "fields": {},
+        "desc": [
+          [
+            2053,
+            "KKKKKKKKKKKKKKKKKKKKKKKK🙂TAIL",
+            true
+          ],
+          [
+            2070,
+            "QQQQQQQ🙂TAIL\\n\\nWhen working ",
+            true
+          ]
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listDesc2048",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 38830
+          }
+        ],
+        "fields": {},
+        "desc": [
+          [
+            2054,
+            "KKKKKKKKKKKKKKKKKKKKKKKK🙂TAIL",
+            true
+          ],
+          [
+            2071,
+            "QQQQQQQ🙂TAIL\\n\\nWhen working ",
+            true
+          ]
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listDesc4095",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 44992
+          }
+        ],
+        "fields": {},
+        "desc": [
+          [
+            4108,
+            "KKKKKKKKKKKKKKKKK… [truncated]",
+            true
+          ],
+          [
+            4117,
+            "QQQQQQQQ… [truncated]\\n\\nWhen ",
+            true
+          ]
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listDesc4096",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 44995
+          }
+        ],
+        "fields": {},
+        "desc": [
+          [
+            4109,
+            "KKKKKKKKKKKKKKKKK… [truncated]",
+            true
+          ],
+          [
+            4118,
+            "QQQQQQQQ… [truncated]\\n\\nWhen ",
+            true
+          ]
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listDesc4097",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 44995
+          }
+        ],
+        "fields": {},
+        "desc": [
+          [
+            4109,
+            "KKKKKKKKKKKKKKKKK… [truncated]",
+            true
+          ],
+          [
+            4118,
+            "QQQQQQQQ… [truncated]\\n\\nWhen ",
+            true
+          ]
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listDesc6500",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 44995
+          }
+        ],
+        "fields": {},
+        "desc": [
+          [
+            4109,
+            "KKKKKKKKKKKKKKKKK… [truncated]",
+            true
+          ],
+          [
+            4118,
+            "QQQQQQQQ… [truncated]\\n\\nWhen ",
+            true
+          ]
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "ccMore": {
+    "evidence_id": "ev_5123eb6942f73965568ee84442f06f6789ed42c49e460c840787071a8be3856f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "MixedList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Checking MCP server health…\n\nfixture: <node> <tmp>/server.cjs - ⏸ Pending approval (run `claude` to approve)\n\nMCP config diagnostics ⚠\n\nFor help configuring MCP servers, see: https://code.claude.com/docs/en/mcp\n\n[Has warnings] Project config (shared via .mcp.json)\nLocation: <tmp>/work/.mcp.json\n └ [Warning] [broken] mcpServers.broken: Skipped — invalid MCP server config for \"broken\": command: expected string, received number\n\n",
+        "err": ""
+      },
+      {
+        "kind": "ParamList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Checking MCP server health…\n\nfixture: <node> <tmp>/server.cjs ${var%pattern} ${var#pattern} ${var} - ⏸ Pending approval (run `claude` to approve)\n",
+        "err": ""
+      },
+      {
+        "kind": "UnsetList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Checking MCP server health…\n\nfixture: <node> <tmp>/server.cjs ${MISSING_VAR} - ⏸ Pending approval (run `claude` to approve)\n\nMCP config diagnostics ⚠\n\nFor help configuring MCP servers, see: https://code.claude.com/docs/en/mcp\n\n[Has warnings] Project config (shared via .mcp.json)\nLocation: <tmp>/work/.mcp.json\n └ [Warning] [fixture] mcpServers.fixture: Missing environment variables: MISSING_VAR\n\n",
+        "err": ""
+      },
+      {
+        "kind": "NoTypeList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "No MCP servers configured. Use `claude mcp add` to add a server.\n\nMCP config diagnostics ⚠\n\nFor help configuring MCP servers, see: https://code.claude.com/docs/en/mcp\n\n[Has warnings] Project config (shared via .mcp.json)\nLocation: <tmp>/work/.mcp.json\n └ [Warning] [fixture] mcpServers.fixture: Skipped — MCP server \"fixture\" has a \"url\" but no \"type\"; add \"type\": \"http\" (or \"sse\" / \"ws\") to this entry\n\n",
+        "err": ""
+      },
+      {
+        "kind": "BlankList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Checking MCP server health…\n\nfixture:  (HTTP) - ⏸ Pending approval (run `claude` to approve)\n",
+        "err": ""
+      },
+      {
+        "kind": "RefList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "expanded",
+          "server/discover",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "Checking MCP server health…\n\nfixture: <node> <tmp>/server.cjs ${PUBLIC_FIXTURE} - ✔ Connected\n",
+        "err": ""
+      },
+      {
+        "kind": "RefGet",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "expanded",
+          "server/discover",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✔ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs ${PUBLIC_FIXTURE}\n\nTo remove this server, run: claude mcp remove fixture -s local\n",
+        "err": ""
+      },
+      {
+        "kind": "UrlList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Checking MCP server health…\n\nfixture: http://127.0.0.1:1/mcp?token=sample&format=json (HTTP) - ✘ Failed to connect — ECONNREFUSED: TypeError dialing http://127.0.0.1:1[redacted]?token=REDACTED&[redacted]=REDACTED (ECONNREFUSED)\n",
+        "err": ""
+      },
+      {
+        "kind": "UrlGet",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✘ Failed to connect\n  Issue: ECONNREFUSED: TypeError dialing http://127.0.0.1:1[redacted]?token=REDACTED&[redacted]=REDACTED (ECONNREFUSED)\n  Type: http\n  URL: http://127.0.0.1:1/mcp?token=sample&format=json\n\nTo remove this server, run: claude mcp remove fixture -s local\n",
+        "err": ""
+      },
+      {
+        "kind": "Env",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✔ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n  Environment:\n    TOKEN=[REDACTED]\n    API_KEY=[REDACTED]\n    PASSWORD=[REDACTED]\n    CLIENT_SECRET=[REDACTED]\n    DEBUG=debug\n    PUBLIC=public\n    X_CUSTOM=custom\n    SESSION_ID=[REDACTED]\n    URL=url\n    PATH_INFO=path\n    KEY=key\n    AUTH=auth\n    COOKIE=[REDACTED]\n    MY_TOKEN_VALUE=[REDACTED]\n    DB_PASS=db\n    ACCESS_KEY_ID=[REDACTED]\n    FOO=${PUBLIC_FIXTURE}\n\nTo remove this server, run: claude mcp remove fixture -s local\n",
+        "err": ""
+      }
+    ]
+  },
+  "oldMore": {
+    "evidence_id": "ev_9a2d2f8186aba38f6e0c076e185f0e686322fd01fad9c696e706a0c58d212c27",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "MixedList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "No MCP servers configured. Use `moss mcp add` to add a server.\n",
+        "err": "<tmp>/work/.mcp.json: Does not adhere to MCP server configuration schema\n"
+      },
+      {
+        "kind": "ParamList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs ${var%pattern} ${var#pattern} x - ⏸ Pending approval\n",
+        "err": "<tmp>/work/.mcp.json: Missing environment variables: var%pattern, var#pattern\n"
+      },
+      {
+        "kind": "UnsetList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs ${MISSING_VAR} - ⏸ Pending approval\n",
+        "err": "<tmp>/work/.mcp.json: Missing environment variables: MISSING_VAR\n"
+      },
+      {
+        "kind": "NoTypeList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "No MCP servers configured. Use `moss mcp add` to add a server.\n",
+        "err": "<tmp>/work/.mcp.json: Does not adhere to MCP server configuration schema\n"
+      },
+      {
+        "kind": "BlankList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Checking MCP server health...\n\nfixture:  (HTTP) - ⏸ Pending approval\n",
+        "err": ""
+      },
+      {
+        "kind": "RefList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "expanded",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs expanded - ✓ Connected\n",
+        "err": ""
+      },
+      {
+        "kind": "RefGet",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "expanded",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs ${PUBLIC_FIXTURE}\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+        "err": ""
+      },
+      {
+        "kind": "UrlList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Checking MCP server health...\n\nfixture: http://127.0.0.1:1/mcp?token=sample&format=json (HTTP) - ✗ Failed to connect - fetch failed\n",
+        "err": ""
+      },
+      {
+        "kind": "UrlGet",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✗ Failed to connect - fetch failed\n  Type: http\n  URL: http://127.0.0.1:1/mcp?token=sample&format=json\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+        "err": ""
+      },
+      {
+        "kind": "Env",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n  Environment:\n    TOKEN=[REDACTED]\n    API_KEY=[REDACTED]\n    PASSWORD=[REDACTED]\n    CLIENT_SECRET=[REDACTED]\n    DEBUG=debug\n    PUBLIC=public\n    X_CUSTOM=custom\n    SESSION_ID=[REDACTED]\n    URL=url\n    PATH_INFO=path\n    KEY=key\n    AUTH=auth\n    COOKIE=[REDACTED]\n    MY_TOKEN_VALUE=[REDACTED]\n    DB_PASS=db\n    ACCESS_KEY_ID=[REDACTED]\n    FOO=${PUBLIC_FIXTURE}\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+        "err": ""
+      }
+    ]
+  },
+  "ccExtra": {
+    "evidence_id": "ev_a24671827b51ca8ea707aae30152e51419911a864ead40c15c1293c8ce6d22f7",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "SdkList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "No MCP servers configured. Use `claude mcp add` to add a server.\n\nMCP config diagnostics ⚠\n\nFor help configuring MCP servers, see: https://code.claude.com/docs/en/mcp\n\n[Has warnings] Project config (shared via .mcp.json)\nLocation: <tmp>/work/.mcp.json\n └ [Warning] [fixture] mcpServers.fixture: Skipped — MCP server \"fixture\" declares type \"sdk\", which only an SDK host application can register\n\n",
+        "err": ""
+      },
+      {
+        "kind": "SpaceList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Checking MCP server health…\n\nfixture: <node>  <tmp>/server.cjs - ⏸ Pending approval (run `claude` to approve)\n\nMCP config diagnostics ⚠\n\nFor help configuring MCP servers, see: https://code.claude.com/docs/en/mcp\n\n[Has warnings] Project config (shared via .mcp.json)\nLocation: <tmp>/work/.mcp.json\n └ [Warning] [fixture] mcpServers.fixture: Leading or trailing whitespace in: command\n\n",
+        "err": ""
+      },
+      {
+        "kind": "AwsGet",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✔ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n  Environment:\n    AWS_BEARER_TOKEN_BEDROCK=[REDACTED]\n\nTo remove this server, run: claude mcp remove fixture -s local\n",
+        "err": ""
+      },
+      {
+        "kind": "MixedApprovedList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "Checking MCP server health…\n\nfixture: <node> <tmp>/server.cjs - ✔ Connected\n\nMCP config diagnostics ⚠\n\nFor help configuring MCP servers, see: https://code.claude.com/docs/en/mcp\n\n[Has warnings] Project config (shared via .mcp.json)\nLocation: <tmp>/work/.mcp.json\n └ [Warning] [broken] mcpServers.broken: Skipped — invalid MCP server config for \"broken\": command: expected string, received number\n\n",
+        "err": ""
+      }
+    ]
+  },
+  "oldExtra": {
+    "evidence_id": "ev_1609db645f0afaa4928bc87e1ae6a9a8d57e33e6d7742ba41fe0e449ab8c5a7f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "SdkList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Checking MCP server health...\n\n",
+        "err": ""
+      },
+      {
+        "kind": "SpaceList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Checking MCP server health...\n\nfixture: <node>  <tmp>/server.cjs - ⏸ Pending approval\n",
+        "err": ""
+      },
+      {
+        "kind": "AwsGet",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "empty-aws",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n  Environment:\n    AWS_BEARER_TOKEN_BEDROCK=[REDACTED]\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+        "err": ""
+      },
+      {
+        "kind": "MixedApprovedList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "No MCP servers configured. Use `moss mcp add` to add a server.\n",
+        "err": "<tmp>/work/.mcp.json: Does not adhere to MCP server configuration schema\n"
+      }
+    ]
+  },
+  "ccCustom": {
+    "evidence_id": "ev_51ea5d120331553987489704d6d16abdd4b09730d2e96ba4dac767eb94fbca48",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "Custom",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "custom",
+          "nonempty",
+          "server/discover",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✔ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n  Environment:\n    CLAUDE_PROJECT_DIR=custom\n    AWS_BEARER_TOKEN_BEDROCK=[REDACTED]\n\nTo remove this server, run: claude mcp remove fixture -s local\n",
+        "err": ""
+      }
+    ]
+  },
+  "oldCustom": {
+    "evidence_id": "ev_0d7561a163dab93609db049beac6291a4a73f145b15ed29844fc158de07ce5e8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "Custom",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "custom",
+          "nonempty",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n  Environment:\n    CLAUDE_PROJECT_DIR=custom\n    AWS_BEARER_TOKEN_BEDROCK=[REDACTED]\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+        "err": ""
+      }
+    ]
+  },
+  "newProject": {
+    "evidence_id": "ev_c46e75808cbc320a565193568b69b9eb058fd21dbc1c3875c64a8e8cfd0a28b2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "MixedList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs - ⏸ Pending approval\n",
+        "err": "<tmp>/work/.mcp.json: MCP server \"broken\": Skipped invalid configuration. Check command, args and transport type.\n"
+      },
+      {
+        "kind": "MixedApprovedList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs - ✓ Connected\n",
+        "err": "<tmp>/work/.mcp.json: MCP server \"broken\": Skipped invalid configuration. Check command, args and transport type.\n"
+      },
+      {
+        "kind": "NoTypeList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "No MCP servers configured. Use `moss mcp add` to add a server.\n",
+        "err": "<tmp>/work/.mcp.json: MCP server \"fixture\": URL without a type. Add \"type\": \"http\" (or \"sse\" / \"ws\").\n"
+      },
+      {
+        "kind": "SdkList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "No MCP servers configured. Use `moss mcp add` to add a server.\n",
+        "err": "<tmp>/work/.mcp.json: MCP server \"fixture\": Skipped type \"sdk\". Only an SDK host can register an in-process server.\n"
+      },
+      {
+        "kind": "SpaceList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Checking MCP server health...\n\nfixture: <node>  <tmp>/server.cjs - ⏸ Pending approval\n",
+        "err": "<tmp>/work/.mcp.json: MCP server \"fixture\": Leading or trailing whitespace in: command\n"
+      },
+      {
+        "kind": "Invalid",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "No MCP servers configured. Use `moss mcp add` to add a server.\n",
+        "err": "<tmp>/work/.mcp.json: MCP config is not a valid JSON\n"
+      },
+      {
+        "kind": "Wrong",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "No MCP servers configured. Use `moss mcp add` to add a server.\n",
+        "err": "<tmp>/work/.mcp.json: Missing \"mcpServers\" — found \"servers\" instead\n"
+      }
+    ]
+  },
+  "newParam": {
+    "evidence_id": "ev_c1a9453bd8b87ee1366f0658f8facd02175e9c545a3faf8ed068807fdfa0292b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "ParamList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs ${var%pattern} ${var#pattern} x:-y - ⏸ Pending approval\n",
+        "err": ""
+      },
+      {
+        "kind": "UnsetList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs ${MISSING_VAR} - ⏸ Pending approval\n",
+        "err": "<tmp>/work/.mcp.json: Missing environment variables: MISSING_VAR\n"
+      }
+    ]
+  },
+  "ref": {
+    "evidence_id": "ev_ab9521ce39960225e07dbd6d8f0f458b572b3a629df12463ce1715f3b1d2f8c9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "RefList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "expanded",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs ${PUBLIC_FIXTURE} - ✓ Connected\n",
+        "err": ""
+      },
+      {
+        "kind": "RefGet",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "expanded",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs ${PUBLIC_FIXTURE}\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+        "err": ""
+      },
+      {
+        "kind": "ParamList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs ${var%pattern} ${var#pattern} ${var} - ⏸ Pending approval\n",
+        "err": ""
+      },
+      {
+        "kind": "MixedApprovedList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "Checking MCP server health...\n\nfixture: <node> <tmp>/server.cjs - ✓ Connected\n",
+        "err": "<tmp>/work/.mcp.json: MCP server \"broken\": Skipped invalid configuration. Check command, args and transport type.\n"
+      },
+      {
+        "kind": "SdkList",
+        "args": [
+          "list"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "No MCP servers configured. Use `moss mcp add` to add a server.\n",
+        "err": "<tmp>/work/.mcp.json: MCP server \"fixture\": Skipped type \"sdk\". Only an SDK host can register an in-process server.\n"
+      }
+    ]
+  },
+  "stdio": {
+    "evidence_id": "ev_9e8836fe9e204eaddf689ea243232dacac130c0d6a1c70a1e302a54e0f2a5c2c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "Env",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n  Environment:\n    TOKEN=[REDACTED]\n    API_KEY=[REDACTED]\n    PASSWORD=[REDACTED]\n    CLIENT_SECRET=[REDACTED]\n    DEBUG=debug\n    PUBLIC=public\n    X_CUSTOM=custom\n    SESSION_ID=[REDACTED]\n    URL=url\n    PATH_INFO=path\n    KEY=key\n    AUTH=auth\n    COOKIE=[REDACTED]\n    MY_TOKEN_VALUE=[REDACTED]\n    DB_PASS=db\n    ACCESS_KEY_ID=[REDACTED]\n    FOO=${PUBLIC_FIXTURE}\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+        "err": ""
+      },
+      {
+        "kind": "Custom",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "custom",
+          "nonempty",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n  Environment:\n    CLAUDE_PROJECT_DIR=custom\n    AWS_BEARER_TOKEN_BEDROCK=[REDACTED]\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+        "err": ""
+      },
+      {
+        "kind": "AwsGet",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs\n  Environment:\n    AWS_BEARER_TOKEN_BEDROCK=[REDACTED]\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+        "err": ""
+      }
+    ]
+  },
+  "uiOld": {
+    "cases": [
+      {
+        "kind": "time1000",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 100504
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\"}]",
+            "bytes": 100732
+          }
+        ],
+        "fields": {
+          "timeout": 1000
+        },
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "cancel",
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "kind": "timeReq",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 100504
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\"}]",
+            "bytes": 100732
+          }
+        ],
+        "fields": {
+          "request_timeout_ms": 1000
+        },
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "cancel",
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "uiTime3": {
+    "cases": [
+      {
+        "kind": "time1000",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 100504
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"MCP server \\\"fixture\\\" tool \\\"probe\\\" timed out (first_byte) after 30s\"",
+            "bytes": 100784
+          }
+        ],
+        "fields": {
+          "timeout": 1000
+        },
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "cancel",
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "cancel",
+          "sent",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "kind": "time999",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 100504
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"SLOW_DONE\"}]",
+            "bytes": 100732
+          }
+        ],
+        "fields": {
+          "timeout": 999
+        },
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "cancel",
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "sent",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "uiDescOld": {
+    "cases": [
+      {
+        "kind": "listDesc4095",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 106824
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"{\\\"behavior\\\":\\\"deny\\\",\\\"message\\\":\\\"FIXTURE_DECLINED\\\"}\"}]",
+            "bytes": 107099
+          }
+        ],
+        "fields": {},
+        "desc": [
+          [
+            2061,
+            "KKKKKKKKKKKKKKKKK… [truncated]",
+            true
+          ],
+          [
+            2070,
+            "QQQQQQQQ… [truncated]\\n\\nWhen ",
+            true
+          ]
+        ],
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "cancel",
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "uiDesc": {
+    "cases": [
+      {
+        "kind": "listDesc4095",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 112965
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"{\\\"behavior\\\":\\\"deny\\\",\\\"message\\\":\\\"FIXTURE_DECLINED\\\"}\"}]",
+            "bytes": 113240
+          }
+        ],
+        "fields": {},
+        "desc": [
+          [
+            4108,
+            "KKKKKKKKKKKKKKKKK… [truncated]",
+            true
+          ],
+          [
+            4117,
+            "QQQQQQQQ… [truncated]\\n\\nWhen ",
+            true
+          ]
+        ],
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "initialize",
+          "tools/list",
+          "cancel",
+          "start",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "uiEnv": {
+    "cases": [
+      {
+        "kind": "listOK",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 100504
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"{\\\"behavior\\\":\\\"deny\\\",\\\"message\\\":\\\"FIXTURE_DECLINED\\\"}\"}]",
+            "bytes": 100779
+          }
+        ],
+        "fields": {},
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "head",
+          "cancel",
+          "start",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "head",
+          "tools/call",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  }
+}

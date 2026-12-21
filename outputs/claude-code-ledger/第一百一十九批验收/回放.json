@@ -1,0 +1,1997 @@
+{
+  "ccLarge": {
+    "evidence_id": "ev_5be67e967c4d81d76e64efaef868ba80ef4d3de795f13485c11d43d69fd62d54",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listBigSmall",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"HUGE_BEGIN<payload>",
+            "bytes": 72458
+          }
+        ],
+        "fields": {},
+        "sizes": [
+          [
+            36027,
+            false,
+            false,
+            false
+          ],
+          [
+            72380,
+            true,
+            true,
+            false
+          ]
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "tools/call"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "left": [],
+        "err": ""
+      },
+      {
+        "kind": "listBig",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "\"Error: result (380,018 characters across 1 line) exceeds maximum allowed tokens. Output has been saved to <tmp>/config/projects/<project>",
+            "bytes": 38036
+          }
+        ],
+        "fields": {},
+        "sizes": [
+          [
+            36027,
+            false,
+            false,
+            false
+          ],
+          [
+            37958,
+            false,
+            false,
+            false
+          ]
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "tools/call"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "left": [],
+        "err": ""
+      },
+      {
+        "kind": "listBigError",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 2,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": false,
+            "reply": "\"Error: result (380,018 characters across 1 line) exceeds maximum allowed tokens. Output has been saved to <tmp>/config/projects/<project>",
+            "bytes": 42533
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": false,
+            "reply": "\"Error: result (380,018 characters across 1 line) exceeds maximum allowed tokens. Output has been saved to <tmp>/config/projects/<project>",
+            "bytes": 42929
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": false,
+            "bytes": 36752
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": false,
+            "reply": "\"Error: result (380,018 characters across 1 line) exceeds maximum allowed tokens. Output has been saved to <tmp>/config/projects/<project>",
+            "bytes": 38683
+          }
+        ],
+        "fields": {},
+        "sizes": [
+          [
+            36027,
+            false,
+            false,
+            false
+          ],
+          [
+            37958,
+            false,
+            false,
+            false
+          ],
+          [
+            42447,
+            false,
+            false,
+            false
+          ],
+          [
+            42843,
+            false,
+            false,
+            false
+          ],
+          [
+            36672,
+            false,
+            false,
+            false
+          ],
+          [
+            38603,
+            false,
+            false,
+            false
+          ]
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "failedOnce": true,
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "tools/call"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "left": [],
+        "err": ""
+      }
+    ]
+  },
+  "oldLarge": {
+    "evidence_id": "ev_a89e1e0d5e1d1781203d48a380af42fd3537725640c46df8e340110fd96cb0b0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listBigSmall",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"HUGE_BEGIN<payload>",
+            "bytes": 68768
+          }
+        ],
+        "fields": {},
+        "sizes": [
+          [
+            32477,
+            false,
+            false,
+            false
+          ],
+          [
+            68714,
+            true,
+            true,
+            false
+          ]
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "tools/call"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "left": [],
+        "err": ""
+      },
+      {
+        "kind": "listBig",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "\"<persisted-output>\\nOutput too large (371.2KB). Full output saved to: <tmp>/config/projects/<project>",
+            "bytes": 35081
+          }
+        ],
+        "fields": {},
+        "sizes": [
+          [
+            32477,
+            false,
+            false,
+            false
+          ],
+          [
+            35027,
+            true,
+            false,
+            true
+          ]
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "tools/call"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "left": [
+          "tool-results",
+          "call_1.json"
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listBigError",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 2,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "\"<persisted-output>\\nOutput too large (371.2KB). Full output saved to: <tmp>/config/projects/<project>",
+            "bytes": 40796
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": false,
+            "bytes": 33330
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": false,
+            "reply": "\"<persisted-output>\\nOutput too large (371.2KB). Full output saved to: <tmp>/config/projects/<project>",
+            "bytes": 35880
+          }
+        ],
+        "fields": {},
+        "sizes": [
+          [
+            32477,
+            false,
+            false,
+            false
+          ],
+          [
+            35027,
+            true,
+            false,
+            true
+          ],
+          [
+            40738,
+            true,
+            false,
+            true
+          ],
+          [
+            33274,
+            false,
+            false,
+            false
+          ],
+          [
+            35824,
+            true,
+            false,
+            true
+          ]
+        ],
+        "failedOnce": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "tools/call"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "left": [
+          "tool-results",
+          "call_1.json"
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "uiLarge": {
+    "cases": [
+      {
+        "kind": "listBig",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 100504
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "\"<persisted-output>\\nOutput too large (371.2KB). Full output saved to: <tmp>/home/sessions/1e59be39-ea22-4e53-8e3c-68eeefd0e28b/runtime/engine/d7ed15ab-b1f5-49e1-b6a",
+            "bytes": 103028
+          }
+        ],
+        "fields": {},
+        "sizes": [
+          [
+            98570,
+            false,
+            false,
+            false
+          ],
+          [
+            101094,
+            true,
+            false,
+            true
+          ]
+        ],
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "cancel",
+          "start",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "kind": "listBigError",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 100504
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "\"<persisted-output>\\nOutput too large (371.2KB). Full output saved to: <tmp>/home/sessions/3dc939c8-71fd-44f5-b9d6-78a93c03a74d/runtime/engine/aa09b3c5-7130-46e4-97d",
+            "bytes": 103792
+          }
+        ],
+        "fields": {},
+        "sizes": [
+          [
+            98570,
+            false,
+            false,
+            false
+          ],
+          [
+            101094,
+            true,
+            false,
+            true
+          ],
+          [
+            101860,
+            true,
+            false,
+            true
+          ],
+          [
+            98176,
+            false,
+            false,
+            false
+          ]
+        ],
+        "failedOnce": true,
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "cancel",
+          "start",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "tools/call",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "ccKeep": {
+    "evidence_id": "ev_5fb8139291319fd9793d4934389de69bc7714f1ae29b6ae5db9c97d189973d3c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listBigKeep",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "\"Error: result (380,018 characters across 1 line) exceeds maximum allowed tokens. Output has been saved to <tmp>/config/projects/<project>",
+            "bytes": 38036
+          }
+        ],
+        "fields": {},
+        "sizes": [
+          [
+            36027,
+            false,
+            false,
+            false
+          ],
+          [
+            37958,
+            false,
+            false,
+            false
+          ]
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "during": [
+          "tool-results",
+          "mcp-fixture-probe-1797835981392-09y4zk.txt"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "tools/call"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "left": [
+          "tool-results",
+          "mcp-fixture-probe-1797835981392-09y4zk.txt"
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listBig",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "\"Error: result (380,018 characters across 1 line) exceeds maximum allowed tokens. Output has been saved to <tmp>/config/projects/<project>",
+            "bytes": 38036
+          }
+        ],
+        "fields": {},
+        "sizes": [
+          [
+            36027,
+            false,
+            false,
+            false
+          ],
+          [
+            37958,
+            false,
+            false,
+            false
+          ]
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "during": [
+          "tool-results",
+          "mcp-fixture-probe-1797835981709-zcsqnf.txt"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "tools/call"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "left": [],
+        "err": ""
+      }
+    ]
+  },
+  "oldKeep": {
+    "evidence_id": "ev_15e8fdbda8cc51acc6c2db956bb4731c234e937d8d3b2e2afd844e03bf4dc5f5",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listBigKeep",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "\"<persisted-output>\\nOutput too large (371.2KB). Full output saved to: <tmp>/config/projects/<project>",
+            "bytes": 35081
+          }
+        ],
+        "fields": {},
+        "sizes": [
+          [
+            32477,
+            false,
+            false,
+            false
+          ],
+          [
+            35027,
+            true,
+            false,
+            true
+          ]
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "during": [
+          "tool-results",
+          "call_1.json"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "tools/call"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "left": [
+          "tool-results",
+          "call_1.json"
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listBig",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "\"<persisted-output>\\nOutput too large (371.2KB). Full output saved to: <tmp>/config/projects/<project>",
+            "bytes": 35081
+          }
+        ],
+        "fields": {},
+        "sizes": [
+          [
+            32477,
+            false,
+            false,
+            false
+          ],
+          [
+            35027,
+            true,
+            false,
+            true
+          ]
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "during": [
+          "tool-results",
+          "call_1.json"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "tools/call"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "left": [
+          "tool-results",
+          "call_1.json"
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "ccSignals": {
+    "evidence_id": "ev_221a60c232a6bb066bdbe6d489f30fedc08673d18f966b53159c2fe69fa3fb94",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listBigSigInt",
+        "turns": [
+          {
+            "subtype": "error_during_execution",
+            "is_error": true,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          }
+        ],
+        "fields": {},
+        "sizes": [
+          [
+            36027,
+            false,
+            false,
+            false
+          ]
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "during": [
+          "tool-results",
+          "mcp-fixture-probe-1797836053313-v4s63c.txt"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "tools/call"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "left": [],
+        "err": ""
+      },
+      {
+        "kind": "listBigSigTerm",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": true,
+            "out": "API Error: API returned an empty or malformed response (HTTP 200) — check for a proxy or gateway intercepting ",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          }
+        ],
+        "fields": {},
+        "sizes": [
+          [
+            36027,
+            false,
+            false,
+            false
+          ]
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "during": [
+          "tool-results",
+          "mcp-fixture-probe-1797836053585-iuiuml.txt"
+        ],
+        "code": 143,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "tools/call"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "left": [],
+        "err": ""
+      }
+    ]
+  },
+  "oldSignals": {
+    "evidence_id": "ev_d4de674abdd9ffb52af7556e10a6b851a98bf6971bb0e34c990b1ff0539c54f8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listBigSigInt",
+        "turns": [
+          {
+            "subtype": "error_during_execution",
+            "is_error": true,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          }
+        ],
+        "fields": {},
+        "sizes": [
+          [
+            32477,
+            false,
+            false,
+            false
+          ]
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "during": [
+          "tool-results",
+          "call_1.json"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "tools/call"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "left": [
+          "tool-results",
+          "call_1.json"
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listBigSigTerm",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": true,
+            "out": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          }
+        ],
+        "fields": {},
+        "sizes": [
+          [
+            32477,
+            false,
+            false,
+            false
+          ]
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "during": [
+          "tool-results",
+          "call_1.json"
+        ],
+        "code": 143,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "tools/call"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "left": [
+          "tool-results",
+          "call_1.json"
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "newKeep": {
+    "evidence_id": "ev_7fac4ef832089aa308bd8b5fa100e61ca739c6981aeb84d7ebf9e9bcce036bd6",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listBigKeep",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "\"<persisted-output>\\nOutput too large (371.2KB). Full output saved to: <tmp>/config/projects/<project>",
+            "bytes": 35081
+          }
+        ],
+        "fields": {},
+        "sizes": [
+          [
+            32477,
+            false,
+            false,
+            false
+          ],
+          [
+            35027,
+            true,
+            false,
+            true
+          ]
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "during": [
+          "tool-results",
+          "call_1.json"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "tools/call"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "left": [
+          "tool-results",
+          "call_1.json"
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listBig",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "\"<persisted-output>\\nOutput too large (371.2KB). Full output saved to: <tmp>/config/projects/<project>",
+            "bytes": 35081
+          }
+        ],
+        "fields": {},
+        "sizes": [
+          [
+            32477,
+            false,
+            false,
+            false
+          ],
+          [
+            35027,
+            true,
+            false,
+            true
+          ]
+        ],
+        "during": [
+          "tool-results",
+          "call_1.json"
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "tools/call"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "left": [
+          "tool-results"
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listBigSigInt",
+        "turns": [
+          {
+            "subtype": "error_during_execution",
+            "is_error": true,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          }
+        ],
+        "fields": {},
+        "sizes": [
+          [
+            32477,
+            false,
+            false,
+            false
+          ]
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "during": [
+          "tool-results",
+          "call_1.json"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "tools/call"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "left": [
+          "tool-results"
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listBigSigTerm",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": true,
+            "out": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          }
+        ],
+        "fields": {},
+        "sizes": [
+          [
+            32477,
+            false,
+            false,
+            false
+          ]
+        ],
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "during": [
+          "tool-results"
+        ],
+        "code": 143,
+        "signal": null,
+        "events": [
+          "start",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "tools/call"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "left": [
+          "tool-results"
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "ccRet": {
+    "evidence_id": "ev_ae0323668e81fae852a5e3843cea9a74ecb04239f31d2cebe2c95c13408d3b6b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "retNormal",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "tail": "r>\\n<total_tokens>15000000 tokens left</total_tokens>\\n</system-reminder>\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nToday's date is 2026-12-21.\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"LEDGER_115\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]",
+            "bytes": 35841
+          }
+        ],
+        "fields": {},
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "transcripts": 1,
+        "err": ""
+      },
+      {
+        "kind": "retZero",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "tail": "r>\\n<total_tokens>15000000 tokens left</total_tokens>\\n</system-reminder>\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nToday's date is 2026-12-21.\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"LEDGER_115\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]",
+            "bytes": 35841
+          }
+        ],
+        "fields": {},
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "transcripts": 1,
+        "err": ""
+      },
+      {
+        "kind": "retHuge",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "tail": "r>\\n<total_tokens>15000000 tokens left</total_tokens>\\n</system-reminder>\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nToday's date is 2026-12-21.\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"LEDGER_115\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]",
+            "bytes": 35841
+          }
+        ],
+        "fields": {},
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "transcripts": 1,
+        "err": ""
+      }
+    ]
+  },
+  "oldRet": {
+    "evidence_id": "ev_13e53d9cf97bedb3fb3291c765726cf124932af57931c205f2d291212d110cf2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "retNormal",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "tail": "RTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"LEDGER_115\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]",
+            "bytes": 32267
+          }
+        ],
+        "fields": {},
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "transcripts": 1,
+        "err": ""
+      },
+      {
+        "kind": "retZero",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "tail": "RTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"LEDGER_115\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]",
+            "bytes": 32267
+          }
+        ],
+        "fields": {},
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "transcripts": 0,
+        "err": ""
+      },
+      {
+        "kind": "retHuge",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "tail": "RTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"LEDGER_115\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]",
+            "bytes": 32267
+          }
+        ],
+        "fields": {},
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "transcripts": 1,
+        "err": ""
+      }
+    ]
+  },
+  "reserved": {
+    "evidence_id": "ev_383a35c5f0adf01161ea65c070cf503965b7d5ac7ed31f2f6579cd13a9871c2a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      [
+        "memory",
+        true
+      ],
+      [
+        "tiny_memory",
+        true
+      ],
+      [
+        "Memory",
+        true
+      ],
+      [
+        "MEMORY",
+        true
+      ],
+      [
+        "connector-downloads",
+        true
+      ],
+      [
+        "0b096c00-35c9-4176-aebf-afcdeef73285",
+        false
+      ],
+      [
+        "ordinary",
+        false
+      ]
+    ]
+  },
+  "sweepBefore": {
+    "samples": [
+      "0b096c00-35c9-4176-aebf-afcdeef73285.jsonl",
+      "0b096c00-35c9-4176-aebf-afcdeef73285/subagents/agent-a.jsonl",
+      "0b096c00-35c9-4176-aebf-afcdeef73285/tool-results/old.txt",
+      "memory/MEMORY.md",
+      "memory/tool-results/note.txt",
+      "recent.jsonl"
+    ],
+    "status": {
+      "messages": 3,
+      "errors": 0
+    },
+    "kept": [
+      "0b096c00-35c9-4176-aebf-afcdeef73285",
+      "memory",
+      "recent.jsonl",
+      "memory/MEMORY.md",
+      "0b096c00-35c9-4176-aebf-afcdeef73285/subagents",
+      "0b096c00-35c9-4176-aebf-afcdeef73285/subagents/agent-a.jsonl"
+    ]
+  },
+  "sweep": {
+    "samples": [
+      "0b096c00-35c9-4176-aebf-afcdeef73285.jsonl",
+      "0b096c00-35c9-4176-aebf-afcdeef73285/subagents/agent-a.jsonl",
+      "0b096c00-35c9-4176-aebf-afcdeef73285/tool-results/old.txt",
+      "memory/MEMORY.md",
+      "memory/tool-results/note.txt",
+      "recent.jsonl"
+    ],
+    "status": {
+      "messages": 2,
+      "errors": 0
+    },
+    "kept": [
+      "0b096c00-35c9-4176-aebf-afcdeef73285",
+      "memory",
+      "recent.jsonl",
+      "0b096c00-35c9-4176-aebf-afcdeef73285/subagents",
+      "memory/MEMORY.md",
+      "memory/tool-results",
+      "0b096c00-35c9-4176-aebf-afcdeef73285/subagents/agent-a.jsonl",
+      "memory/tool-results/note.txt"
+    ]
+  }
+}

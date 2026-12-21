@@ -1,0 +1,894 @@
+{
+  "ccAdd": {
+    "evidence_id": "ev_ee917303ae076fc7fc62102e6f197cd3e3779df375fe9099ae8a3f2c6d711dc6",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "AddOk",
+        "args": [
+          "add-json",
+          "added",
+          "{\"command\":\"demo\"}"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddStdin",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddInside",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddBlank",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "There is no JSON on stdin. Pipe it in, or pass it as the argument.\n"
+      },
+      {
+        "kind": "AddInvalid",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: not a JSON object. Check its quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddUrl",
+        "args": [
+          "add-json",
+          "added",
+          "{\"url\":\"https://example.test\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: it has a \"url\" but no \"type\". Add \"type\": \"http\" (or \"sse\" / \"ws\").\n"
+      },
+      {
+        "kind": "AddArgs",
+        "args": [
+          "add-json",
+          "added",
+          "{\"command\":\"demo\",\"args\":\"bad\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: args: expected array, received string\n"
+      },
+      {
+        "kind": "AddBadType",
+        "args": [
+          "add-json",
+          "added",
+          "{\"type\":\"foo\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: unknown \"type\". Use \"stdio\", \"sse\", \"http\" (or \"streamable-http\") or \"ws\".\n"
+      },
+      {
+        "kind": "AddEmpty",
+        "args": [
+          "add-json",
+          "added",
+          "{}"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: it needs a \"command\" for a local server, or a \"type\" and a \"url\" for a remote one.\n"
+      },
+      {
+        "kind": "AddNumber",
+        "args": [
+          "add-json",
+          "added",
+          "12"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: not a JSON object. Check its quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddHttp",
+        "args": [
+          "add-json",
+          "added",
+          "{\"type\":\"http\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: url: expected string, received undefined\n"
+      },
+      {
+        "kind": "AddNull",
+        "args": [
+          "add-json",
+          "added",
+          "null"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: not a JSON object. Check its quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddEnv",
+        "args": [
+          "add-json",
+          "added",
+          "{\"command\":\"demo\",\"env\":{\"a\":1}}"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: env.a: expected string, received number\n"
+      },
+      {
+        "kind": "AddString",
+        "args": [
+          "add-json",
+          "added",
+          "\"text\""
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: not a JSON object. Check its quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddArray",
+        "args": [
+          "add-json",
+          "added",
+          "[]"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: not a JSON object. Check its quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddSyntax",
+        "args": [
+          "add-json",
+          "added",
+          "{"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: not a JSON object. Check its quotes, commas and braces.\n"
+      }
+    ]
+  },
+  "oldAdd": {
+    "evidence_id": "ev_d127285400205677386734a0a1ba9aa95e3b00535975876ee2a103f6b89a14f1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "AddOk",
+        "args": [
+          "add-json",
+          "added",
+          "{\"command\":\"demo\"}"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddStdin",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: : Invalid input\n"
+      },
+      {
+        "kind": "AddInside",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: : Invalid input\n"
+      },
+      {
+        "kind": "AddBlank",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: : Invalid input\n"
+      },
+      {
+        "kind": "AddInvalid",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: : Invalid input\n"
+      },
+      {
+        "kind": "AddUrl",
+        "args": [
+          "add-json",
+          "added",
+          "{\"url\":\"https://example.test\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: : Invalid input\n"
+      },
+      {
+        "kind": "AddArgs",
+        "args": [
+          "add-json",
+          "added",
+          "{\"command\":\"demo\",\"args\":\"bad\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: : Invalid input\n"
+      },
+      {
+        "kind": "AddBadType",
+        "args": [
+          "add-json",
+          "added",
+          "{\"type\":\"foo\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: : Invalid input\n"
+      },
+      {
+        "kind": "AddEmpty",
+        "args": [
+          "add-json",
+          "added",
+          "{}"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: : Invalid input\n"
+      },
+      {
+        "kind": "AddNumber",
+        "args": [
+          "add-json",
+          "added",
+          "12"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: : Invalid input\n"
+      },
+      {
+        "kind": "AddHttp",
+        "args": [
+          "add-json",
+          "added",
+          "{\"type\":\"http\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: : Invalid input\n"
+      },
+      {
+        "kind": "AddNull",
+        "args": [
+          "add-json",
+          "added",
+          "null"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: : Invalid input\n"
+      },
+      {
+        "kind": "AddEnv",
+        "args": [
+          "add-json",
+          "added",
+          "{\"command\":\"demo\",\"env\":{\"a\":1}}"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: : Invalid input\n"
+      },
+      {
+        "kind": "AddString",
+        "args": [
+          "add-json",
+          "added",
+          "\"text\""
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: : Invalid input\n"
+      },
+      {
+        "kind": "AddArray",
+        "args": [
+          "add-json",
+          "added",
+          "[]"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: : Invalid input\n"
+      },
+      {
+        "kind": "AddSyntax",
+        "args": [
+          "add-json",
+          "added",
+          "{"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: : Invalid input\n"
+      }
+    ]
+  },
+  "newAdd": {
+    "evidence_id": "ev_a3b9349ea0337344fb02fe7713268bdb8e6f8a910b865556d93a624587d17453",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "AddOk",
+        "args": [
+          "add-json",
+          "added",
+          "{\"command\":\"demo\"}"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddStdin",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Expected a JSON object. Check quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddInside",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Expected a JSON object. Check quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddBlank",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Expected a JSON object. Check quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddInvalid",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Expected a JSON object. Check quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddUrl",
+        "args": [
+          "add-json",
+          "added",
+          "{\"url\":\"https://example.test\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: A URL requires a transport. Add \"type\": \"http\" (or \"sse\" / \"ws\").\n"
+      },
+      {
+        "kind": "AddArgs",
+        "args": [
+          "add-json",
+          "added",
+          "{\"command\":\"demo\",\"args\":\"bad\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: args: expected array\n"
+      },
+      {
+        "kind": "AddBadType",
+        "args": [
+          "add-json",
+          "added",
+          "{\"type\":\"foo\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Unknown type. Use stdio, http, sse or ws.\n"
+      },
+      {
+        "kind": "AddEmpty",
+        "args": [
+          "add-json",
+          "added",
+          "{}"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Provide a command for a local server or type and url for a remote server.\n"
+      },
+      {
+        "kind": "AddNumber",
+        "args": [
+          "add-json",
+          "added",
+          "12"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Expected a JSON object. Check quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddHttp",
+        "args": [
+          "add-json",
+          "added",
+          "{\"type\":\"http\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: url: expected string\n"
+      },
+      {
+        "kind": "AddNull",
+        "args": [
+          "add-json",
+          "added",
+          "null"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Expected a JSON object. Check quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddEnv",
+        "args": [
+          "add-json",
+          "added",
+          "{\"command\":\"demo\",\"env\":{\"a\":1}}"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: env.a: expected string\n"
+      },
+      {
+        "kind": "AddString",
+        "args": [
+          "add-json",
+          "added",
+          "\"text\""
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Expected a JSON object. Check quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddArray",
+        "args": [
+          "add-json",
+          "added",
+          "[]"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Expected a JSON object. Check quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddSyntax",
+        "args": [
+          "add-json",
+          "added",
+          "{"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Expected a JSON object. Check quotes, commas and braces.\n"
+      }
+    ]
+  },
+  "ccLimit": {
+    "evidence_id": "ev_f327bad48d5ebeb793880ea718a80a64380e9a8e7ec2951bc6dfeb5c769709fc",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "AddChild",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Reading the JSON from stdin is refused inside a Claude Code session, because its permission prompt would not show the server. Run the command outside the session.\n"
+      },
+      {
+        "kind": "AddLimit",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddOver",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "The JSON on stdin is over the limit of 1 MiB.\n"
+      }
+    ]
+  },
+  "oldLimit": {
+    "evidence_id": "ev_e2d921aa705ed7ab96603d66f81fadefeb150dfc9ed5e67066638e46b546975b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "AddChild",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: : Invalid input\n"
+      },
+      {
+        "kind": "AddLimit",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: : Invalid input\n"
+      },
+      {
+        "kind": "AddOver",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: : Invalid input\n"
+      }
+    ]
+  },
+  "ccCommands": {
+    "evidence_id": "ev_52334374b85a2cb6def0d14c5ba1c9d2f0fbde5eaf94c330af5054304bdabd51",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "HelpMain",
+        "args": [
+          "--help"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Usage: claude [options] [command] [prompt]\n  agents [options]                      Manage background agents\n  doctor                                Check the health of your Claude Code\n  install [options] [target]            Install the Claude Code native build.\n  rm <id>                               If it's safe, remove a background\n  stop|kill <id>                        Stop a background session. Its\n  update|upgrade                        Check for updates and install if",
+        "err": ""
+      },
+      {
+        "kind": "HelpMcp",
+        "args": [
+          "mcp",
+          "--help"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Usage: claude mcp [options] [command]\n  add [options] <name> <commandOrUrl> [args...]\n  add-from-claude-desktop [options]     Import MCP servers from Claude Desktop\n  add-json [options] <name> <json>      Add an MCP server (stdio, SSE, HTTP, or\n  get <name>                            Get details about an MCP server.\n  list                                  List configured MCP servers. Unapproved\n  login [options] <name>                Authenticate with an MCP server (HTTP,\n  logout <name>                         Clear stored OAuth credentials for an\n  remove [options] <name>               Remove an MCP server\n  serve [options]                       Start the Claude Code MCP server",
+        "err": ""
+      },
+      {
+        "kind": "HelpAdd",
+        "args": [
+          "mcp",
+          "add",
+          "--help"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Usage: claude mcp add [options] <name> <commandOrUrl> [args...]",
+        "err": ""
+      },
+      {
+        "kind": "HelpDoctor",
+        "args": [
+          "doctor",
+          "--help"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Usage: claude doctor [options]",
+        "err": ""
+      }
+    ]
+  },
+  "mossCommands": {
+    "evidence_id": "ev_237d72e53fd6f7df3a07a50df0c7cecffb079b131832e082a552d54105d06af1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "HelpMain",
+        "args": [
+          "--help"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Usage: moss [options] [command] [prompt]\n  agents [options]                                  List configured agents\n  doctor                                            Check the health of your Moss installation. Note: The workspace trust dialog is skipped and stdio servers from .mcp.json are spawned for health checks. Only use this command in directories you trust.",
+        "err": ""
+      },
+      {
+        "kind": "HelpMcp",
+        "args": [
+          "mcp",
+          "--help"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Usage: moss mcp [options] [command]\n  add-json [options] <name> <json>  Add an MCP server (stdio or SSE) with a JSON\n  get <name>                        Get details about an MCP server. Note: The\n  list                              List configured MCP servers. Note: The\n  remove [options] <name>           Remove an MCP server\n  serve [options]                   Start the Moss MCP server",
+        "err": ""
+      },
+      {
+        "kind": "HelpAdd",
+        "args": [
+          "mcp",
+          "add",
+          "--help"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Usage: moss mcp [options] [command]\n  add-json [options] <name> <json>  Add an MCP server (stdio or SSE) with a JSON\n  get <name>                        Get details about an MCP server. Note: The\n  list                              List configured MCP servers. Note: The\n  remove [options] <name>           Remove an MCP server\n  serve [options]                   Start the Moss MCP server",
+        "err": ""
+      },
+      {
+        "kind": "HelpDoctor",
+        "args": [
+          "doctor",
+          "--help"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Usage: moss doctor [options]",
+        "err": ""
+      }
+    ]
+  }
+}
