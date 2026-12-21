@@ -1,0 +1,283 @@
+{
+  "ccMany": {
+    "evidence_id": "ev_768816c567bfbe895af6988f47c7f82eb9a03d5bf62636b896f69a599e56db41",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "grepSmall",
+        "input": {
+          "pattern": "MATCH140",
+          "path": "<tmp>/work/real",
+          "output_mode": "files_with_matches",
+          "head_limit": 10
+        },
+        "rules": 1,
+        "size": 50,
+        "code": 0,
+        "elapsed": 1275,
+        "toolMs": 38,
+        "result": "\"Found 10 files limit: 10\\nreal/file00049.txt\\nreal/file00048.txt\\nreal/file00046.txt\\nreal/file00040.txt\\nreal/file00047.txt\\nreal/file00045.txt\\nreal/file00043.txt\\nreal/file00044.txt\\nreal/file00042.txt\\nreal/file00041.txt\\n\\n<system-reminder>\\n<total_tokens>14999974 tokens left</total_tokens>\\n</system-reminder>\""
+      },
+      {
+        "kind": "grepNo",
+        "input": {
+          "pattern": "MATCH140",
+          "path": "<tmp>/work/real",
+          "output_mode": "files_with_matches",
+          "head_limit": 10
+        },
+        "rules": 0,
+        "size": 4000,
+        "code": 0,
+        "elapsed": 255,
+        "toolMs": 146,
+        "result": "\"Found 10 files limit: 10\\nreal/file03999.txt\\nreal/file03998.txt\\nreal/file03997.txt\\nreal/file03996.txt\\nreal/file03992.txt\\nreal/file03995.txt\\nreal/file03994.txt\\nreal/file03993.txt\\nreal/file03987.txt\\nreal/file03991.txt\\n\\n<system-reminder>\\n<total_tokens>14999974 tokens left</total_tokens>\\n</system-reminder>\""
+      },
+      {
+        "kind": "grep",
+        "input": {
+          "pattern": "MATCH140",
+          "path": "<tmp>/work/real",
+          "output_mode": "files_with_matches",
+          "head_limit": 10
+        },
+        "rules": 1,
+        "size": 4000,
+        "code": 0,
+        "elapsed": 275,
+        "toolMs": 136,
+        "result": "\"Found 10 files limit: 10\\nreal/file03999.txt\\nreal/file03998.txt\\nreal/file03997.txt\\nreal/file03996.txt\\nreal/file03995.txt\\nreal/file03994.txt\\nreal/file03989.txt\\nreal/file03993.txt\\nreal/file03992.txt\\nreal/file03991.txt\\n\\n<system-reminder>\\n<total_tokens>14999974 tokens left</total_tokens>\\n</system-reminder>\""
+      },
+      {
+        "kind": "grepMany",
+        "input": {
+          "pattern": "MATCH140",
+          "path": "<tmp>/work/real",
+          "output_mode": "files_with_matches",
+          "head_limit": 10
+        },
+        "rules": 50,
+        "size": 4000,
+        "code": 0,
+        "elapsed": 257,
+        "toolMs": 146,
+        "result": "\"Found 10 files limit: 10\\nreal/file03997.txt\\nreal/file03999.txt\\nreal/file03998.txt\\nreal/file03996.txt\\nreal/file03995.txt\\nreal/file03994.txt\\nreal/file03989.txt\\nreal/file03993.txt\\nreal/file03991.txt\\nreal/file03992.txt\\n\\n<system-reminder>\\n<total_tokens>14999974 tokens left</total_tokens>\\n</system-reminder>\""
+      },
+      {
+        "kind": "grepManyTail",
+        "input": {
+          "pattern": "MATCH140",
+          "path": "<tmp>/work/real",
+          "output_mode": "files_with_matches",
+          "head_limit": 10,
+          "offset": 3995
+        },
+        "rules": 50,
+        "size": 4000,
+        "code": 0,
+        "elapsed": 315,
+        "toolMs": 139,
+        "result": "\"Found 6 files offset: 3995\\nreal/file00000.txt\\nreal/file00004.txt\\nreal/file00003.txt\\nreal/file00002.txt\\nreal/file00001.txt\\nreal/open.txt\\n\\n<system-reminder>\\n<total_tokens>14999974 tokens left</total_tokens>\\n</system-reminder>\""
+      },
+      {
+        "kind": "contentMany",
+        "input": {
+          "pattern": "MATCH140",
+          "path": "<tmp>/work/real",
+          "output_mode": "content",
+          "head_limit": 10
+        },
+        "rules": 50,
+        "size": 4000,
+        "code": 0,
+        "elapsed": 256,
+        "toolMs": 117,
+        "result": "\"real/file00000.txt:1:MATCH140\\nreal/file00001.txt:1:MATCH140\\nreal/file00002.txt:1:MATCH140\\nreal/file00003.txt:1:MATCH140\\nreal/file00004.txt:1:MATCH140\\nreal/file00005.txt:1:MATCH140\\nreal/file00006.txt:1:MATCH140\\nreal/file00007.txt:1:MATCH140\\nreal/file00008.txt:1:MATCH140\\nreal/file00009.txt:1:MATCH140\\n\\n[Showing results with pagination = limit: 10]\\n\\n<system-reminder>\\n<total_tokens>14999974 tokens left</total_tokens>\\n</system-reminder>\""
+      },
+      {
+        "kind": "countMany",
+        "input": {
+          "pattern": "MATCH140",
+          "path": "<tmp>/work/real",
+          "output_mode": "count",
+          "head_limit": 10
+        },
+        "rules": 50,
+        "size": 4000,
+        "code": 0,
+        "elapsed": 278,
+        "toolMs": 139,
+        "result": "\"real/file00000.txt:1\\nreal/file00001.txt:1\\nreal/file00002.txt:1\\nreal/file00003.txt:1\\nreal/file00004.txt:1\\nreal/file00005.txt:1\\nreal/file00006.txt:1\\nreal/file00007.txt:1\\nreal/file00008.txt:1\\nreal/file00009.txt:1\\n\\nFound 4001 total occurrences across 4001 files. with pagination = limit: 10\\n\\n<system-reminder>\\n<total_tokens>14999974 tokens left</total_tokens>\\n</system-reminder>\""
+      }
+    ]
+  },
+  "mossMany": {
+    "evidence_id": "ev_7a9aa327070bab73fc3c15093b1e3847e6d4d170da05cad771768a59ded8d6c6",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "grepSmall",
+        "input": {
+          "pattern": "MATCH140",
+          "path": "<tmp>/work/real",
+          "output_mode": "files_with_matches",
+          "head_limit": 10
+        },
+        "rules": 1,
+        "size": 50,
+        "code": 0,
+        "elapsed": 585,
+        "toolMs": 27,
+        "result": "\"Showing 10 of 51 matching files (limit: 10)\\nreal/file00047.txt\\nreal/file00049.txt\\nreal/file00048.txt\\nreal/file00046.txt\\nreal/file00045.txt\\nreal/file00025.txt\\nreal/file00042.txt\\nreal/file00044.txt\\nreal/file00043.txt\\nreal/file00041.txt\""
+      },
+      {
+        "kind": "grepNo",
+        "input": {
+          "pattern": "MATCH140",
+          "path": "<tmp>/work/real",
+          "output_mode": "files_with_matches",
+          "head_limit": 10
+        },
+        "rules": 0,
+        "size": 4000,
+        "code": 0,
+        "elapsed": 702,
+        "toolMs": 177,
+        "result": "\"Showing 10 of 4002 matching files (limit: 10)\\nreal/file03997.txt\\nreal/file03999.txt\\nreal/file03998.txt\\nreal/file03996.txt\\nreal/file03995.txt\\nreal/file03992.txt\\nreal/file03991.txt\\nreal/file03994.txt\\nreal/file03993.txt\\nreal/file03990.txt\""
+      },
+      {
+        "kind": "grep",
+        "input": {
+          "pattern": "MATCH140",
+          "path": "<tmp>/work/real",
+          "output_mode": "files_with_matches",
+          "head_limit": 10
+        },
+        "rules": 1,
+        "size": 4000,
+        "code": 0,
+        "elapsed": 695,
+        "toolMs": 179,
+        "result": "\"Showing 10 of 4001 matching files (limit: 10)\\nreal/file03999.txt\\nreal/file03998.txt\\nreal/file03995.txt\\nreal/file03997.txt\\nreal/file03996.txt\\nreal/file03994.txt\\nreal/file03993.txt\\nreal/file03992.txt\\nreal/file03988.txt\\nreal/file03991.txt\""
+      },
+      {
+        "kind": "grepMany",
+        "input": {
+          "pattern": "MATCH140",
+          "path": "<tmp>/work/real",
+          "output_mode": "files_with_matches",
+          "head_limit": 10
+        },
+        "rules": 50,
+        "size": 4000,
+        "code": 0,
+        "elapsed": 703,
+        "toolMs": 183,
+        "result": "\"Showing 10 of 4001 matching files (limit: 10)\\nreal/file03999.txt\\nreal/file03998.txt\\nreal/file03996.txt\\nreal/file03997.txt\\nreal/file03995.txt\\nreal/file03994.txt\\nreal/file03993.txt\\nreal/file03991.txt\\nreal/file03992.txt\\nreal/file03990.txt\""
+      },
+      {
+        "kind": "grepManyTail",
+        "input": {
+          "pattern": "MATCH140",
+          "path": "<tmp>/work/real",
+          "output_mode": "files_with_matches",
+          "head_limit": 10,
+          "offset": 3995
+        },
+        "rules": 50,
+        "size": 4000,
+        "code": 0,
+        "elapsed": 706,
+        "toolMs": 180,
+        "result": "\"Showing 6 of 4001 matching files (offset: 3995)\\nreal/file00005.txt\\nreal/file00002.txt\\nreal/file00004.txt\\nreal/file00003.txt\\nreal/file00000.txt\\nreal/open.txt\""
+      },
+      {
+        "kind": "contentMany",
+        "input": {
+          "pattern": "MATCH140",
+          "path": "<tmp>/work/real",
+          "output_mode": "content",
+          "head_limit": 10
+        },
+        "rules": 50,
+        "size": 4000,
+        "code": 0,
+        "elapsed": 689,
+        "toolMs": 165,
+        "result": "\"real/file00000.txt:1:MATCH140\\nreal/file00001.txt:1:MATCH140\\nreal/file00002.txt:1:MATCH140\\nreal/file00003.txt:1:MATCH140\\nreal/file00004.txt:1:MATCH140\\nreal/file00005.txt:1:MATCH140\\nreal/file00006.txt:1:MATCH140\\nreal/file00007.txt:1:MATCH140\\nreal/file00008.txt:1:MATCH140\\nreal/file00009.txt:1:MATCH140\\n\\n[Showing results with pagination = limit: 10]\\n[Showing 10 of 4001 output lines.]\""
+      },
+      {
+        "kind": "countMany",
+        "input": {
+          "pattern": "MATCH140",
+          "path": "<tmp>/work/real",
+          "output_mode": "count",
+          "head_limit": 10
+        },
+        "rules": 50,
+        "size": 4000,
+        "code": 0,
+        "elapsed": 693,
+        "toolMs": 163,
+        "result": "\"real/file00000.txt:1\\nreal/file00001.txt:1\\nreal/file00002.txt:1\\nreal/file00003.txt:1\\nreal/file00004.txt:1\\nreal/file00005.txt:1\\nreal/file00006.txt:1\\nreal/file00007.txt:1\\nreal/file00008.txt:1\\nreal/file00009.txt:1\\n\\nShown: 10 matching lines across 10 files. Total: 4001 matching lines across 4001 files. [Pagination: limit: 10]\""
+      }
+    ]
+  },
+  "desktop": {
+    "cases": [
+      {
+        "kind": "grepMany",
+        "input": {
+          "pattern": "MATCH140",
+          "path": "<tmp>/work/real",
+          "output_mode": "files_with_matches",
+          "head_limit": 10
+        },
+        "rules": 50,
+        "size": 4000,
+        "toolMs": 188,
+        "ui": {
+          "prompted": false,
+          "visible": "CDP140_READY"
+        },
+        "result": "\"Showing 10 of 4001 matching files (limit: 10)\\nreal/file03998.txt\\nreal/file03999.txt\\nreal/file03997.txt\\nreal/file03995.txt\\nreal/file03996.txt\\nreal/file03994.txt\\nreal/file03993.txt\\nreal/file03992.txt\\nreal/file03991.txt\\nreal/file03990.txt\""
+      },
+      {
+        "kind": "grepManyTail",
+        "input": {
+          "pattern": "MATCH140",
+          "path": "<tmp>/work/real",
+          "output_mode": "files_with_matches",
+          "head_limit": 10,
+          "offset": 3995
+        },
+        "rules": 50,
+        "size": 4000,
+        "toolMs": null,
+        "error": "UI timeout before model request"
+      }
+    ]
+  },
+  "tailUI": {
+    "cases": [
+      {
+        "kind": "grepManyTail",
+        "input": {
+          "pattern": "MATCH140",
+          "path": "<tmp>/work/real",
+          "output_mode": "files_with_matches",
+          "head_limit": 10,
+          "offset": 3995
+        },
+        "rules": 50,
+        "size": 4000,
+        "toolMs": 181,
+        "ui": {
+          "prompted": false,
+          "visible": "CDP140_READY"
+        },
+        "result": "\"Showing 6 of 4001 matching files (offset: 3995)\\nreal/file00004.txt\\nreal/file00003.txt\\nreal/file00002.txt\\nreal/file00001.txt\\nreal/file00000.txt\\nreal/open.txt\""
+      }
+    ]
+  }
+}
