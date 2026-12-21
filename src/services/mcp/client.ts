@@ -909,7 +909,13 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         throw new Error('SDK servers should be handled in print.ts')
       } else if (serverRef.type === 'stdio' || !serverRef.type) {
         directoryLaunch = await prepareMcpDirectoryLaunch(serverRef, serverRef.env?.MOSS_SESSION_WORKSPACE ?? getOriginalCwd())
-        localEnvironment = mcpLocalEnvironment(serverRef, subprocessEnv())
+        localEnvironment = mcpLocalEnvironment(serverRef, {
+          ...subprocessEnv(),
+          CLAUDE_PROJECT_DIR: serverRef.env?.MOSS_SESSION_WORKSPACE ?? getOriginalCwd(),
+        })
+        if (localEnvironment.AWS_BEARER_TOKEN_BEDROCK === '') {
+          delete localEnvironment.AWS_BEARER_TOKEN_BEDROCK
+        }
         const command = await prepareMcpPython(serverRef, { env: localEnvironment, signal: controls.signal })
         controls.signal.throwIfAborted()
         const args = directoryLaunch?.args || serverRef.args
