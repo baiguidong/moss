@@ -437,6 +437,13 @@ async function runPermissionRequestHooksForHeadlessAgent(
   return null
 }
 
+// A plan write must reach the prompt even after hook or rule approval.
+function requiresConfirmation(decision: PermissionAskDecision): boolean {
+  const reason = decision.decisionReason
+  return reason?.type === 'safetyCheck' ||
+    (reason?.type === 'mode' && reason.mode === 'plan')
+}
+
 export const hasPermissionsToUseTool: CanUseToolFn = async (
   tool,
   input,
@@ -584,7 +591,7 @@ export async function checkRuleBasedPermissions(
   // allow. checkPathSafetyForAutoEdit returns {type:'safetyCheck'} for these.
   if (
     toolPermissionResult?.behavior === 'ask' &&
-    toolPermissionResult.decisionReason?.type === 'safetyCheck'
+    requiresConfirmation(toolPermissionResult)
   ) {
     return toolPermissionResult
   }
@@ -692,7 +699,7 @@ async function hasPermissionsToUseToolInner(
   // checkPathSafetyForAutoEdit returns {type:'safetyCheck'} for these paths.
   if (
     toolPermissionResult?.behavior === 'ask' &&
-    toolPermissionResult.decisionReason?.type === 'safetyCheck'
+    requiresConfirmation(toolPermissionResult)
   ) {
     return toolPermissionResult
   }

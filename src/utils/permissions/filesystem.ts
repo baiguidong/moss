@@ -1362,7 +1362,7 @@ export function checkWritePermissionForTool<Input extends AnyObject>(
     'edit',
     'allow',
   )
-  if (configFolderAllowRule) {
+  if (configFolderAllowRule && toolPermissionContext.mode !== 'plan') {
     // Check if this rule is scoped under project .moss/ or the global Moss directory.
     // Accepts both broad patterns and
     // narrowed ones like '/.moss/skills/my-skill/**' so users can grant
@@ -1430,6 +1430,17 @@ export function checkWritePermissionForTool<Input extends AnyObject>(
         type: 'safetyCheck',
         reason: safetyCheck.message,
       },
+    }
+  }
+
+  // Only internal edits (such as the session plan) may skip confirmation
+  // in plan mode. Workspace access and Edit allow rules come afterwards.
+  if (toolPermissionContext.mode === 'plan') {
+    return {
+      behavior: 'ask',
+      message: `Cannot write to ${pathForPermissionMessage(path, pathsToCheck)} while in plan mode.`,
+      pathDetails: permissionPathDetails(path, pathsToCheck),
+      decisionReason: { type: 'mode', mode: 'plan' },
     }
   }
 
