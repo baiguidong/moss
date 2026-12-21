@@ -1,5 +1,13 @@
 import { expect, test } from 'bun:test'
-import { parseMcpConfig } from './config.js'
+import { describeMcpConfigError, parseMcpConfig } from './config.js'
+
+test('configuration errors identify fields without repeating values', () => {
+  expect(describeMcpConfigError([])).toContain('JSON object')
+  expect(describeMcpConfigError({ url: 'demo' })).toContain('"type": "http"')
+  expect(describeMcpConfigError({ command: 'demo', args: 'secret' })).toBe('args: expected array')
+  expect(describeMcpConfigError({ command: 'demo', env: { a: 123 } })).toBe('env.a: expected string')
+  expect(describeMcpConfigError({ type: 'http' })).toBe('url: expected string')
+})
 import { expandEnvVarsInString } from './envExpansion.js'
 
 test('shell parameter operators survive MCP expansion without missing-variable warnings', () => {

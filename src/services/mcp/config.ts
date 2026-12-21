@@ -36,6 +36,10 @@ import {
   McpJsonConfigSchema,
   type McpServerConfig,
   McpServerConfigSchema,
+  McpHTTPServerConfigSchema,
+  McpSSEServerConfigSchema,
+  McpStdioServerConfigSchema,
+  McpWebSocketServerConfigSchema,
   type McpSSEServerConfig,
   type McpStdioServerConfig,
   type McpWebSocketServerConfig,
@@ -480,6 +484,25 @@ export function expandEnvVars(config: McpServerConfig): {
   }
 }
 
+export function describeMcpConfigError(config: unknown): string {
+  if (!isJsonObject(config)) return 'Expected a JSON object. Check quotes, commas and braces.'
+  if (config.type === undefined && !('command' in config)) {
+    return 'url' in config
+      ? 'A URL requires a transport. Add "type": "http" (or "sse" / "ws").'
+      : 'Provide a command for a local server or type and url for a remote server.'
+  }
+  const schema = config.type === undefined || config.type === 'stdio' ? McpStdioServerConfigSchema()
+    : config.type === 'http' ? McpHTTPServerConfigSchema()
+    : config.type === 'sse' ? McpSSEServerConfigSchema()
+    : config.type === 'ws' ? McpWebSocketServerConfigSchema()
+    : undefined
+  if (!schema) return 'Unknown type. Use stdio, http, sse or ws.'
+  const issue = schema.safeParse(config).error?.issues[0]
+  if (!issue) return 'Check the server configuration.'
+  const field = issue.path.join('.').replace(/[\x00-\x1f\x7f-\x9f]/g, ' ')
+  return issue.code === 'invalid_type' ? `${field}: expected ${issue.expected}` : `${field}: invalid value`
+}
+
 /**
  * Add a new MCP server configuration
  * @param name The name of the server
@@ -508,10 +531,7 @@ export async function addMcpConfig(
   // Validate config first (needed for command-based policy checks)
   const result = McpServerConfigSchema().safeParse(config)
   if (!result.success) {
-    const formattedErrors = result.error.issues
-      .map(err => `${err.path.join('.')}: ${err.message}`)
-      .join(', ')
-    throw new Error(`Invalid configuration: ${formattedErrors}`)
+    throw new Error(`Invalid configuration: ${describeMcpConfigError(config)}`)
   }
   const validatedConfig = result.data
 
