@@ -1,0 +1,2997 @@
+{
+  "ccLive": {
+    "evidence_id": "ev_e820270ee20c209a6ec009d692d85eaec926d116fbe46f8fefc5b3dc42410d59",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuoteLive",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": false,
+            "bytes": 36703,
+            "expanded": false
+          }
+        ],
+        "input": "/mcp__fixture__fresh",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "notify:prompts",
+          "notify:resources"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteLiveDeclared",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": false,
+            "bytes": 36703,
+            "expanded": false
+          }
+        ],
+        "input": "/mcp__fixture__fresh",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "notify:prompts",
+          "notify:resources"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteLiveQuietOld",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34895,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__old",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "prompts/get",
+          "got:fixture:old",
+          "args:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteLiveOld",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34895,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__old",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "notify:prompts",
+          "notify:resources",
+          "prompts/get",
+          "got:fixture:old",
+          "args:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuotePair",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 2,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__two__probe"
+            ],
+            "marker": true,
+            "bytes": 35011,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ],
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ],
+            [
+              "fixture__two",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "server/discover",
+          "initialize",
+          "initialize",
+          "init:roots,elicitation",
+          "init:roots,elicitation",
+          "tools/list",
+          "tools/list",
+          "prompts/list",
+          "prompts/list",
+          "resources/list",
+          "resources/list",
+          "resources:head",
+          "resources:head",
+          "resources/list",
+          "resources/list",
+          "resources:next",
+          "resources:next",
+          "prompts/get",
+          "got:fixture:greet",
+          "args:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuotePairLong",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 2,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__two__probe"
+            ],
+            "marker": true,
+            "bytes": 35021,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__two__greet",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ],
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ],
+            [
+              "fixture__two",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "start",
+          "child=undefined",
+          "child=undefined",
+          "project-dir",
+          "project-dir",
+          "server/discover",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "got:fixture__two:greet",
+          "args:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "ccDrop": {
+    "evidence_id": "ev_80420ff4e4b52e76df2588ab0f24d502b5da649e0f40e9878c12f0c1bad56cb1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuotePairDropShortLong",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 2,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ],
+          [
+            "drop",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__two__probe"
+            ],
+            "marker": true,
+            "bytes": 34914,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__two__greet",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ],
+          [
+            "commands_changed",
+            null
+          ],
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "disabled"
+            ],
+            [
+              "fixture__two",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "tools/list",
+          "prompts/list",
+          "prompts/list",
+          "resources/list",
+          "resources/list",
+          "resources:head",
+          "resources:head",
+          "resources/list",
+          "resources/list",
+          "resources:next",
+          "resources:next",
+          "prompts/get",
+          "got:fixture__two:greet",
+          "args:{}"
+        ],
+        "disabled": [
+          "fixture"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuotePairDropLongShort",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 2,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ],
+          [
+            "drop",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34899,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ],
+          [
+            "commands_changed",
+            null
+          ],
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ],
+            [
+              "fixture__two",
+              "disabled"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "initialize",
+          "prompts/list",
+          "init:roots,elicitation",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "got:fixture:greet",
+          "args:{}"
+        ],
+        "disabled": [
+          "fixture__two"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuotePairDropShortShort",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 2,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ],
+          [
+            "drop",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__two__probe"
+            ],
+            "marker": false,
+            "bytes": 36708,
+            "expanded": false
+          }
+        ],
+        "input": "/mcp__fixture__greet",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ],
+          [
+            "commands_changed",
+            null
+          ],
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "disabled"
+            ],
+            [
+              "fixture__two",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "tools/list",
+          "prompts/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "disabled": [
+          "fixture"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuotePairDropLongLong",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 2,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ],
+          [
+            "drop",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": false,
+            "bytes": 36713,
+            "expanded": false
+          }
+        ],
+        "input": "/mcp__fixture__two__greet",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ],
+          [
+            "commands_changed",
+            null
+          ],
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ],
+            [
+              "fixture__two",
+              "disabled"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "initialize",
+          "init:roots,elicitation",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next"
+        ],
+        "disabled": [
+          "fixture__two"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteLive",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": false,
+            "bytes": 36703,
+            "expanded": false
+          }
+        ],
+        "input": "/mcp__fixture__fresh",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "notify:prompts",
+          "notify:resources"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteLiveDeclared",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": false,
+            "bytes": 36703,
+            "expanded": false
+          }
+        ],
+        "input": "/mcp__fixture__fresh",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "notify:prompts",
+          "notify:resources"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "oldLive": {
+    "evidence_id": "ev_7190cce438c4ec1fdf5a10a012fbe532fd6ebc49ac4d53ef45199109295bc375",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuoteLive",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "Unknown skill: mcp__fixture__fresh",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__fresh",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "notify:prompts",
+          "notify:resources"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteLiveDeclared",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "Unknown skill: mcp__fixture__fresh",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__fresh",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "notify:prompts",
+          "notify:resources"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteLiveQuietOld",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32512,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__old",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "prompts/get",
+          "got:fixture:old",
+          "args:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteLiveOld",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32512,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__old",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "notify:prompts",
+          "notify:resources",
+          "prompts/get",
+          "got:fixture:old",
+          "args:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuotePair",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 2,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__two__probe"
+            ],
+            "marker": true,
+            "bytes": 32628,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ],
+            [
+              "fixture__two",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "start",
+          "child=undefined",
+          "child=undefined",
+          "project-dir",
+          "project-dir",
+          "initialize",
+          "initialize",
+          "init:roots,elicitation",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources/list",
+          "resources:head",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "got:fixture:greet",
+          "args:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuotePairLong",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 2,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__two__probe"
+            ],
+            "marker": true,
+            "bytes": 32638,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__two__greet",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ],
+            [
+              "fixture__two",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "tools/list",
+          "resources:head",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "got:fixture__two:greet",
+          "args:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "oldDrop": {
+    "evidence_id": "ev_dbe83d6580c189bc24cbb4a2e1cbbe650efb6a276b15bb87ba6d29dc89105570",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuotePairDropShortLong",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 2,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ],
+          [
+            "drop",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__two__probe"
+            ],
+            "marker": true,
+            "bytes": 32638,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__two__greet",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "disabled"
+            ],
+            [
+              "fixture__two",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "start",
+          "child=undefined",
+          "child=undefined",
+          "project-dir",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "got:fixture__two:greet",
+          "args:{}"
+        ],
+        "disabled": [
+          "fixture"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuotePairDropLongShort",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 2,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ],
+          [
+            "drop",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__two__probe"
+            ],
+            "marker": true,
+            "bytes": 32628,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ],
+            [
+              "fixture__two",
+              "disabled"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "start",
+          "child=undefined",
+          "child=undefined",
+          "project-dir",
+          "project-dir",
+          "initialize",
+          "initialize",
+          "init:roots,elicitation",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "tools/list",
+          "resources:head",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "got:fixture:greet",
+          "args:{}"
+        ],
+        "disabled": [
+          "fixture__two"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuotePairDropShortShort",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "TelemetrySafeError: MCP server \"fixture\" is disabled — re-enable it via /mcp to use its tools",
+            "details": [],
+            "denials": [],
+            "starts": 2,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ],
+          [
+            "drop",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "disabled"
+            ],
+            [
+              "fixture__two",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          true,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "tools/list",
+          "resources:head",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "disabled": [
+          "fixture"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuotePairDropLongLong",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "TelemetrySafeError: MCP server \"fixture__two\" is disabled — re-enable it via /mcp to use its tools",
+            "details": [],
+            "denials": [],
+            "starts": 2,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ],
+          [
+            "drop",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__two__greet",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ],
+            [
+              "fixture__two",
+              "disabled"
+            ]
+          ]
+        },
+        "replay": [
+          true,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "tools/list",
+          "resources:head",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "disabled": [
+          "fixture__two"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteLive",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "Unknown skill: mcp__fixture__fresh",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__fresh",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "notify:prompts",
+          "notify:resources"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteLiveDeclared",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "Unknown skill: mcp__fixture__fresh",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__fresh",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "notify:prompts",
+          "notify:resources"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "ccFast": {
+    "evidence_id": "ev_4ab1cc79cfb74314868627d189e9048543ad2c070eb0c04c1cee683a53ea7b7d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "OkAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1017,
+        "out": "Added stdio MCP server demo with command: test to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false
+      },
+      {
+        "kind": "OkJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 170,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false
+      },
+      {
+        "kind": "OkRemove",
+        "args": [
+          "remove",
+          "-s",
+          "local",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 168,
+        "out": "Removed MCP server demo from local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "OkUserAdd",
+        "args": [
+          "add",
+          "-s",
+          "user",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 108,
+        "out": "Added stdio MCP server demo with command: test to user config\nFile modified: <tmp>/config/.claude.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false
+      },
+      {
+        "kind": "OkUserJson",
+        "args": [
+          "add-json",
+          "-s",
+          "user",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 105,
+        "out": "Added stdio MCP server demo to user config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false
+      },
+      {
+        "kind": "OkUserRemove",
+        "args": [
+          "remove",
+          "-s",
+          "user",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 111,
+        "out": "Removed MCP server demo from user config\nFile modified: <tmp>/config/.claude.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "DenyAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 125,
+        "out": "",
+        "err": "MCP server \"demo\" was not saved to <tmp>/config/.claude.json (local scope for <tmp>/work). If other Claude Code processes use that file, they may have kept it locked: add the server again, with CLAUDE_CODE_CONFIG_LOCK_WAIT_MS=60000 set to wait up to a minute. If that file is read-only or protected by a sandbox, make it writable or run the command outside the sandbox first.\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "DenyJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 124,
+        "out": "",
+        "err": "MCP server \"demo\" was not saved to <tmp>/config/.claude.json (local scope for <tmp>/work). If other Claude Code processes use that file, they may have kept it locked: add the server again, with CLAUDE_CODE_CONFIG_LOCK_WAIT_MS=60000 set to wait up to a minute. If that file is read-only or protected by a sandbox, make it writable or run the command outside the sandbox first.\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "DenyRemove",
+        "args": [
+          "remove",
+          "-s",
+          "local",
+          "demo"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 120,
+        "out": "",
+        "err": "MCP server \"demo\" was not removed from <tmp>/config/.claude.json (local scope for <tmp>/work). If other Claude Code processes use that file, they may have kept it locked: remove the server again, with CLAUDE_CODE_CONFIG_LOCK_WAIT_MS=60000 set to wait up to a minute. If that file is read-only or protected by a sandbox, make it writable or run the command outside the sandbox first.\n",
+        "keep": "keep",
+        "demo": "demo",
+        "lock": false
+      },
+      {
+        "kind": "DenyUserAdd",
+        "args": [
+          "add",
+          "-s",
+          "user",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 101,
+        "out": "",
+        "err": "MCP server \"demo\" was not saved to <tmp>/config/.claude.json. If other Claude Code processes use that file, they may have kept it locked: add the server again, with CLAUDE_CODE_CONFIG_LOCK_WAIT_MS=60000 set to wait up to a minute. If that file is read-only or protected by a sandbox, make it writable or run the command outside the sandbox first.\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "DenyUserJson",
+        "args": [
+          "add-json",
+          "-s",
+          "user",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 92,
+        "out": "",
+        "err": "MCP server \"demo\" was not saved to <tmp>/config/.claude.json. If other Claude Code processes use that file, they may have kept it locked: add the server again, with CLAUDE_CODE_CONFIG_LOCK_WAIT_MS=60000 set to wait up to a minute. If that file is read-only or protected by a sandbox, make it writable or run the command outside the sandbox first.\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "DenyUserRemove",
+        "args": [
+          "remove",
+          "-s",
+          "user",
+          "demo"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 78,
+        "out": "",
+        "err": "MCP server \"demo\" was not removed from <tmp>/config/.claude.json. If other Claude Code processes use that file, they may have kept it locked: remove the server again, with CLAUDE_CODE_CONFIG_LOCK_WAIT_MS=60000 set to wait up to a minute. If that file is read-only or protected by a sandbox, make it writable or run the command outside the sandbox first.\n",
+        "keep": "keep",
+        "demo": "demo",
+        "lock": false
+      },
+      {
+        "kind": "ReleaseJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1572,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "peer": "preserved"
+      },
+      {
+        "kind": "ReleaseUserRemove",
+        "args": [
+          "remove",
+          "-s",
+          "user",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1565,
+        "out": "Removed MCP server demo from user config\nFile modified: <tmp>/config/.claude.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "peer": "preserved"
+      }
+    ]
+  },
+  "oldFast": {
+    "evidence_id": "ev_1d06f99418c8a1b07b166e07cd4efe0556c2d415b0f1753fe1e96ad54584b7fc",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "OkAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 685,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "OkJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 689,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false
+      },
+      {
+        "kind": "OkRemove",
+        "args": [
+          "remove",
+          "-s",
+          "local",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 607,
+        "out": "Removed MCP server demo from local config\nFile modified: <tmp>/config/moss.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "OkUserAdd",
+        "args": [
+          "add",
+          "-s",
+          "user",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 481,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "OkUserJson",
+        "args": [
+          "add-json",
+          "-s",
+          "user",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 441,
+        "out": "Added stdio MCP server demo to user config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false
+      },
+      {
+        "kind": "OkUserRemove",
+        "args": [
+          "remove",
+          "-s",
+          "user",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 436,
+        "out": "Removed MCP server demo from user config\nFile modified: <tmp>/config/moss.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "DenyAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 412,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "DenyJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 464,
+        "out": "",
+        "err": "[stack omitted]",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "DenyRemove",
+        "args": [
+          "remove",
+          "-s",
+          "local",
+          "demo"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 442,
+        "out": "",
+        "err": "[stack omitted]",
+        "keep": "keep",
+        "demo": "demo",
+        "lock": false
+      },
+      {
+        "kind": "DenyUserAdd",
+        "args": [
+          "add",
+          "-s",
+          "user",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 406,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "DenyUserJson",
+        "args": [
+          "add-json",
+          "-s",
+          "user",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 442,
+        "out": "",
+        "err": "[stack omitted]",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "DenyUserRemove",
+        "args": [
+          "remove",
+          "-s",
+          "user",
+          "demo"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 449,
+        "out": "",
+        "err": "[stack omitted]",
+        "keep": "keep",
+        "demo": "demo",
+        "lock": false
+      },
+      {
+        "kind": "ReleaseJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1255,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "peer": "preserved"
+      },
+      {
+        "kind": "ReleaseUserRemove",
+        "args": [
+          "remove",
+          "-s",
+          "user",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1252,
+        "out": "Removed MCP server demo from user config\nFile modified: <tmp>/config/moss.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "peer": "preserved"
+      }
+    ]
+  },
+  "ccHold": {
+    "evidence_id": "ev_583200b77ecc614bbea9e8aad0e8538e7b5bbc5873253ea2e7e004b366841ad8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "ReleaseJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1723,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "peer": "preserved",
+        "beforeRelease": null
+      },
+      {
+        "kind": "ReleaseUserRemove",
+        "args": [
+          "remove",
+          "-s",
+          "user",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1580,
+        "out": "Removed MCP server demo from user config\nFile modified: <tmp>/config/.claude.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "peer": "preserved",
+        "beforeRelease": "demo"
+      },
+      {
+        "kind": "BusyJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 19372,
+        "out": "",
+        "err": "MCP server \"demo\" was not saved to <tmp>/config/.claude.json (local scope for <tmp>/work). If other Claude Code processes use that file, they may have kept it locked: add the server again, with CLAUDE_CODE_CONFIG_LOCK_WAIT_MS=60000 set to wait up to a minute. If that file is read-only or protected by a sandbox, make it writable or run the command outside the sandbox first.\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": true
+      }
+    ]
+  },
+  "oldHold": {
+    "evidence_id": "ev_3525b82d7517f853b3fd3c3d1ba885996222de67181fc6aee6c23bade334cb0d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "ReleaseJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1257,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "peer": "preserved",
+        "beforeRelease": "test"
+      },
+      {
+        "kind": "ReleaseUserRemove",
+        "args": [
+          "remove",
+          "-s",
+          "user",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1253,
+        "out": "Removed MCP server demo from user config\nFile modified: <tmp>/config/moss.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "peer": "preserved",
+        "beforeRelease": null
+      },
+      {
+        "kind": "BusyJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 434,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": true
+      }
+    ]
+  },
+  "ccShort": {
+    "evidence_id": "ev_e2dcafcf99f92267ffd09578b7db2fd91869091423f7c8b966490cddfb782ddc",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "BusyShortJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 17441,
+        "out": "",
+        "err": "MCP server \"demo\" was not saved to <tmp>/config/.claude.json (local scope for <tmp>/work). If other Claude Code processes use that file, they may have kept it locked: add the server again, with CLAUDE_CODE_CONFIG_LOCK_WAIT_MS=60000 set to wait up to a minute. If that file is read-only or protected by a sandbox, make it writable or run the command outside the sandbox first.\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": true
+      },
+      {
+        "kind": "BusyShortUserRemove",
+        "args": [
+          "remove",
+          "-s",
+          "user",
+          "demo"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 16289,
+        "out": "",
+        "err": "MCP server \"demo\" was not removed from <tmp>/config/.claude.json. If other Claude Code processes use that file, they may have kept it locked: remove the server again, with CLAUDE_CODE_CONFIG_LOCK_WAIT_MS=60000 set to wait up to a minute. If that file is read-only or protected by a sandbox, make it writable or run the command outside the sandbox first.\n",
+        "keep": "keep",
+        "demo": "demo",
+        "lock": true
+      },
+      {
+        "kind": "ReleaseWaitJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1579,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "peer": "preserved",
+        "beforeRelease": null
+      },
+      {
+        "kind": "ReleaseWaitUserRemove",
+        "args": [
+          "remove",
+          "-s",
+          "user",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1582,
+        "out": "Removed MCP server demo from user config\nFile modified: <tmp>/config/.claude.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "peer": "preserved",
+        "beforeRelease": "demo"
+      }
+    ]
+  },
+  "oldShort": {
+    "evidence_id": "ev_f1660a62a34a70a2d00ea96820188c24f95c330c620c246003b0e57ebc9610a0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "BusyShortJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 535,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": true
+      },
+      {
+        "kind": "BusyShortUserRemove",
+        "args": [
+          "remove",
+          "-s",
+          "user",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 597,
+        "out": "Removed MCP server demo from user config\nFile modified: <tmp>/config/moss.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": true
+      },
+      {
+        "kind": "ReleaseWaitJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1255,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "peer": "preserved",
+        "beforeRelease": "test"
+      },
+      {
+        "kind": "ReleaseWaitUserRemove",
+        "args": [
+          "remove",
+          "-s",
+          "user",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1254,
+        "out": "Removed MCP server demo from user config\nFile modified: <tmp>/config/moss.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "peer": "preserved",
+        "beforeRelease": null
+      }
+    ]
+  },
+  "fixedLock": {
+    "evidence_id": "ev_3cf37364eea0f3092ee9626dd54718e05eb5ff8ea0e320b536441f3c3949aa66",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "OkJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 561,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false
+      },
+      {
+        "kind": "OkRemove",
+        "args": [
+          "remove",
+          "-s",
+          "local",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 533,
+        "out": "Removed MCP server demo from local config\nFile modified: <tmp>/config/moss.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "OkUserJson",
+        "args": [
+          "add-json",
+          "-s",
+          "user",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 514,
+        "out": "Added stdio MCP server demo to user config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false
+      },
+      {
+        "kind": "OkUserRemove",
+        "args": [
+          "remove",
+          "-s",
+          "user",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 494,
+        "out": "Removed MCP server demo from user config\nFile modified: <tmp>/config/moss.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "DenyJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 510,
+        "out": "",
+        "err": "[stack omitted]",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "DenyRemove",
+        "args": [
+          "remove",
+          "-s",
+          "local",
+          "demo"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 511,
+        "out": "",
+        "err": "[stack omitted]",
+        "keep": "keep",
+        "demo": "demo",
+        "lock": false
+      },
+      {
+        "kind": "DenyUserJson",
+        "args": [
+          "add-json",
+          "-s",
+          "user",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 524,
+        "out": "",
+        "err": "[stack omitted]",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "DenyUserRemove",
+        "args": [
+          "remove",
+          "-s",
+          "user",
+          "demo"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 512,
+        "out": "",
+        "err": "[stack omitted]",
+        "keep": "keep",
+        "demo": "demo",
+        "lock": false
+      },
+      {
+        "kind": "BusyShortJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 772,
+        "out": "",
+        "err": "MCP server \"demo\" was not updated because the config file is locked. Retry or increase CLAUDE_CODE_CONFIG_LOCK_WAIT_MS.\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": true
+      },
+      {
+        "kind": "BusyShortUserRemove",
+        "args": [
+          "remove",
+          "-s",
+          "user",
+          "demo"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 781,
+        "out": "",
+        "err": "MCP server \"demo\" was not updated because the config file is locked. Retry or increase CLAUDE_CODE_CONFIG_LOCK_WAIT_MS.\n",
+        "keep": "keep",
+        "demo": "demo",
+        "lock": true
+      },
+      {
+        "kind": "ReleaseWaitJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1329,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "peer": "preserved",
+        "beforeRelease": null
+      },
+      {
+        "kind": "ReleaseWaitUserRemove",
+        "args": [
+          "remove",
+          "-s",
+          "user",
+          "demo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1314,
+        "out": "Removed MCP server demo from user config\nFile modified: <tmp>/config/moss.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "peer": "preserved",
+        "beforeRelease": "demo"
+      },
+      {
+        "kind": "BusyJson",
+        "args": [
+          "add-json",
+          "-s",
+          "local",
+          "demo",
+          "{\"command\":\"test\"}"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 3509,
+        "out": "",
+        "err": "MCP server \"demo\" was not updated because the config file is locked. Retry or increase CLAUDE_CODE_CONFIG_LOCK_WAIT_MS.\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": true
+      },
+      {
+        "kind": "BusyUserRemove",
+        "args": [
+          "remove",
+          "-s",
+          "user",
+          "demo"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 3518,
+        "out": "",
+        "err": "MCP server \"demo\" was not updated because the config file is locked. Retry or increase CLAUDE_CODE_CONFIG_LOCK_WAIT_MS.\n",
+        "keep": "keep",
+        "demo": "demo",
+        "lock": true
+      }
+    ]
+  }
+}
