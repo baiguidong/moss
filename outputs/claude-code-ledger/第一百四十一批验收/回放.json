@@ -1,0 +1,278 @@
+{
+  "ccBg": {
+    "evidence_id": "ev_fc999eb1e1223efd9520111904aced1c0e05ef53a152d8bbc51db1f232085de3",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "grep",
+        "command": "grep missing fixture",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK141\\\" completed (exit code 1: No matches found)"
+      },
+      {
+        "kind": "match",
+        "command": "grep OK fixture",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK141\\\" completed (exit code 0)"
+      },
+      {
+        "kind": "error",
+        "command": "grep OK missing-file",
+        "code": 0,
+        "status": "failed",
+        "summary": "Background command \\\"TASK141\\\" failed with exit code 2"
+      },
+      {
+        "kind": "diff",
+        "command": "diff fixture other",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK141\\\" completed (exit code 1: Files differ)"
+      },
+      {
+        "kind": "same",
+        "command": "diff fixture fixture",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK141\\\" completed (exit code 0)"
+      },
+      {
+        "kind": "false",
+        "command": "false",
+        "code": 0,
+        "status": "failed",
+        "summary": "Background command \\\"TASK141\\\" failed with exit code 1"
+      },
+      {
+        "kind": "test",
+        "command": "test -e missing-file",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK141\\\" completed (exit code 1: Condition is false)"
+      },
+      {
+        "kind": "rg",
+        "command": "rg missing fixture",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK141\\\" completed (exit code 1: No matches found)"
+      },
+      {
+        "kind": "find",
+        "command": "find missing-file",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK141\\\" completed (exit code 1: Some directories were inaccessible)"
+      },
+      {
+        "kind": "pipe",
+        "command": "cat fixture | grep missing",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK141\\\" completed (exit code 1: No matches found)"
+      }
+    ]
+  },
+  "oldBg": {
+    "evidence_id": "ev_de6d819d9de1ee75f9a168c2a87876f4ae46c110549dab219cf00f3fa555f764",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "grep",
+        "command": "grep missing fixture",
+        "code": 0,
+        "status": "failed",
+        "summary": "Background command \\\"TASK141\\\" failed with exit code 1"
+      },
+      {
+        "kind": "match",
+        "command": "grep OK fixture",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK141\\\" completed (exit code 0)"
+      },
+      {
+        "kind": "error",
+        "command": "grep OK missing-file",
+        "code": 0,
+        "status": "failed",
+        "summary": "Background command \\\"TASK141\\\" failed with exit code 2"
+      },
+      {
+        "kind": "diff",
+        "command": "diff fixture other",
+        "code": 0,
+        "status": "failed",
+        "summary": "Background command \\\"TASK141\\\" failed with exit code 1"
+      },
+      {
+        "kind": "same",
+        "command": "diff fixture fixture",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK141\\\" completed (exit code 0)"
+      },
+      {
+        "kind": "false",
+        "command": "false",
+        "code": 0,
+        "status": "failed",
+        "summary": "Background command \\\"TASK141\\\" failed with exit code 1"
+      },
+      {
+        "kind": "test",
+        "command": "test -e missing-file",
+        "code": 0,
+        "status": "failed",
+        "summary": "Background command \\\"TASK141\\\" failed with exit code 1"
+      },
+      {
+        "kind": "rg",
+        "command": "rg missing fixture",
+        "code": 0,
+        "status": "failed",
+        "summary": "Background command \\\"TASK141\\\" failed with exit code 1"
+      },
+      {
+        "kind": "find",
+        "command": "find missing-file",
+        "code": 0,
+        "status": "failed",
+        "summary": "Background command \\\"TASK141\\\" failed with exit code 1"
+      },
+      {
+        "kind": "pipe",
+        "command": "cat fixture | grep missing",
+        "code": 0,
+        "status": "failed",
+        "summary": "Background command \\\"TASK141\\\" failed with exit code 1"
+      }
+    ]
+  },
+  "newBg": {
+    "evidence_id": "ev_33caeb11c514586de9b8cd58a9781ff82b75fe819078fe643d67c028616cf12d",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "grep",
+        "command": "grep missing fixture",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK141\\\" completed (exit code 1: No matches found)"
+      },
+      {
+        "kind": "match",
+        "command": "grep OK fixture",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK141\\\" completed (exit code 0)"
+      },
+      {
+        "kind": "error",
+        "command": "grep OK missing-file",
+        "code": 0,
+        "status": "failed",
+        "summary": "Background command \\\"TASK141\\\" failed with exit code 2"
+      },
+      {
+        "kind": "diff",
+        "command": "diff fixture other",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK141\\\" completed (exit code 1: Files differ)"
+      },
+      {
+        "kind": "same",
+        "command": "diff fixture fixture",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK141\\\" completed (exit code 0)"
+      },
+      {
+        "kind": "false",
+        "command": "false",
+        "code": 0,
+        "status": "failed",
+        "summary": "Background command \\\"TASK141\\\" failed with exit code 1"
+      },
+      {
+        "kind": "test",
+        "command": "test -e missing-file",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK141\\\" completed (exit code 1: Condition is false)"
+      },
+      {
+        "kind": "rg",
+        "command": "rg missing fixture",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK141\\\" completed (exit code 1: No matches found)"
+      },
+      {
+        "kind": "find",
+        "command": "find missing-file",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK141\\\" completed (exit code 1: Some directories were inaccessible)"
+      },
+      {
+        "kind": "pipe",
+        "command": "cat fixture | grep missing",
+        "code": 0,
+        "status": "completed",
+        "summary": "Background command \\\"TASK141\\\" completed (exit code 1: No matches found)"
+      }
+    ]
+  },
+  "oldUI": {
+    "cases": [
+      {
+        "kind": "grep",
+        "command": "grep missing fixture",
+        "status": "failed",
+        "summary": "Background command \\\"TASK141\\\" failed with exit code 1",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP141_failed"
+        }
+      }
+    ]
+  },
+  "newUI": {
+    "cases": [
+      {
+        "kind": "grep",
+        "command": "grep missing fixture",
+        "status": "completed",
+        "summary": "Background command \\\"TASK141\\\" completed (exit code 1: No matches found)",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP141_completed"
+        }
+      },
+      {
+        "kind": "diff",
+        "command": "diff fixture other",
+        "status": "completed",
+        "summary": "Background command \\\"TASK141\\\" completed (exit code 1: Files differ)",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP141_completed"
+        }
+      },
+      {
+        "kind": "error",
+        "command": "grep OK missing-file",
+        "status": "failed",
+        "summary": "Background command \\\"TASK141\\\" failed with exit code 2",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP141_failed"
+        }
+      }
+    ]
+  }
+}
