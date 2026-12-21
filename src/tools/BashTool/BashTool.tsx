@@ -646,7 +646,7 @@ export const BashTool = buildTool({
       stdoutAccumulator.append((result.stdout || '').trimEnd() + EOL);
 
       // Interpret the command result using semantic rules
-      interpretationResult = interpretCommandResult(input.command, result.code, result.stdout || '', '');
+      interpretationResult = interpretCommandResult(input.command, result.code, result.stdout || '', '', result.exitSignal);
 
       // Check for git index.lock error (stderr is in stdout now)
       if (result.stdout && result.stdout.includes(".git/index.lock': File exists")) {

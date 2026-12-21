@@ -1,6 +1,13 @@
 import { expect, test } from 'bun:test'
 import { interpretCommandResult } from './commandSemantics.js'
 
+test('distinguishes a killed process from an ordinary search exit code', () => {
+  for (const command of ['grep missing fixture', 'diff a b']) {
+    expect(interpretCommandResult(command, 1, '', '', 'SIGKILL')).toEqual({ isError: true })
+    expect(interpretCommandResult(command, 1, '', '').isError).toBe(false)
+  }
+})
+
 test('interprets simple assignment prefixes for search and diff commands', () => {
   for (const command of [
     'LC_ALL=C grep missing file', 'A= B=/tmp/a rg missing file', 'LC_ALL=C diff a b',

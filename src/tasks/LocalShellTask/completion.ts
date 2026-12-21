@@ -9,7 +9,7 @@ export function shellCompletion(command: string, result: ExecResult): {
   if (result.code === 0) return { status: 'completed' }
   if (result.code !== 1) return { status: 'failed' }
   const { isError, message } = interpretCommandResult(
-    command, result.code, result.stdout, result.stderr,
+    command, result.code, result.stdout, result.stderr, result.exitSignal,
   )
   return isError ? { status: 'failed' } : { status: 'completed', reason: message }
 }

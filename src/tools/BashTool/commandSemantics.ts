@@ -137,10 +137,12 @@ export function interpretCommandResult(
   exitCode: number,
   stdout: string,
   stderr: string,
+  exitSignal?: NodeJS.Signals,
 ): {
   isError: boolean
   message?: string
 } {
+  if (exitSignal === 'SIGKILL') return { isError: true }
   const semantic = getCommandSemantic(command)
   const result = semantic(exitCode, stdout, stderr)
 

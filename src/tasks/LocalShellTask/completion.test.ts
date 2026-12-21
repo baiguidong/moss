@@ -16,6 +16,7 @@ test('background status retains the meaning of non-error exit codes', () => {
 })
 
 test('errors, signals and interrupted commands cannot become benign search results', () => {
+  expect(shellCompletion('diff a b', { ...result, exitSignal: 'SIGKILL' })).toEqual({ status: 'failed' })
   for (const patch of [{ code: 2 }, { code: 143 }, { code: -1 }, { interrupted: true }, { preSpawnError: 'missing directory' }]) {
     expect(shellCompletion('grep missing fixture', { ...result, ...patch })).toEqual({ status: 'failed' })
   }

@@ -14,6 +14,7 @@ export type ExecResult = {
   stdout: string
   stderr: string
   code: number
+  exitSignal?: NodeJS.Signals
   interrupted: boolean
   backgroundTaskId?: string
   backgroundedByUser?: boolean
@@ -130,6 +131,7 @@ class ShellCommandImpl implements ShellCommand {
   #shouldAutoBackground: boolean
   #resultResolver: ((result: ExecResult) => void) | null = null
   #exitCodeResolver: ((code: number) => void) | null = null
+  #exitSignal?: NodeJS.Signals
   #boundAbortHandler: (() => void) | null = null
   readonly taskOutput: TaskOutput
 
@@ -195,6 +197,8 @@ class ShellCommandImpl implements ShellCommand {
   }
 
   #exitHandler(code: number | null, signal: NodeJS.Signals | null): void {
+    // A signal can share the fallback exit code 1 with a normal grep miss.
+    if (this.#exitCodeResolver && signal) this.#exitSignal = signal
     const exitCode =
       code !== null && code !== undefined
         ? code
@@ -299,6 +303,7 @@ class ShellCommandImpl implements ShellCommand {
     const stdout = await this.taskOutput.getStdout()
     const result: ExecResult = {
       code,
+      ...(this.#exitSignal && { exitSignal: this.#exitSignal }),
       stdout,
       stderr: this.taskOutput.getStderr(),
       interrupted: code === SIGKILL,
