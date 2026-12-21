@@ -1,5 +1,6 @@
 import type { ChildProcess, ExecFileException } from 'child_process'
 import { execFile, spawn } from 'child_process'
+import { accessSync, constants } from 'node:fs'
 import memoize from 'lodash-es/memoize.js'
 import { homedir } from 'os'
 import * as path from 'path'
@@ -163,12 +164,13 @@ function ripGrepRaw(
   ) => void,
   singleThread = false,
   cwd?: string,
+  config = getRipgrepConfig(),
 ): ChildProcess {
   // NB: When running interactively, ripgrep does not require a path as its last
   // argument, but when run non-interactively, it will hang unless a path or file
   // pattern is provided
 
-  const { rgPath, rgArgs, argv0 } = ripgrepCommand()
+  const { command: rgPath, args: rgArgs, argv0 } = config
 
   // Use single-threaded mode only if explicitly requested for this call's retry
   const threadArgs = singleThread ? ['-j', '1'] : []
@@ -583,9 +585,28 @@ export async function ripGrep(
       reject(failure)
     }
 
+    const config = getRipgrepConfig()
     ripGrepRaw(args, target, abortSignal, (error, stdout, stderr) => {
+      if (
+        config.mode !== 'system' && !abortSignal.aborted &&
+        (error?.code === 'ENOENT' || error?.code === 'EACCES')
+      ) {
+        try {
+          // A missing cwd can also cause spawn ENOENT. Only replace a stale binary.
+          accessSync(config.command, constants.X_OK)
+        } catch {
+          const system: RipgrepConfig = { mode: 'system', command: 'rg', args: [] }
+          ripGrepRaw(args, target, abortSignal, (retryError, output, diagnostics) => {
+            if (!retryError || retryError.code === 1) {
+              getRipgrepConfig.cache.set(undefined, system)
+            }
+            handleResult(retryError, output, diagnostics, true)
+          }, false, cwd, system)
+          return
+        }
+      }
       handleResult(error, stdout, stderr, false)
-    }, false, cwd)
+    }, false, cwd, config)
   })
 }
 
