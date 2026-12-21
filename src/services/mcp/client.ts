@@ -15,6 +15,7 @@ import { pathToFileURL } from 'node:url'
 import type {
   Base64ImageSource,
   ContentBlockParam,
+  ImageBlockParam,
   MessageParam,
 } from '@anthropic-ai/sdk/resources/index.mjs'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
@@ -194,6 +195,7 @@ export class McpToolCallError_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS extends T
     message: string,
     telemetryMessage: string,
     readonly mcpMeta?: { _meta?: Record<string, unknown> },
+    readonly images: ImageBlockParam[] = [],
   ) {
     super(message, telemetryMessage)
     this.name = 'McpToolCallError'
@@ -3068,6 +3070,7 @@ async function callMCPTool({
 
     if ('isError' in result && result.isError) {
       let errorDetails = 'Unknown error'
+      const images: ImageBlockParam[] = []
       if (
         'content' in result &&
         Array.isArray(result.content) &&
@@ -3080,6 +3083,14 @@ async function callMCPTool({
           return []
         })
         if (details.length > 0) errorDetails = details.join('\n')
+        for (const block of result.content) {
+          if (block?.type !== 'image') continue
+          // A corrupt screenshot must not replace the actual tool failure.
+          const converted = await transformResultContent(block, name).catch(() => [])
+          for (const item of converted) {
+            if (item.type === 'image') images.push(item)
+          }
+        }
       } else if ('error' in result) {
         // Fallback for legacy error format
         errorDetails = String(result.error)
@@ -3089,6 +3100,7 @@ async function callMCPTool({
         errorDetails,
         'MCP tool returned error',
         '_meta' in result && result._meta ? { _meta: result._meta } : undefined,
+        images,
       )
     }
     const elapsed = Date.now() - toolStartTime

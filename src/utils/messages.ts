@@ -1551,13 +1551,9 @@ function smooshSystemReminderSiblings(
 }
 
 /**
- * Strip non-text blocks from is_error tool_results — the API rejects the
- * combination with "all content must be type text if is_error is true".
- *
- * Read-side guard for transcripts persisted before smooshIntoToolResult
- * learned to filter on is_error. Without this a resumed session with one
- * of these 400s on every call and can't be recovered by /fork. Adjacent
- * text left behind by a stripped image is re-merged.
+ * The API only accepts text with is_error. For image results convey the
+ * failure in prose on the wire, leaving the transcript and SDK flag intact.
+ * Continue stripping other incompatible blocks from older transcripts.
  */
 function sanitizeErrorToolResultContent(
   messages: (UserMessage | AssistantMessage)[],
@@ -1574,6 +1570,14 @@ function sanitizeErrorToolResultContent(
       if (!Array.isArray(trContent)) return b
       if (trContent.every(c => c.type === 'text')) return b
       changed = true
+      if (trContent.some(c => c.type === 'image')) {
+        const notice: TextBlockParam = { type: 'text', text: 'This tool call failed.\n' }
+        return {
+          ...b,
+          is_error: false,
+          content: [notice, ...trContent.filter(c => c.type === 'text' || c.type === 'image')],
+        }
+      }
       const texts = trContent.filter(c => c.type === 'text').map(c => c.text)
       const textOnly: TextBlockParam[] =
         texts.length > 0 ? [{ type: 'text', text: texts.join('\n\n') }] : []

@@ -1654,9 +1654,13 @@ async function checkPermissionsAndCallTool(
       })
     }
     const content = formatError(error)
-    const schemaHint = error instanceof McpToolCallError_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS
+    const mcpError = error instanceof McpToolCallError_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS
+      ? error
+      : undefined
+    const schemaHint = mcpError
       ? buildMcpSchemaErrorHint(tool, assistantMessage, toolUseContext.messages)
       : null
+    const errorText = content + (schemaHint ?? '')
 
     // Determine if this was a user interrupt
     const isInterrupt = error instanceof AbortError
@@ -1689,18 +1693,15 @@ async function checkPermissionsAndCallTool(
           content: [
             {
               type: 'tool_result',
-              content: content + (schemaHint ?? ''),
+              content: mcpError?.images.length
+                ? [{ type: 'text', text: errorText }, ...mcpError.images]
+                : errorText,
               is_error: true,
               tool_use_id: toolUseID,
             },
           ],
           toolUseResult: `Error: ${content}`,
-          mcpMeta: toolUseContext.agentId
-            ? undefined
-            : error instanceof
-                McpToolCallError_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS
-              ? error.mcpMeta
-              : undefined,
+          mcpMeta: toolUseContext.agentId ? undefined : mcpError?.mcpMeta,
           sourceToolAssistantUUID: assistantMessage.uuid,
         }),
       },

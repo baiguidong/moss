@@ -39,6 +39,29 @@ const result = (id: string) => createUserMessage({
   content: [{ type: 'tool_result', tool_use_id: id, content: 'Filesystem ...' }],
 })
 
+test('send error images with a failure notice without changing the transcript', () => {
+  const image = {
+    type: 'image', source: { type: 'base64', media_type: 'image/png', data: 'AAAA' },
+  } as const
+  const error = { type: 'text', text: 'failed to save' } as const
+  const input = createUserMessage({
+    content: [
+      { type: 'tool_result', tool_use_id: 'one', content: [error, image], is_error: true },
+      { type: 'tool_result', tool_use_id: 'two', content: 'denied', is_error: true },
+    ],
+  })
+  const original = structuredClone(input.message.content)
+  const output = normalizeMessagesForAPI([input])
+  expect(output[0]!.message.content).toEqual([
+    { type: 'tool_result', tool_use_id: 'one', is_error: false, content: [
+      { type: 'text', text: 'This tool call failed.\n' }, error, image,
+    ] },
+    { type: 'tool_result', tool_use_id: 'two', content: 'denied', is_error: true },
+  ])
+  expect(input.message.content).toEqual(original)
+  expect(normalizeMessagesForAPI(output)).toEqual(output)
+})
+
 describe('assistant response boundaries', () => {
   for (const id of [undefined, null, '']) {
     test(`keeps repeated df requests after the previous answer when response ID is ${String(id)}`, () => {
