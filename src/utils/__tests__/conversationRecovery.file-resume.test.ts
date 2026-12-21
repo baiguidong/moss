@@ -25,9 +25,15 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
       mock.module('color-diff-napi', () => ({ ColorDiff: {}, ColorFile: {}, getSyntaxTheme: () => ({}) }));
       const { enableConfigs } = await import('./src/utils/config.ts');
       enableConfigs();
-      const { loadConversationForResume } = await import('./src/utils/conversationRecovery.ts');
+      const { loadConversationForResume, deserializeMessages } = await import('./src/utils/conversationRecovery.ts');
+      const legacy = [{ field: 'sample' }, 42, 0, true, false, 'plain', [{ type: 'text', text: 'ok' }]]
+      const blocks = legacy.map((content, i) => ({ type: 'tool_result', tool_use_id: 'id-' + i, content, is_error: true }))
+      const recovered = deserializeMessages([
+        { type: 'assistant', message: { role: 'assistant', content: blocks.map(b => ({ type: 'tool_use', id: b.tool_use_id, name: 'Bash', input: {} })) } },
+        { type: 'user', message: { role: 'user', content: blocks } },
+      ]).find(m => m.type === 'user')
       const result = await loadConversationForResume(undefined, process.env.TEST_TRANSCRIPT_PATH);
-      console.log(JSON.stringify({ sessionId: result?.sessionId, fullPath: result?.fullPath,
+      console.log(JSON.stringify({ original: blocks, recovered: recovered?.message.content, sessionId: result?.sessionId, fullPath: result?.fullPath,
         customTitle: result?.customTitle, messages: result?.messages.map(m => m.message?.content) }));
     `], {
       cwd: new URL('../../..', import.meta.url).pathname,
@@ -41,6 +47,10 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
     expect({ exitCode, stderr }).toEqual({ exitCode: 0, stderr: '' })
     const result = JSON.parse(stdout.trim().split('\n').at(-1)!)
     expect(result.sessionId).toBe(sessionId)
+    expect(result.original[0].content).toEqual({ field: 'sample' })
+    expect(result.recovered).toEqual(result.original.map((block: { content: unknown }, i: number) =>
+      i < 5 ? { ...block, content: JSON.stringify(block.content) } : block,
+    ))
     expect(result.fullPath).toBe(transcript)
     expect(result.customTitle).toBe('Desktop session')
     expect(JSON.stringify(result.messages)).toContain('Saved reply')

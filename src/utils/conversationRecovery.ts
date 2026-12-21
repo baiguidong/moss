@@ -49,6 +49,20 @@ import {
 import type { ContentReplacementRecord } from './toolResultStorage.js'
 
 function migrateLegacyMessage(message: Message): Message {
+  if (message.type === 'user' && Array.isArray(message.message.content)) {
+    // Older tools and hooks could persist arbitrary JSON as tool_result.content.
+    // Normalize it before consumers iterate over content blocks during resume.
+    let changed = false
+    const content = message.message.content.map((block: { type: string; content?: unknown }) => {
+      if (block?.type !== 'tool_result' || block.content == null ||
+          typeof block.content === 'string' || Array.isArray(block.content)) {
+        return block
+      }
+      changed = true
+      return { ...block, content: JSON.stringify(block.content) }
+    })
+    return changed ? { ...message, message: { ...message.message, content } } : message
+  }
   if (message.type === 'assistant' && typeof message.message.content === 'string') {
     return { ...message, message: { ...message.message, content: assistantTextBlocks(message.message.content) } }
   }
