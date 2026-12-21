@@ -737,6 +737,12 @@ function filterRulesByContentsMatchingInput(
       return commandsToTry.some(cmdToMatch => {
         switch (bashRule.type) {
           case 'exact':
+            // Redirection extraction rebuilds argv with single spaces. Never
+            // grant an exact allow solely from that whitespace normalization.
+            if (!stripAllEnvVars && /  |\t/.test(command)) {
+              return bashRule.command === command ||
+                bashRule.command === stripSafeWrappers(command)
+            }
             return bashRule.command === cmdToMatch
           case 'prefix':
             switch (matchMode) {
@@ -1595,6 +1601,19 @@ export async function bashToolHasPermission(
   const cwdMingw =
     getPlatform() === 'windows' ? windowsPathToPosixPath(cwd) : cwd
   const rawSubcommands = astSubcommands ?? splitCommand(input.command)
+  // The legacy splitter also collapses whitespace before the second round
+  // of rule checks. Restore source spans only for a one-to-one match.
+  if (!astSubcommands && /  |\t/.test(input.command)) {
+    const root = await parseCommandRaw(input.command, true)
+    const parsed = root && parseForSecurityFromAst(input.command, root)
+    if (parsed?.kind === 'simple' && parsed.commands.length === rawSubcommands.length) {
+      for (const [index, { text }] of parsed.commands.entries()) {
+        if (text.replace(/[ \t]+/g, ' ') === rawSubcommands[index]) {
+          rawSubcommands[index] = text
+        }
+      }
+    }
+  }
   const { subcommands, astCommandsByIdx } = filterCdCwdSubcommands(
     rawSubcommands,
     astCommands,
