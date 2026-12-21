@@ -2568,8 +2568,20 @@ export async function transformMCPResult(
       'structuredContent' in result &&
       result.structuredContent !== undefined
     ) {
+      const text = jsonStringify(result.structuredContent)
+      const images = 'content' in result && Array.isArray(result.content)
+        ? result.content.filter(block => block?.type === 'image')
+        : []
+      if (images.length) {
+        const blocks = await Promise.all(images.map(image => transformResultContent(image, name)))
+        return {
+          content: [...blocks.flat(), { type: 'text', text }],
+          type: 'contentArray',
+          schema: inferCompactSchema(result.structuredContent),
+        }
+      }
       return {
-        content: jsonStringify(result.structuredContent),
+        content: text,
         type: 'structuredContent',
         schema: inferCompactSchema(result.structuredContent),
       }
