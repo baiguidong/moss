@@ -39,7 +39,7 @@ import { logForDebugging } from './debug.js'
 import { logForDiagnosticsNoPII } from './diagLogs.js'
 import { isEnvTruthy } from './envUtils.js'
 import { drainStdoutBeforeExit, getStdoutDrainBudgetMs, markStdoutExitSignal, reportStdoutDiskError } from './process.js'
-import { getCurrentSessionTitle, sessionIdExists } from './sessionStorage.js'
+import { sessionIdExists } from './sessionStorage.js'
 import { profileReport } from './startupProfiler.js'
 
 /**
@@ -156,22 +156,11 @@ function printResumeHint(): void {
       if (!sessionIdExists(sessionId)) {
         return
       }
-      const customTitle = getCurrentSessionTitle(sessionId)
-
-      // Use custom title if available, otherwise fall back to session ID
-      let resumeArg: string
-      if (customTitle) {
-        // Wrap in double quotes, escape backslashes first then quotes
-        const escaped = customTitle.replace(/\\/g, '\\\\').replace(/"/g, '\\"')
-        resumeArg = `"${escaped}"`
-      } else {
-        resumeArg = sessionId
-      }
-
+      // The hint is pasted into a shell, so keep user-supplied titles out of it.
       writeSync(
         1,
         chalk.dim(
-          `\nResume this session with:\nclaude --resume ${resumeArg}\n`,
+          `\nResume this session with:\nclaude --resume ${sessionId}\n`,
         ),
       )
       resumeHintPrinted = true
