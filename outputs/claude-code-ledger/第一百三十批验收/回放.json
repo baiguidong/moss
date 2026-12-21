@@ -1,0 +1,784 @@
+{
+  "ccResume": {
+    "evidence_id": "ev_801c6bd1a59eb0636d7db8b11ba7b958af3e7e23462a51395b4e2d9568064783",
+    "cases": [
+      {
+        "kind": "Obj",
+        "input": {
+          "field": "ORIGINAL_130",
+          "num": 42
+        },
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"{\\\"field\\\":\\\"ORIGINAL_130\\\",\\\"num\\\":42}",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "Num",
+        "input": 42,
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"42",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "Zero",
+        "input": 0,
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"0",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "True",
+        "input": true,
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"true",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "False",
+        "input": false,
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"false",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "Null",
+        "input": null,
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "object",
+          "value": "null",
+          "count": 1
+        },
+        "rejected": true,
+        "calls": 1,
+        "exit": [
+          0,
+          1
+        ],
+        "failure": "API Error: 400 Invalid tool result content"
+      },
+      {
+        "kind": "Empty",
+        "input": "",
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"<system-reminder>\\n<total_tokens>14999974 tokens left</total_tokens>\\n</system-reminder>\"",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "Text",
+        "input": "ORIGINAL_130",
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"ORIGINAL_130",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "List",
+        "input": [
+          {
+            "type": "text",
+            "text": "ORIGINAL_130"
+          }
+        ],
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "object",
+          "value": "[{\"type\":\"text\",\"text\":\"ORIGINAL_130\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999974 toke",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "Missing",
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"<system-reminder>\\n<total_tokens>14999974 tokens left</total_tokens>\\n</system-reminder>\"",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "ObjContinue",
+        "input": {
+          "field": "ORIGINAL_130",
+          "num": 42
+        },
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"{\\\"field\\\":\\\"ORIGINAL_130\\\",\\\"num\\\":42}",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "TrueContinue",
+        "input": true,
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"true",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "oldResume": {
+    "evidence_id": "ev_dbf9673b64e2b3fc71762c0b913014116dc28896e0b92b1356bf800bd2496400",
+    "cases": [
+      {
+        "kind": "Obj",
+        "input": {
+          "field": "ORIGINAL_130",
+          "num": 42
+        },
+        "injected": true,
+        "calls": 1,
+        "exit": [
+          0,
+          1
+        ],
+        "failure": "content is not iterable"
+      },
+      {
+        "kind": "Num",
+        "input": 42,
+        "injected": true,
+        "calls": 1,
+        "exit": [
+          0,
+          1
+        ],
+        "failure": "content is not iterable"
+      },
+      {
+        "kind": "Zero",
+        "input": 0,
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "number",
+          "value": "0",
+          "count": 1
+        },
+        "rejected": true,
+        "calls": 1,
+        "exit": [
+          0,
+          1
+        ],
+        "failure": "API Error: 400 Invalid tool result content"
+      },
+      {
+        "kind": "True",
+        "input": true,
+        "injected": true,
+        "calls": 1,
+        "exit": [
+          0,
+          1
+        ],
+        "failure": "content is not iterable"
+      },
+      {
+        "kind": "False",
+        "input": false,
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "boolean",
+          "value": "false",
+          "count": 1
+        },
+        "rejected": true,
+        "calls": 1,
+        "exit": [
+          0,
+          1
+        ],
+        "failure": "API Error: 400 Invalid tool result content"
+      },
+      {
+        "kind": "Null",
+        "input": null,
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "object",
+          "value": "null",
+          "count": 1
+        },
+        "rejected": true,
+        "calls": 1,
+        "exit": [
+          0,
+          1
+        ],
+        "failure": "API Error: 400 Invalid tool result content"
+      },
+      {
+        "kind": "Empty",
+        "input": "",
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"\"",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "Text",
+        "input": "ORIGINAL_130",
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"ORIGINAL_130\"",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "List",
+        "input": [
+          {
+            "type": "text",
+            "text": "ORIGINAL_130"
+          }
+        ],
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "object",
+          "value": "[{\"type\":\"text\",\"text\":\"ORIGINAL_130\"}]",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "Missing",
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "undefined",
+          "count": 1
+        },
+        "rejected": true,
+        "calls": 1,
+        "exit": [
+          0,
+          1
+        ],
+        "failure": "API Error: 400 Invalid tool result content"
+      },
+      {
+        "kind": "ObjContinue",
+        "input": {
+          "field": "ORIGINAL_130",
+          "num": 42
+        },
+        "injected": true,
+        "calls": 1,
+        "exit": [
+          0,
+          1
+        ],
+        "failure": "content is not iterable"
+      },
+      {
+        "kind": "TrueContinue",
+        "input": true,
+        "injected": true,
+        "calls": 1,
+        "exit": [
+          0,
+          1
+        ],
+        "failure": "content is not iterable"
+      }
+    ]
+  },
+  "newResume": {
+    "evidence_id": "ev_cdf65c334a5d0079e7bc94a80e02f9944c1bf619db5a8a0a891071a9076811c7",
+    "cases": [
+      {
+        "kind": "Obj",
+        "input": {
+          "field": "ORIGINAL_130",
+          "num": 42
+        },
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"{\\\"field\\\":\\\"ORIGINAL_130\\\",\\\"num\\\":42}\"",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "Num",
+        "input": 42,
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"42\"",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "Zero",
+        "input": 0,
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"0\"",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "True",
+        "input": true,
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"true\"",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "False",
+        "input": false,
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"false\"",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "Null",
+        "input": null,
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "object",
+          "value": "null",
+          "count": 1
+        },
+        "rejected": true,
+        "calls": 1,
+        "exit": [
+          0,
+          1
+        ],
+        "failure": "API Error: 400 Invalid tool result content"
+      },
+      {
+        "kind": "Empty",
+        "input": "",
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"\"",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "Text",
+        "input": "ORIGINAL_130",
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"ORIGINAL_130\"",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "List",
+        "input": [
+          {
+            "type": "text",
+            "text": "ORIGINAL_130"
+          }
+        ],
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "object",
+          "value": "[{\"type\":\"text\",\"text\":\"ORIGINAL_130\"}]",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "Missing",
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "undefined",
+          "count": 1
+        },
+        "rejected": true,
+        "calls": 1,
+        "exit": [
+          0,
+          1
+        ],
+        "failure": "API Error: 400 Invalid tool result content"
+      },
+      {
+        "kind": "ObjContinue",
+        "input": {
+          "field": "ORIGINAL_130",
+          "num": 42
+        },
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"{\\\"field\\\":\\\"ORIGINAL_130\\\",\\\"num\\\":42}\"",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "TrueContinue",
+        "input": true,
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "ANSWER_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"true\"",
+          "count": 1
+        },
+        "calls": 1,
+        "exit": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "oldCDP": {
+    "cases": [
+      {
+        "kind": "Obj",
+        "injected": true,
+        "visible1": "DESKTOP130_1",
+        "error": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.",
+        "calls": 1,
+        "exit": []
+      }
+    ]
+  },
+  "newCDP": {
+    "cases": [
+      {
+        "kind": "Obj",
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"{\\\"field\\\":\\\"ORIGINAL_130\\\",\\\"num\\\":42}",
+          "count": 1
+        },
+        "visible1": "DESKTOP130_1",
+        "visible2": "DESKTOP130_2",
+        "calls": 1,
+        "exit": []
+      },
+      {
+        "kind": "False",
+        "injected": true,
+        "resume": {
+          "tokens": [
+            "TURN_125_1",
+            "TURN_125_2"
+          ],
+          "type": "string",
+          "value": "\"false",
+          "count": 1
+        },
+        "visible1": "DESKTOP130_1",
+        "visible2": "DESKTOP130_2",
+        "calls": 1,
+        "exit": []
+      }
+    ]
+  }
+}
