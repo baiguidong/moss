@@ -1,0 +1,3433 @@
+{
+  "ccPost": {
+    "evidence_id": "ev_246396eba76dcb8dac8c3b8ec1acc1151a70fde4f7ba4a18e37a32231d419ff9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "Off",
+        "patch": {
+          "hookEventName": "PostToolUse"
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Object",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"REPLACED_129",
+        "saved": "{\"stdout\":\"REPLACED_129\",\"stderr\":\"\",\"interrupted\":false}"
+      },
+      {
+        "kind": "String",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": "REPLACED_129"
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Partial",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129"
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Bad",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "fake": "REPLACED_129"
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Array",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": [
+            {
+              "type": "text",
+              "text": "REPLACED_129"
+            }
+          ]
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Null",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": null
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "False",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": false
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Empty",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": ""
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Number",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": 0
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Legacy",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": "REPLACED_129"
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "mcpOff",
+        "patch": {
+          "hookEventName": "PostToolUse"
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local",
+        "saved": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+      },
+      {
+        "kind": "mcpString",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": "REPLACED_129"
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"REPLACED_129",
+        "saved": "\"REPLACED_129\""
+      },
+      {
+        "kind": "mcpArray",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": [
+            {
+              "type": "text",
+              "text": "REPLACED_129"
+            }
+          ]
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"REPLACED_129",
+        "saved": "[{\"type\":\"text\",\"text\":\"REPLACED_129\"}]"
+      },
+      {
+        "kind": "mcpLegacy",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": "REPLACED_129"
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"REPLACED_129",
+        "saved": "\"REPLACED_129\""
+      }
+    ]
+  },
+  "oldPost": {
+    "evidence_id": "ev_5dcb075d92c9174562c76fffc781f90b76a8a50a2349bf3bc9ba2e4fde5534c2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "Off",
+        "patch": {
+          "hookEventName": "PostToolUse"
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Object",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "String",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": "REPLACED_129"
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Partial",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129"
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Bad",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "fake": "REPLACED_129"
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Array",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": [
+            {
+              "type": "text",
+              "text": "REPLACED_129"
+            }
+          ]
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Null",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": null
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "False",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": false
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Empty",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": ""
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Number",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": 0
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Legacy",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": "REPLACED_129"
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "mcpOff",
+        "patch": {
+          "hookEventName": "PostToolUse"
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]",
+        "saved": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+      },
+      {
+        "kind": "mcpString",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": "REPLACED_129"
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"REPLACED_129\"",
+        "saved": "\"REPLACED_129\""
+      },
+      {
+        "kind": "mcpArray",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": [
+            {
+              "type": "text",
+              "text": "REPLACED_129"
+            }
+          ]
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"REPLACED_129\"}]",
+        "saved": "[{\"type\":\"text\",\"text\":\"REPLACED_129\"}]"
+      },
+      {
+        "kind": "mcpLegacy",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": "REPLACED_129"
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]",
+        "saved": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+      }
+    ]
+  },
+  "ccMore": {
+    "evidence_id": "ev_56879d7494cabfa11f7c0a55fc9b0a3e2ce3a6e67cf981f5996038568ec12936",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "Extra",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false,
+            "extra": "EXTRA_129"
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"REPLACED_129",
+        "saved": "{\"stdout\":\"REPLACED_129\",\"stderr\":\"\",\"interrupted\":false,\"extra\":\"EXTRA_129\"}"
+      },
+      {
+        "kind": "Wrong",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": "false"
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "LegacyValid",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "ReadOff",
+        "patch": {
+          "hookEventName": "PostToolUse"
+        },
+        "hits": [
+          {
+            "name": "Read",
+            "original": {
+              "type": "text",
+              "file": {
+                "filePath": "<tmp>/work/sample.txt",
+                "content": "ORIGINAL_129",
+                "numLines": 1,
+                "startLine": 1,
+                "totalLines": 1
+              }
+            }
+          }
+        ],
+        "effect": null,
+        "reply": "\"1\\tORIGINAL_129",
+        "saved": "{\"type\":\"text\",\"file\":{\"filePath\":\"<tmp>/work/sample.txt\",\"content\":\"ORIGINAL_129\",\"numLines\":1,\"startLine\":1,\"totalLines\":1}}"
+      },
+      {
+        "kind": "ReadValid",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "type": "text",
+            "file": {
+              "filePath": "<tmp>/work/sample.txt",
+              "content": "REPLACED_129",
+              "numLines": 1,
+              "startLine": 1,
+              "totalLines": 1
+            }
+          }
+        },
+        "hits": [
+          {
+            "name": "Read",
+            "original": {
+              "type": "text",
+              "file": {
+                "filePath": "<tmp>/work/sample.txt",
+                "content": "ORIGINAL_129",
+                "numLines": 1,
+                "startLine": 1,
+                "totalLines": 1
+              }
+            }
+          }
+        ],
+        "effect": null,
+        "reply": "\"1\\tREPLACED_129",
+        "saved": "{\"type\":\"text\",\"file\":{\"filePath\":\"<tmp>/work/sample.txt\",\"content\":\"REPLACED_129\",\"numLines\":1,\"startLine\":1,\"totalLines\":1}}"
+      },
+      {
+        "kind": "ReadInvalid",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "type": "text",
+            "file": {
+              "filePath": "<tmp>/work/sample.txt",
+              "content": "REPLACED_129",
+              "numLines": 1,
+              "startLine": 1
+            }
+          }
+        },
+        "hits": [
+          {
+            "name": "Read",
+            "original": {
+              "type": "text",
+              "file": {
+                "filePath": "<tmp>/work/sample.txt",
+                "content": "ORIGINAL_129",
+                "numLines": 1,
+                "startLine": 1,
+                "totalLines": 1
+              }
+            }
+          }
+        ],
+        "effect": null,
+        "reply": "\"1\\tORIGINAL_129",
+        "saved": "{\"type\":\"text\",\"file\":{\"filePath\":\"<tmp>/work/sample.txt\",\"content\":\"ORIGINAL_129\",\"numLines\":1,\"startLine\":1,\"totalLines\":1}}"
+      },
+      {
+        "kind": "Context",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          },
+          "additionalContext": "CONTEXT_129"
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"REPLACED_129",
+        "saved": "{\"stdout\":\"REPLACED_129\",\"stderr\":\"\",\"interrupted\":false}"
+      }
+    ]
+  },
+  "oldMore": {
+    "evidence_id": "ev_ec3286d24b62833b250994b00790ea8a45dc2d5a38355e1c5e9798d2f91ee712",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "Extra",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false,
+            "extra": "EXTRA_129"
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Wrong",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": "false"
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "LegacyValid",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "ReadOff",
+        "patch": {
+          "hookEventName": "PostToolUse"
+        },
+        "hits": [
+          {
+            "name": "Read",
+            "original": {
+              "type": "text",
+              "file": {
+                "filePath": "<tmp>/work/sample.txt",
+                "content": "ORIGINAL_129",
+                "numLines": 1,
+                "startLine": 1,
+                "totalLines": 1
+              }
+            }
+          }
+        ],
+        "effect": null,
+        "reply": "\"1\\tORIGINAL_129",
+        "saved": "{\"type\":\"text\",\"file\":{\"filePath\":\"<tmp>/work/sample.txt\",\"content\":\"ORIGINAL_129\",\"numLines\":1,\"startLine\":1,\"totalLines\":1}}"
+      },
+      {
+        "kind": "ReadValid",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "type": "text",
+            "file": {
+              "filePath": "<tmp>/work/sample.txt",
+              "content": "REPLACED_129",
+              "numLines": 1,
+              "startLine": 1,
+              "totalLines": 1
+            }
+          }
+        },
+        "hits": [
+          {
+            "name": "Read",
+            "original": {
+              "type": "text",
+              "file": {
+                "filePath": "<tmp>/work/sample.txt",
+                "content": "ORIGINAL_129",
+                "numLines": 1,
+                "startLine": 1,
+                "totalLines": 1
+              }
+            }
+          }
+        ],
+        "effect": null,
+        "reply": "\"1\\tORIGINAL_129",
+        "saved": "{\"type\":\"text\",\"file\":{\"filePath\":\"<tmp>/work/sample.txt\",\"content\":\"ORIGINAL_129\",\"numLines\":1,\"startLine\":1,\"totalLines\":1}}"
+      },
+      {
+        "kind": "ReadInvalid",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "type": "text",
+            "file": {
+              "filePath": "<tmp>/work/sample.txt",
+              "content": "REPLACED_129",
+              "numLines": 1,
+              "startLine": 1
+            }
+          }
+        },
+        "hits": [
+          {
+            "name": "Read",
+            "original": {
+              "type": "text",
+              "file": {
+                "filePath": "<tmp>/work/sample.txt",
+                "content": "ORIGINAL_129",
+                "numLines": 1,
+                "startLine": 1,
+                "totalLines": 1
+              }
+            }
+          }
+        ],
+        "effect": null,
+        "reply": "\"1\\tORIGINAL_129",
+        "saved": "{\"type\":\"text\",\"file\":{\"filePath\":\"<tmp>/work/sample.txt\",\"content\":\"ORIGINAL_129\",\"numLines\":1,\"startLine\":1,\"totalLines\":1}}"
+      },
+      {
+        "kind": "Context",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          },
+          "additionalContext": "CONTEXT_129"
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      }
+    ]
+  },
+  "firstPost": {
+    "evidence_id": "ev_3dabacd7f759c47c3823917bbf3dce57da51be1af1cf42c921136c1062a0f1a2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "Off",
+        "patch": {
+          "hookEventName": "PostToolUse"
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Object",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"REPLACED_129\"",
+        "saved": "{\"stdout\":\"REPLACED_129\",\"stderr\":\"\",\"interrupted\":false}"
+      },
+      {
+        "kind": "String",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": "REPLACED_129"
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Partial",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129"
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Bad",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "fake": "REPLACED_129"
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Array",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": [
+            {
+              "type": "text",
+              "text": "REPLACED_129"
+            }
+          ]
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Null",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": null
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "False",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": false
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Empty",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": ""
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Number",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": 0
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "Legacy",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": "REPLACED_129"
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "mcpOff",
+        "patch": {
+          "hookEventName": "PostToolUse"
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]",
+        "saved": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+      },
+      {
+        "kind": "mcpString",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": "REPLACED_129"
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"REPLACED_129\"",
+        "saved": "\"REPLACED_129\""
+      },
+      {
+        "kind": "mcpArray",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": [
+            {
+              "type": "text",
+              "text": "REPLACED_129"
+            }
+          ]
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"REPLACED_129\"}]",
+        "saved": "[{\"type\":\"text\",\"text\":\"REPLACED_129\"}]"
+      },
+      {
+        "kind": "mcpLegacy",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": "REPLACED_129"
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]",
+        "saved": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+      },
+      {
+        "kind": "Extra",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false,
+            "extra": "EXTRA_129"
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"REPLACED_129\"",
+        "saved": "{\"stdout\":\"REPLACED_129\",\"stderr\":\"\",\"interrupted\":false,\"extra\":\"EXTRA_129\"}"
+      },
+      {
+        "kind": "Wrong",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": "false"
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "LegacyValid",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "ReadOff",
+        "patch": {
+          "hookEventName": "PostToolUse"
+        },
+        "hits": [
+          {
+            "name": "Read",
+            "original": {
+              "type": "text",
+              "file": {
+                "filePath": "<tmp>/work/sample.txt",
+                "content": "ORIGINAL_129",
+                "numLines": 1,
+                "startLine": 1,
+                "totalLines": 1
+              }
+            }
+          }
+        ],
+        "effect": null,
+        "reply": "\"1\\tORIGINAL_129",
+        "saved": "{\"type\":\"text\",\"file\":{\"filePath\":\"<tmp>/work/sample.txt\",\"content\":\"ORIGINAL_129\",\"numLines\":1,\"startLine\":1,\"totalLines\":1}}"
+      },
+      {
+        "kind": "ReadValid",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "type": "text",
+            "file": {
+              "filePath": "<tmp>/work/sample.txt",
+              "content": "REPLACED_129",
+              "numLines": 1,
+              "startLine": 1,
+              "totalLines": 1
+            }
+          }
+        },
+        "hits": [
+          {
+            "name": "Read",
+            "original": {
+              "type": "text",
+              "file": {
+                "filePath": "<tmp>/work/sample.txt",
+                "content": "ORIGINAL_129",
+                "numLines": 1,
+                "startLine": 1,
+                "totalLines": 1
+              }
+            }
+          }
+        ],
+        "effect": null,
+        "reply": "\"1\\tREPLACED_129",
+        "saved": "{\"type\":\"text\",\"file\":{\"filePath\":\"<tmp>/work/sample.txt\",\"content\":\"REPLACED_129\",\"numLines\":1,\"startLine\":1,\"totalLines\":1}}"
+      },
+      {
+        "kind": "ReadInvalid",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "type": "text",
+            "file": {
+              "filePath": "<tmp>/work/sample.txt",
+              "content": "REPLACED_129",
+              "numLines": 1,
+              "startLine": 1
+            }
+          }
+        },
+        "hits": [
+          {
+            "name": "Read",
+            "original": {
+              "type": "text",
+              "file": {
+                "filePath": "<tmp>/work/sample.txt",
+                "content": "ORIGINAL_129",
+                "numLines": 1,
+                "startLine": 1,
+                "totalLines": 1
+              }
+            }
+          }
+        ],
+        "effect": null,
+        "reply": "\"1\\tORIGINAL_129",
+        "saved": "{\"type\":\"text\",\"file\":{\"filePath\":\"<tmp>/work/sample.txt\",\"content\":\"ORIGINAL_129\",\"numLines\":1,\"startLine\":1,\"totalLines\":1}}"
+      },
+      {
+        "kind": "Context",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          },
+          "additionalContext": "CONTEXT_129"
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"REPLACED_129\"",
+        "saved": "{\"stdout\":\"REPLACED_129\",\"stderr\":\"\",\"interrupted\":false}"
+      }
+    ]
+  },
+  "ctxFinal": {
+    "evidence_id": "ev_20fb2788da77d8935c50dfeceda3e97a4d87f7dab06fd929df6cb8226b424d90",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "Context",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          },
+          "additionalContext": "CONTEXT_129"
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"REPLACED_129\"",
+        "context": true,
+        "saved": "{\"stdout\":\"REPLACED_129\",\"stderr\":\"\",\"interrupted\":false}"
+      },
+      {
+        "kind": "Object",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"REPLACED_129\"",
+        "context": false,
+        "saved": "{\"stdout\":\"REPLACED_129\",\"stderr\":\"\",\"interrupted\":false}"
+      }
+    ]
+  },
+  "ccLegacy": {
+    "evidence_id": "ev_49bacf1e6772539974ea7051aae6089917a6bcc90bb30f9bc847e274c33c9e23",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "mcpLegacy",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": "REPLACED_129"
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"REPLACED_129",
+        "context": false,
+        "saved": "\"REPLACED_129\""
+      },
+      {
+        "kind": "mcpBoth",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": "MODERN_129",
+          "updatedMCPToolOutput": "LEGACY_129"
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"MODERN_129",
+        "context": false,
+        "saved": "\"MODERN_129\""
+      },
+      {
+        "kind": "mcpOldArray",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": [
+            {
+              "type": "text",
+              "text": "REPLACED_129"
+            }
+          ]
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"REPLACED_129",
+        "context": false,
+        "saved": "[{\"type\":\"text\",\"text\":\"REPLACED_129\"}]"
+      },
+      {
+        "kind": "mcpOldObject",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          }
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"{\\\"stdout\\\":\\\"REPLACED_129\\\",\\\"stderr\\\":\\\"\\\",\\\"interrupted\\\":false}",
+        "context": false,
+        "saved": "{\"stdout\":\"REPLACED_129\",\"stderr\":\"\",\"interrupted\":false}"
+      },
+      {
+        "kind": "mcpOldFalse",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": false
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local",
+        "context": false,
+        "saved": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+      },
+      {
+        "kind": "mcpOldEmpty",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": ""
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local",
+        "context": false,
+        "saved": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+      },
+      {
+        "kind": "mcpOldNull",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": null
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local",
+        "context": false,
+        "saved": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+      },
+      {
+        "kind": "mcpBothNull",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": null,
+          "updatedMCPToolOutput": "LEGACY_129"
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"(mcp__local-service__read-file completed with no output)",
+        "context": false,
+        "saved": "null"
+      },
+      {
+        "kind": "Both",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          },
+          "updatedMCPToolOutput": "LEGACY_129"
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"REPLACED_129",
+        "context": false,
+        "saved": "{\"stdout\":\"REPLACED_129\",\"stderr\":\"\",\"interrupted\":false}"
+      },
+      {
+        "kind": "OldObject",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran",
+        "context": false,
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      }
+    ]
+  },
+  "oldLegacy": {
+    "evidence_id": "ev_1c208de97e3291c887d24f8d1c213280ab1874ba509f8874143912f6de1cda52",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "mcpLegacy",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": "REPLACED_129"
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]",
+        "context": false,
+        "saved": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+      },
+      {
+        "kind": "mcpBoth",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": "MODERN_129",
+          "updatedMCPToolOutput": "LEGACY_129"
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"MODERN_129\"",
+        "context": false,
+        "saved": "\"MODERN_129\""
+      },
+      {
+        "kind": "mcpOldArray",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": [
+            {
+              "type": "text",
+              "text": "REPLACED_129"
+            }
+          ]
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]",
+        "context": false,
+        "saved": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+      },
+      {
+        "kind": "mcpOldObject",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          }
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]",
+        "context": false,
+        "saved": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+      },
+      {
+        "kind": "mcpOldFalse",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": false
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]",
+        "context": false,
+        "saved": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+      },
+      {
+        "kind": "mcpOldEmpty",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": ""
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]",
+        "context": false,
+        "saved": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+      },
+      {
+        "kind": "mcpOldNull",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": null
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]",
+        "context": false,
+        "saved": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+      },
+      {
+        "kind": "mcpBothNull",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": null,
+          "updatedMCPToolOutput": "LEGACY_129"
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"(mcp__local-service__read-file completed with no output)\"",
+        "context": false,
+        "saved": "null"
+      },
+      {
+        "kind": "Both",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          },
+          "updatedMCPToolOutput": "LEGACY_129"
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"REPLACED_129\"",
+        "context": false,
+        "saved": "{\"stdout\":\"REPLACED_129\",\"stderr\":\"\",\"interrupted\":false}"
+      },
+      {
+        "kind": "OldObject",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "context": false,
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      }
+    ]
+  },
+  "ccValues": {
+    "evidence_id": "ev_6cfa0e41502467c0c0110c69b57ed2de70029e470956a21b116796bd98fb81d0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "mcpObject",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          }
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"{\\\"stdout\\\":\\\"REPLACED_129\\\",\\\"stderr\\\":\\\"\\\",\\\"interrupted\\\":false}",
+        "context": false,
+        "saved": "{\"stdout\":\"REPLACED_129\",\"stderr\":\"\",\"interrupted\":false}"
+      },
+      {
+        "kind": "mcpNull",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": null
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"(mcp__local-service__read-file completed with no output)",
+        "context": false,
+        "saved": "null"
+      },
+      {
+        "kind": "mcpFalse",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": false
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"(mcp__local-service__read-file completed with no output)",
+        "context": false,
+        "saved": "false"
+      },
+      {
+        "kind": "mcpTrue",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": true
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"true",
+        "context": false,
+        "saved": "true"
+      },
+      {
+        "kind": "mcpEmpty",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": ""
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"(mcp__local-service__read-file completed with no output)",
+        "context": false,
+        "saved": "\"\""
+      },
+      {
+        "kind": "mcpCount",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": 15
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"15",
+        "context": false,
+        "saved": "15"
+      },
+      {
+        "kind": "mcpNumber",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": 0
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"(mcp__local-service__read-file completed with no output)",
+        "context": false,
+        "saved": "0"
+      },
+      {
+        "kind": "mcpNumbers",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": [
+            1,
+            2
+          ]
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[1,2,{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999974 tokens left</total_tokens>\\n</system-reminder>\"}]",
+        "context": false,
+        "saved": "[1,2]"
+      },
+      {
+        "kind": "mcpOldTrue",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": true
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"true",
+        "context": false,
+        "saved": "true"
+      },
+      {
+        "kind": "mcpOldNumber",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": 15
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"15",
+        "context": false,
+        "saved": "15"
+      }
+    ]
+  },
+  "oldValues": {
+    "evidence_id": "ev_92c7bcad914cc2843d120f188e35580d54ddbde676211254feaa13841ad77c31",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "mcpObject",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          }
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"content.reduce is not a function\"",
+        "context": false,
+        "saved": "\"Error: content.reduce is not a function\""
+      },
+      {
+        "kind": "mcpNull",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": null
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"(mcp__local-service__read-file completed with no output)\"",
+        "context": false,
+        "saved": "null"
+      },
+      {
+        "kind": "mcpFalse",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": false
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"(mcp__local-service__read-file completed with no output)\"",
+        "context": false,
+        "saved": "false"
+      },
+      {
+        "kind": "mcpTrue",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": true
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"content.reduce is not a function\"",
+        "context": false,
+        "saved": "\"Error: content.reduce is not a function\""
+      },
+      {
+        "kind": "mcpEmpty",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": ""
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"(mcp__local-service__read-file completed with no output)\"",
+        "context": false,
+        "saved": "\"\""
+      },
+      {
+        "kind": "mcpCount",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": 15
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"content.reduce is not a function\"",
+        "context": false,
+        "saved": "\"Error: content.reduce is not a function\""
+      },
+      {
+        "kind": "mcpNumber",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": 0
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"(mcp__local-service__read-file completed with no output)\"",
+        "context": false,
+        "saved": "0"
+      },
+      {
+        "kind": "mcpNumbers",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": [
+            1,
+            2
+          ]
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[1,2]",
+        "context": false,
+        "saved": "[1,2]"
+      },
+      {
+        "kind": "mcpOldTrue",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": true
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"content.reduce is not a function\"",
+        "context": false,
+        "saved": "\"Error: content.reduce is not a function\""
+      },
+      {
+        "kind": "mcpOldNumber",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": 15
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"content.reduce is not a function\"",
+        "context": false,
+        "saved": "\"Error: content.reduce is not a function\""
+      }
+    ]
+  },
+  "finalLegacy": {
+    "evidence_id": "ev_3f03857094078a07ef39d66656818ab9adc8425f678503454a7e5a83b6d85c8d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "mcpLegacy",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": "REPLACED_129"
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"REPLACED_129\"",
+        "context": false,
+        "saved": "\"REPLACED_129\""
+      },
+      {
+        "kind": "mcpBoth",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": "MODERN_129",
+          "updatedMCPToolOutput": "LEGACY_129"
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"MODERN_129\"",
+        "context": false,
+        "saved": "\"MODERN_129\""
+      },
+      {
+        "kind": "mcpOldArray",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": [
+            {
+              "type": "text",
+              "text": "REPLACED_129"
+            }
+          ]
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"REPLACED_129\"}]",
+        "context": false,
+        "saved": "[{\"type\":\"text\",\"text\":\"REPLACED_129\"}]"
+      },
+      {
+        "kind": "mcpOldObject",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          }
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"{\\\"stdout\\\":\\\"REPLACED_129\\\",\\\"stderr\\\":\\\"\\\",\\\"interrupted\\\":false}\"",
+        "context": false,
+        "saved": "{\"stdout\":\"REPLACED_129\",\"stderr\":\"\",\"interrupted\":false}"
+      },
+      {
+        "kind": "mcpOldFalse",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": false
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]",
+        "context": false,
+        "saved": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+      },
+      {
+        "kind": "mcpOldEmpty",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": ""
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]",
+        "context": false,
+        "saved": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+      },
+      {
+        "kind": "mcpOldNull",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": null
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]",
+        "context": false,
+        "saved": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+      },
+      {
+        "kind": "mcpBothNull",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": null,
+          "updatedMCPToolOutput": "LEGACY_129"
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"(mcp__local-service__read-file completed with no output)\"",
+        "context": false,
+        "saved": "null"
+      },
+      {
+        "kind": "Both",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          },
+          "updatedMCPToolOutput": "LEGACY_129"
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"REPLACED_129\"",
+        "context": false,
+        "saved": "{\"stdout\":\"REPLACED_129\",\"stderr\":\"\",\"interrupted\":false}"
+      },
+      {
+        "kind": "OldObject",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "context": false,
+        "saved": "{\"stdout\":\"HOOK_VALUE=ran\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}"
+      },
+      {
+        "kind": "mcpObject",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          }
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"{\\\"stdout\\\":\\\"REPLACED_129\\\",\\\"stderr\\\":\\\"\\\",\\\"interrupted\\\":false}\"",
+        "context": false,
+        "saved": "{\"stdout\":\"REPLACED_129\",\"stderr\":\"\",\"interrupted\":false}"
+      },
+      {
+        "kind": "mcpNull",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": null
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"(mcp__local-service__read-file completed with no output)\"",
+        "context": false,
+        "saved": "null"
+      },
+      {
+        "kind": "mcpFalse",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": false
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"(mcp__local-service__read-file completed with no output)\"",
+        "context": false,
+        "saved": "false"
+      },
+      {
+        "kind": "mcpTrue",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": true
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"true\"",
+        "context": false,
+        "saved": "true"
+      },
+      {
+        "kind": "mcpEmpty",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": ""
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"(mcp__local-service__read-file completed with no output)\"",
+        "context": false,
+        "saved": "\"\""
+      },
+      {
+        "kind": "mcpCount",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": 15
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"15\"",
+        "context": false,
+        "saved": "15"
+      },
+      {
+        "kind": "mcpNumber",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": 0
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"(mcp__local-service__read-file completed with no output)\"",
+        "context": false,
+        "saved": "0"
+      },
+      {
+        "kind": "mcpNumbers",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": [
+            1,
+            2
+          ]
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[1,2]",
+        "context": false,
+        "saved": "[1,2]"
+      },
+      {
+        "kind": "mcpOldTrue",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": true
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"true\"",
+        "context": false,
+        "saved": "true"
+      },
+      {
+        "kind": "mcpOldNumber",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": 15
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"15\"",
+        "context": false,
+        "saved": "15"
+      }
+    ]
+  },
+  "oldCDP": {
+    "cases": [
+      {
+        "kind": "Object",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "ui": {
+          "actual": "bypassPermissions",
+          "visible": "DESKTOP127_HOOK_VALUE=ran"
+        }
+      }
+    ]
+  },
+  "newCDP": {
+    "cases": [
+      {
+        "kind": "Object",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"REPLACED_129\"",
+        "ui": {
+          "actual": "bypassPermissions",
+          "visible": "DESKTOP127_REPLACED_129"
+        }
+      },
+      {
+        "kind": "Partial",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "stdout": "REPLACED_129"
+          }
+        },
+        "hits": [
+          {
+            "name": "Bash",
+            "original": {
+              "stdout": "HOOK_VALUE=ran",
+              "stderr": "",
+              "interrupted": false,
+              "isImage": false,
+              "noOutputExpected": false
+            }
+          }
+        ],
+        "effect": "HOOK_VALUE=ran\n",
+        "reply": "\"HOOK_VALUE=ran\"",
+        "ui": {
+          "actual": "bypassPermissions",
+          "visible": "DESKTOP127_HOOK_VALUE=ran"
+        }
+      },
+      {
+        "kind": "ReadValid",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": {
+            "type": "text",
+            "file": {
+              "filePath": "<tmp>/work/sample.txt",
+              "content": "REPLACED_129",
+              "numLines": 1,
+              "startLine": 1,
+              "totalLines": 1
+            }
+          }
+        },
+        "hits": [
+          {
+            "name": "Read",
+            "original": {
+              "type": "text",
+              "file": {
+                "filePath": "<tmp>/work/sample.txt",
+                "content": "ORIGINAL_129",
+                "numLines": 1,
+                "startLine": 1,
+                "totalLines": 1
+              }
+            }
+          }
+        ],
+        "effect": null,
+        "reply": "\"1\\tREPLACED_129",
+        "ui": {
+          "actual": "bypassPermissions",
+          "visible": "DESKTOP127_REPLACED_129"
+        }
+      }
+    ]
+  },
+  "legacyCDP": {
+    "cases": [
+      {
+        "kind": "mcpLegacy",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": "REPLACED_129"
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]",
+        "ui": {
+          "actual": "bypassPermissions",
+          "visible": "DESKTOP127_HOOK_VALUE=local"
+        },
+        "context": false
+      }
+    ]
+  },
+  "checkedCDP": {
+    "cases": [
+      {
+        "kind": "mcpOldObject",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": {
+            "stdout": "REPLACED_129",
+            "stderr": "",
+            "interrupted": false
+          }
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"{\\\"stdout\\\":\\\"REPLACED_129\\\",\\\"stderr\\\":\\\"\\\",\\\"interrupted\\\":false}\"",
+        "ui": {
+          "actual": "bypassPermissions",
+          "visible": "DESKTOP127_REPLACED_129"
+        },
+        "context": false
+      },
+      {
+        "kind": "mcpLegacy",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": "REPLACED_129"
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "\"REPLACED_129\"",
+        "ui": {
+          "actual": "bypassPermissions",
+          "visible": "DESKTOP127_REPLACED_129"
+        },
+        "context": false
+      },
+      {
+        "kind": "mcpOldFalse",
+        "patch": {
+          "hookEventName": "PostToolUse",
+          "updatedMCPToolOutput": false
+        },
+        "hits": [
+          {
+            "name": "mcp__local-service__read-file",
+            "original": [
+              {
+                "type": "text",
+                "text": "HOOK_VALUE=local"
+              }
+            ]
+          }
+        ],
+        "effect": "ran",
+        "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]",
+        "ui": {
+          "actual": "bypassPermissions",
+          "visible": "DESKTOP127_HOOK_VALUE=local"
+        },
+        "context": false
+      }
+    ]
+  }
+}
