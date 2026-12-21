@@ -1,0 +1,849 @@
+{
+  "ccPipe": {
+    "evidence_id": "ev_30a570841326b56ceea488e4e1d6c894ee34f721607d48e5ea6a9ee6e78963c6",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "simple",
+        "command": "echo OK138",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "plain",
+        "command": "echo OK138 | cat",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "left",
+        "command": "cd sub && echo OK138 | cat",
+        "rule": "cat *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "right",
+        "command": "echo OK138 | cd sub",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "rightCat",
+        "command": "echo OK138 | cd sub && cat fixture",
+        "rule": "cat *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "cdFirst",
+        "command": "cd sub | echo OK138",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "denyCd",
+        "command": "cd sub | echo OK138",
+        "rule": "cd *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "other",
+        "command": "cd sub | echo OK138",
+        "rule": "unrelated *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "middle",
+        "command": "echo OK138 | cd sub | cat",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "allow",
+        "command": "echo OK138 | cat",
+        "rule": "unrelated *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "simpleBypass",
+        "command": "echo OK138",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "plainBypass",
+        "command": "echo OK138 | cat",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "cdFirstBypass",
+        "command": "cd sub | echo OK138",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "otherBypass",
+        "command": "cd sub | echo OK138",
+        "rule": "unrelated *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "output"
+      }
+    ]
+  },
+  "ccEdge": {
+    "evidence_id": "ev_279b2b7acc74016329a67109b8c9058a80121f33c045caa0a901f475eae75f13",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "two",
+        "command": "cd sub | cd sub | echo OK138",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "twoOther",
+        "command": "cd sub | cd sub | echo OK138",
+        "rule": "unrelated *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "git",
+        "command": "cd sub | git --version",
+        "rule": "git *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "gitOther",
+        "command": "cd sub | git --version",
+        "rule": "unrelated *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "version"
+      },
+      {
+        "kind": "gitFirst",
+        "command": "git --version | cd sub",
+        "rule": "git *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "both",
+        "command": "cd sub && echo OK138 | git --version",
+        "rule": "git *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "twoDenyCd",
+        "command": "cd sub | cd sub",
+        "rule": "cd *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      }
+    ]
+  },
+  "oldPipe": {
+    "evidence_id": "ev_9f30e92496fc9ec4bc6632402f768214b9ce6113a1a8416a8a007f0fcc96b887",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "simple",
+        "command": "echo OK138",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "plain",
+        "command": "echo OK138 | cat",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "left",
+        "command": "cd sub && echo OK138 | cat",
+        "rule": "cat *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "right",
+        "command": "echo OK138 | cd sub",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "rightCat",
+        "command": "echo OK138 | cd sub && cat fixture",
+        "rule": "cat *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "cdFirst",
+        "command": "cd sub | echo OK138",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "denyCd",
+        "command": "cd sub | echo OK138",
+        "rule": "cd *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "other",
+        "command": "cd sub | echo OK138",
+        "rule": "unrelated *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "middle",
+        "command": "echo OK138 | cd sub | cat",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "allow",
+        "command": "echo OK138 | cat",
+        "rule": "unrelated *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "simpleBypass",
+        "command": "echo OK138",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "plainBypass",
+        "command": "echo OK138 | cat",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "cdFirstBypass",
+        "command": "cd sub | echo OK138",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "otherBypass",
+        "command": "cd sub | echo OK138",
+        "rule": "unrelated *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "output"
+      }
+    ]
+  },
+  "oldEdge": {
+    "evidence_id": "ev_ced9b0a17bb771efe8997b3f9891bd1702591985314ea34e6583d9d29cfdd139",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "two",
+        "command": "cd sub | cd sub | echo OK138",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "twoOther",
+        "command": "cd sub | cd sub | echo OK138",
+        "rule": "unrelated *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "git",
+        "command": "cd sub | git --version",
+        "rule": "git *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "version"
+      },
+      {
+        "kind": "gitOther",
+        "command": "cd sub | git --version",
+        "rule": "unrelated *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "version"
+      },
+      {
+        "kind": "gitFirst",
+        "command": "git --version | cd sub",
+        "rule": "git *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "empty"
+      },
+      {
+        "kind": "both",
+        "command": "cd sub && echo OK138 | git --version",
+        "rule": "git *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "version"
+      },
+      {
+        "kind": "twoDenyCd",
+        "command": "cd sub | cd sub",
+        "rule": "cd *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "empty"
+      }
+    ]
+  },
+  "newPipe": {
+    "evidence_id": "ev_6bb934651d75d3a07d25b6d6960f748272b6e201d5865af9bd7c3addfe77aef8",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "simple",
+        "command": "echo OK138",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "plain",
+        "command": "echo OK138 | cat",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "left",
+        "command": "cd sub && echo OK138 | cat",
+        "rule": "cat *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "right",
+        "command": "echo OK138 | cd sub",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "rightCat",
+        "command": "echo OK138 | cd sub && cat fixture",
+        "rule": "cat *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "cdFirst",
+        "command": "cd sub | echo OK138",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "denyCd",
+        "command": "cd sub | echo OK138",
+        "rule": "cd *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "other",
+        "command": "cd sub | echo OK138",
+        "rule": "unrelated *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "middle",
+        "command": "echo OK138 | cd sub | cat",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "allow",
+        "command": "echo OK138 | cat",
+        "rule": "unrelated *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "simpleBypass",
+        "command": "echo OK138",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "plainBypass",
+        "command": "echo OK138 | cat",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "cdFirstBypass",
+        "command": "cd sub | echo OK138",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "otherBypass",
+        "command": "cd sub | echo OK138",
+        "rule": "unrelated *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "output"
+      }
+    ]
+  },
+  "newEdge": {
+    "evidence_id": "ev_d3e646e76c1316637bc243c26a9fd50d7b7f1d1a6198e7475d99dd3088e368d2",
+    "exit": 0,
+    "cases": [
+      {
+        "kind": "two",
+        "command": "cd sub | cd sub | echo OK138",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "twoOther",
+        "command": "cd sub | cd sub | echo OK138",
+        "rule": "unrelated *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "output"
+      },
+      {
+        "kind": "git",
+        "command": "cd sub | git --version",
+        "rule": "git *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "gitOther",
+        "command": "cd sub | git --version",
+        "rule": "unrelated *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "version"
+      },
+      {
+        "kind": "gitFirst",
+        "command": "git --version | cd sub",
+        "rule": "git *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "both",
+        "command": "cd sub && echo OK138 | git --version",
+        "rule": "git *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      },
+      {
+        "kind": "twoDenyCd",
+        "command": "cd sub | cd sub",
+        "rule": "cd *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "code": 0,
+        "reply": "deny"
+      }
+    ]
+  },
+  "oldUI": {
+    "cases": [
+      {
+        "kind": "two",
+        "command": "cd sub | cd sub | echo OK138",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "reply": "user deny",
+        "ui": {
+          "prompted": true,
+          "visible": "CDP138_DONE"
+        }
+      },
+      {
+        "kind": "git",
+        "command": "cd sub | git --version",
+        "rule": "git *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "reply": "user deny",
+        "ui": {
+          "prompted": true,
+          "visible": "CDP138_DONE"
+        }
+      }
+    ]
+  },
+  "newUI": {
+    "cases": [
+      {
+        "kind": "two",
+        "command": "cd sub | cd sub | echo OK138",
+        "rule": "echo *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "reply": "deny",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP138_DENIED"
+        }
+      },
+      {
+        "kind": "git",
+        "command": "cd sub | git --version",
+        "rule": "git *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "reply": "deny",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP138_DENIED"
+        }
+      },
+      {
+        "kind": "twoOther",
+        "command": "cd sub | cd sub | echo OK138",
+        "rule": "unrelated *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "reply": "user deny",
+        "ui": {
+          "prompted": true,
+          "visible": "CDP138_DONE"
+        }
+      },
+      {
+        "kind": "gitOther",
+        "command": "cd sub | git --version",
+        "rule": "unrelated *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "reply": "user deny",
+        "ui": {
+          "prompted": true,
+          "visible": "CDP138_DONE"
+        }
+      },
+      {
+        "kind": "gitBypass",
+        "command": "cd sub | git --version",
+        "rule": "git *",
+        "hits": [],
+        "effect": "OK138",
+        "reply": "launch error"
+      }
+    ]
+  },
+  "retryUI": {
+    "cases": [
+      {
+        "kind": "gitBypass",
+        "command": "cd sub | git --version",
+        "rule": "git *",
+        "hits": [
+          0
+        ],
+        "effect": "OK138",
+        "reply": "version",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP138_DONE"
+        }
+      }
+    ]
+  }
+}
