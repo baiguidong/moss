@@ -1,0 +1,7300 @@
+{
+  "ccQuotes": {
+    "evidence_id": "ev_b2b7f6dfacd5d56a64c961c5990a8eef6eb31a80c682ecbfb0975f39d8ededb0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuote",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34949,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet \"hello world\" end",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"hello world\",\"b\":\"end\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteSingle",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34949,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet '你好 世界' end",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"你好 世界\",\"b\":\"end\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteMixed",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34952,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a\\ b \"hi $USER\"  ok",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a b\",\"b\":\"hi $USER\",\"c\":\"ok\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteEmpty",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34939,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet \"\" beta",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"\",\"b\":\"beta\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteNone",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34899,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet ",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteSpaces",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34948,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet one   two\tthree z",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"z\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteOps",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34949,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet left | right ; tail",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"left\",\"b\":\"|\",\"c\":\"right\",\"d\":\";\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteBroken",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34946,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet \"unclosed value",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"\\\"unclosed value\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteExtra",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34939,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a b c d e",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a\",\"b\":\"b\",\"c\":\"c\",\"d\":\"d\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "ccMore": {
+    "evidence_id": "ev_383fce135b11092fdf7636953e41354e3c7f22902f11a1ddf385180a414a7a95",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuoteWin",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34978,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet C:\\Users\\abc\\x \"C:\\foo bar\" 'a\\b c' end\\",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"C:\\\\Users\\\\abc\\\\x\",\"b\":\"C:\\\\foo bar\",\"c\":\"a\\\\b c\",\"d\":\"end\\\\\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteJoin",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34973,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet pre\"foo bar\"post abc' a'z \"\"\"\" a\"\"b",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"prefoo barpost\",\"b\":\"abc az\",\"c\":\"\",\"d\":\"ab\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteEscape",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34959,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet \"a\\\" b\" 'a\\' b' a\\;b xx",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a\\\\\\\" b\",\"b\":\"a\\\\\",\"c\":\"b'\",\"d\":\"a;b\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteMark",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34948,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a;b c|d #tag $USER",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a;b\",\"b\":\"c|d\",\"c\":\"#tag\",\"d\":\"$USER\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteBad",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34943,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet one b\"c d  e",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"b\\\"c\",\"c\":\"d\",\"d\":\"e\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteTrail",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34951,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a\\q a\\$b z\\\\x e\\",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a\\\\q\",\"b\":\"a$b\",\"c\":\"z\\\\x\",\"d\":\"e\\\\\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteLiteral",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34966,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet foo\\ bar \"hi\\ there\" a\\|b a\\#b",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"foo bar\",\"b\":\"hi\\\\ there\",\"c\":\"a|b\",\"d\":\"a#b\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteUrl",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34980,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet --title=\"hello world\" file=one,two test* ${HOME}",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"--title=hello world\",\"b\":\"file=one,two\",\"c\":\"test*\",\"d\":\"${HOME}\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteWord",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34947,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet don't stop me now",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"don't\",\"b\":\"stop\",\"c\":\"me\",\"d\":\"now\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "ccEdge": {
+    "evidence_id": "ev_1b23d94027b9db58dcebe797a9b8e33ff250f443cdce7dea6b4fccfb03b22f3b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuoteMarks",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34953,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a\\*b a\\?b a\\!b a\\:b",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a*b\",\"b\":\"a?b\",\"c\":\"a!b\",\"d\":\"a:b\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteMarks2",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34953,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a\\(b a\\>b a\\=b a\\&b",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a(b\",\"b\":\"a>b\",\"c\":\"a=b\",\"d\":\"a&b\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteMarks3",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34954,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a\\'b a\\\"b x\\,y a\\~b",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a'b\",\"b\":\"a\\\"b\",\"c\":\"x,y\",\"d\":\"a~b\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteBad2",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34945,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet one \"two three",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"\\\"two three\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteBad3",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34954,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet \"first\" \"second third",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"first\",\"b\":\"\\\"second third\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteBad4",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34947,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a\\ b \"two three",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a b\",\"b\":\"\\\"two three\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteDouble",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34975,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet \"a\\\\b\" \"xx\\$HOME\" \"a\\\"b\" \"a\\nb\"",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a\\\\\\\\b\",\"b\":\"xx\\\\$HOME\",\"c\":\"a\\\\\\\"b\",\"d\":\"a\\\\nb\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "ccFour": {
+    "evidence_id": "ev_ebd0fb9593387e8ddadb07501b900348f1e7df484f8040a8dcab6922a85abbb2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuoteFour",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34948,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet one two three four",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "oldQuotes": {
+    "evidence_id": "ev_1cb248c1d46080800eb3612477478859cfb740eea2294ead3a8a8b6099015077",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuote",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32566,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet \"hello world\" end",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"\\\"hello\",\"b\":\"world\\\"\",\"c\":\"end\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteSingle",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32566,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet '你好 世界' end",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"'你好\",\"b\":\"世界'\",\"c\":\"end\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteMixed",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32569,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a\\ b \"hi $USER\"  ok",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a\\\\\",\"b\":\"b\",\"c\":\"\\\"hi\",\"d\":\"$USER\\\"\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteEmpty",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32556,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet \"\" beta",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"\\\"\\\"\",\"b\":\"beta\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteNone",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32516,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet ",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteSpaces",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32565,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet one   two\tthree z",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"\",\"c\":\"\",\"d\":\"two\\tthree\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteOps",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32566,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet left | right ; tail",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"left\",\"b\":\"|\",\"c\":\"right\",\"d\":\";\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteBroken",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32563,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet \"unclosed value",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"\\\"unclosed\",\"b\":\"value\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteExtra",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32556,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a b c d e",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a\",\"b\":\"b\",\"c\":\"c\",\"d\":\"d\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "oldMore": {
+    "evidence_id": "ev_96a35c9008c8e618a3eb3f4420a47a6acbf1b6900affd3463019f832fc8c09ea",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuoteWin",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32595,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet C:\\Users\\abc\\x \"C:\\foo bar\" 'a\\b c' end\\",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"C:\\\\Users\\\\abc\\\\x\",\"b\":\"\\\"C:\\\\foo\",\"c\":\"bar\\\"\",\"d\":\"'a\\\\b\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteJoin",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32590,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet pre\"foo bar\"post abc' a'z \"\"\"\" a\"\"b",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"pre\\\"foo\",\"b\":\"bar\\\"post\",\"c\":\"abc'\",\"d\":\"a'z\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteEscape",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32576,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet \"a\\\" b\" 'a\\' b' a\\;b xx",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"\\\"a\\\\\\\"\",\"b\":\"b\\\"\",\"c\":\"'a\\\\'\",\"d\":\"b'\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteMark",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32565,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a;b c|d #tag $USER",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a;b\",\"b\":\"c|d\",\"c\":\"#tag\",\"d\":\"$USER\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteBad",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32560,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet one b\"c d  e",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"b\\\"c\",\"c\":\"d\",\"d\":\"\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteTrail",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32568,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a\\q a\\$b z\\\\x e\\",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a\\\\q\",\"b\":\"a\\\\$b\",\"c\":\"z\\\\\\\\x\",\"d\":\"e\\\\\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteLiteral",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32583,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet foo\\ bar \"hi\\ there\" a\\|b a\\#b",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"foo\\\\\",\"b\":\"bar\",\"c\":\"\\\"hi\\\\\",\"d\":\"there\\\"\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteUrl",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32597,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet --title=\"hello world\" file=one,two test* ${HOME}",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"--title=\\\"hello\",\"b\":\"world\\\"\",\"c\":\"file=one,two\",\"d\":\"test*\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteWord",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32564,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet don't stop me now",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"don't\",\"b\":\"stop\",\"c\":\"me\",\"d\":\"now\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "oldEdge": {
+    "evidence_id": "ev_fa4f19ba792b67194991951e642700f89d778cb3a1d8804cc3375c371ac2cdd7",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuoteMarks",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32570,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a\\*b a\\?b a\\!b a\\:b",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a\\\\*b\",\"b\":\"a\\\\?b\",\"c\":\"a\\\\!b\",\"d\":\"a\\\\:b\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteMarks2",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32570,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a\\(b a\\>b a\\=b a\\&b",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a\\\\(b\",\"b\":\"a\\\\>b\",\"c\":\"a\\\\=b\",\"d\":\"a\\\\&b\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteMarks3",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32571,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a\\'b a\\\"b x\\,y a\\~b",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a\\\\'b\",\"b\":\"a\\\\\\\"b\",\"c\":\"x\\\\,y\",\"d\":\"a\\\\~b\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteBad2",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32562,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet one \"two three",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"\\\"two\",\"c\":\"three\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteBad3",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32571,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet \"first\" \"second third",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"\\\"first\\\"\",\"b\":\"\\\"second\",\"c\":\"third\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteBad4",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32564,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a\\ b \"two three",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a\\\\\",\"b\":\"b\",\"c\":\"\\\"two\",\"d\":\"three\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteDouble",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32592,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet \"a\\\\b\" \"xx\\$HOME\" \"a\\\"b\" \"a\\nb\"",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"\\\"a\\\\\\\\b\\\"\",\"b\":\"\\\"xx\\\\$HOME\\\"\",\"c\":\"\\\"a\\\\\\\"b\\\"\",\"d\":\"\\\"a\\\\nb\\\"\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "oldFour": {
+    "evidence_id": "ev_ce80d53611bd8d420a4ca45b8f634f47e6a5d7fb852a534c1ccbc5d368a6ab0e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuoteFour",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32565,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet one two three four",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "fixedQuotes": {
+    "evidence_id": "ev_9152d06c1a26679d1c0d6dcb8b5ec134cd6e68ab28fc7a4049d147aac463e1b3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuote",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32566,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet \"hello world\" end",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"hello world\",\"b\":\"end\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteSingle",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32566,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet '你好 世界' end",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"你好 世界\",\"b\":\"end\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteMixed",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32569,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a\\ b \"hi $USER\"  ok",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a b\",\"b\":\"hi $USER\",\"c\":\"ok\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteEmpty",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32556,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet \"\" beta",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"\",\"b\":\"beta\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteNone",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32516,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet ",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteSpaces",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32565,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet one   two\tthree z",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"z\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteOps",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32566,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet left | right ; tail",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"left\",\"b\":\"|\",\"c\":\"right\",\"d\":\";\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteBroken",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32563,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet \"unclosed value",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"\\\"unclosed value\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteExtra",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32556,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a b c d e",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a\",\"b\":\"b\",\"c\":\"c\",\"d\":\"d\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteWin",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32595,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet C:\\Users\\abc\\x \"C:\\foo bar\" 'a\\b c' end\\",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"C:\\\\Users\\\\abc\\\\x\",\"b\":\"C:\\\\foo bar\",\"c\":\"a\\\\b c\",\"d\":\"end\\\\\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteJoin",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32590,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet pre\"foo bar\"post abc' a'z \"\"\"\" a\"\"b",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"prefoo barpost\",\"b\":\"abc az\",\"c\":\"\",\"d\":\"ab\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteEscape",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32576,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet \"a\\\" b\" 'a\\' b' a\\;b xx",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a\\\\\\\" b\",\"b\":\"a\\\\\",\"c\":\"b'\",\"d\":\"a;b\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteMark",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32565,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a;b c|d #tag $USER",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a;b\",\"b\":\"c|d\",\"c\":\"#tag\",\"d\":\"$USER\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteBad",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32560,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet one b\"c d  e",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"b\\\"c\",\"c\":\"d\",\"d\":\"e\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteTrail",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32568,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a\\q a\\$b z\\\\x e\\",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a\\\\q\",\"b\":\"a$b\",\"c\":\"z\\\\x\",\"d\":\"e\\\\\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteLiteral",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32583,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet foo\\ bar \"hi\\ there\" a\\|b a\\#b",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"foo bar\",\"b\":\"hi\\\\ there\",\"c\":\"a|b\",\"d\":\"a#b\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteUrl",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32597,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet --title=\"hello world\" file=one,two test* ${HOME}",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"--title=hello world\",\"b\":\"file=one,two\",\"c\":\"test*\",\"d\":\"${HOME}\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteWord",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32564,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet don't stop me now",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"don't\",\"b\":\"stop\",\"c\":\"me\",\"d\":\"now\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteMarks",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32570,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a\\*b a\\?b a\\!b a\\:b",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a*b\",\"b\":\"a?b\",\"c\":\"a!b\",\"d\":\"a:b\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteMarks2",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32570,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a\\(b a\\>b a\\=b a\\&b",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a(b\",\"b\":\"a>b\",\"c\":\"a=b\",\"d\":\"a&b\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteMarks3",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32571,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a\\'b a\\\"b x\\,y a\\~b",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a'b\",\"b\":\"a\\\"b\",\"c\":\"x,y\",\"d\":\"a~b\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteBad2",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32562,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet one \"two three",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"\\\"two three\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteBad3",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32571,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet \"first\" \"second third",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"first\",\"b\":\"\\\"second third\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteBad4",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32564,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet a\\ b \"two three",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a b\",\"b\":\"\\\"two three\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteDouble",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32592,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet \"a\\\\b\" \"xx\\$HOME\" \"a\\\"b\" \"a\\nb\"",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"a\\\\\\\\b\",\"b\":\"xx\\\\$HOME\",\"c\":\"a\\\\\\\"b\",\"d\":\"a\\\\nb\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32565,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet one two three four",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "ccReq": {
+    "evidence_id": "ev_c85fb5ed5b25b4da7a68617b795e4335c033567263143d91975bf761926ee83f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuoteReqNone",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "Error: Missing required arguments: who, where. Usage: /mcp__fixture__greet who note where",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet ",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqOne",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "Error: Missing required argument: where. Usage: /mcp__fixture__greet who note where",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet hello",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqTwo",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "Error: Missing required argument: where. Usage: /mcp__fixture__greet who note where",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet hello opt",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqFull",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34945,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet hello opt world",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"who\":\"hello\",\"note\":\"opt\",\"where\":\"world\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqEmpty",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "ProtocolError: RAW_FIXTURE_ERROR",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet \"\" opt world",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"who\":\"\",\"note\":\"opt\",\"where\":\"world\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqLast",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "ProtocolError: RAW_FIXTURE_ERROR",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet hi opt \"\"",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"who\":\"hi\",\"note\":\"opt\",\"where\":\"\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqSole",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "Error: Missing required argument: who. Usage: /mcp__fixture__greet who",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet ",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqOnly",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 34932,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet ok",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"who\":\"ok\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqError",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "ProtocolError: RAW_FIXTURE_ERROR",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet hi opt world",
+        "fields": {},
+        "messages": [
+          [
+            "commands_changed",
+            null
+          ]
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"who\":\"hi\",\"note\":\"opt\",\"where\":\"world\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "oldReq": {
+    "evidence_id": "ev_85664d9f9b71892c873efe89669f58f433825a6b5b1e405d51ffc0c281338904",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuoteReqNone",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet ",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          true,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqOne",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet hello",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          true,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"who\":\"hello\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqTwo",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet hello opt",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          true,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"who\":\"hello\",\"note\":\"opt\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqFull",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32562,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet hello opt world",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"who\":\"hello\",\"note\":\"opt\",\"where\":\"world\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqEmpty",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet \"\" opt world",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          true,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"who\":\"\",\"note\":\"opt\",\"where\":\"world\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqLast",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet hi opt \"\"",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          true,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"who\":\"hi\",\"note\":\"opt\",\"where\":\"\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqSole",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet ",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          true,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqOnly",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32549,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet ok",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"who\":\"ok\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqError",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet hi opt world",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          true,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"who\":\"hi\",\"note\":\"opt\",\"where\":\"world\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "fixedReq": {
+    "evidence_id": "ev_ae3ab602ca90119bbed0d0e9082f293d7988f1e3fabc1fdb6e737eb0fb9ccab7",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuoteReqNone",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "Error: Missing required arguments: who, where. Usage: /mcp__fixture__greet who note where",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet ",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          true,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqOne",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "Error: Missing required argument: where. Usage: /mcp__fixture__greet who note where",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet hello",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          true,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqTwo",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "Error: Missing required argument: where. Usage: /mcp__fixture__greet who note where",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet hello opt",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          true,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqFull",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32562,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet hello opt world",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"who\":\"hello\",\"note\":\"opt\",\"where\":\"world\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqEmpty",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "McpError: MCP error -32602: RAW_FIXTURE_ERROR",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet \"\" opt world",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          true,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"who\":\"\",\"note\":\"opt\",\"where\":\"world\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqLast",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "McpError: MCP error -32602: RAW_FIXTURE_ERROR",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet hi opt \"\"",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          true,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"who\":\"hi\",\"note\":\"opt\",\"where\":\"\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqSole",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "Error: Missing required argument: who. Usage: /mcp__fixture__greet who",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet ",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          true,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqOnly",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32549,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet ok",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"who\":\"ok\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireQuoteReqError",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "McpError: MCP error -32602: RAW_FIXTURE_ERROR",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [],
+        "input": "/mcp__fixture__greet hi opt world",
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          true,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"who\":\"hi\",\"note\":\"opt\",\"where\":\"world\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "uiWarmOld": {
+    "cases": [
+      {
+        "kind": "listWireQuote",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 101540,
+            "expanded": false
+          }
+        ],
+        "input": "/mcp__fixture__greet \"hello world\" end",
+        "fields": {},
+        "ui": {
+          "mode": "bypassPermissions",
+          "visible": "Unknown skill: mcp__fixture__greet"
+        },
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "uiEntry": {
+    "cases": [
+      {
+        "kind": "listWireQuoteFour",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 101726,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet one two three four",
+        "fields": {},
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "kind": "listWireQuote",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 101540,
+            "expanded": false
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 101862,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet \"hello world\" end",
+        "fields": {},
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"\\\"hello\",\"b\":\"world\\\"\",\"c\":\"end\"}",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "uiQuotes": {
+    "cases": [
+      {
+        "kind": "listWireQuote",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 101540,
+            "expanded": false
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 101862,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet \"hello world\" end",
+        "fields": {},
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"hello world\",\"b\":\"end\"}",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "kind": "listWireQuoteSingle",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 101540,
+            "expanded": false
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 101862,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet '你好 世界' end",
+        "fields": {},
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"你好 世界\",\"b\":\"end\"}",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "uiOldReq": {
+    "cases": [
+      {
+        "kind": "listWireQuoteReqOne",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 101540,
+            "expanded": false
+          }
+        ],
+        "input": "/mcp__fixture__greet hello",
+        "fields": {},
+        "ui": {
+          "mode": "bypassPermissions",
+          "visible": "McpError: MCP error -32602: RAW_FIXTURE_ERROR"
+        },
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"who\":\"hello\"}",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "uiReq": {
+    "cases": [
+      {
+        "kind": "listWireQuoteReqOne",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 101540,
+            "expanded": false
+          }
+        ],
+        "input": "/mcp__fixture__greet hello",
+        "fields": {},
+        "ui": {
+          "mode": "bypassPermissions",
+          "visible": "Error: Missing required argument: where. Usage: /mcp__fixture__greet who note where"
+        },
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "kind": "listWireQuoteReqFull",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 101540,
+            "expanded": false
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 101858,
+            "expanded": true
+          }
+        ],
+        "input": "/mcp__fixture__greet hello opt world",
+        "fields": {},
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"who\":\"hello\",\"note\":\"opt\",\"where\":\"world\"}",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  }
+}
