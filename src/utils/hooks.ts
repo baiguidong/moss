@@ -1335,7 +1335,7 @@ async function execCommandHook(
  * @param matchQuery The query to match (e.g., 'Write', 'Edit', 'Bash')
  * @param matcher The matcher pattern - can be:
  *   - Simple string for exact match (e.g., 'Write')
- *   - Pipe-separated list for multiple exact matches (e.g., 'Write|Edit')
+ *   - Comma- or pipe-separated list for multiple exact matches (e.g., 'Write|Edit')
  *   - Regex pattern (e.g., '^Write.*', '.*', '^(Write|Edit)$')
  * @returns true if the query matches the pattern
  */
@@ -1343,17 +1343,12 @@ function matchesPattern(matchQuery: string, matcher: string): boolean {
   if (!matcher || matcher === '*') {
     return true
   }
-  // Check if it's a simple string or pipe-separated list (no regex special chars except |)
-  if (/^[a-zA-Z0-9_|]+$/.test(matcher)) {
-    // Handle pipe-separated exact matches
-    if (matcher.includes('|')) {
-      const patterns = matcher
-        .split('|')
-        .map(p => normalizeLegacyToolName(p.trim()))
-      return patterns.includes(matchQuery)
-    }
-    // Simple exact match
-    return matchQuery === normalizeLegacyToolName(matcher)
+  // Keep regexes such as Bash{1,2} intact.
+  if (/^[a-zA-Z0-9_ ,|]+$/.test(matcher) ||
+      (matcher.includes(',') && /^[a-zA-Z0-9_ ,|-]+$/.test(matcher))) {
+    return matcher.split(/[,|]/).some(
+      name => normalizeLegacyToolName(name.trim()) === matchQuery,
+    )
   }
 
   // Otherwise treat as regex
@@ -5066,3 +5061,5 @@ function getHookDefinitionsForTelemetry(
     return { type: 'unknown' }
   })
 }
+
+export { matchesPattern }
