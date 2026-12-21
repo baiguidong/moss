@@ -17,7 +17,7 @@ import { isFsInaccessible } from '../../utils/errors.js';
 import { gracefulShutdown } from '../../utils/gracefulShutdown.js';
 import { safeParseJSON } from '../../utils/json.js';
 import { cliError, cliOk } from '../exit.js';
-import { displayValue, healthIssue, inspectionBlock } from './mcpInspection.js';
+import { displayValue, healthIssue, inspectionBlock, singleLine } from './mcpInspection.js';
 async function checkMcpServerHealth(name: string, server: ScopedMcpServerConfig): Promise<string> {
   try {
     const blocked = inspectionBlock(name, server);
@@ -120,7 +120,7 @@ export async function mcpRemoveHandler(name: string, options: {
     if (mcpJsonExists) scopes.push('project');
     if (globalConfig.mcpServers?.[name]) scopes.push('user');
     if (scopes.length === 0) {
-      cliError(`No MCP server found with name: "${name}"`);
+      cliError(`No MCP server found with name: "${singleLine(name)}"`);
     } else if (scopes.length === 1) {
       // Server exists in only one scope, remove it
       const scope = scopes[0]!;
@@ -179,16 +179,16 @@ export async function mcpListHandler(): Promise<void> {
       // Intentionally excluding sse-ide servers here since they're internal
       if (server.type === 'sse') {
         // biome-ignore lint/suspicious/noConsole:: intentional console output
-        console.log(`${name}: ${server.url} (SSE) - ${status}`);
+        console.log(singleLine(`${name}: ${server.url} (SSE) - ${status}`));
       } else if (server.type === 'http') {
         // biome-ignore lint/suspicious/noConsole:: intentional console output
-        console.log(`${name}: ${server.url} (HTTP) - ${status}`);
+        console.log(singleLine(`${name}: ${server.url} (HTTP) - ${status}`));
       } else if (server.type === 'ws') {
-        console.log(`${name}: ${server.url} (WS) - ${status}`);
+        console.log(singleLine(`${name}: ${server.url} (WS) - ${status}`));
       } else if (!server.type || server.type === 'stdio') {
         const args = Array.isArray(server.args) ? server.args : [];
         // biome-ignore lint/suspicious/noConsole:: intentional console output
-        console.log(`${name}: ${server.command} ${args.join(' ')} - ${status}`);
+        console.log(singleLine(`${name}: ${server.command} ${args.join(' ')} - ${status}`));
       }
     }
   }
@@ -204,32 +204,32 @@ export async function mcpGetHandler(name: string): Promise<void> {
   });
   const server = getMcpConfigByName(name, false);
   if (!server) {
-    cliError(`No MCP server found with name: ${name}`);
+    cliError(`No MCP server found with name: ${singleLine(name)}`);
   }
 
   // biome-ignore lint/suspicious/noConsole:: intentional console output
-  console.log(`${name}:`);
+  console.log(singleLine(`${name}:`));
   // biome-ignore lint/suspicious/noConsole:: intentional console output
-  console.log(`  Scope: ${getScopeLabel(server.scope)}`);
+  console.log(singleLine(`  Scope: ${getScopeLabel(server.scope)}`));
 
   // Check server health
   const connection = { ...expandEnvVars(server).expanded, scope: server.scope };
   const status = await checkMcpServerHealth(name, connection);
   // biome-ignore lint/suspicious/noConsole:: intentional console output
-  console.log(`  Status: ${status}`);
+  console.log(singleLine(`  Status: ${status}`));
 
   // Intentionally excluding sse-ide servers here since they're internal
   if (server.type === 'sse') {
     // biome-ignore lint/suspicious/noConsole:: intentional console output
     console.log(`  Type: sse`);
     // biome-ignore lint/suspicious/noConsole:: intentional console output
-    console.log(`  URL: ${server.url}`);
+    console.log(singleLine(`  URL: ${server.url}`));
     if (server.headers) {
       // biome-ignore lint/suspicious/noConsole:: intentional console output
       console.log('  Headers:');
       for (const [key, value] of Object.entries(server.headers)) {
         // biome-ignore lint/suspicious/noConsole:: intentional console output
-        console.log(`    ${key}: ${displayValue(key, value)}`);
+        console.log(singleLine(`    ${key}: ${displayValue(key, value)}`));
       }
     }
     if (server.oauth?.clientId || server.oauth?.callbackPort) {
@@ -241,19 +241,19 @@ export async function mcpGetHandler(name: string): Promise<void> {
       }
       if (server.oauth.callbackPort) parts.push(`callback_port ${server.oauth.callbackPort}`);
       // biome-ignore lint/suspicious/noConsole:: intentional console output
-      console.log(`  OAuth: ${parts.join(', ')}`);
+      console.log(singleLine(`  OAuth: ${parts.join(', ')}`));
     }
   } else if (server.type === 'http') {
     // biome-ignore lint/suspicious/noConsole:: intentional console output
     console.log(`  Type: http`);
     // biome-ignore lint/suspicious/noConsole:: intentional console output
-    console.log(`  URL: ${server.url}`);
+    console.log(singleLine(`  URL: ${server.url}`));
     if (server.headers) {
       // biome-ignore lint/suspicious/noConsole:: intentional console output
       console.log('  Headers:');
       for (const [key, value] of Object.entries(server.headers)) {
         // biome-ignore lint/suspicious/noConsole:: intentional console output
-        console.log(`    ${key}: ${displayValue(key, value)}`);
+        console.log(singleLine(`    ${key}: ${displayValue(key, value)}`));
       }
     }
     if (server.oauth?.clientId || server.oauth?.callbackPort) {
@@ -265,27 +265,27 @@ export async function mcpGetHandler(name: string): Promise<void> {
       }
       if (server.oauth.callbackPort) parts.push(`callback_port ${server.oauth.callbackPort}`);
       // biome-ignore lint/suspicious/noConsole:: intentional console output
-      console.log(`  OAuth: ${parts.join(', ')}`);
+      console.log(singleLine(`  OAuth: ${parts.join(', ')}`));
     }
   } else if (!server.type || server.type === 'stdio') {
     // biome-ignore lint/suspicious/noConsole:: intentional console output
     console.log(`  Type: stdio`);
     // biome-ignore lint/suspicious/noConsole:: intentional console output
-    console.log(`  Command: ${server.command}`);
+    console.log(singleLine(`  Command: ${server.command}`));
     const args = Array.isArray(server.args) ? server.args : [];
     // biome-ignore lint/suspicious/noConsole:: intentional console output
-    console.log(`  Args: ${args.join(' ')}`);
+    console.log(singleLine(`  Args: ${args.join(' ')}`));
     if (server.env) {
       // biome-ignore lint/suspicious/noConsole:: intentional console output
       console.log('  Environment:');
       for (const [key, value] of Object.entries(server.env)) {
         // biome-ignore lint/suspicious/noConsole:: intentional console output
-        console.log(`    ${key}=${displayValue(key, value)}`);
+        console.log(singleLine(`    ${key}=${displayValue(key, value)}`));
       }
     }
   }
   // biome-ignore lint/suspicious/noConsole:: intentional console output
-  console.log(`\nTo remove this server, run: moss mcp remove "${name}" -s ${server.scope}`);
+  console.log(`\nTo remove this server, run: moss mcp remove "${singleLine(name)}" -s ${server.scope}`);
   // Use gracefulShutdown to properly clean up MCP server connections
   // (process.exit bypasses cleanup handlers, leaving child processes orphaned)
   await gracefulShutdown(0);
