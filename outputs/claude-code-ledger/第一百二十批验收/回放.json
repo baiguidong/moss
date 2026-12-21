@@ -1,0 +1,5222 @@
+{
+  "ccCli": {
+    "evidence_id": "ev_f5a989ce5f1fe8dd5c5f82e0a2c70837173ed4079eb1bcd07ef13f339bf0cdd9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "AddOk",
+        "args": [
+          "add-json",
+          "added",
+          "{\"command\":\"demo\"}"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddStdin",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddLimit",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddOver",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "The JSON on stdin is over the limit of 1 MiB.\n"
+      },
+      {
+        "kind": "AddChild",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Reading the JSON from stdin is refused inside a Claude Code session, because its permission prompt would not show the server. Run the command outside the session.\n"
+      },
+      {
+        "kind": "AddChild0",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddChildFalse",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddChildWord",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddChildArg",
+        "args": [
+          "add-json",
+          "added",
+          "{\"command\":\"demo\"}"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddBlank",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "There is no JSON on stdin. Pipe it in, or pass it as the argument.\n"
+      },
+      {
+        "kind": "AddInvalid",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: not a JSON object. Check its quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddInside",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "Argv",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "argv=[\"two words\",\"one'two\",\"$HOME\",\"\",\"甲 乙\",\"a;b\"]",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✔ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs two words one'two $HOME  甲 乙 a;b\n\nTo remove this server, run: claude mcp remove fixture -s local\n",
+        "err": ""
+      },
+      {
+        "kind": "Prefix",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "wrapper": "<node> <tmp>/server.cjs 'two words' 'one'\"'\"'two' '$HOME' '' '甲 乙' 'a;b'\n",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "argv=[\"two words\",\"one'two\",\"$HOME\",\"\",\"甲 乙\",\"a;b\"]",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✔ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs two words one'two $HOME  甲 乙 a;b\n\nTo remove this server, run: claude mcp remove fixture -s local\n",
+        "err": ""
+      }
+    ]
+  },
+  "oldCli": {
+    "evidence_id": "ev_970f73d4bf120ca3f475ff591c683351f4fc23931d0733fa05201060405d137b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "AddOk",
+        "args": [
+          "add-json",
+          "added",
+          "{\"command\":\"demo\"}"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddStdin",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Expected a JSON object. Check quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddLimit",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Expected a JSON object. Check quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddOver",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Expected a JSON object. Check quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddChild",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Expected a JSON object. Check quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddChild0",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Expected a JSON object. Check quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddChildFalse",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Expected a JSON object. Check quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddChildWord",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Expected a JSON object. Check quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddChildArg",
+        "args": [
+          "add-json",
+          "added",
+          "{\"command\":\"demo\"}"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddBlank",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Expected a JSON object. Check quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddInvalid",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Expected a JSON object. Check quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddInside",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Expected a JSON object. Check quotes, commas and braces.\n"
+      },
+      {
+        "kind": "Argv",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "argv=[\"two words\",\"one'two\",\"$HOME\",\"\",\"甲 乙\",\"a;b\"]",
+          "project-dir",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs two words one'two $HOME  甲 乙 a;b\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+        "err": ""
+      },
+      {
+        "kind": "Prefix",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "wrapper": "<node> <tmp>/server.cjs two words one'two $HOME  甲 乙 a;b\n",
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✗ Failed to connect - Connection closed\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs two words one'two $HOME  甲 乙 a;b\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+        "err": ""
+      }
+    ]
+  },
+  "newCli": {
+    "evidence_id": "ev_e80729265c439b538dd997b9adbace0f5a964ea81326e7a1840dfd7181d41fce",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "AddOk",
+        "args": [
+          "add-json",
+          "added",
+          "{\"command\":\"demo\"}"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddStdin",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddLimit",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddOver",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "The JSON on stdin is over the limit of 1 MiB.\n"
+      },
+      {
+        "kind": "AddChild",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Run this command outside the session. The permission prompt cannot show the server supplied on stdin.\n"
+      },
+      {
+        "kind": "AddChild0",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddChildFalse",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddChildWord",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddChildArg",
+        "args": [
+          "add-json",
+          "added",
+          "{\"command\":\"demo\"}"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "AddBlank",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "There is no JSON on stdin. Pipe it in or pass it as an argument.\n"
+      },
+      {
+        "kind": "AddInvalid",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "out": "",
+        "err": "Invalid configuration: Expected a JSON object. Check quotes, commas and braces.\n"
+      },
+      {
+        "kind": "AddInside",
+        "args": [
+          "add-json",
+          "added",
+          "-"
+        ],
+        "saved": {
+          "command": "demo",
+          "args": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "Added stdio MCP server added to local config\n",
+        "err": ""
+      },
+      {
+        "kind": "Argv",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "argv=[\"two words\",\"one'two\",\"$HOME\",\"\",\"甲 乙\",\"a;b\"]",
+          "project-dir",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs two words one'two $HOME  甲 乙 a;b\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+        "err": ""
+      },
+      {
+        "kind": "Prefix",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "wrapper": "<node> <tmp>/server.cjs two words one'two $HOME  甲 乙 a;b\n",
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✗ Failed to connect - Connection closed\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs two words one'two $HOME  甲 乙 a;b\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+        "err": ""
+      }
+    ]
+  },
+  "prefix": {
+    "evidence_id": "ev_a72756d10ffee7b1601695b56c1bcb5e73c1532ed8c4940cbe8b40bde9a777ea",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "Argv",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "argv=[\"two words\",\"one'two\",\"$HOME\",\"\",\"甲 乙\",\"a;b\"]",
+          "project-dir",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs two words one'two $HOME  甲 乙 a;b\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+        "err": ""
+      },
+      {
+        "kind": "Prefix",
+        "args": [
+          "get",
+          "fixture"
+        ],
+        "wrapper": "<node> <tmp>/server.cjs 'two words' 'one'\"'\"'two' '$HOME' '' '甲 乙' 'a;b'\n",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "argv=[\"two words\",\"one'two\",\"$HOME\",\"\",\"甲 乙\",\"a;b\"]",
+          "project-dir",
+          "initialize",
+          "tools/list"
+        ],
+        "out": "fixture:\n  Scope: Local config (private to you in this project)\n  Status: ✓ Connected\n  Type: stdio\n  Command: <node>\n  Args: <tmp>/server.cjs two words one'two $HOME  甲 乙 a;b\n\nTo remove this server, run: moss mcp remove \"fixture\" -s local\n",
+        "err": ""
+      }
+    ]
+  },
+  "ccChild": {
+    "evidence_id": "ev_a92ba319952df608a62210f704db9618967ad8b2f15951f148abaaeb888389d7",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "childBash",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 49542
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": false,
+            "reply": "\"CHILD=1\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 49886
+          }
+        ],
+        "fields": {},
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "preExtra",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 35841
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"File created successfully at: <tmp>/work/other.txt (file state is current in your context — no need to Read it back)\\n\\n<system-reminder>\\n<total_tokens>14999892 to",
+            "bytes": 36412
+          }
+        ],
+        "fields": {},
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "PreToolUse child=1"
+        ],
+        "files": [
+          "",
+          "",
+          "MARKER"
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listOK",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          }
+        ],
+        "fields": {},
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "head"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "oldChild": {
+    "evidence_id": "ev_2964c34f8b128c60eae8c16721abb74f1f61d863c8204e684cb117c644bf7b71",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "childBash",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 43979
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": false,
+            "reply": "\"CHILD=\"",
+            "bytes": 44230
+          }
+        ],
+        "fields": {},
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "preExtra",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 32267
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"File created successfully at: <tmp>/work/other.txt\"",
+            "bytes": 32678
+          }
+        ],
+        "fields": {},
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "PreToolUse child=undefined"
+        ],
+        "files": [
+          "",
+          "",
+          "MARKER"
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listOK",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          }
+        ],
+        "fields": {},
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "head"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "newChild": {
+    "evidence_id": "ev_98988c687772c8164e398d9538e4bae6e1f0ebd1e99e4bd1c45c63d296ae03c0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "childBash",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 43979
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": false,
+            "reply": "\"CHILD=1\"",
+            "bytes": 44231
+          }
+        ],
+        "fields": {},
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "preExtra",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 32267
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "reply": "\"File created successfully at: <tmp>/work/other.txt\"",
+            "bytes": 32678
+          }
+        ],
+        "fields": {},
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "PreToolUse child=1"
+        ],
+        "files": [
+          "",
+          "",
+          "MARKER"
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listOK",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          }
+        ],
+        "fields": {},
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "head"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "uiChildOld": {
+    "cases": [
+      {
+        "kind": "childBash",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 100240
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": false,
+            "reply": "\"CHILD=\"",
+            "bytes": 100491
+          }
+        ],
+        "fields": {},
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "uiChild": {
+    "cases": [
+      {
+        "kind": "childBash",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 100240
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": false,
+            "reply": "\"CHILD=1\"",
+            "bytes": 100492
+          }
+        ],
+        "fields": {},
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "uiPrefix": {
+    "cases": [
+      {
+        "kind": "listOK",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 100504
+          },
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"{\\\"behavior\\\":\\\"deny\\\",\\\"message\\\":\\\"FIXTURE_DECLINED\\\"}\"}]",
+            "bytes": 100779
+          }
+        ],
+        "fields": {},
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "head",
+          "cancel",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "head",
+          "tools/call",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "ccCfg": {
+    "evidence_id": "ev_a231c999ee6603e9a7a1c0d714a4322ee13bdb83248d86177b99b3d1f3f75a03",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listCfgOK",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "head",
+          "tools/list",
+          "head"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listCfgMixed",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          }
+        ],
+        "fields": {},
+        "init": {
+          "errors": [
+            {
+              "name": "broken",
+              "type": "invalid_config",
+              "message": "Skipped — invalid MCP server config for \"broken\": command: expected string, received number"
+            }
+          ],
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "head",
+          "tools/list",
+          "head"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listCfgInvalid",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 35841
+          }
+        ],
+        "fields": {},
+        "init": {
+          "errors": [
+            {
+              "name": "broken",
+              "type": "invalid_config",
+              "message": "Skipped — invalid MCP server config for \"broken\": command: expected string, received number"
+            }
+          ],
+          "servers": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listCfgUrl",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 35841
+          }
+        ],
+        "fields": {},
+        "init": {
+          "errors": [
+            {
+              "name": "remote",
+              "type": "url_missing_type",
+              "message": "Skipped — MCP server \"remote\" has a \"url\" but no \"type\"; add \"type\": \"http\" (or \"sse\" / \"ws\") to this entry"
+            }
+          ],
+          "servers": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listCfgRoot",
+        "turns": [],
+        "replies": [],
+        "requests": [],
+        "fields": {},
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": "Error: Invalid MCP configuration:\nmcpServers: Missing \"mcpServers\" — found \"servers\" instead. Claude Code reads MCP servers from the \"mcpServers\" key.\n"
+      },
+      {
+        "kind": "listCfgFile",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 36105
+          }
+        ],
+        "fields": {},
+        "init": {
+          "errors": [
+            {
+              "name": "broken",
+              "type": "invalid_config",
+              "message": "Skipped — invalid MCP server config for \"broken\": command: expected string, received undefined; args: expected array, received boolean"
+            }
+          ],
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "tools/list",
+          "head",
+          "tools/list",
+          "head"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listCfgTwo",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 35841
+          }
+        ],
+        "fields": {},
+        "init": {
+          "errors": [
+            {
+              "name": "one",
+              "type": "invalid_config",
+              "message": "Skipped — invalid MCP server config for \"one\": url: expected string, received undefined"
+            },
+            {
+              "name": "two",
+              "type": "invalid_config",
+              "message": "Skipped — invalid MCP server config for \"two\": command: Command cannot be empty"
+            }
+          ],
+          "servers": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "oldCfg": {
+    "evidence_id": "ev_abd0a65102929ee91abf9f5cfdf363e8cdcc91be7ed731b9092dbddcab4e4561",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listCfgOK",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "head",
+          "tools/list",
+          "head"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listCfgMixed",
+        "turns": [],
+        "replies": [],
+        "requests": [],
+        "fields": {},
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": "Error: Invalid MCP configuration:\nmcpServers.broken: Does not adhere to MCP server configuration schema\n"
+      },
+      {
+        "kind": "listCfgInvalid",
+        "turns": [],
+        "replies": [],
+        "requests": [],
+        "fields": {},
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": "Error: Invalid MCP configuration:\nmcpServers.broken: Does not adhere to MCP server configuration schema\n"
+      },
+      {
+        "kind": "listCfgUrl",
+        "turns": [],
+        "replies": [],
+        "requests": [],
+        "fields": {},
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": "Error: Invalid MCP configuration:\nmcpServers.remote: Does not adhere to MCP server configuration schema\n"
+      },
+      {
+        "kind": "listCfgRoot",
+        "turns": [],
+        "replies": [],
+        "requests": [],
+        "fields": {},
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": "Error: Invalid MCP configuration:\nmcpServers: Missing \"mcpServers\" — found \"servers\" instead\n"
+      },
+      {
+        "kind": "listCfgFile",
+        "turns": [],
+        "replies": [],
+        "requests": [],
+        "fields": {},
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": "Error: Invalid MCP configuration:\nmcpServers.broken: Does not adhere to MCP server configuration schema\n"
+      },
+      {
+        "kind": "listCfgTwo",
+        "turns": [],
+        "replies": [],
+        "requests": [],
+        "fields": {},
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": "Error: Invalid MCP configuration:\nmcpServers.one: Does not adhere to MCP server configuration schema\nmcpServers.two.command: Does not adhere to MCP server configuration schema\n"
+      }
+    ]
+  },
+  "newCfg": {
+    "evidence_id": "ev_c1bd21449966f980bf476fb3e1a1721beed708f235b09382155e346b45977aef",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listCfgOK",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "head",
+          "tools/list",
+          "head"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listCfgMixed",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          }
+        ],
+        "fields": {},
+        "init": {
+          "errors": [
+            {
+              "name": "broken",
+              "type": "invalid_config",
+              "message": "MCP server \"broken\": command: expected string"
+            }
+          ],
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "head",
+          "tools/list",
+          "head"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listCfgInvalid",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 32267
+          }
+        ],
+        "fields": {},
+        "init": {
+          "errors": [
+            {
+              "name": "broken",
+              "type": "invalid_config",
+              "message": "MCP server \"broken\": command: expected string"
+            }
+          ],
+          "servers": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listCfgUrl",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 32267
+          }
+        ],
+        "fields": {},
+        "init": {
+          "errors": [
+            {
+              "name": "remote",
+              "type": "url_missing_type",
+              "message": "MCP server \"remote\": URL without a type. Add \"type\": \"http\" (or \"sse\" / \"ws\")."
+            }
+          ],
+          "servers": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listCfgRoot",
+        "turns": [],
+        "replies": [],
+        "requests": [],
+        "fields": {},
+        "code": 1,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": "Error: Invalid MCP configuration:\nmcpServers: Missing \"mcpServers\" — found \"servers\" instead\n"
+      },
+      {
+        "kind": "listCfgFile",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__confirm",
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32531
+          }
+        ],
+        "fields": {},
+        "init": {
+          "errors": [
+            {
+              "name": "broken",
+              "type": "invalid_config",
+              "message": "MCP server \"broken\": Provide a command for a local server or type and url for a remote server."
+            }
+          ],
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "tools/list",
+          "head",
+          "tools/list",
+          "head"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listCfgTwo",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 32267
+          }
+        ],
+        "fields": {},
+        "init": {
+          "errors": [
+            {
+              "name": "one",
+              "type": "invalid_config",
+              "message": "MCP server \"one\": url: expected string"
+            },
+            {
+              "name": "two",
+              "type": "invalid_config",
+              "message": "MCP server \"two\": command: invalid value"
+            }
+          ],
+          "servers": []
+        },
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "ccExpiry": {
+    "evidence_id": "ev_8aa16bfe4dfac8ddcdfc8138193ffa5ce216deb36e0fb66ad0e33990c29a286f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "orphan",
+        "deleted": [
+          "abc/subagents/agent-a.jsonl"
+        ],
+        "messages": 1,
+        "errors": 0,
+        "filesRetainedFresh": 0
+      },
+      {
+        "kind": "parent",
+        "deleted": [],
+        "messages": 0,
+        "errors": 0,
+        "filesRetainedFresh": 0
+      },
+      {
+        "kind": "link",
+        "deleted": [],
+        "messages": 0,
+        "errors": 0,
+        "filesRetainedFresh": 0
+      },
+      {
+        "kind": "missing",
+        "deleted": [],
+        "messages": 0,
+        "errors": 0,
+        "filesRetainedFresh": 0
+      },
+      {
+        "kind": "denied",
+        "deleted": [],
+        "messages": 0,
+        "errors": 1,
+        "filesRetainedFresh": 0
+      },
+      {
+        "kind": "fresh",
+        "deleted": [],
+        "messages": 0,
+        "errors": 0,
+        "filesRetainedFresh": 1
+      }
+    ]
+  },
+  "ccWire": {
+    "evidence_id": "ev_580f965359f79f173437ff1b1440c480ce643aed7cfe719b654b434dee05957f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireArray",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 35948
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36307
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":[1,false]}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireBool",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 35948
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36303
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":false}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireNumber",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 35948
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36301
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":123}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireString",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 35948
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36303
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":\"abc\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireObject",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 35948
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36305
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireConstructor",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__constructor"
+            ],
+            "marker": true,
+            "bytes": 35954
+          },
+          {
+            "tools": [
+              "mcp__fixture__constructor"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36317
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireImage",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 35948
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\"}},{\"type\":\"text\",\"text\":\"{\\\"name\\\":\\\"STRUCTURED\\\"}\\n\"},{\"typ",
+            "bytes": 36494
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "image",
+          "text",
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireImageError",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 35948
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": false,
+            "reply": "[{\"type\":\"text\",\"text\":\"This tool call failed.\\n\"},{\"type\":\"text\",\"text\":\"WIRE_OK\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBASc",
+            "bytes": 36541
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text",
+          "text",
+          "image",
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireLegacy",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 35948
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36305
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireMalformed",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 35948
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"MCP server \\\"fixture\\\" returned a malformed result that failed schema validation: Invalid result for tools/call: [\\n  {\\n    \\\"expected\\\": \\\"array\\\",\\n    \\\"code\\\": \\\"invalid_type\\\",\\n    \\\"path\\\": [\\n      \\\"content\\\"\\n    ],\\n ",
+            "bytes": 36568
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": "string",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireDisconnect",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 35841
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "oldWire": {
+    "evidence_id": "ev_59cbf47b21ee253fb88d5b7ce0f6f4b93e068e61f547097636a897bfbafc118a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireArray",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32617
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "tools/call",
+          "payload:{\"value\":[1,false]}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireBool",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32613
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "tools/call",
+          "payload:{\"value\":false}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireNumber",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32611
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "tools/call",
+          "payload:{\"value\":123}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireString",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32613
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "tools/call",
+          "payload:{\"value\":\"abc\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireObject",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32615
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireConstructor",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__constructor"
+            ],
+            "marker": true,
+            "bytes": 32380
+          },
+          {
+            "tools": [
+              "mcp__fixture__constructor"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32627
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireImage",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "\"{\\\"name\\\":\\\"STRUCTURED\\\"}\"",
+            "bytes": 32608
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": "string",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireImageError",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"WIRE_OK\"",
+            "bytes": 32606
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": "string",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireLegacy",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32615
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireMalformed",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"[\\n  {\\n    \\\"expected\\\": \\\"array\\\",\\n    \\\"code\\\": \\\"invalid_type\\\",\\n    \\\"path\\\": [\\n      \\\"content\\\"\\n    ],\\n    \\\"message\\\": \\\"Invalid input: expected array, received number\\\"\\n  }\\n]\"",
+            "bytes": 32789
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": "string",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireDisconnect",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 32267
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "failed"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "newWire": {
+    "evidence_id": "ev_8a65da9b377170cca2dc8cf524e102e9d497f4bb72f399c5c9879668fee8c186",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireArray",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32617
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":[1,false]}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireBool",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32613
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":false}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireNumber",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32611
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":123}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireString",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32613
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":\"abc\"}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireObject",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32615
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireConstructor",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__constructor"
+            ],
+            "marker": true,
+            "bytes": 32380
+          },
+          {
+            "tools": [
+              "mcp__fixture__constructor"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32627
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireImage",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"image\",\"source\":{\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":\"image/png\",\"type\":\"base64\"}},{\"type\":\"text\",\"text\":\"{\\\"name\\\":\\\"STRUCTURED\\\"}\"}]",
+            "bytes": 32804
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "image",
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireImageError",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"WIRE_OK\"",
+            "bytes": 32606
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": "string",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireLegacy",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32615
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireMalformed",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"[\\n  {\\n    \\\"expected\\\": \\\"array\\\",\\n    \\\"code\\\": \\\"invalid_type\\\",\\n    \\\"path\\\": [\\n      \\\"content\\\"\\n    ],\\n    \\\"message\\\": \\\"Invalid input: expected array, received number\\\"\\n  }\\n]\"",
+            "bytes": 32789
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": "string",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireDisconnect",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 32267
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "failed"
+            ]
+          ]
+        },
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "newPages": {
+    "evidence_id": "ev_fd7232e36254e4df15cf8d82b2f10132f7eeb409923ac331d2635c9ffb832e31",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireLegacy",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32615
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "blocks": [
+          "text"
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "uiWireOld": {
+    "cases": [
+      {
+        "kind": "listWireImage",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 101554
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "\"{\\\"name\\\":\\\"STRUCTURED\\\"}\"",
+            "bytes": 101788
+          }
+        ],
+        "fields": {},
+        "blocks": "string",
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "kind": "listWireLegacy",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 101554
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 101795
+          }
+        ],
+        "fields": {},
+        "blocks": [
+          "text"
+        ],
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "uiPages": {
+    "cases": [
+      {
+        "kind": "listWireLegacy",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 101554
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 101795
+          }
+        ],
+        "fields": {},
+        "blocks": [
+          "text"
+        ],
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "uiImage": {
+    "cases": [
+      {
+        "kind": "listWireImage",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 101554
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"image\",\"source\":{\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":\"image/png\",\"type\":\"base64\"}},{\"type\":\"text\",\"text\":\"{\\\"name\\\":\\\"STRUCTURED\\\"}\"}]",
+            "bytes": 101984
+          }
+        ],
+        "fields": {},
+        "blocks": [
+          "image",
+          "text"
+        ],
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  }
+}
