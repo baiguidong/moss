@@ -111,7 +111,7 @@ import { errorMessage, getErrnoCode, isENOENT, toError } from 'src/utils/errors.
 import { getFsImplementation, safeResolvePath } from 'src/utils/fsOperations.js';
 import { gracefulShutdown, gracefulShutdownSync } from 'src/utils/gracefulShutdown.js';
 import { setAllHookEventsEnabled } from 'src/utils/hooks/hookEvents.js';
-import { peekForStdinData, writeToStderr } from 'src/utils/process.js';
+import { readPipedPrompt, writeToStderr } from 'src/utils/process.js';
 import { trackPrintWriteFailures } from 'src/utils/printWriteFailures.js';
 import { setCwd } from 'src/utils/Shell.js';
 import { type ProcessedResume, processResumedConversation } from 'src/utils/sessionRestore.js';
@@ -481,19 +481,12 @@ async function getInputPrompt(prompt: string, inputFormat: 'text' | 'stream-json
       process.stdin.setEncoding('utf8');
       return process.stdin;
     }
-    process.stdin.setEncoding('utf8');
-    let data = '';
-    const onData = (chunk: string) => {
-      data += chunk;
-    };
-    process.stdin.on('data', onData);
     // If no data arrives in 3s, stop waiting and warn. Stdin is likely an
     // inherited pipe from a parent that isn't writing (subprocess spawned
     // without explicit stdin handling). 3s covers slow producers like curl,
     // jq on large files, python with import overhead. The warning makes
     // silent data loss visible for the rare producer that's slower still.
-    const timedOut = await peekForStdinData(process.stdin, 3000);
-    process.stdin.off('data', onData);
+    const { data, timedOut } = await readPipedPrompt(process.stdin, 3000);
     if (timedOut) {
       process.stderr.write('Warning: no stdin data received in 3s, proceeding without it. ' + 'If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n');
     }

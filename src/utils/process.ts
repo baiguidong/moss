@@ -145,6 +145,26 @@ export function exitWithError(message: string): never {
   process.exit(1)
 }
 
+export async function readPipedPrompt(stream: NodeJS.ReadableStream, ms: number) {
+  const limit = 10 * 1024 * 1024
+  let data = ''
+  const onData = (chunk: string) => {
+    if (data.length + chunk.length > limit) {
+      stream.off('data', onData)
+      exitWithError('Error: piped stdin input exceeds 10MB. Pass large content as a file path in your prompt instead.')
+    }
+    data += chunk
+  }
+  stream.setEncoding('utf8')
+  stream.on('data', onData)
+  try {
+    const timedOut = await peekForStdinData(stream, ms)
+    return { data, timedOut }
+  } finally {
+    stream.off('data', onData)
+  }
+}
+
 // Wait for a stdin-like stream to close, but give up after ms if no data ever
 // arrives. First data chunk cancels the timeout — after that, wait for end
 // unconditionally (caller's accumulator needs all chunks, not just the first).
