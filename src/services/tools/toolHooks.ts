@@ -30,6 +30,7 @@ import {
 } from '../../utils/permissions/PermissionResult.js'
 import { checkRuleBasedPermissions } from '../../utils/permissions/permissions.js'
 import { formatError } from '../../utils/toolErrors.js'
+import { isMcpTool } from '../mcp/utils.js'
 import type { McpServerType, MessageUpdateLazy } from './toolExecution.js'
 import { validateRewrittenInput } from './validateRewrittenInput.js'
 import { isDeepStrictEqual } from 'node:util'
@@ -155,6 +156,9 @@ export async function* runPostToolUseHooks<Input extends AnyObject, Output>(
           yield {
             updatedToolOutput: toolOutput,
           }
+        } else if (result.updatedMCPToolOutput && isMcpTool(tool)) {
+          toolOutput = result.updatedMCPToolOutput as Output
+          yield { updatedToolOutput: toolOutput }
         }
       } catch (error) {
         const postToolDurationMs = Date.now() - postToolStartTime

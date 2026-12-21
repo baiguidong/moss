@@ -103,6 +103,7 @@ export const syncHookResponseSchema = lazySchema(() =>
             .unknown()
             .describe('Updates the output for the tool')
             .optional(),
+          updatedMCPToolOutput: z.unknown().optional(),
         }),
         z.object({
           hookEventName: z.literal('PostToolUseFailure'),

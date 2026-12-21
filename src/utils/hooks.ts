@@ -397,6 +397,7 @@ export interface HookResult {
   initialUserMessage?: string
   updatedInput?: Record<string, unknown>
   updatedToolOutput?: unknown
+  updatedMCPToolOutput?: unknown
   permissionRequestResult?: PermissionRequestResult
   elicitationResponse?: ElicitationResponse
   watchPaths?: string[]
@@ -417,6 +418,7 @@ export type AggregatedHookResult = {
   initialUserMessage?: string
   updatedInput?: Record<string, unknown>
   updatedToolOutput?: unknown
+  updatedMCPToolOutput?: unknown
   permissionRequestResult?: PermissionRequestResult
   watchPaths?: string[]
   elicitationResponse?: ElicitationResponse
@@ -712,6 +714,8 @@ function processHookJSONOutput({
         // hooks can intentionally replace a result with null, false, or ''.
         if ('updatedToolOutput' in json.hookSpecificOutput) {
           result.updatedToolOutput = json.hookSpecificOutput.updatedToolOutput
+        } else if (json.hookSpecificOutput.updatedMCPToolOutput) {
+          result.updatedMCPToolOutput = json.hookSpecificOutput.updatedMCPToolOutput
         }
         break
       case 'PostToolUseFailure':
@@ -2824,6 +2828,8 @@ async function* executeHooks({
       yield {
         updatedToolOutput: result.updatedToolOutput,
       }
+    } else if (result.updatedMCPToolOutput) {
+      yield { updatedMCPToolOutput: result.updatedMCPToolOutput }
     }
 
     // Check for permission behavior with precedence: deny > ask > allow

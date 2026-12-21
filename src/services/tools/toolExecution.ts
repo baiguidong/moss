@@ -1412,8 +1412,12 @@ async function checkPermissionsAndCallTool(
       toolUseResult: unknown,
       preMappedBlock?: ToolResultBlockParam,
     ) {
-      // Use the pre-mapped block when available (non-MCP tools where hooks
-      // don't modify the output), otherwise map from scratch.
+      // MCP hook rewrites can return JSON. Keep the typed transcript value,
+      // but give the model mapper text or content blocks.
+      const modelResult = !preMappedBlock && toolUseResult !== result.data &&
+        toolUseResult && typeof toolUseResult !== 'string' && !Array.isArray(toolUseResult)
+        ? jsonStringify(toolUseResult)
+        : toolUseResult
       const toolResultBlock = preMappedBlock
         ? await processPreMappedToolResultBlock(
             preMappedBlock,
@@ -1421,7 +1425,7 @@ async function checkPermissionsAndCallTool(
             tool.maxResultSizeChars,
             tool.persistenceThresholdCeiling,
           )
-        : await processToolResultBlock(tool, toolUseResult, toolUseID)
+        : await processToolResultBlock(tool, modelResult, toolUseID)
 
       // Build content blocks - tool result first, then optional feedback
       const contentBlocks: ContentBlockParam[] = [toolResultBlock]

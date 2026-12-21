@@ -44,11 +44,14 @@ test('PostToolUse replaces output for built-in tools, including falsy values', a
   )
 
   async function* executePostToolHooks() {
-    yield { updatedToolOutput: null }
+    yield { updatedToolOutput: null, updatedMCPToolOutput: 'ignored' }
+    yield { updatedMCPToolOutput: false }
+    yield { updatedMCPToolOutput: 'legacy' }
   }
 
   const scope: any = {
     executePostToolHooks,
+    isMcpTool: (tool: { isMcp?: boolean }) => tool.isMcp,
     createAttachmentMessage: () => ({ type: 'attachment' }),
     formatError: String,
     logError: () => {},
@@ -76,4 +79,10 @@ test('PostToolUse replaces output for built-in tools, including falsy values', a
     result.push(update)
   }
   expect(result).toEqual([{ updatedToolOutput: null }])
+  const mcp = []
+  for await (const update of scope.run(
+    context, { name: 'mcp__local__probe', isMcp: true }, 'tool-use-id',
+    'message-id', {}, {}, undefined, undefined, undefined,
+  )) mcp.push(update)
+  expect(mcp).toEqual([{ updatedToolOutput: null }, { updatedToolOutput: 'legacy' }])
 })
