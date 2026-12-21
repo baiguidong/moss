@@ -168,20 +168,19 @@ export async function createBashShellProvider(
 
       // Source session environment variables captured from session start hooks
       const sessionEnvScript = await getSessionEnvironmentScript()
-      if (sessionEnvScript) {
-        commandParts.push(sessionEnvScript)
-      }
+      // End any trailing comment before appending shell options or the command.
+      const envPrefix = sessionEnvScript ? `${sessionEnvScript}\n` : ''
 
       // Disable extended glob patterns for security (after sourcing user config to override)
       const shellOptions = getShellOptionsCommand(shellPath)
       if (shellOptions) {
-        commandParts.push(shellOptions)
+        commandParts.push(envPrefix + shellOptions)
       }
 
       // When sourcing a file with aliases, they won't be expanded in the same command line
       // because the shell parses the entire line before execution. Using eval after
       // sourcing causes a second parsing pass where aliases are now available for expansion.
-      commandParts.push(`eval ${quotedCommand}`)
+      commandParts.push(`${shellOptions ? '' : envPrefix}eval ${quotedCommand}`)
       // Use `pwd -P` to get the physical path of the current working directory for consistency with `process.cwd()`
       commandParts.push(`pwd -P >| ${quote([shellCwdFilePath])}`)
       let commandString = commandParts.join(' && ')
