@@ -26,6 +26,7 @@ import {
   getProjectRoot,
   getIsNonInteractiveSession,
   getRegisteredHooks,
+  isSessionPersistenceDisabled,
   getStatsStore,
   addToTurnHookDuration,
   getOriginalCwd,
@@ -38,9 +39,11 @@ import {
   shouldDisableAllHooksIncludingManaged,
 } from './hooks/hooksConfigSnapshot.js'
 import {
+  flushSessionStorage,
   getTranscriptPathForSession,
   getAgentTranscriptPath,
 } from './sessionStorage.js'
+import { getSessionRuntimeContext } from './sessionIdContext.js'
 import type { AgentId } from '../types/ids.js'
 import {
   getSettings_DEPRECATED,
@@ -3681,6 +3684,12 @@ export async function* executeStopHooks(
   const sessionId = toolUseContext?.agentId ?? getSessionId()
   if (!hasHookForEvent(hookEvent, appState, sessionId)) {
     return
+  }
+
+  // CLI transcript appends are buffered. Stop hooks can read the file as
+  // soon as they start, before the normal write timer fires.
+  if (!getSessionRuntimeContext() && !isSessionPersistenceDisabled() && !signal?.aborted) {
+    await flushSessionStorage()
   }
 
   // Extract text content from the last assistant message so hooks can
