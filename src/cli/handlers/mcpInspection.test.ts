@@ -1,5 +1,11 @@
 import { expect, test } from 'bun:test'
-import { displayValue, projectApproval } from './mcpInspection.js'
+import { displayValue, healthIssue, projectApproval } from './mcpInspection.js'
+
+test('health details are single-line, deduplicated and redact configured values', () => {
+  const server = { scope: 'local', type: 'stdio', command: 'node', args: [], env: { TOKEN: 'fixture-secret' } } as const
+  expect(healthIssue('ENOENT: ENOENT: failed\nfixture-secret', { ...server, args: [] }))
+    .toBe('ENOENT: failed [REDACTED]')
+})
 
 test('sensitive header and environment names are masked without hiding ordinary values', () => {
   for (const key of ['Authorization', 'X-API-Key', 'cookie', 'TOKEN', 'SESSION_ID', 'DB_PASSWORD', 'privateKey', 'CLIENT_SECRET']) {

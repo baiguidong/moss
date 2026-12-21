@@ -10,6 +10,18 @@ export function displayValue(key: string, value: string): string {
   return sensitiveKey.test(key) ? '[REDACTED]' : value
 }
 
+export function singleLine(text: string): string {
+  return text.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, ' ')
+}
+
+export function healthIssue(message: string, server: ScopedMcpServerConfig): string {
+  const fields = 'headers' in server ? server.headers : 'env' in server ? server.env : undefined
+  for (const value of Object.values(fields ?? {})) {
+    if (value) message = message.replaceAll(value, '[REDACTED]')
+  }
+  return singleLine(message).replace(/^MCP error -?\d+: /i, '').replace(/^([A-Z_]+): (?:\1: )+/, '$1: ').slice(0, 320)
+}
+
 type ApprovalSettings = {
   disabledMcpjsonServers?: string[]
   enabledMcpjsonServers?: string[]

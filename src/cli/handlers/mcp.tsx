@@ -17,18 +17,30 @@ import { isFsInaccessible } from '../../utils/errors.js';
 import { gracefulShutdown } from '../../utils/gracefulShutdown.js';
 import { safeParseJSON } from '../../utils/json.js';
 import { cliError, cliOk } from '../exit.js';
-import { displayValue, inspectionBlock } from './mcpInspection.js';
+import { displayValue, healthIssue, inspectionBlock } from './mcpInspection.js';
 async function checkMcpServerHealth(name: string, server: ScopedMcpServerConfig): Promise<string> {
   try {
     const blocked = inspectionBlock(name, server);
     if (blocked) return blocked;
     const result = await connectToServer(name, server);
     if (result.type === 'connected') {
+      if (result.capabilities.tools) {
+        try {
+          await result.client.listTools(undefined, { timeout: 5000 });
+        } catch (error) {
+          if (error instanceof Error && ('code' in error && error.code === 401 || error.name === 'UnauthorizedError')) {
+            return '! Needs authentication';
+          }
+          const detail = error instanceof Error ? healthIssue(error.message, server) : '';
+          return '! Connected · tools fetch failed' + (detail ? ' - ' + detail : '');
+        }
+      }
       return '✓ Connected';
     } else if (result.type === 'needs-auth') {
       return '! Needs authentication';
     } else {
-      return '✗ Failed to connect';
+      const detail = result.type === 'failed' && result.error && healthIssue(result.error, server);
+      return '✗ Failed to connect' + (detail ? ' - ' + detail : '');
     }
   } catch (_error) {
     return '✗ Connection error';
