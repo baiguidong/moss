@@ -1,0 +1,319 @@
+{
+  "ccBom": {
+    "rows": [
+      {
+        "kind": "plain",
+        "requests": [
+          [
+            "agent143",
+            "agentBODY143",
+            "agentDESC143",
+            "cmd143",
+            "cmdDESC143",
+            "skill143",
+            "skillDESC143"
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "kind": "bom",
+        "requests": [
+          [
+            "agent143",
+            "agentBODY143",
+            "agentDESC143",
+            "cmd143",
+            "cmdDESC143",
+            "skill143",
+            "skillDESC143"
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "kind": "crlf",
+        "requests": [
+          [
+            "agent143",
+            "agentBODY143",
+            "agentDESC143",
+            "cmd143",
+            "cmdDESC143",
+            "skill143",
+            "skillDESC143"
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "kind": "double",
+        "requests": [],
+        "code": 1,
+        "signal": null,
+        "err": "--agent 'agent143' not found. Available agents: claude, Explore, general-purpose, Plan, statusline-setup\n"
+      },
+      {
+        "kind": "space",
+        "requests": [],
+        "code": 1,
+        "signal": null,
+        "err": "--agent 'agent143' not found. Available agents: claude, Explore, general-purpose, Plan, statusline-setup\n"
+      }
+    ],
+    "rea": "ev_83feb92a3ae89b0ad47f98364fc1908d19e4dd4b7e27b246d9d91d744937c263",
+    "exit": 0
+  },
+  "oldBom": {
+    "rows": [
+      {
+        "kind": "plain",
+        "requests": [
+          [
+            "agent143",
+            "agentBODY143",
+            "agentDESC143",
+            "cmd143",
+            "cmdDESC143",
+            "skill143",
+            "skillDESC143"
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "kind": "bom",
+        "requests": [
+          [
+            "cmd143",
+            "skill143"
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "kind": "crlf",
+        "requests": [
+          [
+            "cmd143",
+            "skill143"
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "kind": "double",
+        "requests": [
+          [
+            "cmd143",
+            "skill143"
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "kind": "space",
+        "requests": [
+          [
+            "cmd143",
+            "skill143"
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      }
+    ],
+    "rea": "ev_76bf49911a27230f51d23266d896496c04a0e369384170c614c7bc6a693d3a90",
+    "exit": 0
+  },
+  "newBom": {
+    "rows": [
+      {
+        "kind": "plain",
+        "requests": [
+          [
+            "agent143",
+            "agentBODY143",
+            "agentDESC143",
+            "cmd143",
+            "cmdDESC143",
+            "skill143",
+            "skillDESC143"
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "kind": "bom",
+        "requests": [
+          [
+            "agent143",
+            "agentBODY143",
+            "agentDESC143",
+            "cmd143",
+            "cmdDESC143",
+            "skill143",
+            "skillDESC143"
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "kind": "crlf",
+        "requests": [
+          [
+            "agent143",
+            "agentBODY143",
+            "agentDESC143",
+            "cmd143",
+            "cmdDESC143",
+            "skill143",
+            "skillDESC143"
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "kind": "double",
+        "requests": [
+          [
+            "cmd143",
+            "skill143"
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "kind": "space",
+        "requests": [
+          [
+            "cmd143",
+            "skill143"
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      }
+    ],
+    "rea": "ev_2f90f11d2f5d27c33e7f5502a0ff9ba785c22a5d0539c9661e4c9dd98be79e67",
+    "exit": 0
+  },
+  "oldUI": {
+    "rows": [
+      {
+        "kind": "plain",
+        "requests": [
+          [
+            "cmd143",
+            "cmdDESC143",
+            "skill143",
+            "skillDESC143"
+          ]
+        ],
+        "ui": {
+          "prompted": false,
+          "visible": "CDP143_cmd143_cmdDESC143_skill143_skillDESC143"
+        }
+      },
+      {
+        "kind": "bom",
+        "requests": [
+          [
+            "cmd143",
+            "skill143"
+          ]
+        ],
+        "ui": {
+          "prompted": false,
+          "visible": "CDP143_cmd143_skill143"
+        }
+      },
+      {
+        "kind": "space",
+        "requests": [
+          [
+            "cmd143",
+            "skill143"
+          ]
+        ],
+        "ui": {
+          "prompted": false,
+          "visible": "CDP143_cmd143_skill143"
+        }
+      }
+    ]
+  },
+  "newUI": {
+    "rows": [
+      {
+        "kind": "plain",
+        "requests": [
+          [
+            "cmd143",
+            "cmdDESC143",
+            "skill143",
+            "skillDESC143"
+          ]
+        ],
+        "ui": {
+          "prompted": false,
+          "visible": "CDP143_cmd143_cmdDESC143_skill143_skillDESC143"
+        }
+      },
+      {
+        "kind": "bom",
+        "requests": [
+          [
+            "cmd143",
+            "cmdDESC143",
+            "skill143",
+            "skillDESC143"
+          ]
+        ],
+        "ui": {
+          "prompted": false,
+          "visible": "CDP143_cmd143_cmdDESC143_skill143_skillDESC143"
+        }
+      },
+      {
+        "kind": "crlf",
+        "requests": [
+          [
+            "cmd143",
+            "cmdDESC143",
+            "skill143",
+            "skillDESC143"
+          ]
+        ],
+        "ui": {
+          "prompted": false,
+          "visible": "CDP143_cmd143_cmdDESC143_skill143_skillDESC143"
+        }
+      },
+      {
+        "kind": "space",
+        "requests": [
+          [
+            "cmd143",
+            "skill143"
+          ]
+        ],
+        "ui": {
+          "prompted": false,
+          "visible": "CDP143_cmd143_skill143"
+        }
+      }
+    ]
+  }
+}
