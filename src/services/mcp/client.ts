@@ -232,7 +232,15 @@ const DEFAULT_MCP_ELICITATION_TIMEOUT_MS = 120_000
  * OpenAPI-generated MCP servers have been observed dumping 15-60KB of endpoint
  * docs into tool.description; this caps the p95 tail without losing the intent.
  */
-const MAX_MCP_DESCRIPTION_LENGTH = 2048
+const MAX_MCP_DESCRIPTION_LENGTH = 4096
+
+export function truncateMcpDescription(text: string): string {
+  if (text.length <= MAX_MCP_DESCRIPTION_LENGTH) return text
+  let end = MAX_MCP_DESCRIPTION_LENGTH
+  const last = text.charCodeAt(end - 1)
+  if (last >= 0xd800 && last <= 0xdbff) end--
+  return text.slice(0, end) + '… [truncated]'
+}
 const MAX_MCP_ANNOTATED_RESULT_CHARS = 500_000
 
 /**
@@ -1119,8 +1127,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         rawInstructions &&
         rawInstructions.length > MAX_MCP_DESCRIPTION_LENGTH
       ) {
-        instructions =
-          rawInstructions.slice(0, MAX_MCP_DESCRIPTION_LENGTH) + '… [truncated]'
+        instructions = truncateMcpDescription(rawInstructions)
         logMCPDebug(
           name,
           `Server instructions truncated from ${rawInstructions.length} to ${MAX_MCP_DESCRIPTION_LENGTH} chars`,
@@ -1669,10 +1676,7 @@ export const fetchToolsForClient = memoizeWithLRU(
               return tool.description ?? ''
             },
             async prompt() {
-              const desc = tool.description ?? ''
-              return desc.length > MAX_MCP_DESCRIPTION_LENGTH
-                ? desc.slice(0, MAX_MCP_DESCRIPTION_LENGTH) + '… [truncated]'
-                : desc
+              return truncateMcpDescription(tool.description ?? '')
             },
             isConcurrencySafe() {
               return tool.annotations?.readOnlyHint ?? false
