@@ -4,6 +4,12 @@ import { getSettingsForSource } from '../../utils/settings/settings.js'
 import { getMcpPolicyBlockReason, isMcpServerDisabled } from '../../services/mcp/config.js'
 import type { ScopedMcpServerConfig } from '../../services/mcp/types.js'
 
+const sensitiveKey = /authorization|bearer|token|cookie|credential|secret|passw(?:or)?d|session[-_]?id|(?:api|private|access|signing)[-_]?key/i
+
+export function displayValue(key: string, value: string): string {
+  return sensitiveKey.test(key) ? '[REDACTED]' : value
+}
+
 type ApprovalSettings = {
   disabledMcpjsonServers?: string[]
   enabledMcpjsonServers?: string[]

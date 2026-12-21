@@ -421,7 +421,7 @@ export function filterMcpServersByPolicy<T>(configs: Record<string, T>): {
 /**
  * Internal utility: Expands environment variables in an MCP server config
  */
-function expandEnvVars(config: McpServerConfig): {
+export function expandEnvVars(config: McpServerConfig): {
   expanded: McpServerConfig
   missingVars: string[]
 } {
@@ -715,6 +715,7 @@ export function getProjectMcpConfigsFromCwd(): {
  */
 export function getMcpConfigsByScope(
   scope: 'project' | 'user' | 'local' | 'enterprise',
+  expandVars = true,
 ): {
   servers: Record<string, ScopedMcpServerConfig>
   errors: ValidationError[]
@@ -753,7 +754,7 @@ export function getMcpConfigsByScope(
 
         const { config, errors } = parseMcpConfigFromFilePath({
           filePath: mcpJsonPath,
-          expandVars: true,
+          expandVars,
           scope: 'project',
         })
 
@@ -795,7 +796,7 @@ export function getMcpConfigsByScope(
 
       const { config, errors } = parseMcpConfig({
         configObject: { mcpServers },
-        expandVars: true,
+        expandVars,
         scope: 'user',
       })
 
@@ -812,7 +813,7 @@ export function getMcpConfigsByScope(
 
       const { config, errors } = parseMcpConfig({
         configObject: { mcpServers },
-        expandVars: true,
+        expandVars,
         scope: 'local',
       })
 
@@ -826,7 +827,7 @@ export function getMcpConfigsByScope(
 
       const { config, errors } = parseMcpConfigFromFilePath({
         filePath: enterpriseMcpPath,
-        expandVars: true,
+        expandVars,
         scope: 'enterprise',
       })
 
@@ -858,12 +859,12 @@ export function getMcpConfigsByScope(
  * @param name The name of the server
  * @returns The server configuration with scope, or undefined if not found
  */
-export function getMcpConfigByName(name: string): ScopedMcpServerConfig | null {
-  const { servers: enterpriseServers } = getMcpConfigsByScope('enterprise')
+export function getMcpConfigByName(name: string, expandVars = true): ScopedMcpServerConfig | null {
+  const { servers: enterpriseServers } = getMcpConfigsByScope('enterprise', expandVars)
   if (doesEnterpriseMcpConfigExist()) return enterpriseServers[name] ?? null
-  const { servers: userServers } = getMcpConfigsByScope('user')
-  const { servers: projectServers } = getMcpConfigsByScope('project')
-  const { servers: localServers } = getMcpConfigsByScope('local')
+  const { servers: userServers } = getMcpConfigsByScope('user', expandVars)
+  const { servers: projectServers } = getMcpConfigsByScope('project', expandVars)
+  const { servers: localServers } = getMcpConfigsByScope('local', expandVars)
 
   if (enterpriseServers[name]) {
     return enterpriseServers[name]

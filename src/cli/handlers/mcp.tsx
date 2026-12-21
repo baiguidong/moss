@@ -9,7 +9,7 @@ import { cwd } from 'process';
 import { type AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS, logEvent } from '../../services/analytics/index.js';
 import { clearMcpClientConfig, clearServerTokensFromLocalStorage, getMcpClientConfig, readClientSecret, saveMcpClientSecret } from '../../services/mcp/auth.js';
 import { connectToServer, getMcpServerConnectionBatchSize } from '../../services/mcp/client.js';
-import { addMcpConfig, getAllMcpConfigs, getMcpConfigByName, getMcpConfigsByScope, removeMcpConfig } from '../../services/mcp/config.js';
+import { addMcpConfig, expandEnvVars, getAllMcpConfigs, getMcpConfigByName, getMcpConfigsByScope, removeMcpConfig } from '../../services/mcp/config.js';
 import type { ConfigScope, ScopedMcpServerConfig } from '../../services/mcp/types.js';
 import { describeMcpConfigFilePath, ensureConfigScope, getScopeLabel } from '../../services/mcp/utils.js';
 import { getCurrentProjectConfig, getGlobalConfig, saveCurrentProjectConfig } from '../../utils/config.js';
@@ -17,7 +17,7 @@ import { isFsInaccessible } from '../../utils/errors.js';
 import { gracefulShutdown } from '../../utils/gracefulShutdown.js';
 import { safeParseJSON } from '../../utils/json.js';
 import { cliError, cliOk } from '../exit.js';
-import { inspectionBlock } from './mcpInspection.js';
+import { displayValue, inspectionBlock } from './mcpInspection.js';
 async function checkMcpServerHealth(name: string, server: ScopedMcpServerConfig): Promise<string> {
   try {
     const blocked = inspectionBlock(name, server);
@@ -188,7 +188,7 @@ export async function mcpGetHandler(name: string): Promise<void> {
   logEvent('tengu_mcp_get', {
     name: name as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS
   });
-  const server = getMcpConfigByName(name);
+  const server = getMcpConfigByName(name, false);
   if (!server) {
     cliError(`No MCP server found with name: ${name}`);
   }
@@ -199,7 +199,8 @@ export async function mcpGetHandler(name: string): Promise<void> {
   console.log(`  Scope: ${getScopeLabel(server.scope)}`);
 
   // Check server health
-  const status = await checkMcpServerHealth(name, server);
+  const connection = { ...expandEnvVars(server).expanded, scope: server.scope };
+  const status = await checkMcpServerHealth(name, connection);
   // biome-ignore lint/suspicious/noConsole:: intentional console output
   console.log(`  Status: ${status}`);
 
@@ -214,15 +215,15 @@ export async function mcpGetHandler(name: string): Promise<void> {
       console.log('  Headers:');
       for (const [key, value] of Object.entries(server.headers)) {
         // biome-ignore lint/suspicious/noConsole:: intentional console output
-        console.log(`    ${key}: ${value}`);
+        console.log(`    ${key}: ${displayValue(key, value)}`);
       }
     }
     if (server.oauth?.clientId || server.oauth?.callbackPort) {
       const parts: string[] = [];
       if (server.oauth.clientId) {
         parts.push('client_id configured');
-        const clientConfig = getMcpClientConfig(name, server);
-        if (clientConfig?.clientSecret) parts.push('client_secret configured');
+        const clientConfig = connection.type === 'sse' && getMcpClientConfig(name, connection);
+        if (clientConfig && clientConfig.clientSecret) parts.push('client_secret configured');
       }
       if (server.oauth.callbackPort) parts.push(`callback_port ${server.oauth.callbackPort}`);
       // biome-ignore lint/suspicious/noConsole:: intentional console output
@@ -238,15 +239,15 @@ export async function mcpGetHandler(name: string): Promise<void> {
       console.log('  Headers:');
       for (const [key, value] of Object.entries(server.headers)) {
         // biome-ignore lint/suspicious/noConsole:: intentional console output
-        console.log(`    ${key}: ${value}`);
+        console.log(`    ${key}: ${displayValue(key, value)}`);
       }
     }
     if (server.oauth?.clientId || server.oauth?.callbackPort) {
       const parts: string[] = [];
       if (server.oauth.clientId) {
         parts.push('client_id configured');
-        const clientConfig = getMcpClientConfig(name, server);
-        if (clientConfig?.clientSecret) parts.push('client_secret configured');
+        const clientConfig = connection.type === 'http' && getMcpClientConfig(name, connection);
+        if (clientConfig && clientConfig.clientSecret) parts.push('client_secret configured');
       }
       if (server.oauth.callbackPort) parts.push(`callback_port ${server.oauth.callbackPort}`);
       // biome-ignore lint/suspicious/noConsole:: intentional console output
@@ -265,7 +266,7 @@ export async function mcpGetHandler(name: string): Promise<void> {
       console.log('  Environment:');
       for (const [key, value] of Object.entries(server.env)) {
         // biome-ignore lint/suspicious/noConsole:: intentional console output
-        console.log(`    ${key}=${value}`);
+        console.log(`    ${key}=${displayValue(key, value)}`);
       }
     }
   }
