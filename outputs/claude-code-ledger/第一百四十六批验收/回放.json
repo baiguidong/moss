@@ -1,0 +1,146 @@
+{
+  "ccBranch": {
+    "rea": "ev_a8f3f4ab3b1bab6d1233c57d8f2e32274ac157cb1ff389d6ecc471ca34c78841",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cli": 0,
+    "origin": "15b7b62c-7c0d-41bc-ab6c-4e92f9b89269",
+    "target": "f983367e-4ae8-4725-ab8a-9156f68cc692",
+    "transcripts": {
+      "15b7b62c-7c0d-41bc-ab6c-4e92f9b89269": {
+        "literal": true,
+        "complete": true,
+        "types": [
+          "mode",
+          "permission-mode",
+          "atis-latch",
+          "api-request-route",
+          "file-history-snapshot",
+          "user",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "api-request-shape",
+          "api-request-blob",
+          "api-request",
+          "assistant",
+          "attachment",
+          "system",
+          "last-prompt",
+          "mode",
+          "permission-mode",
+          "atis-latch",
+          "api-request-route",
+          "cost-state"
+        ]
+      },
+      "f983367e-4ae8-4725-ab8a-9156f68cc692": {
+        "literal": true,
+        "complete": true,
+        "types": [
+          "api-request-route",
+          "user",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "attachment",
+          "assistant",
+          "attachment",
+          "system",
+          "atis-latch",
+          "custom-title",
+          "agent-name",
+          "mode",
+          "atis-latch",
+          "api-request-route",
+          "file-history-snapshot",
+          "system",
+          "system",
+          "cost-state",
+          "last-prompt",
+          "api-request-route",
+          "cost-state"
+        ]
+      }
+    }
+  },
+  "mossBranch": {
+    "rea": "ev_c19bd0e24b25e92eb2819003965719f1425ed8f0ff15b8692d61026fb9537f19",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cli": 0,
+    "origin": "09ae0e8e-55c5-4c3a-846a-4bab9c6be6cc",
+    "target": "923fc7ab-f967-4945-bff0-dd76d4f00ce1",
+    "transcripts": {
+      "09ae0e8e-55c5-4c3a-846a-4bab9c6be6cc": {
+        "literal": true,
+        "complete": true,
+        "types": [
+          "mode",
+          "file-history-snapshot",
+          "user",
+          "assistant",
+          "last-prompt",
+          "mode"
+        ]
+      },
+      "923fc7ab-f967-4945-bff0-dd76d4f00ce1": {
+        "literal": true,
+        "complete": true,
+        "types": [
+          "user",
+          "assistant",
+          "custom-title",
+          "custom-title",
+          "mode"
+        ]
+      }
+    }
+  },
+  "cdp": [
+    {
+      "kind": "branch",
+      "turns": [],
+      "requests": [
+        {
+          "tokens": [
+            "TURN_125_1"
+          ],
+          "complete": false
+        },
+        {
+          "tokens": [
+            "TURN_125_1",
+            "TURN_125_2"
+          ],
+          "complete": true
+        }
+      ],
+      "ui": {
+        "branch": "已创建会话分支：分叉验证146 (Fork)",
+        "answer": "CDP146_OK"
+      }
+    }
+  ]
+}
