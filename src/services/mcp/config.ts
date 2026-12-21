@@ -890,7 +890,7 @@ export async function getClaudeCodeMcpConfigs(
   dynamicServers: Record<string, ScopedMcpServerConfig> = {},
 ): Promise<{
   servers: Record<string, ScopedMcpServerConfig>
-  errors: []
+  errors: ValidationError[]
 }> {
   const { servers: enterpriseServers } = getMcpConfigsByScope('enterprise')
 
@@ -911,7 +911,7 @@ export async function getClaudeCodeMcpConfigs(
   }
 
   const { servers: userServers } = getMcpConfigsByScope('user')
-  const { servers: projectServers } = getMcpConfigsByScope('project')
+  const { servers: projectServers, errors } = getMcpConfigsByScope('project')
   const { servers: localServers } = getMcpConfigsByScope('local')
 
   // Filter project servers to only include approved ones
@@ -942,7 +942,7 @@ export async function getClaudeCodeMcpConfigs(
     filtered[name] = serverConfig as ScopedMcpServerConfig
   }
 
-  return { servers: filtered, errors: [] }
+  return { servers: filtered, errors }
 }
 
 /**
@@ -953,7 +953,7 @@ export async function getAllMcpConfigs(
   dynamicServers: Record<string, ScopedMcpServerConfig> = {},
 ): Promise<{
   servers: Record<string, ScopedMcpServerConfig>
-  errors: []
+  errors: ValidationError[]
 }> {
   return getClaudeCodeMcpConfigs(dynamicServers)
 }
@@ -980,7 +980,10 @@ export function parseMcpConfig(params: {
       errors: schemaResult.error.issues.map(issue => ({
         ...(filePath && { file: filePath }),
         path: issue.path.join('.'),
-        message: 'Does not adhere to MCP server configuration schema',
+        message: issue.path[0] === 'mcpServers' && typeof configObject === 'object' &&
+          configObject !== null && 'servers' in configObject && !('mcpServers' in configObject)
+          ? 'Missing "mcpServers" — found "servers" instead'
+          : 'Does not adhere to MCP server configuration schema',
         mcpErrorMetadata: {
           scope,
           severity: 'fatal',
@@ -1131,6 +1134,9 @@ export function parseMcpConfigFromFilePath(params: {
     }
   }
 
+  if (scope === 'project' && !configContent.trim()) {
+    return { present: true, config: { mcpServers: {} }, errors: [] }
+  }
   const parsedJson = safeParseJSON(configContent)
 
   if (!parsedJson) {

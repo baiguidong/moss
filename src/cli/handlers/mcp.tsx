@@ -153,8 +153,11 @@ export async function mcpRemoveHandler(name: string, options: {
 export async function mcpListHandler(): Promise<void> {
   logEvent('tengu_mcp_list', {});
   const {
-    servers: configs
+    servers: configs, errors
   } = await getAllMcpConfigs();
+  for (const error of errors) {
+    console.error(singleLine(`${error.file ?? '.mcp.json'}: ${error.message}`));
+  }
   if (Object.keys(configs).length === 0) {
     // biome-ignore lint/suspicious/noConsole:: intentional console output
     console.log('No MCP servers configured. Use `moss mcp add` to add a server.');
