@@ -1,6 +1,12 @@
 import { mkdir, readdir, readFile, writeFile } from 'fs/promises'
 import { join } from 'path'
-import { getSessionEngineDir, getSessionId } from '../bootstrap/state.js'
+import {
+  getIsNonInteractiveSession,
+  getOriginalCwd,
+  getSessionEngineDir,
+  getSessionId,
+} from '../bootstrap/state.js'
+import { getSessionRuntimeContext } from './sessionIdContext.js'
 import { logForDebugging } from './debug.js'
 import { getMossConfigHomeDir } from './envUtils.js'
 import { errorMessage, getErrnoCode } from './errors.js'
@@ -16,7 +22,13 @@ const sessionEnvScriptCache = new Map<
 >()
 
 export async function getSessionEnvDirPath(): Promise<string> {
-  const sessionEngineDir = getSessionEngineDir()
+  let sessionEngineDir = getSessionEngineDir()
+  // Print resumes set a transcript directory even for the default project.
+  // Its startup hooks already wrote to the config home's session-env folder.
+  if (sessionEngineDir && getIsNonInteractiveSession() && !getSessionRuntimeContext()) {
+    const { getProjectDir } = await import('./sessionStorage.js')
+    if (sessionEngineDir === getProjectDir(getOriginalCwd())) sessionEngineDir = null
+  }
   const sessionEnvDir = sessionEngineDir
     ? join(sessionEngineDir, getSessionId(), 'env')
     : join(getMossConfigHomeDir(), 'session-env', getSessionId())

@@ -376,6 +376,7 @@ export async function loadMessagesFromJsonlPath(path: string): Promise<{
 export async function loadConversationForResume(
   source: string | LogOption | undefined,
   sourceJsonlFile: string | undefined,
+  runResumeHooks?: (sessionId: UUID, fullPath?: string) => ReturnType<typeof processSessionStartHooks>,
 ): Promise<{
   incompleteHistory?: boolean
   messages: Message[]
@@ -457,7 +458,9 @@ export async function loadConversationForResume(
     messages = deserialized.messages
 
     // Process session start hooks for resume
-    const hookMessages = await processSessionStartHooks('resume', { sessionId })
+    const hookMessages = await (runResumeHooks && sessionId
+      ? runResumeHooks(sessionId, log?.fullPath)
+      : processSessionStartHooks('resume', { sessionId }))
 
     // Append hook messages to the conversation
     messages.push(...hookMessages)

@@ -188,6 +188,7 @@ import {
 import { createSyntheticOutputTool } from 'src/tools/SyntheticOutputTool/SyntheticOutputTool.js'
 import { parseSessionIdentifier } from 'src/utils/sessionUrl.js'
 import { captureSessionCost, restoreSessionCost } from './sessionCostState.js'
+import { withPrintResumeSession } from './printResume.js'
 import {
   cacheSessionCost,
   readSessionMetadataTail,
@@ -4104,6 +4105,10 @@ async function loadInitialMessages(
   },
 ): Promise<LoadInitialMessagesResult> {
   const persistSession = !isSessionPersistenceDisabled()
+  const runResumeHooks = (sessionId: UUID, fullPath?: string) =>
+    withPrintResumeSession(sessionId, fullPath ? dirname(fullPath) : null, () =>
+      processSessionStartHooks('resume', { sessionId }),
+    )
   // Handle continue in print mode
   if (options.continue) {
     try {
@@ -4112,6 +4117,7 @@ async function loadInitialMessages(
       const result = await loadConversationForResume(
         undefined /* sessionId */,
         undefined /* file path */,
+        options.forkSession ? undefined : runResumeHooks,
       )
       if (result) {
         // Match coordinator mode to the resumed session's mode
@@ -4243,6 +4249,7 @@ async function loadInitialMessages(
       const result = await loadConversationForResume(
         parsedSessionId.sessionId,
         parsedSessionId.jsonlFile || undefined,
+        options.forkSession ? undefined : runResumeHooks,
       )
 
       if (!result || result.messages.length === 0) {
