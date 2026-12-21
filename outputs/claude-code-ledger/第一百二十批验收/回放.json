@@ -5218,5 +5218,1929 @@
         ]
       }
     ]
+  },
+  "ccFailSdk": {
+    "evidence_id": "ev_93c611762527a7f7acc3893051506419c32c919ac61b9aefab47fbf4cc7f4c2b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireImageError",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 35948
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": false,
+            "reply": "[{\"type\":\"text\",\"text\":\"This tool call failed.\\n\"},{\"type\":\"text\",\"text\":\"WIRE_OK\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBASc",
+            "bytes": 36541
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+                }
+              }
+            ],
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": [
+          "text",
+          "text",
+          "image",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "This tool call failed.\n"
+          },
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          },
+          {
+            "type": "image",
+            "source": {
+              "type": "base64",
+              "media_type": "image/png",
+              "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+            }
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireTextFail",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 35948
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"WIRE_OK\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 36272
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "WIRE_OK",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "WIRE_OK\n\n<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireOnlyFail",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 35948
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": false,
+            "reply": "[{\"type\":\"text\",\"text\":\"This tool call failed.\\n\"},{\"type\":\"text\",\"text\":\"Unknown error\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AA",
+            "bytes": 36547
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "Unknown error"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+                }
+              }
+            ],
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": [
+          "text",
+          "text",
+          "image",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "This tool call failed.\n"
+          },
+          {
+            "type": "text",
+            "text": "Unknown error"
+          },
+          {
+            "type": "image",
+            "source": {
+              "type": "base64",
+              "media_type": "image/png",
+              "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+            }
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireMixFail",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 35948
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": false,
+            "reply": "[{\"type\":\"text\",\"text\":\"This tool call failed.\\n\"},{\"type\":\"text\",\"text\":\"WIRE_OK\\nEND\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQ",
+            "bytes": 36717
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK\nEND"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+                }
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+                }
+              }
+            ],
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": [
+          "text",
+          "text",
+          "image",
+          "image",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "This tool call failed.\n"
+          },
+          {
+            "type": "text",
+            "text": "WIRE_OK\nEND"
+          },
+          {
+            "type": "image",
+            "source": {
+              "type": "base64",
+              "media_type": "image/png",
+              "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+            }
+          },
+          {
+            "type": "image",
+            "source": {
+              "type": "base64",
+              "media_type": "image/png",
+              "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+            }
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireImage",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 35948
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\"}},{\"type\":\"text\",\"text\":\"{\\\"name\\\":\\\"STRUCTURED\\\"}\\n\"},{\"typ",
+            "bytes": 36494
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+                }
+              },
+              {
+                "type": "text",
+                "text": "{\"name\":\"STRUCTURED\"}"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "image",
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "image",
+            "source": {
+              "type": "base64",
+              "media_type": "image/png",
+              "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+            }
+          },
+          {
+            "type": "text",
+            "text": "{\"name\":\"STRUCTURED\"}\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "beforeFailSdk": {
+    "evidence_id": "ev_695f50fbf2900bc60dada7dc3131b941f1ba76753477aa3586fc86d0061bc0d6",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireImageError",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"WIRE_OK\"",
+            "bytes": 32606
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "WIRE_OK",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "WIRE_OK",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireTextFail",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"WIRE_OK\"",
+            "bytes": 32606
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "WIRE_OK",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "WIRE_OK",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireOnlyFail",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"Unknown error\"",
+            "bytes": 32612
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "Unknown error",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "Unknown error",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireMixFail",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"WIRE_OK\\nEND\"",
+            "bytes": 32611
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "WIRE_OK\nEND",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "WIRE_OK\nEND",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireImage",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"image\",\"source\":{\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":\"image/png\",\"type\":\"base64\"}},{\"type\":\"text\",\"text\":\"{\\\"name\\\":\\\"STRUCTURED\\\"}\"}]",
+            "bytes": 32804
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "image",
+                "source": {
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+                  "media_type": "image/png",
+                  "type": "base64"
+                }
+              },
+              {
+                "type": "text",
+                "text": "{\"name\":\"STRUCTURED\"}"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "image",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "image",
+            "source": {
+              "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+              "media_type": "image/png",
+              "type": "base64"
+            }
+          },
+          {
+            "type": "text",
+            "text": "{\"name\":\"STRUCTURED\"}"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "afterFailSdk": {
+    "evidence_id": "ev_6422609625bd9a1ff84680c56b9f59cd5460051b362b075d7d8cff966940f9a6",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireImageError",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": false,
+            "reply": "[{\"type\":\"text\",\"text\":\"This tool call failed.\\n\"},{\"type\":\"text\",\"text\":\"WIRE_OK\"},{\"type\":\"image\",\"source\":{\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":\"imag",
+            "bytes": 32853
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+                  "media_type": "image/png",
+                  "type": "base64"
+                }
+              }
+            ],
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": [
+          "text",
+          "text",
+          "image"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "This tool call failed.\n"
+          },
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          },
+          {
+            "type": "image",
+            "source": {
+              "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+              "media_type": "image/png",
+              "type": "base64"
+            }
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireTextFail",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"WIRE_OK\"",
+            "bytes": 32606
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "WIRE_OK",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "WIRE_OK",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireOnlyFail",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": false,
+            "reply": "[{\"type\":\"text\",\"text\":\"This tool call failed.\\n\"},{\"type\":\"text\",\"text\":\"Unknown error\"},{\"type\":\"image\",\"source\":{\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\"",
+            "bytes": 32859
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "Unknown error"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+                  "media_type": "image/png",
+                  "type": "base64"
+                }
+              }
+            ],
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": [
+          "text",
+          "text",
+          "image"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "This tool call failed.\n"
+          },
+          {
+            "type": "text",
+            "text": "Unknown error"
+          },
+          {
+            "type": "image",
+            "source": {
+              "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+              "media_type": "image/png",
+              "type": "base64"
+            }
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireMixFail",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": false,
+            "reply": "[{\"type\":\"text\",\"text\":\"This tool call failed.\\n\"},{\"type\":\"text\",\"text\":\"WIRE_OK\\nEND\"},{\"type\":\"image\",\"source\":{\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":",
+            "bytes": 33029
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK\nEND"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+                  "media_type": "image/png",
+                  "type": "base64"
+                }
+              },
+              {
+                "type": "image",
+                "source": {
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+                  "media_type": "image/png",
+                  "type": "base64"
+                }
+              }
+            ],
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": [
+          "text",
+          "text",
+          "image",
+          "image"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "This tool call failed.\n"
+          },
+          {
+            "type": "text",
+            "text": "WIRE_OK\nEND"
+          },
+          {
+            "type": "image",
+            "source": {
+              "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+              "media_type": "image/png",
+              "type": "base64"
+            }
+          },
+          {
+            "type": "image",
+            "source": {
+              "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+              "media_type": "image/png",
+              "type": "base64"
+            }
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "kind": "listWireImage",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "out": "DONE_115",
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 32374
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"image\",\"source\":{\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":\"image/png\",\"type\":\"base64\"}},{\"type\":\"text\",\"text\":\"{\\\"name\\\":\\\"STRUCTURED\\\"}\"}]",
+            "bytes": 32804
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "image",
+                "source": {
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+                  "media_type": "image/png",
+                  "type": "base64"
+                }
+              },
+              {
+                "type": "text",
+                "text": "{\"name\":\"STRUCTURED\"}"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "image",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "image",
+            "source": {
+              "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+              "media_type": "image/png",
+              "type": "base64"
+            }
+          },
+          {
+            "type": "text",
+            "text": "{\"name\":\"STRUCTURED\"}"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "uiBeforeFail": {
+    "cases": [
+      {
+        "kind": "listWireImageError",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 101554
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"WIRE_OK\"",
+            "bytes": 101786
+          }
+        ],
+        "fields": {},
+        "blocks": "string",
+        "modelContent": "WIRE_OK",
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "uiAfterFail": {
+    "cases": [
+      {
+        "kind": "listWireImageError",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 101554
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": false,
+            "reply": "[{\"type\":\"text\",\"text\":\"This tool call failed.\\n\"},{\"type\":\"text\",\"text\":\"WIRE_OK\"},{\"type\":\"image\",\"source\":{\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":\"imag",
+            "bytes": 102033
+          }
+        ],
+        "fields": {},
+        "blocks": [
+          "text",
+          "text",
+          "image"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "This tool call failed.\n"
+          },
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          },
+          {
+            "type": "image",
+            "source": {
+              "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+              "media_type": "image/png",
+              "type": "base64"
+            }
+          }
+        ],
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "kind": "listWireTextFail",
+        "turns": [],
+        "replies": [],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "bytes": 101554
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"WIRE_OK\"",
+            "bytes": 101786
+          }
+        ],
+        "fields": {},
+        "blocks": "string",
+        "modelContent": "WIRE_OK",
+        "ui": {
+          "mode": "bypassPermissions",
+          "actual": "bypassPermissions",
+          "visible": "DONE_115",
+          "prompted": false,
+          "action": null
+        },
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}",
+          "cancel"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
   }
 }
