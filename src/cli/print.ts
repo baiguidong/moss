@@ -4105,10 +4105,13 @@ async function loadInitialMessages(
   },
 ): Promise<LoadInitialMessagesResult> {
   const persistSession = !isSessionPersistenceDisabled()
-  const runResumeHooks = (sessionId: UUID, fullPath?: string) =>
-    withPrintResumeSession(sessionId, fullPath ? dirname(fullPath) : null, () =>
+  const runResumeHooks = (sessionId: UUID, fullPath?: string) => {
+    // A fork keeps the new session ID already selected by the CLI.
+    if (options.forkSession) return processSessionStartHooks('fork')
+    return withPrintResumeSession(sessionId, fullPath ? dirname(fullPath) : null, () =>
       processSessionStartHooks('resume', { sessionId }),
     )
+  }
   // Handle continue in print mode
   if (options.continue) {
     try {
@@ -4117,7 +4120,7 @@ async function loadInitialMessages(
       const result = await loadConversationForResume(
         undefined /* sessionId */,
         undefined /* file path */,
-        options.forkSession ? undefined : runResumeHooks,
+        runResumeHooks,
       )
       if (result) {
         // Match coordinator mode to the resumed session's mode
@@ -4249,7 +4252,7 @@ async function loadInitialMessages(
       const result = await loadConversationForResume(
         parsedSessionId.sessionId,
         parsedSessionId.jsonlFile || undefined,
-        options.forkSession ? undefined : runResumeHooks,
+        runResumeHooks,
       )
 
       if (!result || result.messages.length === 0) {

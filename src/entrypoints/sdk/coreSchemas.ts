@@ -481,7 +481,7 @@ export const SessionStartHookInputSchema = lazySchema(() =>
   BaseHookInputSchema().and(
     z.object({
       hook_event_name: z.literal('SessionStart'),
-      source: z.enum(['startup', 'resume', 'clear', 'compact']),
+      source: z.enum(['startup', 'resume', 'fork', 'clear', 'compact']),
       agent_type: z.string().optional(),
       model: z.string().optional(),
     }),

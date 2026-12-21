@@ -5,7 +5,18 @@ import { mkdtemp, rm } from 'fs/promises'
 import { tmpdir } from 'os'
 import { getSessionEngineDir, getSessionId } from '../bootstrap/state.js'
 import { asSessionId } from '../types/ids.js'
+import { SessionStartHookInputSchema } from '../entrypoints/sdk/coreSchemas.js'
 import { withPrintResumeSession } from './printResume.js'
+
+test('SessionStart accepts fork as a distinct source and rejects unknown sources', () => {
+  const input = {
+    session_id: randomUUID(), transcript_path: 'child.jsonl', cwd: '/project',
+    hook_event_name: 'SessionStart', source: 'fork',
+  } as const
+  const schema = SessionStartHookInputSchema()
+  expect(schema.parse(input)).toEqual(input)
+  expect(schema.safeParse({ ...input, source: 'unknown' }).success).toBe(false)
+})
 
 test('print resume keeps the startup environment for the default project only', async () => {
   const root = await mkdtemp(join(tmpdir(), 'moss-print-resume-'))
