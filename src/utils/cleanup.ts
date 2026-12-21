@@ -1,5 +1,6 @@
 import * as fs from 'fs/promises'
 import { join } from 'path'
+import { getSessionId } from '../bootstrap/state.js'
 import { logEvent } from '../services/analytics/index.js'
 import { CACHE_PATHS } from './cachePaths.js'
 import { logForDebugging } from './debug.js'
@@ -159,16 +160,29 @@ async function tryRmdir(dirPath: string, fsImpl: FsOperations): Promise<void> {
   }
 }
 
+async function readSessionDirectory(path: string, fsImpl: FsOperations, result: CleanupResult) {
+  try {
+    if (fsImpl.lstatSync(path).isDirectory()) return await fsImpl.readdir(path)
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') result.errors++
+  }
+  return undefined
+}
+
 export async function cleanupOldSessionFiles(): Promise<CleanupResult> {
+  return cleanupProjectSessions(getProjectsDir())
+}
+
+export async function cleanupProjectSessions(projectsDir: string): Promise<CleanupResult> {
   const cutoffDate = getCutoffDate()
   const result: CleanupResult = { messages: 0, errors: 0 }
-  const projectsDir = getProjectsDir()
   const fsImpl = getFsImplementation()
 
   let projectDirents
   try {
     projectDirents = await fsImpl.readdir(projectsDir)
-  } catch {
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') result.errors++
     return result
   }
 
@@ -185,6 +199,8 @@ export async function cleanupOldSessionFiles(): Promise<CleanupResult> {
       continue
     }
 
+    // Keep child transcripts for the entire sweep that expires their parent.
+    const parents = new Set(entries.map(entry => entry.name.toLowerCase()))
     for (const entry of entries) {
       if (entry.isFile()) {
         if (!entry.name.endsWith('.jsonl') && !entry.name.endsWith('.cast')) {
@@ -203,11 +219,24 @@ export async function cleanupOldSessionFiles(): Promise<CleanupResult> {
         if (isProjectStorageEntry(entry.name)) continue
         // Session directory — clean up tool-results/<toolDir>/* beneath it
         const sessionDir = join(projectDir, entry.name)
+        if (!parents.has(entry.name.toLowerCase() + '.jsonl') &&
+            entry.name !== getSessionId() &&
+            /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(entry.name)) {
+          const children = join(sessionDir, 'subagents')
+          const agents = await readSessionDirectory(children, fsImpl, result)
+          for (const agent of agents ?? []) {
+            if (!agent.isFile() || !/^agent-[\w-]+\.jsonl$/.test(agent.name)) continue
+            try {
+              if (await unlinkIfOld(join(children, agent.name), cutoffDate, fsImpl)) result.messages++
+            } catch {
+              result.errors++
+            }
+          }
+          if (agents) await tryRmdir(children, fsImpl)
+        }
         const toolResultsDir = join(sessionDir, TOOL_RESULTS_SUBDIR)
-        let toolDirs
-        try {
-          toolDirs = await fsImpl.readdir(toolResultsDir)
-        } catch {
+        const toolDirs = await readSessionDirectory(toolResultsDir, fsImpl, result)
+        if (!toolDirs) {
           // No tool-results dir — still try to remove an empty session dir
           await tryRmdir(sessionDir, fsImpl)
           continue
@@ -229,12 +258,8 @@ export async function cleanupOldSessionFiles(): Promise<CleanupResult> {
             }
           } else if (toolEntry.isDirectory()) {
             const toolDirPath = join(toolResultsDir, toolEntry.name)
-            let toolFiles
-            try {
-              toolFiles = await fsImpl.readdir(toolDirPath)
-            } catch {
-              continue
-            }
+            const toolFiles = await readSessionDirectory(toolDirPath, fsImpl, result)
+            if (!toolFiles) continue
             for (const tf of toolFiles) {
               if (!tf.isFile()) continue
               try {
