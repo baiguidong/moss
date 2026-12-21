@@ -1466,6 +1466,11 @@ export const SDKSystemMessageSchema = lazySchema(() =>
         status: z.string(),
       }),
     ),
+    mcp_server_errors: z.array(z.object({
+      name: z.string(),
+      type: z.string(),
+      message: z.string(),
+    })).optional(),
     model: z.string(),
     permissionMode: PermissionModeSchema(),
     slash_commands: z.array(z.string()),

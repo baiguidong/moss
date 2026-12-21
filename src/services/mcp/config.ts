@@ -984,6 +984,7 @@ export async function getAllMcpConfigs(
  * @returns Validated configuration with any errors
  */
 export function parseMcpConfig(params: {
+  skipInvalidServers?: boolean
   configObject: unknown
   expandVars: boolean
   scope: ConfigScope
@@ -995,28 +996,33 @@ export function parseMcpConfig(params: {
   const { configObject, expandVars, scope, filePath } = params
   const errors: ValidationError[] = []
   let document = configObject
-  if (scope === 'project' && configObject && typeof configObject === 'object' &&
+  if ((scope === 'project' || (scope === 'dynamic' && params.skipInvalidServers)) &&
+      configObject && typeof configObject === 'object' &&
       'mcpServers' in configObject && configObject.mcpServers &&
       typeof configObject.mcpServers === 'object' && !Array.isArray(configObject.mcpServers)) {
     const servers: Record<string, McpServerConfig> = Object.create(null)
     for (const [name, entry] of Object.entries(configObject.mcpServers)) {
-      const warn = (message: string) => errors.push({
+      const warn = (message: string, skipped?: 'invalid_config' | 'url_missing_type') => errors.push({
         ...(filePath && { file: filePath }),
         path: `mcpServers.${name}`,
         message: `MCP server "${name}": ${message}`,
-        mcpErrorMetadata: { scope, serverName: name, severity: 'warning' },
+        mcpErrorMetadata: { scope, serverName: name, severity: 'warning', skipped },
       })
       const result = McpServerConfigSchema().safeParse(entry)
       if (!result.success) {
         if (entry && typeof entry === 'object' && 'url' in entry && !('type' in entry)) {
-          warn('URL without a type. Add "type": "http" (or "sse" / "ws").')
+          warn('URL without a type. Add "type": "http" (or "sse" / "ws").', 'url_missing_type')
         } else {
-          warn('Skipped invalid configuration. Check command, args and transport type.')
+          warn(describeMcpConfigError(entry), 'invalid_config')
         }
         continue
       }
       const server = result.data
       if (server.type === 'sdk') {
+        if (scope === 'dynamic') {
+          servers[name] = server
+          continue
+        }
         warn('Skipped type "sdk". Only an SDK host can register an in-process server.')
         continue
       }
@@ -1107,6 +1113,7 @@ export function parseMcpConfig(params: {
  * @returns Validated configuration with any errors
  */
 export function parseMcpConfigFromFilePath(params: {
+  skipInvalidServers?: boolean
   filePath: string
   expandVars: boolean
   scope: ConfigScope
@@ -1217,7 +1224,7 @@ export function parseMcpConfigFromFilePath(params: {
 
   return {
     present: true,
-    ...parseMcpConfig({ configObject: parsedJson, expandVars, scope, filePath }),
+    ...parseMcpConfig({ configObject: parsedJson, expandVars, scope, filePath, skipInvalidServers: params.skipInvalidServers }),
   }
 }
 

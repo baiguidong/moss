@@ -882,6 +882,7 @@ async function run(): Promise<CommanderCommand> {
     setSessionBypassPermissionsMode(permissionMode === 'bypassPermissions');
     // Parse the MCP config files/strings if provided
     let dynamicMcpConfig: Record<string, ScopedMcpServerConfig> = {};
+    const mcpServerErrors: Array<{ name: string; type: string; message: string }> = [];
     if (mcpConfig && mcpConfig.length > 0) {
       // Process mcpConfig array
       const processedConfigs = mcpConfig.map(config => config.trim()).filter(config => config.length > 0);
@@ -897,31 +898,37 @@ async function run(): Promise<CommanderCommand> {
           const result = parseMcpConfig({
             configObject: parsedJson,
             filePath: 'command line',
+            skipInvalidServers: true,
             expandVars: true,
             scope: 'dynamic'
           });
           if (result.config) {
             configs = result.config.mcpServers;
-          } else {
-            errors = result.errors;
           }
+          errors = result.errors;
         } else {
           // Try as file path
           const configPath = resolve(configItem);
           const result = parseMcpConfigFromFilePath({
             filePath: configPath,
+            skipInvalidServers: true,
             expandVars: true,
             scope: 'dynamic'
           });
           if (result.config) {
             configs = result.config.mcpServers;
-          } else {
-            errors = result.errors;
           }
+          errors = result.errors;
         }
-        if (errors.length > 0) {
+        if (!configs) {
           allErrors.push(...errors);
-        } else if (configs) {
+        } else {
+          for (const error of errors) {
+            const meta = error.mcpErrorMetadata;
+            if (meta?.skipped && meta.serverName !== undefined) {
+              mcpServerErrors.push({ name: meta.serverName, type: meta.skipped, message: error.message });
+            }
+          }
           // Merge configs, later ones override earlier ones
           allConfigs = {
             ...allConfigs,
@@ -967,6 +974,11 @@ async function run(): Promise<CommanderCommand> {
           ...dynamicMcpConfig,
           ...allowed
         };
+      }
+      if (outputFormat !== 'stream-json') {
+        for (const error of mcpServerErrors) {
+          process.stderr.write(`Warning: skipped ${error.message.replace(/[\x00-\x1f\x7f-\x9f]/g, ' ')}\n`);
+        }
       }
     }
 
@@ -1717,6 +1729,7 @@ async function run(): Promise<CommanderCommand> {
         resume: options.resume,
         verbose: verbose,
         outputFormat: outputFormat,
+        mcpServerErrors,
         jsonSchema,
         permissionPromptToolName: options.permissionPromptTool,
         allowedTools,

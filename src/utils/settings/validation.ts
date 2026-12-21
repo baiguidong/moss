@@ -70,6 +70,7 @@ export type ValidationError = {
     scope: ConfigScope
     /** The server name if error is specific to a server */
     serverName?: string
+    skipped?: 'invalid_config' | 'url_missing_type'
     /** Severity of the error */
     severity?: 'fatal' | 'warning'
   }

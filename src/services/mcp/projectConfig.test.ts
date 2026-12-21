@@ -10,6 +10,16 @@ test('configuration errors identify fields without repeating values', () => {
 })
 import { expandEnvVarsInString } from './envExpansion.js'
 
+test('explicit CLI config keeps SDK servers and reports invalid siblings', () => {
+  const options = { scope: 'dynamic' as const, expandVars: true, configObject: { mcpServers: {
+    valid: { type: 'sdk', name: 'valid' }, missing: { url: 'https://example.test' }, invalid: { command: 123 },
+  } } }
+  expect(parseMcpConfig(options).config).toBeNull()
+  const result = parseMcpConfig({ ...options, skipInvalidServers: true })
+  expect(Object.keys(result.config!.mcpServers)).toEqual(['valid'])
+  expect(result.errors.map(e => e.mcpErrorMetadata?.skipped)).toEqual(['url_missing_type', 'invalid_config'])
+})
+
 test('shell parameter operators survive MCP expansion without missing-variable warnings', () => {
   const shell = '${name%pattern} ${var#pattern}'
   expect(expandEnvVarsInString(shell)).toEqual({ expanded: shell, missingVars: [] })

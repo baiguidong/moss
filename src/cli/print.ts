@@ -449,6 +449,7 @@ export async function runHeadless(
     resumeSessionAt: string | undefined
     verbose: boolean | undefined
     outputFormat: string | undefined
+    mcpServerErrors?: Array<{ name: string; type: string; message: string }>
     jsonSchema: Record<string, unknown> | undefined
     permissionPromptToolName: string | undefined
     allowedTools: string[] | undefined
@@ -828,6 +829,9 @@ export async function runHeadless(
     options,
     turnInterruptionState,
   )) {
+    if (message.type === 'system' && message.subtype === 'init' && options.mcpServerErrors?.length) {
+      message.mcp_server_errors = options.mcpServerErrors
+    }
     if (transformToStreamlined) {
       // Streamlined mode: transform messages and stream immediately
       const transformed = transformToStreamlined(message)
