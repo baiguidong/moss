@@ -36,6 +36,12 @@ export type ShellPermissionRule =
       pattern: string
     }
 
+// Bash prefix and wildcard rules ignore extra horizontal whitespace.
+// Never collapse newlines, which can separate commands.
+export function normalizeBashSpacing(value: string): string {
+  return value.replace(/[ \t]{2,}|\t/g, ' ')
+}
+
 /**
  * Extract prefix from legacy :* syntax (e.g., "npm:*" -> "npm")
  * This is maintained for backwards compatibility.

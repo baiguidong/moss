@@ -3,6 +3,7 @@ import { parseForSecurityFromAst } from '../bash/ast.js'
 import { PARSE_ABORTED, parseCommandRaw, type Node } from '../bash/parser.js'
 import {
   matchWildcardPattern,
+  normalizeBashSpacing,
   permissionRuleExtractPrefix,
 } from '../permissions/shellRuleMatching.js'
 
@@ -51,6 +52,7 @@ function collectNames(node: Node, names: string[], depth = 0): boolean {
 }
 
 function matches(pattern: string, commands: string[], namesOnly: boolean) {
+  pattern = normalizeBashSpacing(pattern)
   const prefix = permissionRuleExtractPrefix(pattern)
   if (namesOnly && (prefix !== null ? /\s/.test(prefix) : !/^[\w./+-]+ ?\*$/.test(pattern))) {
     return true
@@ -86,7 +88,8 @@ export async function prepareBashHookMatcher(command: string) {
     const commands = parsed.commands.flatMap(({ argv }) =>
       argv[0] === 'xargs' ? [argv.join(' '), argv.slice(1).join(' ')] : [argv.join(' ')],
     )
-    return (pattern: string) => matches(pattern, commands, false)
+    const normalized = commands.map(normalizeBashSpacing)
+    return (pattern: string) => matches(pattern, normalized, false)
   }
 
   if (parsed.kind === 'too-complex' &&

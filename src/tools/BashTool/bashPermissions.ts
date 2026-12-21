@@ -41,6 +41,7 @@ import {
   parsePermissionRule,
   type ShellPermissionRule,
   matchWildcardPattern as sharedMatchWildcardPattern,
+  normalizeBashSpacing,
   permissionRuleExtractPrefix as sharedPermissionRuleExtractPrefix,
   suggestionForExactCommand as sharedSuggestionForExactCommand,
   suggestionForPrefix as sharedSuggestionForPrefix,
@@ -652,14 +653,17 @@ function filterRulesByContentsMatchingInput(
   // Strip output redirections for permission matching
   // This allows rules like Bash(python:*) to match "python script.py > output.txt"
   // Security validation of redirection targets happens separately in checkPathConstraints
-  const commandWithoutRedirections =
-    extractOutputRedirections(command).commandWithoutRedirections
+  const { commandWithoutRedirections, redirections, hasDangerousRedirection } =
+    extractOutputRedirections(command)
 
   // For exact matching, try both the original command (to preserve quotes)
   // and the command without redirections (to allow rules without redirections to match)
-  // For prefix matching, only use the command without redirections
+  // Rebuilding argv can change quote style. Keep the original candidate for
+  // horizontal whitespace matching when there is no redirect to remove.
+  const preserveSpacing =
+    /  |\t/.test(command) && !redirections.length && !hasDangerousRedirection
   const commandsForMatching =
-    matchMode === 'exact'
+    matchMode === 'exact' || preserveSpacing
       ? [command, commandWithoutRedirections]
       : [commandWithoutRedirections]
 
@@ -733,6 +737,11 @@ function filterRulesByContentsMatchingInput(
   return Array.from(rules.entries())
     .filter(([ruleContent]) => {
       const bashRule = bashPermissionRule(ruleContent)
+      if (bashRule.type === 'prefix') {
+        bashRule.prefix = normalizeBashSpacing(bashRule.prefix)
+      } else if (bashRule.type === 'wildcard') {
+        bashRule.pattern = normalizeBashSpacing(bashRule.pattern)
+      }
 
       return commandsToTry.some(cmdToMatch => {
         switch (bashRule.type) {
@@ -760,6 +769,7 @@ function filterRulesByContentsMatchingInput(
                 if (isCompoundCommand.get(cmdToMatch)) {
                   return false
                 }
+                cmdToMatch = normalizeBashSpacing(cmdToMatch)
                 // Ensure word boundary: prefix must be followed by space or end of string
                 // This prevents "ls:*" from matching "lsof" or "lsattr"
                 if (cmdToMatch === bashRule.prefix) {
@@ -796,7 +806,10 @@ function filterRulesByContentsMatchingInput(
               return false
             }
             // In prefix mode (after splitting), wildcards can safely match subcommands
-            return matchWildcardPattern(bashRule.pattern, cmdToMatch)
+            return matchWildcardPattern(
+              bashRule.pattern,
+              normalizeBashSpacing(cmdToMatch),
+            )
         }
       })
     })
