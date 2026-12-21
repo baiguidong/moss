@@ -2,16 +2,49 @@ import { expect, test } from 'bun:test'
 import { LiveToolCatalog } from './liveToolCatalog'
 const tool = (name: string, type = 'string') => ({ name, inputSchema: { type: 'object', properties: { value: { type } } } })
 
-test('complete pagination commits atomically; failure keeps old schema and revision marked stale', async () => {
-  let fail = false, round = 0, commits = 0
+test('a transient failure on a later page restarts the whole walk', async () => {
+  const calls: (string | undefined)[] = []
   const catalog = new LiveToolCatalog({ page: async cursor => {
-    if (cursor && fail) throw new Error('second page failed')
+    calls.push(cursor)
+    if (!cursor) return { tools: [tool('head' + calls.length)], nextCursor: 'next' }
+    if (calls.length === 2) throw new Error('transient')
+    return { tools: [tool('tail')] }
+  } })
+  expect((await catalog.refresh()).tools.map(t => t.name)).toEqual(['head3', 'tail'])
+  expect(calls).toEqual([undefined, 'next', undefined, 'next'])
+})
+
+test('permanent discovery errors and cancellation do not retry', async () => {
+  for (const code of [-32601, -32602, -32600, -32001, 401, 403]) {
+    let calls = 0
+    const error = Object.assign(new Error('permanent'), { code })
+    const catalog = new LiveToolCatalog({ page: async () => { calls++; throw error } })
+    await expect(catalog.refresh()).rejects.toBe(error)
+    expect(calls).toBe(1)
+  }
+  const owner = new AbortController()
+  let calls = 0
+  const catalog = new LiveToolCatalog({ signal: owner.signal, page: async () => {
+    calls++
+    throw new Error('transient')
+  } })
+  const pending = catalog.refresh()
+  setTimeout(() => owner.abort(), 10)
+  await expect(pending).rejects.toMatchObject({ name: 'AbortError' })
+  expect(calls).toBe(1)
+})
+
+test('complete pagination commits atomically; failure keeps old schema and revision marked stale', async () => {
+  let fail = false, round = 0, commits = 0, attempts = 0
+  const catalog = new LiveToolCatalog({ page: async cursor => {
+    if (cursor && fail) { attempts++; throw new Error('second page failed') }
     return cursor ? { tools: [tool('second')] } : { tools: [tool('first', round ? 'number' : 'string')], nextCursor: '2' }
   }, committed: () => { commits++ } })
   expect((await catalog.refresh()).tools).toHaveLength(2)
   const old = catalog.snapshot
   round++; fail = true
   await expect(catalog.refresh()).rejects.toThrow('second page failed')
+  expect(attempts).toBe(4)
   expect(catalog.snapshot).toBe(old); expect(commits).toBe(1); expect(catalog.state().stale).toBe(true)
   fail = false; await catalog.refresh()
   expect(catalog.snapshot!.revision).not.toBe(old!.revision)

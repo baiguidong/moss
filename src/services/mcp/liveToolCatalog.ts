@@ -1,5 +1,19 @@
 import { createHash } from 'node:crypto'
+import { setTimeout as delay } from 'node:timers/promises'
+import { UnauthorizedError } from '@modelcontextprotocol/sdk/client/auth.js'
 import { ListToolsResultSchema, type ListToolsResult } from '@modelcontextprotocol/sdk/types.js'
+
+const retryDelays = [250, 500, 1000]
+
+function canRetryDiscovery(error: unknown): boolean {
+  if (error instanceof UnauthorizedError) return false
+  if (!(error instanceof Error)) return false
+  if (error.name === 'AbortError' || error.name === 'TimeoutError') return false
+  const code = 'code' in error ? error.code : undefined
+  if (typeof code === 'number' && [-32600, -32601, -32602, -32001].includes(code)) return false
+  const status = 'status' in error ? error.status : code
+  return !(typeof status === 'number' && status >= 400 && status < 500)
+}
 
 export const catalogRevision = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex')
 export type CatalogState = { revision?: string; checkedAt?: number; stale: boolean; error?: string }
@@ -37,15 +51,27 @@ export class LiveToolCatalog {
     const timeout = AbortSignal.timeout(this.options.timeoutMs ?? 20_000)
     const signal = this.options.signal ? AbortSignal.any([this.options.signal, timeout]) : timeout
     try {
-      let pages = 0
-      for (;;) {
+      let pages = 0, retries = 0
+      walk: for (;;) {
         const generation = this.generation
         const tools: ListToolsResult['tools'] = [], cursors = new Set<string>(), names = new Set<string>()
         let cursor: string | undefined, bytes = 0
         for (;;) {
           signal.throwIfAborted(); this.options.assertOpen?.()
           if (pages++ >= 100) throw new Error('MCP tool catalog exceeded 100 pages')
-          const result = ListToolsResultSchema.parse(await this.options.page(cursor, signal))
+          let result: ListToolsResult
+          try {
+            result = ListToolsResultSchema.parse(await this.options.page(cursor, signal))
+          } catch (error) {
+            signal.throwIfAborted()
+            this.options.assertOpen?.()
+            const wait = retryDelays[retries]
+            if (wait === undefined || !canRetryDiscovery(error)) throw error
+            retries++
+            await delay(wait, undefined, { signal })
+            // Cursors can expire. Restart without publishing any partial pages.
+            continue walk
+          }
           // A notification during pagination invalidates the entire candidate.
           // Retry within the same deadline/page budget and keep the old snapshot.
           if (generation !== this.generation) break
