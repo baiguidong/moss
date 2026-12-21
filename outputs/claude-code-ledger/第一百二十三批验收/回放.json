@@ -1,0 +1,3005 @@
+{
+  "ccAdd": {
+    "evidence_id": "ev_d8b29a9bcfddb985bc6a3a0454dc7748de0b7547dd7cd201ad61261efefc9866",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "Help",
+        "args": [
+          "add",
+          "--help"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 962,
+        "out": "Usage: claude mcp add [options] <name> <commandOrUrl> [args...]\n\nAdd an MCP server to Claude Code.\n\nExamples:\n  # Add HTTP server:\n  claude mcp add --transport http sentry https://mcp.sentry.dev/mcp\n\n  # Add HTTP server with headers:\n  claude mcp add --transport http corridor https://app.corridor.dev/api/mcp --header \"Authorization: Bearer ...\"\n\n  # Add stdio server with environment variables:\n  claude mcp add my-server -e API_KEY=xxx -- node ./my-server.js\n\n  # Add stdio server with subprocess flags:\n  claude mcp add my-server -- my-command --some-flag arg1\n\n  # Add HTTP server as a claude.ai connector:\n  claude mcp add --web notion https://mcp.notion.com/mcp\n\nOptions:\n  --callback-port <port>       Fixed port for OAuth callback (for servers\n                               requiring pre-registered redirect URIs)\n  --client-id <clientId>       OAuth client ID for HTTP/SSE servers\n  --client-secret              Prompt for OAuth client secret (or set\n                               MCP_CLIENT_SECRET env var)\n  -e, --env <env...>           Set environment variables (e.g. -e KEY=value)\n  -H, --header <header...>     Set headers for HTTP/SSE servers, repeat for more\n                               (e.g. -H \"X-Api-Key: abc123\")\n  -h, --help                   Display help for command\n  -s, --scope <scope>          Configuration scope (local, user, or project)\n                               (default: \"local\")\n  -t, --transport <transport>  Transport type (stdio, sse, http). Defaults to\n                               stdio.\n  --web                        Add the server to claude.ai as a connector, not\n                               to your Claude Code config (needs a claude.ai\n                               sign-in on a paid plan)\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Plain",
+        "args": [
+          "add",
+          "demo",
+          "node",
+          "arg"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 178,
+        "out": "Added stdio MCP server demo with command: node arg to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "node",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "node",
+          "args": [
+            "arg"
+          ],
+          "env": {}
+        }
+      },
+      {
+        "kind": "Params",
+        "args": [
+          "add",
+          "demo",
+          "--",
+          "node",
+          "-e",
+          "abc def",
+          "--scope",
+          "user"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 80,
+        "out": "Added stdio MCP server demo with command: node -e abc def --scope user to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "node",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "node",
+          "args": [
+            "-e",
+            "abc def",
+            "--scope",
+            "user"
+          ],
+          "env": {}
+        }
+      },
+      {
+        "kind": "Url",
+        "args": [
+          "add",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 92,
+        "out": "Added stdio MCP server demo with command: http://127.0.0.1:1/mcp to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "\nWarning: The command \"http://127.0.0.1:1/mcp\" looks like a URL, but is treated as a stdio server because --transport wasn't set.\nIf this is an HTTP server, use: claude mcp add --transport http demo http://127.0.0.1:1/mcp\nIf this is an SSE server, use: claude mcp add --transport sse demo http://127.0.0.1:1/mcp\n",
+        "keep": "keep",
+        "demo": "http://127.0.0.1:1/mcp",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "http://127.0.0.1:1/mcp",
+          "args": [],
+          "env": {}
+        }
+      },
+      {
+        "kind": "Http",
+        "args": [
+          "add",
+          "--transport",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 90,
+        "out": "Added HTTP MCP server demo with URL: http://127.0.0.1:1/mcp to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "http",
+          "url": "http://127.0.0.1:1/mcp"
+        }
+      },
+      {
+        "kind": "Sse",
+        "args": [
+          "add",
+          "-t",
+          "sse",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 75,
+        "out": "Added SSE MCP server demo with URL: http://127.0.0.1:1/mcp to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "sse",
+          "url": "http://127.0.0.1:1/mcp"
+        }
+      },
+      {
+        "kind": "Invalid",
+        "args": [
+          "add",
+          "-t",
+          "ws",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 75,
+        "out": "",
+        "err": "Invalid transport type: ws. Must be one of: stdio, sse, http (or streamable-http)\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Env",
+        "args": [
+          "add",
+          "-e",
+          "FOO=a=b",
+          "-e",
+          "BAR=",
+          "demo",
+          "--",
+          "cmd",
+          "test"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 74,
+        "out": "",
+        "err": "Invalid environment variable format: demo, environment variables should be added as: -e KEY1=value1 -e KEY2=value2\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "EnvBad",
+        "args": [
+          "add",
+          "-e",
+          "NOEQ",
+          "demo",
+          "cmd"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 46,
+        "out": "",
+        "err": "error: missing required argument 'name'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Header",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "-H",
+          "X-Flag: a:b",
+          "-H",
+          "X-Test: xyz",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 44,
+        "out": "",
+        "err": "error: missing required argument 'name'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "HeaderBad",
+        "args": [
+          "add",
+          "-t",
+          "sse",
+          "-H",
+          "bad",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 43,
+        "out": "",
+        "err": "error: missing required argument 'name'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "HeaderStdio",
+        "args": [
+          "add",
+          "-H",
+          "X-Flag: yes",
+          "demo",
+          "node"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 46,
+        "out": "",
+        "err": "error: missing required argument 'name'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "HttpArgs",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "ignored"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 75,
+        "out": "Added HTTP MCP server demo with URL: http://127.0.0.1:1/mcp to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "http",
+          "url": "http://127.0.0.1:1/mcp"
+        }
+      },
+      {
+        "kind": "HttpEnv",
+        "args": [
+          "add",
+          "-e",
+          "F=1",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 74,
+        "out": "Added HTTP MCP server demo with URL: http://127.0.0.1:1/mcp to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "http",
+          "url": "http://127.0.0.1:1/mcp"
+        }
+      },
+      {
+        "kind": "HttpBad",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "cmd"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 75,
+        "out": "Added HTTP MCP server demo with URL: cmd to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "http",
+          "url": "cmd"
+        }
+      },
+      {
+        "kind": "Missing",
+        "args": [
+          "add",
+          "demo"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 44,
+        "out": "",
+        "err": "error: missing required argument 'commandOrUrl'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Project",
+        "args": [
+          "add",
+          "-s",
+          "project",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 79,
+        "out": "Added stdio MCP server demo with command: test to project config\nFile modified: <tmp>/work/.mcp.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "project": {
+          "mcpServers": {
+            "demo": {
+              "type": "stdio",
+              "command": "test",
+              "args": [],
+              "env": {}
+            }
+          }
+        }
+      },
+      {
+        "kind": "UserCmd",
+        "args": [
+          "add",
+          "-s",
+          "user",
+          "demo",
+          "--",
+          "node",
+          "foo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 75,
+        "out": "Added stdio MCP server demo with command: node foo to user config\nFile modified: <tmp>/config/.claude.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "node",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "node",
+          "args": [
+            "foo"
+          ],
+          "env": {}
+        }
+      },
+      {
+        "kind": "After",
+        "args": [
+          "add",
+          "demo",
+          "node",
+          "--verbose"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 50,
+        "out": "",
+        "err": "error: unknown option '--verbose'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Duplicate",
+        "args": [
+          "add",
+          "keep",
+          "cmd"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 74,
+        "out": "",
+        "err": "MCP server keep already exists in local config\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Stdio",
+        "args": [
+          "add",
+          "-t",
+          "stdio",
+          "demo",
+          "--",
+          "cmd"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 70,
+        "out": "Added stdio MCP server demo with command: cmd to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "cmd",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "cmd",
+          "args": [],
+          "env": {}
+        }
+      },
+      {
+        "kind": "Tail",
+        "args": [
+          "add",
+          "demo",
+          "-e",
+          "KEY=1",
+          "--",
+          "node",
+          "foo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 73,
+        "out": "Added stdio MCP server demo with command: node foo to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "node",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "node",
+          "args": [
+            "foo"
+          ],
+          "env": {
+            "KEY": "1"
+          }
+        }
+      },
+      {
+        "kind": "Oauth",
+        "args": [
+          "add",
+          "--client-id",
+          "abc",
+          "--callback-port",
+          "8080",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 76,
+        "out": "Added HTTP MCP server demo with URL: http://127.0.0.1:1/mcp to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "http",
+          "url": "http://127.0.0.1:1/mcp",
+          "oauth": {
+            "clientId": "abc",
+            "callbackPort": 8080
+          }
+        }
+      }
+    ]
+  },
+  "ccOpt": {
+    "evidence_id": "ev_2fff8b30810b57d1d812131b719a67d8b57b594b56533ecf482cf51e3b5dc677",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "Key",
+        "args": [
+          "add",
+          "demo",
+          "-e",
+          "FOO=a=b",
+          "-e",
+          "BAR=",
+          "--",
+          "node"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1022,
+        "out": "Added stdio MCP server demo with command: node to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "node",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "node",
+          "args": [],
+          "env": {
+            "FOO": "a=b",
+            "BAR": ""
+          }
+        }
+      },
+      {
+        "kind": "Keys",
+        "args": [
+          "add",
+          "demo",
+          "-e",
+          "A=1",
+          "B=2",
+          "A=3",
+          "--",
+          "node"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 71,
+        "out": "Added stdio MCP server demo with command: node to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "node",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "node",
+          "args": [],
+          "env": {
+            "A": "3",
+            "B": "2"
+          }
+        }
+      },
+      {
+        "kind": "BadKey",
+        "args": [
+          "add",
+          "demo",
+          "-e",
+          "bad",
+          "--",
+          "node"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 77,
+        "out": "",
+        "err": "Invalid environment variable format: bad, environment variables should be added as: -e KEY1=value1 -e KEY2=value2\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "EmptyKey",
+        "args": [
+          "add",
+          "demo",
+          "-e",
+          "=bad",
+          "--",
+          "node"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 70,
+        "out": "",
+        "err": "Invalid environment variable format: =bad, environment variables should be added as: -e KEY1=value1 -e KEY2=value2\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Hdr",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "-H",
+          "X: a:b",
+          "-H",
+          "Y: yes"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 97,
+        "out": "Added HTTP MCP server demo with URL: http://127.0.0.1:1/mcp to local config\nHeaders: {\n  \"X\": \"a:b\",\n  \"Y\": \"yes\"\n}\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "http",
+          "url": "http://127.0.0.1:1/mcp",
+          "headers": {
+            "X": "a:b",
+            "Y": "yes"
+          }
+        }
+      },
+      {
+        "kind": "Hdrs",
+        "args": [
+          "add",
+          "-t",
+          "sse",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "-H",
+          "Y: first",
+          "Y: last",
+          "A:b"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 83,
+        "out": "Added SSE MCP server demo with URL: http://127.0.0.1:1/mcp to local config\nHeaders: {\n  \"Y\": \"last\",\n  \"A\": \"b\"\n}\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "sse",
+          "url": "http://127.0.0.1:1/mcp",
+          "headers": {
+            "Y": "last",
+            "A": "b"
+          }
+        }
+      },
+      {
+        "kind": "BadHdr",
+        "args": [
+          "add",
+          "-t",
+          "sse",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "-H",
+          "NOT_HDR"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 71,
+        "out": "",
+        "err": "Invalid header format: \"NOT_HDR\". Expected format: \"Header-Name: value\"\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "StdioHdr",
+        "args": [
+          "add",
+          "demo",
+          "node",
+          "-H",
+          "X: yes"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 71,
+        "out": "Added stdio MCP server demo with command: node to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "node",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "node",
+          "args": [],
+          "env": {}
+        }
+      },
+      {
+        "kind": "Stream",
+        "args": [
+          "add",
+          "-t",
+          "streamable-http",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 76,
+        "out": "Added HTTP MCP server demo with URL: http://127.0.0.1:1/mcp to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "http",
+          "url": "http://127.0.0.1:1/mcp"
+        }
+      },
+      {
+        "kind": "Upper",
+        "args": [
+          "add",
+          "-t",
+          "HTTP",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 72,
+        "out": "",
+        "err": "Invalid transport type: HTTP. Must be one of: stdio, sse, http (or streamable-http)\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Port",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "--callback-port",
+          "1234"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 79,
+        "out": "Added HTTP MCP server demo with URL: http://127.0.0.1:1/mcp to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "http",
+          "url": "http://127.0.0.1:1/mcp",
+          "oauth": {
+            "callbackPort": 1234
+          }
+        }
+      },
+      {
+        "kind": "High",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "--callback-port",
+          "65536"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 76,
+        "out": "",
+        "err": "Error: --callback-port must be a whole number from 1 to 65535\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Zero",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "--callback-port",
+          "0"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 69,
+        "out": "",
+        "err": "Error: --callback-port must be a whole number from 1 to 65535\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "PortBad",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "--callback-port",
+          "12a"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 75,
+        "out": "Added HTTP MCP server demo with URL: http://127.0.0.1:1/mcp to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "http",
+          "url": "http://127.0.0.1:1/mcp",
+          "oauth": {
+            "callbackPort": 12
+          }
+        }
+      },
+      {
+        "kind": "Client",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "--client-id",
+          "abc"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 75,
+        "out": "Added HTTP MCP server demo with URL: http://127.0.0.1:1/mcp to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "http",
+          "url": "http://127.0.0.1:1/mcp",
+          "oauth": {
+            "clientId": "abc"
+          }
+        }
+      },
+      {
+        "kind": "LocalId",
+        "args": [
+          "add",
+          "demo",
+          "node",
+          "--client-id",
+          "abc"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 73,
+        "out": "Added stdio MCP server demo with command: node to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "Warning: --client-id, --client-secret, --callback-port, and --xaa only work with HTTP/SSE servers and are ignored for stdio.\n",
+        "keep": "keep",
+        "demo": "node",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "node",
+          "args": [],
+          "env": {}
+        }
+      },
+      {
+        "kind": "BadScope",
+        "args": [
+          "add",
+          "-s",
+          "wrong",
+          "demo",
+          "--",
+          "cmd"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 73,
+        "out": "",
+        "err": "Invalid scope: wrong. Must be one of: local, user, project, dynamic, enterprise, claudeai, managed, agent\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      }
+    ]
+  },
+  "oldAdd": {
+    "evidence_id": "ev_7f5719f314bfd7bbcc990dd93dab11c287ceb3ff133f92a3d2ed912a05a29121",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "Help",
+        "args": [
+          "add",
+          "--help"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 474,
+        "out": "Usage: moss mcp [options] [command]\n\nConfigure and manage MCP servers\n\nOptions:\n  -h, --help                        Display help for command\n\nCommands:\n  add-json [options] <name> <json>  Add an MCP server from JSON. Use - to read\n                                    stdin outside a session.\n  get <name>                        Get details about an MCP server. Note: The\n                                    workspace trust dialog is skipped and stdio\n                                    servers from .mcp.json are spawned for\n                                    health checks. Only use this command in\n                                    directories you trust.\n  help [command]                    display help for command\n  list                              List configured MCP servers. Note: The\n                                    workspace trust dialog is skipped and stdio\n                                    servers from .mcp.json are spawned for\n                                    health checks. Only use this command in\n                                    directories you trust.\n  remove [options] <name>           Remove an MCP server\n  reset-project-choices             Reset all approved and rejected\n                                    project-scoped (.mcp.json) servers within\n                                    this project\n  serve [options]                   Start the Moss MCP server\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Plain",
+        "args": [
+          "add",
+          "demo",
+          "node",
+          "arg"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 442,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Params",
+        "args": [
+          "add",
+          "demo",
+          "--",
+          "node",
+          "-e",
+          "abc def",
+          "--scope",
+          "user"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 457,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Url",
+        "args": [
+          "add",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 464,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Http",
+        "args": [
+          "add",
+          "--transport",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 469,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Sse",
+        "args": [
+          "add",
+          "-t",
+          "sse",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 444,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Invalid",
+        "args": [
+          "add",
+          "-t",
+          "ws",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 405,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Env",
+        "args": [
+          "add",
+          "-e",
+          "FOO=a=b",
+          "-e",
+          "BAR=",
+          "demo",
+          "--",
+          "cmd",
+          "test"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 399,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "EnvBad",
+        "args": [
+          "add",
+          "-e",
+          "NOEQ",
+          "demo",
+          "cmd"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 397,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Header",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "-H",
+          "X-Flag: a:b",
+          "-H",
+          "X-Test: xyz",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 403,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "HeaderBad",
+        "args": [
+          "add",
+          "-t",
+          "sse",
+          "-H",
+          "bad",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 406,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "HeaderStdio",
+        "args": [
+          "add",
+          "-H",
+          "X-Flag: yes",
+          "demo",
+          "node"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 401,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "HttpArgs",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "ignored"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 399,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "HttpEnv",
+        "args": [
+          "add",
+          "-e",
+          "F=1",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 398,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "HttpBad",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "cmd"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 404,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Missing",
+        "args": [
+          "add",
+          "demo"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 400,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Project",
+        "args": [
+          "add",
+          "-s",
+          "project",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 403,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "UserCmd",
+        "args": [
+          "add",
+          "-s",
+          "user",
+          "demo",
+          "--",
+          "node",
+          "foo"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 402,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "After",
+        "args": [
+          "add",
+          "demo",
+          "node",
+          "--verbose"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 397,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Duplicate",
+        "args": [
+          "add",
+          "keep",
+          "cmd"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 397,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Stdio",
+        "args": [
+          "add",
+          "-t",
+          "stdio",
+          "demo",
+          "--",
+          "cmd"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 407,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Tail",
+        "args": [
+          "add",
+          "demo",
+          "-e",
+          "KEY=1",
+          "--",
+          "node",
+          "foo"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 403,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Oauth",
+        "args": [
+          "add",
+          "--client-id",
+          "abc",
+          "--callback-port",
+          "8080",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 398,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      }
+    ]
+  },
+  "oldOpt": {
+    "evidence_id": "ev_08b7cc12ca4188b7dbdd040522301fa49f747b8ac81b54016c343564ad7a64e9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "Key",
+        "args": [
+          "add",
+          "demo",
+          "-e",
+          "FOO=a=b",
+          "-e",
+          "BAR=",
+          "--",
+          "node"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 470,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Keys",
+        "args": [
+          "add",
+          "demo",
+          "-e",
+          "A=1",
+          "B=2",
+          "A=3",
+          "--",
+          "node"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 451,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "BadKey",
+        "args": [
+          "add",
+          "demo",
+          "-e",
+          "bad",
+          "--",
+          "node"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 464,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "EmptyKey",
+        "args": [
+          "add",
+          "demo",
+          "-e",
+          "=bad",
+          "--",
+          "node"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 455,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Hdr",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "-H",
+          "X: a:b",
+          "-H",
+          "Y: yes"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 414,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Hdrs",
+        "args": [
+          "add",
+          "-t",
+          "sse",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "-H",
+          "Y: first",
+          "Y: last",
+          "A:b"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 395,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "BadHdr",
+        "args": [
+          "add",
+          "-t",
+          "sse",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "-H",
+          "NOT_HDR"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 396,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "StdioHdr",
+        "args": [
+          "add",
+          "demo",
+          "node",
+          "-H",
+          "X: yes"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 395,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Stream",
+        "args": [
+          "add",
+          "-t",
+          "streamable-http",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 398,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Upper",
+        "args": [
+          "add",
+          "-t",
+          "HTTP",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 398,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Port",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "--callback-port",
+          "1234"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 398,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "High",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "--callback-port",
+          "65536"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 399,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Zero",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "--callback-port",
+          "0"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 396,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "PortBad",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "--callback-port",
+          "12a"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 393,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Client",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "--client-id",
+          "abc"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 397,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "LocalId",
+        "args": [
+          "add",
+          "demo",
+          "node",
+          "--client-id",
+          "abc"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 398,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "BadScope",
+        "args": [
+          "add",
+          "-s",
+          "wrong",
+          "demo",
+          "--",
+          "cmd"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 395,
+        "out": "",
+        "err": "error: unknown command 'add'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      }
+    ]
+  },
+  "fixedAdd": {
+    "evidence_id": "ev_0e93a52c47f63947df0ffa976dfac830b2e8fc5b98661e3e3e0db5f819c62b39",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "Help",
+        "args": [
+          "add",
+          "--help"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 455,
+        "out": "Usage: moss mcp add [options] <name> <commandOrUrl> [args...]\n\nAdd an MCP server. Use -- before a command with flags.\n\nOptions:\n  --callback-port <port>       Fixed OAuth callback port\n  --client-id <clientId>       OAuth client ID\n  --client-secret              Prompt for OAuth client secret or use\n                               MCP_CLIENT_SECRET\n  -e, --env <env...>           Set environment variables for stdio (KEY=value)\n  -H, --header <header...>     Set HTTP or SSE headers (Name: value)\n  -h, --help                   Display help for command\n  -s, --scope <scope>          Configuration scope (local, user, or project)\n                               (default: \"local\")\n  -t, --transport <transport>  Transport (stdio, sse, http or streamable-http)\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Plain",
+        "args": [
+          "add",
+          "demo",
+          "node",
+          "arg"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1203,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "node",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "node",
+          "args": [
+            "arg"
+          ],
+          "env": {}
+        }
+      },
+      {
+        "kind": "Params",
+        "args": [
+          "add",
+          "demo",
+          "--",
+          "node",
+          "-e",
+          "abc def",
+          "--scope",
+          "user"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1044,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "node",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "node",
+          "args": [
+            "-e",
+            "abc def",
+            "--scope",
+            "user"
+          ],
+          "env": {}
+        }
+      },
+      {
+        "kind": "Url",
+        "args": [
+          "add",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 846,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "Warning: treating the URL as a stdio command. Use --transport http or --transport sse for remote servers.\n",
+        "keep": "keep",
+        "demo": "http://127.0.0.1:1/mcp",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "http://127.0.0.1:1/mcp",
+          "args": [],
+          "env": {}
+        }
+      },
+      {
+        "kind": "Http",
+        "args": [
+          "add",
+          "--transport",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 812,
+        "out": "Added http MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "http",
+          "url": "http://127.0.0.1:1/mcp"
+        }
+      },
+      {
+        "kind": "Sse",
+        "args": [
+          "add",
+          "-t",
+          "sse",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1186,
+        "out": "Added sse MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "sse",
+          "url": "http://127.0.0.1:1/mcp"
+        }
+      },
+      {
+        "kind": "Invalid",
+        "args": [
+          "add",
+          "-t",
+          "ws",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 1091,
+        "out": "",
+        "err": "Invalid transport type: ws. Must be one of: stdio, sse, http\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Env",
+        "args": [
+          "add",
+          "-e",
+          "FOO=a=b",
+          "-e",
+          "BAR=",
+          "demo",
+          "--",
+          "cmd",
+          "test"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 871,
+        "out": "",
+        "err": "Invalid environment variable format: demo, environment variables should be added as: -e KEY1=value1 -e KEY2=value2\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "EnvBad",
+        "args": [
+          "add",
+          "-e",
+          "NOEQ",
+          "demo",
+          "cmd"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 785,
+        "out": "",
+        "err": "error: missing required argument 'name'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Header",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "-H",
+          "X-Flag: a:b",
+          "-H",
+          "X-Test: xyz",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 649,
+        "out": "",
+        "err": "error: missing required argument 'name'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "HeaderBad",
+        "args": [
+          "add",
+          "-t",
+          "sse",
+          "-H",
+          "bad",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 624,
+        "out": "",
+        "err": "error: missing required argument 'name'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "HeaderStdio",
+        "args": [
+          "add",
+          "-H",
+          "X-Flag: yes",
+          "demo",
+          "node"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 553,
+        "out": "",
+        "err": "error: missing required argument 'name'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "HttpArgs",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "ignored"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 570,
+        "out": "Added http MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "http",
+          "url": "http://127.0.0.1:1/mcp"
+        }
+      },
+      {
+        "kind": "HttpEnv",
+        "args": [
+          "add",
+          "-e",
+          "F=1",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 551,
+        "out": "Added http MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "http",
+          "url": "http://127.0.0.1:1/mcp"
+        }
+      },
+      {
+        "kind": "HttpBad",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "cmd"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 574,
+        "out": "Added http MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "http",
+          "url": "cmd"
+        }
+      },
+      {
+        "kind": "Missing",
+        "args": [
+          "add",
+          "demo"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 513,
+        "out": "",
+        "err": "error: missing required argument 'commandOrUrl'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Project",
+        "args": [
+          "add",
+          "-s",
+          "project",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 575,
+        "out": "Added stdio MCP server demo to project config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "project": {
+          "mcpServers": {
+            "demo": {
+              "type": "stdio",
+              "command": "test",
+              "args": [],
+              "env": {}
+            }
+          }
+        }
+      },
+      {
+        "kind": "UserCmd",
+        "args": [
+          "add",
+          "-s",
+          "user",
+          "demo",
+          "--",
+          "node",
+          "foo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 552,
+        "out": "Added stdio MCP server demo to user config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "node",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "node",
+          "args": [
+            "foo"
+          ],
+          "env": {}
+        }
+      },
+      {
+        "kind": "After",
+        "args": [
+          "add",
+          "demo",
+          "node",
+          "--verbose"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 526,
+        "out": "",
+        "err": "error: unknown option '--verbose'\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Duplicate",
+        "args": [
+          "add",
+          "keep",
+          "cmd"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 482,
+        "out": "",
+        "err": "MCP server keep already exists in local config\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Stdio",
+        "args": [
+          "add",
+          "-t",
+          "stdio",
+          "demo",
+          "--",
+          "cmd"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 476,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "cmd",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "cmd",
+          "args": [],
+          "env": {}
+        }
+      },
+      {
+        "kind": "Tail",
+        "args": [
+          "add",
+          "demo",
+          "-e",
+          "KEY=1",
+          "--",
+          "node",
+          "foo"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 683,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "node",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "node",
+          "args": [
+            "foo"
+          ],
+          "env": {
+            "KEY": "1"
+          }
+        }
+      },
+      {
+        "kind": "Oauth",
+        "args": [
+          "add",
+          "--client-id",
+          "abc",
+          "--callback-port",
+          "8080",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 495,
+        "out": "Added http MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "http",
+          "url": "http://127.0.0.1:1/mcp",
+          "oauth": {
+            "clientId": "abc",
+            "callbackPort": 8080
+          }
+        }
+      }
+    ]
+  },
+  "fixedOpt": {
+    "evidence_id": "ev_c0216e03398377534ad8747e65772c9f0e1003ff44b5c5fdb16e7b402cf63929",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "Key",
+        "args": [
+          "add",
+          "demo",
+          "-e",
+          "FOO=a=b",
+          "-e",
+          "BAR=",
+          "--",
+          "node"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1218,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "node",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "node",
+          "args": [],
+          "env": {
+            "FOO": "a=b",
+            "BAR": ""
+          }
+        }
+      },
+      {
+        "kind": "Keys",
+        "args": [
+          "add",
+          "demo",
+          "-e",
+          "A=1",
+          "B=2",
+          "A=3",
+          "--",
+          "node"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1010,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "node",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "node",
+          "args": [],
+          "env": {
+            "A": "3",
+            "B": "2"
+          }
+        }
+      },
+      {
+        "kind": "BadKey",
+        "args": [
+          "add",
+          "demo",
+          "-e",
+          "bad",
+          "--",
+          "node"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 738,
+        "out": "",
+        "err": "Invalid environment variable format: bad, environment variables should be added as: -e KEY1=value1 -e KEY2=value2\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "EmptyKey",
+        "args": [
+          "add",
+          "demo",
+          "-e",
+          "=bad",
+          "--",
+          "node"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 965,
+        "out": "",
+        "err": "Invalid environment variable format: =bad, environment variables should be added as: -e KEY1=value1 -e KEY2=value2\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Hdr",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "-H",
+          "X: a:b",
+          "-H",
+          "Y: yes"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1223,
+        "out": "Added http MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "http",
+          "url": "http://127.0.0.1:1/mcp",
+          "headers": {
+            "X": "a:b",
+            "Y": "yes"
+          }
+        }
+      },
+      {
+        "kind": "Hdrs",
+        "args": [
+          "add",
+          "-t",
+          "sse",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "-H",
+          "Y: first",
+          "Y: last",
+          "A:b"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1076,
+        "out": "Added sse MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "sse",
+          "url": "http://127.0.0.1:1/mcp",
+          "headers": {
+            "Y": "last",
+            "A": "b"
+          }
+        }
+      },
+      {
+        "kind": "BadHdr",
+        "args": [
+          "add",
+          "-t",
+          "sse",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "-H",
+          "NOT_HDR"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 929,
+        "out": "",
+        "err": "Invalid header format: \"NOT_HDR\". Expected format: \"Header-Name: value\"\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "StdioHdr",
+        "args": [
+          "add",
+          "demo",
+          "node",
+          "-H",
+          "X: yes"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 886,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "node",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "node",
+          "args": [],
+          "env": {}
+        }
+      },
+      {
+        "kind": "Stream",
+        "args": [
+          "add",
+          "-t",
+          "streamable-http",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 639,
+        "out": "Added http MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "http",
+          "url": "http://127.0.0.1:1/mcp"
+        }
+      },
+      {
+        "kind": "Upper",
+        "args": [
+          "add",
+          "-t",
+          "HTTP",
+          "demo",
+          "http://127.0.0.1:1/mcp"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 653,
+        "out": "",
+        "err": "Invalid transport type: HTTP. Must be one of: stdio, sse, http\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Port",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "--callback-port",
+          "1234"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 609,
+        "out": "Added http MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "http",
+          "url": "http://127.0.0.1:1/mcp",
+          "oauth": {
+            "callbackPort": 1234
+          }
+        }
+      },
+      {
+        "kind": "High",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "--callback-port",
+          "65536"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 564,
+        "out": "",
+        "err": "--callback-port must be a whole number from 1 to 65535\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "Zero",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "--callback-port",
+          "0"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 575,
+        "out": "",
+        "err": "--callback-port must be a whole number from 1 to 65535\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "PortBad",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "--callback-port",
+          "12a"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 557,
+        "out": "Added http MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "http",
+          "url": "http://127.0.0.1:1/mcp",
+          "oauth": {
+            "callbackPort": 12
+          }
+        }
+      },
+      {
+        "kind": "Client",
+        "args": [
+          "add",
+          "-t",
+          "http",
+          "demo",
+          "http://127.0.0.1:1/mcp",
+          "--client-id",
+          "abc"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 592,
+        "out": "Added http MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": null,
+        "lock": false,
+        "config": {
+          "type": "http",
+          "url": "http://127.0.0.1:1/mcp",
+          "oauth": {
+            "clientId": "abc"
+          }
+        }
+      },
+      {
+        "kind": "LocalId",
+        "args": [
+          "add",
+          "demo",
+          "node",
+          "--client-id",
+          "abc"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 534,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "Warning: OAuth options only apply to HTTP and SSE servers.\n",
+        "keep": "keep",
+        "demo": "node",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "node",
+          "args": [],
+          "env": {}
+        }
+      },
+      {
+        "kind": "BadScope",
+        "args": [
+          "add",
+          "-s",
+          "wrong",
+          "demo",
+          "--",
+          "cmd"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 541,
+        "out": "",
+        "err": "Invalid scope: wrong. Must be one of: local, user, project, dynamic, enterprise, managed\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      }
+    ]
+  },
+  "ccAddLock": {
+    "evidence_id": "ev_ab88db019d99690c0603e8947ed73c076f6f271da1d30844f649bb374e9f7336",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "FreshAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 887,
+        "out": "Added stdio MCP server demo with command: test to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "demo": "test",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "test",
+          "args": [],
+          "env": {}
+        }
+      },
+      {
+        "kind": "FreshUserAdd",
+        "args": [
+          "add",
+          "-s",
+          "user",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 92,
+        "out": "Added stdio MCP server demo with command: test to user config\nFile modified: <tmp>/config/.claude.json\n",
+        "err": "",
+        "demo": "test",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "test",
+          "args": [],
+          "env": {}
+        }
+      },
+      {
+        "kind": "DenyAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 101,
+        "out": "",
+        "err": "MCP server \"demo\" was not saved to <tmp>/config/.claude.json (local scope for <tmp>/work). If other Claude Code processes use that file, they may have kept it locked: add the server again, with CLAUDE_CODE_CONFIG_LOCK_WAIT_MS=60000 set to wait up to a minute. If that file is read-only or protected by a sandbox, make it writable or run the command outside the sandbox first.\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "DenyUserAdd",
+        "args": [
+          "add",
+          "-s",
+          "user",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 86,
+        "out": "",
+        "err": "MCP server \"demo\" was not saved to <tmp>/config/.claude.json. If other Claude Code processes use that file, they may have kept it locked: add the server again, with CLAUDE_CODE_CONFIG_LOCK_WAIT_MS=60000 set to wait up to a minute. If that file is read-only or protected by a sandbox, make it writable or run the command outside the sandbox first.\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "ReleaseWaitAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1564,
+        "out": "Added stdio MCP server demo with command: test to local config\nFile modified: <tmp>/config/.claude.json [project: <tmp>/work]\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "peer": "preserved",
+        "config": {
+          "type": "stdio",
+          "command": "test",
+          "args": [],
+          "env": {}
+        },
+        "beforeRelease": null
+      },
+      {
+        "kind": "ReleaseWaitUserAdd",
+        "args": [
+          "add",
+          "-s",
+          "user",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1551,
+        "out": "Added stdio MCP server demo with command: test to user config\nFile modified: <tmp>/config/.claude.json\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "peer": "preserved",
+        "config": {
+          "type": "stdio",
+          "command": "test",
+          "args": [],
+          "env": {}
+        },
+        "beforeRelease": null
+      },
+      {
+        "kind": "BusyShortAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 17901,
+        "out": "",
+        "err": "MCP server \"demo\" was not saved to <tmp>/config/.claude.json (local scope for <tmp>/work). If other Claude Code processes use that file, they may have kept it locked: add the server again, with CLAUDE_CODE_CONFIG_LOCK_WAIT_MS=60000 set to wait up to a minute. If that file is read-only or protected by a sandbox, make it writable or run the command outside the sandbox first.\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": true
+      }
+    ]
+  },
+  "fixedAddLock": {
+    "evidence_id": "ev_7c562824ffb5914c4089434c1395f4c8f8a7acc6a4c0445807adb73f78a1bc73",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "FreshAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1212,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "demo": "test",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "test",
+          "args": [],
+          "env": {}
+        }
+      },
+      {
+        "kind": "FreshUserAdd",
+        "args": [
+          "add",
+          "-s",
+          "user",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 840,
+        "out": "Added stdio MCP server demo to user config\n",
+        "err": "",
+        "demo": "test",
+        "lock": false,
+        "config": {
+          "type": "stdio",
+          "command": "test",
+          "args": [],
+          "env": {}
+        }
+      },
+      {
+        "kind": "DenyAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 973,
+        "out": "",
+        "err": "[stack omitted]",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "DenyUserAdd",
+        "args": [
+          "add",
+          "-s",
+          "user",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 1005,
+        "out": "",
+        "err": "[stack omitted]",
+        "keep": "keep",
+        "demo": null,
+        "lock": false
+      },
+      {
+        "kind": "ReleaseWaitAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1290,
+        "out": "Added stdio MCP server demo to local config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "peer": "preserved",
+        "config": {
+          "type": "stdio",
+          "command": "test",
+          "args": [],
+          "env": {}
+        },
+        "beforeRelease": null
+      },
+      {
+        "kind": "ReleaseWaitUserAdd",
+        "args": [
+          "add",
+          "-s",
+          "user",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 0,
+        "signal": null,
+        "ms": 1323,
+        "out": "Added stdio MCP server demo to user config\n",
+        "err": "",
+        "keep": "keep",
+        "demo": "test",
+        "lock": false,
+        "peer": "preserved",
+        "config": {
+          "type": "stdio",
+          "command": "test",
+          "args": [],
+          "env": {}
+        },
+        "beforeRelease": null
+      },
+      {
+        "kind": "BusyShortAdd",
+        "args": [
+          "add",
+          "-s",
+          "local",
+          "demo",
+          "--",
+          "test"
+        ],
+        "code": 1,
+        "signal": null,
+        "ms": 1099,
+        "out": "",
+        "err": "MCP server \"demo\" was not updated because the config file is locked. Retry or increase CLAUDE_CODE_CONFIG_LOCK_WAIT_MS.\n",
+        "keep": "keep",
+        "demo": null,
+        "lock": true
+      }
+    ]
+  }
+}
