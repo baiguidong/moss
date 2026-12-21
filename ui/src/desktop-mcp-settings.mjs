@@ -72,6 +72,8 @@ export function validateMcpServerConfig(input) {
   }
 
   const type = normalizeMcpServerType(input.type, input);
+  if (input.timeout !== undefined && !Number.isFinite(input.timeout)) throw new Error('timeout must be a number.');
+  const timeout = input.timeout === undefined ? {} : { timeout: input.timeout };
   const local = normalizeMcpLocalOptions({ ...input, type });
   if (type === 'stdio') {
     if (typeof input.command !== 'string' || !input.command.trim()) {
@@ -89,6 +91,7 @@ export function validateMcpServerConfig(input) {
       ...(input.env ? { env: assertStringRecord(input.env, 'env') } : {}),
       ...(input.roots !== undefined ? { roots: normalizeMcpRoots(input.roots) } : {}),
       ...mcpServerLoadingOption(input),
+      ...timeout,
       ...(normalizeStringList(input.disabledTools).length > 0
         ? { disabledTools: normalizeStringList(input.disabledTools) }
         : {}),
@@ -114,6 +117,7 @@ export function validateMcpServerConfig(input) {
       url: input.url.trim(),
       ...(input.headers ? { headers: assertStringRecord(input.headers, 'headers') } : {}),
       ...mcpServerLoadingOption(input),
+      ...timeout,
       ...(normalizeStringList(input.disabledTools).length > 0
         ? { disabledTools: normalizeStringList(input.disabledTools) }
         : {}),

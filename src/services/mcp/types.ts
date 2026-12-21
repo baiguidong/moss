@@ -28,6 +28,7 @@ export type Transport = z.infer<ReturnType<typeof TransportSchema>>
 export const McpStdioServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('stdio').optional(), // Optional for backwards compatibility
+    timeout: z.number().optional(),
     alwaysLoad: z.boolean().optional(),
     command: z.string().min(1, 'Command cannot be empty'),
     args: z.array(z.string()).default([]),
@@ -80,6 +81,7 @@ const McpOAuthConfigSchema = lazySchema(() =>
 export const McpSSEServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('sse'),
+    timeout: z.number().optional(),
     alwaysLoad: z.boolean().optional(),
     url: z.string(),
     headers: z.record(z.string(), z.string()).optional(),
@@ -115,6 +117,7 @@ export const McpWebSocketIDEServerConfigSchema = lazySchema(() =>
 export const McpHTTPServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('http'),
+    timeout: z.number().optional(),
     alwaysLoad: z.boolean().optional(),
     url: z.string(),
     headers: z.record(z.string(), z.string()).optional(),
@@ -127,6 +130,7 @@ export const McpHTTPServerConfigSchema = lazySchema(() =>
 export const McpWebSocketServerConfigSchema = lazySchema(() =>
   z.object({
     type: z.literal('ws'),
+    timeout: z.number().optional(),
     alwaysLoad: z.boolean().optional(),
     url: z.string(),
     headers: z.record(z.string(), z.string()).optional(),

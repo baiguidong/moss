@@ -1,8 +1,17 @@
 import { expect, test } from 'bun:test'
 import {
   nextMcpTimeout,
+  toolTimeoutMs,
   waitForMcpElicitation,
 } from './mcpTimeout.js'
+
+test('server timeouts take precedence from 1000ms and stay within timer limits', () => {
+  expect(toolTimeoutMs(999, 3300)).toBe(3300)
+  expect(toolTimeoutMs(1000, 3300)).toBe(1000)
+  expect(toolTimeoutMs(2500, 1100)).toBe(2500)
+  expect(toolTimeoutMs(undefined, 300)).toBe(1000)
+  expect(toolTimeoutMs(2 ** 32, 3300)).toBe(2147483647)
+})
 
 const policy = {
   firstByteTimeoutMs: 10_000,

@@ -137,6 +137,7 @@ import { sleep } from '../../utils/sleep.js'
 import { getSessionIdContext, getSessionRuntimeContext } from '../../utils/sessionIdContext.js'
 import {
   McpToolTimeoutError,
+  toolTimeoutMs,
   nextMcpTimeout,
   waitForMcpElicitation,
 } from './mcpTimeout.js'
@@ -250,7 +251,7 @@ function getPositiveTimeout(name: string, fallback: number): number {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback
 }
 
-function getMcpToolTimeoutPolicy() {
+function getMcpToolTimeoutPolicy(serverTimeout?: number) {
   return {
     firstByteTimeoutMs: getPositiveTimeout(
       'MCP_TOOL_FIRST_BYTE_TIMEOUT',
@@ -260,7 +261,7 @@ function getMcpToolTimeoutPolicy() {
       'MCP_TOOL_IDLE_TIMEOUT',
       DEFAULT_MCP_TOOL_IDLE_TIMEOUT_MS,
     ),
-    maxTotalTimeoutMs: getMcpToolTimeoutMs(),
+    maxTotalTimeoutMs: toolTimeoutMs(serverTimeout, getMcpToolTimeoutMs()),
   }
 }
 
@@ -2951,7 +2952,7 @@ async function callMCPTool({
   let progressInterval: NodeJS.Timeout | undefined
   let timeoutId: ReturnType<typeof setTimeout> | undefined
   let timeoutReject: ((error: Error) => void) | undefined
-  const timeoutPolicy = getMcpToolTimeoutPolicy()
+  const timeoutPolicy = getMcpToolTimeoutPolicy('timeout' in config ? config.timeout : undefined)
   const timeoutState: { startedAt: number; firstByteAt?: number; lastProgressAt?: number } = {
     startedAt: toolStartTime,
   }

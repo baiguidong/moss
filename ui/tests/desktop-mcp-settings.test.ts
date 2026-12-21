@@ -42,6 +42,9 @@ describe('desktop MCP settings', () => {
   it('preserves explicit true and false across desktop settings reloads', () => {
     for (const config of [{ command: 'node' }, { type: 'http', url: 'https://example.test' }]) {
       expect(validateMcpServerConfig(config)).not.toHaveProperty('alwaysLoad');
+      const store = normalizeMcpStore({ servers: { local: { enabled: true, config: { ...config, timeout: 1500 } } } });
+      expect(normalizeMcpStore(store).servers.local.config.timeout).toBe(1500);
+      expect(() => validateMcpServerConfig({ ...config, timeout: '1000' })).toThrow('number');
       for (const alwaysLoad of [true, false]) {
         const stored = normalizeMcpStore({ servers: { local: { enabled: true, config: { ...config, alwaysLoad } } } });
         expect(normalizeMcpStore(stored).servers.local.config.alwaysLoad).toBe(alwaysLoad);

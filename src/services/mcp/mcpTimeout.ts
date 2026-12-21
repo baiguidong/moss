@@ -1,5 +1,10 @@
 export type McpTimeoutReason = 'first_byte' | 'idle_progress' | 'total'
 
+export function toolTimeoutMs(server: number | undefined, fallback: number): number {
+  const value = server !== undefined && server >= 1000 ? server : fallback
+  return Math.min(2147483647, Math.max(1000, value))
+}
+
 export type McpTimeoutPolicy = {
   firstByteTimeoutMs: number
   idleProgressTimeoutMs: number

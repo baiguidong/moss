@@ -743,7 +743,7 @@ export type AskUserQuestionAnnotations = Record<string, {
   notes?: string;
 }>;
 
-export type McpServerConfig = { alwaysLoad?: boolean } & (
+export type McpServerConfig = { alwaysLoad?: boolean; timeout?: number } & (
   | {
       type?: 'stdio';
       command: string;

@@ -288,6 +288,10 @@ export async function mcpGetHandler(name: string): Promise<void> {
     }
   }
   // biome-ignore lint/suspicious/noConsole:: intentional console output
+  if ('timeout' in server && server.timeout !== undefined) {
+    const note = server.timeout < 1000 ? ' (ignored: below 1000ms minimum)' : '';
+    console.log(`  Timeout: ${server.timeout}ms${note}`);
+  }
   console.log(`\nTo remove this server, run: moss mcp remove "${singleLine(name)}" -s ${server.scope}`);
   // Use gracefulShutdown to properly clean up MCP server connections
   // (process.exit bypasses cleanup handlers, leaving child processes orphaned)
