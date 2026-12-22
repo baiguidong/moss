@@ -1,0 +1,2777 @@
+{
+  "cc3": {
+    "id": "ev_d6b243ece32d15ee76847336ec0ffeab3876385410f62e7a23dbdd6747ab9a69",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "solo",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 1,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "bytes": 35031,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 0
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "key": "normal",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 4,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 5,
+            "code": 1,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "bytes": 55029,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 75279,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 95529,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 115779,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 116031,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 101168,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 80918,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 39230,
+            "tokens": null,
+            "summary": 1
+          },
+          {
+            "bytes": 39230,
+            "tokens": null,
+            "summary": 1
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "key": "small",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 4,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 5,
+            "code": 1,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "bytes": 55029,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 75279,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 95529,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 115779,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 116031,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 101168,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 80918,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 79730,
+            "tokens": [
+              "TURN_185_3",
+              "TURN_185_4"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 59480,
+            "tokens": [
+              "TURN_185_4"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 39230,
+            "tokens": null,
+            "summary": 1
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "key": "once",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 4,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 5,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "bytes": 55029,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 75279,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 95529,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 115779,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 116031,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 101168,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 101564,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 56536,
+            "tokens": [
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 0
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      }
+    ]
+  },
+  "old3": {
+    "id": "ev_6f80dbf14b23d6b946949f2dbe9212c00bfca7a14eaa1f44861f67168c38da09",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "solo",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "bytes": 31269,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 36247,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 41200,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 2
+          },
+          {
+            "bytes": 46153,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 3
+          },
+          {
+            "bytes": 51106,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 4
+          },
+          {
+            "bytes": 56059,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 5
+          },
+          {
+            "bytes": 61012,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 6
+          },
+          {
+            "bytes": 65965,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 7
+          },
+          {
+            "bytes": 70918,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 8
+          },
+          {
+            "bytes": 75871,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 9
+          },
+          {
+            "bytes": 80824,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 10
+          },
+          {
+            "bytes": 85777,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 11
+          },
+          {
+            "bytes": 90730,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 12
+          },
+          {
+            "bytes": 95683,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 13
+          },
+          {
+            "bytes": 100636,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 14
+          },
+          {
+            "bytes": 105589,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 15
+          },
+          {
+            "bytes": 105811,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 15
+          },
+          {
+            "bytes": 100858,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 14
+          },
+          {
+            "bytes": 95905,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 13
+          },
+          {
+            "bytes": 90952,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 12
+          },
+          {
+            "bytes": 85999,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 11
+          },
+          {
+            "bytes": 81046,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 10
+          },
+          {
+            "bytes": 76093,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 9
+          },
+          {
+            "bytes": 71140,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 8
+          },
+          {
+            "bytes": 66187,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 7
+          },
+          {
+            "bytes": 61234,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 6
+          },
+          {
+            "bytes": 56281,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 5
+          },
+          {
+            "bytes": 51328,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 4
+          },
+          {
+            "bytes": 46375,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 3
+          },
+          {
+            "bytes": 41422,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 2
+          },
+          {
+            "bytes": 36469,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 1
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "key": "normal",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 4,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 5,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "bytes": 51267,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 71401,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 91510,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 111619,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 111730,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 116683,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 121636,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 2
+          },
+          {
+            "bytes": 126589,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 3
+          },
+          {
+            "bytes": 131542,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 4
+          },
+          {
+            "bytes": 136495,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 5
+          },
+          {
+            "bytes": 141448,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 6
+          },
+          {
+            "bytes": 146401,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 7
+          },
+          {
+            "bytes": 151354,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 8
+          },
+          {
+            "bytes": 156307,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 9
+          },
+          {
+            "bytes": 161260,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 10
+          },
+          {
+            "bytes": 166213,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 11
+          },
+          {
+            "bytes": 166435,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 11
+          },
+          {
+            "bytes": 161482,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 10
+          },
+          {
+            "bytes": 156529,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 9
+          },
+          {
+            "bytes": 151576,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 8
+          },
+          {
+            "bytes": 146623,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 7
+          },
+          {
+            "bytes": 141670,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 6
+          },
+          {
+            "bytes": 136717,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 5
+          },
+          {
+            "bytes": 131764,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 4
+          },
+          {
+            "bytes": 126811,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 3
+          },
+          {
+            "bytes": 121858,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 2
+          },
+          {
+            "bytes": 116905,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 1
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "key": "small",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 4,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 5,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "bytes": 51267,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 71401,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 91510,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 111619,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 111730,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 116683,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 121636,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 2
+          },
+          {
+            "bytes": 126589,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 3
+          },
+          {
+            "bytes": 131542,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 4
+          },
+          {
+            "bytes": 136495,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 5
+          },
+          {
+            "bytes": 141448,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 6
+          },
+          {
+            "bytes": 146401,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 7
+          },
+          {
+            "bytes": 151354,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 8
+          },
+          {
+            "bytes": 156307,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 9
+          },
+          {
+            "bytes": 161260,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 10
+          },
+          {
+            "bytes": 166213,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 11
+          },
+          {
+            "bytes": 166435,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 11
+          },
+          {
+            "bytes": 161482,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 10
+          },
+          {
+            "bytes": 156529,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 9
+          },
+          {
+            "bytes": 151576,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 8
+          },
+          {
+            "bytes": 146623,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 7
+          },
+          {
+            "bytes": 141670,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 6
+          },
+          {
+            "bytes": 136717,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 5
+          },
+          {
+            "bytes": 131764,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 4
+          },
+          {
+            "bytes": 126811,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 3
+          },
+          {
+            "bytes": 121858,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 2
+          },
+          {
+            "bytes": 116905,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 1
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "key": "once",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 4,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 5,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "bytes": 51267,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 71401,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 91510,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 111619,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 111730,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 116683,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 116905,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 1
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      }
+    ]
+  },
+  "new3": {
+    "id": "ev_ad237cefe4a02b09ef9d238bb813423d54ee13fcc6ab5730436bb2b8d603819f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "solo",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 1,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "bytes": 31269,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 36247,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 10345,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 1
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "key": "normal",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 4,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 5,
+            "code": 1,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "bytes": 51267,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 71401,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 91510,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 111619,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 111730,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 116683,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 90781,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 76616,
+            "tokens": [
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 50714,
+            "tokens": [
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 36398,
+            "tokens": [
+              "TURN_185_5"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 10496,
+            "tokens": [
+              "TURN_185_5"
+            ],
+            "summary": 1
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "key": "small",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 4,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 5,
+            "code": 1,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "bytes": 51267,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 71401,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 91510,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 111619,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 111730,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 116683,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 90781,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 96725,
+            "tokens": [
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 70823,
+            "tokens": [
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 76616,
+            "tokens": [
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 50714,
+            "tokens": [
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 56507,
+            "tokens": [
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 30605,
+            "tokens": [
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 1
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "key": "once",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 3,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 4,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 5,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "bytes": 51267,
+            "tokens": [
+              "TURN_185_1"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 71401,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 91510,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 111619,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 111730,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 0
+          },
+          {
+            "bytes": 116683,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 1
+          },
+          {
+            "bytes": 116905,
+            "tokens": [
+              "TURN_185_1",
+              "TURN_185_2",
+              "TURN_185_3",
+              "TURN_185_4",
+              "TURN_185_5"
+            ],
+            "summary": 1
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      }
+    ]
+  },
+  "ui": [
+    {
+      "key": "solo",
+      "name": "fixture",
+      "kind": "listWireText",
+      "turns": [
+        {
+          "mode": "bypassPermissions",
+          "visibleError": "Prompt is too long",
+          "visible": "DONE_185_1"
+        }
+      ],
+      "replies": [],
+      "requests": [
+        {
+          "turn": 1,
+          "bytes": 99550,
+          "summary": 0,
+          "tokens": [
+            "TURN_185_1"
+          ],
+          "stream": true,
+          "tools": [
+            [
+              "ToolSearch",
+              null
+            ]
+          ],
+          "history": [
+            "read\\ndocument_status\\ndocument_verify\\nmcp__fixture__probe\\nmcp__fixture__sibling\\npdf_create\\npdf_export\\npdf_import\\npd",
+            "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+          ]
+        },
+        {
+          "turn": 1,
+          "bytes": 99583,
+          "summary": 1,
+          "tokens": [
+            "TURN_185_1"
+          ],
+          "stream": true,
+          "tools": [
+            [
+              "ToolSearch",
+              null
+            ]
+          ],
+          "history": [
+            "read\\ndocument_status\\ndocument_verify\\nmcp__fixture__probe\\nmcp__fixture__sibling\\npdf_create\\npdf_export\\npdf_import\\npd",
+            "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\\n\"},{\"type\":\"text\",\"text\":\"CRITICAL: Respond with TEXT ONLY. Do NOT"
+          ]
+        },
+        {
+          "turn": 1,
+          "bytes": 12010,
+          "summary": 1,
+          "tokens": [
+            "TURN_185_1"
+          ],
+          "stream": true,
+          "tools": [
+            [
+              "ToolSearch",
+              null
+            ]
+          ],
+          "history": [
+            "enshot\\nbrowser_type\\nbrowser_wait_for\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+            "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\\n\"},{\"type\":\"text\",\"text\":\"CRITICAL: Respond with TEXT ONLY. Do NOT"
+          ]
+        },
+        {
+          "turn": 1,
+          "bytes": 99583,
+          "summary": 1,
+          "tokens": [
+            "TURN_185_1"
+          ],
+          "stream": true,
+          "tools": [
+            [
+              "ToolSearch",
+              null
+            ]
+          ],
+          "history": [
+            "read\\ndocument_status\\ndocument_verify\\nmcp__fixture__probe\\nmcp__fixture__sibling\\npdf_create\\npdf_export\\npdf_import\\npd",
+            "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\\n\"},{\"type\":\"text\",\"text\":\"CRITICAL: Respond with TEXT ONLY. Do NOT"
+          ]
+        },
+        {
+          "turn": 1,
+          "bytes": 12010,
+          "summary": 1,
+          "tokens": [
+            "TURN_185_1"
+          ],
+          "stream": true,
+          "tools": [
+            [
+              "ToolSearch",
+              null
+            ]
+          ],
+          "history": [
+            "enshot\\nbrowser_type\\nbrowser_wait_for\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+            "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\\n\"},{\"type\":\"text\",\"text\":\"CRITICAL: Respond with TEXT ONLY. Do NOT"
+          ]
+        },
+        {
+          "turn": 1,
+          "bytes": 100214,
+          "summary": 0,
+          "tokens": [
+            "TURN_185_1",
+            "TURN_185_1"
+          ],
+          "stream": true,
+          "tools": [
+            [
+              "ToolSearch",
+              null
+            ]
+          ],
+          "history": [
+            "read\\ndocument_status\\ndocument_verify\\nmcp__fixture__probe\\nmcp__fixture__sibling\\npdf_create\\npdf_export\\npdf_import\\npd",
+            "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\\n\"},{\"type\":\"text\",\"text\":\"<local-command-caveat>Caveat: The messag",
+            "mand-stderr>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+          ]
+        },
+        {
+          "turn": 1,
+          "bytes": 100247,
+          "summary": 1,
+          "tokens": [
+            "TURN_185_1",
+            "TURN_185_1"
+          ],
+          "stream": true,
+          "tools": [
+            [
+              "ToolSearch",
+              null
+            ]
+          ],
+          "history": [
+            "read\\ndocument_status\\ndocument_verify\\nmcp__fixture__probe\\nmcp__fixture__sibling\\npdf_create\\npdf_export\\npdf_import\\npd",
+            "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\\n\"},{\"type\":\"text\",\"text\":\"<local-command-caveat>Caveat: The messag",
+            "mand-stderr>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\\n\"},{\"type\":\"text\",\"text\":\"CRITICAL: Respond with TEXT ONLY. Do NOT"
+          ]
+        },
+        {
+          "turn": 1,
+          "bytes": 12674,
+          "summary": 1,
+          "tokens": [
+            "TURN_185_1",
+            "TURN_185_1"
+          ],
+          "stream": true,
+          "tools": [
+            [
+              "ToolSearch",
+              null
+            ]
+          ],
+          "history": [
+            "enshot\\nbrowser_type\\nbrowser_wait_for\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+            "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\\n\"},{\"type\":\"text\",\"text\":\"<local-command-caveat>Caveat: The messag",
+            "mand-stderr>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\\n\"},{\"type\":\"text\",\"text\":\"CRITICAL: Respond with TEXT ONLY. Do NOT"
+          ]
+        },
+        {
+          "turn": 1,
+          "bytes": 100252,
+          "summary": 0,
+          "tokens": [
+            "TURN_185_1",
+            "TURN_185_1",
+            "TURN_185_2"
+          ],
+          "stream": true,
+          "tools": [
+            [
+              "ToolSearch",
+              null
+            ]
+          ],
+          "history": [
+            "read\\ndocument_status\\ndocument_verify\\nmcp__fixture__probe\\nmcp__fixture__sibling\\npdf_create\\npdf_export\\npdf_import\\npd",
+            "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\\n\"},{\"type\":\"text\",\"text\":\"<local-command-caveat>Caveat: The messag",
+            "mand-stderr>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_2\",\"cache_control\":{\"type\":\"eph"
+          ]
+        }
+      ],
+      "fields": {},
+      "events": [
+        "start",
+        "child=undefined",
+        "project-dir",
+        "initialize",
+        "init:roots,elicitation",
+        "tools/list",
+        "prompts/list",
+        "prompts:head",
+        "resources/list",
+        "resources:head",
+        "prompts/list",
+        "prompts:next",
+        "resources/list",
+        "resources:next",
+        "cancel"
+      ]
+    }
+  ]
+}
