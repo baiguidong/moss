@@ -27,6 +27,7 @@ import type {
 import { logForDebugging } from 'src/utils/debug.js'
 import type { PermissionDecision } from 'src/utils/permissions/PermissionResult.js'
 import { getRuleByContentsForTool } from 'src/utils/permissions/permissions.js'
+import { skillRuleMatches } from './skillRuleMatches.js'
 import { z } from 'zod/v4'
 import { clearInvokedSkillsForAgent } from '../../bootstrap/state.js'
 import { managedSkillSources } from '../../skills/loadSkillsDir.js'
@@ -364,26 +365,6 @@ export const SkillTool: Tool<InputSchema, Output, Progress> = buildTool({
     const commands = await getAllCommands(context)
     const commandObj = findCommand(commandName, commands)
 
-    // Helper function to check if a rule matches the skill
-    // Normalizes both inputs by stripping leading slashes for consistent matching
-    const ruleMatches = (ruleContent: string): boolean => {
-      // Normalize rule content by stripping leading slash
-      const normalizedRule = ruleContent.startsWith('/')
-        ? ruleContent.substring(1)
-        : ruleContent
-
-      // Check exact match (using normalized commandName)
-      if (normalizedRule === commandName) {
-        return true
-      }
-      // Check prefix match (e.g., "review:*" matches "review-pr 123")
-      if (normalizedRule.endsWith(':*')) {
-        const prefix = normalizedRule.slice(0, -2) // Remove ':*'
-        return commandName.startsWith(prefix)
-      }
-      return false
-    }
-
     // Check for deny rules
     const denyRules = getRuleByContentsForTool(
       permissionContext,
@@ -391,7 +372,7 @@ export const SkillTool: Tool<InputSchema, Output, Progress> = buildTool({
       'deny',
     )
     for (const [ruleContent, rule] of denyRules.entries()) {
-      if (ruleMatches(ruleContent)) {
+      if (skillRuleMatches(ruleContent, commandName)) {
         return {
           behavior: 'deny',
           message: `Skill execution blocked by permission rules`,
@@ -410,7 +391,7 @@ export const SkillTool: Tool<InputSchema, Output, Progress> = buildTool({
       'allow',
     )
     for (const [ruleContent, rule] of allowRules.entries()) {
-      if (ruleMatches(ruleContent)) {
+      if (skillRuleMatches(ruleContent, commandName)) {
         return {
           behavior: 'allow',
           updatedInput: { skill, args },
