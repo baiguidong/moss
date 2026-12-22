@@ -1,0 +1,142 @@
+[
+  {
+    "id": "CC-89-ae3cf150f9",
+    "version": "2.1.89",
+    "line": "10761",
+    "source": "Auto mode: denied commands now show a notification and appear in `/permissions` → Recent tab where you can retry with `r`",
+    "reason": "需先有自动拒绝历史，再核对拒绝通知与按 r 重试。"
+  },
+  {
+    "id": "CC-90-3216d3d4e5",
+    "version": "2.1.90",
+    "line": "10742",
+    "source": "Fixed auto mode not respecting explicit user boundaries (\"don't push\", \"wait for X before Y\") even when the action would otherwise be allowed",
+    "reason": "引入自动审查后验证用户明示的暂停或禁止要求，现有规则不判断自然语言意图。"
+  },
+  {
+    "id": "CC-91-c2bbad6a7a",
+    "version": "2.1.91",
+    "line": "10725",
+    "source": "Fixed JSON schema validation for `permissions.defaultMode: \"auto\"` in settings.json",
+    "reason": "权限枚举尚无 auto，启用时同步验证设置架构与运行时接受值。"
+  },
+  {
+    "id": "CC-108-52f3320f07",
+    "version": "2.1.108",
+    "line": "10445",
+    "source": "Fixed Agent tool prompting for permission in auto mode when the safety classifier's transcript exceeded its context window",
+    "reason": "需有分类器上下文限制，再核对超长记录下的 Agent 审批回退。"
+  },
+  {
+    "id": "CC-111-fc57c0584c",
+    "version": "2.1.111",
+    "line": "10362",
+    "source": "Auto mode no longer requires `--enable-auto-mode`",
+    "reason": "引入自动审查时核对启用条件，避免恢复已取消的启动开关。"
+  },
+  {
+    "id": "CC-118-d9581687a3",
+    "version": "2.1.118",
+    "line": "10217",
+    "source": "Added a \"Don't ask again\" option to the auto mode opt-in prompt",
+    "reason": "自动审查首次确认选项已受 2.1.152 取消确认影响，接入时并查。"
+  },
+  {
+    "id": "CC-119-e17fb0b18b",
+    "version": "2.1.119",
+    "line": "10179",
+    "source": "Fixed auto mode overriding plan mode with conflicting \"Execute immediately\" instructions",
+    "reason": "引入 auto 与计划模式切换后检查系统提示，保留计划阶段只读语义。"
+  },
+  {
+    "id": "CC-120-9b1d717dc5",
+    "version": "2.1.120",
+    "line": "10138",
+    "source": "The auto mode denial message now links to the configuration docs",
+    "reason": "需有自动审查拒绝消息，届时指向 Moss 的实际配置说明。"
+  },
+  {
+    "id": "CC-126-98f91dbdda",
+    "version": "2.1.126",
+    "line": "10034",
+    "source": "Auto mode: the spinner now turns red when a permission check stalls, instead of looking like the tool is running",
+    "reason": "自动审查接入后再区分等待审查与工具运行的终端提示。"
+  },
+  {
+    "id": "CC-128-acadb033a1",
+    "version": "2.1.128",
+    "line": "9999",
+    "source": "Auto mode: when the classifier can't evaluate an action, the error now includes a hint (retry, `/compact`, or run with `--debug`)",
+    "reason": "分类器接入后为无法判定的结果提供重试、压缩与调试提示。"
+  },
+  {
+    "id": "CC-136-adf5de282f",
+    "version": "2.1.136",
+    "line": "9849",
+    "source": "Added `settings.autoMode.hard_deny` for auto mode classifier rules that block unconditionally regardless of user intent or allow exceptions",
+    "reason": "自动审查接入时核对 hard_deny 优先级，已有显式拒绝独立检查。"
+  },
+  {
+    "id": "CC-143-7add3199c6",
+    "version": "2.1.143",
+    "line": "9649",
+    "source": "Shift+Tab in attached agent sessions now includes auto mode in the cycle",
+    "reason": "附加会话的快捷键切换依赖 auto 可选，接入后再核对循环顺序。"
+  },
+  {
+    "id": "CC-152-d4b0ade6d9",
+    "version": "2.1.152",
+    "line": "9468",
+    "source": "Auto mode no longer requires opt-in consent",
+    "reason": "引入自动审查时结合 2.1.118 旧确认选项核对首次进入流程。"
+  },
+  {
+    "id": "CC-154-1060d2083a",
+    "version": "2.1.154",
+    "line": "9392",
+    "source": "Improved the auto-mode classifier's detection of data exfiltration, particularly bulk transfers of repository contents",
+    "reason": "依赖自动审查的内容判断能力，接入时验证批量上传的审查结果。"
+  },
+  {
+    "id": "CC-154-83a159dbe1",
+    "version": "2.1.154",
+    "line": "9416",
+    "source": "Fixed auto mode incorrectly blocking actions with \"could not evaluate this action\" when the safety classifier ran out of output tokens while reasoning",
+    "reason": "分类器接入后需区分推理输出耗尽和实际拒绝，避免错误拦截。"
+  },
+  {
+    "id": "CC-160-fc5dd45685",
+    "version": "2.1.160",
+    "line": "9317",
+    "source": "Improved auto mode classifier latency by reducing reasoning on routine actions, lowering the chance of \"could not evaluate this action\" blocks",
+    "reason": "尚无分类器审查延迟，接入后按普通操作的耗时和误拒率评估。"
+  },
+  {
+    "id": "CC-178-1b3796e937",
+    "version": "2.1.178",
+    "line": "9034",
+    "source": "Improved auto mode: subagent spawns are now evaluated by the classifier before launch, closing a gap where a subagent could request a blocked action without review",
+    "reason": "分类器接入时检查子代理启动前审查，现有 Agent 工具权限仍需独立核对。"
+  },
+  {
+    "id": "CC-191-98a5168988",
+    "version": "2.1.191",
+    "line": "8874",
+    "source": "Fixed `/permissions` Recently-denied tab: approving a denial now persists on close instead of being silently discarded",
+    "reason": "现有权限列表无最近拒绝页，增设后核对批准结果关闭时的持久化。"
+  },
+  {
+    "id": "CC-193-c8730b62b8",
+    "version": "2.1.193",
+    "line": "8848",
+    "source": "Added auto-mode denial reasons to the transcript, the denial toast, and `/permissions` recent denials",
+    "reason": "需有自动拒绝事件和历史页，届时核对会话、通知与历史中的原因。"
+  },
+  {
+    "id": "CC-246-7e07af986a",
+    "version": "2.1.246",
+    "line": "7548",
+    "source": "Added an Auto mode tab to `/permissions` for viewing and editing auto mode classifier rules",
+    "reason": "分类器规则格式确定后再加权限编辑页，并验证保存与重新加载。"
+  }
+]
