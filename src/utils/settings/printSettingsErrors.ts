@@ -9,7 +9,8 @@ function singleLine(text: string): string {
 export function formatPrintSettingsErrors(errors: readonly ValidationError[]): string {
   const sources = new Map<string, ValidationError[]>()
   for (const error of errors) {
-    if (!error.file || error.mcpErrorMetadata || error.severity === 'warning') continue
+    if (!error.file || error.mcpErrorMetadata) continue
+    if (error.severity === 'warning' && !error.ruleWarning) continue
     const group = sources.get(error.file)
     if (group) group.push(error)
     else sources.set(error.file, [error])
@@ -18,7 +19,15 @@ export function formatPrintSettingsErrors(errors: readonly ValidationError[]): s
   const lines: string[] = []
   for (const [file, entries] of sources) {
     const rejected = entries.filter(entry => entry.fileRejected)
-    const selected = rejected.length ? rejected : entries
+    if (!rejected.length) {
+      for (const entry of entries) {
+        if (entry.ruleWarning) {
+          lines.push(singleLine('Warning in ' + file + ' (' + entry.path + '): ' + entry.message))
+        }
+      }
+    }
+    const selected = rejected.length ? rejected : entries.filter(entry => !entry.ruleWarning)
+    if (!selected.length) continue
     lines.push(rejected.length
       ? 'Settings file did not load. Its hooks, permissions and sandbox settings are inactive.'
       : 'Some settings entries were skipped. The remaining settings still apply.')
@@ -31,6 +40,9 @@ export function formatPrintSettingsErrors(errors: readonly ValidationError[]): s
     }
   }
   if (!lines.length) return ''
-  lines.push('Fix the listed settings and restart Moss.', '')
+  if (errors.some(error => error.file && !error.mcpErrorMetadata && error.severity !== 'warning')) {
+    lines.push('Fix the listed settings and restart Moss.')
+  }
+  lines.push('')
   return lines.join('\n')
 }

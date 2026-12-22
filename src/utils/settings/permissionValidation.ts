@@ -51,10 +51,23 @@ function hasUnescapedEmptyParens(str: string): boolean {
   return false
 }
 
-/**
- * Validates permission rule format and content
- */
-export function validatePermissionRule(rule: string): {
+function hasWildcard(word: string): boolean {
+  return countUnescapedChar(word, '*') > 0
+}
+
+function wildcardBeforeSubcommand(content: string): boolean {
+  const [program, ...args] = content.trim().split(/\s+/)
+  if (!program || hasWildcard(program)) return false
+  let wildcard = false
+  for (const arg of args) {
+    if (/^(?:[|&;<>]|\d+[<>])/.test(arg)) return false
+    if (hasWildcard(arg)) wildcard = true
+    else if (!arg.startsWith('-')) return wildcard
+  }
+  return false
+}
+
+export function validatePermissionRule(rule: string, behavior?: string): {
   valid: boolean
   warning?: string
   preserveOnWrite?: boolean
@@ -185,6 +198,22 @@ export function validatePermissionRule(rule: string): {
   // Bash-specific validation
   if (isBashPrefixTool(parsed.toolName) && parsed.ruleContent !== undefined) {
     const content = parsed.ruleContent
+
+    if (content.endsWith(':*') && hasWildcard(content.slice(0, -2))) {
+      return {
+        valid: true,
+        warning: 'Trailing :* selects a literal prefix. Earlier stars will match literal stars.',
+      }
+    }
+    if (behavior === 'allow' && !content.endsWith(':*') && wildcardBeforeSubcommand(content)) {
+      return {
+        valid: true,
+        warning:
+          'A wildcard before the subcommand can approve additional options without asking. ' +
+          'Use an exact value or put the wildcard after the subcommand.' +
+          (/^git\s/.test(content.trimStart()) ? ' For example, use Bash(git status *).' : ''),
+      }
+    }
 
     // Only a trailing :* selects legacy prefix matching.
     if (content.includes(':*') && !content.endsWith(':*')) {

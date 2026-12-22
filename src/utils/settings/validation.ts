@@ -53,6 +53,8 @@ export type FieldPath = string
 export type ValidationError = {
   /** The entire settings file was rejected, not just this entry. */
   fileRejected?: boolean
+  /** A valid permission rule with a surprising match pattern. */
+  ruleWarning?: boolean
   /** Relative file path */
   file?: string
   /** Field path in dot notation */
@@ -256,14 +258,14 @@ export function filterInvalidPermissionRules(
         })
         return false
       }
-      const result = validatePermissionRule(rule)
+      const result = validatePermissionRule(rule, key)
       if (result.warning) {
         warnings.push({
           file: filePath,
           path: `permissions.${key}`,
           severity: 'warning',
-          message: result.warning,
-          invalidValue: rule,
+          ruleWarning: true,
+          message: rule + ' ' + result.warning,
         })
       }
       if (!result.valid) {
