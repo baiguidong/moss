@@ -1,0 +1,220 @@
+{
+  "cc": {
+    "evidence_id": "ev_429ac422f23d11cefa8b7e477383293034aa5d00551cb7e822e47dd6c3943af7",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "direct",
+        "prompt": {
+          "custom": false,
+          "draft": false,
+          "summary": true,
+          "noTools": true,
+          "length": 5540
+        },
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "persisted": "Summary:\ndirect167",
+        "continued": "Summary:\ndirect167"
+      },
+      {
+        "kind": "custom",
+        "prompt": {
+          "custom": true,
+          "draft": false,
+          "summary": true,
+          "noTools": true,
+          "length": 5577
+        },
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "persisted": "Summary:\ncustom167",
+        "continued": "Summary:\ncustom167"
+      },
+      {
+        "kind": "legacy",
+        "prompt": {
+          "custom": false,
+          "draft": false,
+          "summary": true,
+          "noTools": true,
+          "length": 5540
+        },
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "persisted": "Summary:\nlegacy167",
+        "continued": "Summary:\nlegacy167"
+      }
+    ]
+  },
+  "old": {
+    "evidence_id": "ev_9f03ec2d07f8af45b85bb3a80392a33bd999bd501d381233c79637a9258481c8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "direct",
+        "prompt": {
+          "custom": false,
+          "draft": true,
+          "summary": true,
+          "noTools": true,
+          "length": 5602
+        },
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "persisted": "Summary:\ndirect167",
+        "continued": "Summary:\ndirect167"
+      },
+      {
+        "kind": "custom",
+        "prompt": {
+          "custom": true,
+          "draft": true,
+          "summary": true,
+          "noTools": true,
+          "length": 5639
+        },
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "persisted": "Summary:\ncustom167",
+        "continued": "Summary:\ncustom167"
+      },
+      {
+        "kind": "legacy",
+        "prompt": {
+          "custom": false,
+          "draft": true,
+          "summary": true,
+          "noTools": true,
+          "length": 5602
+        },
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "persisted": "Summary:\nlegacy167",
+        "continued": "Summary:\nlegacy167"
+      }
+    ]
+  },
+  "new": {
+    "evidence_id": "ev_2e020622cdc25a3a487b24221a297eea8711ff2baf2678f99af056d733208780",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "direct",
+        "prompt": {
+          "custom": false,
+          "draft": false,
+          "summary": true,
+          "noTools": true,
+          "length": 4859
+        },
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "persisted": "Summary:\ndirect167",
+        "continued": "Summary:\ndirect167"
+      },
+      {
+        "kind": "custom",
+        "prompt": {
+          "custom": true,
+          "draft": false,
+          "summary": true,
+          "noTools": true,
+          "length": 4896
+        },
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "persisted": "Summary:\ncustom167",
+        "continued": "Summary:\ncustom167"
+      },
+      {
+        "kind": "legacy",
+        "prompt": {
+          "custom": false,
+          "draft": false,
+          "summary": true,
+          "noTools": true,
+          "length": 4859
+        },
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "persisted": "Summary:\nlegacy167",
+        "continued": "Summary:\nlegacy167"
+      }
+    ]
+  },
+  "desktop": [
+    {
+      "kind": "ok",
+      "turns": [],
+      "requests": [
+        {
+          "phase": 1,
+          "compact": false,
+          "last": "o your tasks. You should not respond to this context unless it is highly relevant to your task.\n</system-reminder>\n\n\nCDP165_1",
+          "draftPrompt": false,
+          "summaryPrompt": false
+        },
+        {
+          "phase": 2,
+          "compact": true,
+          "last": "l any tools. Respond with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.",
+          "draftPrompt": false,
+          "summaryPrompt": true,
+          "hasBad": false
+        },
+        {
+          "phase": 3,
+          "compact": false,
+          "summary": "Summary:\nok166",
+          "last": " <command-args></command-args>\n\n<local-command-stdout>Compacted (ctrl+o to see full summary)</local-command-stdout>\n\nCDP165_3",
+          "draftPrompt": false,
+          "summaryPrompt": false
+        }
+      ],
+      "ui": {
+        "label": "第 1 次压缩 · 已手动压缩上下文（压缩前约 26 tokens）\n查看详情",
+        "visible": "ANSWER165_3"
+      }
+    }
+  ]
+}
