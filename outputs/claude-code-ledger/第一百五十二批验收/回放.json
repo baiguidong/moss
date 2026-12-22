@@ -1,0 +1,374 @@
+{
+  "cc": {
+    "evidence": "ev_b2cb0ee7a5d9c6f93d3c11b81cdbf071626b92d0c516021481de33bc3223d313",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "samples": [
+      {
+        "kind": "deny",
+        "code": 0,
+        "tools": [
+          [
+            "mcp__other__ping",
+            "mcp__path__ping",
+            "mcp__scheme__ping"
+          ]
+        ],
+        "initializations": [
+          "/Other",
+          "/Path",
+          "/Scheme"
+        ],
+        "catalog": [
+          "/Other",
+          "/Path",
+          "/Scheme"
+        ]
+      },
+      {
+        "kind": "allow",
+        "code": 0,
+        "tools": [
+          [
+            "mcp__glob__ping",
+            "mcp__literal__ping",
+            "mcp__mixed__ping",
+            "mcp__plain__ping",
+            "mcp__upper__ping",
+            "mcp__user__ping",
+            "mcp__wildport__ping"
+          ]
+        ],
+        "initializations": [
+          "/Glob",
+          "/Literal",
+          "/Mixed",
+          "/Plain",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ],
+        "catalog": [
+          "/Glob",
+          "/Literal",
+          "/Mixed",
+          "/Plain",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      }
+    ]
+  },
+  "inputs": {
+    "patterns": [
+      {
+        "serverUrl": "*://localhost:P/Mixed"
+      },
+      {
+        "serverUrl": "*://localhost:P/Plain"
+      },
+      {
+        "serverUrl": "*://LoCaLhOsT:P/Upper"
+      },
+      {
+        "serverUrl": "*://localhost:P/path"
+      },
+      {
+        "serverUrl": "*://localhost:1/Other"
+      },
+      {
+        "serverUrl": "https://localhost:P/Scheme"
+      },
+      {
+        "serverUrl": "*://localhost:*/Wild"
+      },
+      {
+        "serverUrl": "http://localhost:P/Literal"
+      },
+      {
+        "serverUrl": "*://local*host:P/Glob"
+      },
+      {
+        "serverUrl": "*://localhost:P/User"
+      }
+    ],
+    "servers": {
+      "mixed": {
+        "type": "http",
+        "url": "http://LoCaLHost:P/Mixed"
+      },
+      "plain": {
+        "type": "http",
+        "url": "http://localhost:P/Plain"
+      },
+      "upper": {
+        "type": "http",
+        "url": "http://localhost:P/Upper"
+      },
+      "path": {
+        "type": "http",
+        "url": "http://LoCaLHost:P/Path"
+      },
+      "other": {
+        "type": "http",
+        "url": "http://LoCaLHost:P/Other"
+      },
+      "scheme": {
+        "type": "http",
+        "url": "http://LoCaLHost:P/Scheme"
+      },
+      "wildport": {
+        "type": "http",
+        "url": "http://LoCaLHost:P/Wild"
+      },
+      "literal": {
+        "type": "http",
+        "url": "http://LoCaLHost:P/Literal"
+      },
+      "glob": {
+        "type": "http",
+        "url": "http://LoCaLHost:P/Glob"
+      },
+      "user": {
+        "type": "http",
+        "url": "http://LoCaLHost:P/User"
+      }
+    }
+  },
+  "old": {
+    "evidence": "ev_a3dacaf4f30b0b3067290c89f64109fcd264665ce785ac361fc9ce913d82e67b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "samples": [
+      {
+        "kind": "deny",
+        "code": 0,
+        "tools": [
+          [
+            "mcp__glob__ping",
+            "mcp__literal__ping",
+            "mcp__mixed__ping",
+            "mcp__other__ping",
+            "mcp__path__ping",
+            "mcp__scheme__ping",
+            "mcp__upper__ping",
+            "mcp__user__ping",
+            "mcp__wildport__ping"
+          ]
+        ],
+        "initializations": [
+          "/Glob",
+          "/Literal",
+          "/Mixed",
+          "/Other",
+          "/Path",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ],
+        "catalog": [
+          "/Glob",
+          "/Literal",
+          "/Mixed",
+          "/Other",
+          "/Path",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      },
+      {
+        "kind": "allow",
+        "code": 0,
+        "tools": [
+          [
+            "mcp__plain__ping"
+          ]
+        ],
+        "initializations": [
+          "/Plain"
+        ],
+        "catalog": [
+          "/Plain"
+        ]
+      }
+    ]
+  },
+  "new": {
+    "evidence": "ev_28da747f2aa50c110494a145ec3e738f6e8b0446a367b8905abee20a0ad20dcb",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "samples": [
+      {
+        "kind": "deny",
+        "code": 0,
+        "tools": [
+          [
+            "mcp__other__ping",
+            "mcp__path__ping",
+            "mcp__scheme__ping"
+          ]
+        ],
+        "initializations": [
+          "/Other",
+          "/Path",
+          "/Scheme"
+        ],
+        "catalog": [
+          "/Other",
+          "/Path",
+          "/Scheme"
+        ]
+      },
+      {
+        "kind": "allow",
+        "code": 0,
+        "tools": [
+          [
+            "mcp__glob__ping",
+            "mcp__literal__ping",
+            "mcp__mixed__ping",
+            "mcp__plain__ping",
+            "mcp__upper__ping",
+            "mcp__user__ping",
+            "mcp__wildport__ping"
+          ]
+        ],
+        "initializations": [
+          "/Glob",
+          "/Literal",
+          "/Mixed",
+          "/Plain",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ],
+        "catalog": [
+          "/Glob",
+          "/Literal",
+          "/Mixed",
+          "/Plain",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      }
+    ]
+  },
+  "oldUI": {
+    "samples": [
+      {
+        "kind": "deny",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP152_CONNECTED"
+        },
+        "tools": [
+          []
+        ],
+        "initializations": [
+          "/Glob",
+          "/Literal",
+          "/Mixed",
+          "/Other",
+          "/Path",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ],
+        "catalog": [
+          "/Glob",
+          "/Literal",
+          "/Mixed",
+          "/Other",
+          "/Path",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      },
+      {
+        "kind": "allow",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP152_BLOCKED"
+        },
+        "tools": [
+          []
+        ],
+        "initializations": [
+          "/Plain"
+        ],
+        "catalog": [
+          "/Plain"
+        ]
+      }
+    ]
+  },
+  "newUI": {
+    "samples": [
+      {
+        "kind": "deny",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP152_BLOCKED"
+        },
+        "tools": [
+          []
+        ],
+        "initializations": [
+          "/Other",
+          "/Path",
+          "/Scheme"
+        ],
+        "catalog": [
+          "/Other",
+          "/Path",
+          "/Scheme"
+        ]
+      },
+      {
+        "kind": "allow",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP152_CONNECTED"
+        },
+        "tools": [
+          []
+        ],
+        "initializations": [
+          "/Glob",
+          "/Literal",
+          "/Mixed",
+          "/Plain",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ],
+        "catalog": [
+          "/Glob",
+          "/Literal",
+          "/Mixed",
+          "/Plain",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      }
+    ]
+  }
+}
