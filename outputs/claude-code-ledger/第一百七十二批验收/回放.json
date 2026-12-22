@@ -1,0 +1,896 @@
+{
+  "cc": {
+    "evidence_id": "ev_0733b991663b800dcabac113251dd959c39ece5e0c9995df0dd24fc489fcdafc",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "deny-read",
+        "rule": "Read(./safe[.txt)",
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"1\\tBODY172\\n\\n<system-reminder>\\n<total_tokens>14999974 tokens left</total_tokens>\\n</system-reminder>\""
+      },
+      {
+        "kind": "deny-read-other",
+        "rule": "Read(./safe[.txt)",
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"1\\tBODY172\\n\\n<system-reminder>\\n<total_tokens>14999974 tokens left</total_tokens>\\n</system-reminder>\""
+      },
+      {
+        "kind": "deny-read-normal",
+        "rule": "Read(./safe.txt)",
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\\n\\n<syste"
+      },
+      {
+        "kind": "deny-edit",
+        "rule": "Edit(./safe[.txt)",
+        "code": 0,
+        "disk": "NEW172",
+        "reply": "\"The file <tmp>/work/safe[.txt has been updated successfully. (file state is current in your context — no need"
+      },
+      {
+        "kind": "deny-edit-other",
+        "rule": "Edit(./safe[.txt)",
+        "code": 0,
+        "disk": "NEW172",
+        "reply": "\"The file <tmp>/work/other.txt has been updated successfully. (file state is current in your context — no need"
+      },
+      {
+        "kind": "deny-edit-normal",
+        "rule": "Edit(./safe.txt)",
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\\n\\n<syste"
+      }
+    ]
+  },
+  "old": {
+    "evidence_id": "ev_362ccbb7d50aaec17823a3564c22cb5d8f67eb8582b1783cbffcc806361eb73c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "deny-read",
+        "rule": "Read(./safe[.txt)",
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"1\\tBODY172\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered"
+      },
+      {
+        "kind": "deny-read-other",
+        "rule": "Read(./safe[.txt)",
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"1\\tBODY172\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered"
+      },
+      {
+        "kind": "deny-read-normal",
+        "rule": "Read(./safe.txt)",
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\""
+      },
+      {
+        "kind": "deny-edit",
+        "rule": "Edit(./safe[.txt)",
+        "code": 0,
+        "disk": "NEW172",
+        "reply": "\"The file <tmp>/work/safe[.txt has been updated successfully.\""
+      },
+      {
+        "kind": "deny-edit-other",
+        "rule": "Edit(./safe[.txt)",
+        "code": 0,
+        "disk": "NEW172",
+        "reply": "\"The file <tmp>/work/other.txt has been updated successfully.\""
+      },
+      {
+        "kind": "deny-edit-normal",
+        "rule": "Edit(./safe.txt)",
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\""
+      }
+    ]
+  },
+  "cc2": {
+    "evidence_id": "ev_29d317c7fc74b54b4586034b6562939a6b20be7fcabe7bc54ad5d444155d85fa",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "deny-edit-range",
+        "rule": "Edit(./bad[z-a].txt)",
+        "code": 0,
+        "disk": "NEW172",
+        "reply": "\"The file <tmp>/work/bad[z-a].txt has been updated successfully. (file state is current in your context — no n"
+      },
+      {
+        "kind": "deny-edit-range-other",
+        "rule": "Edit(./bad[z-a].txt)",
+        "code": 0,
+        "disk": "NEW172",
+        "reply": "\"The file <tmp>/work/other.txt has been updated successfully. (file state is current in your context — no need"
+      },
+      {
+        "kind": "deny-edit-dir",
+        "rule": "Edit(./bad[/safe.txt)",
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\\n\\n<syste"
+      },
+      {
+        "kind": "deny-edit-only",
+        "rule": "Edit(./[)",
+        "code": 0,
+        "disk": "NEW172",
+        "reply": "\"The file <tmp>/work/[ has been updated successfully. (file state is current in your context — no need to Read"
+      },
+      {
+        "kind": "deny-edit-last",
+        "rule": "Edit(./bad[)",
+        "code": 0,
+        "disk": "NEW172",
+        "reply": "\"The file <tmp>/work/bad[ has been updated successfully. (file state is current in your context — no need to R"
+      },
+      {
+        "kind": "deny-edit-bare",
+        "rule": "Edit(bad[)",
+        "code": 0,
+        "disk": "NEW172",
+        "reply": "\"The file <tmp>/work/bad[ has been updated successfully. (file state is current in your context — no need to R"
+      },
+      {
+        "kind": "deny-read-range",
+        "rule": "Read(./bad[z-a].txt)",
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"1\\tBODY172\\n\\n<system-reminder>\\n<total_tokens>14999974 tokens left</total_tokens>\\n</system-reminder>\""
+      },
+      {
+        "kind": "deny-read-range-other",
+        "rule": "Read(./bad[z-a].txt)",
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"1\\tBODY172\\n\\n<system-reminder>\\n<total_tokens>14999974 tokens left</total_tokens>\\n</system-reminder>\""
+      }
+    ]
+  },
+  "old2": {
+    "evidence_id": "ev_2ea47ecdb01b8e025c516e0e1d9ba66e9b830a6704a782fca3a32ea9fad3fbf5",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "deny-edit-range",
+        "rule": "Edit(./bad[z-a].txt)",
+        "code": 0,
+        "disk": "NEW172",
+        "reply": "\"The file <tmp>/work/bad[z-a].txt has been updated successfully.\""
+      },
+      {
+        "kind": "deny-edit-range-other",
+        "rule": "Edit(./bad[z-a].txt)",
+        "code": 0,
+        "disk": "NEW172",
+        "reply": "\"The file <tmp>/work/other.txt has been updated successfully.\""
+      },
+      {
+        "kind": "deny-edit-dir",
+        "rule": "Edit(./bad[/safe.txt)",
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>Error calling tool (Edit): Invalid regular expression: /^bad[\\\\/safe\\\\.txt(?=$|\\\\/$)/i: Unter"
+      },
+      {
+        "kind": "deny-edit-only",
+        "rule": "Edit(./[)",
+        "code": 0,
+        "disk": "NEW172",
+        "reply": "\"The file <tmp>/work/[ has been updated successfully.\""
+      },
+      {
+        "kind": "deny-edit-last",
+        "rule": "Edit(./bad[)",
+        "code": 0,
+        "disk": "NEW172",
+        "reply": "\"The file <tmp>/work/bad[ has been updated successfully.\""
+      },
+      {
+        "kind": "deny-edit-bare",
+        "rule": "Edit(bad[)",
+        "code": 0,
+        "disk": "NEW172",
+        "reply": "\"The file <tmp>/work/bad[ has been updated successfully.\""
+      },
+      {
+        "kind": "deny-read-range",
+        "rule": "Read(./bad[z-a].txt)",
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"1\\tBODY172\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered"
+      },
+      {
+        "kind": "deny-read-range-other",
+        "rule": "Read(./bad[z-a].txt)",
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"1\\tBODY172\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered"
+      }
+    ]
+  },
+  "cc3": {
+    "evidence_id": "ev_7d1fe4b5232b6e350931c0d5976a44575e499461f3afe7ef407843931ffe908a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "deny-edit-dir",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Edit(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\\n\\n<syste"
+      },
+      {
+        "kind": "deny-edit-dir-other",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Edit(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "NEW172",
+        "reply": "\"The file <tmp>/work/other.txt has been updated successfully. (file state is current in your context — no need"
+      },
+      {
+        "kind": "deny-edit-dir-sibling",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Edit(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "NEW172",
+        "reply": "\"The file <tmp>/work/bad[/other.txt has been updated successfully. (file state is current in your context — no"
+      },
+      {
+        "kind": "deny-edit-dir-multi-other",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Edit(./bad[/safe.txt)",
+              "Edit(./other.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\\n\\n<syste"
+      },
+      {
+        "kind": "deny-read-dir",
+        "rule": "Read(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Read(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\\n\\n<syste"
+      },
+      {
+        "kind": "deny-read-dir-other",
+        "rule": "Read(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Read(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"1\\tBODY172\\n\\n<system-reminder>\\n<total_tokens>14999974 tokens left</total_tokens>\\n</system-reminder>\""
+      },
+      {
+        "kind": "deny-read-dir-multi-other",
+        "rule": "Read(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Read(./bad[/safe.txt)",
+              "Read(./other.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\\n\\n<syste"
+      }
+    ]
+  },
+  "old3": {
+    "evidence_id": "ev_8f0a0381ac742414680239b626fa0eb6cc1f2e35437999c388169af9de49956e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "deny-edit-dir",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Edit(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>Error calling tool (Edit): Invalid regular expression: /^bad[\\\\/safe\\\\.txt(?=$|\\\\/$)/i: Unter"
+      },
+      {
+        "kind": "deny-edit-dir-other",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Edit(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>Error calling tool (Edit): Invalid regular expression: /^bad[\\\\/safe\\\\.txt(?=$|\\\\/$)/i: Unter"
+      },
+      {
+        "kind": "deny-edit-dir-sibling",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Edit(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>Error calling tool (Edit): Invalid regular expression: /^bad[\\\\/safe\\\\.txt(?=$|\\\\/$)/i: Unter"
+      },
+      {
+        "kind": "deny-edit-dir-multi-other",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Edit(./bad[/safe.txt)",
+              "Edit(./other.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>Error calling tool (Edit): Invalid regular expression: /^bad[\\\\/safe\\\\.txt(?=$|\\\\/$)/i: Unter"
+      },
+      {
+        "kind": "deny-read-dir",
+        "rule": "Read(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Read(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>Error calling tool (Read): Invalid regular expression: /^bad[\\\\/safe\\\\.txt(?=$|\\\\/$)/i: Unter"
+      },
+      {
+        "kind": "deny-read-dir-other",
+        "rule": "Read(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Read(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>Error calling tool (Read): Invalid regular expression: /^bad[\\\\/safe\\\\.txt(?=$|\\\\/$)/i: Unter"
+      },
+      {
+        "kind": "deny-read-dir-multi-other",
+        "rule": "Read(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Read(./bad[/safe.txt)",
+              "Read(./other.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>Error calling tool (Read): Invalid regular expression: /^bad[\\\\/safe\\\\.txt(?=$|\\\\/$)/i: Unter"
+      }
+    ]
+  },
+  "new3": {
+    "evidence_id": "ev_b88b14757329bb1d2f1e477776e8e82c7437453a931db532ec9a28f2fd1d6a26",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "deny-edit-dir",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Edit(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\""
+      },
+      {
+        "kind": "deny-edit-dir-other",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Edit(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "NEW172",
+        "reply": "\"The file <tmp>/work/other.txt has been updated successfully.\""
+      },
+      {
+        "kind": "deny-edit-dir-sibling",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Edit(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "NEW172",
+        "reply": "\"The file <tmp>/work/bad[/other.txt has been updated successfully.\""
+      },
+      {
+        "kind": "deny-edit-dir-multi-other",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Edit(./bad[/safe.txt)",
+              "Edit(./other.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\""
+      },
+      {
+        "kind": "deny-read-dir",
+        "rule": "Read(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Read(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\""
+      },
+      {
+        "kind": "deny-read-dir-other",
+        "rule": "Read(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Read(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"1\\tBODY172\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered"
+      },
+      {
+        "kind": "deny-read-dir-multi-other",
+        "rule": "Read(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Read(./bad[/safe.txt)",
+              "Read(./other.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\""
+      }
+    ]
+  },
+  "cc4": {
+    "evidence_id": "ev_9ca62819c7dc01067008bcb2f1e830a854c66d4a4a504ef03b687f4548367dea",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "allow-edit-dir",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "allow": [
+              "Edit(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"Claude requested permissions to write to <tmp>/work/bad[/safe.txt, but you haven't granted it yet.\\n\\n<system"
+      },
+      {
+        "kind": "allow-edit-dir-other",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "allow": [
+              "Edit(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"Claude requested permissions to write to <tmp>/work/other.txt, but you haven't granted it yet.\\n\\n<system-rem"
+      },
+      {
+        "kind": "ask-edit-dir",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "ask": [
+              "Edit(./bad[/safe.txt)"
+            ],
+            "allow": [
+              "Edit(./**)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"Claude requested permissions to write to <tmp>/work/bad[/safe.txt, but you haven't granted it yet.\\n\\n<system"
+      },
+      {
+        "kind": "ask-edit-dir-other",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "ask": [
+              "Edit(./bad[/safe.txt)"
+            ],
+            "allow": [
+              "Edit(./**)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "NEW172",
+        "reply": "\"The file <tmp>/work/other.txt has been updated successfully. (file state is current in your context — no need"
+      }
+    ]
+  },
+  "old4": {
+    "evidence_id": "ev_785d4034e26dd9d325c71a92b6bed734a99887a2a180cadee7caddfcd58b1b0d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "allow-edit-dir",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "allow": [
+              "Edit(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>\""
+      },
+      {
+        "kind": "allow-edit-dir-other",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "allow": [
+              "Edit(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>\""
+      },
+      {
+        "kind": "ask-edit-dir",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "ask": [
+              "Edit(./bad[/safe.txt)"
+            ],
+            "allow": [
+              "Edit(./**)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>\""
+      },
+      {
+        "kind": "ask-edit-dir-other",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "ask": [
+              "Edit(./bad[/safe.txt)"
+            ],
+            "allow": [
+              "Edit(./**)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>\""
+      }
+    ]
+  },
+  "new4": {
+    "evidence_id": "ev_8e85d770fca0c754a18c4892ffcb1fc265aa399bd339342de31f32cb3a9dedb1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "allow-edit-dir",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "allow": [
+              "Edit(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"Claude requested permissions to write to <tmp>/work/bad[/safe.txt, but you haven't granted it yet.\""
+      },
+      {
+        "kind": "allow-edit-dir-other",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "allow": [
+              "Edit(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"Claude requested permissions to write to <tmp>/work/other.txt, but you haven't granted it yet.\""
+      },
+      {
+        "kind": "ask-edit-dir",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "ask": [
+              "Edit(./bad[/safe.txt)"
+            ],
+            "allow": [
+              "Edit(./**)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"Claude requested permissions to write to <tmp>/work/bad[/safe.txt, but you haven't granted it yet.\""
+      },
+      {
+        "kind": "ask-edit-dir-other",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "ask": [
+              "Edit(./bad[/safe.txt)"
+            ],
+            "allow": [
+              "Edit(./**)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "NEW172",
+        "reply": "\"The file <tmp>/work/other.txt has been updated successfully.\""
+      }
+    ]
+  },
+  "cc5": {
+    "evidence_id": "ev_4d1caf1ecd2f2a016b44c90097952bcfabbbe695eec076f76699791ad6a56be8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "deny-edit-dir-case",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Edit(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\\n\\n<syste"
+      },
+      {
+        "kind": "deny-edit-dir-child",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Edit(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\\n\\n<syste"
+      }
+    ]
+  },
+  "new5": {
+    "evidence_id": "ev_95bb2412029cb47584b796a886aa0463485a7586b6a77d9e814403aa25132b37",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "deny-edit-dir-case",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Edit(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\""
+      },
+      {
+        "kind": "deny-edit-dir-child",
+        "rule": "Edit(./bad[/safe.txt)",
+        "settings": {
+          "permissions": {
+            "deny": [
+              "Edit(./bad[/safe.txt)"
+            ]
+          }
+        },
+        "code": 0,
+        "disk": "BODY172",
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\""
+      }
+    ]
+  },
+  "newUI": [
+    {
+      "kind": "deny-edit-dir",
+      "rule": "Edit(./bad[/safe.txt)",
+      "settings": {
+        "permissions": {
+          "deny": [
+            "Edit(./bad[/safe.txt)"
+          ]
+        }
+      },
+      "ui": {
+        "prompted": false,
+        "visible": "CDP163_DENIED"
+      },
+      "disk": "BODY172",
+      "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\""
+    },
+    {
+      "kind": "deny-edit-dir-other",
+      "rule": "Edit(./bad[/safe.txt)",
+      "settings": {
+        "permissions": {
+          "deny": [
+            "Edit(./bad[/safe.txt)"
+          ]
+        }
+      },
+      "ui": {
+        "prompted": false,
+        "visible": "CDP163_RESULT"
+      },
+      "disk": "NEW172",
+      "reply": "\"The file <tmp>/work/other.txt has been updated successfully.\""
+    }
+  ]
+}
