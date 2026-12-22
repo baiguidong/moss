@@ -294,6 +294,19 @@ export function filterSettingsForLoad(data: unknown, file: string): ValidationEr
   ]
   if (!data || typeof data !== 'object') return warnings
   const settings = data as Record<string, unknown>
+  if (
+    'thinkingMode' in settings &&
+    !SettingsSchema().shape.thinkingMode.safeParse(settings.thinkingMode).success
+  ) {
+    warnings.push({
+      file,
+      path: 'thinkingMode',
+      message: 'Invalid thinking mode was skipped',
+      severity: 'warning',
+      preserveOnWrite: true,
+    })
+    delete settings.thinkingMode
+  }
   for (const key of ['allowedMcpServers', 'deniedMcpServers'] as const) {
     const entries = settings[key]
     if (!Array.isArray(entries)) continue
