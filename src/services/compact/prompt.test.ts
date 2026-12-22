@@ -1,5 +1,18 @@
 import { expect, test } from 'bun:test'
-import { formatCompactSummary } from './prompt.js'
+import { formatCompactSummary, getCompactPrompt, getPartialCompactPrompt } from './prompt.js'
+
+test('full and partial compaction ask for the summary directly', () => {
+  for (const prompt of [
+    getCompactPrompt('focus on tests'),
+    getPartialCompactPrompt('focus on tests', 'up_to'),
+    getPartialCompactPrompt('focus on tests', 'from'),
+  ]) {
+    expect(prompt).not.toContain('<analysis>')
+    expect(prompt).toContain('<summary>')
+    expect(prompt).toContain('focus on tests')
+    expect(prompt).toContain('Do NOT call any tools')
+  }
+})
 
 test('compaction keeps dollar sequences in the summary literal', () => {
   const content = "keep $$ $& $` $' $1 end"
