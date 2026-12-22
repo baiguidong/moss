@@ -69,6 +69,27 @@ function webFetchToolInputToPermissionRuleContent(input: {
   }
 }
 
+function matchingDomainRule(
+  rules: ReturnType<typeof getRuleByContentsForTool>,
+  content: string,
+) {
+  const exact = rules.get(content)
+  if (exact || !content.startsWith('domain:')) return exact
+  const host = content.slice('domain:'.length).toLowerCase().replace(/\.$/, '')
+  if (!host) return undefined
+  let wildcard
+  for (const [key, rule] of rules) {
+    if (!key.startsWith('domain:')) continue
+    const pattern = key.slice('domain:'.length).toLowerCase().replace(/\.$/, '')
+    if (pattern === host) return rule
+    if (pattern.startsWith('*.') && pattern.length > 2) {
+      const suffix = pattern.slice(1)
+      if (host.length > suffix.length && host.endsWith(suffix)) wildcard ??= rule
+    }
+  }
+  return wildcard
+}
+
 export const WebFetchTool = buildTool({
   name: WEB_FETCH_TOOL_NAME,
   searchHint: 'fetch and extract content from a URL',
@@ -110,11 +131,12 @@ export const WebFetchTool = buildTool({
     // Check for a rule specific to the tool input (matching hostname)
     const ruleContent = webFetchToolInputToPermissionRuleContent(input)
 
-    const denyRule = getRuleByContentsForTool(
-      permissionContext,
-      WebFetchTool,
-      'deny',
-    ).get(ruleContent)
+    const findRule = (behavior: 'deny' | 'ask' | 'allow') =>
+      matchingDomainRule(
+        getRuleByContentsForTool(permissionContext, WebFetchTool, behavior),
+        ruleContent,
+      )
+    const denyRule = findRule('deny')
     if (denyRule) {
       return {
         behavior: 'deny',
@@ -126,11 +148,7 @@ export const WebFetchTool = buildTool({
       }
     }
 
-    const askRule = getRuleByContentsForTool(
-      permissionContext,
-      WebFetchTool,
-      'ask',
-    ).get(ruleContent)
+    const askRule = findRule('ask')
     if (askRule) {
       return {
         behavior: 'ask',
@@ -143,11 +161,7 @@ export const WebFetchTool = buildTool({
       }
     }
 
-    const allowRule = getRuleByContentsForTool(
-      permissionContext,
-      WebFetchTool,
-      'allow',
-    ).get(ruleContent)
+    const allowRule = findRule('allow')
     if (allowRule) {
       return {
         behavior: 'allow',
