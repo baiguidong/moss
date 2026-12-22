@@ -11,7 +11,7 @@ import { feature } from 'bun:bundle'
 import { prepareMcpDirectoryLaunch } from '../../../packages/app-sdk/src/mcp/directories.mjs'
 import { prepareMcpPython } from '../../../packages/app-sdk/src/mcp/python-runtime.mjs'
 import { installMcpPathBindings, mcpLocalEnvironment } from '../../../packages/app-sdk/src/mcp/path-bindings.mjs'
-import { pathToFileURL } from 'node:url'
+import { getSessionRoots } from './sessionRoots.js'
 import type {
   Base64ImageSource,
   ContentBlockParam,
@@ -991,15 +991,11 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         logMCPDebug(name, `Client created, setting up request handler`)
       }
 
+      // Capture this session's roots before handling requests on transport callbacks.
+      const roots = directoryLaunch?.roots ?? await getSessionRoots()
       client.setRequestHandler(ListRootsRequestSchema, async () => {
         logMCPDebug(name, `Received ListRoots request from server`)
-        return {
-          roots: directoryLaunch?.roots ?? [
-            {
-              uri: pathToFileURL(getOriginalCwd()).href,
-            },
-          ],
-        }
+        return { roots }
       })
 
       // Add a timeout to connection attempts to prevent tests from hanging indefinitely
