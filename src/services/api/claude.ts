@@ -216,6 +216,7 @@ import {
   API_ERROR_MESSAGE_PREFIX,
   getAssistantMessageFromError,
   getErrorMessageIfRefusal,
+  isMediaSizeError,
 } from './errors.js'
 import {
   EMPTY_USAGE,
@@ -1049,6 +1050,31 @@ async function* queryModel(
 ): AsyncGenerator<
   StreamEvent | AssistantMessage | SystemAPIErrorMessage,
   void
+> {
+  const result = yield* queryModelAttempt(
+    messages, systemPrompt, thinkingConfig, tools, signal, options,
+  )
+  if (result === 'retry_without_tool_search' && !signal.aborted) {
+    // Rebuild from the original input so deferred tools get their schemas
+    // and the synthetic list of searchable names isn't sent a second time.
+    yield* queryModelAttempt(
+      messages, systemPrompt, thinkingConfig,
+      tools.filter(t => !toolMatchesName(t, TOOL_SEARCH_TOOL_NAME)),
+      signal, options,
+    )
+  }
+}
+
+async function* queryModelAttempt(
+  messages: Message[],
+  systemPrompt: SystemPrompt,
+  thinkingConfig: ThinkingConfig,
+  tools: Tools,
+  signal: AbortSignal,
+  options: Options,
+): AsyncGenerator<
+  StreamEvent | AssistantMessage | SystemAPIErrorMessage,
+  void | 'retry_without_tool_search'
 > {
   options = applySessionMossModel(options)
 
@@ -2734,6 +2760,20 @@ async function* queryModel(
       if (error instanceof APIUserAbortError) {
         releaseStreamResources()
         return
+      }
+
+      // Only retry a rejected request, never replay an accepted stream.
+      if (
+        useToolSearch &&
+        !streamResponse &&
+        !didFallBackToNonStreaming &&
+        !signal.aborted &&
+        error instanceof APIError &&
+        (error.status === 400 || error.status === 422) &&
+        !/prompt is too long/i.test(error.message) &&
+        !isMediaSizeError(error.message)
+      ) {
+        return 'retry_without_tool_search'
       }
 
       yield getAssistantMessageFromError(error, errorModel, {

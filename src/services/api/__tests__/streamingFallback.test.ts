@@ -3,6 +3,8 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { getEmptyToolPermissionContext } from '../../../Tool.js'
+import { ToolSearchTool } from '../../../tools/ToolSearchTool/ToolSearchTool.js'
+import { FileReadTool } from '../../../tools/FileReadTool/FileReadTool.js'
 import { createAssistantMessage, createUserMessage } from '../../../utils/messages.js'
 import { queryModelWithStreaming } from '../claude.js'
 import { RetryBudget } from '../retryBudget.js'
@@ -10,6 +12,7 @@ import { normalizeMessages } from '../../../utils/messages.js'
 import type { AdvancedSettings } from '../../../../packages/direct-connect-protocol/src/index.js'
 
 const envKeys = [
+  'ENABLE_TOOL_SEARCH',
   'MOSS_CONFIG_DIR', 'MOSS_FEATURE_FLAG_OVERRIDES', 'MOSS_RUNTIME_ADVANCED_SETTINGS',
   'CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK', 'MOSS_MODEL_AUTH_TOKEN',
   'MOSS_MODEL_BASE_URL', 'ANTHROPIC_API_KEY', 'CLAUDE_CODE_TEST_FIXTURES_ROOT', 'VCR_RECORD',
@@ -177,9 +180,10 @@ async function runQuery(
     headers: { 'content-type': 'application/json' },
   }),
   retryBudget?: RetryBudget,
+  tools: Parameters<typeof queryModelWithStreaming>[0]['tools'] = [],
 ) {
   process.env.MOSS_RUNTIME_ADVANCED_SETTINGS = JSON.stringify(settings)
-  const requests: { stream?: boolean }[] = []
+  const requests: { stream?: boolean; tools?: { name: string }[] }[] = []
   fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (_input, init) => {
     requests.push(JSON.parse(String(init?.body)))
     if (requests.length === 1) return firstResponse
@@ -199,7 +203,7 @@ async function runQuery(
         type: 'tool_result', tool_use_id: 'previous-tool', content: 'PDFs generated.',
       }] }),
     ],
-    systemPrompt: [], thinkingConfig: { type: 'disabled' }, tools: [],
+    systemPrompt: [], thinkingConfig: { type: 'disabled' }, tools,
     signal: new AbortController().signal,
     options: {
       model: 'fixture-model', isNonInteractiveSession: true,
@@ -220,6 +224,25 @@ async function runQuery(
 }
 
 describe('independent stream recovery policy', () => {
+  test.each([
+    [400, 'ToolSearch is not supported', 2],
+    [422, 'invalid request', 2],
+    [400, 'prompt is too long', 1],
+    [403, 'forbidden', 1],
+  ] as const)('bounds tool search recovery for %d %s', async (status, message, count) => {
+    process.env.ENABLE_TOOL_SEARCH = 'true'
+    const rejection = () => Response.json({
+      type: 'error', error: { type: 'invalid_request_error', message },
+    }, { status })
+    const result = await runQuery({}, rejection(), rejection(), undefined, [
+      ToolSearchTool, { ...FileReadTool, name: 'mcp__fixture__probe', isMcp: true },
+    ])
+    expect(result.requests.map(req => req.tools?.map(tool => tool.name)))
+      .toEqual([['ToolSearch'], ['mcp__fixture__probe']].slice(0, count))
+    expect(result.assistants).toHaveLength(1)
+    expect(result.assistants[0]?.isApiErrorMessage).toBe(true)
+  })
+
   test.each(['max_tokens', 'model_context_window_exceeded'])(
     'non-streaming %s keeps the recovered reply before the continuation signal',
     async stop_reason => {
