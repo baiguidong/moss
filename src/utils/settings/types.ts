@@ -375,7 +375,12 @@ export const SettingsSchema = lazySchema(() =>
         .describe('List of approved MCP servers from .mcp.json'),
       // List of rejected MCP servers from .mcp.json
       disabledMcpjsonServers: z
-        .array(z.string())
+        .preprocess(
+          value => typeof value === 'string' && /^[a-zA-Z0-9_-]+$/.test(value)
+            ? [value]
+            : value,
+          z.array(z.string()),
+        )
         .optional()
         .describe('List of rejected MCP servers from .mcp.json'),
       // Enterprise allowlist of MCP servers
