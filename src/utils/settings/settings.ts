@@ -306,6 +306,31 @@ export function getRelativeSettingsFilePathForSource(
   }
 }
 
+const restrictedProjectEnv = new Set([
+  'MOSS_CONFIG_DIR',
+  'CLAUDE_CONFIG_DIR',
+  'CLAUDE_CODE_TMPDIR',
+  'TMPDIR',
+  'TMP',
+  'TEMP',
+])
+
+// Filter before merging so projects cannot shadow a trusted source's value.
+// Keep the parsed file intact for edits and explicit --settings loads.
+function settingsForSource(
+  source: SettingSource,
+  settings: SettingsJson,
+): SettingsJson {
+  if (source !== 'projectSettings' && source !== 'localSettings') return settings
+  if (!settings.env) return settings
+  const env = Object.fromEntries(
+    Object.entries(settings.env).filter(
+      ([key]) => !restrictedProjectEnv.has(key.toUpperCase()),
+    ),
+  )
+  return { ...settings, env }
+}
+
 export function getSettingsForSource(
   source: SettingSource,
 ): SettingsJson | null {
@@ -359,7 +384,7 @@ function getSettingsForSourceUncached(
     }
   }
 
-  return fileSettings
+  return fileSettings && settingsForSource(source, fileSettings)
 }
 
 /**
@@ -737,7 +762,7 @@ function loadSettingsFromDisk(): SettingsWithErrors {
           if (settings) {
             mergedSettings = mergeWith(
               mergedSettings,
-              settings,
+              settingsForSource(source, settings),
               settingsMergeCustomizer,
             )
           }
