@@ -1,0 +1,5864 @@
+{
+  "cc2": {
+    "id": "ev_58d7d889323156b0066ca442e60b7a3add73c2e793aef95af5594438cf226e3a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "one",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 35955
+          },
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 36340
+          }
+        ],
+        "fields": {},
+        "value": "fixture",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\n\n<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "array",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 35955
+          },
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 36340
+          }
+        ],
+        "fields": {},
+        "value": [
+          "fixture"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\n\n<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "hyphen",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 35955
+          },
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 36340
+          }
+        ],
+        "fields": {},
+        "value": "a-b_c8",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\n\n<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "dot",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36393
+          }
+        ],
+        "fields": {},
+        "value": "a.b",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "spaces",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36393
+          }
+        ],
+        "fields": {},
+        "value": " fixture ",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "multi",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36393
+          }
+        ],
+        "fields": {},
+        "value": "a,b",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "empty",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36393
+          }
+        ],
+        "fields": {},
+        "value": "",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "wild",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36393
+          }
+        ],
+        "fields": {},
+        "value": "*",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "digit",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 35955
+          },
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 36340
+          }
+        ],
+        "fields": {},
+        "value": "8",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\n\n<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "han",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36393
+          }
+        ],
+        "fields": {},
+        "value": "中文",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "double",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 35955
+          },
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 36340
+          }
+        ],
+        "fields": {},
+        "value": "a__b",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\n\n<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "number",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36393
+          }
+        ],
+        "fields": {},
+        "value": 123,
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offone",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 35955
+          },
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 36340
+          }
+        ],
+        "fields": {},
+        "value": "fixture",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\n\n<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offarray",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 35955
+          },
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 36340
+          }
+        ],
+        "fields": {},
+        "value": [
+          "fixture"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\n\n<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offdot",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36393
+          }
+        ],
+        "fields": {},
+        "value": "a.b",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "cc3": {
+    "id": "ev_71eb7e099db9d20ab8c8aa42508749938f08dc62f9405ee4269fca917786b6fa",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "one",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36393
+          }
+        ],
+        "fields": {},
+        "value": "fixture",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "array",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36393
+          }
+        ],
+        "fields": {},
+        "value": [
+          "fixture"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offone",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 35841
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 36226
+          }
+        ],
+        "fields": {},
+        "value": "fixture",
+        "init": {
+          "servers": []
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\n\n<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>",
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offarray",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 35841
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 36226
+          }
+        ],
+        "fields": {},
+        "value": [
+          "fixture"
+        ],
+        "init": {
+          "servers": []
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\n\n<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>",
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "empty",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36393
+          }
+        ],
+        "fields": {},
+        "value": "",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "dot",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36393
+          }
+        ],
+        "fields": {},
+        "value": "a.b",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "old": {
+    "id": "ev_8cb4f9b7a66fe9925505e539621825a63cd3d2d26a6559573f0574f861c3d49b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "one",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "fixture",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "array",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32381
+          },
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\"",
+            "bytes": 32674
+          }
+        ],
+        "fields": {},
+        "value": [
+          "fixture"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "hyphen",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "a-b_c8",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "dot",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "a.b",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "spaces",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": " fixture ",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "multi",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "a,b",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "empty",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "wild",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "*",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "digit",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "8",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "han",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "中文",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "double",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "a__b",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "number",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": 123,
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offone",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "fixture",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offarray",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32381
+          },
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\"",
+            "bytes": 32674
+          }
+        ],
+        "fields": {},
+        "value": [
+          "fixture"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offdot",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "a.b",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "old3": {
+    "id": "ev_39cc6281e542ce4f0ee41340a6337e0503eb32bf58580109cbd386c41ced367f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "one",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "fixture",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "array",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": [
+          "fixture"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offone",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "fixture",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offarray",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 32267
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\"",
+            "bytes": 32560
+          }
+        ],
+        "fields": {},
+        "value": [
+          "fixture"
+        ],
+        "init": {
+          "servers": []
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "empty",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "dot",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "a.b",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "deny": {
+    "id": "ev_3db2b587cd6c2698e0565cdae76f44d4df9021ca2ec27b097a56144f3023a83f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "offone",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32381
+          },
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\"",
+            "bytes": 32674
+          }
+        ],
+        "fields": {},
+        "value": "fixture",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offarray",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32381
+          },
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\"",
+            "bytes": 32674
+          }
+        ],
+        "fields": {},
+        "value": [
+          "fixture"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offhyphen",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32381
+          },
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\"",
+            "bytes": 32674
+          }
+        ],
+        "fields": {},
+        "value": "a-b_c8",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offdigit",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32381
+          },
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\"",
+            "bytes": 32674
+          }
+        ],
+        "fields": {},
+        "value": "8",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offdouble",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32381
+          },
+          {
+            "tools": [
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\"",
+            "bytes": 32674
+          }
+        ],
+        "fields": {},
+        "value": "a__b",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offdot",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "a.b",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offspaces",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": " fixture ",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offmulti",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "a,b",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offempty",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offwild",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "*",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offhan",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "中文",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offnumber",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": 123,
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "deny3": {
+    "id": "ev_fc94d3dc80ea76d4c2b5b1fc03620bdd778cd6efd6d35f9811dcf8611ba2cc54",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "offone",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 32267
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\"",
+            "bytes": 32560
+          }
+        ],
+        "fields": {},
+        "value": "fixture",
+        "init": {
+          "servers": []
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offarray",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 0,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [],
+            "marker": true,
+            "bytes": 32267
+          },
+          {
+            "tools": [],
+            "marker": true,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\"",
+            "bytes": 32560
+          }
+        ],
+        "fields": {},
+        "value": [
+          "fixture"
+        ],
+        "init": {
+          "servers": []
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "offdot",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "value": "a.b",
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "ui": [
+    {
+      "key": "offone",
+      "name": "fixture",
+      "kind": "listWireText",
+      "turns": [],
+      "replies": [],
+      "requests": [
+        {
+          "tools": [
+            "ToolSearch"
+          ],
+          "marker": true,
+          "bytes": 101470
+        },
+        {
+          "tools": [
+            "ToolSearch"
+          ],
+          "marker": true,
+          "error": true,
+          "reply": "\"<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>\"",
+          "bytes": 101763
+        }
+      ],
+      "fields": {},
+      "value": "fixture",
+      "blocks": "string",
+      "modelContent": "<tool_use_error>Error: No such tool available: mcp__fixture__probe</tool_use_error>",
+      "ui": {
+        "mode": "bypassPermissions",
+        "actual": "bypassPermissions",
+        "visible": "DONE_115",
+        "prompted": false,
+        "action": null
+      },
+      "events": [
+        "start",
+        "child=undefined",
+        "project-dir",
+        "initialize",
+        "init:{\"listChanged\":true}",
+        "notifications/initialized",
+        "tools/list",
+        "prompts/list",
+        "prompts:head",
+        "resources/list",
+        "resources:head",
+        "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+        "prompts/list",
+        "prompts:next",
+        "resources/list",
+        "resources:next",
+        "cancel"
+      ]
+    }
+  ]
+}
