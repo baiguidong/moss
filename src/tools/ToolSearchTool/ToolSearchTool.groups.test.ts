@@ -21,6 +21,16 @@ const names = (tools: Tool[]) => tools.map(tool => tool.name)
 const search = (tools: Tool[], query: string, max_results = 1) => ToolSearchTool.call({ query, max_results }, {
   options: { tools }, getAppState: () => ({ mcp: { clients: [] } }),
 } as unknown as ToolUseContext)
+test('search uses only the refreshed permitted pool after a catalog change', async () => {
+  const stale = mcpTool('fixture', 'removed')
+  const added = mcpTool('fixture', 'added')
+  const result = await ToolSearchTool.call({ query: 'select:removed,added', max_results: 2 }, {
+    options: { tools: [stale], refreshTools: () => [added] },
+    getAppState: () => ({ mcp: { clients: [] } }),
+  } as unknown as ToolUseContext)
+  expect(result.data.matches).toEqual([added.name])
+})
+
 const appTools = createAppContributionTools([
   { appId: 'example.catalog', id: 'example.catalog/search', name: 'search', title: 'Search Catalog', description: 'Find records in catalog' },
   { appId: 'example.catalog', id: 'example.catalog/lookup', name: 'lookup', title: 'Lookup Catalog', description: 'Retrieve a record' },

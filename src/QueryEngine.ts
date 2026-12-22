@@ -1557,6 +1557,7 @@ export async function* ask({
   isMeta,
   cwd,
   tools,
+  refreshTools,
   mcpClients,
   verbose = false,
   thinkingConfig,
@@ -1589,6 +1590,7 @@ export async function* ask({
   isMeta?: boolean
   cwd: string
   tools: Tools
+  refreshTools?: () => Tools
   verbose?: boolean
   mcpClients: MCPServerConnection[]
   thinkingConfig?: ThinkingConfig
@@ -1618,6 +1620,7 @@ export async function* ask({
   const engine = new QueryEngine({
     cwd,
     tools,
+    refreshTools,
     commands,
     mcpClients,
     agents,

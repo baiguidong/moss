@@ -99,6 +99,7 @@ import {
   isShuttingDown,
 } from 'src/utils/gracefulShutdown.js'
 import { registerCleanup } from 'src/utils/cleanupRegistry.js'
+import { syncMcpToolCatalog } from 'src/services/mcp/syncMcpToolCatalog.js'
 import { createIdleTimeoutManager } from 'src/utils/idleTimeout.js'
 import type {
   SDKStatus,
@@ -1013,9 +1014,12 @@ function runHeadlessStreaming(
   }
   process.on('SIGINT', sigintHandler)
 
+  const unsubscribeCatalog = syncMcpToolCatalog(getAppState, setAppState)
+
   // Dump run()'s state at SIGTERM so a stuck session's healthsweep can name
   // the do/while(waitingForAgents) poll without reading the transcript.
   registerCleanup(async () => {
+    unsubscribeCatalog()
     const bg: Record<string, number> = {}
     for (const t of getRunningTasks(getAppState())) {
       if (isBackgroundTask(t)) bg[t.type] = (bg[t.type] ?? 0) + 1
@@ -1905,6 +1909,7 @@ function runHeadlessStreaming(
               isMeta: cmd.isMeta,
               cwd: cwd(),
               tools: allTools,
+              refreshTools: () => buildAllTools(getAppState()),
               verbose: options.verbose,
               mcpClients: allMcpClients,
               thinkingConfig: options.thinkingConfig,

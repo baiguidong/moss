@@ -379,9 +379,10 @@ export const ToolSearchTool = buildTool({
   get outputSchema(): OutputSchema {
     return outputSchema()
   },
-  async call(input, { options: { tools }, getAppState }) {
+  async call(input, { options, getAppState }) {
     const { query, max_results = 5 } = input
 
+    const tools = options.refreshTools?.() ?? options.tools
     const deferredTools = tools.filter(isDeferredTool)
     maybeInvalidateCache(deferredTools)
 

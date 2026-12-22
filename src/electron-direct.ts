@@ -16,6 +16,7 @@ import { HookWakeState } from './query/hookWake.js'
 export { inspectDesktopMcpServer } from './services/mcp/desktopProbe.js'
 export { listDesktopAppMcpTools, callDesktopAppMcpTool } from './services/mcp/desktopAppToolBridge.js'
 export { onMcpToolCatalog } from './services/mcp/catalogUpdates.js'
+import { syncMcpToolCatalog } from './services/mcp/syncMcpToolCatalog.js'
 export { configureTraceOutput, writeTraceSessionSnapshot, traceOutputStatus, drainTraceOutput } from './services/trace/traceOutput.js'
 export { toTraceMessages } from './services/api/traceMessages.js'
 import type { ImageSettings } from './services/imageGeneration.js'
@@ -836,6 +837,7 @@ export class ClaudeSession {
 
   #engine: QueryEngine | null = null
   #store: ReturnType<typeof createStore> | null = null
+  #unsubscribeCatalog?: () => void
   #pendingListeners: Array<() => void> = []
   #opts: ResolvedClaudeSessionOptions
   #queue: Array<() => void> = []
@@ -1242,6 +1244,8 @@ export class ClaudeSession {
       duration_ms: Date.now() - storeStart,
     })
     const store = this.#store
+    this.#unsubscribeCatalog?.()
+    this.#unsubscribeCatalog = syncMcpToolCatalog(store.getState, store.setState)
 
     if (resumeState) {
       const resumeRestoreStart = Date.now()
@@ -2026,6 +2030,8 @@ export class ClaudeSession {
 
   /** 销毁 session，释放资源（后续 send() 会抛错） */
   dispose() {
+    this.#unsubscribeCatalog?.()
+    this.#unsubscribeCatalog = undefined
     if (this.#mcpDisposed) return this.#mcpDisposed
     this.#disposed = true
     this.abort()
