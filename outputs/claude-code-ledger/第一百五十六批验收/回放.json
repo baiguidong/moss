@@ -1,0 +1,529 @@
+{
+  "ccPluginRules": [
+    {
+      "rule": "Bash(ls)",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Bash(ls)"
+      ],
+      "permissionsKept": false,
+      "language": "Gaelic",
+      "plugin": {
+        "fixture@sample": false
+      }
+    },
+    {
+      "rule": "Bash(ls) x",
+      "exit": 0,
+      "loaded": [
+        "Read"
+      ],
+      "permissionsKept": false,
+      "language": "Gaelic",
+      "plugin": {
+        "fixture@sample": false
+      }
+    },
+    {
+      "rule": "Bash(ls)x",
+      "exit": 0,
+      "loaded": [
+        "Read"
+      ],
+      "permissionsKept": false,
+      "language": "Gaelic",
+      "plugin": {
+        "fixture@sample": false
+      }
+    },
+    {
+      "rule": "Bash(ls) ",
+      "exit": 0,
+      "loaded": [
+        "Read"
+      ],
+      "permissionsKept": false,
+      "language": "Gaelic",
+      "plugin": {
+        "fixture@sample": false
+      }
+    },
+    {
+      "rule": "Bash(ls) (x)",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Bash(ls) (x)"
+      ],
+      "permissionsKept": false,
+      "language": "Gaelic",
+      "plugin": {
+        "fixture@sample": false
+      }
+    },
+    {
+      "rule": "Bash(ls)(x)",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Bash(ls)(x)"
+      ],
+      "permissionsKept": false,
+      "language": "Gaelic",
+      "plugin": {
+        "fixture@sample": false
+      }
+    },
+    {
+      "rule": "Read(foo) x",
+      "exit": 0,
+      "loaded": [
+        "Read"
+      ],
+      "permissionsKept": false,
+      "language": "Gaelic",
+      "plugin": {
+        "fixture@sample": false
+      }
+    },
+    {
+      "rule": "Read(foo(bar)/a)",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Read(foo(bar)/a)"
+      ],
+      "permissionsKept": false,
+      "language": "Gaelic",
+      "plugin": {
+        "fixture@sample": false
+      }
+    },
+    {
+      "rule": "Read(foo\\(bar\\)/a)",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Read(foo\\(bar\\)/a)"
+      ],
+      "permissionsKept": false,
+      "language": "Gaelic",
+      "plugin": {
+        "fixture@sample": false
+      }
+    },
+    {
+      "rule": "Bash(echo \\))",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Bash(echo \\))"
+      ],
+      "permissionsKept": false,
+      "language": "Gaelic",
+      "plugin": {
+        "fixture@sample": false
+      }
+    },
+    {
+      "rule": "Bash(echo \\))x",
+      "exit": 0,
+      "loaded": [
+        "Read"
+      ],
+      "permissionsKept": false,
+      "language": "Gaelic",
+      "plugin": {
+        "fixture@sample": false
+      }
+    },
+    {
+      "rule": "Read(foo)\\)",
+      "exit": 0,
+      "loaded": [
+        "Read"
+      ],
+      "permissionsKept": false,
+      "language": "Gaelic",
+      "plugin": {
+        "fixture@sample": false
+      }
+    }
+  ],
+  "old": [
+    {
+      "rule": "Bash(ls)",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Bash(ls)"
+      ],
+      "errors": [],
+      "permissionsKept": false,
+      "language": "English"
+    },
+    {
+      "rule": "Bash(ls) x",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Bash(ls) x"
+      ],
+      "errors": [],
+      "permissionsKept": false,
+      "language": "English"
+    },
+    {
+      "rule": "Bash(ls)x",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Bash(ls)x"
+      ],
+      "errors": [],
+      "permissionsKept": false,
+      "language": "English"
+    },
+    {
+      "rule": "Bash(ls) ",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Bash(ls) "
+      ],
+      "errors": [],
+      "permissionsKept": false,
+      "language": "English"
+    },
+    {
+      "rule": "Bash(ls) (x)",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Bash(ls) (x)"
+      ],
+      "errors": [],
+      "permissionsKept": false,
+      "language": "English"
+    },
+    {
+      "rule": "Bash(ls)(x)",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Bash(ls)(x)"
+      ],
+      "errors": [],
+      "permissionsKept": false,
+      "language": "English"
+    },
+    {
+      "rule": "Read(foo) x",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Read(foo) x"
+      ],
+      "errors": [],
+      "permissionsKept": false,
+      "language": "English"
+    },
+    {
+      "rule": "Read(foo(bar)/a)",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Read(foo(bar)/a)"
+      ],
+      "errors": [],
+      "permissionsKept": false,
+      "language": "English"
+    },
+    {
+      "rule": "Read(foo\\(bar\\)/a)",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Read(foo\\(bar\\)/a)"
+      ],
+      "errors": [],
+      "permissionsKept": false,
+      "language": "English"
+    },
+    {
+      "rule": "Bash(echo \\))",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Bash(echo \\))"
+      ],
+      "errors": [],
+      "permissionsKept": false,
+      "language": "English"
+    },
+    {
+      "rule": "Bash(echo \\))x",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Bash(echo \\))x"
+      ],
+      "errors": [],
+      "permissionsKept": false,
+      "language": "English"
+    },
+    {
+      "rule": "Read(foo)\\)",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Read(foo)\\)"
+      ],
+      "errors": [],
+      "permissionsKept": false,
+      "language": "English"
+    }
+  ],
+  "new": [
+    {
+      "rule": "Bash(ls)",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Bash(ls)"
+      ],
+      "errors": [],
+      "permissionsKept": false,
+      "language": "English"
+    },
+    {
+      "rule": "Bash(ls) x",
+      "exit": 0,
+      "loaded": [
+        "Read"
+      ],
+      "errors": [
+        "permissions.allow",
+        "permissions.deny",
+        "permissions.ask"
+      ],
+      "permissionsKept": true,
+      "language": "English"
+    },
+    {
+      "rule": "Bash(ls)x",
+      "exit": 0,
+      "loaded": [
+        "Read"
+      ],
+      "errors": [
+        "permissions.allow",
+        "permissions.deny",
+        "permissions.ask"
+      ],
+      "permissionsKept": true,
+      "language": "English"
+    },
+    {
+      "rule": "Bash(ls) ",
+      "exit": 0,
+      "loaded": [
+        "Read"
+      ],
+      "errors": [
+        "permissions.allow",
+        "permissions.deny",
+        "permissions.ask"
+      ],
+      "permissionsKept": true,
+      "language": "English"
+    },
+    {
+      "rule": "Bash(ls) (x)",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Bash(ls) (x)"
+      ],
+      "errors": [],
+      "permissionsKept": false,
+      "language": "English"
+    },
+    {
+      "rule": "Bash(ls)(x)",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Bash(ls)(x)"
+      ],
+      "errors": [],
+      "permissionsKept": false,
+      "language": "English"
+    },
+    {
+      "rule": "Read(foo) x",
+      "exit": 0,
+      "loaded": [
+        "Read"
+      ],
+      "errors": [
+        "permissions.allow",
+        "permissions.deny",
+        "permissions.ask"
+      ],
+      "permissionsKept": true,
+      "language": "English"
+    },
+    {
+      "rule": "Read(foo(bar)/a)",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Read(foo(bar)/a)"
+      ],
+      "errors": [],
+      "permissionsKept": false,
+      "language": "English"
+    },
+    {
+      "rule": "Read(foo\\(bar\\)/a)",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Read(foo\\(bar\\)/a)"
+      ],
+      "errors": [],
+      "permissionsKept": false,
+      "language": "English"
+    },
+    {
+      "rule": "Bash(echo \\))",
+      "exit": 0,
+      "loaded": [
+        "Read",
+        "Bash(echo \\))"
+      ],
+      "errors": [],
+      "permissionsKept": false,
+      "language": "English"
+    },
+    {
+      "rule": "Bash(echo \\))x",
+      "exit": 0,
+      "loaded": [
+        "Read"
+      ],
+      "errors": [
+        "permissions.allow",
+        "permissions.deny",
+        "permissions.ask"
+      ],
+      "permissionsKept": true,
+      "language": "English"
+    },
+    {
+      "rule": "Read(foo)\\)",
+      "exit": 0,
+      "loaded": [
+        "Read"
+      ],
+      "errors": [
+        "permissions.allow",
+        "permissions.deny",
+        "permissions.ask"
+      ],
+      "permissionsKept": true,
+      "language": "English"
+    }
+  ],
+  "newUI": [
+    {
+      "kind": "deny",
+      "turns": [],
+      "requests": [],
+      "rule": "node sample.cjs test:* OK151",
+      "patterns": [
+        null
+      ],
+      "rel": "node sample.cjs test:value OK151",
+      "error": "Error: 测试实例未在限定时间内打开主界面。请查看 instance.log。",
+      "hits": [],
+      "effect": null
+    },
+    {
+      "kind": "deny-other",
+      "turns": [],
+      "requests": [
+        {
+          "turn": 1,
+          "tokens": [
+            "TURN_125_1"
+          ],
+          "requestTool": true,
+          "reply": "null"
+        },
+        {
+          "turn": 1,
+          "tokens": [
+            "TURN_125_1"
+          ],
+          "requestTool": false,
+          "reply": "\"OK151\""
+        }
+      ],
+      "rule": "node sample.cjs test:* OK151",
+      "patterns": [
+        null
+      ],
+      "rel": "node sample.cjs test-value OK151",
+      "context": false,
+      "ui": {
+        "prompted": false,
+        "visible": "CDP151_READ"
+      },
+      "hits": [
+        0
+      ],
+      "effect": "ok"
+    }
+  ],
+  "retryUI": [
+    {
+      "kind": "deny",
+      "turns": [],
+      "requests": [
+        {
+          "turn": 1,
+          "tokens": [
+            "TURN_125_1"
+          ],
+          "requestTool": true,
+          "reply": "null"
+        },
+        {
+          "turn": 1,
+          "tokens": [
+            "TURN_125_1"
+          ],
+          "requestTool": false,
+          "reply": "\"Permission to use Bash with command node sample.cjs test:value OK151 has been denied.\""
+        }
+      ],
+      "rule": "node sample.cjs test:* OK151",
+      "patterns": [
+        null
+      ],
+      "rel": "node sample.cjs test:value OK151",
+      "context": false,
+      "ui": {
+        "prompted": false,
+        "visible": "CDP151_DENIED"
+      },
+      "hits": [
+        0
+      ],
+      "effect": null
+    }
+  ]
+}
