@@ -57,6 +57,7 @@ function hasUnescapedEmptyParens(str: string): boolean {
 export function validatePermissionRule(rule: string): {
   valid: boolean
   warning?: string
+  preserveOnWrite?: boolean
   error?: string
   suggestion?: string
   examples?: string[]
@@ -75,6 +76,14 @@ export function validatePermissionRule(rule: string): {
       error: 'Mismatched parentheses',
       suggestion:
         'Ensure all opening parentheses have matching closing parentheses',
+    }
+  }
+
+  if (closeCount > 0 && (!rule.endsWith(')') || isEscaped(rule, rule.length - 1))) {
+    return {
+      valid: false,
+      error: 'Unexpected text after the closing parenthesis',
+      preserveOnWrite: true,
     }
   }
 

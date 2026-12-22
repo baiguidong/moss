@@ -273,6 +273,7 @@ export function filterInvalidPermissionRules(
           path: `permissions.${key}`,
           message,
           invalidValue: rule,
+          preserveOnWrite: result.preserveOnWrite,
         })
         return false
       }
