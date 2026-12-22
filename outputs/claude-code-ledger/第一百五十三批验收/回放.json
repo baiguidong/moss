@@ -1,0 +1,627 @@
+{
+  "ccCheck": {
+    "id": "ev_d9804c71024094c98ce4f0dab7406262d7566305c122afd6cedff9a223d3ff48",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "kind": "valid",
+        "exit": 0,
+        "tools": [
+          [
+            "mcp__glob__ping",
+            "mcp__literal__ping",
+            "mcp__mixed__ping",
+            "mcp__other__ping",
+            "mcp__path__ping",
+            "mcp__plain__ping",
+            "mcp__scheme__ping",
+            "mcp__upper__ping",
+            "mcp__user__ping",
+            "mcp__wildport__ping"
+          ]
+        ],
+        "initialize": [
+          "/Glob",
+          "/Literal",
+          "/Mixed",
+          "/Other",
+          "/Path",
+          "/Plain",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      },
+      {
+        "kind": "invalid",
+        "exit": 0,
+        "tools": [
+          [
+            "mcp__glob__ping",
+            "mcp__literal__ping",
+            "mcp__mixed__ping",
+            "mcp__other__ping",
+            "mcp__path__ping",
+            "mcp__plain__ping",
+            "mcp__scheme__ping",
+            "mcp__upper__ping",
+            "mcp__user__ping",
+            "mcp__wildport__ping"
+          ]
+        ],
+        "initialize": [
+          "/Glob",
+          "/Literal",
+          "/Mixed",
+          "/Other",
+          "/Path",
+          "/Plain",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      },
+      {
+        "kind": "validFlag",
+        "exit": 0,
+        "tools": [
+          [
+            "mcp__glob__ping",
+            "mcp__literal__ping",
+            "mcp__other__ping",
+            "mcp__path__ping",
+            "mcp__plain__ping",
+            "mcp__scheme__ping",
+            "mcp__upper__ping",
+            "mcp__user__ping",
+            "mcp__wildport__ping"
+          ]
+        ],
+        "initialize": [
+          "/Glob",
+          "/Literal",
+          "/Other",
+          "/Path",
+          "/Plain",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      },
+      {
+        "kind": "invalidFlag",
+        "exit": 0,
+        "tools": [
+          [
+            "mcp__glob__ping",
+            "mcp__literal__ping",
+            "mcp__other__ping",
+            "mcp__path__ping",
+            "mcp__plain__ping",
+            "mcp__scheme__ping",
+            "mcp__upper__ping",
+            "mcp__user__ping",
+            "mcp__wildport__ping"
+          ]
+        ],
+        "initialize": [
+          "/Glob",
+          "/Literal",
+          "/Other",
+          "/Path",
+          "/Plain",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      }
+    ]
+  },
+  "ccMulti": {
+    "id": "ev_dd750c6d3227b4fa990c0d099371ed40c9f399fca562159fe36ebd135dd2b700",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "kind": "invalidFlag",
+        "exit": 0,
+        "tools": [
+          [
+            "mcp__glob__ping",
+            "mcp__literal__ping",
+            "mcp__other__ping",
+            "mcp__path__ping",
+            "mcp__plain__ping",
+            "mcp__scheme__ping",
+            "mcp__upper__ping",
+            "mcp__user__ping",
+            "mcp__wildport__ping"
+          ]
+        ],
+        "initialize": [
+          "/Glob",
+          "/Literal",
+          "/Other",
+          "/Path",
+          "/Plain",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      },
+      {
+        "kind": "invalidAllowOneFlag",
+        "exit": 0,
+        "tools": [
+          [
+            "mcp__mixed__ping"
+          ]
+        ],
+        "initialize": [
+          "/Mixed"
+        ]
+      },
+      {
+        "kind": "invalidAllowAllFlag",
+        "exit": 0,
+        "tools": [
+          []
+        ],
+        "initialize": []
+      },
+      {
+        "kind": "invalidAllowEmptyFlag",
+        "exit": 0,
+        "tools": [
+          []
+        ],
+        "initialize": []
+      },
+      {
+        "kind": "invalidProject",
+        "exit": 0,
+        "tools": [
+          [
+            "mcp__glob__ping",
+            "mcp__literal__ping",
+            "mcp__other__ping",
+            "mcp__path__ping",
+            "mcp__plain__ping",
+            "mcp__scheme__ping",
+            "mcp__upper__ping",
+            "mcp__user__ping",
+            "mcp__wildport__ping"
+          ]
+        ],
+        "initialize": [
+          "/Glob",
+          "/Literal",
+          "/Other",
+          "/Path",
+          "/Plain",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      },
+      {
+        "kind": "invalidAllowOneProject",
+        "exit": 0,
+        "tools": [
+          [
+            "mcp__mixed__ping"
+          ]
+        ],
+        "initialize": [
+          "/Mixed"
+        ]
+      }
+    ]
+  },
+  "oldMulti": {
+    "id": "ev_05b08317d966877a1d880cad16b1f3d951f6769a056a401dc2656563f72e450d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "kind": "invalidFlag",
+        "exit": 0,
+        "tools": [
+          [
+            "mcp__glob__ping",
+            "mcp__literal__ping",
+            "mcp__mixed__ping",
+            "mcp__other__ping",
+            "mcp__path__ping",
+            "mcp__plain__ping",
+            "mcp__scheme__ping",
+            "mcp__upper__ping",
+            "mcp__user__ping",
+            "mcp__wildport__ping"
+          ]
+        ],
+        "initialize": [
+          "/Glob",
+          "/Literal",
+          "/Mixed",
+          "/Other",
+          "/Path",
+          "/Plain",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      },
+      {
+        "kind": "invalidAllowOneFlag",
+        "exit": 0,
+        "tools": [
+          [
+            "mcp__glob__ping",
+            "mcp__literal__ping",
+            "mcp__mixed__ping",
+            "mcp__other__ping",
+            "mcp__path__ping",
+            "mcp__plain__ping",
+            "mcp__scheme__ping",
+            "mcp__upper__ping",
+            "mcp__user__ping",
+            "mcp__wildport__ping"
+          ]
+        ],
+        "initialize": [
+          "/Glob",
+          "/Literal",
+          "/Mixed",
+          "/Other",
+          "/Path",
+          "/Plain",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      },
+      {
+        "kind": "invalidAllowAllFlag",
+        "exit": 0,
+        "tools": [
+          [
+            "mcp__glob__ping",
+            "mcp__literal__ping",
+            "mcp__mixed__ping",
+            "mcp__other__ping",
+            "mcp__path__ping",
+            "mcp__plain__ping",
+            "mcp__scheme__ping",
+            "mcp__upper__ping",
+            "mcp__user__ping",
+            "mcp__wildport__ping"
+          ]
+        ],
+        "initialize": [
+          "/Glob",
+          "/Literal",
+          "/Mixed",
+          "/Other",
+          "/Path",
+          "/Plain",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      },
+      {
+        "kind": "invalidAllowEmptyFlag",
+        "exit": 0,
+        "tools": [
+          []
+        ],
+        "initialize": []
+      },
+      {
+        "kind": "invalidProject",
+        "exit": 0,
+        "tools": [
+          [
+            "mcp__glob__ping",
+            "mcp__literal__ping",
+            "mcp__mixed__ping",
+            "mcp__other__ping",
+            "mcp__path__ping",
+            "mcp__plain__ping",
+            "mcp__scheme__ping",
+            "mcp__upper__ping",
+            "mcp__user__ping",
+            "mcp__wildport__ping"
+          ]
+        ],
+        "initialize": [
+          "/Glob",
+          "/Literal",
+          "/Mixed",
+          "/Other",
+          "/Path",
+          "/Plain",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      },
+      {
+        "kind": "invalidAllowOneProject",
+        "exit": 0,
+        "tools": [
+          [
+            "mcp__glob__ping",
+            "mcp__literal__ping",
+            "mcp__mixed__ping",
+            "mcp__other__ping",
+            "mcp__path__ping",
+            "mcp__plain__ping",
+            "mcp__scheme__ping",
+            "mcp__upper__ping",
+            "mcp__user__ping",
+            "mcp__wildport__ping"
+          ]
+        ],
+        "initialize": [
+          "/Glob",
+          "/Literal",
+          "/Mixed",
+          "/Other",
+          "/Path",
+          "/Plain",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      }
+    ]
+  },
+  "newMulti": {
+    "id": "ev_b2640509566350bae2abb9debba23768964fd17d9b3769d09bb134bfc6c8be17",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "kind": "invalidFlag",
+        "exit": 0,
+        "tools": [
+          [
+            "mcp__glob__ping",
+            "mcp__literal__ping",
+            "mcp__other__ping",
+            "mcp__path__ping",
+            "mcp__plain__ping",
+            "mcp__scheme__ping",
+            "mcp__upper__ping",
+            "mcp__user__ping",
+            "mcp__wildport__ping"
+          ]
+        ],
+        "initialize": [
+          "/Glob",
+          "/Literal",
+          "/Other",
+          "/Path",
+          "/Plain",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      },
+      {
+        "kind": "invalidAllowOneFlag",
+        "exit": 0,
+        "tools": [
+          [
+            "mcp__mixed__ping"
+          ]
+        ],
+        "initialize": [
+          "/Mixed"
+        ]
+      },
+      {
+        "kind": "invalidAllowAllFlag",
+        "exit": 0,
+        "tools": [
+          []
+        ],
+        "initialize": []
+      },
+      {
+        "kind": "invalidAllowEmptyFlag",
+        "exit": 0,
+        "tools": [
+          []
+        ],
+        "initialize": []
+      },
+      {
+        "kind": "invalidProject",
+        "exit": 0,
+        "tools": [
+          [
+            "mcp__glob__ping",
+            "mcp__literal__ping",
+            "mcp__other__ping",
+            "mcp__path__ping",
+            "mcp__plain__ping",
+            "mcp__scheme__ping",
+            "mcp__upper__ping",
+            "mcp__user__ping",
+            "mcp__wildport__ping"
+          ]
+        ],
+        "initialize": [
+          "/Glob",
+          "/Literal",
+          "/Other",
+          "/Path",
+          "/Plain",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      },
+      {
+        "kind": "invalidAllowOneProject",
+        "exit": 0,
+        "tools": [
+          [
+            "mcp__mixed__ping"
+          ]
+        ],
+        "initialize": [
+          "/Mixed"
+        ]
+      }
+    ]
+  },
+  "oldUI": {
+    "rows": [
+      {
+        "kind": "invalidFlag",
+        "visible": {
+          "prompted": false,
+          "visible": "CDP152_CONNECTED"
+        },
+        "tools": [
+          []
+        ],
+        "initialize": [
+          "/Glob",
+          "/Literal",
+          "/Mixed",
+          "/Other",
+          "/Path",
+          "/Plain",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      },
+      {
+        "kind": "invalidAllowOneFlag",
+        "visible": {
+          "prompted": false,
+          "visible": "CDP152_CONNECTED"
+        },
+        "tools": [
+          []
+        ],
+        "initialize": [
+          "/Glob",
+          "/Literal",
+          "/Mixed",
+          "/Other",
+          "/Path",
+          "/Plain",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      },
+      {
+        "kind": "invalidAllowAllFlag",
+        "visible": {
+          "prompted": false,
+          "visible": "CDP152_CONNECTED"
+        },
+        "tools": [
+          []
+        ],
+        "initialize": [
+          "/Glob",
+          "/Literal",
+          "/Mixed",
+          "/Other",
+          "/Path",
+          "/Plain",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      }
+    ]
+  },
+  "newUI": {
+    "rows": [
+      {
+        "kind": "invalidFlag",
+        "visible": {
+          "prompted": false,
+          "visible": "CDP152_BLOCKED"
+        },
+        "tools": [
+          []
+        ],
+        "initialize": [
+          "/Glob",
+          "/Literal",
+          "/Other",
+          "/Path",
+          "/Plain",
+          "/Scheme",
+          "/Upper",
+          "/User",
+          "/Wild"
+        ]
+      },
+      {
+        "kind": "invalidAllowOneFlag",
+        "visible": {
+          "prompted": false,
+          "visible": "CDP152_CONNECTED"
+        },
+        "tools": [
+          []
+        ],
+        "initialize": [
+          "/Mixed"
+        ]
+      },
+      {
+        "kind": "invalidAllowAllFlag",
+        "visible": {
+          "prompted": false,
+          "visible": "CDP152_BLOCKED"
+        },
+        "tools": [
+          []
+        ],
+        "initialize": []
+      }
+    ]
+  }
+}
