@@ -130,6 +130,29 @@ describe('compaction ignores optional session summaries', () => {
 })
 
 describe('full conversation compaction', () => {
+  test('automatic compaction retries the original context without the rejected answer', async () => {
+    await session(async () => {
+      spyOn(hooks, 'executePreCompactHooks').mockResolvedValue({})
+      spyOn(hooks, 'executePostCompactHooks').mockResolvedValue({})
+      spyOn(sessionStart, 'processSessionStartHooks').mockResolvedValue([])
+      spyOn(sessionStorage, 'reAppendSessionMetadata').mockImplementation(() => {})
+      const { messages, context, cache } = fixture()
+      const fork = spyOn(forkedAgent, 'runForkedAgent')
+      for (const content of ['unrelated answer', '<summary>recovered</summary>']) {
+        const answer = createAssistantMessage({ content })
+        fork.mockResolvedValueOnce({
+          messages: [answer], totalUsage: answer.message.usage,
+        } as Awaited<ReturnType<typeof forkedAgent.runForkedAgent>>)
+      }
+      const { compactionResult } = await autoCompactIfNeeded(messages, context, cache, 'sdk')
+      expect(fork).toHaveBeenCalledTimes(2)
+      const retry = fork.mock.calls[1]![0]
+      expect(retry.cacheSafeParams.forkContextMessages).toEqual(messages)
+      expect(JSON.stringify(retry.promptMessages)).not.toContain('unrelated answer')
+      expect(compactionResult?.summaryMessages[0]?.message.content).toContain('recovered')
+    })
+  })
+
   for (const mode of ['automatic', 'manual', 'prompt-too-long'] as const) {
     test(`${mode} reaches the summary model and produces a compact boundary`, async () => {
       await session(async () => {
@@ -138,7 +161,9 @@ describe('full conversation compaction', () => {
         spyOn(sessionStart, 'processSessionStartHooks').mockResolvedValue([])
         spyOn(sessionStorage, 'reAppendSessionMetadata').mockImplementation(() => {})
         const { messages, context, cache } = fixture()
-        const summary = createAssistantMessage({ content: 'Continue the migration and retain compatibility.' })
+        const summary = createAssistantMessage({
+          content: '<summary>Continue the migration and retain compatibility.</summary>',
+        })
         const fork = spyOn(forkedAgent, 'runForkedAgent').mockResolvedValue({
           messages: [summary], totalUsage: summary.message.usage,
         } as Awaited<ReturnType<typeof forkedAgent.runForkedAgent>>)

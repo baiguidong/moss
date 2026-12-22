@@ -1,4 +1,5 @@
 import { buildCompactContext } from './compactContext.js'
+import { retryMissingSummary, SUMMARY_RETRY_INSTRUCTION } from './summaryRetry.js'
 import { feature } from 'bun:bundle'
 import type { UUID } from 'crypto'
 import uniqBy from 'lodash-es/uniqBy.js'
@@ -1116,21 +1117,37 @@ export function createCompactCanUseTool(): CanUseToolFn {
   })
 }
 
-async function streamCompactSummary({
-  messages,
-  summaryRequest,
-  appState,
-  context,
-  preCompactTokenCount,
-  cacheSafeParams,
-}: {
+type CompactSummaryParams = {
   messages: Message[]
   summaryRequest: UserMessage
   appState: Awaited<ReturnType<ToolUseContext['getAppState']>>
   context: ToolUseContext
   preCompactTokenCount: number
   cacheSafeParams: CacheSafeParams
-}): Promise<AssistantMessage> {
+}
+
+async function streamCompactSummary(params: CompactSummaryParams): Promise<AssistantMessage> {
+  const first = await requestCompactSummary(params)
+  const prompt = params.summaryRequest.message.content
+  if (typeof prompt !== 'string') return first
+  return retryMissingSummary(first, params.context.abortController.signal, () =>
+    requestCompactSummary({
+      ...params,
+      summaryRequest: createUserMessage({
+        content: `${prompt}\n\n${SUMMARY_RETRY_INSTRUCTION}`,
+      }),
+    }, true),
+  )
+}
+
+async function requestCompactSummary({
+  messages,
+  summaryRequest,
+  appState,
+  context,
+  preCompactTokenCount,
+  cacheSafeParams,
+}: CompactSummaryParams, isSummaryRetry = false): Promise<AssistantMessage> {
   // First reuse the main conversation's cached prefix through a forked agent,
   // then fall back to the regular streaming path if that attempt fails.
   // Send keep-alive signals during compaction to prevent remote session
@@ -1204,6 +1221,8 @@ async function streamCompactSummary({
         }
         return assistantMsg
       }
+      // The quality retry already has an original response to fall back to.
+      if (isSummaryRetry) throw new Error(ERROR_MESSAGE_INCOMPLETE_RESPONSE)
       logForDebugging(
         `Compact cache sharing: no text in response, falling back. Response: ${jsonStringify(assistantMsg)}`,
         { level: 'warn' },
@@ -1214,6 +1233,7 @@ async function streamCompactSummary({
         preCompactTokenCount,
       })
     } catch (error) {
+      if (isSummaryRetry) throw error
       logError(error)
       logEvent('tengu_compact_cache_sharing_fallback', {
         reason:
