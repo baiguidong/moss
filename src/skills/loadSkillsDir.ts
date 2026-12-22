@@ -70,6 +70,10 @@ import {
 } from '../utils/skills/localSkillDirectories.js'
 import { registerMCPSkillBuilders } from './mcpSkillBuilders.js'
 
+export function isReservedLocalSkillName(name: string): boolean {
+  return /^anthropic-skills(?::|$)/i.test(name)
+}
+
 export function managedSkillSources(): string[] | null {
   const catalog = readManagedCatalog(process.env.MOSS_HOME || getMossConfigHomeDir())
   return catalog ? catalog.resources.filter(item => item.kind === 'skill').map(item => item.source) : null
@@ -443,6 +447,7 @@ async function loadSkillsFromSkillsDir(
           return null
         }
 
+        if (isReservedLocalSkillName(entry.name)) return null
         const skillDirPath = join(basePath, entry.name)
         if (isRetiredAppAuthoringResource(skillDirPath)) return null
         const skillFilePath = join(skillDirPath, 'SKILL.md')
@@ -626,6 +631,7 @@ async function loadSkillsFromCommandsDir(
           content,
           source,
         })
+        if (isReservedLocalSkillName(cmdName)) continue
 
         const parsed = parseSkillFrontmatterFields(
           frontmatter,
