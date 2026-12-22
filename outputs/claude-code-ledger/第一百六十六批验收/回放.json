@@ -1,0 +1,1862 @@
+{
+  "inputs": [
+    "  const samples={\"ok\":\"<summary>ok166</summary>\",\"short\":\"BAD166\",\"long\":\"BAD166\".padEnd(6000,\"a\"),\"empty\":\"<summary> </summary>\",\"open\":\"<summary>BAD166\",\"close\":\"BAD166</summary>\",\"heading\":\"Summary:\\nBAD166\",\"case\":\"<SUMMARY>BAD166</SUMMARY>\",\"twice\":\"BAD166\",\"draft\":\"<analysis>draft166</analysis>\",\"fenced\":\"```\\n<summary>ok166</summary>\\n```\",\"limit\":\"BAD166\"}",
+    "  Object.assign(samples,{\"pref\":\"prefix <summary>BAD166\",\"spaced\":\"<summary >BAD166\",\"cut\":\"BAD166<summary>\",\"leading\":\"<analysis>draft</analysis><summary>BAD166\",\"huge\":\"BAD166\",\"retryOpen\":\"BAD166\",\"retryEmpty\":\"BAD166\",\"retryError\":\"BAD166\",\"retryDraft\":\"BAD166\",\"retryShort\":\"BAD166\"},{huge:'BAD166'.padEnd(50000,'a')})",
+    "  Object.assign(samples,{\"head\":\"<summary>\",\"spaces\":\"  <summary>BAD166\",\"newl\":\"prefix\\n<summary>BAD166\",\"single\":\"pre<summary>BAD166</summary>\",\"q\":\"<analysis>draft<summary>BAD166\",\"analysis\":\"<analysis>draft</analysis>pre<summary>BAD166\",\"line\":\"```\\n<summary>BAD166\",\"q2\":\"<analysis>draft</analysis>\\n<summary>BAD166\",\"missing\":\"pre<summary>BAD166\",\"dangling\":\"xxxxx<summary>y\",\"draftOnly\":\"<analysis>draft</analysis>\",\"has\":\"<summary>BAD166</summary>tail\"})",
+    "    const second={retryOpen:'<summary>second166',retryEmpty:'<summary></summary>',retryDraft:'<analysis>draft</analysis><summary>second166</summary>',retryShort:'<summary>x</summary>'}[kind]",
+    "    const text=compact?(calls===1?sample:kind==='twice'?'TWICE166':second??'<summary>second166</summary>'):'ANSWER165_'+phase"
+  ],
+  "error": "retryError second response HTTP 400 invalid_request_error",
+  "limit": "max_tokens on first reply",
+  "cc": {
+    "evidence_id": "ev_020433d2486ae62ff0e2e10c95936cda13f0860c998e749c2927f1dec9130016",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "ok",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nok166",
+        "continued": "Summary:\nok166"
+      },
+      {
+        "kind": "short",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "long",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "empty",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:",
+        "continued": "Summary:"
+      },
+      {
+        "kind": "open",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "<summary>BAD166",
+        "continued": "<summary>BAD166"
+      },
+      {
+        "kind": "close",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "heading",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "case",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "twice",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "BAD166",
+        "continued": "BAD166"
+      },
+      {
+        "kind": "draft",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "fenced",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "```\nSummary:\nok166\n```",
+        "continued": "```\nSummary:\nok166\n```"
+      },
+      {
+        "kind": "limit",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": true
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      }
+    ]
+  },
+  "cc2": {
+    "evidence_id": "ev_9e7efd74101cd9bfb143e5a426f06bb2f1fbe65a1ee1530877952a766acb8e29",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "pref",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "spaced",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "cut",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "leading",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "<summary>BAD166",
+        "continued": "<summary>BAD166"
+      },
+      {
+        "kind": "huge",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "retryOpen",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "<summary>second166",
+        "continued": "<summary>second166"
+      },
+      {
+        "kind": "retryEmpty",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:",
+        "continued": "Summary:"
+      },
+      {
+        "kind": "retryError",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "BAD166",
+        "continued": "BAD166"
+      },
+      {
+        "kind": "retryDraft",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "retryShort",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nx",
+        "continued": "Summary:\nx"
+      }
+    ]
+  },
+  "edge": {
+    "evidence_id": "ev_d721b496d4a7cce325ce4a1690eae7fa05229f5db14e43bb7535a92e15204d65",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "head",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "<summary>",
+        "continued": "<summary>"
+      },
+      {
+        "kind": "spaces",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "<summary>BAD166",
+        "continued": "<summary>BAD166"
+      },
+      {
+        "kind": "newl",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "prefix\n<summary>BAD166",
+        "continued": "prefix\n<summary>BAD166"
+      },
+      {
+        "kind": "single",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "preSummary:\nBAD166",
+        "continued": "preSummary:\nBAD166"
+      },
+      {
+        "kind": "q",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "analysis",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "line",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "```\n<summary>BAD166",
+        "continued": "```\n<summary>BAD166"
+      },
+      {
+        "kind": "q2",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "<summary>BAD166",
+        "continued": "<summary>BAD166"
+      },
+      {
+        "kind": "missing",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "dangling",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "draftOnly",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "has",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nBAD166tail",
+        "continued": "Summary:\nBAD166tail"
+      }
+    ]
+  },
+  "old": {
+    "evidence_id": "ev_cea4030c80c3397e16d597e4fa9a17d31d6e6d4a763a2dd07f04083be9b19a32",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "ok",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nok166",
+        "continued": "Summary:\nok166"
+      },
+      {
+        "kind": "short",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "BAD166",
+        "continued": "BAD166"
+      },
+      {
+        "kind": "long",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "length=6000 sha256=04146236067b5a00523f4ef8073c345fa773665e1952f025f84cd8caf135e374",
+        "continued": "length=6000 sha256=04146236067b5a00523f4ef8073c345fa773665e1952f025f84cd8caf135e374"
+      },
+      {
+        "kind": "empty",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:",
+        "continued": "Summary:"
+      },
+      {
+        "kind": "open",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "<summary>BAD166",
+        "continued": "<summary>BAD166"
+      },
+      {
+        "kind": "close",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "BAD166</summary>",
+        "continued": "BAD166</summary>"
+      },
+      {
+        "kind": "heading",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nBAD166",
+        "continued": "Summary:\nBAD166"
+      },
+      {
+        "kind": "case",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "<SUMMARY>BAD166</SUMMARY>",
+        "continued": "<SUMMARY>BAD166</SUMMARY>"
+      },
+      {
+        "kind": "twice",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "BAD166",
+        "continued": "BAD166"
+      },
+      {
+        "kind": "draft",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "",
+        "continued": ""
+      },
+      {
+        "kind": "fenced",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "```\nSummary:\nok166\n```",
+        "continued": "```\nSummary:\nok166\n```"
+      },
+      {
+        "kind": "limit",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": true
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      }
+    ]
+  },
+  "old2": {
+    "evidence_id": "ev_98dad1f9e5395b11b3dd740ab3ce31960d75eee3227264024f6744f615a64dc9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "pref",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "prefix <summary>BAD166",
+        "continued": "prefix <summary>BAD166"
+      },
+      {
+        "kind": "spaced",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "<summary >BAD166",
+        "continued": "<summary >BAD166"
+      },
+      {
+        "kind": "cut",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "BAD166<summary>",
+        "continued": "BAD166<summary>"
+      },
+      {
+        "kind": "leading",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "<summary>BAD166",
+        "continued": "<summary>BAD166"
+      },
+      {
+        "kind": "huge",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "length=50000 sha256=12ccd4702934d5231250731f762db1328c2a0248554d52666cdba45aaab0f0d8",
+        "continued": "length=50000 sha256=12ccd4702934d5231250731f762db1328c2a0248554d52666cdba45aaab0f0d8"
+      },
+      {
+        "kind": "retryOpen",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "BAD166",
+        "continued": "BAD166"
+      },
+      {
+        "kind": "retryEmpty",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "BAD166",
+        "continued": "BAD166"
+      },
+      {
+        "kind": "retryError",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "BAD166",
+        "continued": "BAD166"
+      },
+      {
+        "kind": "retryDraft",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "BAD166",
+        "continued": "BAD166"
+      },
+      {
+        "kind": "retryShort",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "BAD166",
+        "continued": "BAD166"
+      }
+    ]
+  },
+  "oldEdge": {
+    "evidence_id": "ev_7f792bf6bb1572c3b829e26aa7ff51ad06fc8b1b68d226e29d66f13d01734ea6",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "head",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "<summary>",
+        "continued": "<summary>"
+      },
+      {
+        "kind": "spaces",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "<summary>BAD166",
+        "continued": "<summary>BAD166"
+      },
+      {
+        "kind": "newl",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "prefix\n<summary>BAD166",
+        "continued": "prefix\n<summary>BAD166"
+      },
+      {
+        "kind": "single",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "preSummary:\nBAD166",
+        "continued": "preSummary:\nBAD166"
+      },
+      {
+        "kind": "q",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "<analysis>draft<summary>BAD166",
+        "continued": "<analysis>draft<summary>BAD166"
+      },
+      {
+        "kind": "analysis",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "pre<summary>BAD166",
+        "continued": "pre<summary>BAD166"
+      },
+      {
+        "kind": "line",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "```\n<summary>BAD166",
+        "continued": "```\n<summary>BAD166"
+      },
+      {
+        "kind": "q2",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "<summary>BAD166",
+        "continued": "<summary>BAD166"
+      },
+      {
+        "kind": "missing",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "pre<summary>BAD166",
+        "continued": "pre<summary>BAD166"
+      },
+      {
+        "kind": "dangling",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "xxxxx<summary>y",
+        "continued": "xxxxx<summary>y"
+      },
+      {
+        "kind": "draftOnly",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "",
+        "continued": ""
+      },
+      {
+        "kind": "has",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nBAD166tail",
+        "continued": "Summary:\nBAD166tail"
+      }
+    ]
+  },
+  "new": {
+    "evidence_id": "ev_74dff4e4d86e7db6590532b26677a821b53fb9305107324dd40eca1d4f9dfff9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "ok",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nok166",
+        "continued": "Summary:\nok166"
+      },
+      {
+        "kind": "short",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "long",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "empty",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:",
+        "continued": "Summary:"
+      },
+      {
+        "kind": "open",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "<summary>BAD166",
+        "continued": "<summary>BAD166"
+      },
+      {
+        "kind": "close",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      }
+    ]
+  },
+  "newB": {
+    "evidence_id": "ev_c0862ae4a7613003c554f0d4b65cb4d65d05e21220591d626146b094c9121bc7",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "heading",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "case",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "twice",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "BAD166",
+        "continued": "BAD166"
+      },
+      {
+        "kind": "draft",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "fenced",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "```\nSummary:\nok166\n```",
+        "continued": "```\nSummary:\nok166\n```"
+      },
+      {
+        "kind": "limit",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": true
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      }
+    ]
+  },
+  "extraA": {
+    "evidence_id": "ev_b95f851588e3983dc2e6d65c839ab129111c6075f61bf6d01ecc98ea55a77d3c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "pref",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "spaced",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "cut",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "leading",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "<summary>BAD166",
+        "continued": "<summary>BAD166"
+      },
+      {
+        "kind": "huge",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      }
+    ]
+  },
+  "extraB": {
+    "evidence_id": "ev_473e2b71f2e54ce154f22de1212e653f8ed0207a21a700c4dfe1cfa706c8f79a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "retryOpen",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "<summary>second166",
+        "continued": "<summary>second166"
+      },
+      {
+        "kind": "retryEmpty",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:",
+        "continued": "Summary:"
+      },
+      {
+        "kind": "retryError",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "BAD166",
+        "continued": "BAD166"
+      },
+      {
+        "kind": "retryDraft",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "retryShort",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nx",
+        "continued": "Summary:\nx"
+      }
+    ]
+  },
+  "edgeA": {
+    "evidence_id": "ev_d251b7e37c5c7471ca6e7e14fb39ffb7f418d43e13977d798c3b0801ad1ba7c1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "head",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "<summary>",
+        "continued": "<summary>"
+      },
+      {
+        "kind": "spaces",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "<summary>BAD166",
+        "continued": "<summary>BAD166"
+      },
+      {
+        "kind": "newl",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "prefix\n<summary>BAD166",
+        "continued": "prefix\n<summary>BAD166"
+      },
+      {
+        "kind": "single",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "preSummary:\nBAD166",
+        "continued": "preSummary:\nBAD166"
+      },
+      {
+        "kind": "q",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "analysis",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      }
+    ]
+  },
+  "edgeB": {
+    "evidence_id": "ev_6c9e42bf053563c399379b1773839e2bea9974977b7628954fe0802b548f07f5",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "line",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "```\n<summary>BAD166",
+        "continued": "```\n<summary>BAD166"
+      },
+      {
+        "kind": "q2",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "<summary>BAD166",
+        "continued": "<summary>BAD166"
+      },
+      {
+        "kind": "missing",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "dangling",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "draftOnly",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          },
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nsecond166",
+        "continued": "Summary:\nsecond166"
+      },
+      {
+        "kind": "has",
+        "codes": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "includedFirst": false
+          }
+        ],
+        "persisted": "Summary:\nBAD166tail",
+        "continued": "Summary:\nBAD166tail"
+      }
+    ]
+  },
+  "oldUI": [
+    {
+      "kind": "short",
+      "codes": [],
+      "requests": [
+        {
+          "includedFirst": false
+        }
+      ],
+      "continued": "BAD166",
+      "ui": {
+        "label": "第 1 次压缩 · 已手动压缩上下文（压缩前约 26 tokens）\n查看详情",
+        "visible": "ANSWER165_3"
+      }
+    }
+  ],
+  "newUI": [
+    {
+      "kind": "short",
+      "codes": [],
+      "requests": [
+        {
+          "includedFirst": false
+        },
+        {
+          "includedFirst": false
+        }
+      ],
+      "continued": "Summary:\nsecond166",
+      "ui": {
+        "label": "第 1 次压缩 · 已手动压缩上下文（压缩前约 26 tokens）\n查看详情",
+        "visible": "ANSWER165_3"
+      }
+    },
+    {
+      "kind": "ok",
+      "codes": [],
+      "requests": [
+        {
+          "includedFirst": false
+        }
+      ],
+      "continued": "Summary:\nok166",
+      "ui": {
+        "label": "第 1 次压缩 · 已手动压缩上下文（压缩前约 26 tokens）\n查看详情",
+        "visible": "ANSWER165_3"
+      }
+    },
+    {
+      "kind": "retryError",
+      "codes": [],
+      "requests": [
+        {
+          "includedFirst": false
+        },
+        {
+          "includedFirst": false
+        }
+      ],
+      "continued": "BAD166",
+      "ui": {
+        "label": "第 1 次压缩 · 已手动压缩上下文（压缩前约 26 tokens）\n查看详情",
+        "visible": "ANSWER165_3"
+      }
+    }
+  ]
+}
