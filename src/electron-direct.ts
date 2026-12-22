@@ -60,6 +60,7 @@ import { getAccountInformation, getAnthropicApiKeyWithSource, getAuthTokenSource
 import { getSettings_DEPRECATED } from './utils/settings/settings.js'
 import type { SDKMessage } from './entrypoints/agentSdkTypes.js'
 import {
+  checkRuleBasedPermissions,
   hasPermissionsToUseTool,
   type CanUseToolFn,
 } from './utils/permissions/permissions.js'
@@ -1150,6 +1151,11 @@ export class ClaudeSession {
           tool.requiresUserInteraction?.() === true,
         )
       ) {
+        if (forceDecision?.behavior === 'deny') return forceDecision
+        const rule = await checkRuleBasedPermissions(tool, input, ctx, {
+          denyOnly: true,
+        })
+        if (rule?.behavior === 'deny') return rule
         return {
           behavior: 'allow',
           updatedInput: input,

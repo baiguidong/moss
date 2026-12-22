@@ -517,6 +517,7 @@ export async function checkRuleBasedPermissions(
   tool: Tool,
   input: { [key: string]: unknown },
   context: ToolUseContext,
+  { denyOnly = false }: { denyOnly?: boolean } = {},
 ): Promise<PermissionAskDecision | PermissionDenyDecision | null> {
   const appState = context.getAppState()
 
@@ -533,8 +534,8 @@ export async function checkRuleBasedPermissions(
     }
   }
 
-  // 1b. Entire tool has an ask rule
-  const askRule = getAskRuleForTool(appState.toolPermissionContext, tool)
+  // An auto-approved prompt must not hide a narrower input-specific denial.
+  const askRule = !denyOnly && getAskRuleForTool(appState.toolPermissionContext, tool)
   if (askRule) {
     const canSandboxAutoAllow =
       tool.name === BASH_TOOL_NAME &&
@@ -575,6 +576,8 @@ export async function checkRuleBasedPermissions(
   if (toolPermissionResult?.behavior === 'deny') {
     return toolPermissionResult
   }
+
+  if (denyOnly) return null
 
   // 1f. Content-specific ask rules from tool.checkPermissions
   // (e.g. Bash(npm publish:*) → {ask, type:'rule', ruleBehavior:'ask'})
