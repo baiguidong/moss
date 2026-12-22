@@ -89,6 +89,24 @@ describe('agent permission constraints', () => {
     expect(resolve()).toEqual(['Bash', 'WebSearch', 'mcp__late__read'])
   })
 
+  test('agent MCP exclusions match complete servers before applying the tool list', () => {
+    const alpha = 'mcp__alpha__read'
+    const alphabet = 'mcp__alphabet__read'
+    const pool = [BashTool, ...[alpha, alphabet].map(name => ({ ...WebSearchTool, name }))]
+    for (const main of [false, true]) {
+      const resolve = (rule: string, tools?: string[]) =>
+        resolveAgentTools(
+          { source: 'flagSettings', tools, disallowedTools: [rule] },
+          pool, false, main,
+        ).resolvedTools.map(tool => tool.name)
+      expect(resolve('mcp__alpha')).toEqual(['Bash', alphabet])
+      expect(resolve('mcp__alpha__*', [alpha, alphabet])).toEqual([alphabet])
+      expect(resolve('mcp__*')).toEqual(['Bash'])
+      expect(resolve(alpha)).toEqual(['Bash', alphabet])
+      expect(resolve('mcp__other')).toEqual(['Bash', alpha, alphabet])
+    }
+  })
+
   test('verification exposes only its explicit built-in tool allowlist', () => {
     const resolved = resolveAgentTools(
       VERIFICATION_AGENT,

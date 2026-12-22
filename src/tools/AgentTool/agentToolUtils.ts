@@ -7,6 +7,7 @@ import {
   IN_PROCESS_TEAMMATE_ALLOWED_TOOLS,
 } from '../../constants/tools.js'
 import { startAgentSummarization } from '../../services/AgentSummary/agentSummary.js'
+import { getMcpPrefix, getMcpToolInfo } from '../../services/mcp/mcpStringUtils.js'
 import {
   type AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
   logEvent,
@@ -149,9 +150,16 @@ export function resolveAgentTools(
   )
 
   // Filter available tools based on disallowed list
-  const allowedAvailableTools = filteredAvailableTools.filter(
-    tool => !disallowedToolSet.has(tool.name),
-  )
+  const allowedAvailableTools = filteredAvailableTools.filter(tool => {
+    if (disallowedToolSet.has(tool.name)) return false
+    if (!disallowedToolSet.size) return true
+    const mcp = getMcpToolInfo(tool)
+    if (!mcp) return true
+    const prefix = getMcpPrefix(mcp.serverName)
+    return !disallowedToolSet.has('mcp__*') &&
+      !disallowedToolSet.has(prefix.slice(0, -2)) &&
+      !disallowedToolSet.has(prefix + '*')
+  })
 
   // If tools is undefined or ['*'], allow all tools (after filtering disallowed)
   const hasWildcard =
