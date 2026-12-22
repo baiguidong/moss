@@ -1,0 +1,1998 @@
+{
+  "samples": [
+    "const samples={",
+    "    ...{\"lead\":\"<analysis>draft165<summary>keep165</summary>\",\"leading\":\"  \\n<analysis>draft165\\n<summary>keep165</summary>\",\"noSummary\":\"<analysis>draft165\",\"broken\":\"<analysis>draft165<summary>keep165\",\"inside\":\"<summary>keep165 <analysis>xml165</analysis> end165</summary>\",\"pre\":\"pre165<analysis>draft165</analysis><summary>keep165</summary>\",\"multi\":\"<analysis>draft165</analysis>A<analysis>two165</analysis><summary>keep165</summary>\",\"after\":\"<summary>keep165</summary><analysis>after165</analysis>\",\"plainClose\":\"draft165</analysis><summary>keep165</summary>\",\"between\":\"<analysis>draft165</analysis>between165<summary>keep165</summary>\",\"mixed\":\"<analysis>draft165<summary>fake165</summary></analysis><summary>keep165</summary>\",\"noclose\":\"<analysis>draft165</analysis>raw165\",\"empty\":\"<summary> </summary>\"},",
+    "    normal:'<analysis>draft165</analysis>\\n<summary>keep165</summary>',",
+    "    dollars:\"<summary>keep165 $$ $& $` $' $1 end165</summary>\",",
+    "    quoted:'<summary>keep165 <analysis>xml165</analysis> <summary>nested165</summary> end165</summary>',",
+    "    draft:'preface165\\n<analysis>draft165\\n<summary>keep165</summary>\\ntail165',",
+    "    bare:'preface165\\n<summary>keep165</summary>\\ntail165',",
+    "    plain:'plain165',",
+    "    open:'<analysis>'.repeat(12000)+'<summary>keep165</summary>',",
+    "    unclosed:'<summary>'.repeat(12000)+'keep165',",
+    "  }"
+  ],
+  "cc": {
+    "evidence_id": "ev_ff40ccfc1a8548f2e105806bda04043606f22569f0e8bbf8f7335071543547ab",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "normal",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 137
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 137
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 146
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nSummary:\nkeep165",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nSummary:\nkeep165"
+      },
+      {
+        "kind": "dollars",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 148
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 143
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 142
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nSummary:\nkeep165 $$ $& $` $' $1 end165",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nSummary:\nkeep165 $$ $& $` $' $1 end165"
+      },
+      {
+        "kind": "quoted",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 153
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 153
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 134
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nSummary:\nkeep165 <analysis>xml165</analysis> <summary>nested165 end165</summary>",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nSummary:\nkeep165 <analysis>xml165</analysis> <summary>nested165 end165</summary>"
+      },
+      {
+        "kind": "draft",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 125
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 140
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 149
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\npreface165\n<analysis>draft165\nSummary:\nkeep165\ntail165",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\npreface165\n<analysis>draft165\nSummary:\nkeep165\ntail165"
+      },
+      {
+        "kind": "bare",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 130
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 139
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 132
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\npreface165\nSummary:\nkeep165\ntail165",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\npreface165\nSummary:\nkeep165\ntail165"
+      },
+      {
+        "kind": "plain",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 131
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 146
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 139
+          }
+        ],
+        "compactRequests": 2,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nplain165",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nplain165"
+      },
+      {
+        "kind": "open",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 141
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 142
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 136
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nSummary:\nkeep165",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nSummary:\nkeep165"
+      },
+      {
+        "kind": "unclosed",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 147
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 147
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 134
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</syst...><summary><summary><summary><summary><summary><summary><summary><summary>keep165",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</syst...><summary><summary><summary><summary><summary><summary><summary><summary>keep165"
+      }
+    ]
+  },
+  "old": {
+    "evidence_id": "ev_f020e9d5722395b83259744e120303baed2f672022473f373b904cb253f003b3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "normal",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 711
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 679
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 671
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165",
+        "continued": "Summary:\nkeep165"
+      },
+      {
+        "kind": "dollars",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 678
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 609
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 578
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165 $ <summary>keep165 $$ $& $` $' $1 end165</summary>   $1 end165",
+        "continued": "Summary:\nkeep165 $ <summary>keep165 $$ $& $` $' $1 end165</summary>   $1 end165"
+      },
+      {
+        "kind": "quoted",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 584
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 572
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 578
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165  <summary>nested165 end165</summary>",
+        "continued": "Summary:\nkeep165  <summary>nested165 end165</summary>"
+      },
+      {
+        "kind": "draft",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 594
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 584
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 577
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "preface165\n<analysis>draft165\nSummary:\nkeep165\ntail165",
+        "continued": "preface165\n<analysis>draft165\nSummary:\nkeep165\ntail165"
+      },
+      {
+        "kind": "bare",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 579
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 574
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 580
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "preface165\nSummary:\nkeep165\ntail165",
+        "continued": "preface165\nSummary:\nkeep165\ntail165"
+      },
+      {
+        "kind": "plain",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 583
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 575
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 580
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "plain165",
+        "continued": "plain165"
+      },
+      {
+        "kind": "open",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 588
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 809
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 579
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<analysis><analysis><analysis><analysis><analysis><analysis><analysis><analysis>...sis><analysis><analysis><analysis><analysis><analysis><analysis>Summary:\nkeep165",
+        "continued": "<analysis><analysis><analysis><analysis><analysis><analysis><analysis><analysis>...sis><analysis><analysis><analysis><analysis><analysis><analysis>Summary:\nkeep165"
+      },
+      {
+        "kind": "unclosed",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 582
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 879
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 589
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<summary><summary><summary><summary><summary><summary><summary><summary><summary...><summary><summary><summary><summary><summary><summary><summary><summary>keep165",
+        "continued": "<summary><summary><summary><summary><summary><summary><summary><summary><summary...><summary><summary><summary><summary><summary><summary><summary><summary>keep165"
+      }
+    ]
+  },
+  "fixed": {
+    "evidence_id": "ev_9cc1106eabb99b4f6424708b83b6e747296f6d35ce866d3334f28be0acc95e6b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "normal",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 901
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 844
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 774
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165",
+        "continued": "Summary:\nkeep165"
+      },
+      {
+        "kind": "dollars",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 801
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 855
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 1071
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165 $$ $& $` $' $1 end165",
+        "continued": "Summary:\nkeep165 $$ $& $` $' $1 end165"
+      }
+    ]
+  },
+  "cc2": {
+    "evidence_id": "ev_f5dcbb1ecdb14d1daf918b4795d6fb7da92ab88befa00517ce4b108a89abc88c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "lead",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 1214
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 149
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 150
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nSummary:\nkeep165",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nSummary:\nkeep165"
+      },
+      {
+        "kind": "leading",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 138
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 134
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 132
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nSummary:\nkeep165",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nSummary:\nkeep165"
+      },
+      {
+        "kind": "noSummary",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 131
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 153
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 140
+          }
+        ],
+        "compactRequests": 2,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\n<analysis>draft165",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\n<analysis>draft165"
+      },
+      {
+        "kind": "broken",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 125
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 138
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 143
+          }
+        ],
+        "compactRequests": 2,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\n<analysis>draft165<summary>keep165",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\n<analysis>draft165<summary>keep165"
+      },
+      {
+        "kind": "inside",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 144
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 133
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 131
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nSummary:\nkeep165 <analysis>xml165</analysis> end165",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nSummary:\nkeep165 <analysis>xml165</analysis> end165"
+      },
+      {
+        "kind": "pre",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 134
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 145
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 136
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\npre165Summary:\nkeep165",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\npre165Summary:\nkeep165"
+      },
+      {
+        "kind": "multi",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 133
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 136
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 134
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nA<analysis>two165</analysis>Summary:\nkeep165",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nA<analysis>two165</analysis>Summary:\nkeep165"
+      },
+      {
+        "kind": "after",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 144
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 138
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 137
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nSummary:\nkeep165<analysis>after165</analysis>",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nSummary:\nkeep165<analysis>after165</analysis>"
+      },
+      {
+        "kind": "plainClose",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 130
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 136
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 164
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\ndraft165</analysis>Summary:\nkeep165",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\ndraft165</analysis>Summary:\nkeep165"
+      },
+      {
+        "kind": "between",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 132
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 129
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 136
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nbetween165Summary:\nkeep165",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nbetween165Summary:\nkeep165"
+      },
+      {
+        "kind": "mixed",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 139
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 145
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 134
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nSummary:\nkeep165",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nSummary:\nkeep165"
+      },
+      {
+        "kind": "noclose",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 128
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 143
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 145
+          }
+        ],
+        "compactRequests": 2,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nraw165",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nraw165"
+      },
+      {
+        "kind": "empty",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 133
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 145
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 149
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nSummary:",
+        "continued": "<system-reminder>\n<tools-used-before-summary></tools-used-before-summary>\n</system-reminder>\nSummary:"
+      }
+    ]
+  },
+  "old2": {
+    "evidence_id": "ev_5218faeb03604f3f0429e25c6480079c9a9bb0bdb1670059fb67caa210639656",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "lead",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 632
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 653
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 660
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<analysis>draft165Summary:\nkeep165",
+        "continued": "<analysis>draft165Summary:\nkeep165"
+      },
+      {
+        "kind": "leading",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 683
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 663
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 665
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<analysis>draft165\nSummary:\nkeep165",
+        "continued": "<analysis>draft165\nSummary:\nkeep165"
+      },
+      {
+        "kind": "noSummary",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 677
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 659
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 664
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<analysis>draft165",
+        "continued": "<analysis>draft165"
+      },
+      {
+        "kind": "broken",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 651
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 571
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 576
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<analysis>draft165<summary>keep165",
+        "continued": "<analysis>draft165<summary>keep165"
+      },
+      {
+        "kind": "inside",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 576
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 569
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 579
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165  end165",
+        "continued": "Summary:\nkeep165  end165"
+      },
+      {
+        "kind": "pre",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 578
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 576
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 575
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "pre165Summary:\nkeep165",
+        "continued": "pre165Summary:\nkeep165"
+      },
+      {
+        "kind": "multi",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 573
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 571
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 574
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "A<analysis>two165</analysis>Summary:\nkeep165",
+        "continued": "A<analysis>two165</analysis>Summary:\nkeep165"
+      },
+      {
+        "kind": "after",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 587
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 573
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 577
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165",
+        "continued": "Summary:\nkeep165"
+      },
+      {
+        "kind": "plainClose",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 573
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 573
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 582
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "draft165</analysis>Summary:\nkeep165",
+        "continued": "draft165</analysis>Summary:\nkeep165"
+      },
+      {
+        "kind": "between",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 577
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 580
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 572
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "between165Summary:\nkeep165",
+        "continued": "between165Summary:\nkeep165"
+      },
+      {
+        "kind": "mixed",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 574
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 578
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 574
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165",
+        "continued": "Summary:\nkeep165"
+      },
+      {
+        "kind": "noclose",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 578
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 576
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 570
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "raw165",
+        "continued": "raw165"
+      },
+      {
+        "kind": "empty",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 578
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 570
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 578
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:",
+        "continued": "Summary:"
+      }
+    ]
+  },
+  "tags": {
+    "evidence_id": "ev_803053b47104e84a5ecdd1af455b53f2f6ec9a68c2daa2d6d8782d6db9196333",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "normal",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 867
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 774
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 781
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165",
+        "continued": "Summary:\nkeep165"
+      },
+      {
+        "kind": "dollars",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 829
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 797
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 843
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165 $$ $& $` $' $1 end165",
+        "continued": "Summary:\nkeep165 $$ $& $` $' $1 end165"
+      },
+      {
+        "kind": "quoted",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 891
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 883
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 850
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165 <analysis>xml165</analysis> <summary>nested165 end165</summary>",
+        "continued": "Summary:\nkeep165 <analysis>xml165</analysis> <summary>nested165 end165</summary>"
+      },
+      {
+        "kind": "draft",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 922
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 770
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 778
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "preface165\n<analysis>draft165\nSummary:\nkeep165\ntail165",
+        "continued": "preface165\n<analysis>draft165\nSummary:\nkeep165\ntail165"
+      },
+      {
+        "kind": "bare",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 719
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 758
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 721
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "preface165\nSummary:\nkeep165\ntail165",
+        "continued": "preface165\nSummary:\nkeep165\ntail165"
+      },
+      {
+        "kind": "plain",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 870
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 939
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 788
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "plain165",
+        "continued": "plain165"
+      },
+      {
+        "kind": "open",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 806
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 817
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 899
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165",
+        "continued": "Summary:\nkeep165"
+      },
+      {
+        "kind": "unclosed",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 821
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 826
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 876
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<summary><summary><summary><summary><summary><summary><summary><summary><summary...><summary><summary><summary><summary><summary><summary><summary><summary>keep165",
+        "continued": "<summary><summary><summary><summary><summary><summary><summary><summary><summary...><summary><summary><summary><summary><summary><summary><summary><summary>keep165"
+      }
+    ]
+  },
+  "tags2": {
+    "evidence_id": "ev_e218523c95828174605aac02c8c56e15447c0139c05031d0bdce8cb84e6d5cff",
+    "exit": {
+      "code": null,
+      "signal": 9,
+      "reason": "idle_timeout"
+    },
+    "cases": [
+      {
+        "kind": "lead",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 860
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 769
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 775
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165",
+        "continued": "Summary:\nkeep165"
+      },
+      {
+        "kind": "leading",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 828
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 801
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 846
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165",
+        "continued": "Summary:\nkeep165"
+      },
+      {
+        "kind": "noSummary",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 901
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 883
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 896
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<analysis>draft165",
+        "continued": "<analysis>draft165"
+      },
+      {
+        "kind": "broken",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 923
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 750
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 753
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<analysis>draft165<summary>keep165",
+        "continued": "<analysis>draft165<summary>keep165"
+      },
+      {
+        "kind": "inside",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 722
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 754
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 720
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165 <analysis>xml165</analysis> end165",
+        "continued": "Summary:\nkeep165 <analysis>xml165</analysis> end165"
+      },
+      {
+        "kind": "pre",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 861
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 867
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 802
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "pre165Summary:\nkeep165",
+        "continued": "pre165Summary:\nkeep165"
+      },
+      {
+        "kind": "multi",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 825
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 843
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 861
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "A<analysis>two165</analysis>Summary:\nkeep165",
+        "continued": "A<analysis>two165</analysis>Summary:\nkeep165"
+      },
+      {
+        "kind": "after",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 851
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 868
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 883
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165<analysis>after165</analysis>",
+        "continued": "Summary:\nkeep165<analysis>after165</analysis>"
+      },
+      {
+        "kind": "plainClose",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 740
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 602
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 664
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "draft165</analysis>Summary:\nkeep165",
+        "continued": "draft165</analysis>Summary:\nkeep165"
+      },
+      {
+        "kind": "between",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 641
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 656
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 673
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "between165Summary:\nkeep165",
+        "continued": "between165Summary:\nkeep165"
+      },
+      {
+        "kind": "mixed",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 618
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 808
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 849
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165",
+        "continued": "Summary:\nkeep165"
+      },
+      {
+        "kind": "noclose",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 674
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 656
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 775
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "raw165",
+        "continued": "raw165"
+      }
+    ]
+  },
+  "tagsA": {
+    "evidence_id": "ev_f5b01f8186c1f8f2a73706ab42bccdd4e827ef54e5da5b6af54266ebbc421e49",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "lead",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 938
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 872
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 751
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165",
+        "continued": "Summary:\nkeep165"
+      },
+      {
+        "kind": "leading",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 806
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 840
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 910
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165",
+        "continued": "Summary:\nkeep165"
+      },
+      {
+        "kind": "noSummary",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 769
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 826
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 1430
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<analysis>draft165",
+        "continued": "<analysis>draft165"
+      },
+      {
+        "kind": "broken",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 811
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 917
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 877
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "<analysis>draft165<summary>keep165",
+        "continued": "<analysis>draft165<summary>keep165"
+      },
+      {
+        "kind": "inside",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 837
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 853
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 654
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165 <analysis>xml165</analysis> end165",
+        "continued": "Summary:\nkeep165 <analysis>xml165</analysis> end165"
+      },
+      {
+        "kind": "pre",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 651
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 647
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 673
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "pre165Summary:\nkeep165",
+        "continued": "pre165Summary:\nkeep165"
+      },
+      {
+        "kind": "multi",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 635
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 596
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 573
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "A<analysis>two165</analysis>Summary:\nkeep165",
+        "continued": "A<analysis>two165</analysis>Summary:\nkeep165"
+      }
+    ]
+  },
+  "tagsB": {
+    "evidence_id": "ev_15c3390decd7a9baeda763a88d16f6d6186ed62f22b3b388f14f80b0aac9579f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "after",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 887
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 872
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 798
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165<analysis>after165</analysis>",
+        "continued": "Summary:\nkeep165<analysis>after165</analysis>"
+      },
+      {
+        "kind": "plainClose",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 795
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 841
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 896
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "draft165</analysis>Summary:\nkeep165",
+        "continued": "draft165</analysis>Summary:\nkeep165"
+      },
+      {
+        "kind": "between",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 794
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 838
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 1395
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "between165Summary:\nkeep165",
+        "continued": "between165Summary:\nkeep165"
+      },
+      {
+        "kind": "mixed",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 843
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 936
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 863
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:\nkeep165",
+        "continued": "Summary:\nkeep165"
+      },
+      {
+        "kind": "noclose",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 837
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 818
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 641
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "raw165",
+        "continued": "raw165"
+      },
+      {
+        "kind": "empty",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 659
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 651
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 674
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "Summary:",
+        "continued": "Summary:"
+      }
+    ]
+  },
+  "ccLong": {
+    "evidence_id": "ev_af0888662f86e68f485056e4cb8a340015c7375d7e467313a39923e86ccc608b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "unclosed",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 2015
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 234
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 308
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "length=108007 sha256=514963ddac2915ea07474f3f2a17323934559b2354f4f9ce860ff16542d45518",
+        "continued": "length=108007 sha256=514963ddac2915ea07474f3f2a17323934559b2354f4f9ce860ff16542d45518"
+      }
+    ]
+  },
+  "tagsLong": {
+    "evidence_id": "ev_8255eb250786f416d8c9a50f45cbb9e7c7c5acc9b038ad534712a99144bb77b2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "unclosed",
+        "turns": [
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 793
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 794
+          },
+          {
+            "code": 0,
+            "signal": null,
+            "ms": 1199
+          }
+        ],
+        "compactRequests": 1,
+        "persisted": "length=108007 sha256=514963ddac2915ea07474f3f2a17323934559b2354f4f9ce860ff16542d45518",
+        "continued": "length=108007 sha256=514963ddac2915ea07474f3f2a17323934559b2354f4f9ce860ff16542d45518"
+      }
+    ]
+  },
+  "oldUI": [
+    {
+      "kind": "dollars",
+      "turns": [],
+      "compactRequests": 1,
+      "continued": "Summary:\nkeep165 $ <summary>keep165 $$ $& $` $' $1 end165</summary>   $1 end165",
+      "ui": {
+        "label": "第 1 次压缩 · 已手动压缩上下文（压缩前约 26 tokens）\n查看详情",
+        "visible": "ANSWER165_3"
+      }
+    }
+  ],
+  "dollarUI": [
+    {
+      "kind": "dollars",
+      "turns": [],
+      "compactRequests": 1,
+      "continued": "Summary:\nkeep165 $$ $& $` $' $1 end165",
+      "ui": {
+        "label": "第 1 次压缩 · 已手动压缩上下文（压缩前约 26 tokens）\n查看详情",
+        "visible": "ANSWER165_3"
+      }
+    }
+  ],
+  "tagsUI": [
+    {
+      "kind": "inside",
+      "turns": [],
+      "compactRequests": 1,
+      "continued": "Summary:\nkeep165 <analysis>xml165</analysis> end165",
+      "ui": {
+        "label": "第 1 次压缩 · 已手动压缩上下文（压缩前约 26 tokens）\n查看详情",
+        "visible": "ANSWER165_3"
+      }
+    },
+    {
+      "kind": "lead",
+      "turns": [],
+      "compactRequests": 1,
+      "continued": "Summary:\nkeep165",
+      "ui": {
+        "label": "第 1 次压缩 · 已手动压缩上下文（压缩前约 26 tokens）\n查看详情",
+        "visible": "ANSWER165_3"
+      }
+    },
+    {
+      "kind": "open",
+      "turns": [],
+      "compactRequests": 1,
+      "continued": "Summary:\nkeep165",
+      "ui": {
+        "label": "第 1 次压缩 · 已手动压缩上下文（压缩前约 26 tokens）\n查看详情",
+        "visible": "ANSWER165_3"
+      }
+    }
+  ]
+}
