@@ -867,6 +867,7 @@ export { transformSkillFiles }
 // State for dynamically discovered skills
 const dynamicSkillDirs = new Set<string>()
 const dynamicSkills = new Map<string, Command>()
+const activeConditionalSkills = new Map<string, Command>()
 
 // --- Conditional skills (path-filtered) ---
 
@@ -963,7 +964,7 @@ export async function discoverSkillDirsForPaths(
 
 /**
  * Loads skills from the given directories and merges them into the dynamic skills map.
- * Skills from directories closer to the file (deeper paths) take precedence.
+ * Keep distinct roots so that colliding skills can be addressed by directory.
  *
  * @param dirs Array of skill directories to load from (should be sorted deepest first)
  */
@@ -986,11 +987,11 @@ export async function addSkillDirectories(dirs: string[]): Promise<void> {
     dirs.map(dir => loadSkillsFromSkillsDir(dir, 'projectSettings')),
   )
 
-  // Process in reverse order (shallower first) so deeper paths override
+  // Process shallower directories first for stable listing order.
   for (let i = loadedSkills.length - 1; i >= 0; i--) {
     for (const { skill } of loadedSkills[i] ?? []) {
       if (skill.type === 'prompt') {
-        dynamicSkills.set(skill.name, skill)
+        dynamicSkills.set(skill.skillRoot ?? skill.name, skill)
       }
     }
   }
@@ -1023,9 +1024,12 @@ export async function addSkillDirectories(dirs: string[]): Promise<void> {
  * Gets all dynamically discovered skills.
  * These are skills discovered from file paths during the session.
  */
-export function getDynamicSkills(): Command[] {
-  if (managedSkillSources()) return []
-  return Array.from(dynamicSkills.values())
+export function getDynamicSkills(): { conditional: Command[]; nested: Command[] } {
+  if (managedSkillSources()) return { conditional: [], nested: [] }
+  return {
+    conditional: Array.from(activeConditionalSkills.values()),
+    nested: Array.from(dynamicSkills.values()),
+  }
 }
 
 /**
@@ -1074,7 +1078,7 @@ export function activateConditionalSkillsForPaths(
 
       if (skillIgnore.ignores(relativePath)) {
         // Activate this skill by moving it to dynamic skills
-        dynamicSkills.set(name, skill)
+        activeConditionalSkills.set(name, skill)
         conditionalSkills.delete(name)
         activatedConditionalSkillNames.add(name)
         activated.push(name)
@@ -1090,8 +1094,8 @@ export function activateConditionalSkillsForPaths(
     logEvent('tengu_dynamic_skills_changed', {
       source:
         'conditional_paths' as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
-      previousCount: dynamicSkills.size - activated.length,
-      newCount: dynamicSkills.size,
+      previousCount: dynamicSkills.size + activeConditionalSkills.size - activated.length,
+      newCount: dynamicSkills.size + activeConditionalSkills.size,
       addedCount: activated.length,
       directoryCount: 0,
     })
@@ -1116,6 +1120,7 @@ export function getConditionalSkillCount(): number {
 export function clearDynamicSkills(): void {
   dynamicSkillDirs.clear()
   dynamicSkills.clear()
+  activeConditionalSkills.clear()
   conditionalSkills.clear()
   activatedConditionalSkillNames.clear()
 }

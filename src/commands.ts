@@ -68,6 +68,7 @@ import model from './commands/model/index.js'
 import effort from './commands/effort/index.js'
 import stats from './commands/stats/index.js'
 import { getSettingSourceName } from './utils/settings/constants.js'
+import { qualifyNestedSkills } from './skills/qualifyNestedSkill.js'
 import {
   type Command,
   getCommandName,
@@ -223,24 +224,22 @@ export async function getCommands(cwd: string): Promise<Command[]> {
   const allCommands = await loadAllCommands(cwd)
 
   // Get dynamic skills discovered during file operations
-  const dynamicSkills = getDynamicSkills()
+  const { conditional, nested } = getDynamicSkills()
 
   // Build base commands without dynamic skills
   const baseCommands = allCommands.filter(
     _ => meetsAvailabilityRequirement(_) && isCommandEnabled(_),
   )
 
-  if (dynamicSkills.length === 0) {
+  if (!conditional.length && !nested.length) {
     return baseCommands
   }
 
-  // Dedupe dynamic skills - only add if not already present
-  const baseCommandNames = new Set(baseCommands.map(c => c.name))
-  const uniqueDynamicSkills = dynamicSkills.filter(
-    s =>
-      !baseCommandNames.has(s.name) &&
-      meetsAvailabilityRequirement(s) &&
-      isCommandEnabled(s),
+  const uniqueDynamicSkills = qualifyNestedSkills(
+    nested.filter(s => meetsAvailabilityRequirement(s) && isCommandEnabled(s)),
+    cwd,
+    baseCommands.flatMap(c => [c.name, getCommandName(c), ...(c.aliases ?? [])]),
+    conditional.filter(s => meetsAvailabilityRequirement(s) && isCommandEnabled(s)),
   )
 
   if (uniqueDynamicSkills.length === 0) {

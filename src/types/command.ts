@@ -166,6 +166,8 @@ export type CommandAvailability =
   'console'
 
 export type CommandBase = {
+  /** Original name of a directory-qualified skill, for deny rules only. */
+  nestedSkillName?: string
   availability?: CommandAvailability[]
   description: string
   hasUserSpecifiedDescription?: boolean

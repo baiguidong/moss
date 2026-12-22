@@ -320,9 +320,14 @@ export const SkillTool: Tool<InputSchema, Output, Progress> = buildTool({
     // Check if command exists
     const foundCommand = findCommand(normalizedCommandName, commands)
     if (!foundCommand) {
+      const variants = commands
+        .filter(c => c.nestedSkillName === normalizedCommandName && !c.disableModelInvocation)
+        .map(c => c.name)
       return {
         result: false,
-        message: `Unknown skill: ${normalizedCommandName}`,
+        message: variants.length
+          ? `Unknown skill: ${normalizedCommandName}. Directory-scoped variants exist: ${variants.join(', ')}. Choose the directory containing the files you are working on.`
+          : `Unknown skill: ${normalizedCommandName}`,
         errorCode: 2,
       }
     }
@@ -375,7 +380,10 @@ export const SkillTool: Tool<InputSchema, Output, Progress> = buildTool({
       'deny',
     )
     for (const [ruleContent, rule] of denyRules.entries()) {
-      if (skillRuleMatches(ruleContent, commandName)) {
+      if (
+        skillRuleMatches(ruleContent, commandName) ||
+        (commandObj?.nestedSkillName && skillRuleMatches(ruleContent, commandObj.nestedSkillName))
+      ) {
         return {
           behavior: 'deny',
           message: `Skill execution blocked by permission rules`,
@@ -717,6 +725,7 @@ const SAFE_SKILL_PROPERTIES = new Set([
   'source',
   'disableNonInteractive',
   'skillRoot',
+  'nestedSkillName',
   'context',
   'agent',
   'getPromptForCommand',
