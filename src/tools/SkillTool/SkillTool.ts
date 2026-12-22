@@ -331,7 +331,10 @@ export const SkillTool: Tool<InputSchema, Output, Progress> = buildTool({
     if (foundCommand.disableModelInvocation) {
       return {
         result: false,
-        message: `Skill ${normalizedCommandName} cannot be used with ${SKILL_TOOL_NAME} tool due to disable-model-invocation`,
+        message:
+          `Skill ${normalizedCommandName} cannot be used with ${SKILL_TOOL_NAME} tool due to disable-model-invocation. ` +
+          `Ask the user to run /${normalizedCommandName} themselves. ` +
+          "Do not replicate this skill's workflow by other means. It requires explicit user invocation.",
         errorCode: 4,
       }
     }
