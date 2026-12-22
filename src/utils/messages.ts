@@ -1588,6 +1588,46 @@ function sanitizeErrorToolResultContent(
   })
 }
 
+function withCompactFileReferences(messages: Message[]): Message[] {
+  const index = findLastCompactBoundaryIndex(messages)
+  if (index < 0) return messages
+  const context = messages[index]?.compactMetadata?.context
+  if (context?.version !== 1 || !Array.isArray(context.entries)) return messages
+
+  const summaryIds = new Set<string>()
+  const files = new Map<string, string>()
+  for (const entry of context.entries) {
+    if (typeof entry?.id !== 'string') continue
+    if (entry.kind === 'summary') summaryIds.add(entry.id)
+    if (entry.kind !== 'attachment' || entry.content?.type !== 'file') continue
+    const path = entry.content.filename
+    if (typeof path === 'string' && path) files.set(path, entry.id)
+  }
+  if (!files.size) return messages
+
+  let summaryIndex = -1
+  const present = new Set<string>()
+  for (let i = index + 1; i < messages.length; i++) {
+    const message = messages[i]!
+    if (message.type === 'user' && message.isCompactSummary && summaryIds.has(message.uuid)) {
+      summaryIndex = i
+    }
+    if (message.type === 'attachment') present.add(message.uuid)
+  }
+  if (summaryIndex < 0) return messages
+  const notes: string[] = []
+  for (const [path, id] of files) {
+    if (present.has(id)) continue
+    notes.push(`File ${JSON.stringify(path)} was read or changed before compaction. Use Read if you need its contents.`)
+  }
+  if (!notes.length) return messages
+  const references = createUserMessage({
+    content: wrapInSystemReminder(notes.join('\n')),
+    isMeta: true,
+  })
+  return [...messages.slice(0, summaryIndex + 1), references, ...messages.slice(summaryIndex + 1)]
+}
+
 export function normalizeMessagesForAPI(
   messages: Message[],
   tools: Tools = [],
@@ -1595,7 +1635,7 @@ export function normalizeMessagesForAPI(
   // First, reorder attachments to bubble up until they hit a tool result or assistant message
   // Then strip virtual messages — they're display-only (e.g. REPL inner tool
   // calls) and must never reach the API.
-  const reorderedMessages = reorderAttachmentsForAPI(messages).filter(
+  const reorderedMessages = reorderAttachmentsForAPI(withCompactFileReferences(messages)).filter(
     m => !((m.type === 'user' || m.type === 'assistant') && m.isVirtual),
   )
 
