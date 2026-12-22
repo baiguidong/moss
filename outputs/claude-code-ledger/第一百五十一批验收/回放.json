@@ -1,0 +1,340 @@
+{
+  "ccRetry": [
+    {
+      "kind": "toString",
+      "code": 0,
+      "signal": null,
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command echo OK151 > marker has been denied."
+    },
+    {
+      "kind": "constructor",
+      "code": 0,
+      "signal": null,
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command echo OK151 > marker has been denied."
+    },
+    {
+      "kind": "hasOwnProperty",
+      "code": 0,
+      "signal": null,
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command echo OK151 > marker has been denied."
+    },
+    {
+      "kind": "valueOf",
+      "code": 0,
+      "signal": null,
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command echo OK151 > marker has been denied."
+    },
+    {
+      "kind": "toLocaleString",
+      "code": 0,
+      "signal": null,
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command echo OK151 > marker has been denied."
+    },
+    {
+      "kind": "allow-toString",
+      "code": 0,
+      "signal": null,
+      "rule": "unrelated *",
+      "command": "echo OK151 > marker",
+      "hits": [
+        0
+      ],
+      "effect": "OK151\n",
+      "reply": "(Bash completed with no output)"
+    },
+    {
+      "kind": "allow-constructor",
+      "code": 0,
+      "signal": null,
+      "rule": "unrelated *",
+      "command": "echo OK151 > marker",
+      "hits": [
+        0
+      ],
+      "effect": "OK151\n",
+      "reply": "(Bash completed with no output)"
+    },
+    {
+      "kind": "ordinary",
+      "code": 0,
+      "signal": null,
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command echo OK151 > marker has been denied."
+    }
+  ],
+  "oldNames": [
+    {
+      "kind": "toString",
+      "code": 0,
+      "signal": null,
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [],
+      "effect": "OK151\n",
+      "reply": "(Bash completed with no output)"
+    },
+    {
+      "kind": "constructor",
+      "code": 0,
+      "signal": null,
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [],
+      "effect": "OK151\n",
+      "reply": "(Bash completed with no output)"
+    },
+    {
+      "kind": "hasOwnProperty",
+      "code": 0,
+      "signal": null,
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [],
+      "effect": "OK151\n",
+      "reply": "(Bash completed with no output)"
+    },
+    {
+      "kind": "valueOf",
+      "code": 0,
+      "signal": null,
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [],
+      "effect": "OK151\n",
+      "reply": "(Bash completed with no output)"
+    },
+    {
+      "kind": "toLocaleString",
+      "code": 0,
+      "signal": null,
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [],
+      "effect": "OK151\n",
+      "reply": "(Bash completed with no output)"
+    },
+    {
+      "kind": "allow-toString",
+      "code": 0,
+      "signal": null,
+      "rule": "unrelated *",
+      "command": "echo OK151 > marker",
+      "hits": [],
+      "effect": "OK151\n",
+      "reply": "(Bash completed with no output)"
+    },
+    {
+      "kind": "allow-constructor",
+      "code": 0,
+      "signal": null,
+      "rule": "unrelated *",
+      "command": "echo OK151 > marker",
+      "hits": [],
+      "effect": "OK151\n",
+      "reply": "(Bash completed with no output)"
+    },
+    {
+      "kind": "ordinary",
+      "code": 0,
+      "signal": null,
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command echo OK151 > marker has been denied."
+    }
+  ],
+  "newNames": [
+    {
+      "kind": "toString",
+      "code": 0,
+      "signal": null,
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command echo OK151 > marker has been denied."
+    },
+    {
+      "kind": "constructor",
+      "code": 0,
+      "signal": null,
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command echo OK151 > marker has been denied."
+    },
+    {
+      "kind": "hasOwnProperty",
+      "code": 0,
+      "signal": null,
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command echo OK151 > marker has been denied."
+    },
+    {
+      "kind": "valueOf",
+      "code": 0,
+      "signal": null,
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command echo OK151 > marker has been denied."
+    },
+    {
+      "kind": "toLocaleString",
+      "code": 0,
+      "signal": null,
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command echo OK151 > marker has been denied."
+    },
+    {
+      "kind": "allow-toString",
+      "code": 0,
+      "signal": null,
+      "rule": "unrelated *",
+      "command": "echo OK151 > marker",
+      "hits": [
+        0
+      ],
+      "effect": "OK151\n",
+      "reply": "(Bash completed with no output)"
+    },
+    {
+      "kind": "allow-constructor",
+      "code": 0,
+      "signal": null,
+      "rule": "unrelated *",
+      "command": "echo OK151 > marker",
+      "hits": [
+        0
+      ],
+      "effect": "OK151\n",
+      "reply": "(Bash completed with no output)"
+    },
+    {
+      "kind": "ordinary",
+      "code": 0,
+      "signal": null,
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command echo OK151 > marker has been denied."
+    }
+  ],
+  "oldUI": [
+    {
+      "kind": "toString",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP151_DONE"
+      },
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [],
+      "effect": "OK151\n",
+      "reply": "(Bash completed with no output)"
+    }
+  ],
+  "newUI": [
+    {
+      "kind": "toString",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP151_DENIED"
+      },
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command echo OK151 > marker has been denied."
+    },
+    {
+      "kind": "constructor",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP151_DENIED"
+      },
+      "rule": "echo *",
+      "command": "echo OK151 > marker",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command echo OK151 > marker has been denied."
+    },
+    {
+      "kind": "allow-toString",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP151_DONE"
+      },
+      "rule": "unrelated *",
+      "command": "echo OK151 > marker",
+      "hits": [
+        0
+      ],
+      "effect": "OK151\n",
+      "reply": "(Bash completed with no output)"
+    }
+  ]
+}
