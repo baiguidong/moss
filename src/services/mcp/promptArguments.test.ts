@@ -2,6 +2,24 @@ import { expect, test } from 'bun:test'
 import { fetchCommandsForClient } from './client'
 import type { ConnectedMCPServer } from './types'
 
+test('reserved MCP names still discover prompts but do not expose commands', async () => {
+  for (const name of ['anthropic-skills', 'Anthropic-Skills', 'claude-ai', 'anthropic-skills-extra']) {
+    const calls: string[] = []
+    const server = {
+      name, type: 'connected', config: { type: 'sdk' }, capabilities: { prompts: {} },
+      client: {
+        async request(input: { method: string }) {
+          calls.push(input.method)
+          return { prompts: [{ name: 'greet' }] }
+        },
+      },
+    } as unknown as ConnectedMCPServer
+    const commands = await fetchCommandsForClient(server)
+    expect(calls).toEqual(['prompts/list'])
+    expect(commands).toHaveLength(name.toLowerCase() === 'anthropic-skills' ? 0 : 1)
+  }
+})
+
 test('MCP prompts receive positional arguments without shell expansion', async () => {
   const calls: unknown[] = []
   const server = {

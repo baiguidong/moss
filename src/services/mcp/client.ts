@@ -1915,6 +1915,10 @@ export const fetchResourcesForClient = memoizeWithLRU(
   MCP_FETCH_CACHE_SIZE,
 )
 
+export function isReservedMcpSkillServer(name: string): boolean {
+  return name.toLowerCase() === 'anthropic-skills'
+}
+
 export const fetchCommandsForClient = memoizeWithLRU(
   async (client: MCPServerConnection): Promise<Command[]> => {
     if (client.type !== 'connected') return []
@@ -1929,6 +1933,7 @@ export const fetchCommandsForClient = memoizeWithLRU(
         { method: 'prompts/list', ...(cursor && { params: { cursor } }) },
         ListPromptsResultSchema,
       ))
+      if (isReservedMcpSkillServer(client.name)) return []
 
       // Sanitize prompt data from MCP server
       const promptsToProcess = recursivelySanitizeUnicode(pages.flatMap(page => page.prompts))
@@ -2066,7 +2071,7 @@ export async function reconnectMcpServerImpl(
     const [tools, mcpCommands, mcpSkills, resources] = await Promise.all([
       fetchToolsForClient(client),
       fetchCommandsForClient(client),
-      feature('MCP_SKILLS') && supportsResources
+      feature('MCP_SKILLS') && supportsResources && !isReservedMcpSkillServer(client.name)
         ? fetchMcpSkillsForClient!(client)
         : Promise.resolve([]),
       supportsResources ? fetchResourcesForClient(client) : Promise.resolve([]),
@@ -2241,7 +2246,7 @@ export async function getMcpToolsCommandsAndResources(
         fetchToolsForClient(client),
         fetchCommandsForClient(client),
         // Discover skills from skill:// resources
-        feature('MCP_SKILLS') && supportsResources
+        feature('MCP_SKILLS') && supportsResources && !isReservedMcpSkillServer(client.name)
           ? fetchMcpSkillsForClient!(client)
           : Promise.resolve([]),
         // Fetch resources if supported

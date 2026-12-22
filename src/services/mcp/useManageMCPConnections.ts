@@ -6,6 +6,7 @@ import type { Tool } from '../../Tool.js'
 import {
   clearServerCache,
   fetchCommandsForClient,
+  isReservedMcpSkillServer,
   fetchResourcesForClient,
   fetchToolsForClient,
   getMcpToolsCommandsAndResources,
@@ -422,7 +423,7 @@ export function useManageMCPConnections(
                   fetchCommandsForClient.cache.delete(fetchKey)
                   const [mcpPrompts, mcpSkills] = await Promise.all([
                     fetchCommandsForClient(client),
-                    feature('MCP_SKILLS')
+                    feature('MCP_SKILLS') && !isReservedMcpSkillServer(client.name)
                       ? fetchMcpSkillsForClient!(client)
                       : Promise.resolve([]),
                   ])
@@ -457,7 +458,7 @@ export function useManageMCPConnections(
                 try {
                   const fetchKey = getMcpClientFetchCacheKey(client)
                   fetchResourcesForClient.cache.delete(fetchKey)
-                  if (feature('MCP_SKILLS')) {
+                  if (feature('MCP_SKILLS') && !isReservedMcpSkillServer(client.name)) {
                     // Skills are discovered from resources, so refresh them too.
                     // Invalidate prompts cache as well: we write commands here,
                     // and a concurrent prompts/list_changed could otherwise have
