@@ -40,7 +40,7 @@ const named = {
   'agentTeamsEnabled':['多助手协作','允许多个助手协同完成任务。'],
   'agentMode':['运行位置','选择使用本机或远端的 Agent。'],
   'localEnabled':['本机运行','启用本机 Agent。'],
-  'cleanupPeriodDays':['历史保留天数','设置会话历史的自动清理周期。'],
+  'cleanupPeriodDays':['历史保留天数','未设置时永久保留会话历史。设置为正整数后，自动清理超过指定天数的记录。'],
   'userAvatar':['个人头像','设置聊天中显示的头像。'],
   'hooks':['自动执行规则','在工具调用、会话等事件发生时执行指定动作。'],
   'enabled':['启用','开启或停用此功能。'],

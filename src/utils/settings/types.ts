@@ -272,11 +272,11 @@ export const SettingsSchema = lazySchema(() =>
         ),
       cleanupPeriodDays: z
         .number()
-        .nonnegative()
         .int()
+        .min(1)
         .optional()
         .describe(
-          'Number of days to retain chat transcripts (default: 30). Setting to 0 disables session persistence entirely: no transcripts are written and existing transcripts are deleted at startup.',
+          'Number of days to retain chat transcripts. Set a positive integer or omit to keep transcripts indefinitely.',
         ),
       env: EnvironmentVariablesSchema()
         .optional()

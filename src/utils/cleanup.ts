@@ -18,8 +18,6 @@ import {
 import { TOOL_RESULTS_SUBDIR } from './toolResultStorage.js'
 import { cleanupStaleAgentWorktrees } from './worktree.js'
 
-const DEFAULT_CLEANUP_PERIOD_DAYS = 30
-
 // These project-level directories are not sessions, even if they contain tool-results.
 const projectEntries = new Set([
   'memory', 'tiny_memory', 'bagel', 'cloud-snapshots',
@@ -30,12 +28,11 @@ export function isProjectStorageEntry(name: string): boolean {
   return projectEntries.has(name.toLowerCase())
 }
 
-function getCutoffDate(): Date {
-  const settings = getSettings_DEPRECATED() || {}
-  const cleanupPeriodDays =
-    settings.cleanupPeriodDays ?? DEFAULT_CLEANUP_PERIOD_DAYS
-  const cleanupPeriodMs = cleanupPeriodDays * 24 * 60 * 60 * 1000
-  return new Date(Date.now() - cleanupPeriodMs)
+function getCutoffDate(): Date | undefined {
+  const days = getSettings_DEPRECATED()?.cleanupPeriodDays
+  if (!days || !Number.isSafeInteger(days) || days < 1) return undefined
+  const cutoff = new Date(Date.now() - days * 86_400_000)
+  return Number.isFinite(cutoff.getTime()) ? cutoff : undefined
 }
 
 export type CleanupResult = {
@@ -101,6 +98,7 @@ async function cleanupOldFilesInDirectory(
 export async function cleanupOldMessageFiles(): Promise<CleanupResult> {
   const fsImpl = getFsImplementation()
   const cutoffDate = getCutoffDate()
+  if (!cutoffDate) return { messages: 0, errors: 0 }
   const errorPath = CACHE_PATHS.errors()
   const baseCachePath = CACHE_PATHS.baseLogs()
 
@@ -176,6 +174,7 @@ export async function cleanupOldSessionFiles(): Promise<CleanupResult> {
 export async function cleanupProjectSessions(projectsDir: string): Promise<CleanupResult> {
   const cutoffDate = getCutoffDate()
   const result: CleanupResult = { messages: 0, errors: 0 }
+  if (!cutoffDate) return result
   const fsImpl = getFsImplementation()
 
   let projectDirents
@@ -303,6 +302,7 @@ async function cleanupSingleDirectory(
 ): Promise<CleanupResult> {
   const cutoffDate = getCutoffDate()
   const result: CleanupResult = { messages: 0, errors: 0 }
+  if (!cutoffDate) return result
   const fsImpl = getFsImplementation()
 
   let dirents
@@ -338,6 +338,7 @@ export function cleanupOldPlanFiles(): Promise<CleanupResult> {
 export async function cleanupOldFileHistoryBackups(): Promise<CleanupResult> {
   const cutoffDate = getCutoffDate()
   const result: CleanupResult = { messages: 0, errors: 0 }
+  if (!cutoffDate) return result
   const fsImpl = getFsImplementation()
 
   try {
@@ -383,6 +384,7 @@ export async function cleanupOldFileHistoryBackups(): Promise<CleanupResult> {
 export async function cleanupOldSessionEnvDirs(): Promise<CleanupResult> {
   const cutoffDate = getCutoffDate()
   const result: CleanupResult = { messages: 0, errors: 0 }
+  if (!cutoffDate) return result
   const fsImpl = getFsImplementation()
 
   try {
@@ -429,6 +431,7 @@ export async function cleanupOldSessionEnvDirs(): Promise<CleanupResult> {
 export async function cleanupOldDebugLogs(): Promise<CleanupResult> {
   const cutoffDate = getCutoffDate()
   const result: CleanupResult = { messages: 0, errors: 0 }
+  if (!cutoffDate) return result
   const fsImpl = getFsImplementation()
   const debugDir = join(getMossConfigHomeDir(), 'logs', 'debug')
 
@@ -463,7 +466,7 @@ export async function cleanupOldDebugLogs(): Promise<CleanupResult> {
 
 export async function cleanupOldMessageFilesInBackground(): Promise<void> {
   // If settings have validation errors but the user explicitly set cleanupPeriodDays,
-  // skip cleanup entirely rather than falling back to the default (30 days).
+  // skip cleanup entirely rather than applying a lower-priority setting.
   // This prevents accidentally deleting files when the user intended a different retention period.
   const { errors } = getSettingsWithAllErrors()
   if (errors.length > 0 && rawSettingsContainsKey('cleanupPeriodDays')) {
@@ -473,15 +476,17 @@ export async function cleanupOldMessageFilesInBackground(): Promise<void> {
     return
   }
 
+  await cleanupOldImageCaches()
+  const cutoffDate = getCutoffDate()
+  if (!cutoffDate) return
   await cleanupOldMessageFiles()
   await cleanupOldSessionFiles()
   await cleanupOldPlanFiles()
   await cleanupOldFileHistoryBackups()
   await cleanupOldSessionEnvDirs()
   await cleanupOldDebugLogs()
-  await cleanupOldImageCaches()
-  await cleanupOldPastes(getCutoffDate())
-  const removedWorktrees = await cleanupStaleAgentWorktrees(getCutoffDate())
+  await cleanupOldPastes(cutoffDate)
+  const removedWorktrees = await cleanupStaleAgentWorktrees(cutoffDate)
   if (removedWorktrees > 0) {
     logEvent('tengu_worktree_cleanup', { removed: removedWorktrees })
   }

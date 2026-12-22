@@ -4,6 +4,26 @@ import os from 'node:os'
 import path from 'node:path'
 import { inspectMossAgentConfiguration, applyMossAgentConfiguration, getMossAgentConfigurationSchema } from './mossConfiguration.js'
 
+test('project retention rejects zero without changing the saved configuration', () => {
+  const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'moss-retention-'))
+  try {
+    fs.mkdirSync(path.join(workspace, '.moss'))
+    const inspect = () => inspectMossAgentConfiguration(workspace, 'project')
+    const change = (value?: number) => applyMossAgentConfiguration({
+      workspace, scope: 'project', revision: inspect().revision,
+      operations: [{ path: 'cleanupPeriodDays', value, remove: value === undefined }],
+    })
+    expect(inspect().stored.cleanupPeriodDays).toBeUndefined()
+    const saved = change(7)
+    expect(saved.stored.cleanupPeriodDays).toBe(7)
+    expect(() => change(0)).toThrow('cleanupPeriodDays')
+    expect(inspect().revision).toBe(saved.revision)
+    expect(change().stored.cleanupPeriodDays).toBeUndefined()
+  } finally {
+    fs.rmSync(workspace, { recursive: true, force: true })
+  }
+})
+
 test('configuration schema is generated from the runtime and project writes preserve unrelated keys',()=>{
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'moss-config-runtime-'))
   const previous=process.env.MOSS_CONFIG_DIR;process.env.MOSS_CONFIG_DIR=path.join(root,'user')
