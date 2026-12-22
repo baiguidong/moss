@@ -51,6 +51,8 @@ function isTooSmallIssue(issue: ZodIssue): issue is ZodIssue & {
 export type FieldPath = string
 
 export type ValidationError = {
+  /** The entire settings file was rejected, not just this entry. */
+  fileRejected?: boolean
   /** Relative file path */
   file?: string
   /** Field path in dot notation */

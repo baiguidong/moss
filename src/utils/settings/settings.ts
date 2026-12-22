@@ -219,6 +219,7 @@ function parseSettingsFileUncached(path: string): {
 
     if (!result.success) {
       const errors = formatZodError(result.error, path)
+      for (const error of errors) error.fileRejected = true
       return { settings: null, errors: [...warnings, ...errors] }
     }
 

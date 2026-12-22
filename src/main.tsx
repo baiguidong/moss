@@ -95,6 +95,7 @@ import { processSessionStartHooks, processSetupHooks } from './utils/sessionStar
 import { cacheSessionTitle, getSessionIdFromLog, saveAgentSetting, saveMode, searchSessionsByCustomTitle, sessionIdExists } from './utils/sessionStorage.js';
 import { ensureMdmSettingsLoaded } from './utils/settings/mdm/settings.js';
 import { getInitialSettings, getSettingsWithErrors, MAX_SETTINGS_FILE_BYTES } from './utils/settings/settings.js';
+import { formatPrintSettingsErrors } from './utils/settings/printSettingsErrors.js';
 import { resetSettingsCache } from './utils/settings/settingsCache.js';
 import type { ValidationError } from './utils/settings/validation.js';
 import { generateTempFilePath } from './utils/tempfile.js';
@@ -1425,6 +1426,9 @@ async function run(): Promise<CommanderCommand> {
           onExit: () => gracefulShutdownSync(1)
         });
       }
+    } else if (print && (!outputFormat || outputFormat === 'text')) {
+      const message = formatPrintSettingsErrors(getSettingsWithErrors().errors);
+      if (message) process.stderr.write(message);
     }
 
     if (!isNonInteractiveSession) {
