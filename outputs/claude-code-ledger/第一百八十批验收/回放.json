@@ -1,0 +1,1161 @@
+{
+  "cc": {
+    "evidence_id": "ev_f2e932686bd742a357d0ee1ab383887a11e74a88d99b2c15236fe4104eb12828",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "prefix",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n- dataviz: Use this skill wheneve"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175. Did you mean review175?</tool_use_error>"
+      },
+      {
+        "kind": "direct",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "hasBody": true,
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n- dataviz: Use this skill wheneve"
+        ],
+        "reply": "\"Launching skill: review175"
+      },
+      {
+        "kind": "other",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "other:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n- dataviz: Use this skill wheneve"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: other:review175</tool_use_error>"
+      },
+      {
+        "kind": "missing",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:none180"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n- dataviz: Use this skill wheneve"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:none180</tool_use_error>"
+      },
+      {
+        "kind": "upper",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "Anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n- dataviz: Use this skill wheneve"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: Anthropic-skills:review175</tool_use_error>"
+      },
+      {
+        "kind": "slash",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "/anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n- dataviz: Use this skill wheneve"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175. Did you mean review175?</tool_use_error>"
+      },
+      {
+        "kind": "double",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n- dataviz: Use this skill wheneve"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:anthropic-skills:review175</tool_use_error>"
+      },
+      {
+        "kind": "hidden",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": null,
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175</tool_use_error>"
+      },
+      {
+        "kind": "deny",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review175)"
+          ]
+        },
+        "hasBody": false,
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n- dataviz: Use this skill wheneve"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175</tool_use_error>"
+      },
+      {
+        "kind": "claude",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "claude-ai:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n- dataviz: Use this skill wheneve"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: claude-ai:review175</tool_use_error>"
+      }
+    ]
+  },
+  "old": {
+    "evidence_id": "ev_b28de1ae1d566b649b1b5456c01df3bac641f576b31a8f53e0f05d05cb8b5257",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "prefix",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175</tool_use_error>\""
+      },
+      {
+        "kind": "direct",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "hasBody": true,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"Launching skill: review175\""
+      },
+      {
+        "kind": "other",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "other:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: other:review175</tool_use_error>\""
+      },
+      {
+        "kind": "missing",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:none180"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:none180</tool_use_error>\""
+      },
+      {
+        "kind": "upper",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "Anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: Anthropic-skills:review175</tool_use_error>\""
+      },
+      {
+        "kind": "slash",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "/anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175</tool_use_error>\""
+      },
+      {
+        "kind": "double",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:anthropic-skills:review175</tool_use_error>\""
+      },
+      {
+        "kind": "hidden",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": null,
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175</tool_use_error>\""
+      },
+      {
+        "kind": "deny",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review175)"
+          ]
+        },
+        "hasBody": false,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175</tool_use_error>\""
+      },
+      {
+        "kind": "claude",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "claude-ai:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: claude-ai:review175</tool_use_error>\""
+      }
+    ]
+  },
+  "new": {
+    "evidence_id": "ev_fd984526be0da8982612fc410afea9b0b19af5488b4ba6ad6c420238c0b09fbb",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "prefix",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175. Did you mean review175?</tool_use_error>\""
+      },
+      {
+        "kind": "direct",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "hasBody": true,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"Launching skill: review175\""
+      },
+      {
+        "kind": "other",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "other:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: other:review175</tool_use_error>\""
+      },
+      {
+        "kind": "missing",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:none180"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:none180</tool_use_error>\""
+      },
+      {
+        "kind": "upper",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "Anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: Anthropic-skills:review175</tool_use_error>\""
+      },
+      {
+        "kind": "slash",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "/anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175. Did you mean review175?</tool_use_error>\""
+      },
+      {
+        "kind": "double",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:anthropic-skills:review175</tool_use_error>\""
+      },
+      {
+        "kind": "hidden",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": null,
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175</tool_use_error>\""
+      },
+      {
+        "kind": "deny",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review175)"
+          ]
+        },
+        "hasBody": false,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175</tool_use_error>\""
+      },
+      {
+        "kind": "claude",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "claude-ai:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: claude-ai:review175</tool_use_error>\""
+      }
+    ]
+  },
+  "cc2": {
+    "evidence_id": "ev_f875464a1643fb8f5f48ceac6fac146d8b9cbc8f0fddd1f1d1675fc330c29dae",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "prefixdeny",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review *)"
+          ]
+        },
+        "hasBody": false,
+        "actual": false,
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n- dataviz: Use this skill wheneve"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175</tool_use_error>"
+      },
+      {
+        "kind": "ask",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {
+          "ask": [
+            "Skill(review175)"
+          ]
+        },
+        "hasBody": false,
+        "actual": false,
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n- dataviz: Use this skill wheneve"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175. Did you mean review175?</tool_use_error>"
+      },
+      {
+        "kind": "real",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": false,
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n- dataviz: Use this skill wheneve"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175. Did you mean review175?</tool_use_error>"
+      }
+    ]
+  },
+  "old2": {
+    "evidence_id": "ev_04e6e9de9938e4e88d06912376753334f052befc3218588a10413aa037ea1898",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "prefixdeny",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review *)"
+          ]
+        },
+        "hasBody": false,
+        "actual": false,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175</tool_use_error>\""
+      },
+      {
+        "kind": "ask",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {
+          "ask": [
+            "Skill(review175)"
+          ]
+        },
+        "hasBody": false,
+        "actual": false,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175</tool_use_error>\""
+      },
+      {
+        "kind": "real",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": true,
+        "listed": [
+          "w175: actual180\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"Launching skill: anthropic-skills:review175\""
+      }
+    ]
+  },
+  "new2": {
+    "evidence_id": "ev_129440e00330d8d0ed004a94bf7eb79546f3af52c14267776b5129042040549a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "prefixdeny",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review *)"
+          ]
+        },
+        "hasBody": false,
+        "actual": false,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175</tool_use_error>\""
+      },
+      {
+        "kind": "ask",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {
+          "ask": [
+            "Skill(review175)"
+          ]
+        },
+        "hasBody": false,
+        "actual": false,
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175. Did you mean review175?</tool_use_error>\""
+      },
+      {
+        "kind": "real",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": true,
+        "listed": [
+          "w175: actual180\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "reply": "\"Launching skill: anthropic-skills:review175\""
+      }
+    ]
+  },
+  "cc3": {
+    "evidence_id": "ev_a53ca77b4f94fc9d7a67243458cbf466fad000f0a6df507a31001addc044d6a4",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "real",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": false,
+        "listed": false,
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175. Did you mean review175?</tool_use_error>"
+      },
+      {
+        "kind": "bare",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": false,
+        "listed": false,
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills</tool_use_error>"
+      },
+      {
+        "kind": "upper",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "Anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": false,
+        "listed": false,
+        "reply": "\"<tool_use_error>Unknown skill: Anthropic-skills:review175</tool_use_error>"
+      },
+      {
+        "kind": "similar",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills-extra:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": true,
+        "listed": true,
+        "reply": "\"Launching skill: anthropic-skills-extra:review175"
+      },
+      {
+        "kind": "claude",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "claude-ai:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": true,
+        "listed": true,
+        "reply": "\"Launching skill: claude-ai:review175"
+      },
+      {
+        "kind": "command",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": false,
+        "listed": false,
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175. Did you mean review175?</tool_use_error>"
+      },
+      {
+        "kind": "command-claude",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "claude-ai:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": true,
+        "listed": true,
+        "reply": "\"Launching skill: claude-ai:review175"
+      },
+      {
+        "kind": "command-upper",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "Anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": false,
+        "listed": false,
+        "reply": "\"<tool_use_error>Unknown skill: Anthropic-skills:review175</tool_use_error>"
+      },
+      {
+        "kind": "command-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(anthropic-skills:*)"
+          ]
+        },
+        "hasBody": false,
+        "actual": false,
+        "listed": false,
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175. Did you mean review175?</tool_use_error>"
+      },
+      {
+        "kind": "real-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(anthropic-skills:*)"
+          ]
+        },
+        "hasBody": false,
+        "actual": false,
+        "listed": false,
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175. Did you mean review175?</tool_use_error>"
+      }
+    ]
+  },
+  "old3": {
+    "evidence_id": "ev_4e73586b841e9c2c0e602bd5a8d0e409496a3e07a7378c9dd224030152681c2c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "real",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": true,
+        "listed": true,
+        "reply": "\"Launching skill: anthropic-skills:review175\""
+      },
+      {
+        "kind": "bare",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": true,
+        "listed": true,
+        "reply": "\"Launching skill: anthropic-skills\""
+      },
+      {
+        "kind": "upper",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "Anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": true,
+        "listed": true,
+        "reply": "\"Launching skill: Anthropic-skills:review175\""
+      },
+      {
+        "kind": "similar",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills-extra:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": true,
+        "listed": true,
+        "reply": "\"Launching skill: anthropic-skills-extra:review175\""
+      },
+      {
+        "kind": "claude",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "claude-ai:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": true,
+        "listed": true,
+        "reply": "\"Launching skill: claude-ai:review175\""
+      },
+      {
+        "kind": "command",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": true,
+        "listed": true,
+        "reply": "\"Launching skill: anthropic-skills:review175\""
+      },
+      {
+        "kind": "command-claude",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "claude-ai:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": true,
+        "listed": true,
+        "reply": "\"Launching skill: claude-ai:review175\""
+      },
+      {
+        "kind": "command-upper",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "Anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": true,
+        "listed": true,
+        "reply": "\"Launching skill: Anthropic-skills:review175\""
+      },
+      {
+        "kind": "command-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(anthropic-skills:*)"
+          ]
+        },
+        "hasBody": false,
+        "actual": true,
+        "listed": true,
+        "reply": "\"Launching skill: anthropic-skills:review175\""
+      },
+      {
+        "kind": "real-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(anthropic-skills:*)"
+          ]
+        },
+        "hasBody": false,
+        "actual": true,
+        "listed": true,
+        "reply": "\"Launching skill: anthropic-skills:review175\""
+      }
+    ]
+  },
+  "new3": {
+    "evidence_id": "ev_496ec98ffa1b7eb221cc9816beaf9e875c2e723378b00bc54a07808799b9ed5b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "real",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": false,
+        "listed": false,
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175. Did you mean review175?</tool_use_error>\""
+      },
+      {
+        "kind": "bare",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": false,
+        "listed": false,
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills</tool_use_error>\""
+      },
+      {
+        "kind": "upper",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "Anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": false,
+        "listed": false,
+        "reply": "\"<tool_use_error>Unknown skill: Anthropic-skills:review175</tool_use_error>\""
+      },
+      {
+        "kind": "similar",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills-extra:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": true,
+        "listed": true,
+        "reply": "\"Launching skill: anthropic-skills-extra:review175\""
+      },
+      {
+        "kind": "claude",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "claude-ai:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": true,
+        "listed": true,
+        "reply": "\"Launching skill: claude-ai:review175\""
+      },
+      {
+        "kind": "command",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": false,
+        "listed": false,
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175. Did you mean review175?</tool_use_error>\""
+      },
+      {
+        "kind": "command-claude",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "claude-ai:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": true,
+        "listed": true,
+        "reply": "\"Launching skill: claude-ai:review175\""
+      },
+      {
+        "kind": "command-upper",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "Anthropic-skills:review175"
+        },
+        "permissions": {},
+        "hasBody": false,
+        "actual": false,
+        "listed": false,
+        "reply": "\"<tool_use_error>Unknown skill: Anthropic-skills:review175</tool_use_error>\""
+      },
+      {
+        "kind": "command-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(anthropic-skills:*)"
+          ]
+        },
+        "hasBody": false,
+        "actual": false,
+        "listed": false,
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175. Did you mean review175?</tool_use_error>\""
+      },
+      {
+        "kind": "real-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "anthropic-skills:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(anthropic-skills:*)"
+          ]
+        },
+        "hasBody": false,
+        "actual": false,
+        "listed": false,
+        "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175. Did you mean review175?</tool_use_error>\""
+      }
+    ]
+  },
+  "ui": [
+    {
+      "kind": "prefix",
+      "input": {
+        "skill": "anthropic-skills:review175"
+      },
+      "permissions": {},
+      "hasBody": false,
+      "listed": [
+        "r；不要把技能安装成 App。\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+      ],
+      "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175. Did you mean review175?</tool_use_error>\"",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP159_NO_BODY"
+      }
+    },
+    {
+      "kind": "deny",
+      "input": {
+        "skill": "anthropic-skills:review175"
+      },
+      "permissions": {
+        "deny": [
+          "Skill(review175)"
+        ]
+      },
+      "hasBody": false,
+      "listed": [
+        "r；不要把技能安装成 App。\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+      ],
+      "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175</tool_use_error>\"",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP159_NO_BODY"
+      }
+    }
+  ],
+  "uiFinal": [
+    {
+      "kind": "real",
+      "input": {
+        "skill": "anthropic-skills:review175"
+      },
+      "permissions": {},
+      "hasBody": false,
+      "actual": false,
+      "listed": false,
+      "reply": "\"<tool_use_error>Unknown skill: anthropic-skills:review175. Did you mean review175?</tool_use_error>\"",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP159_NO_BODY"
+      }
+    },
+    {
+      "kind": "claude",
+      "input": {
+        "skill": "claude-ai:review175"
+      },
+      "permissions": {},
+      "hasBody": false,
+      "actual": true,
+      "listed": true,
+      "reply": "\"Launching skill: claude-ai:review175\"",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP159_NO_BODY"
+      }
+    }
+  ]
+}
