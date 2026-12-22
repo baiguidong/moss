@@ -309,23 +309,32 @@ export function getCompactPrompt(customInstructions?: string): string {
  * @returns The formatted summary with analysis stripped and summary tags replaced by headers
  */
 export function formatCompactSummary(summary: string): string {
+  // Search each delimiter once per block. Restarting a lazy regex at every
+  // unclosed tag can stall compaction on long replies.
   let formattedSummary = summary
+  const analysis = summary.indexOf('<analysis>')
+  let start = summary.indexOf('<summary>')
+  if (analysis >= 0 && (start < 0 || analysis < start)) {
+    const end = summary.indexOf('</analysis>', analysis)
+    if (end >= 0) {
+      formattedSummary = summary.slice(0, analysis) + summary.slice(end + '</analysis>'.length)
+      start = formattedSummary.indexOf('<summary>')
+    } else if (start >= 0 && !summary.slice(0, analysis).trim() &&
+      summary.includes('</summary>', start)) {
+      // A leading draft may be missing its closing tag.
+      formattedSummary = summary.slice(start)
+      start = 0
+    }
+  }
 
-  // Strip analysis section — it's a drafting scratchpad that improves summary
-  // quality but has no informational value once the summary is written.
-  formattedSummary = formattedSummary.replace(
-    /<analysis>[\s\S]*?<\/analysis>/,
-    '',
-  )
-
-  // Extract and format summary section
-  const summaryMatch = formattedSummary.match(/<summary>([\s\S]*?)<\/summary>/)
-  if (summaryMatch) {
-    const content = summaryMatch[1] || ''
-    formattedSummary = formattedSummary.replace(
-      /<summary>[\s\S]*?<\/summary>/,
-      () => `Summary:\n${content.trim()}`,
-    )
+  if (start >= 0) {
+    const end = formattedSummary.indexOf('</summary>', start)
+    if (end >= 0) {
+      const content = formattedSummary.slice(start + '<summary>'.length, end)
+      formattedSummary = formattedSummary.slice(0, start) +
+        `Summary:\n${content.trim()}` +
+        formattedSummary.slice(end + '</summary>'.length)
+    }
   }
 
   // Clean up extra whitespace between sections
