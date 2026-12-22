@@ -27,6 +27,16 @@ test('WebFetch checks explicit rules before preapproved hosts', async () => {
   expect((await check('fixture.invalid')).behavior).toBe('ask')
 })
 
+test('WebFetch global domain rules preserve deny, ask, allow precedence', async () => {
+  for (const host of ['fixture.invalid', 'docs.python.org']) {
+    expect((await check(host, { deny: '*', allow: host })).behavior).toBe('deny')
+    expect((await check(host, { ask: '*', allow: host })).behavior).toBe('ask')
+    expect((await check(host, { allow: '*' })).behavior).toBe('allow')
+    expect((await check(host, { deny: host, allow: '*' })).behavior).toBe('deny')
+    expect((await check(host, { ask: host, allow: '*' })).behavior).toBe('ask')
+  }
+})
+
 test('WebFetch wildcard rules match only subdomains and respect rule priority', async () => {
   const wildcard = '*.Fixture.Invalid'
   for (const host of ['one.fixture.invalid', 'one.two.fixture.invalid']) {

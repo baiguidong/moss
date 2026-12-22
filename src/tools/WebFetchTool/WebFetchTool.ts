@@ -94,7 +94,7 @@ function matchingDomainRule(
       if (host.length > suffix.length && host.endsWith(suffix)) wildcard ??= rule
     }
   }
-  return wildcard
+  return wildcard ?? rules.get('domain:*')
 }
 
 export const WebFetchTool = buildTool({
