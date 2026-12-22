@@ -1153,12 +1153,13 @@ async function* queryModel(
 
   // Filter out ToolSearchTool when generic client-side discovery is disabled.
   let filteredTools: Tools
+  const discoveredToolNames = useToolSearch
+    ? extractDiscoveredToolNames(messages)
+    : new Set<string>()
 
   if (useToolSearch) {
     // Only include deferred tools activated by prior ToolSearch results. They
     // are sent as ordinary schemas, so any standard tool-calling model works.
-    const discoveredToolNames = extractDiscoveredToolNames(messages)
-
     filteredTools = tools.filter(tool => {
       // Always include non-deferred tools
       if (!deferredToolNames.has(tool.name)) return true
@@ -1286,7 +1287,7 @@ async function* queryModel(
   // ephemeral prepend (which busts cache whenever the pool changes).
   if (useToolSearch && !isDeferredToolsDeltaEnabled()) {
     const deferredToolList = tools
-      .filter(t => deferredToolNames.has(t.name))
+      .filter(t => deferredToolNames.has(t.name) && !discoveredToolNames.has(t.name))
       .map(formatDeferredToolLine)
       .sort()
       .join('\n')

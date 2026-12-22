@@ -15,6 +15,7 @@ import { isDeferredTool } from '../tools/ToolSearchTool/prompt.js'
 import { WebFetchTool } from '../tools/WebFetchTool/WebFetchTool.js'
 import {
   extractDiscoveredToolNames,
+  getDeferredToolsDelta,
   getToolSearchMode,
   isToolSearchEnabled,
 } from './toolSearch.js'
@@ -112,6 +113,15 @@ describe('generic ToolSearch', () => {
 
     expect([...extractDiscoveredToolNames(messages as never)])
       .toEqual(['moss_browser_open', 'connector_mcp_authenticate'])
+    const tools = [
+      { name: 'connector_mcp_authenticate', isMcp: true },
+      { name: 'mcp__new__read', isMcp: true },
+    ]
+    expect(getDeferredToolsDelta(tools as never, messages as never)).toEqual({
+      addedNames: ['mcp__new__read'],
+      addedLines: ['mcp__new__read'],
+      removedNames: [],
+    })
   })
 
   test('keeps activated groups loaded after conversation compaction', () => {
@@ -125,6 +135,18 @@ describe('generic ToolSearch', () => {
 
     expect([...extractDiscoveredToolNames(messages as never)])
       .toEqual(['connector_cli_setup', 'connector_mcp_authenticate'])
+    const tools = [{ name: 'connector_cli_setup', isMcp: true }]
+    expect(getDeferredToolsDelta(tools as never, messages as never)).toBeNull()
+    const prior = {
+      type: 'attachment',
+      attachment: {
+        type: 'deferred_tools_delta',
+        addedNames: ['mcp__gone__read'],
+        removedNames: [],
+      },
+    }
+    expect(getDeferredToolsDelta(tools as never, [...messages, prior] as never))
+      .toEqual({ addedNames: [], addedLines: [], removedNames: ['mcp__gone__read'] })
   })
 
   test('activates the complete settings group for a matched host tool', () => {

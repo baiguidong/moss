@@ -531,7 +531,10 @@ export function getDeferredToolsDelta(
   const deferredNames = new Set(deferred.map(t => t.name))
   const poolNames = new Set(tools.map(t => t.name))
 
-  const added = deferred.filter(t => !announced.has(t.name))
+  // A resumed history can contain search results without any prior listing.
+  const candidates = deferred.filter(t => !announced.has(t.name))
+  const discovered = candidates.length ? extractDiscoveredToolNames(messages) : null
+  const added = candidates.filter(t => !discovered?.has(t.name))
   const removed: string[] = []
   for (const n of announced) {
     if (deferredNames.has(n)) continue
