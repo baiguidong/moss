@@ -1,0 +1,220 @@
+{
+  "cc149": [
+    {
+      "kind": "writeBypass",
+      "code": 0,
+      "signal": null,
+      "rule": "echo *",
+      "command": "echo OK149 > marker",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command echo OK149 > marker has been denied."
+    },
+    {
+      "kind": "writeOtherBypass",
+      "code": 0,
+      "signal": null,
+      "rule": "unrelated *",
+      "command": "echo OK149 > marker",
+      "hits": [
+        0
+      ],
+      "effect": "OK149\n",
+      "reply": "(Bash completed with no output)"
+    },
+    {
+      "kind": "gitBypass",
+      "code": 0,
+      "signal": null,
+      "rule": "git *",
+      "command": "cd sub | git --version",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command git --version has been denied."
+    },
+    {
+      "kind": "gitOtherBypass",
+      "code": 0,
+      "signal": null,
+      "rule": "unrelated *",
+      "command": "cd sub | git --version",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "git version 2.50.1 (Apple Git-155)"
+    },
+    {
+      "kind": "twoBypass",
+      "code": 0,
+      "signal": null,
+      "rule": "echo *",
+      "command": "cd sub | cd sub | echo OK149",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command echo OK149 has been denied."
+    },
+    {
+      "kind": "twoOtherBypass",
+      "code": 0,
+      "signal": null,
+      "rule": "unrelated *",
+      "command": "cd sub | cd sub | echo OK149",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "OK149"
+    }
+  ],
+  "oldUI": [
+    {
+      "kind": "writeBypass",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP149_DONE"
+      },
+      "rule": "echo *",
+      "command": "echo OK149 > marker",
+      "hits": [
+        0
+      ],
+      "effect": "OK149\n",
+      "reply": "(Bash completed with no output)"
+    },
+    {
+      "kind": "gitBypass",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP149_DONE"
+      },
+      "rule": "git *",
+      "command": "cd sub | git --version",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "git version 2.50.1 (Apple Git-155)"
+    }
+  ],
+  "newUI": [
+    {
+      "kind": "writeBypass",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP149_DENIED"
+      },
+      "rule": "echo *",
+      "command": "echo OK149 > marker",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command echo OK149 > marker has been denied."
+    },
+    {
+      "kind": "writeOtherBypass",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP149_DONE"
+      },
+      "rule": "unrelated *",
+      "command": "echo OK149 > marker",
+      "hits": [
+        0
+      ],
+      "effect": "OK149\n",
+      "reply": "(Bash completed with no output)"
+    },
+    {
+      "kind": "gitBypass",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP149_DENIED"
+      },
+      "rule": "git *",
+      "command": "cd sub | git --version",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command git --version has been denied."
+    },
+    {
+      "kind": "gitOtherBypass",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP149_DONE"
+      },
+      "rule": "unrelated *",
+      "command": "cd sub | git --version",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "git version 2.50.1 (Apple Git-155)"
+    },
+    {
+      "kind": "twoBypass",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP149_DENIED"
+      },
+      "rule": "echo *",
+      "command": "cd sub | cd sub | echo OK149",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command echo OK149 has been denied."
+    },
+    {
+      "kind": "twoOtherBypass",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP149_READ"
+      },
+      "rule": "unrelated *",
+      "command": "cd sub | cd sub | echo OK149",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "OK149"
+    },
+    {
+      "kind": "git",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP149_DENIED"
+      },
+      "rule": "git *",
+      "command": "cd sub | git --version",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "Permission to use Bash with command git --version has been denied."
+    },
+    {
+      "kind": "gitOther",
+      "ui": {
+        "prompted": true,
+        "visible": "CDP149_DONE"
+      },
+      "rule": "unrelated *",
+      "command": "cd sub | git --version",
+      "hits": [
+        0
+      ],
+      "effect": null,
+      "reply": "User denied tool permission"
+    }
+  ]
+}
