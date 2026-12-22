@@ -1,0 +1,312 @@
+{
+  "cc": [
+    {
+      "kind": "deny",
+      "input": {
+        "skill": "review159",
+        "args": "arg"
+      },
+      "rule": "Skill(review159 *)",
+      "code": 0,
+      "body": false,
+      "result": "\"Skill execution blocked by permission rules"
+    },
+    {
+      "kind": "deny-noargs",
+      "input": {
+        "skill": "review159"
+      },
+      "rule": "Skill(review159 *)",
+      "code": 0,
+      "body": false,
+      "result": "\"Skill execution blocked by permission rules"
+    },
+    {
+      "kind": "deny-extra",
+      "input": {
+        "skill": "review159-extra",
+        "args": "arg"
+      },
+      "rule": "Skill(review159 *)",
+      "code": 0,
+      "body": false,
+      "result": "\"Skill execution blocked by permission rules"
+    },
+    {
+      "kind": "deny-leading",
+      "input": {
+        "skill": "review159",
+        "args": "arg"
+      },
+      "rule": "Skill(/review159 *)",
+      "code": 0,
+      "body": false,
+      "result": "\"Skill execution blocked by permission rules"
+    },
+    {
+      "kind": "deny-slash",
+      "input": {
+        "skill": "/review159",
+        "args": "arg"
+      },
+      "rule": "Skill(review159 *)",
+      "code": 0,
+      "body": false,
+      "result": "\"Skill execution blocked by permission rules"
+    },
+    {
+      "kind": "deny-colon-extra",
+      "input": {
+        "skill": "review159-extra",
+        "args": "arg"
+      },
+      "rule": "Skill(review159:*)",
+      "code": 0,
+      "body": false,
+      "result": "\"Skill execution blocked by permission rules"
+    },
+    {
+      "kind": "deny-exact",
+      "input": {
+        "skill": "review159",
+        "args": "arg"
+      },
+      "rule": "Skill(review159)",
+      "code": 0,
+      "body": false,
+      "result": "\"Skill execution blocked by permission rules"
+    },
+    {
+      "kind": "deny-absent",
+      "input": {
+        "skill": "review159",
+        "args": "arg"
+      },
+      "rule": "Skill(review159 none)",
+      "code": 0,
+      "body": true,
+      "result": "\"Launching skill: review159"
+    },
+    {
+      "kind": "allow",
+      "input": {
+        "skill": "review159",
+        "args": "arg"
+      },
+      "rule": "Skill(review159 *)",
+      "code": 0,
+      "body": true,
+      "result": "\"Launching skill: review159"
+    },
+    {
+      "kind": "allow-extra",
+      "input": {
+        "skill": "review159-extra",
+        "args": "arg"
+      },
+      "rule": "Skill(review159 *)",
+      "code": 0,
+      "body": true,
+      "result": "\"Launching skill: review159-extra"
+    },
+    {
+      "kind": "allow-exact",
+      "input": {
+        "skill": "review159",
+        "args": "arg"
+      },
+      "rule": "Skill(review159)",
+      "code": 0,
+      "body": true,
+      "result": "\"Launching skill: review159"
+    },
+    {
+      "kind": "allow-absent",
+      "input": {
+        "skill": "review159",
+        "args": "arg"
+      },
+      "rule": "Skill(review159 none)",
+      "code": 0,
+      "body": false,
+      "result": "\"Execute skill: review159. The user can add the allow rule Skill(review159) to ."
+    }
+  ],
+  "old": [
+    {
+      "kind": "deny",
+      "input": {
+        "skill": "review159",
+        "args": "arg"
+      },
+      "rule": "Skill(review159 *)",
+      "code": 0,
+      "body": true,
+      "result": "\"Launching skill: review159\""
+    },
+    {
+      "kind": "deny-noargs",
+      "input": {
+        "skill": "review159"
+      },
+      "rule": "Skill(review159 *)",
+      "code": 0,
+      "body": true,
+      "result": "\"Launching skill: review159\""
+    },
+    {
+      "kind": "deny-extra",
+      "input": {
+        "skill": "review159-extra",
+        "args": "arg"
+      },
+      "rule": "Skill(review159 *)",
+      "code": 0,
+      "body": true,
+      "result": "\"Launching skill: review159-extra\""
+    },
+    {
+      "kind": "deny-leading",
+      "input": {
+        "skill": "review159",
+        "args": "arg"
+      },
+      "rule": "Skill(/review159 *)",
+      "code": 0,
+      "body": true,
+      "result": "\"Launching skill: review159\""
+    },
+    {
+      "kind": "deny-slash",
+      "input": {
+        "skill": "/review159",
+        "args": "arg"
+      },
+      "rule": "Skill(review159 *)",
+      "code": 0,
+      "body": true,
+      "result": "\"Launching skill: review159\""
+    },
+    {
+      "kind": "deny-colon-extra",
+      "input": {
+        "skill": "review159-extra",
+        "args": "arg"
+      },
+      "rule": "Skill(review159:*)",
+      "code": 0,
+      "body": false,
+      "result": "\"Skill execution blocked by permission rules\""
+    },
+    {
+      "kind": "deny-exact",
+      "input": {
+        "skill": "review159",
+        "args": "arg"
+      },
+      "rule": "Skill(review159)",
+      "code": 0,
+      "body": false,
+      "result": "\"Skill execution blocked by permission rules\""
+    },
+    {
+      "kind": "deny-absent",
+      "input": {
+        "skill": "review159",
+        "args": "arg"
+      },
+      "rule": "Skill(review159 none)",
+      "code": 0,
+      "body": true,
+      "result": "\"Launching skill: review159\""
+    },
+    {
+      "kind": "allow",
+      "input": {
+        "skill": "review159",
+        "args": "arg"
+      },
+      "rule": "Skill(review159 *)",
+      "code": 0,
+      "body": false,
+      "result": "\"Execute skill: review159\""
+    },
+    {
+      "kind": "allow-extra",
+      "input": {
+        "skill": "review159-extra",
+        "args": "arg"
+      },
+      "rule": "Skill(review159 *)",
+      "code": 0,
+      "body": false,
+      "result": "\"Execute skill: review159-extra\""
+    },
+    {
+      "kind": "allow-exact",
+      "input": {
+        "skill": "review159",
+        "args": "arg"
+      },
+      "rule": "Skill(review159)",
+      "code": 0,
+      "body": true,
+      "result": "\"Launching skill: review159\""
+    },
+    {
+      "kind": "allow-absent",
+      "input": {
+        "skill": "review159",
+        "args": "arg"
+      },
+      "rule": "Skill(review159 none)",
+      "code": 0,
+      "body": false,
+      "result": "\"Execute skill: review159\""
+    }
+  ],
+  "oldUI": [
+    {
+      "kind": "deny",
+      "input": {
+        "skill": "review159",
+        "args": "arg"
+      },
+      "rule": "Skill(review159 *)",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP159_LOADED"
+      },
+      "body": true,
+      "result": "\"Launching skill: review159\""
+    },
+    {
+      "kind": "deny-extra",
+      "input": {
+        "skill": "review159-extra",
+        "args": "arg"
+      },
+      "rule": "Skill(review159 *)",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP159_LOADED"
+      },
+      "body": true,
+      "result": "\"Launching skill: review159-extra\""
+    },
+    {
+      "kind": "deny-absent",
+      "input": {
+        "skill": "review159",
+        "args": "arg"
+      },
+      "rule": "Skill(review159 none)",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP159_LOADED"
+      },
+      "body": true,
+      "result": "\"Launching skill: review159\""
+    }
+  ]
+}
