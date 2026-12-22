@@ -1,0 +1,1611 @@
+{
+  "cc": {
+    "id": "ev_1c1a3965cf12af8af681dde3f89be9f0a7384cd89e16c91d27c6a8cd4de6f59c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "grant",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "\"1\\tREAD_193\\n\\n<system-reminder>\\n# Environment update\\n - Additional working directories added:\\n  - <tmp>/other work\\n</system-reminder>\\n\\n<system-reminder>\\n<to",
+            "bytes": 36629
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "asked": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": "1\tREAD_193"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "1\tREAD_193\n\n<system-reminder>\n# Environment update\n - Additional working directories added:\n  - <tmp>/other work\n</system-reminder>\n\n<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "notifications/roots/list_changed",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"},{\"uri\":\"file://<tmp>/other%20work\"}]}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "once",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "\"1\\tREAD_193\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 36437
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "asked": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": "1\tREAD_193"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "1\tREAD_193\n\n<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "deny",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [
+              {
+                "tool_name": "Read",
+                "tool_use_id": "call_1",
+                "tool_input": {
+                  "file_path": "<tmp>/other work/note.txt"
+                }
+              }
+            ],
+            "denials": [
+              "Read"
+            ],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"USER_DECLINED\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "bytes": 36455
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "asked": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "USER_DECLINED",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "USER_DECLINED\n\n<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "cc2": {
+    "id": "ev_d84181b1acfe0550abaf1e566cf0d1e096e75dd4a7dd7caa6f437acfc4b112d8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "remove",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36174
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"File does not exist. Note: your current working directory is <tmp>/work.\\n\\n<system-reminder>\\n# Environment update\\n - Additional working directories removed:\\n  -",
+            "bytes": 36890
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "asked": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "File does not exist. Note: your current working directory is <tmp>/work.",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "File does not exist. Note: your current working directory is <tmp>/work.\n\n<system-reminder>\n# Environment update\n - Additional working directories removed:\n  - <tmp>/other work\n</system-reminder>\n\n<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"},{\"uri\":\"file://<tmp>/other%20work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "notifications/roots/list_changed",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "multi",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"File does not exist. Note: your current working directory is <tmp>/work.\\n\\n<system-reminder>\\n# Environment update\\n - Additional working directories added:\\n  - /",
+            "bytes": 36846
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "asked": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "File does not exist. Note: your current working directory is <tmp>/work.",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "File does not exist. Note: your current working directory is <tmp>/work.\n\n<system-reminder>\n# Environment update\n - Additional working directories added:\n  - <tmp>/other work\n  - <tmp>/home\n</system-reminder>\n\n<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "notifications/roots/list_changed",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"},{\"uri\":\"file://<tmp>/home\"},{\"uri\":\"file://<tmp>/other%20work\"}]}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "missing",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"File does not exist. Note: your current working directory is <tmp>/work.\\n\\n<system-reminder>\\n# Environment update\\n - Additional working directories added:\\n  - /",
+            "bytes": 36762
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "asked": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "File does not exist. Note: your current working directory is <tmp>/work.",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "File does not exist. Note: your current working directory is <tmp>/work.\n\n<system-reminder>\n# Environment update\n - Additional working directories added:\n  - <tmp>/missing\n</system-reminder>\n\n<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "notifications/roots/list_changed",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"},{\"uri\":\"file://<tmp>/missing\"}]}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "old": {
+    "id": "ev_5a76dcc838586e62dc2f33a3e5d0fd4f47f056db3596e00233824b081cd5e600",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "grant",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "\"1\\tREAD_193\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment t",
+            "bytes": 33116
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "asked": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": "1\tREAD_193\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the code behavior.\n</system-reminder>\n"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "1\tREAD_193\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the code behavior.\n</system-reminder>\n",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "once",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "\"1\\tREAD_193\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment t",
+            "bytes": 33116
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "asked": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": "1\tREAD_193\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the code behavior.\n</system-reminder>\n"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "1\tREAD_193\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the code behavior.\n</system-reminder>\n",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "deny",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [
+              {
+                "tool_name": "Read",
+                "tool_use_id": "call_1",
+                "tool_input": {
+                  "file_path": "<tmp>/other work/note.txt"
+                }
+              }
+            ],
+            "denials": [
+              "Read"
+            ],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"USER_DECLINED\"",
+            "bytes": 32789
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "asked": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "USER_DECLINED",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "USER_DECLINED",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "new": {
+    "id": "ev_da862bb8a5c6f8b7e6484ed4f4bc6635afe9a205ee3e665245027abbdf5946d0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "grant",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "\"1\\tREAD_193\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment t",
+            "bytes": 33116
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "asked": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": "1\tREAD_193\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the code behavior.\n</system-reminder>\n"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "1\tREAD_193\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the code behavior.\n</system-reminder>\n",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "notifications/roots/list_changed",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"},{\"uri\":\"file://<tmp>/other%20work\"}]}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "once",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "\"1\\tREAD_193\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment t",
+            "bytes": 33116
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "asked": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": "1\tREAD_193\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the code behavior.\n</system-reminder>\n"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "1\tREAD_193\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the code behavior.\n</system-reminder>\n",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "deny",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [
+              {
+                "tool_name": "Read",
+                "tool_use_id": "call_1",
+                "tool_input": {
+                  "file_path": "<tmp>/other work/note.txt"
+                }
+              }
+            ],
+            "denials": [
+              "Read"
+            ],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"USER_DECLINED\"",
+            "bytes": 32789
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "asked": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "USER_DECLINED",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "USER_DECLINED",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "new2": {
+    "id": "ev_da02f3721169d6158d38cf956a9e1a7ef3a0b884ea6311cfcd96959de82b709c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "remove",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32600
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"File does not exist. Note: your current working directory is <tmp>/work.\"",
+            "bytes": 33030
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "asked": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "File does not exist. Note: your current working directory is <tmp>/work.",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "File does not exist. Note: your current working directory is <tmp>/work.",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"},{\"uri\":\"file://<tmp>/other%20work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "notifications/roots/list_changed",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "multi",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"File does not exist. Note: your current working directory is <tmp>/work.\"",
+            "bytes": 32907
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "asked": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "File does not exist. Note: your current working directory is <tmp>/work.",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "File does not exist. Note: your current working directory is <tmp>/work.",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "notifications/roots/list_changed",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"},{\"uri\":\"file://<tmp>/home\"},{\"uri\":\"file://<tmp>/other%20work\"}]}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      },
+      {
+        "key": "missing",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 0,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "error": true,
+            "reply": "\"File does not exist. Note: your current working directory is <tmp>/work.\"",
+            "bytes": 32907
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "asked": true,
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "type": "tool_result",
+            "content": "File does not exist. Note: your current working directory is <tmp>/work.",
+            "is_error": true,
+            "tool_use_id": "call_1"
+          }
+        ],
+        "blocks": "string",
+        "modelContent": "File does not exist. Note: your current working directory is <tmp>/work.",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "notifications/roots/list_changed",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"},{\"uri\":\"file://<tmp>/missing\"}]}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "ui": [
+    {
+      "key": "grant",
+      "name": "fixture",
+      "kind": "listWireText",
+      "turns": [],
+      "replies": [],
+      "requests": [
+        {
+          "tools": [
+            "ToolSearch"
+          ],
+          "marker": true,
+          "bytes": 101491
+        },
+        {
+          "tools": [
+            "ToolSearch"
+          ],
+          "marker": true,
+          "reply": "\"1\\tREAD_193\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment t",
+          "bytes": 102130
+        }
+      ],
+      "fields": {},
+      "blocks": "string",
+      "modelContent": "1\tREAD_193\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the code behavior.\n</system-reminder>\n",
+      "ui": {
+        "mode": "default",
+        "action": "本次会话允许",
+        "visible": "DONE_115"
+      },
+      "events": [
+        "start",
+        "child=undefined",
+        "project-dir",
+        "initialize",
+        "init:{\"listChanged\":true}",
+        "notifications/initialized",
+        "tools/list",
+        "prompts/list",
+        "prompts:head",
+        "resources/list",
+        "resources:head",
+        "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+        "prompts/list",
+        "prompts:next",
+        "resources/list",
+        "resources:next",
+        "cancel"
+      ]
+    }
+  ],
+  "ui2": [
+    {
+      "key": "grant",
+      "name": "fixture",
+      "kind": "listWireText",
+      "turns": [],
+      "replies": [],
+      "requests": [
+        {
+          "tools": [
+            "ToolSearch"
+          ],
+          "marker": true,
+          "bytes": 101491
+        },
+        {
+          "tools": [
+            "ToolSearch"
+          ],
+          "marker": true,
+          "reply": "\"File created successfully at: <tmp>/other work/new.txt\"",
+          "bytes": 101917
+        }
+      ],
+      "fields": {},
+      "blocks": "string",
+      "modelContent": "File created successfully at: <tmp>/other work/new.txt",
+      "ui": {
+        "mode": "default",
+        "action": "本次会话允许",
+        "visible": "DONE_115"
+      },
+      "file": "WRITTEN_193",
+      "events": [
+        "start",
+        "child=undefined",
+        "project-dir",
+        "initialize",
+        "init:{\"listChanged\":true}",
+        "notifications/initialized",
+        "tools/list",
+        "prompts/list",
+        "prompts:head",
+        "resources/list",
+        "resources:head",
+        "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+        "prompts/list",
+        "prompts:next",
+        "resources/list",
+        "resources:next",
+        "notifications/roots/list_changed",
+        "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"},{\"uri\":\"file://<tmp>/other%20work\"}]}",
+        "cancel"
+      ]
+    }
+  ]
+}
