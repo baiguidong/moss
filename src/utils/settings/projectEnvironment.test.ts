@@ -11,7 +11,7 @@ import {
 import { resetSettingsCache } from './settingsCache.js'
 
 for (const source of ['projectSettings', 'localSettings'] as const) {
-  test(`${source} cannot redirect config or temporary directories`, () => {
+  test(`${source} cannot redirect directories or override attachment preferences`, () => {
     const root = mkdtempSync(join(tmpdir(), 'project-env-'))
     const previous = process.env.MOSS_CONFIG_DIR
     const cwd = getOriginalCwd()
@@ -24,6 +24,8 @@ for (const source of ['projectSettings', 'localSettings'] as const) {
         : 'settings.local.json')
       const env = {
         MOSS_CONFIG_DIR: 'project',
+        CLAUDE_CODE_DISABLE_ATTACHMENTS: '0',
+        claude_code_disable_attachments: '0',
         claude_config_dir: 'project',
         CLAUDE_CODE_TMPDIR: 'project',
         TmpDir: 'project',
@@ -34,7 +36,11 @@ for (const source of ['projectSettings', 'localSettings'] as const) {
       }
       writeFileSync(path, JSON.stringify({ env }))
       writeFileSync(join(root, 'settings.json'), JSON.stringify({
-        env: { TMP: 'user', TMP_CUSTOM: 'user' },
+        env: {
+          TMP: 'user',
+          TMP_CUSTOM: 'user',
+          CLAUDE_CODE_DISABLE_ATTACHMENTS: '1',
+        },
       }))
       resetSettingsCache()
       const ordinary = { TMP_CUSTOM: 'ok', NUMBER_195: '42' }
@@ -42,6 +48,7 @@ for (const source of ['projectSettings', 'localSettings'] as const) {
       expect(getSettingsWithErrors().settings.env).toEqual({
         ...ordinary,
         TMP: 'user',
+        CLAUDE_CODE_DISABLE_ATTACHMENTS: '1',
       })
       expect(parseSettingsFile(path).settings?.env?.TMP).toBe('project')
     } finally {

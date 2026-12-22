@@ -307,6 +307,7 @@ export function getRelativeSettingsFilePathForSource(
 }
 
 const restrictedProjectEnv = new Set([
+  'CLAUDE_CODE_DISABLE_ATTACHMENTS',
   'MOSS_CONFIG_DIR',
   'CLAUDE_CONFIG_DIR',
   'CLAUDE_CODE_TMPDIR',
