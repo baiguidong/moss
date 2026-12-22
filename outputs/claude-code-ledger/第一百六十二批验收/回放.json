@@ -1,0 +1,166 @@
+{
+  "ccPre": [
+    {
+      "kind": "deny-pre",
+      "input": {
+        "url": "https://docs.python.org/3/",
+        "prompt": "Return fixture"
+      },
+      "rule": "WebFetch(domain:*.python.org)",
+      "code": 0,
+      "result": "\"WebFetch denied access to domain:docs.python.org."
+    },
+    {
+      "kind": "deny-pre-exact",
+      "input": {
+        "url": "https://docs.python.org/3/",
+        "prompt": "Return fixture"
+      },
+      "rule": "WebFetch(domain:docs.python.org)",
+      "code": 0,
+      "result": "\"WebFetch denied access to domain:docs.python.org."
+    },
+    {
+      "kind": "ask-pre",
+      "input": {
+        "url": "https://docs.python.org/3/",
+        "prompt": "Return fixture"
+      },
+      "rule": "WebFetch(domain:*.python.org)",
+      "code": 0,
+      "result": "\"Claude requested permissions to use WebFetch, but you haven't granted it yet."
+    },
+    {
+      "kind": "ask-pre-exact",
+      "input": {
+        "url": "https://docs.python.org/3/",
+        "prompt": "Return fixture"
+      },
+      "rule": "WebFetch(domain:docs.python.org)",
+      "code": 0,
+      "result": "\"Claude requested permissions to use WebFetch, but you haven't granted it yet."
+    },
+    {
+      "kind": "none-pre",
+      "input": {
+        "url": "https://docs.python.org/3/",
+        "prompt": "Return fixture"
+      },
+      "rule": null,
+      "code": 0,
+      "result": "\"Unable to verify if domain docs.python.org is safe to fetch. This may be due to network restrictions or enterprise security polic"
+    }
+  ],
+  "oldPre": [
+    {
+      "kind": "deny-pre",
+      "input": {
+        "url": "https://docs.python.org/3/",
+        "prompt": "Return fixture"
+      },
+      "rule": "WebFetch(domain:*.python.org)",
+      "code": 0,
+      "result": "\"getaddrinfo ENOTFOUND docs.python.org\""
+    },
+    {
+      "kind": "deny-pre-exact",
+      "input": {
+        "url": "https://docs.python.org/3/",
+        "prompt": "Return fixture"
+      },
+      "rule": "WebFetch(domain:docs.python.org)",
+      "code": 0,
+      "result": "\"getaddrinfo ENOTFOUND docs.python.org\""
+    },
+    {
+      "kind": "ask-pre",
+      "input": {
+        "url": "https://docs.python.org/3/",
+        "prompt": "Return fixture"
+      },
+      "rule": "WebFetch(domain:*.python.org)",
+      "code": 0,
+      "result": "\"getaddrinfo ENOTFOUND docs.python.org\""
+    },
+    {
+      "kind": "ask-pre-exact",
+      "input": {
+        "url": "https://docs.python.org/3/",
+        "prompt": "Return fixture"
+      },
+      "rule": "WebFetch(domain:docs.python.org)",
+      "code": 0,
+      "result": "\"getaddrinfo ENOTFOUND docs.python.org\""
+    },
+    {
+      "kind": "none-pre",
+      "input": {
+        "url": "https://docs.python.org/3/",
+        "prompt": "Return fixture"
+      },
+      "rule": null,
+      "code": 0,
+      "result": "\"getaddrinfo ENOTFOUND docs.python.org\""
+    }
+  ],
+  "newPre": [
+    {
+      "kind": "deny-pre-exact",
+      "input": {
+        "url": "https://docs.python.org/3/",
+        "prompt": "Return fixture"
+      },
+      "rule": "WebFetch(domain:docs.python.org)",
+      "code": 0,
+      "result": "\"WebFetch denied access to domain:docs.python.org.\""
+    },
+    {
+      "kind": "ask-pre-exact",
+      "input": {
+        "url": "https://docs.python.org/3/",
+        "prompt": "Return fixture"
+      },
+      "rule": "WebFetch(domain:docs.python.org)",
+      "code": 0,
+      "result": "\"Claude requested permissions to use WebFetch, but you haven't granted it yet.\""
+    },
+    {
+      "kind": "none-pre",
+      "input": {
+        "url": "https://docs.python.org/3/",
+        "prompt": "Return fixture"
+      },
+      "rule": null,
+      "code": 0,
+      "result": "\"getaddrinfo ENOTFOUND docs.python.org\""
+    }
+  ],
+  "newUI": [
+    {
+      "kind": "deny-pre-exact",
+      "input": {
+        "url": "https://docs.python.org/3/",
+        "prompt": "Return fixture"
+      },
+      "rule": "WebFetch(domain:docs.python.org)",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP162_DENIED"
+      },
+      "result": "\"WebFetch denied access to domain:docs.python.org.\""
+    },
+    {
+      "kind": "ask-pre-exact",
+      "input": {
+        "url": "https://docs.python.org/3/",
+        "prompt": "Return fixture"
+      },
+      "rule": "WebFetch(domain:docs.python.org)",
+      "ui": {
+        "prompted": true,
+        "visible": "CDP162_USER"
+      },
+      "result": "\"User denied tool permission\""
+    }
+  ]
+}
