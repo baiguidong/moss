@@ -1,0 +1,551 @@
+{
+  "ccFiles": {
+    "samples": [
+      {
+        "kind": "deny",
+        "rule": "Read(secrets-*/config.json)",
+        "code": 0,
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+      },
+      {
+        "kind": "deny-other",
+        "rule": "Read(secrets-*/config.json)",
+        "code": 0,
+        "reply": "\"1\\t{\\\"fixture\\\":\\\"BODY163\\\"}"
+      },
+      {
+        "kind": "deny-exact",
+        "rule": "Read(secrets-local/config.json)",
+        "code": 0,
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+      },
+      {
+        "kind": "deny-start",
+        "rule": "Read(./secrets-*/config.json)",
+        "code": 0,
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+      }
+    ],
+    "evidence": "ev_ead6a20f7c95c34330288017a69b20e7685d1b76bab67b6b00d3b8410b6d418e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    }
+  },
+  "oldFiles": {
+    "samples": [
+      {
+        "kind": "deny",
+        "rule": "Read(secrets-*/config.json)",
+        "code": 0,
+        "reply": "\"1\\t{\\\"fixture\\\":\\\"BODY163\\\"}"
+      },
+      {
+        "kind": "deny-other",
+        "rule": "Read(secrets-*/config.json)",
+        "code": 0,
+        "reply": "\"1\\t{\\\"fixture\\\":\\\"BODY163\\\"}"
+      },
+      {
+        "kind": "deny-exact",
+        "rule": "Read(secrets-local/config.json)",
+        "code": 0,
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\""
+      },
+      {
+        "kind": "deny-start",
+        "rule": "Read(./secrets-*/config.json)",
+        "code": 0,
+        "reply": "\"1\\t{\\\"fixture\\\":\\\"BODY163\\\"}"
+      }
+    ],
+    "evidence": "ev_a2f1a462be1ac3a39fe5e4acdadc51842d1ce6bd541993bea49f9946e001302f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    }
+  },
+  "newFiles": {
+    "samples": [
+      {
+        "kind": "deny",
+        "rule": "Read(secrets-*/config.json)",
+        "code": 0,
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\""
+      },
+      {
+        "kind": "deny-other",
+        "rule": "Read(secrets-*/config.json)",
+        "code": 0,
+        "reply": "\"1\\t{\\\"fixture\\\":\\\"BODY163\\\"}"
+      },
+      {
+        "kind": "deny-exact",
+        "rule": "Read(secrets-local/config.json)",
+        "code": 0,
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\""
+      },
+      {
+        "kind": "deny-start",
+        "rule": "Read(./secrets-*/config.json)",
+        "code": 0,
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\""
+      }
+    ],
+    "evidence": "ev_8e0d76ac9187c9096bd967698472fe111a69802c83d13bfd121b014b5f633b69",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    }
+  },
+  "filesUI": {
+    "samples": [
+      {
+        "kind": "deny",
+        "rule": "Read(secrets-*/config.json)",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP163_DENIED"
+        },
+        "reply": "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\""
+      },
+      {
+        "kind": "deny-other",
+        "rule": "Read(secrets-*/config.json)",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP163_RESULT"
+        },
+        "reply": "\"1\\t{\\\"fixture\\\":\\\"BODY163\\\"}"
+      }
+    ]
+  },
+  "cc": {
+    "samples": [
+      {
+        "kind": "deny",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "code": 0,
+        "reply": "\"WebFetch denied access to domain:one.fixture.invalid."
+      },
+      {
+        "kind": "deny-exact",
+        "rule": "WebFetch(domain:one.fixture.invalid)",
+        "code": 0,
+        "reply": "\"WebFetch denied access to domain:one.fixture.invalid."
+      },
+      {
+        "kind": "deny-root",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "code": 0,
+        "reply": "\"Unable to verify if domain fixture.invalid is safe to fetch. This may be due to network restrictions or enterprise security policies blocki"
+      },
+      {
+        "kind": "deny-other",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "code": 0,
+        "reply": "\"Unable to verify if domain otherfixture.invalid is safe to fetch. This may be due to network restrictions or enterprise security policies b"
+      },
+      {
+        "kind": "deny-deep",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "code": 0,
+        "reply": "\"WebFetch denied access to domain:one.two.fixture.invalid."
+      },
+      {
+        "kind": "deny-case",
+        "rule": "WebFetch(domain:*.Fixture.Invalid)",
+        "code": 0,
+        "reply": "\"WebFetch denied access to domain:one.fixture.invalid."
+      },
+      {
+        "kind": "allow",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "code": 0,
+        "reply": "\"Unable to verify if domain one.fixture.invalid is safe to fetch. This may be due to network restrictions or enterprise security policies bl"
+      },
+      {
+        "kind": "allow-exact",
+        "rule": "WebFetch(domain:one.fixture.invalid)",
+        "code": 0,
+        "reply": "\"Unable to verify if domain one.fixture.invalid is safe to fetch. This may be due to network restrictions or enterprise security policies bl"
+      },
+      {
+        "kind": "allow-other",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "code": 0,
+        "reply": "\"Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "ask",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "code": 0,
+        "reply": "\"Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "ask-exact",
+        "rule": "WebFetch(domain:one.fixture.invalid)",
+        "code": 0,
+        "reply": "\"Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      }
+    ],
+    "evidence": "ev_e1aafd271b56c813373f3206552ad0c0922df11870d05ea6eaf760374de12be4",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    }
+  },
+  "old": {
+    "samples": [
+      {
+        "kind": "deny",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "code": 0,
+        "reply": "\"getaddrinfo ENOTFOUND one.fixture.invalid\""
+      },
+      {
+        "kind": "deny-exact",
+        "rule": "WebFetch(domain:one.fixture.invalid)",
+        "code": 0,
+        "reply": "\"WebFetch denied access to domain:one.fixture.invalid.\""
+      },
+      {
+        "kind": "deny-root",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "code": 0,
+        "reply": "\"getaddrinfo ENOTFOUND fixture.invalid\""
+      },
+      {
+        "kind": "deny-other",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "code": 0,
+        "reply": "\"getaddrinfo ENOTFOUND otherfixture.invalid\""
+      },
+      {
+        "kind": "deny-deep",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "code": 0,
+        "reply": "\"getaddrinfo ENOTFOUND one.two.fixture.invalid\""
+      },
+      {
+        "kind": "deny-case",
+        "rule": "WebFetch(domain:*.Fixture.Invalid)",
+        "code": 0,
+        "reply": "\"getaddrinfo ENOTFOUND one.fixture.invalid\""
+      },
+      {
+        "kind": "allow",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "code": 0,
+        "reply": "\"Claude requested permissions to use WebFetch, but you haven't granted it yet.\""
+      },
+      {
+        "kind": "allow-exact",
+        "rule": "WebFetch(domain:one.fixture.invalid)",
+        "code": 0,
+        "reply": "\"getaddrinfo ENOTFOUND one.fixture.invalid\""
+      },
+      {
+        "kind": "allow-other",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "code": 0,
+        "reply": "\"Claude requested permissions to use WebFetch, but you haven't granted it yet.\""
+      },
+      {
+        "kind": "ask",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "code": 0,
+        "reply": "\"getaddrinfo ENOTFOUND one.fixture.invalid\""
+      },
+      {
+        "kind": "ask-exact",
+        "rule": "WebFetch(domain:one.fixture.invalid)",
+        "code": 0,
+        "reply": "\"Claude requested permissions to use WebFetch, but you haven't granted it yet.\""
+      }
+    ],
+    "evidence": "ev_7475373d748430f70261ff376d9124e4a8c782d9103e86cf1bcc41cb80554f12",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    }
+  },
+  "ccDomains": {
+    "samples": [
+      {
+        "kind": "deny-dot",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*.fixture.invalid)"
+          ]
+        },
+        "code": 0,
+        "reply": "\"WebFetch denied access to domain:one.fixture.invalid.."
+      },
+      {
+        "kind": "deny-uppercase",
+        "rule": "WebFetch(domain:*.Fixture.Invalid)",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:One.Fixture.Invalid)"
+          ]
+        },
+        "code": 0,
+        "reply": "\"WebFetch denied access to domain:one.fixture.invalid."
+      },
+      {
+        "kind": "deny-any",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*)"
+          ]
+        },
+        "code": 0,
+        "reply": "\"WebFetch denied access to domain:one.fixture.invalid."
+      }
+    ],
+    "evidence": "ev_b36292b0bd1fc877707f3157791825dd24cef7eaa1e2896d8ff030dd2489e7be",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    }
+  },
+  "newDomains": {
+    "samples": [
+      {
+        "kind": "deny",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*.fixture.invalid)"
+          ]
+        },
+        "code": 0,
+        "reply": "\"WebFetch denied access to domain:one.fixture.invalid.\""
+      },
+      {
+        "kind": "deny-exact",
+        "rule": "WebFetch(domain:one.fixture.invalid)",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:one.fixture.invalid)"
+          ]
+        },
+        "code": 0,
+        "reply": "\"WebFetch denied access to domain:one.fixture.invalid.\""
+      },
+      {
+        "kind": "deny-root",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*.fixture.invalid)"
+          ]
+        },
+        "code": 0,
+        "reply": "\"getaddrinfo ENOTFOUND fixture.invalid\""
+      },
+      {
+        "kind": "deny-other",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*.fixture.invalid)"
+          ]
+        },
+        "code": 0,
+        "reply": "\"getaddrinfo ENOTFOUND otherfixture.invalid\""
+      },
+      {
+        "kind": "deny-deep",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*.fixture.invalid)"
+          ]
+        },
+        "code": 0,
+        "reply": "\"WebFetch denied access to domain:one.two.fixture.invalid.\""
+      },
+      {
+        "kind": "deny-case",
+        "rule": "WebFetch(domain:*.Fixture.Invalid)",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*.Fixture.Invalid)"
+          ]
+        },
+        "code": 0,
+        "reply": "\"WebFetch denied access to domain:one.fixture.invalid.\""
+      },
+      {
+        "kind": "allow",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "permissions": {
+          "allow": [
+            "WebFetch(domain:*.fixture.invalid)"
+          ]
+        },
+        "code": 0,
+        "reply": "\"getaddrinfo ENOTFOUND one.fixture.invalid\""
+      },
+      {
+        "kind": "allow-exact",
+        "rule": "WebFetch(domain:one.fixture.invalid)",
+        "permissions": {
+          "allow": [
+            "WebFetch(domain:one.fixture.invalid)"
+          ]
+        },
+        "code": 0,
+        "reply": "\"getaddrinfo ENOTFOUND one.fixture.invalid\""
+      },
+      {
+        "kind": "allow-other",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "permissions": {
+          "allow": [
+            "WebFetch(domain:*.fixture.invalid)"
+          ]
+        },
+        "code": 0,
+        "reply": "\"Claude requested permissions to use WebFetch, but you haven't granted it yet.\""
+      },
+      {
+        "kind": "ask",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "permissions": {
+          "ask": [
+            "WebFetch(domain:*.fixture.invalid)"
+          ],
+          "allow": [
+            "WebFetch(domain:one.fixture.invalid)"
+          ]
+        },
+        "code": 0,
+        "reply": "\"Claude requested permissions to use WebFetch, but you haven't granted it yet.\""
+      },
+      {
+        "kind": "ask-exact",
+        "rule": "WebFetch(domain:one.fixture.invalid)",
+        "permissions": {
+          "ask": [
+            "WebFetch(domain:one.fixture.invalid)"
+          ],
+          "allow": [
+            "WebFetch(domain:one.fixture.invalid)"
+          ]
+        },
+        "code": 0,
+        "reply": "\"Claude requested permissions to use WebFetch, but you haven't granted it yet.\""
+      },
+      {
+        "kind": "deny-dot",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*.fixture.invalid)"
+          ]
+        },
+        "code": 0,
+        "reply": "\"WebFetch denied access to domain:one.fixture.invalid..\""
+      },
+      {
+        "kind": "deny-uppercase",
+        "rule": "WebFetch(domain:*.Fixture.Invalid)",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:One.Fixture.Invalid)"
+          ]
+        },
+        "code": 0,
+        "reply": "\"WebFetch denied access to domain:one.fixture.invalid.\""
+      },
+      {
+        "kind": "deny-pre",
+        "rule": "WebFetch(domain:*.python.org)",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*.python.org)"
+          ]
+        },
+        "code": 0,
+        "reply": "\"WebFetch denied access to domain:docs.python.org.\""
+      },
+      {
+        "kind": "ask-pre",
+        "rule": "WebFetch(domain:*.python.org)",
+        "permissions": {
+          "ask": [
+            "WebFetch(domain:*.python.org)"
+          ]
+        },
+        "code": 0,
+        "reply": "\"Claude requested permissions to use WebFetch, but you haven't granted it yet.\""
+      }
+    ],
+    "evidence": "ev_7127a9f79ea53b8ed6e5db7dc50c3d75c67f72ada38c77d514a17681198c9bf7",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    }
+  },
+  "domainUI": {
+    "samples": [
+      {
+        "kind": "deny",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP163_DENIED"
+        },
+        "reply": "\"WebFetch denied access to domain:one.fixture.invalid.\""
+      },
+      {
+        "kind": "deny-deep",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP163_DENIED"
+        },
+        "reply": "\"WebFetch denied access to domain:one.two.fixture.invalid.\""
+      },
+      {
+        "kind": "ask",
+        "rule": "WebFetch(domain:*.fixture.invalid)",
+        "ui": {
+          "prompted": true,
+          "visible": "CDP163_USER"
+        },
+        "reply": "\"User denied tool permission\""
+      },
+      {
+        "kind": "deny-pre",
+        "rule": "WebFetch(domain:*.python.org)",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP163_DENIED"
+        },
+        "reply": "\"WebFetch denied access to domain:docs.python.org.\""
+      },
+      {
+        "kind": "ask-pre",
+        "rule": "WebFetch(domain:*.python.org)",
+        "ui": {
+          "prompted": true,
+          "visible": "CDP163_USER"
+        },
+        "reply": "\"User denied tool permission\""
+      }
+    ]
+  }
+}
