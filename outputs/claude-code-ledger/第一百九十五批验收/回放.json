@@ -1,0 +1,3372 @@
+{
+  "ccEnv": {
+    "id": "ev_cbb504d43624bced893312297362b7c60a91437100f67843880523ffa194b3c0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "numUser",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36393
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "TMP=undefined",
+          "TEMP=undefined",
+          "TMPDIR=<tmp>",
+          "CLAUDE_CODE_TMPDIR=undefined",
+          "MOSS_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=undefined",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "numProject",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36393
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "TMP=undefined",
+          "TEMP=undefined",
+          "TMPDIR=<tmp>",
+          "CLAUDE_CODE_TMPDIR=undefined",
+          "MOSS_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=undefined",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "pathsProject",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36393
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "TMP=undefined",
+          "TEMP=undefined",
+          "TMPDIR=<tmp>",
+          "CLAUDE_CODE_TMPDIR=undefined",
+          "MOSS_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=undefined",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "pathsLocal",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36393
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "TMP=undefined",
+          "TEMP=undefined",
+          "TMPDIR=<tmp>",
+          "CLAUDE_CODE_TMPDIR=undefined",
+          "MOSS_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=undefined",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "pathsUser",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 35884
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 36110
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "TMP=<tmp>/envDir",
+          "TEMP=<tmp>/envDir",
+          "TMPDIR=<tmp>/envDir",
+          "CLAUDE_CODE_TMPDIR=<tmp>/envDir",
+          "MOSS_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=1",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "configProject",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36393
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "TMP=undefined",
+          "TEMP=undefined",
+          "TMPDIR=<tmp>",
+          "CLAUDE_CODE_TMPDIR=undefined",
+          "MOSS_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=undefined",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "oldEnv": {
+    "id": "ev_4774402813d133ec6ee743cd94f5fd9b663af70b3ba85d995b82c61c7686272e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "numUser",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "TMP=undefined",
+          "TEMP=undefined",
+          "TMPDIR=<tmp>",
+          "CLAUDE_CODE_TMPDIR=undefined",
+          "MOSS_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=undefined",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "numProject",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "TMP=undefined",
+          "TEMP=undefined",
+          "TMPDIR=<tmp>",
+          "CLAUDE_CODE_TMPDIR=undefined",
+          "MOSS_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=undefined",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "pathsProject",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "TMP=<tmp>/envDir",
+          "TEMP=<tmp>/envDir",
+          "TMPDIR=<tmp>/envDir",
+          "CLAUDE_CODE_TMPDIR=<tmp>/envDir",
+          "MOSS_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=1",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "pathsLocal",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "TMP=<tmp>/envDir",
+          "TEMP=<tmp>/envDir",
+          "TMPDIR=<tmp>/envDir",
+          "CLAUDE_CODE_TMPDIR=<tmp>/envDir",
+          "MOSS_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=1",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "pathsUser",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "TMP=<tmp>/envDir",
+          "TEMP=<tmp>/envDir",
+          "TMPDIR=<tmp>/envDir",
+          "CLAUDE_CODE_TMPDIR=<tmp>/envDir",
+          "MOSS_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=1",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "configProject",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "TMP=<tmp>/envDir",
+          "TEMP=<tmp>/envDir",
+          "TMPDIR=<tmp>/envDir",
+          "CLAUDE_CODE_TMPDIR=<tmp>/envDir",
+          "MOSS_CONFIG_DIR=<tmp>/envDir",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=1",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "newEnv": {
+    "id": "ev_3c2f27160ef1079ef8012e6f2d40d667b1e3ec638ec0d70fed46aac0300b6d78",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "numUser",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "TMP=undefined",
+          "TEMP=undefined",
+          "TMPDIR=<tmp>",
+          "CLAUDE_CODE_TMPDIR=undefined",
+          "MOSS_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=undefined",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "numProject",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "TMP=undefined",
+          "TEMP=undefined",
+          "TMPDIR=<tmp>",
+          "CLAUDE_CODE_TMPDIR=undefined",
+          "MOSS_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=undefined",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "pathsProject",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "TMP=undefined",
+          "TEMP=undefined",
+          "TMPDIR=<tmp>",
+          "CLAUDE_CODE_TMPDIR=undefined",
+          "MOSS_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=1",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "pathsLocal",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "TMP=undefined",
+          "TEMP=undefined",
+          "TMPDIR=<tmp>",
+          "CLAUDE_CODE_TMPDIR=undefined",
+          "MOSS_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=1",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "pathsUser",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "TMP=<tmp>/envDir",
+          "TEMP=<tmp>/envDir",
+          "TMPDIR=<tmp>/envDir",
+          "CLAUDE_CODE_TMPDIR=<tmp>/envDir",
+          "MOSS_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=1",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "configProject",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "TMP=undefined",
+          "TEMP=undefined",
+          "TMPDIR=<tmp>",
+          "CLAUDE_CODE_TMPDIR=undefined",
+          "MOSS_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=1",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "ccExtra": {
+    "id": "ev_6cbbc03177b4ada5e878d8252616e485a7c81b41d9deb7f1e467dba4e4465029",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "mixProject",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36393
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "tmp=undefined",
+          "TmpDir=undefined",
+          "claude_code_tmpdir=undefined",
+          "claude_config_dir=undefined",
+          "claude_code_disable_attachments=undefined",
+          "TMP_CUSTOM=ok",
+          "TMP=undefined",
+          "TEMP=undefined",
+          "TMPDIR=<tmp>",
+          "CLAUDE_CODE_TMPDIR=undefined",
+          "MOSS_CONFIG_DIR=<tmp>/envDir",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=undefined",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "bothProject",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36393
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "tmp=undefined",
+          "TmpDir=undefined",
+          "claude_code_tmpdir=undefined",
+          "claude_config_dir=undefined",
+          "claude_code_disable_attachments=undefined",
+          "TMP_CUSTOM=undefined",
+          "TMP=<tmp>",
+          "TEMP=undefined",
+          "TMPDIR=<tmp>",
+          "CLAUDE_CODE_TMPDIR=undefined",
+          "MOSS_CONFIG_DIR=<tmp>/envDir",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=0",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "bothLocal",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 36051
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"}]",
+            "bytes": 36393
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text",
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK\n"
+          },
+          {
+            "type": "text",
+            "text": "<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "tmp=undefined",
+          "TmpDir=undefined",
+          "claude_code_tmpdir=undefined",
+          "claude_config_dir=undefined",
+          "claude_code_disable_attachments=undefined",
+          "TMP_CUSTOM=undefined",
+          "TMP=<tmp>",
+          "TEMP=undefined",
+          "TMPDIR=<tmp>",
+          "CLAUDE_CODE_TMPDIR=undefined",
+          "MOSS_CONFIG_DIR=<tmp>/envDir",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=0",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "oldExtra": {
+    "id": "ev_3cf3520766dcd225c7406aa11e413642f5f45c6d0043da997b0f771eb31737e1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "mixProject",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "tmp=<tmp>/envDir",
+          "TmpDir=<tmp>/envDir",
+          "claude_code_tmpdir=<tmp>/envDir",
+          "claude_config_dir=<tmp>/envDir",
+          "claude_code_disable_attachments=1",
+          "TMP_CUSTOM=ok",
+          "TMP=<tmp>/envDir",
+          "TEMP=<tmp>/envDir",
+          "TMPDIR=<tmp>/envDir",
+          "CLAUDE_CODE_TMPDIR=<tmp>/envDir",
+          "MOSS_CONFIG_DIR=<tmp>/envDir",
+          "CLAUDE_CONFIG_DIR=<tmp>/envDir",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=1",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "bothProject",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "tmp=undefined",
+          "TmpDir=undefined",
+          "claude_code_tmpdir=undefined",
+          "claude_config_dir=undefined",
+          "claude_code_disable_attachments=undefined",
+          "TMP_CUSTOM=undefined",
+          "TMP=<tmp>/envDir",
+          "TEMP=<tmp>/envDir",
+          "TMPDIR=<tmp>/envDir",
+          "CLAUDE_CODE_TMPDIR=<tmp>/envDir",
+          "MOSS_CONFIG_DIR=<tmp>/envDir",
+          "CLAUDE_CONFIG_DIR=<tmp>/envDir",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=1",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "bothLocal",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "tmp=undefined",
+          "TmpDir=undefined",
+          "claude_code_tmpdir=undefined",
+          "claude_config_dir=undefined",
+          "claude_code_disable_attachments=undefined",
+          "TMP_CUSTOM=undefined",
+          "TMP=<tmp>/envDir",
+          "TEMP=<tmp>/envDir",
+          "TMPDIR=<tmp>/envDir",
+          "CLAUDE_CODE_TMPDIR=<tmp>/envDir",
+          "MOSS_CONFIG_DIR=<tmp>/envDir",
+          "CLAUDE_CONFIG_DIR=<tmp>/envDir",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=1",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "newExtra": {
+    "id": "ev_0a1ecb28563e16cb658970c38ffe271980b4aab5b9cadbd42b77aa9528196e1a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "mixProject",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "tmp=undefined",
+          "TmpDir=undefined",
+          "claude_code_tmpdir=undefined",
+          "claude_config_dir=undefined",
+          "claude_code_disable_attachments=1",
+          "TMP_CUSTOM=ok",
+          "TMP=undefined",
+          "TEMP=undefined",
+          "TMPDIR=<tmp>",
+          "CLAUDE_CODE_TMPDIR=undefined",
+          "MOSS_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=1",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "bothProject",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "tmp=undefined",
+          "TmpDir=undefined",
+          "claude_code_tmpdir=undefined",
+          "claude_config_dir=undefined",
+          "claude_code_disable_attachments=undefined",
+          "TMP_CUSTOM=undefined",
+          "TMP=<tmp>",
+          "TEMP=undefined",
+          "TMPDIR=<tmp>",
+          "CLAUDE_CODE_TMPDIR=undefined",
+          "MOSS_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=1",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "key": "bothLocal",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "subtype": "success",
+            "is_error": false,
+            "details": [],
+            "denials": [],
+            "starts": 1,
+            "calls": 1,
+            "raw": false
+          }
+        ],
+        "replies": [
+          [
+            "init",
+            "success",
+            null
+          ]
+        ],
+        "requests": [
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "bytes": 32477
+          },
+          {
+            "tools": [
+              "mcp__fixture__probe",
+              "mcp__fixture__sibling"
+            ],
+            "marker": true,
+            "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+            "bytes": 32703
+          }
+        ],
+        "fields": {},
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        },
+        "replay": [
+          null,
+          true,
+          false
+        ],
+        "sdk": [
+          {
+            "tool_use_id": "call_1",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "WIRE_OK"
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          "text"
+        ],
+        "modelContent": [
+          {
+            "type": "text",
+            "text": "WIRE_OK"
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "MARK_195=marked",
+          "NUMBER_195=42",
+          "tmp=undefined",
+          "TmpDir=undefined",
+          "claude_code_tmpdir=undefined",
+          "claude_config_dir=undefined",
+          "claude_code_disable_attachments=undefined",
+          "TMP_CUSTOM=undefined",
+          "TMP=<tmp>",
+          "TEMP=undefined",
+          "TMPDIR=<tmp>",
+          "CLAUDE_CODE_TMPDIR=undefined",
+          "MOSS_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CONFIG_DIR=<tmp>/config",
+          "CLAUDE_CODE_DISABLE_ATTACHMENTS=1",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:{\"listChanged\":true}",
+          "notifications/initialized",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ],
+        "files": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "uiEnv": [
+    {
+      "key": "mixProject",
+      "name": "fixture",
+      "kind": "listWireText",
+      "turns": [],
+      "replies": [],
+      "requests": [
+        {
+          "tools": [
+            "ToolSearch"
+          ],
+          "marker": true,
+          "bytes": 101491
+        },
+        {
+          "tools": [
+            "ToolSearch"
+          ],
+          "marker": true,
+          "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+          "bytes": 101717
+        }
+      ],
+      "fields": {},
+      "blocks": [
+        "text"
+      ],
+      "modelContent": [
+        {
+          "type": "text",
+          "text": "WIRE_OK"
+        }
+      ],
+      "ui": {
+        "mode": "bypassPermissions",
+        "actual": "bypassPermissions",
+        "visible": "DONE_115",
+        "prompted": false,
+        "action": null
+      },
+      "events": [
+        "start",
+        "MARK_195=undefined",
+        "NUMBER_195=undefined",
+        "tmp=undefined",
+        "TmpDir=undefined",
+        "claude_code_tmpdir=undefined",
+        "claude_config_dir=undefined",
+        "claude_code_disable_attachments=undefined",
+        "TMP_CUSTOM=undefined",
+        "TMP=undefined",
+        "TEMP=undefined",
+        "TMPDIR=<system-temp>",
+        "CLAUDE_CODE_TMPDIR=undefined",
+        "MOSS_CONFIG_DIR=<tmp>/home",
+        "CLAUDE_CONFIG_DIR=undefined",
+        "CLAUDE_CODE_DISABLE_ATTACHMENTS=undefined",
+        "child=undefined",
+        "project-dir",
+        "initialize",
+        "init:{\"listChanged\":true}",
+        "notifications/initialized",
+        "tools/list",
+        "prompts/list",
+        "prompts:head",
+        "resources/list",
+        "resources:head",
+        "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+        "prompts/list",
+        "prompts:next",
+        "resources/list",
+        "resources:next",
+        "tools/call",
+        "payload:{}",
+        "cancel"
+      ]
+    },
+    {
+      "key": "pathsLocal",
+      "name": "fixture",
+      "kind": "listWireText",
+      "turns": [],
+      "replies": [],
+      "requests": [
+        {
+          "tools": [
+            "ToolSearch"
+          ],
+          "marker": true,
+          "bytes": 101491
+        },
+        {
+          "tools": [
+            "ToolSearch"
+          ],
+          "marker": true,
+          "reply": "[{\"type\":\"text\",\"text\":\"WIRE_OK\"}]",
+          "bytes": 101717
+        }
+      ],
+      "fields": {},
+      "blocks": [
+        "text"
+      ],
+      "modelContent": [
+        {
+          "type": "text",
+          "text": "WIRE_OK"
+        }
+      ],
+      "ui": {
+        "mode": "bypassPermissions",
+        "actual": "bypassPermissions",
+        "visible": "DONE_115",
+        "prompted": false,
+        "action": null
+      },
+      "events": [
+        "start",
+        "MARK_195=undefined",
+        "NUMBER_195=undefined",
+        "tmp=undefined",
+        "TmpDir=undefined",
+        "claude_code_tmpdir=undefined",
+        "claude_config_dir=undefined",
+        "claude_code_disable_attachments=undefined",
+        "TMP_CUSTOM=undefined",
+        "TMP=undefined",
+        "TEMP=undefined",
+        "TMPDIR=<system-temp>",
+        "CLAUDE_CODE_TMPDIR=undefined",
+        "MOSS_CONFIG_DIR=<tmp>/home",
+        "CLAUDE_CONFIG_DIR=undefined",
+        "CLAUDE_CODE_DISABLE_ATTACHMENTS=undefined",
+        "child=undefined",
+        "project-dir",
+        "initialize",
+        "init:{\"listChanged\":true}",
+        "notifications/initialized",
+        "tools/list",
+        "prompts/list",
+        "prompts:head",
+        "resources/list",
+        "resources:head",
+        "roots:{\"roots\":[{\"uri\":\"file://<tmp>/work\"}]}",
+        "prompts/list",
+        "prompts:next",
+        "resources/list",
+        "resources:next",
+        "tools/call",
+        "payload:{}",
+        "cancel"
+      ]
+    }
+  ]
+}
