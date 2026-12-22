@@ -200,9 +200,31 @@ function urlPatternToRegex(pattern: string): RegExp {
 /**
  * Check if a URL matches a pattern with wildcard support
  */
-function urlMatchesPattern(url: string, pattern: string): boolean {
-  const regex = urlPatternToRegex(pattern)
-  return regex.test(url)
+function urlMatchesPattern(url: string, pattern: string, deny = false): boolean {
+  // A wildcard scheme isn't a valid URL. Split it before matching so host
+  // wildcards can't consume a path segment or user info on the allowlist.
+  const parts = /^([a-z][a-z0-9+.-]*|\*):\/\/([^/?#\\]*@)?([^/?#@\\]+)([/?#].*)?$/i
+  const rule = parts.exec(pattern)
+  const target = rule && parts.exec(url)
+  if (rule && !target && !deny) return false
+  if (rule && target) {
+    // Keep the original port and path, including an explicit default port.
+    const [, scheme = '', user, host = '', suffix = ''] = rule
+    const [, protocol = '', credentials, authority = '', path = ''] = target
+    if (!deny) {
+      const parsed = URL.parse(url)
+      const hostname = authority.replace(/:\d+$/, '').toLowerCase()
+      if (!parsed || hostname !== parsed.hostname.toLowerCase()) return false
+    }
+    const matches =
+      (scheme === '*' || scheme.toLowerCase() === protocol.toLowerCase()) &&
+      ((deny && !user) || user === credentials) &&
+      urlPatternToRegex(host.toLowerCase()).test(authority.toLowerCase()) &&
+      ((!suffix && host.endsWith('*')) || urlPatternToRegex(suffix).test(path))
+    if (matches || !deny) return matches
+  }
+  // Retain existing denials and support legacy globs without a scheme.
+  return urlPatternToRegex(pattern).test(url)
 }
 
 /**
@@ -268,7 +290,7 @@ function isMcpServerDenied(
       for (const entry of settings.deniedMcpServers) {
         if (
           isMcpServerUrlEntry(entry) &&
-          urlMatchesPattern(serverUrl, entry.serverUrl)
+          urlMatchesPattern(serverUrl, entry.serverUrl, true)
         ) {
           return true
         }

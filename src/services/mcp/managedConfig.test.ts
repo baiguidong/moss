@@ -63,6 +63,34 @@ test('reconnect rechecks current policy for settings servers only', () => {
   }
 })
 
+test('MCP URL policies fold host case without folding paths or queries', () => {
+  const settings = getInitialSettings()
+  const snapshot = { ...settings }
+  const blocked = (url: string) =>
+    getMcpPolicyBlockReason('fixture', { type: 'http', url, scope: 'project' })
+  try {
+    settings.allowedMcpServers = [{ serverUrl: 'https://*.Example.org:*/API*' }]
+    const url = 'https://Api.Example.ORG:8443/API?q=A'
+    expect(blocked(url)).toBeNull()
+    expect(blocked('https://other.org/a.Example.org:8443/API')).toBeTruthy()
+    expect(blocked(url.replace('API', 'api'))).toBeTruthy()
+    settings.deniedMcpServers = [{ serverUrl: '*://api.example.org:8443/API?q=A' }]
+    expect(blocked(url)).toBeTruthy()
+    expect(blocked(url.replace('q=A', 'q=a'))).toBeNull()
+    expect(blocked(url.replace('8443', '8444'))).toBeNull()
+    settings.deniedMcpServers = [{ serverUrl: '*://Api.EXAMPLE.org:*/API*' }]
+    expect(blocked('https://api.example.org:8443/API')).toBeTruthy()
+    settings.allowedMcpServers = [{ serverUrl: 'https://EXAMPLE.org:443/*' }]
+    expect(blocked('https://example.org:443/API')).toBeNull()
+    expect(blocked('https://user@example.org:443/API')).toBeTruthy()
+    expect(blocked('https://other.org\\@example.org:443/API')).toBeTruthy()
+  } finally {
+    delete settings.allowedMcpServers
+    delete settings.deniedMcpServers
+    Object.assign(settings, snapshot)
+  }
+})
+
 test('broken managed MCP files retain exclusive control and warn once', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'moss-policy-'))
   const file = join(dir, 'managed-mcp.json')
