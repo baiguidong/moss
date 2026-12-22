@@ -1,5 +1,5 @@
 import { randomUUID, type UUID } from 'crypto'
-import { mkdir, readFile, writeFile } from 'fs/promises'
+import { mkdir, writeFile } from 'fs/promises'
 import {
   getMainThreadAgentType,
   getOriginalCwd,
@@ -11,17 +11,16 @@ import type { LocalJSXCommandOnDone } from '../../types/command.js'
 import type {
   AgentSettingMessage,
   ContentReplacementEntry,
-  Entry,
   LogOption,
   SerializedMessage,
   TranscriptMessage,
 } from '../../types/logs.js'
-import { parseJSONL } from '../../utils/json.js'
 import {
+  buildConversationChain,
   getProjectDir,
   getTranscriptPath,
   getTranscriptPathForSession,
-  isTranscriptMessage,
+  loadTranscriptFile,
   saveCustomTitle,
   searchSessionsByCustomTitle,
 } from '../../utils/sessionStorage.js'
@@ -58,12 +57,28 @@ export function deriveFirstPrompt(
   )
 }
 
+export function selectBranchMessages(
+  entries: TranscriptMessage[],
+  active: readonly { uuid: UUID }[],
+): TranscriptMessage[] {
+  // A rewind leaves other timelines in the same file, even after the active tip.
+  const messages = new Map(entries.map(entry => [entry.uuid, entry]))
+  for (let i = active.length - 1; i >= 0; i--) {
+    const leaf = messages.get(active[i]!.uuid)
+    if (leaf) return buildConversationChain(messages, leaf)
+  }
+  return []
+}
+
 /**
  * Creates a fork of the current conversation by copying from the transcript file.
  * Preserves all original metadata (timestamps, gitBranch, etc.) while updating
  * sessionId and adding forkedFrom traceability.
  */
-async function createFork(customTitle?: string): Promise<{
+async function createFork(
+  active: LocalJSXCommandContext['messages'],
+  customTitle?: string,
+): Promise<{
   sessionId: UUID
   agentSetting: string | undefined
   title: string | undefined
@@ -81,41 +96,19 @@ async function createFork(customTitle?: string): Promise<{
   // Ensure project directory exists
   await mkdir(projectDir, { recursive: true, mode: 0o700 })
 
-  // Read current transcript file
-  let transcriptContent: Buffer
-  try {
-    transcriptContent = await readFile(currentTranscriptPath)
-  } catch {
-    throw new Error('No conversation to branch')
-  }
-
-  if (transcriptContent.length === 0) {
-    throw new Error('No conversation to branch')
-  }
-
-  // Parse all transcript entries (messages + metadata entries like content-replacement)
-  const entries = parseJSONL<Entry>(transcriptContent)
-
-  // Filter to only main conversation messages (exclude sidechains and non-message entries)
-  const mainConversationEntries = entries.filter(
-    (entry): entry is TranscriptMessage =>
-      isTranscriptMessage(entry) && !entry.isSidechain,
+  const { messages, contentReplacements } = await loadTranscriptFile(
+    currentTranscriptPath,
+    { keepAllLeaves: true },
   )
+  if (!messages.size) throw new Error('No conversation to branch')
 
-  // Content-replacement entries for the original session. These record which
-  // tool_result blocks were replaced with previews by the per-message budget.
-  // Without them in the fork JSONL, `moss -r {forkId}` reconstructs state
-  // with an empty replacements Map → previously-replaced results are classified
-  // as FROZEN and sent as full content (prompt cache miss + permanent overage).
-  // sessionId must be rewritten since loadTranscriptFile keys lookup by the
-  // session's messages' sessionId.
-  const contentReplacementRecords = entries
-    .filter(
-      (entry): entry is ContentReplacementEntry =>
-        entry.type === 'content-replacement' &&
-        entry.sessionId === originalSessionId,
-    )
-    .flatMap(entry => entry.replacements)
+  const mainConversationEntries = selectBranchMessages(
+    [...messages.values()].filter(entry => !entry.isSidechain),
+    active,
+  )
+  // Keep previews for previously budgeted results when resuming the fork.
+  const contentReplacementRecords =
+    contentReplacements.get(originalSessionId as UUID) ?? []
 
   if (mainConversationEntries.length === 0) {
     throw new Error('No messages to branch')
@@ -253,7 +246,7 @@ export async function call(
       forkPath,
       serializedMessages,
       contentReplacementRecords,
-    } = await createFork(customTitle)
+    } = await createFork(context.messages, customTitle)
 
     // Build LogOption for resume
     const now = new Date()
