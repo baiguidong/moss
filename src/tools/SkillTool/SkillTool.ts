@@ -28,6 +28,7 @@ import { logForDebugging } from 'src/utils/debug.js'
 import type { PermissionDecision } from 'src/utils/permissions/PermissionResult.js'
 import { getRuleByContentsForTool } from 'src/utils/permissions/permissions.js'
 import { skillRuleMatches } from './skillRuleMatches.js'
+import { skillSuggestion } from './skillSuggestion.js'
 import { z } from 'zod/v4'
 import { clearInvokedSkillsForAgent } from '../../bootstrap/state.js'
 import { managedSkillSources } from '../../skills/loadSkillsDir.js'
@@ -320,6 +321,15 @@ export const SkillTool: Tool<InputSchema, Output, Progress> = buildTool({
     // Check if command exists
     const foundCommand = findCommand(normalizedCommandName, commands)
     if (!foundCommand) {
+      const suggestion = skillSuggestion(
+        normalizedCommandName,
+        commands,
+        getRuleByContentsForTool(
+          context.getAppState().toolPermissionContext,
+          SkillTool as Tool,
+          'deny',
+        ).keys(),
+      )
       const variants = commands
         .filter(c => c.nestedSkillName === normalizedCommandName && !c.disableModelInvocation)
         .map(c => c.name)
@@ -327,7 +337,7 @@ export const SkillTool: Tool<InputSchema, Output, Progress> = buildTool({
         result: false,
         message: variants.length
           ? `Unknown skill: ${normalizedCommandName}. Directory-scoped variants exist: ${variants.join(', ')}. Choose the directory containing the files you are working on.`
-          : `Unknown skill: ${normalizedCommandName}`,
+          : `Unknown skill: ${normalizedCommandName}${suggestion ? `. Did you mean ${suggestion}?` : ''}`,
         errorCode: 2,
       }
     }
