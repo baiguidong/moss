@@ -323,6 +323,11 @@ function settingsForSource(
   settings: SettingsJson,
 ): SettingsJson {
   if (source !== 'projectSettings' && source !== 'localSettings') return settings
+  if (settings.permissions?.defaultMode === 'bypassPermissions') {
+    const permissions = { ...settings.permissions }
+    delete permissions.defaultMode
+    settings = { ...settings, permissions }
+  }
   if (!settings.env) return settings
   const env = Object.fromEntries(
     Object.entries(settings.env).filter(
