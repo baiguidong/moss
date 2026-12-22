@@ -14,6 +14,17 @@ const tools = [native, global, mcp]
 const owners = { shared: { appId: 'builder', toolScope: 'session' as const } }
 
 describe('App tool scope', () => {
+  test('prototype names only belong to an App when explicitly registered', () => {
+    for (const serverName of ['constructor', 'toString', 'hasOwnProperty']) {
+      const service = { ...mcp, mcpInfo: { serverName, toolName: 'lookup' } }
+      const policy = { appIds: [], mcpServers: {} }
+      expect(applyAppToolPolicy([service], policy)).toEqual([service])
+      expect(applyAppToolPolicy([service], { ...policy, isolatedAppId: 'builder' })).toEqual([])
+      const mcpServers = { [serverName]: owners.shared }
+      expect(applyAppToolPolicy([service], { appIds: [], mcpServers })).toEqual([])
+      expect(applyAppToolPolicy([service], { appIds: ['builder'], mcpServers })).toHaveLength(1)
+    }
+  })
   test('isolated assistants exclude resident, deferred and cached MCP tools before search expansion', () => {
     const core = { name: 'Read' } as Tool
     const own = { ...native, name: 'settings_read', appInfo: { appId: 'moss.buddy' } } as Tool

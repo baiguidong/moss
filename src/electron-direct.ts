@@ -2016,7 +2016,10 @@ export class ClaudeSession {
   /** Revoke removed/disabled App MCP transports immediately, including a busy runtime. */
   reconcileAppMcpServers(allowedNames: readonly string[]) {
     const allowed = new Set(allowedNames)
-    const removed = Object.keys(this.#opts.mcpServers || {}).filter(name => this.#opts.runtime.appToolPolicy?.mcpServers[name] && !allowed.has(name))
+    const owners = this.#opts.runtime.appToolPolicy?.mcpServers
+    const removed = Object.keys(this.#opts.mcpServers || {}).filter(
+      name => owners && Object.hasOwn(owners, name) && !allowed.has(name),
+    )
     for (const name of removed) this.#mcpLifetime.revokedServers.add(name)
     return releaseMcpServers(this.#mcpLifetime.id, removed)
   }

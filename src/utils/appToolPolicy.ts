@@ -13,9 +13,9 @@ export type AppToolPolicy = {
 export function applyAppToolPolicy<T extends Pick<Tool, 'appInfo' | 'isMcp' | 'mcpInfo'>>(tools: readonly T[], policy: AppToolPolicy): T[] {
   return tools.flatMap(tool => {
     if (policy.isolatedAppId && (tool.isMcp || (tool.appInfo && tool.appInfo.appId !== policy.isolatedAppId))) return []
-    const owner = tool.isMcp
-      ? policy.mcpServers[tool.mcpInfo?.serverName || '']
-      : tool.appInfo
+    const serverName = tool.mcpInfo?.serverName || ''
+    if (tool.isMcp && !Object.hasOwn(policy.mcpServers, serverName)) return [tool]
+    const owner = tool.isMcp ? policy.mcpServers[serverName] : tool.appInfo
     if (!owner) return [tool]
     if (!isToolSourceAvailable(owner, policy.appIds, policy.appServiceIds)) return []
     return [{ ...tool, alwaysLoad: owner.toolLoading === 'always' || isToolSourceSelected(owner, policy.appIds, policy.appServiceIds), deferLoading: true }]
