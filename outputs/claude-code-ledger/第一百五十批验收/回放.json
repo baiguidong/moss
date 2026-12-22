@@ -1,0 +1,315 @@
+{
+  "ccUse": [
+    {
+      "kind": "server",
+      "code": 0,
+      "signal": null,
+      "tools": [
+        "mcp__alphabet__read-file"
+      ],
+      "effect": null,
+      "reply": "\"<tool_use_error>Error: No such tool available: mcp__alpha__read-file</tool_use_error>"
+    },
+    {
+      "kind": "wild",
+      "code": 0,
+      "signal": null,
+      "tools": [
+        "mcp__alphabet__read-file"
+      ],
+      "effect": null,
+      "reply": "\"<tool_use_error>Error: No such tool available: mcp__alpha__read-file</tool_use_error>"
+    },
+    {
+      "kind": "all",
+      "code": 0,
+      "signal": null,
+      "tools": [],
+      "effect": null,
+      "reply": "\"<tool_use_error>Error: No such tool available: mcp__alpha__read-file</tool_use_error>"
+    },
+    {
+      "kind": "exact",
+      "code": 0,
+      "signal": null,
+      "tools": [
+        "mcp__alphabet__read-file"
+      ],
+      "effect": null,
+      "reply": "\"<tool_use_error>Error: No such tool available: mcp__alpha__read-file</tool_use_error>"
+    },
+    {
+      "kind": "other",
+      "code": 0,
+      "signal": null,
+      "tools": [
+        "mcp__alpha__read-file",
+        "mcp__alphabet__read-file"
+      ],
+      "effect": "ran",
+      "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local"
+    },
+    {
+      "kind": "serverMain",
+      "code": 0,
+      "signal": null,
+      "tools": [
+        "mcp__alphabet__read-file"
+      ],
+      "effect": null,
+      "reply": "\"<tool_use_error>Error: No such tool available: mcp__alpha__read-file</tool_use_error>"
+    },
+    {
+      "kind": "allMain",
+      "code": 0,
+      "signal": null,
+      "tools": [],
+      "effect": null,
+      "reply": "\"<tool_use_error>Error: No such tool available: mcp__alpha__read-file</tool_use_error>"
+    },
+    {
+      "kind": "otherMain",
+      "code": 0,
+      "signal": null,
+      "tools": [
+        "mcp__alpha__read-file",
+        "mcp__alphabet__read-file"
+      ],
+      "effect": "ran",
+      "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local"
+    }
+  ],
+  "oldUse": [
+    {
+      "kind": "server",
+      "code": 0,
+      "signal": null,
+      "tools": [
+        "mcp__alpha__read-file",
+        "mcp__alphabet__read-file"
+      ],
+      "effect": "ran",
+      "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+    },
+    {
+      "kind": "wild",
+      "code": 0,
+      "signal": null,
+      "tools": [
+        "mcp__alpha__read-file",
+        "mcp__alphabet__read-file"
+      ],
+      "effect": "ran",
+      "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+    },
+    {
+      "kind": "all",
+      "code": 0,
+      "signal": null,
+      "tools": [
+        "mcp__alpha__read-file",
+        "mcp__alphabet__read-file"
+      ],
+      "effect": "ran",
+      "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+    },
+    {
+      "kind": "exact",
+      "code": 0,
+      "signal": null,
+      "tools": [
+        "mcp__alphabet__read-file"
+      ],
+      "effect": null,
+      "reply": "\"<tool_use_error>Error: No such tool available: mcp__alpha__read-file</tool_use_error>"
+    },
+    {
+      "kind": "other",
+      "code": 0,
+      "signal": null,
+      "tools": [
+        "mcp__alpha__read-file",
+        "mcp__alphabet__read-file"
+      ],
+      "effect": "ran",
+      "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+    },
+    {
+      "kind": "serverMain",
+      "code": 0,
+      "signal": null,
+      "tools": [
+        "mcp__alpha__read-file",
+        "mcp__alphabet__read-file"
+      ],
+      "effect": "ran",
+      "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+    },
+    {
+      "kind": "allMain",
+      "code": 0,
+      "signal": null,
+      "tools": [
+        "mcp__alpha__read-file",
+        "mcp__alphabet__read-file"
+      ],
+      "effect": "ran",
+      "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+    },
+    {
+      "kind": "otherMain",
+      "code": 0,
+      "signal": null,
+      "tools": [
+        "mcp__alpha__read-file",
+        "mcp__alphabet__read-file"
+      ],
+      "effect": "ran",
+      "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+    }
+  ],
+  "newUse": [
+    {
+      "kind": "server",
+      "code": 0,
+      "signal": null,
+      "tools": [
+        "mcp__alphabet__read-file"
+      ],
+      "effect": null,
+      "reply": "\"<tool_use_error>Error: No such tool available: mcp__alpha__read-file</tool_use_error>"
+    },
+    {
+      "kind": "wild",
+      "code": 0,
+      "signal": null,
+      "tools": [
+        "mcp__alphabet__read-file"
+      ],
+      "effect": null,
+      "reply": "\"<tool_use_error>Error: No such tool available: mcp__alpha__read-file</tool_use_error>"
+    },
+    {
+      "kind": "all",
+      "code": 0,
+      "signal": null,
+      "tools": [],
+      "effect": null,
+      "reply": "\"<tool_use_error>Error: No such tool available: mcp__alpha__read-file</tool_use_error>"
+    },
+    {
+      "kind": "exact",
+      "code": 0,
+      "signal": null,
+      "tools": [
+        "mcp__alphabet__read-file"
+      ],
+      "effect": null,
+      "reply": "\"<tool_use_error>Error: No such tool available: mcp__alpha__read-file</tool_use_error>"
+    },
+    {
+      "kind": "other",
+      "code": 0,
+      "signal": null,
+      "tools": [
+        "mcp__alpha__read-file",
+        "mcp__alphabet__read-file"
+      ],
+      "effect": "ran",
+      "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+    },
+    {
+      "kind": "serverMain",
+      "code": 0,
+      "signal": null,
+      "tools": [
+        "mcp__alphabet__read-file"
+      ],
+      "effect": null,
+      "reply": "\"<tool_use_error>Error: No such tool available: mcp__alpha__read-file</tool_use_error>\""
+    },
+    {
+      "kind": "allMain",
+      "code": 0,
+      "signal": null,
+      "tools": [],
+      "effect": null,
+      "reply": "\"<tool_use_error>Error: No such tool available: mcp__alpha__read-file</tool_use_error>\""
+    },
+    {
+      "kind": "otherMain",
+      "code": 0,
+      "signal": null,
+      "tools": [
+        "mcp__alpha__read-file",
+        "mcp__alphabet__read-file"
+      ],
+      "effect": "ran",
+      "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+    }
+  ],
+  "fullUI": [
+    {
+      "kind": "other",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP150_NONE"
+      },
+      "tools": [
+        "mcp__alpha__read-file",
+        "mcp__alphabet__read-file"
+      ],
+      "effect": null,
+      "reply": "\"Permission to use mcp__alpha__read-file has been denied. IMPORTANT: You *may* attempt to accomplish this action using other tools"
+    },
+    {
+      "kind": "all",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP150_NONE"
+      },
+      "tools": [],
+      "effect": null,
+      "reply": "\"<tool_use_error>Error: No such tool available: mcp__alpha__read-file</tool_use_error>"
+    },
+    {
+      "kind": "server",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP150_NONE"
+      },
+      "tools": [
+        "mcp__alphabet__read-file"
+      ],
+      "effect": null,
+      "reply": "\"<tool_use_error>Error: No such tool available: mcp__alpha__read-file</tool_use_error>"
+    }
+  ],
+  "allowedUI": [
+    {
+      "kind": "other",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP150_ran"
+      },
+      "tools": [
+        "mcp__alpha__read-file",
+        "mcp__alphabet__read-file"
+      ],
+      "effect": "ran",
+      "reply": "[{\"type\":\"text\",\"text\":\"HOOK_VALUE=local\"}]"
+    },
+    {
+      "kind": "server",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP150_NONE"
+      },
+      "tools": [
+        "mcp__alphabet__read-file"
+      ],
+      "effect": null,
+      "reply": "\"<tool_use_error>Error: No such tool available: mcp__alpha__read-file</tool_use_error>"
+    }
+  ]
+}
