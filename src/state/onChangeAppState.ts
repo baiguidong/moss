@@ -1,4 +1,5 @@
 import { setMainLoopModelOverride } from '../bootstrap/state.js'
+import { updateSessionRoots } from '../services/mcp/rootChanges.js'
 import {
   clearApiKeyHelperCache,
   clearAwsCredentialsCache,
@@ -44,6 +45,7 @@ export function onChangeAppState({
   newState: AppState
   oldState: AppState
 }) {
+  updateSessionRoots({ oldState, newState })
   // Single sync point for permission mode metadata and SDK status listeners.
   const prevMode = oldState.toolPermissionContext.mode
   const newMode = newState.toolPermissionContext.mode

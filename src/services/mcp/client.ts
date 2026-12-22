@@ -12,6 +12,7 @@ import { prepareMcpDirectoryLaunch } from '../../../packages/app-sdk/src/mcp/dir
 import { prepareMcpPython } from '../../../packages/app-sdk/src/mcp/python-runtime.mjs'
 import { installMcpPathBindings, mcpLocalEnvironment } from '../../../packages/app-sdk/src/mcp/path-bindings.mjs'
 import { getSessionRoots } from './sessionRoots.js'
+import { trackSessionRoots } from './rootChanges.js'
 import type {
   Base64ImageSource,
   ContentBlockParam,
@@ -974,7 +975,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         },
         {
           capabilities: {
-            roots: {},
+            roots: directoryLaunch?.roots ? {} : { listChanged: true },
             // Empty object declares the capability. Sending {form:{},url:{}}
             // breaks Java MCP SDK servers (Spring AI) whose Elicitation class
             // has zero fields and fails on unknown properties.
@@ -993,6 +994,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
 
       // Capture this session's roots before handling requests on transport callbacks.
       const roots = directoryLaunch?.roots ?? await getSessionRoots()
+      if (!directoryLaunch?.roots) trackSessionRoots(client, roots)
       client.setRequestHandler(ListRootsRequestSchema, async () => {
         logMCPDebug(name, `Received ListRoots request from server`)
         return { roots }

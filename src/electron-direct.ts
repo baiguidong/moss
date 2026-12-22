@@ -17,6 +17,7 @@ export { inspectDesktopMcpServer } from './services/mcp/desktopProbe.js'
 export { listDesktopAppMcpTools, callDesktopAppMcpTool } from './services/mcp/desktopAppToolBridge.js'
 export { onMcpToolCatalog } from './services/mcp/catalogUpdates.js'
 import { syncMcpToolCatalog } from './services/mcp/syncMcpToolCatalog.js'
+import { updateSessionRoots } from './services/mcp/rootChanges.js'
 export { configureTraceOutput, writeTraceSessionSnapshot, traceOutputStatus, drainTraceOutput } from './services/trace/traceOutput.js'
 export { toTraceMessages } from './services/api/traceMessages.js'
 import type { ImageSettings } from './services/imageGeneration.js'
@@ -1238,7 +1239,7 @@ export class ClaudeSession {
         },
         toolPermissionContext: permissionContext,
       },
-      () => {},
+      updateSessionRoots,
     )
     logForDiagnosticsNoPII('info', 'local_agent_engine_store_created', {
       duration_ms: Date.now() - storeStart,
