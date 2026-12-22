@@ -1,0 +1,1022 @@
+{
+  "cc2": {
+    "evidence_id": "ev_9788909a2c076323ae1e9594bce10c3528a3fa7c185a930586dd0519c146bf07",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuoteFour",
+        "name": "fixture",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__fixture__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ]
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "anthropic-skills",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__anthropic-skills__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "kind": "listWireText",
+        "name": "anthropic-skills",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "claude-ai",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__claude-ai__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ]
+      },
+      {
+        "kind": "listWireText",
+        "name": "claude-ai",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "anthropic-skills-extra",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__anthropic-skills-extra__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ]
+      },
+      {
+        "kind": "listWireText",
+        "name": "anthropic-skills-extra",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ]
+      }
+    ]
+  },
+  "old2": {
+    "evidence_id": "ev_5ce001280870aaef7e94dce257ece1951dc7ca81a21fb202b413688f06d51c42",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuoteFour",
+        "name": "fixture",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__fixture__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ]
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "anthropic-skills",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__anthropic-skills__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ]
+      },
+      {
+        "kind": "listWireText",
+        "name": "anthropic-skills",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "claude-ai",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__claude-ai__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ]
+      },
+      {
+        "kind": "listWireText",
+        "name": "claude-ai",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "anthropic-skills-extra",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__anthropic-skills-extra__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ]
+      },
+      {
+        "kind": "listWireText",
+        "name": "anthropic-skills-extra",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ]
+      }
+    ]
+  },
+  "new2": {
+    "evidence_id": "ev_ef44d23847dbd8e71c532237892d1301bb83db96b07f84d5d48f1d039eb6fd32",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuoteFour",
+        "name": "fixture",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__fixture__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ]
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "anthropic-skills",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__anthropic-skills__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "kind": "listWireText",
+        "name": "anthropic-skills",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "claude-ai",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__claude-ai__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ]
+      },
+      {
+        "kind": "listWireText",
+        "name": "claude-ai",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "anthropic-skills-extra",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__anthropic-skills-extra__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ]
+      },
+      {
+        "kind": "listWireText",
+        "name": "anthropic-skills-extra",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ]
+      }
+    ]
+  },
+  "cc3": {
+    "evidence_id": "ev_ca5910bef568584f81ff5e642cb80bbf9cfb1d961992c5eaacc7d4adbde69c60",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuoteFour",
+        "name": "Anthropic-Skills",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__Anthropic-Skills__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "anthropic_skills",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__anthropic_skills__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "anthropic.skills",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__anthropic.skills__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "anthropicskills",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__anthropicskills__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "ANTHROPIC-SKILLS",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__ANTHROPIC-SKILLS__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next"
+        ]
+      }
+    ]
+  },
+  "old3": {
+    "evidence_id": "ev_cca17e94e9bf57d8ba4c17cab69abf4d16abac82c46a4b1c0868c30a1d3e492d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuoteFour",
+        "name": "Anthropic-Skills",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__Anthropic-Skills__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "anthropic_skills",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__anthropic_skills__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "anthropic.skills",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__anthropic.skills__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "anthropicskills",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__anthropicskills__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "ANTHROPIC-SKILLS",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__ANTHROPIC-SKILLS__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ]
+      }
+    ]
+  },
+  "new3": {
+    "evidence_id": "ev_04fa51dfd969bba51616f1c3ddf1c344dbc6cdb76a56e3c70bbad88bef373586",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuoteFour",
+        "name": "Anthropic-Skills",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__Anthropic-Skills__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "anthropic_skills",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__anthropic_skills__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "anthropic.skills",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__anthropic.skills__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "anthropicskills",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__anthropicskills__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ]
+      },
+      {
+        "kind": "listWireQuoteFour",
+        "name": "ANTHROPIC-SKILLS",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__ANTHROPIC-SKILLS__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next"
+        ]
+      }
+    ]
+  },
+  "ui": [
+    {
+      "kind": "listWireQuoteFour",
+      "name": "anthropic-skills",
+      "input": "/mcp__anthropic-skills__greet one two three four",
+      "events": [
+        "start",
+        "child=undefined",
+        "project-dir",
+        "initialize",
+        "init:roots,elicitation",
+        "tools/list",
+        "prompts/list",
+        "resources/list",
+        "resources:head",
+        "resources/list",
+        "resources:next",
+        "cancel"
+      ],
+      "ui": {
+        "mode": "bypassPermissions",
+        "visible": "Unknown skill: mcp__anthropic-skills__greet"
+      }
+    },
+    {
+      "kind": "listWireText",
+      "name": "anthropic-skills",
+      "events": [
+        "start",
+        "child=undefined",
+        "project-dir",
+        "initialize",
+        "init:roots,elicitation",
+        "tools/list",
+        "prompts/list",
+        "prompts:head",
+        "resources/list",
+        "resources:head",
+        "prompts/list",
+        "prompts:next",
+        "resources/list",
+        "resources:next",
+        "tools/call",
+        "payload:{\"value\":{\"x\":1}}",
+        "cancel"
+      ],
+      "ui": {
+        "mode": "bypassPermissions",
+        "actual": "bypassPermissions",
+        "visible": "DONE_115",
+        "prompted": false,
+        "action": null
+      }
+    },
+    {
+      "kind": "listWireQuoteFour",
+      "name": "claude-ai",
+      "input": "/mcp__claude-ai__greet one two three four",
+      "events": [
+        "start",
+        "child=undefined",
+        "project-dir",
+        "initialize",
+        "init:roots,elicitation",
+        "tools/list",
+        "prompts/list",
+        "resources/list",
+        "resources:head",
+        "resources/list",
+        "resources:next",
+        "prompts/get",
+        "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}",
+        "cancel"
+      ],
+      "ui": {
+        "mode": "bypassPermissions",
+        "actual": "bypassPermissions",
+        "visible": "DONE_115",
+        "prompted": false,
+        "action": null
+      }
+    }
+  ]
+}
