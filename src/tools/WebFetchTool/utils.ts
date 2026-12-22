@@ -170,35 +170,27 @@ export function isPreapprovedUrl(url: string): boolean {
 }
 
 export function validateURL(url: string): boolean {
+  return urlValidationError(url) === undefined
+}
+
+function urlValidationError(url: string): string | undefined {
   if (url.length > MAX_URL_LENGTH) {
-    return false
+    return 'Invalid URL'
   }
 
   let parsed
   try {
     parsed = new URL(url)
   } catch {
-    return false
+    return 'Invalid URL'
   }
 
-  // We don't need to check protocol here, as we'll upgrade http to https when making the request
-
-  // As long as we aren't supporting aiming to cookies or internal domains,
-  // we should block URLs with usernames/passwords too, even though these
-  // seem exceedingly unlikely.
-  if (parsed.username || parsed.password) {
-    return false
+  if (!parsed.hostname.includes('.')) {
+    return 'WebFetch cannot fetch localhost or other hostnames without a dot. To reach a local server, use Bash with curl instead.'
   }
 
-  // Initial filter that this isn't a privileged, company-internal URL
-  // by checking that the hostname is publicly resolvable
-  const hostname = parsed.hostname
-  const parts = hostname.split('.')
-  if (parts.length < 2) {
-    return false
-  }
-
-  return true
+  if (parsed.username || parsed.password) return 'Invalid URL'
+  return undefined
 }
 
 type DomainCheckResult =
@@ -381,9 +373,8 @@ export async function getURLMarkdownContent(
   abortController: AbortController,
 ): Promise<FetchedContent | RedirectInfo> {
   abortController.signal.throwIfAborted()
-  if (!validateURL(url)) {
-    throw new Error('Invalid URL')
-  }
+  const validationError = urlValidationError(url)
+  if (validationError) throw new Error(validationError)
 
   // Check cache (LRUCache handles TTL automatically)
   const cache = getUrlCache()

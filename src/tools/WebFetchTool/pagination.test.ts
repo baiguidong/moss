@@ -36,6 +36,23 @@ test('cursor uses converted UTF-16 offsets and preserves surrogate pairs across 
   expect(getMarkdownPage(source, 100_000).text.startsWith('界')).toBe(true)
 })
 
+test('dotless hosts explain the refusal without sending a request or echoing credentials', async () => {
+  let calls = 0
+  axios.defaults.adapter = async () => {
+    calls++
+    throw new Error('unexpected request')
+  }
+  const read = (url: string) => getURLMarkdownContent(url, new AbortController())
+  for (const host of ['localhost:8080', 'intranet', '[::1]', 'user:secret@localhost']) {
+    await expect(read(`http://${host}/`)).rejects.toMatchObject({
+      message: 'WebFetch cannot fetch localhost or other hostnames without a dot. To reach a local server, use Bash with curl instead.',
+    })
+  }
+  await expect(read('http://user:secret@example.org')).rejects.toThrow('Invalid URL')
+  await expect(read('https://')).rejects.toThrow('Invalid URL')
+  expect(calls).toBe(0)
+})
+
 test('WebFetch checks the URL length before parsing it or requesting permission', () => {
   const parse = (url: string) => WebFetchTool.inputSchema.safeParse({ ...input, url })
   for (const char of ['a', '字']) {
