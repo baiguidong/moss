@@ -1,0 +1,412 @@
+{
+  "cc": {
+    "evidence_id": "ev_5c29fbebcd40755c1544353c419645e3b56dc09faa9dc5ff4ede3bd918332d9a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "deny-any",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "WebFetch denied access to domain:one.fixture.invalid."
+      },
+      {
+        "kind": "ask-any",
+        "permissions": {
+          "ask": [
+            "WebFetch(domain:*)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "allow-any",
+        "permissions": {
+          "allow": [
+            "WebFetch(domain:*)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "Unable to verify if domain one.fixture.invalid is safe to fetch. This may be due to network restrictions or enterprise security policies blocking claude.ai."
+      },
+      {
+        "kind": "deny-any-vsallow",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*)"
+          ],
+          "allow": [
+            "WebFetch(domain:one.fixture.invalid)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "WebFetch denied access to domain:one.fixture.invalid."
+      },
+      {
+        "kind": "ask-any-vsallow",
+        "permissions": {
+          "ask": [
+            "WebFetch(domain:*)"
+          ],
+          "allow": [
+            "WebFetch(domain:one.fixture.invalid)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "allow-any-vsdeny",
+        "permissions": {
+          "allow": [
+            "WebFetch(domain:*)"
+          ],
+          "deny": [
+            "WebFetch(domain:one.fixture.invalid)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "WebFetch denied access to domain:one.fixture.invalid."
+      },
+      {
+        "kind": "allow-any-vsask",
+        "permissions": {
+          "allow": [
+            "WebFetch(domain:*)"
+          ],
+          "ask": [
+            "WebFetch(domain:one.fixture.invalid)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "deny-any-pre",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*)"
+          ]
+        },
+        "url": "https://docs.python.org/3/",
+        "exit": 0,
+        "result": "WebFetch denied access to domain:docs.python.org."
+      },
+      {
+        "kind": "deny-any-root",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*)"
+          ]
+        },
+        "url": "https://fixture.invalid/sample",
+        "exit": 0,
+        "result": "WebFetch denied access to domain:fixture.invalid."
+      }
+    ]
+  },
+  "old": {
+    "evidence_id": "ev_d3cc26383ad7912cc793bc6c97d6d89d7daf097955a2d63a5b6575ab60ae9a90",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "deny-any",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "getaddrinfo ENOTFOUND one.fixture.invalid"
+      },
+      {
+        "kind": "ask-any",
+        "permissions": {
+          "ask": [
+            "WebFetch(domain:*)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "allow-any",
+        "permissions": {
+          "allow": [
+            "WebFetch(domain:*)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "deny-any-vsallow",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*)"
+          ],
+          "allow": [
+            "WebFetch(domain:one.fixture.invalid)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "getaddrinfo ENOTFOUND one.fixture.invalid"
+      },
+      {
+        "kind": "ask-any-vsallow",
+        "permissions": {
+          "ask": [
+            "WebFetch(domain:*)"
+          ],
+          "allow": [
+            "WebFetch(domain:one.fixture.invalid)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "getaddrinfo ENOTFOUND one.fixture.invalid"
+      },
+      {
+        "kind": "allow-any-vsdeny",
+        "permissions": {
+          "allow": [
+            "WebFetch(domain:*)"
+          ],
+          "deny": [
+            "WebFetch(domain:one.fixture.invalid)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "WebFetch denied access to domain:one.fixture.invalid."
+      },
+      {
+        "kind": "allow-any-vsask",
+        "permissions": {
+          "allow": [
+            "WebFetch(domain:*)"
+          ],
+          "ask": [
+            "WebFetch(domain:one.fixture.invalid)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "deny-any-pre",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*)"
+          ]
+        },
+        "url": "https://docs.python.org/3/",
+        "exit": 0,
+        "result": "getaddrinfo ENOTFOUND docs.python.org"
+      },
+      {
+        "kind": "deny-any-root",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*)"
+          ]
+        },
+        "url": "https://fixture.invalid/sample",
+        "exit": 0,
+        "result": "getaddrinfo ENOTFOUND fixture.invalid"
+      }
+    ]
+  },
+  "new": {
+    "evidence_id": "ev_fb7f609d385c932e4eb1410fea7cd0893073292e4ad03f5e1c5e63f777a8a8a0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "deny-any",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "WebFetch denied access to domain:one.fixture.invalid."
+      },
+      {
+        "kind": "ask-any",
+        "permissions": {
+          "ask": [
+            "WebFetch(domain:*)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "allow-any",
+        "permissions": {
+          "allow": [
+            "WebFetch(domain:*)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "getaddrinfo ENOTFOUND one.fixture.invalid"
+      },
+      {
+        "kind": "deny-any-vsallow",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*)"
+          ],
+          "allow": [
+            "WebFetch(domain:one.fixture.invalid)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "WebFetch denied access to domain:one.fixture.invalid."
+      },
+      {
+        "kind": "ask-any-vsallow",
+        "permissions": {
+          "ask": [
+            "WebFetch(domain:*)"
+          ],
+          "allow": [
+            "WebFetch(domain:one.fixture.invalid)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "allow-any-vsdeny",
+        "permissions": {
+          "allow": [
+            "WebFetch(domain:*)"
+          ],
+          "deny": [
+            "WebFetch(domain:one.fixture.invalid)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "WebFetch denied access to domain:one.fixture.invalid."
+      },
+      {
+        "kind": "allow-any-vsask",
+        "permissions": {
+          "allow": [
+            "WebFetch(domain:*)"
+          ],
+          "ask": [
+            "WebFetch(domain:one.fixture.invalid)"
+          ]
+        },
+        "url": "https://one.fixture.invalid/sample",
+        "exit": 0,
+        "result": "Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "deny-any-pre",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*)"
+          ]
+        },
+        "url": "https://docs.python.org/3/",
+        "exit": 0,
+        "result": "WebFetch denied access to domain:docs.python.org."
+      },
+      {
+        "kind": "deny-any-root",
+        "permissions": {
+          "deny": [
+            "WebFetch(domain:*)"
+          ]
+        },
+        "url": "https://fixture.invalid/sample",
+        "exit": 0,
+        "result": "WebFetch denied access to domain:fixture.invalid."
+      }
+    ]
+  },
+  "newUI": [
+    {
+      "kind": "deny-any",
+      "permissions": {
+        "deny": [
+          "WebFetch(domain:*)"
+        ]
+      },
+      "url": "https://one.fixture.invalid/sample",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP164_DENY"
+      },
+      "result": "WebFetch denied access to domain:one.fixture.invalid."
+    },
+    {
+      "kind": "ask-any-vsallow",
+      "permissions": {
+        "ask": [
+          "WebFetch(domain:*)"
+        ],
+        "allow": [
+          "WebFetch(domain:one.fixture.invalid)"
+        ]
+      },
+      "url": "https://one.fixture.invalid/sample",
+      "ui": {
+        "prompted": true,
+        "visible": "CDP164_USER"
+      },
+      "result": "User denied tool permission"
+    },
+    {
+      "kind": "allow-any",
+      "permissions": {
+        "allow": [
+          "WebFetch(domain:*)"
+        ]
+      },
+      "url": "https://one.fixture.invalid/sample",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP164_NETWORK"
+      },
+      "result": "getaddrinfo ENOTFOUND one.fixture.invalid"
+    }
+  ]
+}
