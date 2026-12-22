@@ -1,0 +1,1543 @@
+{
+  "cc": {
+    "id": "ev_117d5e93c20ed722619e5de338e011c2a78027132ad0eab13a0f720806f7ca29",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "old",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              "load tool schemas before calling them:\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</system-reminder>\"},{\"type\":\"text\",\"t",
+              "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          },
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ],
+              [
+                "mcp__fixture__probe",
+                true
+              ]
+            ],
+            "history": [
+              "load tool schemas before calling them:\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</system-reminder>\"},{\"type\":\"text\",\"t",
+              "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"name\":\"ToolS",
+              "earch\",\"id\":\"call_1\",\"input\":{\"query\":\"select:mcp__fixture__probe\"}}]},{\"role\":\"user\",\"co",
+              "\":[{\"type\":\"tool_result\",\"tool_use_id\":\"call_1\",\"content\":[{\"type\":\"tool_reference\",\"tool_name\":\"mcp__fixture__probe"
+            ]
+          },
+          {
+            "turn": 2,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ],
+              [
+                "mcp__fixture__probe",
+                true
+              ]
+            ],
+            "history": [
+              "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"name\":\"ToolS",
+              "earch\",\"id\":\"call_1\",\"input\":{\"query\":\"select:mcp__fixture__probe\"}}]},{\"role\":\"user\",\"co",
+              "\":[{\"type\":\"tool_result\",\"tool_use_id\":\"call_1\",\"content\":[{\"type\":\"tool_reference\",\"tool_name\":\"mcp__fixture__probe",
+              "load tool schemas before calling them:\\nmcp__fixture__sibling\\n</system-reminder>\"},{\"type\":\"text\",\"text\":\"<system-reminde",
+              "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_2\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "key": "directold",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              "load tool schemas before calling them:\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</system-reminder>\"},{\"type\":\"text\",\"t",
+              "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          },
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              "load tool schemas before calling them:\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</system-reminder>\"},{\"type\":\"text\",\"t",
+              "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"name\":\"mcp__",
+              "fixture__probe\",\"id\":\"call_1\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"call_1\",\"typ"
+            ]
+          },
+          {
+            "turn": 2,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"name\":\"mcp__",
+              "fixture__probe\",\"id\":\"call_1\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"call_1\",\"typ",
+              "load tool schemas before calling them:\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</system-reminder>\"},{\"type\":\"text\",\"t",
+              "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_2\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "key": "directcutgone",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              "load tool schemas before calling them:\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</system-reminder>\"},{\"type\":\"text\",\"t",
+              "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          },
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              "load tool schemas before calling them:\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</system-reminder>\"},{\"type\":\"text\",\"t",
+              "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"name\":\"mcp__",
+              "fixture__probe\",\"id\":\"call_1\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"call_1\",\"typ"
+            ]
+          },
+          {
+            "turn": 2,
+            "tools": [],
+            "history": [
+              "load tool schemas before calling them:\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</system-reminder>\"},{\"type\":\"text\",\"t",
+              "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"name\":\"mcp__",
+              "fixture__probe\",\"id\":\"call_1\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"conte",
+              "again.]\",\"is_error\":true,\"tool_use_id\":\"call_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"No response",
+              "hem — ToolSearch will return no match:\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n\\nThis is ambient context — do not nar",
+              "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_2\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ]
+      },
+      {
+        "key": "directcut",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              "load tool schemas before calling them:\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</system-reminder>\"},{\"type\":\"text\",\"t",
+              "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          },
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              "load tool schemas before calling them:\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</system-reminder>\"},{\"type\":\"text\",\"t",
+              "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"name\":\"mcp__",
+              "fixture__probe\",\"id\":\"call_1\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"call_1\",\"typ"
+            ]
+          },
+          {
+            "turn": 2,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              "load tool schemas before calling them:\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</system-reminder>\"},{\"type\":\"text\",\"t",
+              "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"name\":\"mcp__",
+              "fixture__probe\",\"id\":\"call_1\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"conte",
+              "again.]\",\"is_error\":true,\"tool_use_id\":\"call_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"No response",
+              "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_2\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "key": "directgone",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              "load tool schemas before calling them:\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</system-reminder>\"},{\"type\":\"text\",\"t",
+              "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          },
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              "load tool schemas before calling them:\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</system-reminder>\"},{\"type\":\"text\",\"t",
+              "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"name\":\"mcp__",
+              "fixture__probe\",\"id\":\"call_1\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"call_1\",\"typ"
+            ]
+          },
+          {
+            "turn": 2,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              "load tool schemas before calling them:\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</system-reminder>\"},{\"type\":\"text\",\"t",
+              "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"name\":\"mcp__",
+              "fixture__probe\",\"id\":\"call_1\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"call_1\",\"typ",
+              "hem — ToolSearch will return no match:\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n\\nThis is ambient context — do not nar",
+              "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_2\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ]
+      }
+    ]
+  },
+  "old": {
+    "id": "ev_67e7ab4a9933c2053930799ba4dff202fc4196037713df29318f209a3466dced",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "old",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          },
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ],
+              [
+                "mcp__fixture__probe",
+                null
+              ],
+              [
+                "mcp__fixture__sibling",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_1\"",
+              "\":\"ToolSearch\",\"input\":{\"query\":\"select:mcp__fixture__probe\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use",
+              "_id\":\"call_1\",\"content\":\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp_",
+              "_fixture__probe\\\",\\\"mcp__fixture__sibling\\\"],\\\"query\\\":\\\"select:mcp__fixture__probe\\\",\\\"total_deferred",
+              "_tools\\\":2}\\nActivated tools: mcp__fixture__probe, mcp__fixture__sibling. Their schemas will be available in the"
+            ]
+          },
+          {
+            "turn": 2,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ],
+              [
+                "mcp__fixture__probe",
+                null
+              ],
+              [
+                "mcp__fixture__sibling",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_1\"",
+              "\":\"ToolSearch\",\"input\":{\"query\":\"select:mcp__fixture__probe\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use",
+              "_id\":\"call_1\",\"content\":\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp_",
+              "_fixture__probe\\\",\\\"mcp__fixture__sibling\\\"],\\\"query\\\":\\\"select:mcp__fixture__probe\\\",\\\"total_deferred",
+              "_tools\\\":2}\\nActivated tools: mcp__fixture__probe, mcp__fixture__sibling. Their schemas will be available in the",
+              "user\",\"content\":[{\"type\":\"text\",\"text\":\"TURN_185_2\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "key": "directold",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          },
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_1\"",
+              ",\"name\":\"mcp__fixture__probe\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"call_"
+            ]
+          },
+          {
+            "turn": 2,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_1\"",
+              ",\"name\":\"mcp__fixture__probe\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"call_",
+              "user\",\"content\":[{\"type\":\"text\",\"text\":\"TURN_185_2\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "key": "directcutgone",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          },
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_1\"",
+              ",\"name\":\"mcp__fixture__probe\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"call_"
+            ]
+          },
+          {
+            "turn": 2,
+            "tools": [],
+            "history": [
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"No respon",
+              "user\",\"content\":[{\"type\":\"text\",\"text\":\"TURN_185_2\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ]
+      },
+      {
+        "key": "directcut",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          },
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_1\"",
+              ",\"name\":\"mcp__fixture__probe\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"call_"
+            ]
+          },
+          {
+            "turn": 2,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"No respon",
+              "user\",\"content\":[{\"type\":\"text\",\"text\":\"TURN_185_2\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "key": "directgone",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          },
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_1\"",
+              ",\"name\":\"mcp__fixture__probe\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"call_"
+            ]
+          },
+          {
+            "turn": 2,
+            "tools": [],
+            "history": [
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_1\"",
+              ",\"name\":\"mcp__fixture__probe\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"call_",
+              "user\",\"content\":[{\"type\":\"text\",\"text\":\"TURN_185_2\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ]
+      }
+    ]
+  },
+  "new": {
+    "id": "ev_f4e8f1c536a5e1dd8b9cf52ba3360b6d26a6e2d6de5a9f9820c888ad8f272c93",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "old",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          },
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ],
+              [
+                "mcp__fixture__probe",
+                null
+              ],
+              [
+                "mcp__fixture__sibling",
+                null
+              ]
+            ],
+            "history": [
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_1\"",
+              "\":\"ToolSearch\",\"input\":{\"query\":\"select:mcp__fixture__probe\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use",
+              "_id\":\"call_1\",\"content\":\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp_",
+              "_fixture__probe\\\",\\\"mcp__fixture__sibling\\\"],\\\"query\\\":\\\"select:mcp__fixture__probe\\\",\\\"total_deferred",
+              "_tools\\\":2}\\nActivated tools: mcp__fixture__probe, mcp__fixture__sibling. Their schemas will be available in the"
+            ]
+          },
+          {
+            "turn": 2,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ],
+              [
+                "mcp__fixture__probe",
+                null
+              ],
+              [
+                "mcp__fixture__sibling",
+                null
+              ]
+            ],
+            "history": [
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_1\"",
+              "\":\"ToolSearch\",\"input\":{\"query\":\"select:mcp__fixture__probe\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use",
+              "_id\":\"call_1\",\"content\":\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp_",
+              "_fixture__probe\\\",\\\"mcp__fixture__sibling\\\"],\\\"query\\\":\\\"select:mcp__fixture__probe\\\",\\\"total_deferred",
+              "_tools\\\":2}\\nActivated tools: mcp__fixture__probe, mcp__fixture__sibling. Their schemas will be available in the",
+              "user\",\"content\":[{\"type\":\"text\",\"text\":\"TURN_185_2\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "key": "directold",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          },
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_1\"",
+              ",\"name\":\"mcp__fixture__probe\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"call_"
+            ]
+          },
+          {
+            "turn": 2,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_1\"",
+              ",\"name\":\"mcp__fixture__probe\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"call_",
+              "user\",\"content\":[{\"type\":\"text\",\"text\":\"TURN_185_2\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "key": "directcutgone",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          },
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_1\"",
+              ",\"name\":\"mcp__fixture__probe\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"call_"
+            ]
+          },
+          {
+            "turn": 2,
+            "tools": [],
+            "history": [
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"No respon",
+              "user\",\"content\":[{\"type\":\"text\",\"text\":\"TURN_185_2\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ]
+      },
+      {
+        "key": "directcut",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          },
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_1\"",
+              ",\"name\":\"mcp__fixture__probe\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"call_"
+            ]
+          },
+          {
+            "turn": 2,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"No respon",
+              "user\",\"content\":[{\"type\":\"text\",\"text\":\"TURN_185_2\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}",
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ]
+      },
+      {
+        "key": "directgone",
+        "name": "fixture",
+        "kind": "listWireText",
+        "turns": [
+          {
+            "turn": 1,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          },
+          {
+            "turn": 2,
+            "code": 0,
+            "signal": null,
+            "err": ""
+          }
+        ],
+        "replies": [],
+        "requests": [
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          },
+          {
+            "turn": 1,
+            "tools": [
+              [
+                "ToolSearch",
+                null
+              ]
+            ],
+            "history": [
+              ",\"content\":\"<available-deferred-tools>\\nmcp__fixture__probe\\nmcp__fixture__sibling\\n</available-deferred-tools>\"},{\"role\":",
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_1\"",
+              ",\"name\":\"mcp__fixture__probe\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"call_"
+            ]
+          },
+          {
+            "turn": 2,
+            "tools": [],
+            "history": [
+              "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_1\"",
+              ",\"name\":\"mcp__fixture__probe\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"call_",
+              "user\",\"content\":[{\"type\":\"text\",\"text\":\"TURN_185_2\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+            ]
+          }
+        ],
+        "fields": {},
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{}"
+        ]
+      }
+    ]
+  },
+  "ui": [
+    {
+      "key": "old",
+      "name": "fixture",
+      "kind": "listWireText",
+      "turns": [
+        {
+          "mode": "bypassPermissions",
+          "visible": "DONE_185_1"
+        },
+        {
+          "mode": "bypassPermissions",
+          "visible": "DONE_185_2"
+        }
+      ],
+      "replies": [],
+      "requests": [
+        {
+          "turn": 1,
+          "tools": [
+            [
+              "ToolSearch",
+              null
+            ]
+          ],
+          "history": [
+            "read\\ndocument_status\\ndocument_verify\\nmcp__fixture__probe\\nmcp__fixture__sibling\\npdf_create\\npdf_export\\npdf_import\\npd",
+            "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+          ]
+        },
+        {
+          "turn": 1,
+          "tools": [
+            [
+              "ToolSearch",
+              null
+            ],
+            [
+              "mcp__fixture__probe",
+              null
+            ],
+            [
+              "mcp__fixture__sibling",
+              null
+            ]
+          ],
+          "history": [
+            "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_1\"",
+            "\":\"ToolSearch\",\"input\":{\"query\":\"select:mcp__fixture__probe\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use",
+            "_id\":\"call_1\",\"content\":\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp_",
+            "_fixture__probe\\\",\\\"mcp__fixture__sibling\\\"],\\\"query\\\":\\\"select:mcp__fixture__probe\\\",\\\"total_deferred",
+            "_tools\\\":70}\\nActivated tools: mcp__fixture__probe, mcp__fixture__sibling. Their schemas will be available in the"
+          ]
+        },
+        {
+          "turn": 2,
+          "tools": [
+            [
+              "ToolSearch",
+              null
+            ],
+            [
+              "mcp__fixture__probe",
+              null
+            ],
+            [
+              "mcp__fixture__sibling",
+              null
+            ]
+          ],
+          "history": [
+            "-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_1\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_1\"",
+            "\":\"ToolSearch\",\"input\":{\"query\":\"select:mcp__fixture__probe\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use",
+            "_id\":\"call_1\",\"content\":\"{\\\"type\\\":\\\"moss_tool_search_result\\\",\\\"matches\\\":[\\\"mcp_",
+            "_fixture__probe\\\",\\\"mcp__fixture__sibling\\\"],\\\"query\\\":\\\"select:mcp__fixture__probe\\\",\\\"total_deferred",
+            "_tools\\\":70}\\nActivated tools: mcp__fixture__probe, mcp__fixture__sibling. Their schemas will be available in the",
+            "em-reminder>\\n\"},{\"type\":\"text\",\"text\":\"TURN_185_2\",\"cache_control\":{\"type\":\"ephemeral\"}}]}]"
+          ]
+        }
+      ],
+      "fields": {},
+      "events": [
+        "start",
+        "child=undefined",
+        "project-dir",
+        "initialize",
+        "init:roots,elicitation",
+        "tools/list",
+        "prompts/list",
+        "prompts:head",
+        "resources/list",
+        "resources:head",
+        "prompts/list",
+        "prompts:next",
+        "resources/list",
+        "resources:next",
+        "cancel",
+        "start",
+        "child=undefined",
+        "project-dir",
+        "initialize",
+        "init:roots,elicitation",
+        "tools/list",
+        "prompts/list",
+        "prompts:head",
+        "resources/list",
+        "resources:head",
+        "prompts/list",
+        "prompts:next",
+        "resources/list",
+        "resources:next",
+        "cancel"
+      ]
+    }
+  ]
+}
