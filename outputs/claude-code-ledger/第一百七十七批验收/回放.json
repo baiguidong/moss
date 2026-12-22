@@ -1,0 +1,328 @@
+{
+  "cc": {
+    "evidence_id": "ev_7463809b9edbcd037a219291d918de68d25e363ec6f1be38e2361ce7a55a5b79",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "ask-local",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "http://localhost:49876/a",
+          "prompt": "fixture"
+        },
+        "reply": "\"Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "ask-single",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "https://intranet/path",
+          "prompt": "fixture"
+        },
+        "reply": "\"Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "deny-local",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "http://localhost:49876/a",
+          "prompt": "fixture"
+        },
+        "reply": "\"WebFetch denied access to domain:localhost."
+      },
+      {
+        "kind": "deny-dotted",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "https://fixture.invalid/",
+          "prompt": "fixture"
+        },
+        "reply": "\"WebFetch denied access to domain:fixture.invalid."
+      },
+      {
+        "kind": "skip-local",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "http://localhost:49876/a",
+          "prompt": "fixture"
+        },
+        "reply": "\"WebFetch cannot fetch localhost or other hostnames without a dot. To reach a local server, use Bash with curl instead."
+      },
+      {
+        "kind": "skip-single",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "https://intranet/path",
+          "prompt": "fixture"
+        },
+        "reply": "\"WebFetch cannot fetch localhost or other hostnames without a dot. To reach a local server, use Bash with curl instead."
+      },
+      {
+        "kind": "skip-ipv6",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "http://[::1]:49876/a",
+          "prompt": "fixture"
+        },
+        "reply": "\"WebFetch cannot fetch localhost or other hostnames without a dot. To reach a local server, use Bash with curl instead."
+      },
+      {
+        "kind": "skip-auth",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "https://fixture:fixture@localhost/path",
+          "prompt": "fixture"
+        },
+        "reply": "\"WebFetch cannot fetch localhost or other hostnames without a dot. To reach a local server, use Bash with curl instead."
+      },
+      {
+        "kind": "ask-invalid",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "https://",
+          "prompt": "fixture"
+        },
+        "reply": "\"<tool_use_error>InputValidationError: ["
+      }
+    ]
+  },
+  "old": {
+    "evidence_id": "ev_eee6ae3be7fec9d815abd6fde459073341b6ea7ac5853d33f0449d280d7e2542",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "ask-local",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "http://localhost:49876/a",
+          "prompt": "fixture"
+        },
+        "reply": "\"Claude requested permissions to use WebFetch, but you haven't granted it yet.\""
+      },
+      {
+        "kind": "ask-single",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "https://intranet/path",
+          "prompt": "fixture"
+        },
+        "reply": "\"Claude requested permissions to use WebFetch, but you haven't granted it yet.\""
+      },
+      {
+        "kind": "deny-local",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "http://localhost:49876/a",
+          "prompt": "fixture"
+        },
+        "reply": "\"WebFetch denied access to domain:localhost.\""
+      },
+      {
+        "kind": "deny-dotted",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "https://fixture.invalid/",
+          "prompt": "fixture"
+        },
+        "reply": "\"WebFetch denied access to domain:fixture.invalid.\""
+      },
+      {
+        "kind": "skip-local",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "http://localhost:49876/a",
+          "prompt": "fixture"
+        },
+        "reply": "\"Invalid URL\""
+      },
+      {
+        "kind": "skip-single",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "https://intranet/path",
+          "prompt": "fixture"
+        },
+        "reply": "\"Invalid URL\""
+      },
+      {
+        "kind": "skip-ipv6",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "http://[::1]:49876/a",
+          "prompt": "fixture"
+        },
+        "reply": "\"Invalid URL\""
+      },
+      {
+        "kind": "skip-auth",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "https://fixture:fixture@localhost/path",
+          "prompt": "fixture"
+        },
+        "reply": "\"Invalid URL\""
+      },
+      {
+        "kind": "ask-invalid",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "https://",
+          "prompt": "fixture"
+        },
+        "reply": "\"<tool_use_error>InputValidationError: ["
+      }
+    ]
+  },
+  "new": {
+    "evidence_id": "ev_c64d2d199744398138bdb180f6f964f1360b0356fa1d010a16cbf7f57ec2d285",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "ask-local",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "http://localhost:49876/a",
+          "prompt": "fixture"
+        },
+        "reply": "\"Claude requested permissions to use WebFetch, but you haven't granted it yet.\""
+      },
+      {
+        "kind": "ask-single",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "https://intranet/path",
+          "prompt": "fixture"
+        },
+        "reply": "\"Claude requested permissions to use WebFetch, but you haven't granted it yet.\""
+      },
+      {
+        "kind": "deny-local",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "http://localhost:49876/a",
+          "prompt": "fixture"
+        },
+        "reply": "\"WebFetch denied access to domain:localhost.\""
+      },
+      {
+        "kind": "deny-dotted",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "https://fixture.invalid/",
+          "prompt": "fixture"
+        },
+        "reply": "\"WebFetch denied access to domain:fixture.invalid.\""
+      },
+      {
+        "kind": "skip-local",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "http://localhost:49876/a",
+          "prompt": "fixture"
+        },
+        "reply": "\"WebFetch cannot fetch localhost or other hostnames without a dot. To reach a local server, use Bash with curl instead.\""
+      },
+      {
+        "kind": "skip-single",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "https://intranet/path",
+          "prompt": "fixture"
+        },
+        "reply": "\"WebFetch cannot fetch localhost or other hostnames without a dot. To reach a local server, use Bash with curl instead.\""
+      },
+      {
+        "kind": "skip-ipv6",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "http://[::1]:49876/a",
+          "prompt": "fixture"
+        },
+        "reply": "\"WebFetch cannot fetch localhost or other hostnames without a dot. To reach a local server, use Bash with curl instead.\""
+      },
+      {
+        "kind": "skip-auth",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "https://fixture:fixture@localhost/path",
+          "prompt": "fixture"
+        },
+        "reply": "\"WebFetch cannot fetch localhost or other hostnames without a dot. To reach a local server, use Bash with curl instead.\""
+      },
+      {
+        "kind": "ask-invalid",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "url": "https://",
+          "prompt": "fixture"
+        },
+        "reply": "\"<tool_use_error>InputValidationError: ["
+      }
+    ]
+  },
+  "ui": [
+    {
+      "kind": "skip-local",
+      "input": {
+        "url": "http://localhost:49876/a",
+        "prompt": "fixture"
+      },
+      "reply": "\"WebFetch cannot fetch localhost or other hostnames without a dot. To reach a local server, use Bash with curl instead.\"",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP164_RESULT"
+      }
+    },
+    {
+      "kind": "ask-local",
+      "input": {
+        "url": "http://localhost:49876/a",
+        "prompt": "fixture"
+      },
+      "reply": "\"User denied tool permission\"",
+      "ui": {
+        "prompted": true,
+        "visible": "CDP164_USER"
+      }
+    }
+  ]
+}
