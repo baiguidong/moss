@@ -1,0 +1,1349 @@
+{
+  "cc": {
+    "evidence_id": "ev_cd56a085d48f1649135f881fa13fd8e9eb5b2c75cce8696f35de8aed85fc616f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "key": "full",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe"
+          ]
+        ],
+        "calls": 0,
+        "reply": [
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__fixture__probe"
+          }
+        ]
+      },
+      {
+        "key": "short",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe"
+          ]
+        ],
+        "calls": 0,
+        "reply": [
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__fixture__probe"
+          }
+        ]
+      },
+      {
+        "key": "select",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe"
+          ]
+        ],
+        "calls": 0,
+        "reply": [
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__fixture__probe"
+          }
+        ]
+      },
+      {
+        "key": "exact",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe"
+          ]
+        ],
+        "calls": 0,
+        "reply": [
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__fixture__probe"
+          }
+        ]
+      },
+      {
+        "key": "read",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": [
+          {
+            "type": "tool_reference",
+            "tool_name": "Read"
+          }
+        ]
+      },
+      {
+        "key": "missing",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "No matching deferred tools found"
+      },
+      {
+        "key": "upper",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe"
+          ]
+        ],
+        "calls": 0,
+        "reply": [
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__fixture__probe"
+          }
+        ]
+      }
+    ]
+  },
+  "old": {
+    "evidence_id": "ev_7d4e5f3be77456b44caa920f88228ef4112b54daea75cb57086a4e2675526847",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "key": "full",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\"],\"query\":\"mcp__fixture__probe\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "short",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\"],\"query\":\"probe\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "select",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[],\"query\":\"select:probe\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "exact",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\"],\"query\":\"select:mcp__fixture__probe\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "read",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"Read\"],\"query\":\"Read\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "missing",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[],\"query\":\"nosuch184\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "upper",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\"],\"query\":\"MCP__FIXTURE__PROBE\",\"total_deferred_tools\":2}"
+      }
+    ]
+  },
+  "new": {
+    "evidence_id": "ev_ceed83e2ec333165739016a6512b86535e685fa1bad72d9fee226c7b3d159a25",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "key": "full",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\"],\"query\":\"mcp__fixture__probe\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "short",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\"],\"query\":\"probe\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "select",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\"],\"query\":\"select:probe\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "exact",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\"],\"query\":\"select:mcp__fixture__probe\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "read",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"Read\"],\"query\":\"Read\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "missing",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[],\"query\":\"nosuch184\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "upper",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\"],\"query\":\"MCP__FIXTURE__PROBE\",\"total_deferred_tools\":2}"
+      }
+    ]
+  },
+  "cc3": {
+    "evidence_id": "ev_9adff0001651c8081c2847a1940cf2c23049e73b204a69b67cb44db50cd050e9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "key": "two",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__second__probe"
+          ]
+        ],
+        "calls": 0,
+        "reply": [
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__fixture__probe"
+          },
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__second__probe"
+          }
+        ]
+      },
+      {
+        "key": "twoShort",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling",
+            "mcp__second__probe",
+            "mcp__second__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": [
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__fixture__probe"
+          },
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__second__probe"
+          },
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__fixture__sibling"
+          },
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__second__sibling"
+          }
+        ]
+      },
+      {
+        "key": "twoFull",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__second__probe"
+          ]
+        ],
+        "calls": 0,
+        "reply": [
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__second__probe"
+          }
+        ]
+      },
+      {
+        "key": "twoMulti",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling",
+            "mcp__second__probe",
+            "mcp__second__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": [
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__fixture__probe"
+          },
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__second__probe"
+          },
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__fixture__sibling"
+          },
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__second__sibling"
+          }
+        ]
+      },
+      {
+        "key": "deny",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "No matching deferred tools found"
+      },
+      {
+        "key": "caps",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "No matching deferred tools found"
+      },
+      {
+        "key": "duplicate",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe"
+          ]
+        ],
+        "calls": 0,
+        "reply": [
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__fixture__probe"
+          }
+        ]
+      },
+      {
+        "key": "mixed",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe"
+          ]
+        ],
+        "calls": 0,
+        "reply": [
+          {
+            "type": "tool_reference",
+            "tool_name": "Read"
+          },
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__fixture__probe"
+          }
+        ]
+      },
+      {
+        "key": "partial",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe"
+          ]
+        ],
+        "calls": 0,
+        "reply": [
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__fixture__probe"
+          }
+        ]
+      },
+      {
+        "key": "builtin",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "No matching deferred tools found"
+      },
+      {
+        "key": "suffix",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "No matching deferred tools found"
+      }
+    ]
+  },
+  "old3": {
+    "evidence_id": "ev_33f86fb9b686eb7e313ea79ace0795082c542cdb490904bee40942fff117af29",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "key": "two",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[],\"query\":\"select:probe\",\"total_deferred_tools\":4}"
+      },
+      {
+        "key": "twoShort",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling",
+            "mcp__second__probe",
+            "mcp__second__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\",\"mcp__second__probe\",\"mcp__second__sibling\"],\"query\":\"probe\",\"total_deferred_tools\":4}"
+      },
+      {
+        "key": "twoFull",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__second__probe",
+            "mcp__second__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__second__probe\",\"mcp__second__sibling\"],\"query\":\"select:mcp__second__probe\",\"total_deferred_tools\":4}"
+      },
+      {
+        "key": "twoMulti",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[],\"query\":\"select:probe,sibling\",\"total_deferred_tools\":4}"
+      },
+      {
+        "key": "deny",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[],\"query\":\"select:probe\",\"total_deferred_tools\":1}"
+      },
+      {
+        "key": "caps",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[],\"query\":\"select:PROBE\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "duplicate",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[],\"query\":\"select:probe,probe\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "mixed",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"Read\"],\"query\":\"select:Read,probe\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "partial",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[],\"query\":\"select:no184,probe\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "builtin",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[],\"query\":\"select:read\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "suffix",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[],\"query\":\"select:fixture__probe\",\"total_deferred_tools\":2}"
+      }
+    ]
+  },
+  "new3": {
+    "evidence_id": "ev_02805ecd838b92b9326d5f51e1032387040e089cdbb529b1bad4b9de5c5b6212",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "key": "two",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling",
+            "mcp__second__probe",
+            "mcp__second__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\",\"mcp__second__probe\",\"mcp__second__sibling\"],\"query\":\"select:probe\",\"total_deferred_tools\":4}"
+      },
+      {
+        "key": "twoShort",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling",
+            "mcp__second__probe",
+            "mcp__second__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\",\"mcp__second__probe\",\"mcp__second__sibling\"],\"query\":\"probe\",\"total_deferred_tools\":4}"
+      },
+      {
+        "key": "twoFull",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__second__probe",
+            "mcp__second__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__second__probe\",\"mcp__second__sibling\"],\"query\":\"select:mcp__second__probe\",\"total_deferred_tools\":4}"
+      },
+      {
+        "key": "twoMulti",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling",
+            "mcp__second__probe",
+            "mcp__second__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\",\"mcp__second__probe\",\"mcp__second__sibling\"],\"query\":\"select:probe,sibling\",\"total_deferred_tools\":4}"
+      },
+      {
+        "key": "deny",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[],\"query\":\"select:probe\",\"total_deferred_tools\":1}"
+      },
+      {
+        "key": "caps",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[],\"query\":\"select:PROBE\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "duplicate",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\"],\"query\":\"select:probe,probe\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "mixed",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"Read\",\"mcp__fixture__probe\",\"mcp__fixture__sibling\"],\"query\":\"select:Read,probe\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "partial",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\"],\"query\":\"select:no184,probe\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "builtin",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[],\"query\":\"select:read\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "suffix",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch"
+          ],
+          [
+            "ToolSearch"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[],\"query\":\"select:fixture__probe\",\"total_deferred_tools\":2}"
+      }
+    ]
+  },
+  "cc5": {
+    "evidence_id": "ev_786bd8b5a935ab3819b16c839e1ae87ca3d247717ecc1e6ad0ffd39e059286b2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "key": "short",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "No matching deferred tools found"
+      },
+      {
+        "key": "select",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": [
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__fixture__probe"
+          }
+        ]
+      },
+      {
+        "key": "full",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": [
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__fixture__probe"
+          }
+        ]
+      },
+      {
+        "key": "exact",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": [
+          {
+            "type": "tool_reference",
+            "tool_name": "mcp__fixture__probe"
+          }
+        ]
+      }
+    ]
+  },
+  "old5": {
+    "evidence_id": "ev_fb56c2fe5e06b40fb2b7dd33024145e314df665ece593ef7f6da7f6bf67be76c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "key": "short",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\"],\"query\":\"probe\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "select",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[],\"query\":\"select:probe\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "full",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\"],\"query\":\"mcp__fixture__probe\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "exact",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\"],\"query\":\"select:mcp__fixture__probe\",\"total_deferred_tools\":2}"
+      }
+    ]
+  },
+  "new5": {
+    "evidence_id": "ev_f9c8c71225bfc99db52add73705e836ef82f9832c49fab665665c52adfc67c8a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "key": "short",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\"],\"query\":\"probe\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "select",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\"],\"query\":\"select:probe\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "full",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\"],\"query\":\"mcp__fixture__probe\",\"total_deferred_tools\":2}"
+      },
+      {
+        "key": "exact",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ],
+          [
+            "ToolSearch",
+            "mcp__fixture__probe",
+            "mcp__fixture__sibling"
+          ]
+        ],
+        "calls": 0,
+        "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\"],\"query\":\"select:mcp__fixture__probe\",\"total_deferred_tools\":2}"
+      }
+    ]
+  },
+  "ui": [
+    {
+      "key": "select",
+      "tools": [
+        [
+          "ToolSearch"
+        ],
+        [
+          "ToolSearch",
+          "mcp__fixture__probe",
+          "mcp__fixture__sibling"
+        ]
+      ],
+      "calls": 0,
+      "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[\"mcp__fixture__probe\",\"mcp__fixture__sibling\"],\"query\":\"select:probe\",\"total_deferred_tools\":70}",
+      "ui": {
+        "mode": "bypassPermissions",
+        "actual": "bypassPermissions",
+        "visible": "DONE_115",
+        "prompted": false,
+        "action": null
+      }
+    },
+    {
+      "key": "missing",
+      "tools": [
+        [
+          "ToolSearch"
+        ],
+        [
+          "ToolSearch"
+        ]
+      ],
+      "calls": 0,
+      "reply": "{\"type\":\"moss_tool_search_result\",\"matches\":[],\"query\":\"nosuch184\",\"total_deferred_tools\":70}",
+      "ui": {
+        "mode": "bypassPermissions",
+        "actual": "bypassPermissions",
+        "visible": "DONE_115",
+        "prompted": false,
+        "action": null
+      }
+    }
+  ]
+}
