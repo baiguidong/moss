@@ -200,6 +200,12 @@ export const DeniedMcpServerEntrySchema = lazySchema(() =>
  * - Invalid settings are simply not used, but remain in the file to be fixed by the user
  */
 
+function normalizeMcpServerNames(value: unknown) {
+  return typeof value === 'string' && /^[a-zA-Z0-9_-]+$/.test(value)
+    ? [value]
+    : value
+}
+
 export const SettingsSchema = lazySchema(() =>
   z
     .object({
@@ -370,17 +376,12 @@ export const SettingsSchema = lazySchema(() =>
         ),
       // List of approved MCP servers from .mcp.json
       enabledMcpjsonServers: z
-        .array(z.string())
+        .preprocess(normalizeMcpServerNames, z.array(z.string()))
         .optional()
         .describe('List of approved MCP servers from .mcp.json'),
       // List of rejected MCP servers from .mcp.json
       disabledMcpjsonServers: z
-        .preprocess(
-          value => typeof value === 'string' && /^[a-zA-Z0-9_-]+$/.test(value)
-            ? [value]
-            : value,
-          z.array(z.string()),
-        )
+        .preprocess(normalizeMcpServerNames, z.array(z.string()))
         .optional()
         .describe('List of rejected MCP servers from .mcp.json'),
       // Enterprise allowlist of MCP servers
