@@ -1,0 +1,417 @@
+{
+  "cc": {
+    "evidence_id": "ev_307636806dfd973dee38b9e0a91d0f10bddcf0697ffebfc40e4aea38b519f683",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "unset",
+        "settings": {},
+        "code": 0,
+        "signal": null,
+        "transcripts": [
+          {
+            "project": true,
+            "answer": true
+          }
+        ],
+        "reply": true
+      },
+      {
+        "kind": "days-0",
+        "settings": {
+          "cleanupPeriodDays": 0
+        },
+        "code": 0,
+        "signal": null,
+        "transcripts": [
+          {
+            "project": true,
+            "answer": true
+          }
+        ],
+        "reply": true
+      },
+      {
+        "kind": "days-1",
+        "settings": {
+          "cleanupPeriodDays": 1
+        },
+        "code": 0,
+        "signal": null,
+        "transcripts": [
+          {
+            "project": true,
+            "answer": true
+          }
+        ],
+        "reply": true
+      },
+      {
+        "kind": "days-30",
+        "settings": {
+          "cleanupPeriodDays": 30
+        },
+        "code": 0,
+        "signal": null,
+        "transcripts": [
+          {
+            "project": true,
+            "answer": true
+          }
+        ],
+        "reply": true
+      },
+      {
+        "kind": "days-1.5",
+        "settings": {
+          "cleanupPeriodDays": 1.5
+        },
+        "code": 0,
+        "signal": null,
+        "transcripts": [
+          {
+            "project": true,
+            "answer": true
+          }
+        ],
+        "reply": true
+      },
+      {
+        "kind": "days-0-temp",
+        "settings": {
+          "cleanupPeriodDays": 0
+        },
+        "code": 0,
+        "signal": null,
+        "transcripts": [],
+        "reply": true
+      },
+      {
+        "kind": "unset-temp",
+        "settings": {},
+        "code": 0,
+        "signal": null,
+        "transcripts": [],
+        "reply": true
+      }
+    ]
+  },
+  "old": {
+    "evidence_id": "ev_79603bf37b1808e17a777aef57d178b0d24bdf28b1dc3afa9daea5e713fb72d6",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "unset",
+        "settings": {},
+        "code": 0,
+        "signal": null,
+        "transcripts": [
+          {
+            "project": true,
+            "answer": true
+          }
+        ],
+        "reply": true
+      },
+      {
+        "kind": "days-0",
+        "settings": {
+          "cleanupPeriodDays": 0
+        },
+        "code": 0,
+        "signal": null,
+        "transcripts": [],
+        "reply": true
+      },
+      {
+        "kind": "days-1",
+        "settings": {
+          "cleanupPeriodDays": 1
+        },
+        "code": 0,
+        "signal": null,
+        "transcripts": [
+          {
+            "project": true,
+            "answer": true
+          }
+        ],
+        "reply": true
+      },
+      {
+        "kind": "days-30",
+        "settings": {
+          "cleanupPeriodDays": 30
+        },
+        "code": 0,
+        "signal": null,
+        "transcripts": [
+          {
+            "project": true,
+            "answer": true
+          }
+        ],
+        "reply": true
+      },
+      {
+        "kind": "days-1.5",
+        "settings": {
+          "cleanupPeriodDays": 1.5
+        },
+        "code": 0,
+        "signal": null,
+        "transcripts": [
+          {
+            "project": true,
+            "answer": true
+          }
+        ],
+        "reply": true
+      },
+      {
+        "kind": "days-0-temp",
+        "settings": {
+          "cleanupPeriodDays": 0
+        },
+        "code": 0,
+        "signal": null,
+        "transcripts": [],
+        "reply": true
+      },
+      {
+        "kind": "unset-temp",
+        "settings": {},
+        "code": 0,
+        "signal": null,
+        "transcripts": [],
+        "reply": true
+      }
+    ]
+  },
+  "new": {
+    "evidence_id": "ev_b06d4d46a0066c71d6da225d4354fd9f7b7300c3e882375ee68b4ede3b05bee2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "unset",
+        "settings": {},
+        "code": 0,
+        "signal": null,
+        "transcripts": [
+          {
+            "project": true,
+            "answer": true
+          }
+        ],
+        "reply": true
+      },
+      {
+        "kind": "days-0",
+        "settings": {
+          "cleanupPeriodDays": 0
+        },
+        "code": 0,
+        "signal": null,
+        "transcripts": [
+          {
+            "project": true,
+            "answer": true
+          }
+        ],
+        "reply": true
+      },
+      {
+        "kind": "days-1",
+        "settings": {
+          "cleanupPeriodDays": 1
+        },
+        "code": 0,
+        "signal": null,
+        "transcripts": [
+          {
+            "project": true,
+            "answer": true
+          }
+        ],
+        "reply": true
+      },
+      {
+        "kind": "days-30",
+        "settings": {
+          "cleanupPeriodDays": 30
+        },
+        "code": 0,
+        "signal": null,
+        "transcripts": [
+          {
+            "project": true,
+            "answer": true
+          }
+        ],
+        "reply": true
+      },
+      {
+        "kind": "days-1.5",
+        "settings": {
+          "cleanupPeriodDays": 1.5
+        },
+        "code": 0,
+        "signal": null,
+        "transcripts": [
+          {
+            "project": true,
+            "answer": true
+          }
+        ],
+        "reply": true
+      },
+      {
+        "kind": "days-0-temp",
+        "settings": {
+          "cleanupPeriodDays": 0
+        },
+        "code": 0,
+        "signal": null,
+        "transcripts": [],
+        "reply": true
+      },
+      {
+        "kind": "unset-temp",
+        "settings": {},
+        "code": 0,
+        "signal": null,
+        "transcripts": [],
+        "reply": true
+      }
+    ]
+  },
+  "ui": [
+    {
+      "kind": "unset",
+      "settings": {},
+      "transcripts": [
+        {
+          "project": false,
+          "answer": true
+        }
+      ],
+      "ui": {
+        "prompted": false,
+        "visible": "CDP164_RESULT"
+      }
+    },
+    {
+      "kind": "days-0",
+      "settings": {
+        "cleanupPeriodDays": 0
+      },
+      "transcripts": [
+        {
+          "project": false,
+          "answer": true
+        }
+      ],
+      "ui": {
+        "prompted": false,
+        "visible": "CDP164_RESULT"
+      }
+    },
+    {
+      "kind": "days-17",
+      "settings": {
+        "cleanupPeriodDays": 17
+      },
+      "transcripts": [
+        {
+          "project": false,
+          "answer": true
+        }
+      ],
+      "ui": {
+        "prompted": false,
+        "visible": "CDP164_RESULT"
+      }
+    }
+  ],
+  "sweep": [
+    {
+      "period": "unset",
+      "code": 0,
+      "errors": [],
+      "effective": null,
+      "kept": [
+        "1.jsonl",
+        "365.jsonl",
+        "5.jsonl"
+      ]
+    },
+    {
+      "period": "0",
+      "code": 0,
+      "errors": [
+        "cleanupPeriodDays"
+      ],
+      "effective": null,
+      "kept": [
+        "1.jsonl",
+        "365.jsonl",
+        "5.jsonl"
+      ]
+    },
+    {
+      "period": "3",
+      "code": 0,
+      "errors": [],
+      "effective": 3,
+      "kept": [
+        "1.jsonl"
+      ]
+    },
+    {
+      "period": "17",
+      "code": 0,
+      "errors": [],
+      "effective": 17,
+      "kept": [
+        "1.jsonl",
+        "5.jsonl"
+      ]
+    },
+    {
+      "period": "1.5",
+      "code": 0,
+      "errors": [
+        "cleanupPeriodDays"
+      ],
+      "effective": null,
+      "kept": [
+        "1.jsonl",
+        "365.jsonl",
+        "5.jsonl"
+      ]
+    },
+    {
+      "period": "1000000000",
+      "code": 0,
+      "errors": [],
+      "effective": 1000000000,
+      "kept": [
+        "1.jsonl",
+        "365.jsonl",
+        "5.jsonl"
+      ]
+    }
+  ]
+}
