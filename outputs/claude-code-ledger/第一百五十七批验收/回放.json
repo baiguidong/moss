@@ -1,0 +1,170 @@
+{
+  "cc": [
+    {
+      "kind": "valid",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "invalid",
+      "code": 0,
+      "ok": true,
+      "err": "These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:\n  <tmp>/settings.json (language): Expected string, but received number\nFix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.\n"
+    },
+    {
+      "kind": "warning",
+      "code": 0,
+      "ok": true,
+      "err": "Permission allow rule (../settings.json): Bash(node test:* text) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.\n"
+    },
+    {
+      "kind": "badRule",
+      "code": 0,
+      "ok": true,
+      "err": "These settings entries were skipped; the rest of each source is in effect:\n  <tmp>/settings.json (permissions.deny): Invalid permission rule \"Bash(ls) x\" was skipped: Malformed Tool(content) rule. Rules take the form Tool or Tool(content) and must end at the closing \")\"; parentheses inside the content are literal\nFix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.\n"
+    },
+    {
+      "kind": "both",
+      "code": 0,
+      "ok": true,
+      "err": "These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:\n  <tmp>/settings.json (language): Expected string, but received number\nFix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.\n"
+    },
+    {
+      "kind": "long",
+      "code": 0,
+      "ok": true,
+      "err": "These settings entries were skipped; the rest of each source is in effect:\n  <tmp>/settings.json (permissions.allow): Invalid permission rule \"Bash(cmd0) x\" was skipped: Malformed Tool(content) rule. Rules take the form Tool or Tool(content) and must end at the closing \")\"; parentheses inside the content are literal\n  <tmp>/settings.json (permissions.allow): Invalid permission rule \"Bash(cmd1) x\" was skipped: Malformed Tool(content) rule. Rules take the form Tool or Tool(content) and must end at the closing \")\"; parentheses inside the content are literal\n  <tmp>/settings.json (permissions.allow): Invalid permission rule \"Bash(cmd2) x\" was skipped: Malformed Tool(content) rule. Rules take the form Tool or Tool(content) and must end at the closing \")\"; parentheses inside the content are literal\n  <tmp>/settings.json (permissions.allow): Invalid permission rule \"Bash(cmd3) x\" was skipped: Malformed Tool(content) rule. Rules take the form Tool or Tool(content) and must end at the closing \")\"; parentheses inside the content are literal\n  <tmp>/settings.json (permissions.allow): Invalid permission rule \"Bash(cmd4) x\" was skipped: Malformed Tool(content) rule. Rules take the form Tool or Tool(content) and must end at the closing \")\"; parentheses inside the content are literal\n  <tmp>/settings.json (permissions.allow): Invalid permission rule \"Bash(cmd5) x\" was skipped: Malformed Tool(content) rule. Rules take the form Tool or Tool(content) and must end at the closing \")\"; parentheses inside the content are literal\n  <tmp>/settings.json (permissions.allow): Invalid permission rule \"Bash(cmd6) x\" was skipped: Malformed Tool(content) rule. Rules take the form Tool or Tool(content) and must end at the closing \")\"; parentheses inside the content are literal\n  <tmp>/settings.json (permissions.allow): Invalid permission rule \"Bash(cmd7) x\" was skipped: Malformed Tool(content) rule. Rules take the form Tool or Tool(content) and must end at the closing \")\"; parentheses inside the content are literal\n  <tmp>/settings.json (permissions.allow): Invalid permission rule \"Bash(cmd8) x\" was skipped: Malformed Tool(content) rule. Rules take the form Tool or Tool(content) and must end at the closing \")\"; parentheses inside the content are literal\n  <tmp>/settings.json (permissions.allow): Invalid permission rule \"Bash(cmd9) x\" was skipped: Malformed Tool(content) rule. Rules take the form Tool or Tool(content) and must end at the closing \")\"; parentheses inside the content are literal\n  … and 5 more in <tmp>/settings.json\nFix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.\n"
+    },
+    {
+      "kind": "user",
+      "code": 0,
+      "ok": true,
+      "err": "These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:\n  <tmp>/config/settings.json (language): Expected string, but received number\nFix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.\n"
+    },
+    {
+      "kind": "json",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "stream",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    }
+  ],
+  "old": [
+    {
+      "kind": "valid",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "invalid",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "warning",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "badRule",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "both",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "long",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "user",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "json",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "stream",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    }
+  ],
+  "new": [
+    {
+      "kind": "valid",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "invalid",
+      "code": 0,
+      "ok": true,
+      "err": "Settings file did not load. Its hooks, permissions and sandbox settings are inactive.\n  <tmp>/settings.json (language): Expected string, but received number\nFix the listed settings and restart Moss.\n"
+    },
+    {
+      "kind": "warning",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "badRule",
+      "code": 0,
+      "ok": true,
+      "err": "Some settings entries were skipped. The remaining settings still apply.\n  <tmp>/settings.json (permissions.deny): Invalid permission rule \"Bash(ls) x\" was skipped: Unexpected text after the closing parenthesis\nFix the listed settings and restart Moss.\n"
+    },
+    {
+      "kind": "both",
+      "code": 0,
+      "ok": true,
+      "err": "Settings file did not load. Its hooks, permissions and sandbox settings are inactive.\n  <tmp>/settings.json (language): Expected string, but received number\nFix the listed settings and restart Moss.\n"
+    },
+    {
+      "kind": "long",
+      "code": 0,
+      "ok": true,
+      "err": "Some settings entries were skipped. The remaining settings still apply.\n  <tmp>/settings.json (permissions.allow): Invalid permission rule \"Bash(cmd0) x\" was skipped: Unexpected text after the closing parenthesis\n  <tmp>/settings.json (permissions.allow): Invalid permission rule \"Bash(cmd1) x\" was skipped: Unexpected text after the closing parenthesis\n  <tmp>/settings.json (permissions.allow): Invalid permission rule \"Bash(cmd2) x\" was skipped: Unexpected text after the closing parenthesis\n  <tmp>/settings.json (permissions.allow): Invalid permission rule \"Bash(cmd3) x\" was skipped: Unexpected text after the closing parenthesis\n  <tmp>/settings.json (permissions.allow): Invalid permission rule \"Bash(cmd4) x\" was skipped: Unexpected text after the closing parenthesis\n  <tmp>/settings.json (permissions.allow): Invalid permission rule \"Bash(cmd5) x\" was skipped: Unexpected text after the closing parenthesis\n  <tmp>/settings.json (permissions.allow): Invalid permission rule \"Bash(cmd6) x\" was skipped: Unexpected text after the closing parenthesis\n  <tmp>/settings.json (permissions.allow): Invalid permission rule \"Bash(cmd7) x\" was skipped: Unexpected text after the closing parenthesis\n  <tmp>/settings.json (permissions.allow): Invalid permission rule \"Bash(cmd8) x\" was skipped: Unexpected text after the closing parenthesis\n  <tmp>/settings.json (permissions.allow): Invalid permission rule \"Bash(cmd9) x\" was skipped: Unexpected text after the closing parenthesis\n  ... and 5 more in <tmp>/settings.json\nFix the listed settings and restart Moss.\n"
+    },
+    {
+      "kind": "user",
+      "code": 0,
+      "ok": true,
+      "err": "Settings file did not load. Its hooks, permissions and sandbox settings are inactive.\n  <tmp>/config/settings.json (language): Expected string, but received number\nFix the listed settings and restart Moss.\n"
+    },
+    {
+      "kind": "json",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "stream",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    }
+  ]
+}
