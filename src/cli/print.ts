@@ -13,7 +13,8 @@ import { createStreamlinedTransformer } from 'src/utils/streamlinedTransform.js'
 import { installStreamJsonStdoutGuard } from 'src/utils/streamJsonStdoutGuard.js'
 import type { ToolPermissionContext } from 'src/Tool.js'
 import type { ThinkingConfig } from 'src/utils/thinking.js'
-import { assembleToolPool, filterToolsByDenyRules } from 'src/tools.js'
+import { assembleToolPool } from 'src/tools.js'
+import { updateDynamicMcpServer } from './dynamicMcpTools.js'
 import { resolveAgentTools } from '../tools/AgentTool/agentToolUtils.js'
 import { isAgentOriginTrusted } from '../tools/AgentTool/agentTrust.js'
 import { registerFrontmatterHooks } from '../utils/hooks/registerFrontmatterHooks.js'
@@ -753,12 +754,8 @@ export async function runHeadless(
     return
   }
 
-  // Filter out MCP tools that are in the deny list
-  const allowedMcpTools = filterToolsByDenyRules(
-    appState.mcp.tools,
-    appState.toolPermissionContext,
-  )
-  let filteredTools = [...tools, ...allowedMcpTools]
+  // MCP tools are filtered and merged from current state in buildAllTools.
+  let filteredTools = tools
 
   // When using SDK URL, always use stdio permission prompting to delegate to the SDK
   const effectivePermissionPromptToolName = options.sdkUrl
@@ -1450,8 +1447,8 @@ function runHeadlessStreaming(
   }
 
   // Shared tool assembly for ask() and the get_context_usage control request.
-  // Closes over the mutable sdkTools/dynamicMcpState bindings so both call
-  // sites see late-connecting servers.
+  // Startup, SDK and dynamic servers all publish to appState.mcp.tools.
+  // Merging their older snapshots here would restore disabled tools.
   const buildAllTools = (appState: AppState): Tools => {
     const assembledTools = assembleToolPool(
       appState.toolPermissionContext,
@@ -1459,7 +1456,7 @@ function runHeadlessStreaming(
     )
     let allTools = uniqBy(
       mergeAndFilterTools(
-        [...tools, ...sdkTools, ...dynamicMcpState.tools],
+        tools,
         assembledTools,
         appState.toolPermissionContext.mode,
       ),
@@ -2886,6 +2883,9 @@ function runHeadlessStreaming(
               await clearServerCache(serverName, config)
             }
             // Update appState.mcp to reflect disabled status and remove tools/commands/resources
+            dynamicMcpState = updateDynamicMcpServer(
+              dynamicMcpState, { name: serverName, type: 'disabled', config }, [],
+            )
             setAppState(prev => ({
               ...prev,
               mcp: {
@@ -2913,6 +2913,9 @@ function runHeadlessStreaming(
             // Enabling: persist + reconnect
             setMcpServerEnabled(serverName, true)
             const result = await reconnectMcpServerImpl(serverName, config)
+            dynamicMcpState = updateDynamicMcpServer(
+              dynamicMcpState, result.client, result.tools,
+            )
             // Update appState.mcp with the new client, tools, commands, and resources
             // This ensures the LLM sees updated tools after enabling the server
             setAppState(prev => ({
