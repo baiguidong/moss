@@ -51,6 +51,7 @@
 | 技能权限前缀 | `Skill(review *)` 按官方名称前缀匹配，允许和拒绝都覆盖 `review-extra`。拒绝优先，精确限制用 `Skill(review)`。 |
 | 本地技能保留名 | 按官方忽略本地技能和命令中的 `anthropic-skills` 裸名及 `anthropic-skills:` 前缀，不区分大小写。已有本地技能可改名恢复。`claude-ai:` 和相似名称保持可用。 |
 | MCP 技能保留名 | 服务器名为 `anthropic-skills` 时隐藏其提示和技能，保留工具和普通资源。名称按完整值匹配，不区分大小写。`claude-ai` 不受限。 |
+| MCP 服务器保留名 | 仅精确小写 `workspace` 跳过整台服务并提示改名。保留原配置，`Workspace` 和 `workspace-extra` 正常使用。 |
 | WebFetch 全域规则 | `WebFetch(domain:*)` 对拒绝、询问、允许均匹配所有域名。拒绝优先，已有全域允许规则也会生效。 |
 | 会话历史保留期 | `cleanupPeriodDays` 未配置时永久保留，不报错。禁止 0，只允许正整数，按实际配置天数清理。显式临时会话仍不保存记录。见[第 178 批](第一百七十八批验收/验收记录.md)。 |
 | Windows 和 Linux | 无原生环境时先继续本地验证，原生测试缺口如实登记。 |

@@ -1,0 +1,1323 @@
+{
+  "cc": {
+    "evidence_id": "ev_cde475e788e7aafb9627f3bee493e2fec59a1ebcff0134eeba2dba83ae510328",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuoteFour",
+        "name": "workspace",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__workspace__greet one two three four",
+        "events": [],
+        "init": {
+          "servers": []
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "workspace",
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "init": {
+          "servers": []
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "Workspace",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "Workspace",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "WORKSPACE",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "WORKSPACE",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "workspace-extra",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "workspace-extra",
+              "connected"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "old": {
+    "evidence_id": "ev_0372d14028c7d2cdb4d1198c851b01513f300acf92b6305da12d30aef499332e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuoteFour",
+        "name": "workspace",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__workspace__greet one two three four",
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "resources/list",
+          "resources:head",
+          "resources/list",
+          "resources:next",
+          "prompts/get",
+          "args:{\"a\":\"one\",\"b\":\"two\",\"c\":\"three\",\"d\":\"four\"}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "workspace",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "workspace",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "workspace",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "Workspace",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "Workspace",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "WORKSPACE",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "WORKSPACE",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "workspace-extra",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "workspace-extra",
+              "connected"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "new": {
+    "evidence_id": "ev_b03a746e3e5a17733f73a7c537cfbf4f6514bd7e316291251876ab721ee1967d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireQuoteFour",
+        "name": "workspace",
+        "code": 0,
+        "signal": null,
+        "input": "/mcp__workspace__greet one two three four",
+        "events": [],
+        "init": {
+          "servers": []
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "workspace",
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "init": {
+          "servers": []
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "Workspace",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "Workspace",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "WORKSPACE",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "WORKSPACE",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "workspace-extra",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "workspace-extra",
+              "connected"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "cc2": {
+    "evidence_id": "ev_24a568aeabb02933b151214fd9209eff4649fbac05dd33f9a27fd6bc82688784",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireText",
+        "name": "workspace",
+        "source": "strict",
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "init": {
+          "errors": [
+            {
+              "name": "workspace",
+              "type": "reserved_name",
+              "message": "\"workspace\" is a reserved MCP server name and was not loaded"
+            }
+          ],
+          "servers": []
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "source": "strict",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "workspace",
+        "source": "project",
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "init": {
+          "servers": []
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "source": "project",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "constructor",
+        "source": "bypass",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "constructor",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "toString",
+        "source": "bypass",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "toString",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "source": "bypass",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "old2": {
+    "evidence_id": "ev_6a5993eef1f5d96ed7cb8d3ae7f8c85ebd294304921d1ee90a132ba2617fcd9b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireText",
+        "name": "workspace",
+        "source": "strict",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "workspace",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "source": "strict",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "workspace",
+        "source": "project",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "workspace",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "source": "project",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "constructor",
+        "source": "bypass",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "constructor",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "toString",
+        "source": "bypass",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "toString",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "source": "bypass",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "new2": {
+    "evidence_id": "ev_c69b0e5db5816f70edc45c35ae6e1d0dcdbe82e5c4a98ac079e1464615e1b7f1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireText",
+        "name": "workspace",
+        "source": "strict",
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "init": {
+          "errors": [
+            {
+              "name": "workspace",
+              "type": "reserved_name",
+              "message": "\"workspace\" is a reserved MCP server name and was not loaded. Rename the server to use it."
+            }
+          ],
+          "servers": []
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "source": "strict",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "workspace",
+        "source": "project",
+        "code": 0,
+        "signal": null,
+        "events": [],
+        "init": {
+          "servers": []
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "source": "project",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "constructor",
+        "source": "bypass",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "constructor",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "toString",
+        "source": "bypass",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "toString",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "source": "bypass",
+        "code": 0,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "cc3": {
+    "evidence_id": "ev_85201abb6e018837c5b2d422fabf3f43bf97d24fbeb3685a1f29af40100177ba",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireText",
+        "name": "constructor",
+        "source": "auto",
+        "code": 1,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "init": {
+          "servers": [
+            [
+              "constructor",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "toString",
+        "source": "auto",
+        "code": 1,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "init": {
+          "servers": [
+            [
+              "toString",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "source": "auto",
+        "code": 1,
+        "signal": null,
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "old3": {
+    "evidence_id": "ev_f9f33a7f31bb47c8b72d1c0118f97c575ef34e7dd80e61bcd58c991d6c134caf",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireText",
+        "name": "constructor",
+        "source": "auto",
+        "code": 1,
+        "signal": null,
+        "events": []
+      },
+      {
+        "kind": "listWireText",
+        "name": "toString",
+        "source": "auto",
+        "code": 1,
+        "signal": null,
+        "events": []
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "source": "auto",
+        "code": 1,
+        "signal": null,
+        "events": []
+      }
+    ]
+  },
+  "ui": [
+    {
+      "kind": "listWireText",
+      "name": "constructor",
+      "events": [
+        "start",
+        "child=undefined",
+        "project-dir",
+        "initialize",
+        "init:roots,elicitation",
+        "tools/list",
+        "prompts/list",
+        "prompts:head",
+        "resources/list",
+        "resources:head",
+        "prompts/list",
+        "prompts:next",
+        "resources/list",
+        "resources:next",
+        "cancel"
+      ],
+      "ui": {
+        "mode": "bypassPermissions",
+        "actual": "bypassPermissions",
+        "visible": "DONE_115",
+        "prompted": false,
+        "action": null
+      }
+    },
+    {
+      "kind": "listWireText",
+      "name": "toString",
+      "events": [
+        "start",
+        "child=undefined",
+        "project-dir",
+        "initialize",
+        "init:roots,elicitation",
+        "tools/list",
+        "prompts/list",
+        "prompts:head",
+        "resources/list",
+        "resources:head",
+        "prompts/list",
+        "prompts:next",
+        "resources/list",
+        "resources:next",
+        "cancel"
+      ],
+      "ui": {
+        "mode": "bypassPermissions",
+        "actual": "bypassPermissions",
+        "visible": "DONE_115",
+        "prompted": false,
+        "action": null
+      }
+    }
+  ],
+  "uiFinal": [
+    {
+      "kind": "listWireText",
+      "name": "workspace",
+      "events": [],
+      "ui": {
+        "mode": "bypassPermissions",
+        "actual": "bypassPermissions",
+        "visible": "DONE_115",
+        "prompted": false,
+        "action": null
+      }
+    },
+    {
+      "kind": "listWireText",
+      "name": "Workspace",
+      "events": [
+        "start",
+        "child=undefined",
+        "project-dir",
+        "initialize",
+        "init:roots,elicitation",
+        "tools/list",
+        "prompts/list",
+        "prompts:head",
+        "resources/list",
+        "resources:head",
+        "prompts/list",
+        "prompts:next",
+        "resources/list",
+        "resources:next",
+        "tools/call",
+        "payload:{\"value\":{\"x\":1}}",
+        "cancel"
+      ],
+      "ui": {
+        "mode": "bypassPermissions",
+        "actual": "bypassPermissions",
+        "visible": "DONE_115",
+        "prompted": false,
+        "action": null
+      }
+    }
+  ]
+}
