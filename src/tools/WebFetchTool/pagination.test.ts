@@ -36,6 +36,19 @@ test('cursor uses converted UTF-16 offsets and preserves surrogate pairs across 
   expect(getMarkdownPage(source, 100_000).text.startsWith('界')).toBe(true)
 })
 
+test('WebFetch checks the URL length before parsing it or requesting permission', () => {
+  const parse = (url: string) => WebFetchTool.inputSchema.safeParse({ ...input, url })
+  for (const char of ['a', '字']) {
+    const url = input.url.padEnd(2000, char)
+    expect(parse(url).success).toBe(true)
+    expect(parse(url + char).error?.issues).toEqual([
+      { code: 'custom', path: ['url'], message: 'URL is longer than 2000 characters' },
+    ])
+  }
+  expect(parse('invalid').success).toBe(false)
+  expect(parse('x'.repeat(2001)).error?.issues).toMatchObject([{ code: 'custom' }])
+})
+
 test('schema accepts the original call and rejects invalid offsets', () => {
   expect(WebFetchTool.inputSchema.safeParse(input).success).toBe(true)
   for (const offset of [-1, 1.5, Infinity]) {
