@@ -1,0 +1,296 @@
+{
+  "cc": {
+    "evidence_id": "ev_0357eebee2466457f1c4bfdf85ed9271e6989092b2d890f37e7abc5f071a260b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "disabled",
+        "permissions": {},
+        "input": {
+          "skill": "review159",
+          "args": "arg"
+        },
+        "exit": 0,
+        "body": false,
+        "reply": "<tool_use_error>Skill review159 cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /review159 themselves — it cannot be invoked via the Skill tool. Do not replicate this skill's workflow by other means — it is reserved for explicit user invocation.</tool_use_error>"
+      },
+      {
+        "kind": "disabled-slash",
+        "permissions": {},
+        "input": {
+          "skill": "/review159",
+          "args": "arg"
+        },
+        "exit": 0,
+        "body": false,
+        "reply": "<tool_use_error>Skill review159 cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /review159 themselves — it cannot be invoked via the Skill tool. Do not replicate this skill's workflow by other means — it is reserved for explicit user invocation.</tool_use_error>"
+      },
+      {
+        "kind": "block-disabled",
+        "permissions": {
+          "deny": [
+            "Skill(review159)"
+          ]
+        },
+        "input": {
+          "skill": "review159",
+          "args": "arg"
+        },
+        "exit": 0,
+        "body": false,
+        "reply": "<tool_use_error>Skill review159 cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /review159 themselves — it cannot be invoked via the Skill tool. Do not replicate this skill's workflow by other means — it is reserved for explicit user invocation.</tool_use_error>"
+      },
+      {
+        "kind": "allow-disabled",
+        "permissions": {
+          "allow": [
+            "Skill(review159)"
+          ]
+        },
+        "input": {
+          "skill": "review159",
+          "args": "arg"
+        },
+        "exit": 0,
+        "body": false,
+        "reply": "<tool_use_error>Skill review159 cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /review159 themselves — it cannot be invoked via the Skill tool. Do not replicate this skill's workflow by other means — it is reserved for explicit user invocation.</tool_use_error>"
+      },
+      {
+        "kind": "enabled",
+        "permissions": {},
+        "input": {
+          "skill": "review159",
+          "args": "arg"
+        },
+        "exit": 0,
+        "body": true,
+        "reply": "Launching skill: review159"
+      },
+      {
+        "kind": "block-enabled",
+        "permissions": {
+          "deny": [
+            "Skill(review159)"
+          ]
+        },
+        "input": {
+          "skill": "review159",
+          "args": "arg"
+        },
+        "exit": 0,
+        "body": false,
+        "reply": "Skill execution blocked by permission rules"
+      }
+    ]
+  },
+  "old": {
+    "evidence_id": "ev_51b67e3ae737ea1fd713c3830ce8be19ae9515160559ef54747baffd9e44d7a5",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "disabled",
+        "permissions": {},
+        "input": {
+          "skill": "review159",
+          "args": "arg"
+        },
+        "exit": 0,
+        "body": false,
+        "reply": "<tool_use_error>Skill review159 cannot be used with Skill tool due to disable-model-invocation</tool_use_error>"
+      },
+      {
+        "kind": "disabled-slash",
+        "permissions": {},
+        "input": {
+          "skill": "/review159",
+          "args": "arg"
+        },
+        "exit": 0,
+        "body": false,
+        "reply": "<tool_use_error>Skill review159 cannot be used with Skill tool due to disable-model-invocation</tool_use_error>"
+      },
+      {
+        "kind": "block-disabled",
+        "permissions": {
+          "deny": [
+            "Skill(review159)"
+          ]
+        },
+        "input": {
+          "skill": "review159",
+          "args": "arg"
+        },
+        "exit": 0,
+        "body": false,
+        "reply": "<tool_use_error>Skill review159 cannot be used with Skill tool due to disable-model-invocation</tool_use_error>"
+      },
+      {
+        "kind": "allow-disabled",
+        "permissions": {
+          "allow": [
+            "Skill(review159)"
+          ]
+        },
+        "input": {
+          "skill": "review159",
+          "args": "arg"
+        },
+        "exit": 0,
+        "body": false,
+        "reply": "<tool_use_error>Skill review159 cannot be used with Skill tool due to disable-model-invocation</tool_use_error>"
+      },
+      {
+        "kind": "enabled",
+        "permissions": {},
+        "input": {
+          "skill": "review159",
+          "args": "arg"
+        },
+        "exit": 0,
+        "body": true,
+        "reply": "Launching skill: review159"
+      },
+      {
+        "kind": "block-enabled",
+        "permissions": {
+          "deny": [
+            "Skill(review159)"
+          ]
+        },
+        "input": {
+          "skill": "review159",
+          "args": "arg"
+        },
+        "exit": 0,
+        "body": false,
+        "reply": "Skill execution blocked by permission rules"
+      }
+    ]
+  },
+  "new": {
+    "evidence_id": "ev_91f798d5b67e6c53cb961d0952b1a89a36b6db24cd4cec3beb86429fc059a429",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "disabled",
+        "permissions": {},
+        "input": {
+          "skill": "review159",
+          "args": "arg"
+        },
+        "exit": 0,
+        "body": false,
+        "reply": "<tool_use_error>Skill review159 cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /review159 themselves. Do not replicate this skill's workflow by other means. It requires explicit user invocation.</tool_use_error>"
+      },
+      {
+        "kind": "disabled-slash",
+        "permissions": {},
+        "input": {
+          "skill": "/review159",
+          "args": "arg"
+        },
+        "exit": 0,
+        "body": false,
+        "reply": "<tool_use_error>Skill review159 cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /review159 themselves. Do not replicate this skill's workflow by other means. It requires explicit user invocation.</tool_use_error>"
+      },
+      {
+        "kind": "block-disabled",
+        "permissions": {
+          "deny": [
+            "Skill(review159)"
+          ]
+        },
+        "input": {
+          "skill": "review159",
+          "args": "arg"
+        },
+        "exit": 0,
+        "body": false,
+        "reply": "<tool_use_error>Skill review159 cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /review159 themselves. Do not replicate this skill's workflow by other means. It requires explicit user invocation.</tool_use_error>"
+      },
+      {
+        "kind": "allow-disabled",
+        "permissions": {
+          "allow": [
+            "Skill(review159)"
+          ]
+        },
+        "input": {
+          "skill": "review159",
+          "args": "arg"
+        },
+        "exit": 0,
+        "body": false,
+        "reply": "<tool_use_error>Skill review159 cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /review159 themselves. Do not replicate this skill's workflow by other means. It requires explicit user invocation.</tool_use_error>"
+      },
+      {
+        "kind": "enabled",
+        "permissions": {},
+        "input": {
+          "skill": "review159",
+          "args": "arg"
+        },
+        "exit": 0,
+        "body": true,
+        "reply": "Launching skill: review159"
+      },
+      {
+        "kind": "block-enabled",
+        "permissions": {
+          "deny": [
+            "Skill(review159)"
+          ]
+        },
+        "input": {
+          "skill": "review159",
+          "args": "arg"
+        },
+        "exit": 0,
+        "body": false,
+        "reply": "Skill execution blocked by permission rules"
+      }
+    ]
+  },
+  "newUI": [
+    {
+      "kind": "disabled-slash",
+      "permissions": {},
+      "input": {
+        "skill": "/review159",
+        "args": "arg"
+      },
+      "ui": {
+        "prompted": false,
+        "visible": "CDP159_NO_BODY"
+      },
+      "body": false,
+      "reply": "<tool_use_error>Skill review159 cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /review159 themselves. Do not replicate this skill's workflow by other means. It requires explicit user invocation.</tool_use_error>"
+    },
+    {
+      "kind": "enabled",
+      "permissions": {},
+      "input": {
+        "skill": "review159",
+        "args": "arg"
+      },
+      "ui": {
+        "prompted": false,
+        "visible": "CDP159_LOADED"
+      },
+      "body": true,
+      "reply": "Launching skill: review159"
+    }
+  ]
+}
