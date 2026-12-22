@@ -1021,6 +1021,9 @@ export async function getAllMcpConfigs(
   return getClaudeCodeMcpConfigs(dynamicServers)
 }
 
+export const WORKSPACE_MCP_WARNING =
+  '"workspace" is a reserved MCP server name and was not loaded. Rename the server to use it.'
+
 /**
  * Parse and validate an MCP configuration object
  * @param params Parsing parameters
@@ -1099,6 +1102,15 @@ export function parseMcpConfig(params: {
   const validatedServers: Record<string, McpServerConfig> = {}
 
   for (const [name, config] of Object.entries(schemaResult.data.mcpServers)) {
+    if (name === 'workspace') {
+      errors.push({
+        ...(filePath && { file: filePath }),
+        path: 'mcpServers.workspace',
+        message: WORKSPACE_MCP_WARNING,
+        mcpErrorMetadata: { scope, serverName: name, severity: 'warning', skipped: 'reserved_name' },
+      })
+      continue
+    }
     let configToCheck = config
 
     if (expandVars) {

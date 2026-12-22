@@ -149,7 +149,7 @@ import {
   hasMcpDiscoveryButNoToken,
   wrapFetchWithStepUpDetection,
 } from './auth.js'
-import { getAllMcpConfigs, getMcpReconnectBlockReason, isMcpServerDisabled } from './config.js'
+import { getAllMcpConfigs, getMcpReconnectBlockReason, isMcpServerDisabled, WORKSPACE_MCP_WARNING } from './config.js'
 import { getMcpServerHeaders } from './headersHelper.js'
 import { SdkControlClientTransport } from './SdkControlTransport.js'
 import type {
@@ -623,6 +623,9 @@ export function mcpCatalogKey(name: string, config: ScopedMcpServerConfig): stri
 export function connectToServer(name: string, serverRef: ScopedMcpServerConfig, serverStats?: {
   totalServers: number; stdioCount: number; sseCount: number; httpCount: number; sseIdeCount: number; wsIdeCount: number
 }): Promise<MCPServerConnection> {
+  if (name === 'workspace') {
+    return Promise.resolve({ name, type: 'failed', config: serverRef, error: WORKSPACE_MCP_WARNING })
+  }
   const key = getServerCacheKey(name, serverRef), runtime = getSessionRuntimeContext()
   if (runtime?.mcpLifetime?.revokedServers?.has(name)) return Promise.reject(new Error('此 MCP 服务已从会话撤销，请更新会话工具后重试。'))
   connectionFetchKeys.set(key, { fetchKey: getMcpClientFetchCacheKey({ name }), name })
@@ -2142,7 +2145,13 @@ export async function getMcpToolsCommandsAndResources(
   // never generate HTTP connections or flow through batch processing
   const configEntries: typeof allConfigEntries = []
   for (const entry of allConfigEntries) {
-    if (isMcpServerDisabled(entry[0])) {
+    if (entry[0] === 'workspace') {
+      onConnectionAttempt({
+        client: { name: entry[0], type: 'failed', config: entry[1], error: WORKSPACE_MCP_WARNING },
+        tools: [],
+        commands: [],
+      })
+    } else if (isMcpServerDisabled(entry[0])) {
       onConnectionAttempt({
         client: { name: entry[0], type: 'disabled', config: entry[1] },
         tools: [],

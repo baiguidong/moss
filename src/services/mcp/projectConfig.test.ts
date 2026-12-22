@@ -1,5 +1,35 @@
 import { expect, test } from 'bun:test'
 import { describeMcpConfigError, parseMcpConfig } from './config.js'
+import { getMcpToolsCommandsAndResources } from './client.js'
+import { inspectDesktopMcpServer } from './desktopProbe.js'
+
+test('reserved desktop server cannot start via direct inspection or cached discovery', async () => {
+  const server = { command: 'not-a-real-mcp-server', args: [], scope: 'dynamic' as const }
+  await expect(inspectDesktopMcpServer('workspace', server)).rejects.toThrow(/Rename/)
+  const attempts: unknown[] = []
+  await getMcpToolsCommandsAndResources(result => attempts.push(result), { workspace: server })
+  expect(attempts).toMatchObject([{
+    client: { name: 'workspace', type: 'failed', error: expect.stringContaining('Rename') },
+    tools: [], commands: [],
+  }])
+})
+
+test('reserved workspace server warns without affecting siblings or source configuration', () => {
+  const servers = Object.fromEntries(
+    ['workspace', 'Workspace', 'workspace-extra'].map(name => [name, { command: 'node' }]),
+  )
+  for (const scope of ['project', 'user', 'local', 'dynamic'] as const) {
+    const result = parseMcpConfig({
+      scope, configObject: { mcpServers: servers }, expandVars: true, skipInvalidServers: true,
+    })
+    expect(Object.keys(result.config!.mcpServers)).toEqual(['Workspace', 'workspace-extra'])
+    expect(result.errors[0]?.mcpErrorMetadata).toMatchObject({
+      serverName: 'workspace', severity: 'warning', skipped: 'reserved_name',
+    })
+    expect(result.errors[0]?.message).toMatch(/rename/i)
+    expect(servers.workspace).toBeDefined()
+  }
+})
 
 test('configuration errors identify fields without repeating values', () => {
   expect(describeMcpConfigError([])).toContain('JSON object')
