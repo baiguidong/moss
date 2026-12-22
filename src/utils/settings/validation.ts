@@ -6,7 +6,11 @@ import { filterHookSettingsForLoad } from './hookValidation.js'
 import { validatePermissionRule } from './permissionValidation.js'
 import { generateSettingsJSONSchema } from './schemaOutput.js'
 import type { SettingsJson } from './types.js'
-import { SettingsSchema } from './types.js'
+import {
+  AllowedMcpServerEntrySchema,
+  DeniedMcpServerEntrySchema,
+  SettingsSchema,
+} from './types.js'
 import { getValidationTip } from './validationTips.js'
 
 /**
@@ -270,5 +274,31 @@ export function filterInvalidPermissionRules(
 }
 
 export function filterSettingsForLoad(data: unknown, file: string): ValidationError[] {
-  return [...filterInvalidPermissionRules(data, file), ...filterHookSettingsForLoad(data, file)]
+  const warnings = [
+    ...filterInvalidPermissionRules(data, file),
+    ...filterHookSettingsForLoad(data, file),
+  ]
+  if (!data || typeof data !== 'object') return warnings
+  const settings = data as Record<string, unknown>
+  for (const key of ['allowedMcpServers', 'deniedMcpServers'] as const) {
+    const entries = settings[key]
+    if (!Array.isArray(entries)) continue
+    const schema = key === 'allowedMcpServers'
+      ? AllowedMcpServerEntrySchema()
+      : DeniedMcpServerEntrySchema()
+    // An empty allowlist blocks all servers. Never drop the key itself.
+    settings[key] = entries.filter((entry, index) => {
+      const result = schema.safeParse(entry)
+      if (result.success) return true
+      warnings.push({
+        file,
+        path: `${key}[${index}]`,
+        message: 'Invalid MCP server rule was skipped',
+        severity: 'warning',
+        preserveOnWrite: true,
+      })
+      return false
+    })
+  }
+  return warnings
 }
