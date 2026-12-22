@@ -1,0 +1,871 @@
+{
+  "cc2": {
+    "evidence_id": "ev_24a568aeabb02933b151214fd9209eff4649fbac05dd33f9a27fd6bc82688784",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireText",
+        "name": "workspace",
+        "source": "strict",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [],
+          []
+        ],
+        "events": [],
+        "init": {
+          "errors": [
+            {
+              "name": "workspace",
+              "type": "reserved_name",
+              "message": "\"workspace\" is a reserved MCP server name and was not loaded"
+            }
+          ],
+          "servers": []
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "source": "strict",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "mcp__fixture__probe"
+          ],
+          [
+            "mcp__fixture__probe"
+          ]
+        ],
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "workspace",
+        "source": "project",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [],
+          []
+        ],
+        "events": [],
+        "init": {
+          "servers": []
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "source": "project",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "mcp__fixture__probe"
+          ],
+          [
+            "mcp__fixture__probe"
+          ]
+        ],
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "constructor",
+        "source": "bypass",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "mcp__constructor__probe"
+          ],
+          [
+            "mcp__constructor__probe"
+          ]
+        ],
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "constructor",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "toString",
+        "source": "bypass",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "mcp__toString__probe"
+          ],
+          [
+            "mcp__toString__probe"
+          ]
+        ],
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "toString",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "source": "bypass",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "mcp__fixture__probe"
+          ],
+          [
+            "mcp__fixture__probe"
+          ]
+        ],
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "server/discover",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "old2": {
+    "evidence_id": "ev_6a5993eef1f5d96ed7cb8d3ae7f8c85ebd294304921d1ee90a132ba2617fcd9b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireText",
+        "name": "workspace",
+        "source": "strict",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "mcp__workspace__probe"
+          ],
+          [
+            "mcp__workspace__probe"
+          ]
+        ],
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "workspace",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "source": "strict",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "mcp__fixture__probe"
+          ],
+          [
+            "mcp__fixture__probe"
+          ]
+        ],
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "workspace",
+        "source": "project",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "mcp__workspace__probe"
+          ],
+          [
+            "mcp__workspace__probe"
+          ]
+        ],
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "workspace",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "source": "project",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "mcp__fixture__probe"
+          ],
+          [
+            "mcp__fixture__probe"
+          ]
+        ],
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "constructor",
+        "source": "bypass",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "mcp__constructor__probe"
+          ],
+          [
+            "mcp__constructor__probe"
+          ]
+        ],
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "constructor",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "toString",
+        "source": "bypass",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "mcp__toString__probe"
+          ],
+          [
+            "mcp__toString__probe"
+          ]
+        ],
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "toString",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "source": "bypass",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "mcp__fixture__probe"
+          ],
+          [
+            "mcp__fixture__probe"
+          ]
+        ],
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "after183": {
+    "evidence_id": "ev_ea34192613ac4cc2aba198075e404bff06baa8b1c58ab52bf39d007e155fe402",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "listWireText",
+        "name": "constructor",
+        "source": "bypass",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "mcp__constructor__probe"
+          ],
+          [
+            "mcp__constructor__probe"
+          ]
+        ],
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "constructor",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "toString",
+        "source": "bypass",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "mcp__toString__probe"
+          ],
+          [
+            "mcp__toString__probe"
+          ]
+        ],
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "toString",
+              "connected"
+            ]
+          ]
+        }
+      },
+      {
+        "kind": "listWireText",
+        "name": "fixture",
+        "source": "bypass",
+        "code": 0,
+        "signal": null,
+        "tools": [
+          [
+            "mcp__fixture__probe"
+          ],
+          [
+            "mcp__fixture__probe"
+          ]
+        ],
+        "events": [
+          "start",
+          "child=undefined",
+          "project-dir",
+          "initialize",
+          "init:roots,elicitation",
+          "tools/list",
+          "prompts/list",
+          "prompts:head",
+          "resources/list",
+          "resources:head",
+          "prompts/list",
+          "prompts:next",
+          "resources/list",
+          "resources:next",
+          "tools/call",
+          "payload:{\"value\":{\"x\":1}}"
+        ],
+        "init": {
+          "servers": [
+            [
+              "fixture",
+              "connected"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "ui": [
+    {
+      "kind": "listWireText",
+      "name": "constructor",
+      "tools": [
+        [],
+        []
+      ],
+      "events": [
+        "start",
+        "child=undefined",
+        "project-dir",
+        "initialize",
+        "init:roots,elicitation",
+        "tools/list",
+        "prompts/list",
+        "prompts:head",
+        "resources/list",
+        "resources:head",
+        "prompts/list",
+        "prompts:next",
+        "resources/list",
+        "resources:next",
+        "cancel"
+      ],
+      "ui": {
+        "mode": "bypassPermissions",
+        "actual": "bypassPermissions",
+        "visible": "DONE_115",
+        "prompted": false,
+        "action": null
+      }
+    },
+    {
+      "kind": "listWireText",
+      "name": "toString",
+      "tools": [
+        [],
+        []
+      ],
+      "events": [
+        "start",
+        "child=undefined",
+        "project-dir",
+        "initialize",
+        "init:roots,elicitation",
+        "tools/list",
+        "prompts/list",
+        "prompts:head",
+        "resources/list",
+        "resources:head",
+        "prompts/list",
+        "prompts:next",
+        "resources/list",
+        "resources:next",
+        "cancel"
+      ],
+      "ui": {
+        "mode": "bypassPermissions",
+        "actual": "bypassPermissions",
+        "visible": "DONE_115",
+        "prompted": false,
+        "action": null
+      }
+    }
+  ],
+  "ui183": [
+    {
+      "kind": "listWireText",
+      "name": "constructor",
+      "tools": [
+        [
+          "mcp__constructor__probe"
+        ],
+        [
+          "mcp__constructor__probe"
+        ]
+      ],
+      "events": [
+        "start",
+        "child=undefined",
+        "project-dir",
+        "initialize",
+        "init:roots,elicitation",
+        "tools/list",
+        "prompts/list",
+        "prompts:head",
+        "resources/list",
+        "resources:head",
+        "prompts/list",
+        "prompts:next",
+        "resources/list",
+        "resources:next",
+        "tools/call",
+        "payload:{\"value\":{\"x\":1}}",
+        "cancel"
+      ],
+      "ui": {
+        "mode": "bypassPermissions",
+        "actual": "bypassPermissions",
+        "visible": "DONE_115",
+        "prompted": false,
+        "action": null
+      }
+    },
+    {
+      "kind": "listWireText",
+      "name": "toString",
+      "tools": [
+        [
+          "mcp__toString__probe"
+        ],
+        [
+          "mcp__toString__probe"
+        ]
+      ],
+      "events": [
+        "start",
+        "child=undefined",
+        "project-dir",
+        "initialize",
+        "init:roots,elicitation",
+        "tools/list",
+        "prompts/list",
+        "prompts:head",
+        "resources/list",
+        "resources:head",
+        "prompts/list",
+        "prompts:next",
+        "resources/list",
+        "resources:next",
+        "tools/call",
+        "payload:{\"value\":{\"x\":1}}",
+        "cancel"
+      ],
+      "ui": {
+        "mode": "bypassPermissions",
+        "actual": "bypassPermissions",
+        "visible": "DONE_115",
+        "prompted": false,
+        "action": null
+      }
+    },
+    {
+      "kind": "listWireText",
+      "name": "fixture",
+      "tools": [
+        [
+          "mcp__fixture__probe"
+        ],
+        [
+          "mcp__fixture__probe"
+        ]
+      ],
+      "events": [
+        "start",
+        "child=undefined",
+        "project-dir",
+        "initialize",
+        "init:roots,elicitation",
+        "tools/list",
+        "prompts/list",
+        "prompts:head",
+        "resources/list",
+        "resources:head",
+        "prompts/list",
+        "prompts:next",
+        "resources/list",
+        "resources:next",
+        "tools/call",
+        "payload:{\"value\":{\"x\":1}}",
+        "cancel"
+      ],
+      "ui": {
+        "mode": "bypassPermissions",
+        "actual": "bypassPermissions",
+        "visible": "DONE_115",
+        "prompted": false,
+        "action": null
+      }
+    }
+  ]
+}
