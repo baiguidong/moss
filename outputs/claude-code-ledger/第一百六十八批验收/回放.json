@@ -1,0 +1,1287 @@
+{
+  "cc": {
+    "evidence_id": "ev_b1e48a91390d8b57b1264803f3be240f2598584f985fa793caaea111381fed37",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "0",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "summary": "Summary:\ngood168_1",
+        "requests": [
+          {
+            "phase": 1
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 3,
+            "summary": "Summary:\ngood168_1"
+          }
+        ]
+      },
+      {
+        "kind": "1",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "summary": "Summary:\ngood168_2",
+        "requests": [
+          {
+            "phase": 1
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 3,
+            "summary": "Summary:\ngood168_2"
+          }
+        ]
+      },
+      {
+        "kind": "2",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "summary": "Summary:\ngood168_3",
+        "requests": [
+          {
+            "phase": 1
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 3,
+            "summary": "Summary:\ngood168_3"
+          }
+        ]
+      },
+      {
+        "kind": "3",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "summary": "Summary:\ngood168_4",
+        "requests": [
+          {
+            "phase": 1
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": true
+          },
+          {
+            "phase": 3,
+            "summary": "Summary:\ngood168_4"
+          }
+        ]
+      },
+      {
+        "kind": "4",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "phase": 1
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": true
+          },
+          {
+            "phase": 3
+          }
+        ]
+      }
+    ]
+  },
+  "old": {
+    "evidence_id": "ev_f3cfe4271efe5f69c266e3cd85465aab841cec84094ea32addefe2b738d18a75",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "0",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "summary": "Summary:\ngood168_1",
+        "requests": [
+          {
+            "phase": 1
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 3,
+            "summary": "Summary:\ngood168_1"
+          }
+        ]
+      },
+      {
+        "kind": "1",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "summary": "Summary:\ngood168_2",
+        "requests": [
+          {
+            "phase": 1
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 3,
+            "summary": "Summary:\ngood168_2"
+          }
+        ]
+      },
+      {
+        "kind": "2",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "summary": "Summary:\ngood168_3",
+        "requests": [
+          {
+            "phase": 1
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 3,
+            "summary": "Summary:\ngood168_3"
+          }
+        ]
+      },
+      {
+        "kind": "3",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "summary": "Summary:\ngood168_4",
+        "requests": [
+          {
+            "phase": 1
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 3,
+            "summary": "Summary:\ngood168_4"
+          }
+        ]
+      },
+      {
+        "kind": "4",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "summary": "Summary:\ngood168_5",
+        "requests": [
+          {
+            "phase": 1
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 3,
+            "summary": "Summary:\ngood168_5"
+          }
+        ]
+      }
+    ]
+  },
+  "new": {
+    "evidence_id": "ev_316dcb23a29bc6b418b07cde8d8b3d8a182fedc4462dfb971522cb07cea59869",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "0",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "summary": "Summary:\ngood168_1",
+        "requests": [
+          {
+            "phase": 1
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 3,
+            "summary": "Summary:\ngood168_1"
+          }
+        ]
+      },
+      {
+        "kind": "1",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "summary": "Summary:\ngood168_2",
+        "requests": [
+          {
+            "phase": 1
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 3,
+            "summary": "Summary:\ngood168_2"
+          }
+        ]
+      },
+      {
+        "kind": "2",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "summary": "Summary:\ngood168_3",
+        "requests": [
+          {
+            "phase": 1
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 3,
+            "summary": "Summary:\ngood168_3"
+          }
+        ]
+      },
+      {
+        "kind": "3",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "summary": "Summary:\ngood168_4",
+        "requests": [
+          {
+            "phase": 1
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": true
+          },
+          {
+            "phase": 3,
+            "summary": "Summary:\ngood168_4"
+          }
+        ]
+      },
+      {
+        "kind": "4",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "phase": 1
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "shorter": true
+          },
+          {
+            "phase": 3
+          }
+        ]
+      }
+    ]
+  },
+  "cc2": {
+    "evidence_id": "ev_eb4bf914e2b31d29519ea90408323076d525fe5d5b26e10fb0abafde505d07b5",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "3",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "summary": "Summary:\ngood168_4",
+        "requests": [
+          {
+            "phase": 1,
+            "original": true,
+            "cuts": null,
+            "custom": false,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1",
+              "cut168_2"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1",
+              "cut168_2",
+              "cut168_3"
+            ],
+            "custom": true,
+            "shorter": true
+          },
+          {
+            "phase": 3,
+            "summary": "Summary:\ngood168_4",
+            "original": false,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          }
+        ]
+      },
+      {
+        "kind": "4",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "phase": 1,
+            "original": true,
+            "cuts": null,
+            "custom": false,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1",
+              "cut168_2"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1",
+              "cut168_2",
+              "cut168_3"
+            ],
+            "custom": true,
+            "shorter": true
+          },
+          {
+            "phase": 3,
+            "original": true,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          }
+        ]
+      },
+      {
+        "kind": "3plain",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "summary": "no label168",
+        "requests": [
+          {
+            "phase": 1,
+            "original": true,
+            "cuts": null,
+            "custom": false,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1",
+              "cut168_2"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1",
+              "cut168_2",
+              "cut168_3"
+            ],
+            "custom": true,
+            "shorter": true
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 3,
+            "summary": "no label168",
+            "original": false,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          }
+        ]
+      }
+    ]
+  },
+  "old2": {
+    "evidence_id": "ev_00217e132be20db5227d0c44a453459eca1dee6b7cf4a1a2a7ee131d943e1bb5",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "3",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "summary": "Summary:\ngood168_4",
+        "requests": [
+          {
+            "phase": 1,
+            "original": true,
+            "cuts": null,
+            "custom": false,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1",
+              "cut168_2"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1",
+              "cut168_2",
+              "cut168_3"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 3,
+            "summary": "Summary:\ngood168_4",
+            "original": false,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          }
+        ]
+      },
+      {
+        "kind": "4",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "summary": "Summary:\ngood168_5",
+        "requests": [
+          {
+            "phase": 1,
+            "original": true,
+            "cuts": null,
+            "custom": false,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1",
+              "cut168_2"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1",
+              "cut168_2",
+              "cut168_3"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 3,
+            "summary": "Summary:\ngood168_5",
+            "original": false,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          }
+        ]
+      },
+      {
+        "kind": "3plain",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "summary": "no label168",
+        "requests": [
+          {
+            "phase": 1,
+            "original": true,
+            "cuts": null,
+            "custom": false,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1",
+              "cut168_2"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1",
+              "cut168_2",
+              "cut168_3"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 3,
+            "summary": "no label168",
+            "original": false,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          }
+        ]
+      }
+    ]
+  },
+  "new2": {
+    "evidence_id": "ev_847d9163c5941738893797c2a32576a4385c5c06f09925caa33bc67ef9112b47",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "3",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "summary": "Summary:\ngood168_4",
+        "requests": [
+          {
+            "phase": 1,
+            "original": true,
+            "cuts": null,
+            "custom": false,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1",
+              "cut168_2"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1",
+              "cut168_2",
+              "cut168_3"
+            ],
+            "custom": true,
+            "shorter": true
+          },
+          {
+            "phase": 3,
+            "summary": "Summary:\ngood168_4",
+            "original": false,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          }
+        ]
+      },
+      {
+        "kind": "4",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "requests": [
+          {
+            "phase": 1,
+            "original": true,
+            "cuts": null,
+            "custom": false,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1",
+              "cut168_2"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1",
+              "cut168_2",
+              "cut168_3"
+            ],
+            "custom": true,
+            "shorter": true
+          },
+          {
+            "phase": 3,
+            "original": true,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          }
+        ]
+      },
+      {
+        "kind": "3plain",
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "summary": "no label168",
+        "requests": [
+          {
+            "phase": 1,
+            "original": true,
+            "cuts": null,
+            "custom": false,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1",
+              "cut168_2"
+            ],
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": [
+              "cut168_1",
+              "cut168_2",
+              "cut168_3"
+            ],
+            "custom": true,
+            "shorter": true
+          },
+          {
+            "phase": 2,
+            "original": true,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          },
+          {
+            "phase": 3,
+            "summary": "no label168",
+            "original": false,
+            "cuts": null,
+            "custom": true,
+            "shorter": false
+          }
+        ]
+      }
+    ]
+  },
+  "oldUI": [
+    {
+      "kind": "4",
+      "exits": [],
+      "requests": [
+        {
+          "phase": 1,
+          "original": true,
+          "cuts": null,
+          "custom": false,
+          "shorter": false
+        },
+        {
+          "phase": 2,
+          "original": true,
+          "cuts": null,
+          "custom": false,
+          "shorter": false
+        },
+        {
+          "phase": 2,
+          "original": true,
+          "cuts": [
+            "cut168_1"
+          ],
+          "custom": false,
+          "shorter": false
+        },
+        {
+          "phase": 2,
+          "original": true,
+          "cuts": [
+            "cut168_1",
+            "cut168_2"
+          ],
+          "custom": false,
+          "shorter": false
+        },
+        {
+          "phase": 2,
+          "original": true,
+          "cuts": [
+            "cut168_1",
+            "cut168_2",
+            "cut168_3"
+          ],
+          "custom": false,
+          "shorter": false
+        },
+        {
+          "phase": 2,
+          "original": true,
+          "cuts": null,
+          "custom": false,
+          "shorter": false
+        },
+        {
+          "phase": 3,
+          "summary": "Summary:\ngood168_5",
+          "original": false,
+          "cuts": null,
+          "custom": false,
+          "shorter": false
+        }
+      ],
+      "ui": {
+        "compacted": true,
+        "visible": "ANSWER165_3"
+      }
+    }
+  ],
+  "newUI": [
+    {
+      "kind": "3",
+      "exits": [],
+      "requests": [
+        {
+          "phase": 1,
+          "original": true,
+          "cuts": null,
+          "custom": false,
+          "shorter": false
+        },
+        {
+          "phase": 2,
+          "original": true,
+          "cuts": null,
+          "custom": false,
+          "shorter": false
+        },
+        {
+          "phase": 2,
+          "original": true,
+          "cuts": [
+            "cut168_1"
+          ],
+          "custom": false,
+          "shorter": false
+        },
+        {
+          "phase": 2,
+          "original": true,
+          "cuts": [
+            "cut168_1",
+            "cut168_2"
+          ],
+          "custom": false,
+          "shorter": false
+        },
+        {
+          "phase": 2,
+          "original": true,
+          "cuts": [
+            "cut168_1",
+            "cut168_2",
+            "cut168_3"
+          ],
+          "custom": false,
+          "shorter": true
+        },
+        {
+          "phase": 3,
+          "summary": "Summary:\ngood168_4",
+          "original": false,
+          "cuts": null,
+          "custom": false,
+          "shorter": false
+        }
+      ],
+      "ui": {
+        "compacted": true,
+        "visible": "ANSWER165_3"
+      }
+    },
+    {
+      "kind": "4",
+      "exits": [],
+      "requests": [
+        {
+          "phase": 1,
+          "original": true,
+          "cuts": null,
+          "custom": false,
+          "shorter": false
+        },
+        {
+          "phase": 2,
+          "original": true,
+          "cuts": null,
+          "custom": false,
+          "shorter": false
+        },
+        {
+          "phase": 2,
+          "original": true,
+          "cuts": [
+            "cut168_1"
+          ],
+          "custom": false,
+          "shorter": false
+        },
+        {
+          "phase": 2,
+          "original": true,
+          "cuts": [
+            "cut168_1",
+            "cut168_2"
+          ],
+          "custom": false,
+          "shorter": false
+        },
+        {
+          "phase": 2,
+          "original": true,
+          "cuts": [
+            "cut168_1",
+            "cut168_2",
+            "cut168_3"
+          ],
+          "custom": false,
+          "shorter": true
+        },
+        {
+          "phase": 3,
+          "original": true,
+          "cuts": null,
+          "custom": false,
+          "shorter": false
+        }
+      ],
+      "ui": {
+        "compacted": false,
+        "visible": "ANSWER165_3"
+      }
+    }
+  ]
+}
