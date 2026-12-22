@@ -130,6 +130,22 @@ describe('compaction ignores optional session summaries', () => {
 })
 
 describe('full conversation compaction', () => {
+  test('an exhausted output limit stops compaction before the streaming fallback', async () => {
+    await session(async () => {
+      spyOn(hooks, 'executePreCompactHooks').mockResolvedValue({})
+      const { context } = fixture()
+      const failed = {
+        ...createAssistantMessage({ content: 'API Error: Output limit' }),
+        isApiErrorMessage: true,
+        apiError: 'max_output_tokens',
+      }
+      spyOn(forkedAgent, 'runForkedAgent').mockResolvedValue({
+        messages: [failed], totalUsage: failed.message.usage,
+      } as Awaited<ReturnType<typeof forkedAgent.runForkedAgent>>)
+      await expect(manualCompact('', context as never)).rejects.toThrow('Output limit')
+    })
+  })
+
   test('automatic compaction retries the original context without the rejected answer', async () => {
     await session(async () => {
       spyOn(hooks, 'executePreCompactHooks').mockResolvedValue({})

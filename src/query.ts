@@ -44,6 +44,7 @@ import {
 } from './services/api/errors.js'
 import { logForDebugging } from './utils/debug.js'
 import { shouldRetrySilentReply } from './query/silentReply.js'
+import { outputLimitReminder } from './query/outputLimit.js'
 import {
   createUserMessage,
   wrapInSystemReminder,
@@ -1192,9 +1193,10 @@ async function* queryLoop(
 
         if (maxOutputTokensRecoveryCount < MAX_OUTPUT_TOKENS_RECOVERY_LIMIT) {
           const recoveryMessage = createUserMessage({
-            content:
-              `Output token limit hit. Resume directly — no apology, no recap of what you were doing. ` +
-              `Pick up mid-thought if that is where the cut happened. Break remaining work into smaller pieces.`,
+            content: outputLimitReminder(
+              querySource,
+              maxOutputTokensRecoveryCount + 1 === MAX_OUTPUT_TOKENS_RECOVERY_LIMIT,
+            ),
             isMeta: true,
           })
 

@@ -1192,6 +1192,8 @@ async function requestCompactSummary({
         overrides: { abortController: context.abortController },
       })
       const assistantMsg = getLastAssistantMessage(result.messages)
+      // The fork already exhausted its output-limit recovery attempts.
+      if (assistantMsg?.apiError === 'max_output_tokens') return assistantMsg
       const assistantText = assistantMsg
         ? getAssistantMessageText(assistantMsg)
         : null
