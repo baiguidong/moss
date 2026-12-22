@@ -1,0 +1,252 @@
+{
+  "ccFile": {
+    "id": "ev_ee29a8e97dcf6806e9a0f503794beda50f8b2f6a0c56e0f3b93fd55cbb476d65",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "kind": "deny",
+        "code": 0,
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test:value OK151",
+        "marker": null,
+        "result": "Permission to use Bash with command node sample.cjs test:value OK151 has been denied."
+      },
+      {
+        "kind": "deny-other",
+        "code": 0,
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test-value OK151",
+        "marker": "ok",
+        "result": "OK151"
+      },
+      {
+        "kind": "deny-arg",
+        "code": 0,
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test:value OK151",
+        "marker": null,
+        "result": "Permission to use Bash with command node sample.cjs test:value OK151 has been denied."
+      },
+      {
+        "kind": "allow",
+        "code": 0,
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test:value OK151",
+        "marker": "ok",
+        "result": "OK151"
+      },
+      {
+        "kind": "allow-other",
+        "code": 0,
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test-value OK151",
+        "marker": null,
+        "result": "This command requires approval"
+      },
+      {
+        "kind": "allow-arg",
+        "code": 0,
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test:value OK151",
+        "marker": "ok",
+        "result": "OK151"
+      },
+      {
+        "kind": "deny-end",
+        "code": 0,
+        "rule": "node:*",
+        "command": "node sample.cjs test:value OK151",
+        "marker": null,
+        "result": "Permission to use Bash with command node sample.cjs test:value OK151 has been denied."
+      }
+    ]
+  },
+  "oldFile": {
+    "id": "ev_a9b425295516490e6c6705b816bc7cb38519260c9a8dca70b4ae4903ae03afc1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "kind": "deny",
+        "code": 0,
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test:value OK151",
+        "marker": "ok",
+        "result": "OK151"
+      },
+      {
+        "kind": "deny-other",
+        "code": 0,
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test-value OK151",
+        "marker": "ok",
+        "result": "OK151"
+      },
+      {
+        "kind": "deny-arg",
+        "code": 0,
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test:value OK151",
+        "marker": null,
+        "result": "Permission to use Bash with command node sample.cjs test:value OK151 has been denied."
+      },
+      {
+        "kind": "allow",
+        "code": 0,
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test:value OK151",
+        "marker": null,
+        "result": "This command requires approval"
+      },
+      {
+        "kind": "allow-other",
+        "code": 0,
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test-value OK151",
+        "marker": null,
+        "result": "This command requires approval"
+      },
+      {
+        "kind": "allow-arg",
+        "code": 0,
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test:value OK151",
+        "marker": "ok",
+        "result": "OK151"
+      },
+      {
+        "kind": "deny-end",
+        "code": 0,
+        "rule": "node:*",
+        "command": "node sample.cjs test:value OK151",
+        "marker": null,
+        "result": "Permission to use Bash with command node sample.cjs test:value OK151 has been denied."
+      }
+    ]
+  },
+  "newFile": {
+    "id": "ev_819df4286e6cc639a17d4797f243d23593d6f5bd6a6262d3a14dec63a0b2aa46",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "kind": "deny",
+        "code": 0,
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test:value OK151",
+        "marker": null,
+        "result": "Permission to use Bash with command node sample.cjs test:value OK151 has been denied."
+      },
+      {
+        "kind": "deny-other",
+        "code": 0,
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test-value OK151",
+        "marker": "ok",
+        "result": "OK151"
+      },
+      {
+        "kind": "deny-arg",
+        "code": 0,
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test:value OK151",
+        "marker": null,
+        "result": "Permission to use Bash with command node sample.cjs test:value OK151 has been denied."
+      },
+      {
+        "kind": "allow",
+        "code": 0,
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test:value OK151",
+        "marker": "ok",
+        "result": "OK151"
+      },
+      {
+        "kind": "allow-other",
+        "code": 0,
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test-value OK151",
+        "marker": null,
+        "result": "This command requires approval"
+      },
+      {
+        "kind": "allow-arg",
+        "code": 0,
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test:value OK151",
+        "marker": "ok",
+        "result": "OK151"
+      },
+      {
+        "kind": "deny-end",
+        "code": 0,
+        "rule": "node:*",
+        "command": "node sample.cjs test:value OK151",
+        "marker": null,
+        "result": "Permission to use Bash with command node sample.cjs test:value OK151 has been denied."
+      }
+    ]
+  },
+  "oldUI": {
+    "rows": [
+      {
+        "kind": "deny",
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test:value OK151",
+        "marker": "ok",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP151_READ"
+        },
+        "result": "OK151"
+      },
+      {
+        "kind": "deny-other",
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test-value OK151",
+        "marker": "ok",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP151_READ"
+        },
+        "result": "OK151"
+      }
+    ]
+  },
+  "newUI": {
+    "rows": [
+      {
+        "kind": "deny",
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test:value OK151",
+        "marker": null,
+        "ui": {
+          "prompted": false,
+          "visible": "CDP151_DENIED"
+        },
+        "result": "Permission to use Bash with command node sample.cjs test:value OK151 has been denied."
+      },
+      {
+        "kind": "deny-other",
+        "rule": "node sample.cjs test:* OK151",
+        "command": "node sample.cjs test-value OK151",
+        "marker": "ok",
+        "ui": {
+          "prompted": false,
+          "visible": "CDP151_READ"
+        },
+        "result": "OK151"
+      }
+    ]
+  }
+}
