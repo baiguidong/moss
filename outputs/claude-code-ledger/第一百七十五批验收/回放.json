@@ -1,0 +1,1906 @@
+{
+  "cc": {
+    "evidence_id": "ev_3812b1a36a452445e0d69f4b759986c74b65052dbef7be7f7c685392ab13447d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "local",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n- dataviz: Use this skill wheneve"
+        ],
+        "hasBody": true,
+        "rounds": 2,
+        "reply": "Launching skill: review175"
+      },
+      {
+        "kind": "local-tools",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n- dataviz: Use this skill wheneve"
+        ],
+        "hasBody": false,
+        "rounds": 2,
+        "reply": "Execute skill: review175. The user can add the allow rule Skill(review175) to .claude/settings.local.json to let it run without asking."
+      },
+      {
+        "kind": "local-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(review175)"
+          ]
+        },
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n- dataviz: Use this skill wheneve"
+        ],
+        "hasBody": true,
+        "rounds": 2,
+        "reply": "Launching skill: review175"
+      },
+      {
+        "kind": "local-deny",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review175)"
+          ]
+        },
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n- dataviz: Use this skill wheneve"
+        ],
+        "hasBody": false,
+        "rounds": 2,
+        "reply": "Skill execution blocked by permission rules"
+      },
+      {
+        "kind": "nested",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": null,
+        "hasBody": false,
+        "rounds": 2,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-tools",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": null,
+        "hasBody": false,
+        "rounds": 2,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": null,
+        "hasBody": false,
+        "rounds": 2,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-deny",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": null,
+        "hasBody": false,
+        "rounds": 2,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>"
+      }
+    ]
+  },
+  "old": {
+    "evidence_id": "ev_9e6303e6cddb36ad5de8a501366f7b3ffb0fc531d2f748351ca4e2b976fafd75",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "local",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "hasBody": true,
+        "rounds": 2,
+        "reply": "Launching skill: review175\""
+      },
+      {
+        "kind": "local-tools",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "hasBody": false,
+        "rounds": 2,
+        "reply": "Execute skill: review175\""
+      },
+      {
+        "kind": "local-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(review175)"
+          ]
+        },
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "hasBody": true,
+        "rounds": 2,
+        "reply": "Launching skill: review175\""
+      },
+      {
+        "kind": "local-deny",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review175)"
+          ]
+        },
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "hasBody": false,
+        "rounds": 2,
+        "reply": "Skill execution blocked by permission rules\""
+      },
+      {
+        "kind": "nested",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": null,
+        "hasBody": false,
+        "rounds": 2,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>\""
+      },
+      {
+        "kind": "nested-tools",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": null,
+        "hasBody": false,
+        "rounds": 2,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>\""
+      },
+      {
+        "kind": "nested-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": null,
+        "hasBody": false,
+        "rounds": 2,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>\""
+      },
+      {
+        "kind": "nested-deny",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": null,
+        "hasBody": false,
+        "rounds": 2,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>\""
+      }
+    ]
+  },
+  "cc2": {
+    "evidence_id": "ev_b37ac54cad9f0b32385cc9305ae104b36981d931e29fb04cbbf43ec9f93329fb",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "nested",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175 (from part/.claude/skills — applie"
+        ],
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-tools",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175 (from part/.claude/skills — applie"
+        ],
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175 (from part/.claude/skills — applie"
+        ],
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-deny",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175 (from part/.claude/skills — applie"
+        ],
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-short",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175 (from part/.claude/skills — applie"
+        ],
+        "hasBody": true,
+        "rounds": 3,
+        "reply": "Launching skill: review175"
+      },
+      {
+        "kind": "nested-tools-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175 (from part/.claude/skills — applie"
+        ],
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>"
+      }
+    ]
+  },
+  "old2": {
+    "evidence_id": "ev_6a8762f2d3a8135efb7c880445441539fa05c092cafa0e2532dc25e1a740fe90",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "nested",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-tools",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-deny",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-short",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n</system-reminder>\",\"cache_contro"
+        ],
+        "hasBody": true,
+        "rounds": 3,
+        "reply": "Launching skill: review175\""
+      },
+      {
+        "kind": "nested-tools-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>"
+      }
+    ]
+  },
+  "cc3": {
+    "evidence_id": "ev_2fe4df94006ccec516b8d39ca2a7485534c5baa7b59f16b72345964d8aa80c12",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "nested",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175 (scoped to part/ — use this instea"
+        ],
+        "rootBody": false,
+        "hasBody": true,
+        "rounds": 3,
+        "reply": "Launching skill: part:review175"
+      },
+      {
+        "kind": "nested-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175 (scoped to part/ — use this instea"
+        ],
+        "rootBody": false,
+        "hasBody": true,
+        "rounds": 3,
+        "reply": "Launching skill: part:review175"
+      },
+      {
+        "kind": "nested-short",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175 (scoped to part/ — use this instea"
+        ],
+        "rootBody": true,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Launching skill: review175"
+      },
+      {
+        "kind": "nested-short-deny",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review175)"
+          ]
+        },
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175 (scoped to part/ — use this instea"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Skill execution blocked by permission rules"
+      }
+    ]
+  },
+  "old3": {
+    "evidence_id": "ev_8b2b27a3308571bf1234936ad814361c4ce880272adc3dd51b19bd645fb4620e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "nested",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": null,
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>\""
+      },
+      {
+        "kind": "nested-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": null,
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>\""
+      },
+      {
+        "kind": "nested-short",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "listed": null,
+        "rootBody": true,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Launching skill: review175\""
+      },
+      {
+        "kind": "nested-short-deny",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review175)"
+          ]
+        },
+        "listed": null,
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Skill execution blocked by permission rules\""
+      }
+    ]
+  },
+  "cc4": {
+    "evidence_id": "ev_6bd0857d934262fe3480dd610b1352592d12a8b7f978b5287fa5e4be98e2a15e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "nested-rootrule",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review175)"
+          ]
+        },
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175 (scoped to part/ — use this instea"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Skill execution blocked by permission rules"
+      },
+      {
+        "kind": "nested-nestedrule",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175 (scoped to part/ — use this instea"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Skill execution blocked by permission rules"
+      },
+      {
+        "kind": "nested-prefix",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(part:*)"
+          ]
+        },
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175 (scoped to part/ — use this instea"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Skill execution blocked by permission rules"
+      },
+      {
+        "kind": "nested-short-nestedrule",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175 (scoped to part/ — use this instea"
+        ],
+        "rootBody": true,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Launching skill: review175"
+      },
+      {
+        "kind": "nested-tools-allowroot",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(review175)"
+          ]
+        },
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175 (scoped to part/ — use this instea"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Execute skill: part:review175. The user can add the allow rule Skill(part:review175) to .claude/settings.local.json to let it run without asking."
+      },
+      {
+        "kind": "nested-tools-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175 (scoped to part/ — use this instea"
+        ],
+        "rootBody": false,
+        "hasBody": true,
+        "rounds": 3,
+        "reply": "Launching skill: part:review175"
+      },
+      {
+        "kind": "nested-tools",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175 (scoped to part/ — use this instea"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Execute skill: part:review175. The user can add the allow rule Skill(part:review175) to .claude/settings.local.json to let it run without asking."
+      },
+      {
+        "kind": "nested-short-rootrule",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review175)"
+          ]
+        },
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175 (scoped to part/ — use this instea"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Skill execution blocked by permission rules"
+      }
+    ]
+  },
+  "old4": {
+    "evidence_id": "ev_4ec51e218773e5c80e48fd6c92b329417991fe1dd0aedf9911a163391aa61175",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "nested-rootrule",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review175)"
+          ]
+        },
+        "listed": null,
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>\""
+      },
+      {
+        "kind": "nested-nestedrule",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": null,
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>\""
+      },
+      {
+        "kind": "nested-prefix",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(part:*)"
+          ]
+        },
+        "listed": null,
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>\""
+      },
+      {
+        "kind": "nested-short-nestedrule",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": null,
+        "rootBody": true,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Launching skill: review175\""
+      },
+      {
+        "kind": "nested-tools-allowroot",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(review175)"
+          ]
+        },
+        "listed": null,
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>\""
+      },
+      {
+        "kind": "nested-tools-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": null,
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>\""
+      },
+      {
+        "kind": "nested-tools",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": null,
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>\""
+      },
+      {
+        "kind": "nested-short-rootrule",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review175)"
+          ]
+        },
+        "listed": null,
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Skill execution blocked by permission rules\""
+      }
+    ]
+  },
+  "cc5": {
+    "evidence_id": "ev_f2438a42b9be686814559705a80bbadac91b8f235fb793746938bc082032d72c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "nested",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ool:\\n\\n- part/sub:review175: fixture175 (scoped to part/sub/ — use this in"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-deep",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part/sub:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ool:\\n\\n- part/sub:review175: fixture175 (scoped to part/sub/ — use this in"
+        ],
+        "rootBody": false,
+        "hasBody": true,
+        "rounds": 3,
+        "reply": "Launching skill: part/sub:review175"
+      },
+      {
+        "kind": "nested-colon",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:sub:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ool:\\n\\n- part/sub:review175: fixture175 (scoped to part/sub/ — use this in"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:sub:review175. Did you mean part/sub:review175?</tool_use_error>"
+      },
+      {
+        "kind": "nested-leaf",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "sub:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ool:\\n\\n- part/sub:review175: fixture175 (scoped to part/sub/ — use this in"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: sub:review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-deep-rootprefix",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part/sub:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review *)"
+          ]
+        },
+        "listed": [
+          "ool:\\n\\n- part/sub:review175: fixture175 (scoped to part/sub/ — use this in"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Skill execution blocked by permission rules"
+      },
+      {
+        "kind": "nested-colon-rootprefix",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:sub:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review *)"
+          ]
+        },
+        "listed": [
+          "ool:\\n\\n- part/sub:review175: fixture175 (scoped to part/sub/ — use this in"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:sub:review175. Did you mean part/sub:review175?</tool_use_error>"
+      },
+      {
+        "kind": "nested-leaf-rootprefix",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "sub:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review *)"
+          ]
+        },
+        "listed": [
+          "ool:\\n\\n- part/sub:review175: fixture175 (scoped to part/sub/ — use this in"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: sub:review175</tool_use_error>"
+      }
+    ]
+  },
+  "cc6": {
+    "evidence_id": "ev_323879d9fe95060a8598214ec6ece4d2da0837eb568bf8103429aa766ed7ac1d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "nested",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ll tool:\\n\\n- part:review175: mid175 (scoped to part/ — use this instea",
+          "part/)\\n- part/sub:review175: fixture175 (scoped to part/sub/ — use this in"
+        ],
+        "rootBody": false,
+        "midBody": true,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Launching skill: part:review175"
+      },
+      {
+        "kind": "nested-short",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ll tool:\\n\\n- part:review175: mid175 (scoped to part/ — use this instea",
+          "part/)\\n- part/sub:review175: fixture175 (scoped to part/sub/ — use this in"
+        ],
+        "rootBody": true,
+        "midBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Launching skill: review175"
+      },
+      {
+        "kind": "nested-deep",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part/sub:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ll tool:\\n\\n- part:review175: mid175 (scoped to part/ — use this instea",
+          "part/)\\n- part/sub:review175: fixture175 (scoped to part/sub/ — use this in"
+        ],
+        "rootBody": false,
+        "midBody": false,
+        "hasBody": true,
+        "rounds": 3,
+        "reply": "Launching skill: part/sub:review175"
+      },
+      {
+        "kind": "nested-noroot",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ll tool:\\n\\n- part:review175: mid175 (from part/.claude/skills — applie",
+          "part/)\\n- part/sub:review175: fixture175 (from part/sub/.claude/skills — ap"
+        ],
+        "rootBody": false,
+        "midBody": true,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Launching skill: part:review175"
+      },
+      {
+        "kind": "nested-noroot-short",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ll tool:\\n\\n- part:review175: mid175 (from part/.claude/skills — applie",
+          "part/)\\n- part/sub:review175: fixture175 (from part/sub/.claude/skills — ap"
+        ],
+        "rootBody": false,
+        "midBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: review175. Directory-scoped variants exist: part:review175, part/sub:review175 — invoke the variant whose directory contains the files you are working on.</tool_use_error>"
+      },
+      {
+        "kind": "nested-noroot-deep",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part/sub:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ll tool:\\n\\n- part:review175: mid175 (from part/.claude/skills — applie",
+          "part/)\\n- part/sub:review175: fixture175 (from part/sub/.claude/skills — ap"
+        ],
+        "rootBody": false,
+        "midBody": false,
+        "hasBody": true,
+        "rounds": 3,
+        "reply": "Launching skill: part/sub:review175"
+      }
+    ]
+  },
+  "prior6": {
+    "evidence_id": "ev_18db7fb678de8f03f62bb37dbbddfa33d4d6f7135646ce3d8beea9a09a7c51e0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "nested",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ool:\\n\\n- part/sub:review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "rootBody": false,
+        "midBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-short",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ool:\\n\\n- part/sub:review175: fixture175\\n</system-reminder>\",\"cache_contro"
+        ],
+        "rootBody": true,
+        "midBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Launching skill: review175\""
+      },
+      {
+        "kind": "nested-deep",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part/sub:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ool:\\n\\n- part/sub:review175: fixture175\\n</system-reminder>\",\"cache_contro"
+        ],
+        "rootBody": false,
+        "midBody": false,
+        "hasBody": true,
+        "rounds": 3,
+        "reply": "Launching skill: part/sub:review175\""
+      },
+      {
+        "kind": "nested-noroot",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "rootBody": false,
+        "midBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-noroot-short",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n</system-reminder>\",\"cache_contro"
+        ],
+        "rootBody": false,
+        "midBody": false,
+        "hasBody": true,
+        "rounds": 3,
+        "reply": "Launching skill: review175\""
+      },
+      {
+        "kind": "nested-noroot-deep",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part/sub:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "rootBody": false,
+        "midBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part/sub:review175</tool_use_error>"
+      }
+    ]
+  },
+  "final3": {
+    "evidence_id": "ev_05566670f2c942ab537a22f5d093b334379d68cc82c8fde227117767d82fb099",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "nested",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175\\n</system-reminder>\",\"cache_contro"
+        ],
+        "rootBody": false,
+        "hasBody": true,
+        "rounds": 3,
+        "reply": "Launching skill: part:review175\""
+      },
+      {
+        "kind": "nested-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175\\n</system-reminder>\",\"cache_contro"
+        ],
+        "rootBody": false,
+        "hasBody": true,
+        "rounds": 3,
+        "reply": "Launching skill: part:review175\""
+      },
+      {
+        "kind": "nested-short",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175\\n</system-reminder>\",\"cache_contro"
+        ],
+        "rootBody": true,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Launching skill: review175\""
+      },
+      {
+        "kind": "nested-short-deny",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review175)"
+          ]
+        },
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Skill execution blocked by permission rules"
+      }
+    ]
+  },
+  "final4": {
+    "evidence_id": "ev_bf549131316a8fd9042c21e707e1c7b387b252dd893a0eb1b7e272b383a938ed",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "nested-rootrule",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review175)"
+          ]
+        },
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Skill execution blocked by permission rules"
+      },
+      {
+        "kind": "nested-nestedrule",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Skill execution blocked by permission rules"
+      },
+      {
+        "kind": "nested-prefix",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(part:*)"
+          ]
+        },
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Skill execution blocked by permission rules"
+      },
+      {
+        "kind": "nested-short-nestedrule",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175\\n</system-reminder>\",\"cache_contro"
+        ],
+        "rootBody": true,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Launching skill: review175\""
+      },
+      {
+        "kind": "nested-tools-allowroot",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(review175)"
+          ]
+        },
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Execute skill: part:review175"
+      },
+      {
+        "kind": "nested-tools-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(part:review175)"
+          ]
+        },
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175\\n</system-reminder>\",\"cache_contro"
+        ],
+        "rootBody": false,
+        "hasBody": true,
+        "rounds": 3,
+        "reply": "Launching skill: part:review175\""
+      },
+      {
+        "kind": "nested-tools",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Execute skill: part:review175"
+      },
+      {
+        "kind": "nested-short-rootrule",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review175)"
+          ]
+        },
+        "listed": [
+          "ll tool:\\n\\n- part:review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Skill execution blocked by permission rules"
+      }
+    ]
+  },
+  "final5": {
+    "evidence_id": "ev_6c83c62e470e9ee045e5252239c5c73d6b0c07bbd209030097ffaa78130900b6",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "nested",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ool:\\n\\n- part/sub:review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-deep",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part/sub:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ool:\\n\\n- part/sub:review175: fixture175\\n</system-reminder>\",\"cache_contro"
+        ],
+        "rootBody": false,
+        "hasBody": true,
+        "rounds": 3,
+        "reply": "Launching skill: part/sub:review175\""
+      },
+      {
+        "kind": "nested-colon",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:sub:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ool:\\n\\n- part/sub:review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:sub:review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-leaf",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "sub:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ool:\\n\\n- part/sub:review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: sub:review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-deep-rootprefix",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part/sub:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review *)"
+          ]
+        },
+        "listed": [
+          "ool:\\n\\n- part/sub:review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Skill execution blocked by permission rules"
+      },
+      {
+        "kind": "nested-colon-rootprefix",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:sub:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review *)"
+          ]
+        },
+        "listed": [
+          "ool:\\n\\n- part/sub:review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: part:sub:review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-leaf-rootprefix",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "sub:review175"
+        },
+        "permissions": {
+          "deny": [
+            "Skill(review *)"
+          ]
+        },
+        "listed": [
+          "ool:\\n\\n- part/sub:review175: fixture175\\n</system-reminder>\",\"is_error\":tr"
+        ],
+        "rootBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: sub:review175</tool_use_error>"
+      }
+    ]
+  },
+  "final6": {
+    "evidence_id": "ev_180e89c054645531e96a06321e1f4b3bd15dc1715fa7808a391f0f7c86158b5f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "nested",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ll tool:\\n\\n- part:review175: mid175\\n- part/sub:review175: fixture175\\"
+        ],
+        "rootBody": false,
+        "midBody": true,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Launching skill: part:review175\""
+      },
+      {
+        "kind": "nested-short",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ll tool:\\n\\n- part:review175: mid175\\n- part/sub:review175: fixture175\\"
+        ],
+        "rootBody": true,
+        "midBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Launching skill: review175\""
+      },
+      {
+        "kind": "nested-deep",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part/sub:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ll tool:\\n\\n- part:review175: mid175\\n- part/sub:review175: fixture175\\"
+        ],
+        "rootBody": false,
+        "midBody": false,
+        "hasBody": true,
+        "rounds": 3,
+        "reply": "Launching skill: part/sub:review175\""
+      },
+      {
+        "kind": "nested-noroot",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ll tool:\\n\\n- part:review175: mid175\\n- part/sub:review175: fixture175\\"
+        ],
+        "rootBody": false,
+        "midBody": true,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "Launching skill: part:review175\""
+      },
+      {
+        "kind": "nested-noroot-short",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ll tool:\\n\\n- part:review175: mid175\\n- part/sub:review175: fixture175\\"
+        ],
+        "rootBody": false,
+        "midBody": false,
+        "hasBody": false,
+        "rounds": 3,
+        "reply": "<tool_use_error>Unknown skill: review175. Directory-scoped variants exist: part:review175, part/sub:review175. Choose the directory containing the files you are working on.</tool_use_error>"
+      },
+      {
+        "kind": "nested-noroot-deep",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "part/sub:review175"
+        },
+        "permissions": {},
+        "listed": [
+          "ll tool:\\n\\n- part:review175: mid175\\n- part/sub:review175: fixture175\\"
+        ],
+        "rootBody": false,
+        "midBody": false,
+        "hasBody": true,
+        "rounds": 3,
+        "reply": "Launching skill: part/sub:review175\""
+      }
+    ]
+  },
+  "desktopFinal": [
+    {
+      "kind": "nested",
+      "input": {
+        "skill": "part:review175"
+      },
+      "permissions": {},
+      "listed": null,
+      "rootBody": false,
+      "hasBody": true,
+      "rounds": 3,
+      "reply": "Launching skill: part:review175\"",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP159_LOADED"
+      }
+    },
+    {
+      "kind": "nested-rootrule",
+      "input": {
+        "skill": "part:review175"
+      },
+      "permissions": {
+        "deny": [
+          "Skill(review175)"
+        ]
+      },
+      "listed": null,
+      "rootBody": false,
+      "hasBody": false,
+      "rounds": 3,
+      "reply": "Skill execution blocked by permission rules\"",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP159_NO_BODY"
+      }
+    }
+  ],
+  "desktopMulti": [
+    {
+      "kind": "nested-noroot-short",
+      "input": {
+        "skill": "review175"
+      },
+      "permissions": {},
+      "listed": null,
+      "rootBody": false,
+      "midBody": false,
+      "hasBody": false,
+      "rounds": 3,
+      "reply": "<tool_use_error>Unknown skill: review175. Directory-scoped variants exist: part:review175, part/sub:review175. Choose the directory containing the files you are working on.</tool_use_error>\"",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP159_NO_BODY"
+      }
+    },
+    {
+      "kind": "nested-noroot-deep",
+      "input": {
+        "skill": "part/sub:review175"
+      },
+      "permissions": {},
+      "listed": null,
+      "rootBody": false,
+      "midBody": false,
+      "hasBody": true,
+      "rounds": 3,
+      "reply": "Launching skill: part/sub:review175\"",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP159_LOADED"
+      }
+    }
+  ]
+}
