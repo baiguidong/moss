@@ -1,0 +1,220 @@
+{
+  "patterns": [
+    "git * main",
+    "git status *",
+    "git *",
+    "git:*",
+    "git * push *",
+    "git x*y main",
+    "* main",
+    "*",
+    "git \\\\* main",
+    "echo \"* foo\"",
+    "node test:* value",
+    "git  *  main",
+    "git *a",
+    "git *a *",
+    "git ** main",
+    "git * --flag",
+    "git * | cat",
+    "git * main:*",
+    "npm --id=* test",
+    "git a*b",
+    "git *  ",
+    "git * foo bar",
+    "git *\tmain",
+    "git * x*"
+  ],
+  "cc": [
+    {
+      "kind": "allow",
+      "code": 0,
+      "ok": true,
+      "lines": [
+        "Bash(git * main)",
+        "Bash(git * push *)",
+        "Bash(git x*y main)",
+        "Bash(echo \"* foo\")",
+        "Bash(node test:* value)",
+        "Bash(git  *  main)",
+        "Bash(git ** main)",
+        "Bash(git * main:*)",
+        "Bash(npm --id=* test)",
+        "Bash(git * foo bar)",
+        "Bash(git * main)"
+      ]
+    },
+    {
+      "kind": "user",
+      "code": 0,
+      "ok": true,
+      "lines": [
+        "Bash(git * main)",
+        "Bash(git * push *)",
+        "Bash(git x*y main)",
+        "Bash(echo \"* foo\")",
+        "Bash(node test:* value)",
+        "Bash(git  *  main)",
+        "Bash(git ** main)",
+        "Bash(git * main:*)",
+        "Bash(npm --id=* test)",
+        "Bash(git * foo bar)",
+        "Bash(git * main)"
+      ]
+    },
+    {
+      "kind": "deny",
+      "code": 0,
+      "ok": true,
+      "lines": [
+        "Bash(node test:* value)",
+        "Bash(git * main:*)"
+      ]
+    },
+    {
+      "kind": "ask",
+      "code": 0,
+      "ok": true,
+      "lines": [
+        "Bash(node test:* value)",
+        "Bash(git * main:*)"
+      ]
+    },
+    {
+      "kind": "ps",
+      "code": 0,
+      "ok": true,
+      "lines": []
+    },
+    {
+      "kind": "json",
+      "code": 0,
+      "ok": true,
+      "lines": []
+    },
+    {
+      "kind": "stream",
+      "code": 0,
+      "ok": true,
+      "lines": []
+    }
+  ],
+  "old": [
+    {
+      "kind": "allow",
+      "code": 0,
+      "ok": true,
+      "lines": []
+    },
+    {
+      "kind": "user",
+      "code": 0,
+      "ok": true,
+      "lines": []
+    },
+    {
+      "kind": "deny",
+      "code": 0,
+      "ok": true,
+      "lines": []
+    },
+    {
+      "kind": "ask",
+      "code": 0,
+      "ok": true,
+      "lines": []
+    },
+    {
+      "kind": "ps",
+      "code": 0,
+      "ok": true,
+      "lines": []
+    },
+    {
+      "kind": "json",
+      "code": 0,
+      "ok": true,
+      "lines": []
+    },
+    {
+      "kind": "stream",
+      "code": 0,
+      "ok": true,
+      "lines": []
+    }
+  ],
+  "new": [
+    {
+      "kind": "allow",
+      "code": 0,
+      "ok": true,
+      "lines": [
+        "Bash(git * main)",
+        "Bash(git * push *)",
+        "Bash(git x*y main)",
+        "Bash(echo \"* foo\")",
+        "Bash(node test:* value)",
+        "Bash(git  *  main)",
+        "Bash(git ** main)",
+        "Bash(git * main:*)",
+        "Bash(npm --id=* test)",
+        "Bash(git * foo bar)",
+        "Bash(git * main)"
+      ]
+    },
+    {
+      "kind": "user",
+      "code": 0,
+      "ok": true,
+      "lines": [
+        "Bash(git * main)",
+        "Bash(git * push *)",
+        "Bash(git x*y main)",
+        "Bash(echo \"* foo\")",
+        "Bash(node test:* value)",
+        "Bash(git  *  main)",
+        "Bash(git ** main)",
+        "Bash(git * main:*)",
+        "Bash(npm --id=* test)",
+        "Bash(git * foo bar)",
+        "Bash(git * main)"
+      ]
+    },
+    {
+      "kind": "deny",
+      "code": 0,
+      "ok": true,
+      "lines": [
+        "Bash(node test:* value)",
+        "Bash(git * main:*)"
+      ]
+    },
+    {
+      "kind": "ask",
+      "code": 0,
+      "ok": true,
+      "lines": [
+        "Bash(node test:* value)",
+        "Bash(git * main:*)"
+      ]
+    },
+    {
+      "kind": "ps",
+      "code": 0,
+      "ok": true,
+      "lines": []
+    },
+    {
+      "kind": "json",
+      "code": 0,
+      "ok": true,
+      "lines": []
+    },
+    {
+      "kind": "stream",
+      "code": 0,
+      "ok": true,
+      "lines": []
+    }
+  ]
+}
