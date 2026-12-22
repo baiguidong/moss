@@ -56,6 +56,7 @@ function hasUnescapedEmptyParens(str: string): boolean {
  */
 export function validatePermissionRule(rule: string): {
   valid: boolean
+  warning?: string
   error?: string
   suggestion?: string
   examples?: string[]
@@ -176,17 +177,12 @@ export function validatePermissionRule(rule: string): {
   if (isBashPrefixTool(parsed.toolName) && parsed.ruleContent !== undefined) {
     const content = parsed.ruleContent
 
-    // Check for common :* mistakes - :* must be at the end (legacy prefix syntax)
+    // Only a trailing :* selects legacy prefix matching.
     if (content.includes(':*') && !content.endsWith(':*')) {
       return {
-        valid: false,
-        error: 'The :* pattern must be at the end',
-        suggestion:
-          'Move :* to the end for prefix matching, or use * for wildcard matching',
-        examples: [
-          'Bash(npm run:*) - prefix matching (legacy)',
-          'Bash(npm run *) - wildcard matching',
-        ],
+        valid: true,
+        warning:
+          'Inside a Bash rule, :* matches a literal colon followed by a wildcard. Only a trailing :* matches a command prefix.',
       }
     }
 
