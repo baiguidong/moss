@@ -1089,7 +1089,10 @@ async function* queryLoop(
           toolUseContext,
           forkContextMessages: messagesForQuery,
         }
-        const compacted = hasAttemptedReactiveCompact ||
+        // The compactor owns retries for its summary. Recursing here would
+        // append another summary request to an already oversized prompt.
+        const compacted = querySource === 'compact' ||
+          hasAttemptedReactiveCompact ||
           toolUseContext.abortController.signal.aborted
           ? null
           : reactiveCompact && reactiveCompactEnabled

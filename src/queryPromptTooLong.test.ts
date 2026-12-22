@@ -129,7 +129,7 @@ describe('query prompt-too-long recovery', () => {
     expect(terminal).toEqual({ reason: 'completed' })
   })
 
-  test('surfaces a failed recovery once and stops', async () => {
+  test.each(['agent:custom', 'compact'] as const)('surfaces a failed recovery once and stops for %s', async querySource => {
     const initialMessage = createUserMessage({ content: 'review the repository' })
     let modelCalls = 0
     let compactCalls = 0
@@ -186,7 +186,7 @@ describe('query prompt-too-long recovery', () => {
       systemContext: {},
       canUseTool: async () => ({ behavior: 'allow', updatedInput: {} }),
       toolUseContext: context,
-      querySource: 'agent:custom',
+      querySource,
       deps,
     })
     let terminal
@@ -200,7 +200,7 @@ describe('query prompt-too-long recovery', () => {
     }
 
     expect(modelCalls).toBe(1)
-    expect(compactCalls).toBe(1)
+    expect(compactCalls).toBe(querySource === 'compact' ? 0 : 1)
     expect(output.some(message => (
       message.type === 'assistant' &&
       message.message.content.some(block => block.type === 'text' && block.text === 'Prompt is too long')
