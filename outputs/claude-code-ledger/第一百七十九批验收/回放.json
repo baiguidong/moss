@@ -1,0 +1,185 @@
+{
+  "revision": "21eb9a3f",
+  "items": [
+    {
+      "i": 2181,
+      "id": "CC-214-cace04d6f3",
+      "v": "2.1.214",
+      "desc": "Added the EndConversation tool: Claude can end sessions with highly abusive users or jailbreak attempts, as on claude.ai since 2025 — see https://www.anthropic.com/research/end-subset-conversations",
+      "lines": "8340",
+      "status": "范围外",
+      "reason": "官方账号与模型的结束对话策略。Moss 工具注册表无 EndConversation，不新增第三方模型封锁。"
+    },
+    {
+      "i": 2619,
+      "id": "CC-234-656c5ae3cf",
+      "v": "2.1.234",
+      "desc": "Fixed Claude Desktop inter-session messages being silently dropped by the recipient session when cross-session messaging read as disabled, which left the sender's query \"thinking\" for many minutes",
+      "lines": "7882",
+      "status": "范围外",
+      "reason": "官方桌面跨会话收信开关与回执等待。Moss 团队消息使用队友路由，无该宿主投递开关。"
+    },
+    {
+      "i": 3008,
+      "id": "CC-251-b73c485844",
+      "v": "2.1.251",
+      "desc": "Fixed replying to a message Claude Desktop delivered from another session: `SendMessage` to that session id now delivers through Claude Desktop instead of failing with \"not reachable\"",
+      "lines": "7394",
+      "status": "范围外",
+      "reason": "官方桌面代转按会话 ID 回复。Moss SendMessage 解析队友及子代理，无官方代转服务。"
+    },
+    {
+      "i": 3246,
+      "id": "CC-260-161a7cb58c",
+      "v": "2.1.260",
+      "desc": "Fixed the Artifact tool's first call failing with an \"Invalid tool parameters\" validation error in some Cowork sessions",
+      "lines": "7187",
+      "status": "范围外",
+      "reason": "Cowork 的 Artifact 首次参数注入，Moss 工具表未注册此工具。"
+    },
+    {
+      "i": 3503,
+      "id": "CC-268-c109ee8697",
+      "v": "2.1.268",
+      "desc": "Changed local Cowork sessions set to skip all approvals: the Artifact tool now refuses a local file outside the session's folders, or behind a symlink, instead of reading it without asking",
+      "lines": "6927",
+      "status": "范围外",
+      "reason": "Cowork Artifact 的本地文件和符号链接授权，Moss 没有该工具。普通文件工具权限单独评估。"
+    },
+    {
+      "i": 3555,
+      "id": "CC-269-8d12e704b6",
+      "v": "2.1.269",
+      "desc": "Fixed Claude Desktop sessions using Bedrock, Vertex, or a gateway not getting the contextual \"what Claude needs\" turn-end notification text",
+      "lines": "6798",
+      "status": "范围外",
+      "reason": "官方桌面专属 what Claude needs 通知字段，Moss 本地通知没有该宿主字段。"
+    },
+    {
+      "i": 3766,
+      "id": "CC-274-07341e4afe",
+      "v": "2.1.274",
+      "desc": "Fixed error hints in Claude Desktop sessions to suggest slash commands like `/usage-credits` instead of CLI flags that cannot be used there",
+      "lines": "6508",
+      "status": "范围外",
+      "reason": "官方账户额度提示及 /usage-credits 跳转，Moss 没有该命令和官方额度界面。"
+    },
+    {
+      "i": 4300,
+      "id": "CC-282-3a3631eeb8",
+      "v": "2.1.282",
+      "desc": "Improved the Claude Desktop unknown-model error to suggest switching to a different model",
+      "lines": "5950",
+      "status": "待迁移（第二批）",
+      "reason": "官方桌面未知模型错误的切换建议。Moss 有自选模型，待按第三方网关实际错误和切换入口评估。"
+    },
+    {
+      "i": 5729,
+      "id": "CC-302-53f3d53e7e",
+      "v": "2.1.302",
+      "desc": "Fixed Claude in the desktop app pointing you to claude.ai settings or `/mcp` to authorize or reconnect an MCP server where that option isn't available",
+      "lines": "4259",
+      "status": "待迁移（第二批）",
+      "reason": "授权提示涉及 MCP 连接恢复，待核对 Moss 本地和远端不同的重新认证入口再改文案。"
+    },
+    {
+      "i": 6530,
+      "id": "CC-319-22645462c1",
+      "v": "2.1.319",
+      "desc": "Gateway: Fixed Claude Desktop offering a web search tool that always failed when every upstream is Amazon Bedrock",
+      "lines": "3439",
+      "status": "范围外",
+      "reason": "官方桌面 Bedrock 全上游网关能力判断，Moss 本地不维护该宿主的上游清单。"
+    },
+    {
+      "i": 6583,
+      "id": "CC-321-47151a5209",
+      "v": "2.1.321",
+      "desc": "Fixed messages from a Claude Desktop Code tab session to your other sessions staying paused after you typed while Claude was still working",
+      "lines": "3231",
+      "status": "范围外",
+      "reason": "官方 Code 标签页输入后解除跨会话发送暂停。Moss 没有这类桌面发信队列。"
+    },
+    {
+      "i": 6647,
+      "id": "CC-321-db90295d5e",
+      "v": "2.1.321",
+      "desc": "Changed the number of messages a Claude Desktop Code tab session can send to your other sessions before it waits for you to type again from 10 to 20",
+      "lines": "3295",
+      "status": "范围外",
+      "reason": "官方跨会话配额从 10 改为 20，后被 CC-323-bb7b9f78b3 覆盖。Moss 无此计数器。"
+    },
+    {
+      "i": 6706,
+      "id": "CC-323-1fde1f63e4",
+      "v": "2.1.323",
+      "desc": "Fixed turns failing in Claude Desktop when an organization's gateway answers an expired token with 403: Claude Code now asks Desktop for a fresh token and retries",
+      "lines": "2934",
+      "status": "范围外",
+      "reason": "官方桌面代取机构网关令牌的 403 重试协议。Moss 企业账户刷新属于独立服务。"
+    },
+    {
+      "i": 6866,
+      "id": "CC-323-bb7b9f78b3",
+      "v": "2.1.323",
+      "desc": "Changed the number of messages a Claude Desktop Code tab session can send to your other sessions before it waits for you to type again from 20 to 100,000",
+      "lines": "3094",
+      "status": "范围外",
+      "reason": "官方 Code 标签页跨会话配额从 20 提至 100000，Moss 未实现这类消息限额。"
+    },
+    {
+      "i": 7011,
+      "id": "CC-325-f5ffd37c54",
+      "v": "2.1.325",
+      "desc": "Fixed Claude Desktop's third-party deployments staying on \"Stopping\" until a token renewal finished (once it includes this version)",
+      "lines": "2834",
+      "status": "范围外",
+      "reason": "官方托管部署停止时等待令牌续订。Moss 没有该宿主令牌续订协议，普通取消另查。"
+    },
+    {
+      "i": 8364,
+      "id": "CC-333-277ef9d09b",
+      "v": "2.1.333",
+      "desc": "Fixed Claude Desktop's read-only side chats (for example in WSL sessions) ignoring the language setting",
+      "lines": "1291",
+      "status": "范围外",
+      "reason": "官方桌面只读侧聊的语言设置，Moss 没有对应的 WSL 侧聊通道。"
+    },
+    {
+      "i": 9089,
+      "id": "CC-337-51e373cb6c",
+      "v": "2.1.337",
+      "desc": "Fixed `/desktop` exiting and losing the conversation when transcript saving is off; it also names the launch flags that Claude Desktop won't use",
+      "lines": "538",
+      "status": "范围外",
+      "reason": "官方 /desktop 从终端转交会话并过滤启动参数。Moss 命令表无此转交命令。"
+    },
+    {
+      "i": 9385,
+      "id": "CC-341-4d8a0c3f66",
+      "v": "2.1.341",
+      "desc": "Changed for Claude Desktop admins: hiding saved logins is paused in Desktop, except with telemetry off, or on third-party providers where Claude Code's own settings turn on the sandbox",
+      "lines": "247",
+      "status": "范围外",
+      "reason": "官方桌面管理员按遥测和部署来源决定隐藏凭据。Moss 没有该宿主开关。"
+    },
+    {
+      "i": 9386,
+      "id": "CC-341-a3743b87f4",
+      "v": "2.1.341",
+      "desc": "Changed for Claude Desktop admins: to keep access, set `sandbox.credentials.preset` to `\"none\"` in managed settings; without `parentSettingsBehavior: \"merge\"`, any setting there turns the sandbox off",
+      "lines": "248",
+      "status": "范围外",
+      "reason": "官方桌面宿主管理的凭据预设及父策略合并。Moss 沙箱设置没有对应两个字段。"
+    },
+    {
+      "i": 9487,
+      "id": "CC-345-694ee8ba90",
+      "v": "2.1.345",
+      "desc": "Changed for Claude Desktop admins: when only `allowedWorkspaceFolders` turns the sandbox on, sandboxed commands in the Code tab can again read saved SSH and cloud logins",
+      "lines": "161",
+      "status": "范围外",
+      "reason": "官方 Code 标签页仅由 allowedWorkspaceFolders 启用的凭据读取策略。Moss 无此宿主沙箱触发源。"
+    }
+  ]
+}
