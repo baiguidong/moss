@@ -1072,8 +1072,6 @@ export function matchingRuleForInput(
       return adjustedPattern
     })
 
-    const ig = ignore().add(patterns)
-
     // Use cross-platform relative path helper for POSIX-style patterns
     const relativePathStr = relativePath(
       root ?? getCwd(),
@@ -1090,7 +1088,30 @@ export function matchingRuleForInput(
       continue
     }
 
-    const igResult = ig.test(relativePathStr)
+    let igResult
+    try {
+      igResult = ignore().add(patterns).test(relativePathStr)
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) throw error
+      // ignore compiles lazily. Isolate broken rules only on failure and
+      // keep the remaining patterns together so negations retain their order.
+      const valid: string[] = []
+      for (const pattern of patterns) {
+        try {
+          ignore().add(pattern).test(relativePathStr)
+          valid.push(pattern)
+        } catch (patternError) {
+          if (!(patternError instanceof SyntaxError)) throw patternError
+          if (behavior === 'allow') continue
+          const literal = pattern.replace(/^\//, '').toLowerCase()
+          const path = relativePathStr.toLowerCase()
+          if (path === literal || path.startsWith(literal + '/')) {
+            return patternMap.get(pattern + '/**') ?? patternMap.get(pattern) ?? null
+          }
+        }
+      }
+      igResult = ignore().add(valid).test(relativePathStr)
+    }
 
     if (igResult.ignored && igResult.rule) {
       // Map the matched pattern back to the original rule
