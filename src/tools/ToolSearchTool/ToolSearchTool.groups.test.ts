@@ -29,6 +29,14 @@ const appTools = createAppContributionTools([
 ].map(tool => ({ ...tool, effect: 'read' as const, inputSchemaDocument: { type: 'object' } })))
 
 describe('provider tool group activation', () => {
+  test('select resolves exact MCP short names inside the permitted session pool', async () => {
+    const pool = [mcpTool('one', 'probe'), mcpTool('two', 'probe')]
+    expect((await search(pool, 'select:probe,missing,probe')).data.matches).toEqual(names(pool))
+    expect((await search(pool.slice(1), 'select:probe')).data.matches).toEqual(names(pool.slice(1)))
+    expect((await search(pool, 'select:PROBE')).data.matches).toEqual([])
+    const exact = { name: 'probe' } as Tool
+    expect((await search([...pool, exact], 'select:probe')).data.matches).toEqual(['probe'])
+  })
   test('native child services expand independently within the same App', async () => {
     const children = createAppContributionTools(['sales', 'sales', 'support'].map((serviceId, index) => ({
       appId: 'customer.services', id: `customer.services/tool-${index}`, name: `tool_${index}`,

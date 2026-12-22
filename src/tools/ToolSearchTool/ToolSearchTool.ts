@@ -429,8 +429,15 @@ export const ToolSearchTool = buildTool({
           findToolByName(tools, toolName)
         if (tool) {
           if (!found.includes(tool.name)) found.push(tool.name)
-        } else {
-          missing.push(toolName)
+          continue
+        }
+        // The same short name can belong to several permitted MCP servers.
+        const matches = tools.filter(
+          t => t.isMcp && t.mcpInfo?.toolName === toolName,
+        )
+        if (!matches.length) missing.push(toolName)
+        for (const match of matches) {
+          if (!found.includes(match.name)) found.push(match.name)
         }
       }
 
