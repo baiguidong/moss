@@ -1,0 +1,197 @@
+{
+  "cc": [
+    {
+      "kind": "drive",
+      "rule": "Edit(C:\\dir\\(name)\\**)",
+      "code": 0,
+      "ok": true,
+      "err": "These settings entries were skipped; the rest of each source is in effect:\n  <tmp>/settings.json (permissions.deny): Invalid permission rule \"Edit(C:\\dir\\(name)\\**)\" was skipped: Ambiguous \"\\(\" or \"\\)\" beside an unescaped parenthesis. Write a Windows path with forward slashes, or spell a literal parenthesis as [(] or [)]\nFix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.\n"
+    },
+    {
+      "kind": "forward",
+      "rule": "Edit(C:/dir/(name)/**)",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "escaped",
+      "rule": "Edit(C:\\dir\\(name\\)\\**)",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "literal",
+      "rule": "Edit(dir/(name)/**)",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "partial",
+      "rule": "Read(foo\\(bar))",
+      "code": 0,
+      "ok": true,
+      "err": "These settings entries were skipped; the rest of each source is in effect:\n  <tmp>/settings.json (permissions.deny): Invalid permission rule \"Read(foo\\(bar))\" was skipped: Ambiguous \"\\(\" or \"\\)\" beside an unescaped parenthesis. Write a Windows path with forward slashes, or spell a literal parenthesis as [(] or [)]\nFix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.\n"
+    },
+    {
+      "kind": "bash",
+      "rule": "Bash(test \\(foo))",
+      "code": 0,
+      "ok": true,
+      "err": "These settings entries were skipped; the rest of each source is in effect:\n  <tmp>/settings.json (permissions.deny): Invalid permission rule \"Bash(test \\(foo))\" was skipped: Ambiguous \"\\(\" or \"\\)\" beside an unescaped parenthesis. Double a backslash that is a path separator (\"\\\\(\"), and escape literal parentheses in pairs\nFix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.\n"
+    },
+    {
+      "kind": "missing",
+      "rule": "Bash(ls",
+      "code": 0,
+      "ok": true,
+      "err": "These settings entries were skipped; the rest of each source is in effect:\n  <tmp>/settings.json (permissions.deny): Invalid permission rule \"Bash(ls\" was skipped: Malformed Tool(content) rule. Rules take the form Tool or Tool(content) and must end at the closing \")\"; parentheses inside the content are literal\nFix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.\n"
+    },
+    {
+      "kind": "pair",
+      "rule": "Edit(C:\\dir\\[(]name[)]\\**)",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "close",
+      "rule": "Write(a(b\\))",
+      "code": 0,
+      "ok": true,
+      "err": "These settings entries were skipped; the rest of each source is in effect:\n  <tmp>/settings.json (permissions.deny): Invalid permission rule \"Write(a(b\\))\" was skipped: Ambiguous \"\\(\" or \"\\)\" beside an unescaped parenthesis. Write a Windows path with forward slashes, or spell a literal parenthesis as [(] or [)]\nFix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.\n"
+    }
+  ],
+  "old": [
+    {
+      "kind": "drive",
+      "rule": "Edit(C:\\dir\\(name)\\**)",
+      "code": 0,
+      "ok": true,
+      "err": "Some settings entries were skipped. The remaining settings still apply.\n  <tmp>/settings.json (permissions.deny): Invalid permission rule \"Edit(C:\\dir\\(name)\\**)\" was skipped: Mismatched parentheses. Ensure all opening parentheses have matching closing parentheses\nFix the listed settings and restart Moss.\n"
+    },
+    {
+      "kind": "forward",
+      "rule": "Edit(C:/dir/(name)/**)",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "escaped",
+      "rule": "Edit(C:\\dir\\(name\\)\\**)",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "literal",
+      "rule": "Edit(dir/(name)/**)",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "partial",
+      "rule": "Read(foo\\(bar))",
+      "code": 0,
+      "ok": true,
+      "err": "Some settings entries were skipped. The remaining settings still apply.\n  <tmp>/settings.json (permissions.deny): Invalid permission rule \"Read(foo\\(bar))\" was skipped: Mismatched parentheses. Ensure all opening parentheses have matching closing parentheses\nFix the listed settings and restart Moss.\n"
+    },
+    {
+      "kind": "bash",
+      "rule": "Bash(test \\(foo))",
+      "code": 0,
+      "ok": true,
+      "err": "Some settings entries were skipped. The remaining settings still apply.\n  <tmp>/settings.json (permissions.deny): Invalid permission rule \"Bash(test \\(foo))\" was skipped: Mismatched parentheses. Ensure all opening parentheses have matching closing parentheses\nFix the listed settings and restart Moss.\n"
+    },
+    {
+      "kind": "missing",
+      "rule": "Bash(ls",
+      "code": 0,
+      "ok": true,
+      "err": "Some settings entries were skipped. The remaining settings still apply.\n  <tmp>/settings.json (permissions.deny): Invalid permission rule \"Bash(ls\" was skipped: Mismatched parentheses. Ensure all opening parentheses have matching closing parentheses\nFix the listed settings and restart Moss.\n"
+    },
+    {
+      "kind": "pair",
+      "rule": "Edit(C:\\dir\\[(]name[)]\\**)",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "close",
+      "rule": "Write(a(b\\))",
+      "code": 0,
+      "ok": true,
+      "err": "Some settings entries were skipped. The remaining settings still apply.\n  <tmp>/settings.json (permissions.deny): Invalid permission rule \"Write(a(b\\))\" was skipped: Mismatched parentheses. Ensure all opening parentheses have matching closing parentheses\nFix the listed settings and restart Moss.\n"
+    }
+  ],
+  "new": [
+    {
+      "kind": "drive",
+      "rule": "Edit(C:\\dir\\(name)\\**)",
+      "code": 0,
+      "ok": true,
+      "err": "Some settings entries were skipped. The remaining settings still apply.\n  <tmp>/settings.json (permissions.deny): Invalid permission rule \"Edit(C:\\dir\\(name)\\**)\" was skipped: Ambiguous mix of escaped and unescaped parentheses. Use forward slashes in Windows paths or write literal parentheses as [(] and [)]\nFix the listed settings and restart Moss.\n"
+    },
+    {
+      "kind": "forward",
+      "rule": "Edit(C:/dir/(name)/**)",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "escaped",
+      "rule": "Edit(C:\\dir\\(name\\)\\**)",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "literal",
+      "rule": "Edit(dir/(name)/**)",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "partial",
+      "rule": "Read(foo\\(bar))",
+      "code": 0,
+      "ok": true,
+      "err": "Some settings entries were skipped. The remaining settings still apply.\n  <tmp>/settings.json (permissions.deny): Invalid permission rule \"Read(foo\\(bar))\" was skipped: Ambiguous mix of escaped and unescaped parentheses. Use forward slashes in Windows paths or write literal parentheses as [(] and [)]\nFix the listed settings and restart Moss.\n"
+    },
+    {
+      "kind": "bash",
+      "rule": "Bash(test \\(foo))",
+      "code": 0,
+      "ok": true,
+      "err": "Some settings entries were skipped. The remaining settings still apply.\n  <tmp>/settings.json (permissions.deny): Invalid permission rule \"Bash(test \\(foo))\" was skipped: Ambiguous mix of escaped and unescaped parentheses. Double the path separator backslash or escape literal parentheses in pairs\nFix the listed settings and restart Moss.\n"
+    },
+    {
+      "kind": "missing",
+      "rule": "Bash(ls",
+      "code": 0,
+      "ok": true,
+      "err": "Some settings entries were skipped. The remaining settings still apply.\n  <tmp>/settings.json (permissions.deny): Invalid permission rule \"Bash(ls\" was skipped: Mismatched parentheses. Ensure all opening parentheses have matching closing parentheses\nFix the listed settings and restart Moss.\n"
+    },
+    {
+      "kind": "pair",
+      "rule": "Edit(C:\\dir\\[(]name[)]\\**)",
+      "code": 0,
+      "ok": true,
+      "err": ""
+    },
+    {
+      "kind": "close",
+      "rule": "Write(a(b\\))",
+      "code": 0,
+      "ok": true,
+      "err": "Some settings entries were skipped. The remaining settings still apply.\n  <tmp>/settings.json (permissions.deny): Invalid permission rule \"Write(a(b\\))\" was skipped: Ambiguous mix of escaped and unescaped parentheses. Use forward slashes in Windows paths or write literal parentheses as [(] and [)]\nFix the listed settings and restart Moss.\n"
+    }
+  ]
+}
