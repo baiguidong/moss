@@ -1,0 +1,369 @@
+{
+  "cc": {
+    "evidence_id": "ev_cb9552a8b1035c7aedbf0b046765a9372121f3898c17aa25e73e09e5ea8fc5ba",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "nested-short-off",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "sandbox": {
+          "enabled": false
+        },
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175 (from part/.claude/skills — applie"
+        ],
+        "hasBody": true,
+        "read": true,
+        "reply": "\"Launching skill: review175"
+      },
+      {
+        "kind": "nested-short-on",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "sandbox": {
+          "enabled": true
+        },
+        "listed": null,
+        "hasBody": false,
+        "read": true,
+        "reply": "\"<tool_use_error>Unknown skill: review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-short-excluded",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "sandbox": {
+          "enabled": true,
+          "enabledPlatforms": [
+            "linux"
+          ]
+        },
+        "listed": null,
+        "hasBody": false,
+        "read": true,
+        "reply": "\"<tool_use_error>Unknown skill: review175</tool_use_error>"
+      },
+      {
+        "kind": "nested-short-start",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "sandbox": {
+          "enabled": true
+        },
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n- dataviz: Use this skill wheneve"
+        ],
+        "hasBody": true,
+        "read": true,
+        "reply": "\"Launching skill: review175"
+      },
+      {
+        "kind": "nested-short-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(review175)"
+          ]
+        },
+        "sandbox": {
+          "enabled": true
+        },
+        "listed": null,
+        "hasBody": false,
+        "read": true,
+        "reply": "\"<tool_use_error>Unknown skill: review175</tool_use_error>"
+      }
+    ]
+  },
+  "old": {
+    "evidence_id": "ev_c5110673f989c9b5bd67e047cd1527a67dff65c2ac0d29f88e97796cb35affe0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "nested-short-off",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "sandbox": {
+          "enabled": false
+        },
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n</system-reminder>\",\"cache_contro"
+        ],
+        "hasBody": true,
+        "read": true,
+        "reply": "\"Launching skill: review175\""
+      },
+      {
+        "kind": "nested-short-on",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "sandbox": {
+          "enabled": true
+        },
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n</system-reminder>\",\"cache_contro"
+        ],
+        "hasBody": true,
+        "read": true,
+        "reply": "\"Launching skill: review175\""
+      },
+      {
+        "kind": "nested-short-excluded",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "sandbox": {
+          "enabled": true,
+          "enabledPlatforms": [
+            "linux"
+          ]
+        },
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n</system-reminder>\",\"cache_contro"
+        ],
+        "hasBody": true,
+        "read": true,
+        "reply": "\"Launching skill: review175\""
+      },
+      {
+        "kind": "nested-short-start",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "sandbox": {
+          "enabled": true
+        },
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "hasBody": true,
+        "read": true,
+        "reply": "\"Launching skill: review175\""
+      },
+      {
+        "kind": "nested-short-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(review175)"
+          ]
+        },
+        "sandbox": {
+          "enabled": true
+        },
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n</system-reminder>\",\"cache_contro"
+        ],
+        "hasBody": true,
+        "read": true,
+        "reply": "\"Launching skill: review175\""
+      }
+    ]
+  },
+  "new": {
+    "evidence_id": "ev_cff3f02897bf573c28984d437a9ed0035d709191310af9e8938598f6b87b1797",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "nested-short-off",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "sandbox": {
+          "enabled": false
+        },
+        "listed": [
+          "e Skill tool:\\n\\n- review175: fixture175\\n</system-reminder>\",\"cache_contro"
+        ],
+        "hasBody": true,
+        "read": true,
+        "reply": "\"Launching skill: review175\""
+      },
+      {
+        "kind": "nested-short-on",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "sandbox": {
+          "enabled": true
+        },
+        "listed": null,
+        "hasBody": false,
+        "read": true,
+        "reply": "\"<tool_use_error>Unknown skill: review175</tool_use_error>\""
+      },
+      {
+        "kind": "nested-short-excluded",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "sandbox": {
+          "enabled": true,
+          "enabledPlatforms": [
+            "linux"
+          ]
+        },
+        "listed": null,
+        "hasBody": false,
+        "read": true,
+        "reply": "\"<tool_use_error>Unknown skill: review175</tool_use_error>\""
+      },
+      {
+        "kind": "nested-short-start",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {},
+        "sandbox": {
+          "enabled": true
+        },
+        "listed": [
+          "utes\\\", \\\"keep…\\n- review175: fixture175\\n</system-reminder>\\n\"},{\"type\":\"t"
+        ],
+        "hasBody": true,
+        "read": true,
+        "reply": "\"Launching skill: review175\""
+      },
+      {
+        "kind": "nested-short-allow",
+        "code": 0,
+        "signal": null,
+        "input": {
+          "skill": "review175"
+        },
+        "permissions": {
+          "allow": [
+            "Skill(review175)"
+          ]
+        },
+        "sandbox": {
+          "enabled": true
+        },
+        "listed": null,
+        "hasBody": false,
+        "read": true,
+        "reply": "\"<tool_use_error>Unknown skill: review175</tool_use_error>\""
+      }
+    ]
+  },
+  "oldUi": [
+    {
+      "kind": "nested-short-on",
+      "input": {
+        "skill": "review175"
+      },
+      "permissions": {},
+      "sandbox": {
+        "enabled": true
+      },
+      "listed": null,
+      "hasBody": true,
+      "read": true,
+      "reply": "\"Launching skill: review175\"",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP159_LOADED"
+      }
+    }
+  ],
+  "newUi": [
+    {
+      "kind": "nested-short-on",
+      "input": {
+        "skill": "review175"
+      },
+      "permissions": {},
+      "sandbox": {
+        "enabled": true
+      },
+      "listed": null,
+      "hasBody": false,
+      "read": true,
+      "reply": "\"<tool_use_error>Unknown skill: review175</tool_use_error>\"",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP159_NO_BODY"
+      }
+    },
+    {
+      "kind": "nested-short-off",
+      "input": {
+        "skill": "review175"
+      },
+      "permissions": {},
+      "sandbox": {
+        "enabled": false
+      },
+      "listed": null,
+      "hasBody": true,
+      "read": true,
+      "reply": "\"Launching skill: review175\"",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP159_LOADED"
+      }
+    }
+  ]
+}
