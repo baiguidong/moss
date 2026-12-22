@@ -68,13 +68,12 @@ export function createDownloadService({ directory, baseFile, baseVersion, hostdC
       try {
         touch();
         if (!full && await downloadDifferential({ asset, version: candidate.version, baseVersion, baseFile, destination: part,
-          hostdClient, fetchImpl, signal: combined, onProgress, touch })) {
+          hostdClient, fetchImpl, signal: combined, onProgress, deltaOnly, touch })) {
           combined.throwIfAborted();
           onVerifying?.();
           await fsp.rename(part, filePath);
           return filePath;
         }
-        if (deltaOnly) throw new Error('当前版本没有可复用的安装包数据。');
         if (await hostdClient?.transferUpdate({ asset, destination: part, fetchImpl, signal: combined, onProgress, onVerifying, touch })) {
           combined.throwIfAborted();
           await fsp.rename(part, filePath);

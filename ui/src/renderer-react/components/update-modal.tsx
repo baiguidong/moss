@@ -27,12 +27,21 @@ export function UpdateContent({ state, actions, operationError }: { state: Updat
     ? { path: state.downloadPath, downloadId: state.downloadId, version: state.version }
     : state.recovery;
   const retryDownload = state.phase === 'error' && state.retry === 'download';
+  const deltaFailed = native && retryDownload && !state.fullDownload;
+  const deltaUnavailable = deltaFailed && state.deltaUnavailable;
+  const fullFailed = native && retryDownload && state.fullDownload;
   const retry = state.retry === 'install' ? actions.install : retryDownload ? actions.download : actions.check;
+  let title = titles[state.phase];
+  if (state.capabilities.mode === 'development') title = '当前为开发版';
+  else if (state.skipped && state.phase === 'available') title = '已跳过此版本';
+  else if (deltaUnavailable) title = '无法增量更新';
+  else if (deltaFailed) title = '增量下载失败';
+  else if (fullFailed) title = '完整安装包下载失败';
   return (
     <div className="space-y-4 p-5">
       <div className="flex items-center gap-2">
         {busy && <Loader2 className="h-4 w-4 animate-spin text-primary" />}
-        <p className="text-sm font-medium" role="status">{state.capabilities.mode === 'development' ? '当前为开发版' : state.skipped && state.phase === 'available' ? '已跳过此版本' : titles[state.phase]}</p>
+        <p className="text-sm font-medium" role="status">{title}</p>
       </div>
       <p className="text-xs text-muted-foreground">
         当前版本 {state.currentVersion}{state.version ? ` → ${state.version}` : ''}
@@ -42,7 +51,8 @@ export function UpdateContent({ state, actions, operationError }: { state: Updat
         自动下载增量更新
       </label>}
       {state.reason && <p className="text-sm text-muted-foreground">{state.reason}</p>}
-      {(operationError || state.error) && <p role="alert" className="break-words text-sm text-destructive">{operationError || state.error}</p>}
+      {state.error && <p role="alert" className="break-words text-sm text-destructive">{state.error}</p>}
+      {operationError && operationError !== state.error && <p role="alert" className="break-words text-sm text-destructive">{operationError}</p>}
       {state.notes && <div className="max-h-44 overflow-y-auto whitespace-pre-wrap break-words rounded-lg bg-accent/50 p-3 text-xs text-muted-foreground" aria-label="本版更新内容">{state.notes}</div>}
       {state.phase === 'downloading' && (
         <div className="space-y-2">
@@ -69,8 +79,8 @@ export function UpdateContent({ state, actions, operationError }: { state: Updat
       {hasDownload && !recovery && <p className="break-all text-xs text-muted-foreground">{state.fileName}</p>}
       <div className="flex flex-wrap gap-2">
         {state.phase === 'available' && <Button size="sm" onClick={actions.download}><Download className="mr-1 h-3.5 w-3.5" />下载更新</Button>}
-        {state.phase === 'error' && !hasDownload && <Button size="sm" onClick={retry}><RefreshCw className="mr-1 h-3.5 w-3.5" />{native && retryDownload ? '重试增量下载' : '重试'}</Button>}
-        {native && retryDownload && !hasDownload && <Button size="sm" variant="outline" onClick={actions.downloadFull}>下载完整安装包（{size(state.fileSize)}）</Button>}
+        {state.phase === 'error' && !hasDownload && !deltaUnavailable && !fullFailed && <Button size="sm" onClick={retry}><RefreshCw className="mr-1 h-3.5 w-3.5" />{deltaFailed ? '重试增量下载' : '重试'}</Button>}
+        {native && retryDownload && !hasDownload && <Button size="sm" variant={deltaUnavailable || fullFailed ? 'default' : 'outline'} onClick={actions.downloadFull}>{fullFailed ? '重试下载完整安装包' : '下载完整安装包'}（{size(state.fileSize)}）</Button>}
         {(state.phase === 'available' || retryDownload) && !state.skipped && <Button size="sm" variant="outline" onClick={actions.skip}>跳过此版本</Button>}
         {state.phase === 'downloading' && <Button size="sm" variant="outline" onClick={actions.cancel}>取消下载</Button>}
         {hasDownload && !busy && (

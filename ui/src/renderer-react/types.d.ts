@@ -2037,6 +2037,8 @@ export type UpdateState = {
   reason?: string;
   error?: string;
   retry?: 'check' | 'download' | 'install';
+  fullDownload?: boolean;
+  deltaUnavailable?: boolean;
   releasePage: string;
   skipped?: boolean;
   prompt?: boolean;

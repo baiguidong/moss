@@ -6,6 +6,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { createDownloadService, promoteMacUpdateBase } from '../src/update-download-service.mjs';
+import { DELTA_UNAVAILABLE } from '../src/update-differential.mjs';
 
 const name = 'Moss-1.2.3-arm64-mac.zip';
 const candidate = { id: 'a'.repeat(64), version: '1.2.3', asset: {
@@ -16,7 +17,7 @@ const blockmap = checksums => gzipSync(JSON.stringify({
   version: '2', files: [{ name: 'file', offset: 0, sizes: [4, 4, 4], checksums }],
 }));
 
-async function fixture(t, sendRange) {
+async function fixture(t, sendRange, maps = {}) {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-delta-'));
   t.after(() => fs.rm(directory, { recursive: true, force: true }));
   const baseFile = path.join(directory, 'base-arm64.zip');
@@ -24,8 +25,8 @@ async function fixture(t, sendRange) {
   const requests = [];
   const service = createDownloadService({ directory, baseFile, baseVersion: '1.0.0', fetchImpl: async (url, { headers }) => {
     requests.push(headers.Range || url);
-    if (url.includes('/v1.0.0/Moss-1.0.0-arm64-mac.zip.blockmap')) return new Response(blockmap(['A', 'B', 'C']));
-    if (url === candidate.asset.url + '.blockmap') return new Response(blockmap(['C', 'N', 'A']));
+    if (url.includes('/v1.0.0/Moss-1.0.0-arm64-mac.zip.blockmap')) return maps.old?.() ?? new Response(blockmap(['A', 'B', 'C']));
+    if (url === candidate.asset.url + '.blockmap') return maps.next?.() ?? new Response(blockmap(['C', 'N', 'A']));
     assert.equal(url, candidate.asset.url);
     if (headers.Range) {
       assert.equal(headers.Range, 'bytes=4-7');
@@ -66,6 +67,38 @@ test('range or digest failure requires an explicit full download and cleans part
     await service.download(candidate, { full: true });
     assert.equal(requests.at(-1), candidate.asset.url);
   }
+});
+
+test('reports which release is missing its blockmap and keeps transient HTTP failures retryable', async t => {
+  for (const [map, version] of [['old', '1.0.0'], ['next', '1.2.3']]) {
+    const { service, requests } = await fixture(t, undefined, { [map]: () => new Response(null, { status: 404 }) });
+    await assert.rejects(service.download(candidate, { deltaOnly: true }), {
+      code: DELTA_UNAVAILABLE, message: `发布服务器缺少 ${version} 版本的增量更新文件。`,
+    });
+    assert.ok(!requests.includes(candidate.asset.url));
+    await service.download(candidate, { full: true });
+    assert.equal(requests.at(-1), candidate.asset.url);
+  }
+  const { service } = await fixture(t, undefined, { old: () => new Response(null, { status: 503 }) });
+  await assert.rejects(service.download(candidate, { deltaOnly: true }), error => {
+    assert.notEqual(error.code, DELTA_UNAVAILABLE);
+    assert.match(error.message, /1\.0\.0.*HTTP 503/);
+    return true;
+  });
+});
+
+test('distinguishes a missing local installer from packages without shared blocks', async t => {
+  const missing = await fixture(t);
+  await fs.unlink(missing.baseFile);
+  await assert.rejects(missing.service.download(candidate, { deltaOnly: true }), {
+    code: DELTA_UNAVAILABLE, message: /本机缺少当前版本/,
+  });
+  assert.deepEqual(missing.requests, []);
+  const disjoint = await fixture(t, undefined, { next: () => new Response(blockmap(['D', 'E', 'F'])) });
+  await assert.rejects(disjoint.service.download(candidate, { deltaOnly: true }), {
+    code: DELTA_UNAVAILABLE, message: /没有可复用的数据/,
+  });
+  assert.equal(disjoint.requests.length, 2);
 });
 
 test('retry after a network interruption reconstructs the package using only range requests', async t => {

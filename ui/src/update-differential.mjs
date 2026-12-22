@@ -4,8 +4,25 @@ import { gunzipSync } from 'node:zlib';
 import { computeOperations, OperationKind } from 'electron-updater/out/differentialDownloader/downloadPlanBuilder.js';
 import { fetchUpdateResource } from './update-release-service.mjs';
 
-async function readCompressedMap(url, options) {
-  const response = await fetchUpdateResource(url, options);
+export const DELTA_UNAVAILABLE = 'UPDATE_DELTA_UNAVAILABLE';
+
+function deltaUnavailable(message, cause) {
+  return Object.assign(new Error(message, { cause }), { code: DELTA_UNAVAILABLE });
+}
+
+async function readCompressedMap(url, version, options) {
+  let response;
+  try {
+    response = await fetchUpdateResource(url, options);
+  } catch (error) {
+    options.signal?.throwIfAborted();
+    if (error?.status === 404 || error?.status === 410) {
+      throw deltaUnavailable(`发布服务器缺少 ${version} 版本的增量更新文件。`, error);
+    }
+    const status = error?.status ? `（HTTP ${error.status}）` : '';
+    throw new Error(`无法下载 ${version} 版本的增量更新文件${status}，请稍后重试。`, { cause: error });
+  }
+  if (!response.body) throw new Error(`${version} 版本的增量更新文件内容为空。`);
   const chunks = [];
   let length = 0;
   for await (const chunk of response.body) {
@@ -27,27 +44,33 @@ function parseMap(compressed, expectedSize) {
   return map;
 }
 
-// Return false when there are no reusable blocks. Report transfer errors to the caller.
-export async function downloadDifferential({ asset, version, baseVersion, baseFile, destination, fetchImpl, signal, onProgress, hostdClient, touch = () => {} }) {
-  if (!baseFile || !baseVersion) return false;
+// Callers that allow a full download can fall back when there is no reusable local data.
+export async function downloadDifferential({ asset, version, baseVersion, baseFile, destination, fetchImpl, signal, onProgress, hostdClient, deltaOnly = false, touch = () => {} }) {
+  const unavailable = message => {
+    if (deltaOnly) throw deltaUnavailable(message);
+    return false;
+  };
+  const missingBase = '本机缺少当前版本的原始安装包缓存。';
+  if (!baseFile || !baseVersion) return unavailable(missingBase);
   const stat = await fs.lstat(baseFile).catch(error => { if (error.code !== 'ENOENT') throw error; });
-  if (!stat?.isFile()) return false;
+  if (!stat?.isFile()) return unavailable(missingBase);
   const oldName = asset.name.replace(`-${version}-`, `-${baseVersion}-`);
   const oldUrl = new URL(`../v${encodeURIComponent(baseVersion)}/${encodeURIComponent(oldName)}.blockmap`, asset.url);
   const options = { fetchImpl, signal };
-  const oldBytes = await readCompressedMap(oldUrl.href, options);
+  const oldBytes = await readCompressedMap(oldUrl.href, baseVersion, options);
   touch();
-  const newBytes = await readCompressedMap(asset.url + '.blockmap', options);
+  const newBytes = await readCompressedMap(asset.url + '.blockmap', version, options);
   touch();
   const migrated = await hostdClient?.transferUpdate({ asset, baseFile, destination, oldMap: oldBytes, newMap: newBytes,
     fetchImpl, signal, onProgress, touch });
-  if (migrated !== undefined) return migrated;
+  const noReusableBlocks = '新旧安装包没有可复用的数据。';
+  if (migrated !== undefined) return migrated || unavailable(noReusableBlocks);
   const oldMap = parseMap(oldBytes, stat.size);
   const newMap = parseMap(newBytes, asset.size);
   const operations = computeOperations(oldMap, newMap, { info() {}, warn() {} });
   const downloads = operations.filter(op => op.kind === OperationKind.DOWNLOAD);
   const total = downloads.reduce((n, op) => n + op.end - op.start, 0);
-  if (total >= asset.size) return false;
+  if (total >= asset.size) return unavailable(noReusableBlocks);
   let transferred = 0;
   const started = Date.now();
   let lastProgress = 0;

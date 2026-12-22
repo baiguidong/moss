@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test';
 import { createUpdateCoordinator } from '../src/update-coordinator.mjs';
+import { DELTA_UNAVAILABLE } from '../src/update-differential.mjs';
 import { createUpdateInstallPreparation } from '../src/update-install-lifecycle.mjs';
 
 function deferred<T = void>() { let resolve!: (value: T) => void; let reject!: (error: Error) => void; const promise = new Promise<T>((yes, no) => { resolve = yes; reject = no; }); return { promise, resolve, reject }; }
@@ -23,6 +24,22 @@ function setup(overrides: Record<string, any> = {}) {
 const nativeCaps = { platform: 'win32', arch: 'x64', mode: 'nativeUpdater', packageType: 'nsis' };
 
 describe('update state and concurrency', () => {
+  test('publishes why a background delta cannot run and identifies a failed full download', async () => {
+    const reason = '发布服务器缺少 1.0.0 版本的增量更新文件。';
+    const { coordinator } = setup({ capabilities: nativeCaps, nativeUpdater: {
+      download: async (_candidate: unknown, { full }: { full: boolean }) => {
+        if (full) throw new Error('下载长时间无响应，请重试。');
+        throw Object.assign(new Error(reason), { code: DELTA_UNAVAILABLE });
+      },
+    } });
+    expect(await coordinator.backgroundCheck()).toMatchObject({
+      phase: 'error', error: reason, retry: 'download', deltaUnavailable: true, fullDownload: false,
+    });
+    expect(await coordinator.download(candidate.id, { full: true })).toMatchObject({
+      phase: 'error', error: '下载长时间无响应，请重试。', retry: 'download', deltaUnavailable: false, fullDownload: true,
+    });
+  });
+
   test('check failure cannot become up-to-date', async () => {
     const { coordinator } = setup({ releases: { check: async () => { throw new Error('offline'); } } });
     await coordinator.check();

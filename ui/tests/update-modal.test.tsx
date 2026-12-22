@@ -30,6 +30,20 @@ test('a failed native download offers a delta retry first and labels the separat
   expect(html).toContain('下载完整安装包（12.0 MiB）');
   expect(html.indexOf('重试增量下载')).toBeLessThan(html.indexOf('下载完整安装包'));
 });
+test('missing delta data shows the reason, and a failed full download retries the full package', () => {
+  const failed = { phase: 'error', downloadId: undefined, retry: 'download', fileSize: 12 * 1048576,
+    capabilities: { ...state.capabilities, mode: 'nativeUpdater' } };
+  const reason = '发布服务器缺少 1.0.0 版本的增量更新文件。';
+  const delta = render({ ...failed, deltaUnavailable: true, error: reason });
+  expect(delta).toContain('无法增量更新');
+  expect(delta).toContain(reason);
+  expect(delta).toContain('下载完整安装包（12.0 MiB）');
+  expect(delta).not.toContain('重试增量下载');
+  const full = render({ ...failed, fullDownload: true, error: '下载长时间无响应，请重试。' });
+  expect(full).toContain('完整安装包下载失败');
+  expect(full).toContain('重试下载完整安装包（12.0 MiB）');
+  expect(full).not.toContain('重试增量下载');
+});
 test('verification has no install/open button; release notes are escaped', () => {
   const html = render({ phase: 'verifying', notes: '<script>alert(1)</script>' });
   expect(html).toContain('正在校验'); expect(html).not.toContain('>打开安装包<'); expect(html).not.toContain('<script>');

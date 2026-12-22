@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { DELTA_UNAVAILABLE } from './update-differential.mjs';
 
 const message = error => error instanceof Error ? error.message : String(error);
 
@@ -32,7 +33,10 @@ export function createUpdateCoordinator({
     onState(snapshot());
     return snapshot();
   };
-  const fail = (error, retry) => publish({ phase: 'error', error: message(error), retry });
+  const fail = (error, retry) => publish({
+    phase: 'error', error: message(error), retry,
+    deltaUnavailable: retry === 'download' && error?.code === DELTA_UNAVAILABLE,
+  });
   const requireCandidate = id => {
     if (!candidate || candidate.id !== id) throw new Error('更新候选已失效，请重新检查。');
   };
@@ -66,7 +70,7 @@ export function createUpdateCoordinator({
       if (checkPromise) return checkPromise;
       if (downloadPromise || installPromise || filePath || state.phase === 'installing') return Promise.resolve(snapshot());
       if (!['manual', 'nativeUpdater'].includes(capabilities.mode)) return Promise.resolve(snapshot());
-      publish({ phase: 'checking', error: undefined, retry: undefined, reason: undefined, candidateId: undefined, version: undefined, notes: undefined, progress: undefined });
+      publish({ phase: 'checking', error: undefined, retry: undefined, reason: undefined, candidateId: undefined, version: undefined, notes: undefined, progress: undefined, fullDownload: undefined, deltaUnavailable: undefined });
       checkPromise = (async () => {
         try {
           candidate = await releases.check();
@@ -99,7 +103,8 @@ export function createUpdateCoordinator({
       if (prefs.skippedVersion === candidate.version) persist({ ...prefs, skippedVersion: '' });
       controller = new AbortController();
       const signal = controller.signal;
-      publish({ phase: 'downloading', error: undefined, retry: undefined, progress: { transferred: 0, total: candidate.asset.size, percent: 0, bytesPerSecond: 0 } });
+      publish({ phase: 'downloading', error: undefined, retry: undefined, fullDownload: full, deltaUnavailable: undefined,
+        progress: { transferred: 0, total: candidate.asset.size, percent: 0, bytesPerSecond: 0 } });
       downloadPromise = (async () => {
         try {
           const service = capabilities.mode === 'nativeUpdater' ? nativeUpdater : downloader;

@@ -36,11 +36,10 @@ export class WindowsUpdateDownloader extends updater.NsisUpdater {
         return !await this.hostdClient.transferUpdate(transfer);
       }
       const complete = await downloadDifferential({
-        ...transfer,
+        ...transfer, deltaOnly: this.deltaOnly,
         version: options.updateInfoAndProvider.info.version, baseVersion: this.currentVersion.version,
         baseFile: path.join(this.downloadedUpdateHelper.cacheDir, oldInstallerFileName), hostdClient: this.hostdClient,
       });
-      if (!complete && this.deltaOnly) throw new Error('当前版本没有可复用的安装包数据。');
       return !complete;
     } finally { clearTimeout(timer); token.off('cancel', cancel); }
   }
