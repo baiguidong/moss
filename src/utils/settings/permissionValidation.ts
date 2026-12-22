@@ -84,6 +84,16 @@ export function validatePermissionRule(rule: string, behavior?: string): {
   const openCount = countUnescapedChar(rule, '(')
   const closeCount = countUnescapedChar(rule, ')')
   if (openCount !== closeCount) {
+    const start = rule.indexOf('(')
+    if (start > 0 && rule.endsWith(')') && /(?:^|[^\\])\\[()]/.test(rule.slice(start + 1, -1))) {
+      return {
+        valid: false,
+        error: 'Ambiguous mix of escaped and unescaped parentheses',
+        suggestion: isFilePatternTool(rule.slice(0, start))
+          ? 'Use forward slashes in Windows paths or write literal parentheses as [(] and [)]'
+          : 'Double the path separator backslash or escape literal parentheses in pairs',
+      }
+    }
     return {
       valid: false,
       error: 'Mismatched parentheses',
