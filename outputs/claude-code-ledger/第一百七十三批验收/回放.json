@@ -1,0 +1,512 @@
+{
+  "cc": {
+    "evidence_id": "ev_0cf1208ab795137cd92b6ff43d3b56b07c5907ee0d9ff004913b030a4b6a26d5",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "cmd-other",
+        "rule": "Skill(unrelated)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": true,
+        "result": "Launching skill: group:review173"
+      },
+      {
+        "kind": "cmd-full",
+        "rule": "Skill(group:review173)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": false,
+        "result": "Skill execution blocked by permission rules"
+      },
+      {
+        "kind": "cmd-deny",
+        "rule": "Skill(review173)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": true,
+        "result": "Launching skill: group:review173"
+      },
+      {
+        "kind": "cmd-other-short",
+        "rule": "Skill(unrelated)",
+        "input": {
+          "skill": "review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: review173</tool_use_error>"
+      },
+      {
+        "kind": "cmd-deny-short",
+        "rule": "Skill(review173)",
+        "input": {
+          "skill": "review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: review173</tool_use_error>"
+      },
+      {
+        "kind": "skill-other",
+        "rule": "Skill(unrelated)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": false,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: group:review173</tool_use_error>"
+      },
+      {
+        "kind": "skill-full",
+        "rule": "Skill(group:review173)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": false,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: group:review173</tool_use_error>"
+      },
+      {
+        "kind": "skill-deny",
+        "rule": "Skill(review173)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": false,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: group:review173</tool_use_error>"
+      },
+      {
+        "kind": "skill-other-short",
+        "rule": "Skill(unrelated)",
+        "input": {
+          "skill": "review173"
+        },
+        "listed": false,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: review173</tool_use_error>"
+      },
+      {
+        "kind": "skill-deny-short",
+        "rule": "Skill(review173)",
+        "input": {
+          "skill": "review173"
+        },
+        "listed": false,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: review173</tool_use_error>"
+      }
+    ]
+  },
+  "old": {
+    "evidence_id": "ev_66594cea7fcc272a508a0c6df5e0d0599aca22513cf3e6cbf5cf86a0b0c5131e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "cmd-other",
+        "rule": "Skill(unrelated)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": true,
+        "result": "Launching skill: group:review173"
+      },
+      {
+        "kind": "cmd-full",
+        "rule": "Skill(group:review173)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": false,
+        "result": "Skill execution blocked by permission rules"
+      },
+      {
+        "kind": "cmd-deny",
+        "rule": "Skill(review173)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": true,
+        "result": "Launching skill: group:review173"
+      },
+      {
+        "kind": "cmd-other-short",
+        "rule": "Skill(unrelated)",
+        "input": {
+          "skill": "review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: review173</tool_use_error>"
+      },
+      {
+        "kind": "cmd-deny-short",
+        "rule": "Skill(review173)",
+        "input": {
+          "skill": "review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: review173</tool_use_error>"
+      },
+      {
+        "kind": "skill-other",
+        "rule": "Skill(unrelated)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": false,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: group:review173</tool_use_error>"
+      },
+      {
+        "kind": "skill-full",
+        "rule": "Skill(group:review173)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": false,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: group:review173</tool_use_error>"
+      },
+      {
+        "kind": "skill-deny",
+        "rule": "Skill(review173)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": false,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: group:review173</tool_use_error>"
+      },
+      {
+        "kind": "skill-other-short",
+        "rule": "Skill(unrelated)",
+        "input": {
+          "skill": "review173"
+        },
+        "listed": false,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: review173</tool_use_error>"
+      },
+      {
+        "kind": "skill-deny-short",
+        "rule": "Skill(review173)",
+        "input": {
+          "skill": "review173"
+        },
+        "listed": false,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: review173</tool_use_error>"
+      }
+    ]
+  },
+  "cc2": {
+    "evidence_id": "ev_eea7c0e6dc153b86bbcc2d8976a2b1bea7c6abeeb76d405a2fbc05716b6285f3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "cmd-other",
+        "rule": "Skill(unrelated)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": true,
+        "result": "Launching skill: group:review173"
+      },
+      {
+        "kind": "cmd-full",
+        "rule": "Skill(group:review173)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": false,
+        "result": "Skill execution blocked by permission rules"
+      },
+      {
+        "kind": "cmd-deny",
+        "rule": "Skill(review173)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": true,
+        "result": "Launching skill: group:review173"
+      },
+      {
+        "kind": "cmd-other-short",
+        "rule": "Skill(unrelated)",
+        "input": {
+          "skill": "review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: review173</tool_use_error>"
+      },
+      {
+        "kind": "cmd-nested-other",
+        "rule": "Skill(unrelated)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": true,
+        "result": "Launching skill: group:review173"
+      },
+      {
+        "kind": "cmd-nested-full",
+        "rule": "Skill(group:review173)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": false,
+        "result": "Skill execution blocked by permission rules"
+      },
+      {
+        "kind": "cmd-nested-deny",
+        "rule": "Skill(review173)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": true,
+        "result": "Launching skill: group:review173"
+      },
+      {
+        "kind": "cmd-nested-other-short",
+        "rule": "Skill(unrelated)",
+        "input": {
+          "skill": "review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: review173</tool_use_error>"
+      },
+      {
+        "kind": "skill-other",
+        "rule": "Skill(unrelated)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": false,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: group:review173</tool_use_error>"
+      },
+      {
+        "kind": "skill-other-short",
+        "rule": "Skill(unrelated)",
+        "input": {
+          "skill": "review173"
+        },
+        "listed": false,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: review173</tool_use_error>"
+      }
+    ]
+  },
+  "old2": {
+    "evidence_id": "ev_45d2cc1d4234d79136b4d3bb3b605493d5527447fa32dcd853a661b2df0741a4",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "cmd-other",
+        "rule": "Skill(unrelated)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": true,
+        "result": "Launching skill: group:review173"
+      },
+      {
+        "kind": "cmd-full",
+        "rule": "Skill(group:review173)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": false,
+        "result": "Skill execution blocked by permission rules"
+      },
+      {
+        "kind": "cmd-deny",
+        "rule": "Skill(review173)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": true,
+        "result": "Launching skill: group:review173"
+      },
+      {
+        "kind": "cmd-other-short",
+        "rule": "Skill(unrelated)",
+        "input": {
+          "skill": "review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: review173</tool_use_error>"
+      },
+      {
+        "kind": "cmd-nested-other",
+        "rule": "Skill(unrelated)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": true,
+        "result": "Launching skill: group:review173"
+      },
+      {
+        "kind": "cmd-nested-full",
+        "rule": "Skill(group:review173)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": false,
+        "result": "Skill execution blocked by permission rules"
+      },
+      {
+        "kind": "cmd-nested-deny",
+        "rule": "Skill(review173)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": true,
+        "result": "Launching skill: group:review173"
+      },
+      {
+        "kind": "cmd-nested-other-short",
+        "rule": "Skill(unrelated)",
+        "input": {
+          "skill": "review173"
+        },
+        "listed": true,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: review173</tool_use_error>"
+      },
+      {
+        "kind": "skill-other",
+        "rule": "Skill(unrelated)",
+        "input": {
+          "skill": "group:review173"
+        },
+        "listed": false,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: group:review173</tool_use_error>"
+      },
+      {
+        "kind": "skill-other-short",
+        "rule": "Skill(unrelated)",
+        "input": {
+          "skill": "review173"
+        },
+        "listed": false,
+        "code": 0,
+        "body": false,
+        "result": "<tool_use_error>Unknown skill: review173</tool_use_error>"
+      }
+    ]
+  },
+  "ui": [
+    {
+      "kind": "cmd-nested-full",
+      "rule": "Skill(group:review173)",
+      "input": {
+        "skill": "group:review173"
+      },
+      "listed": true,
+      "ui": {
+        "prompted": false,
+        "visible": "CDP159_NO_BODY"
+      },
+      "body": false,
+      "result": "Skill execution blocked by permission rules"
+    },
+    {
+      "kind": "cmd-nested-deny",
+      "rule": "Skill(review173)",
+      "input": {
+        "skill": "group:review173"
+      },
+      "listed": true,
+      "ui": {
+        "prompted": false,
+        "visible": "CDP159_LOADED"
+      },
+      "body": true,
+      "result": "Launching skill: group:review173"
+    }
+  ]
+}
